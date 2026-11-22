@@ -10,6 +10,16 @@ Our first users are students, trainees and early employees furnishing a single r
 
 The proposal was approved on 5 Nov 2026 and implementation has not started yet. The full plan, including scope, architecture, KPIs and evaluation, is in [`docs/proposal.md`](docs/proposal.md).
 
+## Working with coding agents
+
+Start with [AGENTS.md](AGENTS.md). It links the project rules, shared skills,
+[course requirements](docs/course-requirements.md) and [open architecture decisions](docs/decisions.md).
+All coding agents may use the skills in `.claude/skills/`; [the agent guide](docs/agent-guide.md)
+explains discovery, permissions and maintenance.
+
+The [setup review](docs/agent-setup-review.md) records the source corrections, skill decisions,
+research and validation from 22 Nov 2026.
+
 ## Team
 
 Group 15 (Garching), *Foundations and Application of Generative AI*, TUM, WS 2026/27:
