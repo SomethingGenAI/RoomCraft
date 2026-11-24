@@ -1,40 +1,27 @@
-# Decisions and open choices
+# Decisions
 
-Record date, status, owner/source, choice and reason. “Recommended” is not “accepted,” and
-“accepted” is not “implemented.” Linear owns task status; this file owns design rationale.
+Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
+The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 
-## Accepted context
+## Accepted
 
-| Date / source | Decision | Reason / consequence |
-| --- | --- | --- |
-| 2026-11-05, [approved proposal](proposal.md) | One-room MVP; LLM for taste/language, mandatory code placement/verification; React/TS, FastAPI, CP-SAT, PostgreSQL, in-memory similarity | Product and novelty baseline. Concrete runtime versions/model availability still need verification. |
-| 2026-11-22, [team sync](https://app.notion.com/p/4204a6da2d2980d6ac81d11315a9c959) and supplied transcript | Two subgroups; Luis + Ishani are architects; Linear tasks, Notion docs; feature PRs to main; prototypes in separate repos | Shared ownership without duplicate task tracking. |
-| 2026-11-22, user-authorized agent setup revision | Short AGENTS with linked references; shared skills remain in `.claude/skills`; repository AI log at `docs/ai-usage.md` | Portable instructions and explicit evidence with no application architecture invented. |
-| 2026-11-22, source reconciliation | Use proposal KPI targets and rubric weights; canvas/SVG remains open | Correct unsupported template changes; preserve submitted proposal. |
+| Date / source | Decision |
+| --- | --- |
+| 5 Nov 2026, approved proposal | One-room MVP and mandatory code verification; React/TS + canvas, FastAPI, CP-SAT, PostgreSQL, in-memory similarity. Concrete versions and model access still need verification. |
+| 22 Nov 2026, team sync | Two subgroups with Luis/Ishani as architects; Linear tasks, Notion docs; feature PRs to main; prototypes in separate repos. |
+| 22 Nov 2026, source reconciliation | Proposal KPI targets prevail over the old template. SVG was a suggestion, not an approved replacement for canvas. |
+| 24 Nov 2026, user-requested repo overhaul | One canonical skill library and one Claude directory link. Keep scope, grading, decisions and AI evidence in docs; fold team/development context into README/AGENTS. Remove setup audits and unused authoring workflows. |
 
-## Architecture handoff
+## Settle with implementation
 
-These replace the template's unfinished rules. Luis and Ishani coordinate decisions; the listed
-groups supply/review details. Close the relevant row when implementing that component, with actual
-paths and runnable commands. Work unrelated to an open row can continue.
+| When / owners | Open choice |
+| --- | --- |
+| Shared schema — A+B, Luis/Ishani coordinate | JSON Schema/consumer generation, origin/axes, rounding/versioning and money precision. Cm and 0°/90° are fixed; integer CP-SAT scaling and cents remain recommendations. |
+| First running flow — architects | Package/test/deployment tools; reproducible DB migrations/seed and isolated test data. An API importing a solver package is a candidate; no separate solver service is required. |
+| Catalogue/verification — A+B | Clearance assumptions, freshness/availability, delivery aggregation, embedding invalidation, geometry tolerances and failure statuses. Timeout must remain distinct from infeasibility. |
+| LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers are not approved replacements. |
+| Persistence/UAT — B and report owners | Consent/deletion lifecycle and participant-data handling; confirm UAT owner and official dates. |
+| Evaluation — A+B | Disjoint dev/test paths, freeze manifest, commands, independent checker and isolated baseline; how K4 presents valid layouts while preserving raw baseline failures. |
 
-| Decision | Recommendation to discuss | Needed before / owners |
-| --- | --- | --- |
-| Shared contract and numeric units | JSON Schema in `schema/`; generate TS/Pydantic consumers. Cm at the boundary, integer scaling for CP-SAT, integer cents for money; define origin, axes, rotation, rounding and versioning. | Parallel application/solver work; A+B |
-| Rendering and frontend tooling | SVG is attractive for selectable rectangles and shared cm coordinates, but is a change from the proposal's canvas. Prefer a small React/TS app; choose router/state/styling only for an actual need. | Editor scaffold; Ishani + B, A reviews coordinate contract |
-| Packaging and checks | Separate `web/` and Python packages; a Python `solver/` package callable by the API is a candidate, not a second service requirement. Consider npm + uv, pytest + Ruff; record versions and tested commands. | Bootstrap; both architects |
-| Service boundary and persistence | Browser → API; API orchestrates solver and DB. Shared hosted PostgreSQL plus reproducible migrations/seed and isolated test data; do not run destructive tests against shared data. Select driver/migration/deployment tools. | Bootstrap/DB deployment; both architects |
-| Models, embeddings and access | Gemini is the proposal baseline; confirm exact model IDs, image/text embedding compatibility, credits and pricing. Anthropic/OpenAI access was discussed, not approved as a replacement. | Provider integration; architects + Akshat |
-| Retry, timeout and cost policy | Separate malformed-output retries from semantic revision rounds; choose exact limits, cancellation and per-session spend cap. Count all calls, including retries/fallback. Define what “three rounds” counts. | Agent loop; B with A |
-| Settings and prompt storage | Choose one typed settings module and sanitized examples; suggest `api/prompts/` plus a prompt-change log. Model IDs and limits remain configuration. | First LLM feature; B |
-| Catalogue lifecycle | Versioned records + importer; validate finite positive dimensions, clearance provenance, price freshness and delivery policy. Unknown delivery is not zero. Determine availability refresh and embedding invalidation. | Catalogue import; A |
-| Verification/error contract | Typed statuses distinguish invalid input, infeasible, timeout, provider failure and verification error; only verified results can be published. Define geometry tolerances and clearance policy. | First end-to-end plan; A+B |
-| Privacy and deletion | Decide consent lifecycle, deletion endpoint, session storage, redacted logs and participant-data handling; runtime enforce the chosen spend cap. | Persistence/UAT; B with report owners |
-| Evaluation harness | Disjoint dev/held-out locations, freeze manifest, independent checker, isolated LLM-only baseline, exact commands and request-log schema. Decide how blind style comparison presents two valid layouts without disguising raw baseline failures. | Solver/prompt promotion and midterm freeze; A+B |
-| Diagrams and reports | Keep diagram source with its report; export a readable architecture view and dated Linear Gantt snapshot with categories, owners and critical milestones. | Midterm/report drafting; architects and report authors |
-
-## Coordination requiring source confirmation
-
-Confirm team-chart/Gantt/UAT-plan owners and official presentation/submission dates before assigning
-or publishing them. These are source conflicts, not architecture defaults; see
-[project context](project-context.md). No remote tasks were created or reassigned in this revision.
+Close rows with the chosen implementation and real commands. These choices do not block unrelated
+work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.

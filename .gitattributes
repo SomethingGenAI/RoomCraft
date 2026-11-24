@@ -1,8 +1,6 @@
 # Preserve upstream formatting; collapse vendored packages in GitHub reviews.
-.claude/skills/docx/** linguist-vendored -whitespace
-.claude/skills/pdf/** linguist-vendored -whitespace
-.claude/skills/pptx/** linguist-vendored -whitespace
-.claude/skills/frontend-design/** linguist-vendored -whitespace
-.claude/skills/webapp-testing/** linguist-vendored -whitespace
-.claude/skills/skill-creator/** linguist-vendored -whitespace
-.claude/optional-skills/doc-coauthoring/** linguist-vendored -whitespace
+.agents/skills/docx/** linguist-vendored -whitespace
+.agents/skills/pdf/** linguist-vendored -whitespace
+.agents/skills/pptx/** linguist-vendored -whitespace
+.agents/skills/frontend-design/** linguist-vendored -whitespace
+.agents/skills/webapp-testing/** linguist-vendored -whitespace
