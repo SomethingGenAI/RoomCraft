@@ -1,9 +1,14 @@
 """Alembic entry point. Migrations are hand-written (no ORM models), so autogenerate is off."""
 
+from logging.config import fileConfig
+
 from alembic import context
 from sqlalchemy import create_engine, pool
 
 from roomcraft_api.config import get_settings
+
+if context.config.config_file_name is not None:
+    fileConfig(context.config.config_file_name)
 
 
 def database_url() -> str:
