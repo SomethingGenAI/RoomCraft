@@ -88,6 +88,7 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 #### Owned furniture
 - The editor (room schema) owns size and position. `mode`: `fixed` (needs a placement, must not move), `place_anywhere` (solver places it), `replace` (not in the plan).
 - Wish extraction may mention owned items but doesn't define their geometry.
+- `mode` is set only by the user in the editor. No agent tool can change it; choosing `replace` in the editor counts as the confirmation AGENTS requires for removing owned furniture.
 
 #### Plans
 - A plan records `room_id` + `room_revision`. When the room changes, older plans are outdated and must be re-solved.
@@ -98,6 +99,8 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 #### What the schema does not check
 - Fit (overlaps, clearances, walkway, ceiling height for placed items). That is the solver and the independent checker.
 
+#### Right angles
+- Right angles stay a hard rule in v1. The editor only lets users draw horizontal and vertical walls. Rooms with angled walls or bay windows are out of scope and listed as a limitation in the reports. Revisit only if a room collected for the dev or test set can't be drawn this way.
+
 #### Open questions
-- Is there any room in the real test set whose floor plan isn't made of right angles? If not, right angles stay a hard rule in v1.
 - Catalogue snapshot format (with ROO-18).
