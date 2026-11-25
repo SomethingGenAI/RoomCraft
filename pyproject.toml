@@ -1,0 +1,9 @@
+# uv workspace root: `uv sync` installs api, solver and dev tools into one .venv.
+[tool.uv.workspace]
+members = ["api", "solver"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["api/tests", "solver/tests"]
