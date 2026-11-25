@@ -11,14 +11,14 @@ from typing import Annotated, Literal, Union
 
 from pydantic import Field, model_validator
 
-from .common import Cm, Id, Placement, Point, PositiveCm, SchemaVersion, StrictModel, footprint
+from .common import Cm, Id, Placement, Point, PositiveCm, SchemaVersion, StrictInt, StrictModel, footprint
 
 # --- Openings ------------------------------------------------------------------
 
 
 class _OpeningBase(StrictModel):
     id: Id
-    wall: Annotated[int, Field(ge=0, description="Index of the wall: wall i runs from outline[i] to outline[i+1].")]
+    wall: Annotated[StrictInt, Field(ge=0, description="Index of the wall: wall i runs from outline[i] to outline[i+1].")]
     offset_cm: Cm = Field(description="Distance from the wall's start corner to the near edge of the opening.")
     width_cm: PositiveCm
 
@@ -60,7 +60,7 @@ class SlopedZone(StrictModel):
     """Sloped ceiling along one whole wall, rising linearly into the room."""
 
     id: Id
-    wall: Annotated[int, Field(ge=0)]
+    wall: Annotated[StrictInt, Field(ge=0)]
     low_height_cm: PositiveCm = Field(description="Ceiling height directly at the wall (knee wall).")
     full_height_at_cm: PositiveCm = Field(
         description="Distance from the wall at which the ceiling reaches ceiling_height_cm."
@@ -96,7 +96,7 @@ class OwnedItem(StrictModel):
 class Room(StrictModel):
     schema_version: SchemaVersion
     id: Id
-    revision: Annotated[int, Field(ge=1, description="Incremented on every edit; plans store the revision they were made for.")]
+    revision: Annotated[StrictInt, Field(ge=1, description="Incremented on every edit; plans store the revision they were made for.")]
     name: str | None = Field(default=None, max_length=120)
     ceiling_height_cm: PositiveCm
     outline: list[Point] = Field(

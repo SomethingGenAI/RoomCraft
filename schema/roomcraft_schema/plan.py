@@ -11,7 +11,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import Field, model_validator
 
-from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictModel
+from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
 from .room import Room
 
 # --- Selection -----------------------------------------------------------------
@@ -33,7 +33,7 @@ class CatalogueItem(StrictModel):
     product_id: Id
     snapshot: ProductSnapshot
     role: Literal["must_have", "optional"]
-    priority: Annotated[int, Field(ge=1, description="1 = most important. The revision rule drops the highest number first.")]
+    priority: Annotated[StrictInt, Field(ge=1, description="1 = most important. The revision rule drops the highest number first.")]
     pinned: bool = False
 
 
@@ -57,7 +57,7 @@ class Preference(StrictModel):
         default=None,
         description="Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.",
     )
-    weight: Annotated[int, Field(ge=1, le=5)]
+    weight: Annotated[StrictInt, Field(ge=1, le=5)]
 
     @model_validator(mode="after")
     def _target_matches_type(self) -> "Preference":
@@ -126,7 +126,7 @@ class Plan(StrictModel):
     schema_version: SchemaVersion
     id: Id
     room_id: Id
-    room_revision: Annotated[int, Field(ge=1)]
+    room_revision: Annotated[StrictInt, Field(ge=1)]
     catalogue_snapshot: str = Field(min_length=1, description="Identifies the catalogue version used (format: see docs/decisions.md).")
     budget_cents: Cents
     items: list[PlanItem]

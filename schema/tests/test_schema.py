@@ -73,6 +73,29 @@ def test_rejects_float_prices(plan_data):
         Plan.model_validate(plan_data)
 
 
+@pytest.mark.parametrize(
+    "path",
+    [("items", 1, "priority"), ("preferences", 0, "weight"), ("room_revision",)],
+)
+def test_rejects_integer_fields_given_as_strings(plan_data, path):
+    target = plan_data
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = str(target[path[-1]])
+    with pytest.raises(ValidationError):
+        Plan.model_validate(plan_data)
+
+
+@pytest.mark.parametrize("path", [("revision",), ("openings", 0, "wall"), ("sloped_zones", 0, "wall")])
+def test_rejects_room_integers_given_as_strings(room_data, path):
+    target = room_data
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = str(target[path[-1]])
+    with pytest.raises(ValidationError):
+        Room.model_validate(room_data)
+
+
 def test_rejects_unknown_fields(room_data):
     room_data["ceiling_hieght_cm"] = 250
     with pytest.raises(ValidationError, match="Extra inputs"):
