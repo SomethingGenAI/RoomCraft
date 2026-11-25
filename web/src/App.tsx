@@ -14,7 +14,7 @@ export default function App() {
   }, [])
 
   return (
-    <main>
+    <main className="p-4">
       <h1>RoomCraft</h1>
       <p>
         API:{' '}

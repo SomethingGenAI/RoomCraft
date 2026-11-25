@@ -49,13 +49,14 @@ resets the database.
 | `uv run ruff check` / `uv run ruff format` | Lint / format Python (config in `pyproject.toml`) |
 | `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
 | `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
+| `npm test` | Frontend tests (Vitest + Testing Library, jsdom) |
 | `uv run python -m roomcraft_api.check_llm` | Confirms the Gemini key and configured model IDs |
 
 | Folder | Contents |
 | --- | --- |
 | `api/` | FastAPI app (`roomcraft_api`); settings in `config.py`, all read from env |
 | `solver/` | CP-SAT placement package (`roomcraft_solver`), imported by the API in-process |
-| `web/` | React + TypeScript (Vite) frontend |
+| `web/` | React + TypeScript (Vite) frontend, styled with Tailwind CSS v4 |
 | `schema/`, `catalog/`, `eval/` | Placeholders; see each README |
 
 **Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
