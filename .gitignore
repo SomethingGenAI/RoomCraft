@@ -1,0 +1,19 @@
+# Local credentials and agent preferences
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+.mcp.json
+.claude/settings.local.json
+.codex/config.toml
+
+# Private participant records belong outside version control
+docs/private/
+
+# Local generated files
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/

@@ -1,16 +1,68 @@
 # RoomCraft
 
-**Furnishing plans with real products, verified to fit your measured room.**
+**Real furniture, verified to fit your measured room and budget.**
 
-You enter your room, your taste and your budget. RoomCraft gives you a to-scale plan of real, buyable furniture that is checked to fit. An LLM agent picks the products, a constraint solver places them, and code verifies fit and budget. The LLM never decides whether something fits.
+For students, trainees and early employees furnishing one room in Munich: enter measurements,
+taste and budget; receive a to-scale plan, make chat edits and leave with a shopping list.
+The LLM selects products and preferences; a solver places them and code verifies every plan.
 
-Our first users are students, trainees and early employees furnishing a single room in Munich.
+## Status and starting point
 
-## Status
+The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This repository has documentation,
+course sources and agent skills; no application scaffold or run commands yet.
 
-The proposal was approved on 5 Nov 2026 and implementation has not started yet. The full plan, including scope, architecture, KPIs and evaluation, is in [`docs/proposal.md`](docs/proposal.md).
+Build one room → selection → solve → verify → display flow with a small validated development
+catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
+The submitted stack is React/TypeScript with canvas, Python/FastAPI, OR-Tools CP-SAT, PostgreSQL
+and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `solver/`,
+`schema/`, `catalog/` and `eval/`; they are not separate-service requirements.
 
-## Team
+| Reference | Purpose |
+| --- | --- |
+| [Proposal](docs/proposal.md) | Approved scope, architecture, K1–K6 and tutor feedback |
+| **[Course requirements](docs/course-requirements.md)** | Grading checklist, report limits and evidence to collect |
+| [Decisions](docs/decisions.md) | Accepted changes and choices to settle during implementation |
+| [AGENTS.md](AGENTS.md) | Shared development rules; Claude imports these through `CLAUDE.md` |
+| [Course practices](docs/course-practices.md) | Lecture best practices for prompts, agent design, evaluation, safety and skills |
+| [AI usage](docs/ai-usage.md) | Evidence for each report's GenAI acknowledgement |
 
-Group 15 (Garching), *Foundations and Application of Generative AI*, TUM, WS 2026/27:
-Luis Leutbecher · Ishani Budhwar · Nam Tran · Zishan Chen · Akshat Tandon · Cong Thanh Dang · Dennis Bünyat
+## Team and sources
+
+Group 15, Garching, TUM Foundations and Application of Generative AI, WS 2026/27.
+
+| Subgroup | Members | Responsibility |
+| --- | --- | --- |
+| A — Planning Engine & Data | Luis Leutbecher (architect), Akshat Tandon, Nam Tran, Cong Thanh Dang | Solver, geometry/clearances, independent checker, catalogue, data and benchmarks |
+| B — AI & Application | Ishani Budhwar (architect), Dennis Bünyat, Zishan Chen | Editor/plan view, agent, API orchestration, edits, shopping list and integration tests |
+
+Both groups coordinate the schema/orchestrator boundary. Everyone contributes code and docs.
+[22 Nov team sync](https://app.notion.com/p/4204a6da2d2980d6ac81d11315a9c959) records roles and the
+Thursday sync. Linear tracks [deliverables](https://linear.app/roomcraft/project/project-management-and-deliverables-e69b622e3d87),
+[Subgroup A](https://linear.app/roomcraft/project/subgroup-a-planning-engine-and-data-6ab54034306b)
+and [Subgroup B](https://linear.app/roomcraft/project/subgroup-b-ai-and-application-b3d44463855a);
+Notion holds documentation. Read live tasks for current progress.
+
+The [grading PDF](resources/important_grading_criteria.pdf) is summarised in the course checklist.
+[Course practices](docs/course-practices.md) condenses lecture/tutorial best practices with page
+citations; open the [PDFs](resources/) only to check a cited page. The [pitch](presentations/RoomCraft%20Pitch.pdf) is a concept story, not
+implementation evidence or a commitment to room scanning.
+
+**Unconfirmed:** Notion names Zishan for Gantt work and Thanh for the team chart; earlier meeting
+summaries differed, and UAT ownership is unclear. Check owners before assigning. Confirm official
+presentation/submission dates on Moodle: the meeting's week of 7 Dec and Linear's 9 Dec are not
+verified deadlines. Introduction p. 33 lists three onsite assignments; the meeting said five.
+
+## Shared skills
+
+`.agents/skills/` contains the only copies; **`.claude/skills → ../.agents/skills`** is one directory
+symlink. File explorers may expand it to show the same contents. Edit the canonical directory.
+Windows checkouts need Git symlink support; otherwise agents can open the canonical paths directly.
+
+Three project workflows cover boundary review, catalogue validation and graded documents.
+Five pinned upstream skills support Word/PDF/PowerPoint artifacts, UI design and browser testing;
+their `VENDORED.md` files retain provenance/licences. Skill bodies/helpers load only when needed;
+check local dependencies before use. Generic skill-authoring/coauthoring packages are not bundled.
+
+Personal Codex/MCP settings stay local and ignored. `.claude/settings.json` is a limited Claude
+file-access guardrail, not a cross-agent sandbox. No shared model overrides, hooks or extra services
+are needed for this setup.
