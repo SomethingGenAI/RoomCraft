@@ -11,6 +11,7 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 22 Nov 2026, team sync | Two subgroups with Luis/Ishani as architects; Linear tasks, Notion docs; feature PRs to main; prototypes in separate repos. |
 | 22 Nov 2026, source reconciliation | Proposal KPI targets prevail over the old template. SVG was a suggestion, not an approved replacement for canvas. |
 | 25 Nov 2026, Luis (PR #1 review) | Lecture/tutorial best practices are condensed in [course practices](course-practices.md) with page citations and read per task, not at startup. AGENTS adds prompt delimiters and adversarial dev cases for safety mitigations. Project skills get "use when" descriptions, sections and `evals/cases.md`; the AI log is condensed per milestone. The clean tutorial PDF replaces the annotated copy; tutors' emphasis on test data and a real user problem is recorded in course practices. |
+| 25 Nov 2026, Luis | Rotation is 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90°; door/drawer clearances and access sides depend on facing. See [Rotation and placement](#rotation-and-placement). |
 | 25 Nov 2026, Luis | Branch naming `ROO-<n>/<description>`, enforced in CI; see [Branch naming](#branch-naming-whole-repo). |
 | 24 Nov 2026, user-requested repo overhaul | One canonical skill library and one Claude directory link. Keep scope, grading, decisions and AI evidence in docs; fold team/development context into README/AGENTS. Remove setup audits and unused authoring workflows. |
 
@@ -75,7 +76,7 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 - `x_cm`, `y_cm` of a placement are the top-left corner of the footprint **after** rotation. At 90/270, width and depth swap (`footprint()`).
 - *Why four angles and not two:* door/drawer clearances and the access side depend on which way the item faces.
 - *Why not free rotation:* CP-SAT's no-overlap constraint and the independent checker (K1) stay simple only for axis-aligned rectangles. Diagonal placement rarely helps in small student rooms. Known gap: an armchair angled into a corner.
-- ROO-19 currently says "rectangles (0°/90°)" and should be updated to match.
+- Deviates from the proposal's "rotated 0° or 90°": footprints stay axis-aligned, but the four facing directions are distinct. Accepted by Luis on 25 Nov 2026; AGENTS and ROO-19 match.
 
 #### Money
 - Whole euro cents (`*_cents`), EUR only. *Why:* the budget check is exact; no float rounding.

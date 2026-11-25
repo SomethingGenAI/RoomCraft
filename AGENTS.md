@@ -67,7 +67,8 @@ Build one end-to-end flow first (room → selection → solve → verify → dis
 the approved MVP. Add a dependency, service or abstraction only when a concrete need appears.
 
 - Define room and plan shapes once in `schema/`; consumers import them instead of redefining.
-- Lengths are in centimetres; furniture rotates by 0° or 90° only. Before implementing, record
+- Lengths are in centimetres. Furniture stays axis-aligned: `rotation` is 0°, 90°, 180° or 270°,
+  the direction its front faces (see decisions). Before implementing, record
   numeric precision, coordinate origin/axes and money format in decisions. Use screen coordinates
   only in the UI, never in domain calculations.
 - Type-annotate public Python functions.
