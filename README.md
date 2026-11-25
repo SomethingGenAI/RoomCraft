@@ -8,8 +8,8 @@ The LLM selects products and preferences; a solver places them and code verifies
 
 ## Status and starting point
 
-The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This repository has documentation,
-course sources and agent skills; no application scaffold or run commands yet.
+The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The repository has an empty, runnable
+scaffold (ROO-28): it installs and starts, but holds no product features or design yet.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
@@ -25,6 +25,49 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 | [AGENTS.md](AGENTS.md) | Shared development rules; Claude imports these through `CLAUDE.md` |
 | [Course practices](docs/course-practices.md) | Lecture best practices for prompts, agent design, evaluation, safety and skills |
 | [AI usage](docs/ai-usage.md) | Evidence for each report's GenAI acknowledgement |
+
+## Local setup
+
+Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+, Docker. Optional: the Neon CLI
+(`npm i -g neon`) for the hosted database.
+
+```bash
+cp .env.example .env            # then fill in GEMINI_API_KEY
+uv sync                         # Python 3.13 venv with api, solver and pytest
+npm install                     # Neon config at the root, then web/ dependencies
+docker compose up -d db         # local Postgres on :5432
+uv run uvicorn roomcraft_api.main:app --reload --port 8000
+npm run dev                     # web on http://localhost:5173, /api proxied to :8000
+```
+
+The page shows `API: ok` and `Database: ok` when everything is wired.
+
+| Command | Purpose |
+| --- | --- |
+| `uv run pytest` | Python tests (api, solver) |
+| `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
+| `uv run python -m roomcraft_api.check_llm` | Confirms the Gemini key and configured model IDs |
+
+| Folder | Contents |
+| --- | --- |
+| `api/` | FastAPI app (`roomcraft_api`); settings in `config.py`, all read from env |
+| `solver/` | CP-SAT placement package (`roomcraft_solver`), imported by the API in-process |
+| `web/` | React + TypeScript (Vite) frontend |
+| `schema/`, `catalog/`, `eval/` | Placeholders; see each README |
+
+**Hosted database (Neon).** Project `snowy-tooth-66999814`, branch `production`; `neon.ts` declares
+the services. To use it locally instead of Docker:
+
+```bash
+neon init -y --org-id org-snowy-base-47932175 --project-id snowy-tooth-66999814 --branch production --services postgres
+neon env pull                   # writes DATABASE_URL (pooled) and DATABASE_URL_UNPOOLED to .env.local
+```
+
+`.env.local` overrides `.env`. Use the pooled `DATABASE_URL` for the app and
+`DATABASE_URL_UNPOOLED` for migrations. Ask Luis for Neon org access; never commit either env file.
+
+**Keys needed:** `GEMINI_API_KEY` (Google AI Studio) for any LLM or embedding work; Neon access for
+the hosted database. Model IDs, timeouts, retries and the spend cap are env settings, not code.
 
 ## Team and sources
 
