@@ -1,6 +1,6 @@
 ---
 name: check-llm-solver-split
-description: Review RoomCraft tools, orchestration, verification and explanations for model/code authority violations; assess proposed tools without certifying unseen code.
+description: Use when reviewing or designing RoomCraft code or plans that touch the agent, its tools, prompts, the orchestrator, solver, verification, explanations or the LLM-only baseline, and before merging such changes. Checks that the model never decides placement, fit or budget. Triggers: new agent tool, prompt change, orchestrator PR, boundary review.
 ---
 
 # Review the LLM / code boundary
@@ -9,6 +9,8 @@ Use [AGENTS.md](../../../AGENTS.md), [proposal §5–8](../../../docs/proposal.m
 Safety sections of [course practices](../../../docs/course-practices.md). Follow the relevant
 proposal → solve → verify → response/render paths beyond the diff, including untracked changes.
 If code is absent, review the design and identify missing implementation evidence.
+
+## Checks
 
 | Check | Trace / failure to consider |
 | --- | --- |
@@ -23,14 +25,25 @@ If code is absent, review the design and identify missing implementation evidenc
 A user changing budget through validated input differs from the model raising it; it still invalidates
 verification. A room editor or provisional edit may be unverified but must not claim verified fit.
 
+## LLM-only baseline
+
 The required **LLM-only evaluation baseline** may output coordinates without a solver; keep it isolated
 from verified API/UI results. Measure and retain raw failures. Document any transformation used to
 present valid layouts for K4's blind style comparison; do not silently repair K1 baseline results.
+
+## Proposed tools
 
 For proposed product tools, state purpose, why existing tools cannot cover it, inputs/outputs,
 owner/effects and how authority stays in code. New tools need an explicit design decision; an
 assessment does not authorize one. Update the whitelist/consumers together only when authorized.
 
+## Report
+
 Report severity, file:line, trigger, consequence and smallest fix/regression scenario for confirmed
 findings; distinguish unknowns and list actual checks/scope. Use dev fixtures, never frozen test data.
 Apply fixes only if requested. A clean scoped review is not proof of system correctness or a grade.
+
+## Evals
+
+[evals/cases.md](evals/cases.md) lists test prompts with expected behaviour. After changing this
+skill, run them in a fresh agent session and note pass/fail in the PR.

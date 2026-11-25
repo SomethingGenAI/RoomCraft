@@ -82,4 +82,5 @@ Run relevant checks and report limits; currently `git diff --check` and
 `python3 -m json.tool .claude/settings.json`. Record consequential decisions. Append one concise
 row per substantial task to [AI usage](docs/ai-usage.md): known operator/model, work, actual agent
 checks and separately reported human review. Keep unknowns explicit and earlier records honest.
-Each assisted course document still needs its own GenAI acknowledgement.
+At each Linear milestone, condense older rows into one row per milestone, keeping links and review
+status. Each assisted course document still needs its own GenAI acknowledgement.
