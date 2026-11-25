@@ -64,10 +64,7 @@ Studio); model IDs, timeouts, retries and the spend cap are settings, not code. 
 
 **Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
 `snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its
-`DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (migrations) as environment variables. If you
-need hosted data locally, ask Luis for Neon org access and create your own branch rather than sharing
-the owner connection string. `.env.local` (written by `neon env pull`) overrides `.env`; delete it to
-return to Docker.
+`DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (migrations) as environment variables.
 
 ## Team and sources
 
