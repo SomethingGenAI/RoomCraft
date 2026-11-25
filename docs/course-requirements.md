@@ -73,8 +73,9 @@ Bonus: live Buy Me a Coffee page with a clear value proposition and support opti
 features; actual target stakeholders reached through relevant channels, not friends/family/classmates;
 interpret willingness to pay and segment/revenue implications. Amount raised is not graded. (p. 2)
 
-[The tutorial](../resources/Tutorial01_Calendaridea_tutors_dislike.pdf), pp. 5–6, 20 additionally
-emphasises a complete frontend/backend, structured constraints and each member coding and documenting.
-Its text layer is garbled; render those pages if checking the source. Handwritten notes are not rubric
-amendments. Lectures supply best practices, condensed in [course practices](course-practices.md),
-not requirements to add frameworks or extra features.
+[The tutorial](../resources/Tutorial01_Introduction.pdf), pp. 5–6, 20 additionally emphasises a
+complete frontend/backend, structured constraints and each member coding and documenting. In the
+session, tutors stressed two points that are not in the rubric but affect every graded part: most
+teams lack test data, and the product must solve a real user problem (p. 10 shows the expected test
+data: ground truth for benchmarking against existing apps). Lectures supply best practices, condensed
+in [course practices](course-practices.md), not requirements to add frameworks or extra features.

@@ -97,3 +97,11 @@ This record is the evidence for the PM report's Prompt Engineering section.
 - Use structured constraints, guardrails, state management and JSON instead of open-ended text
   (T1 p20). Avoid open-ended autonomous agents and unrealistic scope (T1 p20).
 - Everyone contributes to both code and documentation (T1 p6).
+
+Tutor emphasis from the session (not in the rubric):
+
+- **Test data is the common gap.** Build ground-truth data early, as in the example on T1 p10
+  (benchmark against existing apps). For RoomCraft: dev set before prompt tuning, held-out test set
+  before the midterm freeze, measured real rooms for K1.
+- **Show that it solves a real user problem.** Evidence comes from the UAT case study and the
+  comparison with the participants' usual approach (K5), not from feature lists.
