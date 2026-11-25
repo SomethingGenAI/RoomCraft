@@ -7,8 +7,8 @@ or whole apartments, acoustics.
 
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
-Current state: this repository holds documentation and agent tooling only. There is no
-application code and there are no build, run or test commands yet.
+Current state: documentation, agent tooling and the shared room/plan schema v1 in `schema/`
+(see `schema/README.md`). There is no application code and no run commands yet.
 
 ## Sources
 
@@ -120,7 +120,8 @@ styling. Browser tests do not replace testing with real users.
   services, or send messages, only when the task explicitly asks for it.
 - Never commit secrets or records that identify study participants.
 - Before finishing, run the relevant checks and report what you could not check. Current checks:
-  `git diff --check` and `python3 -m json.tool .claude/settings.json`.
+  `git diff --check` and `python3 -m json.tool .claude/settings.json`; after schema changes,
+  `pytest -q` in `schema/` and the regeneration commands in `schema/README.md`.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

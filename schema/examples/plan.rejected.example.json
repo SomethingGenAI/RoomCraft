@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "plan_a0",
+  "room_id": "room_wg_schwabing",
+  "room_revision": 3,
+  "catalogue_snapshot": "git:3f9c2e1",
+  "budget_cents": 50000,
+  "items": [
+    {"id": "it_bed", "source": "owned", "owned_item_id": "own_bed"},
+    {
+      "id": "it_wardrobe",
+      "source": "catalogue",
+      "product_id": "ikea-pax-100",
+      "snapshot": {"w_cm": 100, "d_cm": 58, "height_cm": 201, "price_cents": 19500, "price_checked_at": "2026-11-20"},
+      "role": "must_have",
+      "priority": 1
+    }
+  ],
+  "placements": [
+    {"item": "it_bed", "x_cm": 0, "y_cm": 0, "rotation": 0},
+    {"item": "it_wardrobe", "x_cm": 68, "y_cm": 220, "rotation": 270}
+  ],
+  "verification": {
+    "passed": false,
+    "checker_version": "0.1.0",
+    "checked_at": "2026-11-25T17:58:00Z",
+    "total_cents": 19500,
+    "violations": [
+      {"code": "DOOR_SWING_BLOCKED", "items": ["it_wardrobe"], "target": "door_1", "amount_cm": 12}
+    ]
+  }
+}

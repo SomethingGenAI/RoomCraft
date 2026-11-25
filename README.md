@@ -9,7 +9,8 @@ The LLM selects products and preferences; a solver places them and code verifies
 ## Status and starting point
 
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This repository has documentation,
-course sources and agent skills; no application scaffold or run commands yet.
+course sources, agent skills and the shared room/plan schema v1 ([`schema/`](schema/README.md));
+no application scaffold or run commands yet.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.

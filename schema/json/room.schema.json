@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/room.schema.json",
+  "$defs": {
+    "DoorOpening": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "description": "Index of the wall: wall i runs from outline[i] to outline[i+1].",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "door",
+          "type": "string"
+        },
+        "hinge": {
+          "description": "Which end of the opening the hinge is on, seen along the wall's direction.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        "swing": {
+          "description": "Inward doors block a width x width square inside the room; outward doors block nothing.",
+          "enum": [
+            "inward",
+            "outward"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "kind",
+        "hinge",
+        "swing"
+      ],
+      "title": "DoorOpening",
+      "type": "object"
+    },
+    "Obstacle": {
+      "additionalProperties": false,
+      "description": "Axis-aligned fixed obstacle, e.g. a radiator or a pillar.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "radiator",
+            "pillar",
+            "built_in",
+            "other"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "w_cm": {
+          "description": "Extent along x.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Extent along y.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "x_cm",
+        "y_cm",
+        "w_cm",
+        "d_cm",
+        "height_cm"
+      ],
+      "title": "Obstacle",
+      "type": "object"
+    },
+    "OwnedItem": {
+      "additionalProperties": false,
+      "description": "Furniture the user already owns. The editor is the source of truth for its size and position.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "w_cm": {
+          "description": "Width in the item's own frame (along its front).",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Depth in the item's own frame (front to back).",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "front_clearance_cm": {
+          "default": 0,
+          "description": "Free space needed in front, e.g. for wardrobe doors or drawers.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode": {
+          "description": "fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan.",
+          "enum": [
+            "fixed",
+            "place_anywhere",
+            "replace"
+          ],
+          "type": "string"
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when mode is 'fixed'."
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "w_cm",
+        "d_cm",
+        "height_cm",
+        "mode"
+      ],
+      "title": "OwnedItem",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "description": "Top-left corner of the item's footprint *after* rotation, plus rotation.",
+      "properties": {
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rotation": {
+          "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x_cm",
+        "y_cm",
+        "rotation"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x_cm",
+        "y_cm"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "SlopedZone": {
+      "additionalProperties": false,
+      "description": "Sloped ceiling along one whole wall, rising linearly into the room.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "low_height_cm": {
+          "description": "Ceiling height directly at the wall (knee wall).",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "full_height_at_cm": {
+          "description": "Distance from the wall at which the ceiling reaches ceiling_height_cm.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "low_height_cm",
+        "full_height_at_cm"
+      ],
+      "title": "SlopedZone",
+      "type": "object"
+    },
+    "WindowOpening": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "description": "Index of the wall: wall i runs from outline[i] to outline[i+1].",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "window",
+          "type": "string"
+        },
+        "sill_height_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "kind",
+        "sill_height_cm"
+      ],
+      "title": "WindowOpening",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "id": {
+      "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "type": "string"
+    },
+    "revision": {
+      "description": "Incremented on every edit; plans store the revision they were made for.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "ceiling_height_cm": {
+      "description": "Length in whole centimetres, > 0.",
+      "exclusiveMinimum": 0,
+      "type": "integer"
+    },
+    "outline": {
+      "description": "Corners in clockwise order on screen. Every wall is horizontal or vertical. Bounding box starts at (0, 0).",
+      "items": {
+        "$ref": "#/$defs/Point"
+      },
+      "minItems": 4,
+      "type": "array"
+    },
+    "openings": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "door": "#/$defs/DoorOpening",
+            "window": "#/$defs/WindowOpening"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/DoorOpening"
+          },
+          {
+            "$ref": "#/$defs/WindowOpening"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "obstacles": {
+      "items": {
+        "$ref": "#/$defs/Obstacle"
+      },
+      "type": "array"
+    },
+    "sloped_zones": {
+      "items": {
+        "$ref": "#/$defs/SlopedZone"
+      },
+      "type": "array"
+    },
+    "owned_items": {
+      "items": {
+        "$ref": "#/$defs/OwnedItem"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "revision",
+    "ceiling_height_cm",
+    "outline"
+  ],
+  "title": "Room",
+  "type": "object"
+}

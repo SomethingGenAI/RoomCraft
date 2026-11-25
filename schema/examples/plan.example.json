@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "plan_a1",
+  "room_id": "room_wg_schwabing",
+  "room_revision": 3,
+  "catalogue_snapshot": "git:3f9c2e1",
+  "budget_cents": 50000,
+  "items": [
+    {"id": "it_bed", "source": "owned", "owned_item_id": "own_bed"},
+    {
+      "id": "it_desk",
+      "source": "catalogue",
+      "product_id": "ikea-malm-desk-140",
+      "snapshot": {"w_cm": 140, "d_cm": 65, "height_cm": 73, "price_cents": 7999, "price_checked_at": "2026-11-20"},
+      "role": "must_have",
+      "priority": 1,
+      "pinned": false
+    },
+    {
+      "id": "it_shelf",
+      "source": "catalogue",
+      "product_id": "ikea-kallax-1x4",
+      "snapshot": {"w_cm": 42, "d_cm": 39, "height_cm": 147, "price_cents": 4999, "price_checked_at": "2026-11-20"},
+      "role": "optional",
+      "priority": 2,
+      "pinned": false
+    }
+  ],
+  "preferences": [
+    {"type": "near", "item": "it_desk", "target": "win_1", "weight": 3},
+    {"type": "against_wall", "item": "it_shelf", "weight": 2}
+  ],
+  "placements": [
+    {"item": "it_bed", "x_cm": 0, "y_cm": 0, "rotation": 0},
+    {"item": "it_desk", "x_cm": 240, "y_cm": 255, "rotation": 180},
+    {"item": "it_shelf", "x_cm": 100, "y_cm": 281, "rotation": 180}
+  ],
+  "verification": {
+    "passed": true,
+    "checker_version": "0.1.0",
+    "checked_at": "2026-11-25T18:00:00Z",
+    "total_cents": 12998,
+    "violations": []
+  }
+}
