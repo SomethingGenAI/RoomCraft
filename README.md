@@ -28,19 +28,19 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 
 ## Local setup
 
-Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+, Docker. Optional: the Neon CLI
-(`npm i -g neon`) for the hosted database.
+Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. No accounts or keys are
+needed to run the scaffold: the defaults point at the local Docker database.
 
 ```bash
-cp .env.example .env            # then fill in GEMINI_API_KEY
 uv sync                         # Python 3.13 venv with api, solver and pytest
-npm install                     # Neon config at the root, then web/ dependencies
+npm install                     # root tooling, then web/ dependencies
 docker compose up -d db         # local Postgres on :5432
 uv run uvicorn roomcraft_api.main:app --reload --port 8000
 npm run dev                     # web on http://localhost:5173, /api proxied to :8000
 ```
 
-The page shows `API: ok` and `Database: ok` when everything is wired.
+The page shows `API: ok` and `Database: ok` when everything is wired. `docker compose down -v`
+resets the database.
 
 | Command | Purpose |
 | --- | --- |
@@ -55,19 +55,16 @@ The page shows `API: ok` and `Database: ok` when everything is wired.
 | `web/` | React + TypeScript (Vite) frontend |
 | `schema/`, `catalog/`, `eval/` | Placeholders; see each README |
 
-**Hosted database (Neon).** Project `snowy-tooth-66999814`, branch `production`; `neon.ts` declares
-the services. To use it locally instead of Docker:
+**Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
+`.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI
+Studio); model IDs, timeouts, retries and the spend cap are settings, not code. Never commit `.env`.
 
-```bash
-neon init -y --org-id org-snowy-base-47932175 --project-id snowy-tooth-66999814 --branch production --services postgres
-neon env pull                   # writes DATABASE_URL (pooled) and DATABASE_URL_UNPOOLED to .env.local
-```
-
-`.env.local` overrides `.env`. Use the pooled `DATABASE_URL` for the app and
-`DATABASE_URL_UNPOOLED` for migrations. Ask Luis for Neon org access; never commit either env file.
-
-**Keys needed:** `GEMINI_API_KEY` (Google AI Studio) for any LLM or embedding work; Neon access for
-the hosted database. Model IDs, timeouts, retries and the spend cap are env settings, not code.
+**Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
+`snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its
+`DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (migrations) as environment variables. If you
+need hosted data locally, ask Luis for Neon org access and create your own branch rather than sharing
+the owner connection string. `.env.local` (written by `neon env pull`) overrides `.env`; delete it to
+return to Docker.
 
 ## Team and sources
 
