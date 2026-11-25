@@ -35,6 +35,7 @@ needed to run the scaffold: the defaults point at the local Docker database.
 uv sync                         # Python 3.13 venv with api, solver and pytest
 npm install                     # root tooling, then web/ dependencies
 docker compose up -d db         # local Postgres on :5432
+(cd api && uv run alembic upgrade head)   # apply database migrations
 uv run uvicorn roomcraft_api.main:app --reload --port 8000
 npm run dev                     # web on http://localhost:5173, /api proxied to :8000
 ```
@@ -45,6 +46,8 @@ resets the database.
 | Command | Purpose |
 | --- | --- |
 | `uv run pytest` | Python tests (api, solver) |
+| `uv run ruff check` / `uv run ruff format` | Lint / format Python (config in `pyproject.toml`) |
+| `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
 | `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
 | `uv run python -m roomcraft_api.check_llm` | Confirms the Gemini key and configured model IDs |
 

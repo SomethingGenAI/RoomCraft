@@ -1,13 +1,19 @@
 """All runtime settings come from environment variables or .env (see .env.example)."""
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=(".env", ".env.local"), extra="ignore")
+    # Env files are read from the repo root, so commands work from any directory.
+    model_config = SettingsConfigDict(
+        env_file=(REPO_ROOT / ".env", REPO_ROOT / ".env.local"), extra="ignore"
+    )
 
     # Later env files win: .env.local (written by `neon env pull`) overrides .env.
     database_url: str = "postgresql://roomcraft:roomcraft@localhost:5432/roomcraft"

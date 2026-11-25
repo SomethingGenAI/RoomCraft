@@ -9,6 +9,8 @@ dependencies = [
     "psycopg[binary,pool]>=3.2",
     "google-genai>=1.0",
     "roomcraft-solver",
+    "alembic>=1.14",
+    "sqlalchemy>=2.0",
 ]
 
 [tool.uv.sources]
