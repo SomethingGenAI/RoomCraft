@@ -121,7 +121,7 @@ styling. Browser tests do not replace testing with real users.
 - Never commit secrets or records that identify study participants.
 - Before finishing, run the relevant checks and report what you could not check. Current checks:
   `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
-  `npm run build` and `npm run lint`.
+  `uv run ruff check`, `uv run ruff format --check`, `npm run build` and `npm run lint`.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

@@ -1,4 +1,4 @@
-"""Confirms Gemini access: `uv run python -m roomcraft_api.check_llm` (lists models, costs nothing)."""
+"""Confirms Gemini access and model IDs: `uv run python -m roomcraft_api.check_llm` (free)."""
 
 import sys
 
@@ -14,7 +14,9 @@ def main() -> int:
         return 1
     client = genai.Client(api_key=settings.gemini_api_key.get_secret_value())
     available = {m.name.removeprefix("models/") for m in client.models.list()}
-    for model in filter(None, [settings.llm_model, settings.llm_fallback_model, settings.embedding_model]):
+    for model in filter(
+        None, [settings.llm_model, settings.llm_fallback_model, settings.embedding_model]
+    ):
         print(f"{model}: {'available' if model in available else 'NOT available'}")
     return 0
 
