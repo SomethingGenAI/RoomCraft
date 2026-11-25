@@ -5,7 +5,8 @@ description: Review RoomCraft tools, orchestration, verification and explanation
 
 # Review the LLM / code boundary
 
-Use [AGENTS.md](../../../AGENTS.md) and [proposal §5–8](../../../docs/proposal.md). Follow the relevant
+Use [AGENTS.md](../../../AGENTS.md), [proposal §5–8](../../../docs/proposal.md) and the Agent design and
+Safety sections of [course practices](../../../docs/course-practices.md). Follow the relevant
 proposal → solve → verify → response/render paths beyond the diff, including untracked changes.
 If code is absent, review the design and identify missing implementation evidence.
 

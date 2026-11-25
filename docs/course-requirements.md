@@ -76,4 +76,5 @@ interpret willingness to pay and segment/revenue implications. Amount raised is 
 [The tutorial](../resources/Tutorial01_Calendaridea_tutors_dislike.pdf), pp. 5–6, 20 additionally
 emphasises a complete frontend/backend, structured constraints and each member coding and documenting.
 Its text layer is garbled; render those pages if checking the source. Handwritten notes are not rubric
-amendments. Lectures supply background, not requirements to add frameworks or extra features.
+amendments. Lectures supply best practices, condensed in [course practices](course-practices.md),
+not requirements to add frameworks or extra features.

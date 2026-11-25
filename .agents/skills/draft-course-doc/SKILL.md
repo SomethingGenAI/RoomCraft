@@ -7,7 +7,9 @@ description: Draft or review RoomCraft graded reports, UAT plans, presentations 
 
 Start with the relevant section of [course requirements](../../../docs/course-requirements.md),
 then [proposal §6/§8](../../../docs/proposal.md#6-key-deliverables--kpis) for product/KPI commitments.
-Do not load all lectures or the raw grading PDF unless resolving a source question.
+For Method/Prompt Engineering and Safety content, use the matching section of
+[course practices](../../../docs/course-practices.md). Do not load lecture PDFs or the raw grading
+PDF unless checking a cited page or resolving a source question.
 
 Establish the artifact and whether it describes planned work or completed results. Read actual code,
 logs, screenshots or study records for accomplished claims; connected roadmaps establish intentions.

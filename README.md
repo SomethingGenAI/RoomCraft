@@ -23,6 +23,7 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 | **[Course requirements](docs/course-requirements.md)** | Grading checklist, report limits and evidence to collect |
 | [Decisions](docs/decisions.md) | Accepted changes and choices to settle during implementation |
 | [AGENTS.md](AGENTS.md) | Shared development rules; Claude imports these through `CLAUDE.md` |
+| [Course practices](docs/course-practices.md) | Lecture best practices for prompts, agent design, evaluation, safety and skills |
 | [AI usage](docs/ai-usage.md) | Evidence for each report's GenAI acknowledgement |
 
 ## Team and sources
@@ -42,8 +43,8 @@ and [Subgroup B](https://linear.app/roomcraft/project/subgroup-b-ai-and-applicat
 Notion holds documentation. Read live tasks for current progress.
 
 The [grading PDF](resources/important_grading_criteria.pdf) is summarised in the course checklist.
-[Lecture/tutorial PDFs](resources/) are background to consult for a specific question, not required
-agent startup context. The [pitch](presentations/RoomCraft%20Pitch.pdf) is a concept story, not
+[Course practices](docs/course-practices.md) condenses lecture/tutorial best practices with page
+citations; open the [PDFs](resources/) only to check a cited page. The [pitch](presentations/RoomCraft%20Pitch.pdf) is a concept story, not
 implementation evidence or a commitment to room scanning.
 
 **Unconfirmed:** Notion names Zishan for Gantt work and Thanh for the team chart; earlier meeting
