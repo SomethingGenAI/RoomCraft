@@ -1,7 +1,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
@@ -17,8 +17,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="RoomCraft API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, allow_methods=["*"])
 
+# Every route lives under /api: Vercel forwards /api/* to this service, and the Vite dev proxy
+# keeps the prefix too, so paths are identical locally and in the deployment.
+router = APIRouter(prefix="/api")
 
-@app.get("/health")
+
+@router.get("/health")
 def health() -> dict[str, str]:
     """Liveness plus a database round trip; 'error' instead of raising so the UI can show it."""
     try:
@@ -28,3 +32,6 @@ def health() -> dict[str, str]:
     except Exception:
         db = "error"
     return {"status": "ok", "database": db}
+
+
+app.include_router(router)
