@@ -1,0 +1,19 @@
+# Local development database. Hosted demo uses Neon (DATABASE_URL in .env.local).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: roomcraft
+      POSTGRES_PASSWORD: roomcraft
+      POSTGRES_DB: roomcraft
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roomcraft"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

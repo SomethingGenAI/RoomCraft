@@ -7,8 +7,9 @@ or whole apartments, acoustics.
 
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
-Current state: documentation, agent tooling and the shared room/plan schema v1 in `schema/`
-(see `schema/README.md`). There is no application code and no run commands yet.
+Current state: an empty runnable scaffold (`api/`, `solver/`, `web/`, Postgres via Docker or Neon)
+and the shared room/plan schema v1 in `schema/` (see `schema/README.md`); no product features yet.
+Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources
 
@@ -121,8 +122,10 @@ styling. Browser tests do not replace testing with real users.
   services, or send messages, only when the task explicitly asks for it.
 - Never commit secrets or records that identify study participants.
 - Before finishing, run the relevant checks and report what you could not check. Current checks:
-  `git diff --check` and `python3 -m json.tool .claude/settings.json`; after schema changes,
-  `pytest -q` in `schema/` and the regeneration commands in `schema/README.md`.
+  `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
+  `uv run ruff check`, `uv run ruff format --check`, `npm run build`, `npm run lint` and
+  `npm test`; after schema changes, `pytest -q` in `schema/` and the regeneration commands in
+  `schema/README.md`.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

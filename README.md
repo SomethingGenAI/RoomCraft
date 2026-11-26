@@ -8,9 +8,9 @@ The LLM selects products and preferences; a solver places them and code verifies
 
 ## Status and starting point
 
-The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This repository has documentation,
-course sources, agent skills and the shared room/plan schema v1 ([`schema/`](schema/README.md));
-no application scaffold or run commands yet.
+The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The repository has an empty, runnable
+scaffold (ROO-28) and the shared room/plan schema v1 ([`schema/`](schema/README.md)); it installs and
+starts, but holds no product features or design yet.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
@@ -26,6 +26,48 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 | [AGENTS.md](AGENTS.md) | Shared development rules; Claude imports these through `CLAUDE.md` |
 | [Course practices](docs/course-practices.md) | Lecture best practices for prompts, agent design, evaluation, safety and skills |
 | [AI usage](docs/ai-usage.md) | Evidence for each report's GenAI acknowledgement |
+
+## Local setup
+
+Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. No accounts or keys are
+needed to run the scaffold: the defaults point at the local Docker database.
+
+```bash
+uv sync                         # Python 3.13 venv with api, solver and pytest
+npm install                     # root tooling, then web/ dependencies
+docker compose up -d db         # local Postgres on :5432
+(cd api && uv run alembic upgrade head)   # apply database migrations
+uv run uvicorn roomcraft_api.main:app --reload --port 8000
+npm run dev                     # web on http://localhost:5173, /api proxied to :8000
+```
+
+The page shows `API: ok` and `Database: ok` when everything is wired. `docker compose down -v`
+resets the database.
+
+| Command | Purpose |
+| --- | --- |
+| `uv run pytest` | Python tests (api, solver) |
+| `uv run ruff check` / `uv run ruff format` | Lint / format Python (config in `pyproject.toml`) |
+| `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
+| `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
+| `npm test` | Frontend tests (Vitest + Testing Library, jsdom) |
+| `uv run python -m roomcraft_api.check_llm` | Confirms the Gemini key and configured model IDs |
+
+| Folder | Contents |
+| --- | --- |
+| `api/` | FastAPI app (`roomcraft_api`); settings in `config.py`, all read from env |
+| `solver/` | CP-SAT placement package (`roomcraft_solver`), imported by the API in-process |
+| `web/` | React + TypeScript (Vite) frontend, styled with Tailwind CSS v4 |
+| `schema/` | Shared room/plan schema v1: Pydantic models, generated JSON Schema and TypeScript ([README](schema/README.md)) |
+| `catalog/`, `eval/` | Placeholders; see each README |
+
+**Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
+`.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI
+Studio); model IDs, timeouts, retries and the spend cap are settings, not code. Never commit `.env`.
+
+**Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
+`snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its
+`DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (migrations) as environment variables.
 
 ## Team and sources
 

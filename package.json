@@ -1,0 +1,15 @@
+{
+  "name": "roomcraft",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "lint": "npm --prefix web run lint",
+    "postinstall": "npm --prefix web install",
+    "test": "npm --prefix web run test"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.7",
+    "@neon/env": "^2.1.10"
+  }
+}

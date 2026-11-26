@@ -1,0 +1,9 @@
+[project]
+name = "roomcraft-solver"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = ["ortools>=9.12"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
