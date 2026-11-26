@@ -110,10 +110,11 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 - Delivery fees are added per item in v1. When several items come from one retailer order this overstates the total, which errs on the side of staying within budget. Per-order delivery is decided with ROO-18 ("delivery aggregation").
 
 #### Verification must match its plan and inputs
+- A plan may reference each owned item only once.
 - A `passed` verification requires every plan item to be placed exactly once. A failed one may leave items unplaced (`UNPLACED_ITEM`).
 - `checked_at` must include a time zone.
 - `Verification.input_hash` is `compute_input_hash(plan, room)`: SHA-256 over the whole room plus the plan's room id/revision, catalogue snapshot, budget, items (incl. pins and product snapshots) and placements. Preferences are left out because they steer the solver but don't change whether a layout fits.
-- Before showing a plan, the API calls `is_verification_current(plan, room)` and checks `verification.passed`. Any change to those inputs makes the old result outdated, without relying on every code path to clear `verification`.
+- Before showing a plan, the API calls `can_show_plan(plan, room)`: the plan matches the room (`check_plan_against_room()`), the hash matches and the check passed. One function, so a caller can't skip part of the gate. Any change to those inputs makes the old result outdated, without relying on every code path to clear `verification`.
 - The LLM-only baseline outputs the same plan format, so the same checker measures it (K1).
 
 #### What the schema does not check

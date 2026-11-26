@@ -11,7 +11,7 @@ roomcraft_schema/   Pydantic models (edit these)
   common.py         units, IDs, rotation, Placement, footprint()
   room.py           Room, openings, obstacles, sloped zones, owned items
   plan.py           Plan, selection, preferences, placements, verification,
-                    check_plan_against_room(), compute_input_hash(), is_verification_current()
+                    check_plan_against_room(), compute_input_hash(), can_show_plan()
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
 examples/           a valid room, a verified plan and a rejected plan
@@ -40,9 +40,11 @@ has every item placed, and `total_cents` equals price plus delivery of the items
 `check_plan_against_room()` checks that a plan matches its room (revision, owned
 items kept or replaced, fixed items not moved).
 
-**Before showing a plan**, call `is_verification_current(plan, room)` and check
-`plan.verification.passed`. The verification's `input_hash` covers the room and
-everything in the plan except preferences, so any later change makes it outdated.
+**Before showing a plan**, call `can_show_plan(plan, room)`. It is true only if
+the plan matches the room (`check_plan_against_room()`), the verification's
+`input_hash` matches the current inputs and the check passed. The hash covers the
+room and everything in the plan except preferences, so any later change makes the
+verification outdated.
 
 **Whether furniture fits is not checked here.** That is the solver and the
 independent checker (ROO-19).

@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from roomcraft_schema import (
     Plan,
     Room,
+    can_show_plan,
     check_plan_against_room,
     compute_input_hash,
     footprint,
@@ -418,6 +419,37 @@ def test_input_hash_ignores_omitted_defaults(room_data: dict, plan_data: dict) -
     assert compute_input_hash(Plan.model_validate(plan_data), room) == compute_input_hash(
         explicit, room
     )
+
+
+def test_inconsistent_plan_is_not_current_even_with_matching_hash(
+    room_data: dict, plan_data: dict
+) -> None:
+    # The verification was computed for this exact (plan, room) pair, but the plan
+    # was made for an older room revision. A matching hash must not hide that.
+    room_data["revision"] = 4
+    room = Room.model_validate(room_data)
+    plan = Plan.model_validate(plan_data)
+    plan.verification.input_hash = compute_input_hash(plan, room)
+    assert check_plan_against_room(plan, room)
+    assert not is_verification_current(plan, room)
+    assert not can_show_plan(plan, room)
+
+
+@pytest.mark.parametrize(
+    ("name", "shown"), [("plan.example.json", True), ("plan.rejected.example.json", False)]
+)
+def test_can_show_plan_only_when_current_and_passed(
+    room_data: dict, name: str, shown: bool
+) -> None:
+    assert can_show_plan(Plan.model_validate(load(name)), Room.model_validate(room_data)) is shown
+
+
+def test_rejects_owned_item_referenced_twice(plan_data: dict) -> None:
+    plan_data["items"].append({"id": "it_bed_2", "source": "owned", "owned_item_id": "own_bed"})
+    with pytest.raises(
+        ValidationError, match=r"owned items referenced more than once: \['own_bed'\]"
+    ):
+        Plan.model_validate(plan_data)
 
 
 # --- contents must lie inside the outline, not just its bounding box -----------

@@ -185,6 +185,11 @@ class Plan(StrictModel):
             raise ValueError(f"duplicate plan item ids: {dupes}")
         known = set(ids)
 
+        owned_refs = [i.owned_item_id for i in self.items if isinstance(i, OwnedRef)]
+        twice_owned = sorted({o for o in owned_refs if owned_refs.count(o) > 1})
+        if twice_owned:
+            raise ValueError(f"owned items referenced more than once: {twice_owned}")
+
         placed = [p.item for p in self.placements]
         for item in placed:
             if item not in known:
@@ -305,10 +310,16 @@ def compute_input_hash(plan: Plan, room: Room) -> str:
 
 
 def is_verification_current(plan: Plan, room: Room) -> bool:
-    """True if the plan has a verification and it was computed for exactly these inputs.
-
-    Show a plan only if this is true *and* ``plan.verification.passed``.
+    """True if the plan matches this room and its verification was computed for exactly
+    these inputs. Says nothing about whether the check passed; see ``can_show_plan()``.
     """
-    return plan.verification is not None and plan.verification.input_hash == compute_input_hash(
-        plan, room
+    return (
+        plan.verification is not None
+        and not check_plan_against_room(plan, room)
+        and plan.verification.input_hash == compute_input_hash(plan, room)
     )
+
+
+def can_show_plan(plan: Plan, room: Room) -> bool:
+    """The display gate: the verification is current for this room and it passed."""
+    return is_verification_current(plan, room) and plan.verification.passed
