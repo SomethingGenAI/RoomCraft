@@ -1,0 +1,82 @@
+# Vercel preview deployments on demand: a team member comments `/preview` on a pull request.
+# Automatic previews are switched off in Vercel; production still deploys from pushes to main.
+#
+# Needs repository secret VERCEL_TOKEN and repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID
+# (Settings -> Secrets and variables -> Actions). Vercel builds the code remotely, so the token
+# is never exposed to the repository's own build scripts in this job.
+name: Vercel preview on comment
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: vercel-preview-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Only on PRs, only for `/preview`, and only from people with write access to the repository.
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/preview') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Look up the pull request head
+        id: pr
+        run: |
+          gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --json headRefOid,isCrossRepository \
+            --jq '"sha=\(.headRefOid)\nfork=\(.isCrossRepository)"' >> "$GITHUB_OUTPUT"
+
+      # The job holds the Vercel token, so never deploy code from forks.
+      - name: Refuse pull requests from forks
+        if: steps.pr.outputs.fork == 'true'
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --body "Preview not deployed: pull requests from forks are not deployed automatically."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy preview to Vercel
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        run: |
+          url=$(npx --yes vercel@66.6.0 deploy --yes --token "$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment the preview URL
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --body "Vercel preview for ${SHA:0:7}: $URL"
+
+      - name: Report a failed deployment
+        if: failure() && steps.pr.outputs.fork != 'true'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --body "Vercel preview failed, see $RUN_URL"
