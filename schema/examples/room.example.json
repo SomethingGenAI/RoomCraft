@@ -20,6 +20,9 @@
   "sloped_zones": [
     {"id": "slope_1", "wall": 0, "low_height_cm": 110, "full_height_at_cm": 140}
   ],
+  "keep_free_zones": [
+    {"id": "free_yoga", "label": "yoga mat", "x_cm": 130, "y_cm": 60, "w_cm": 180, "d_cm": 60}
+  ],
   "owned_items": [
     {
       "id": "own_bed",

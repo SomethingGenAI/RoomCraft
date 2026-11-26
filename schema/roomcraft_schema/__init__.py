@@ -15,13 +15,22 @@ from .plan import (
     compute_input_hash,
     is_verification_current,
 )
-from .room import DoorOpening, Obstacle, OwnedItem, Room, SlopedZone, WindowOpening
+from .room import (
+    DoorOpening,
+    KeepFreeZone,
+    Obstacle,
+    OwnedItem,
+    Room,
+    SlopedZone,
+    WindowOpening,
+)
 
 __all__ = [
     "SCHEMA_VERSION",
     "CatalogueItem",
     "DoorOpening",
     "ItemPlacement",
+    "KeepFreeZone",
     "Obstacle",
     "OwnedItem",
     "OwnedRef",

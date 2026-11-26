@@ -23,7 +23,8 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 Awaiting review; move to Accepted when approved.
 
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
-- Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected.
+- Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
+- Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
 
 ## Settle with implementation
 
@@ -37,6 +38,7 @@ Awaiting review; move to Accepted when approved.
 | Wish/intake schema — B with a reviewer from A | ROO-16 review item 6: a `Wish` model (budget, must-have categories, style text and presets). Code copies the budget into the plan and checks that the selection covers the wished must-haves, so the LLM no longer decides alone what is a must-have. Also the structured output for the wish-extraction accuracy target. |
 | Revision tracking (K2) — A+B | ROO-16 review item 7: whether `parent_plan_id`, `revision_round` and `resolved_by` (rule/agent) live in the plan schema or only in the request log table. |
 | Chat edits (K3) — B with A | ROO-16 review item 8: whether swap/pin/add/remove are `propose_selection` diffs with `pinned`, or a structured `EditOp` model. A new agent tool needs a team decision. |
+| Scope: 3D view and photo editing — team, before the midterm | Subgroup B's meeting planned a 3D view and a photo/2D/3D toggle (ROO-57, ROO-58) and moving furniture in photos (ROO-50, ROO-88, ROO-89). The proposal and AGENTS list 3D/AR as out of scope this semester; the inspiration photo and drag and drop are in. Needs a team decision before those tickets start; the schema has no 3D or photo fields. |
 | Evaluation — A+B | Disjoint dev/test paths, freeze manifest, commands, independent checker and isolated baseline; how K4 presents valid layouts while preserving raw baseline failures. |
 
 Close rows with the chosen implementation and real commands. These choices do not block unrelated
@@ -94,6 +96,11 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 #### Sloped ceilings
 - Stored as a real slope along one whole wall: height at the wall (`low_height_cm`) and the distance at which the ceiling reaches full height (`full_height_at_cm`). The solver turns this into a no-go area per item height.
 - *Why:* this is what users can measure, and it's exact rather than an approximation in steps.
+
+#### Keep-free zones
+- `Room.keep_free_zones`: rectangles the user draws (`id`, optional `label`, `x_cm`, `y_cm`, `w_cm`, `d_cm`), inside the outline. No furniture footprint may overlap one (violation `KEEP_FREE_BLOCKED`); door and drawer clearances and the walkway may pass through it.
+- Separate from `obstacles`: an obstacle is a physical thing with a height that takes up space, a keep-free zone is the user's wish that space stays empty. Using `obstacles` with kind `other` would blur that and make zones invisible to the explanation text.
+- Proposed with the rest of the schema; the solver (ROO-19/ROO-51) enforces it as a hard constraint.
 
 #### Owned furniture
 - The editor (room schema) owns size and position. `mode`: `fixed` (needs a placement, must not move), `place_anywhere` (solver places it), `replace` (not in the plan).

@@ -112,6 +112,38 @@ export interface ItemPlacement {
   rotation: 0 | 90 | 180 | 270;
 }
 /**
+ * Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
+ *
+ * Not a physical object (unlike an obstacle): no furniture footprint may overlap it, but door
+ * and drawer clearances and the walkway may pass through it.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "KeepFreeZone".
+ */
+export interface KeepFreeZone {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  label?: string | null;
+  /**
+   * Length in whole centimetres.
+   */
+  x_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  y_cm: number;
+  /**
+   * Extent along x.
+   */
+  w_cm: number;
+  /**
+   * Extent along y.
+   */
+  d_cm: number;
+}
+/**
  * Axis-aligned fixed obstacle, e.g. a radiator or a pillar.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -295,6 +327,7 @@ export interface Violation {
     | "OUT_OF_ROOM"
     | "ITEM_OVERLAP"
     | "OBSTACLE_OVERLAP"
+    | "KEEP_FREE_BLOCKED"
     | "DOOR_SWING_BLOCKED"
     | "CLEARANCE_BLOCKED"
     | "WINDOW_BLOCKED"
@@ -359,6 +392,10 @@ export interface Room {
   openings?: (DoorOpening | WindowOpening)[];
   obstacles?: Obstacle[];
   sloped_zones?: SlopedZone[];
+  /**
+   * User-drawn areas where no furniture may stand.
+   */
+  keep_free_zones?: KeepFreeZone[];
   owned_items?: OwnedItem[];
 }
 /**

@@ -452,6 +452,39 @@ def test_rejects_owned_item_referenced_twice(plan_data: dict) -> None:
         Plan.model_validate(plan_data)
 
 
+# --- keep-free zones -----------------------------------------------------------
+
+
+def test_rejects_keep_free_zone_in_missing_corner_of_l_shaped_room(room_data: dict) -> None:
+    room_data = make_l_shaped(room_data)
+    room_data["keep_free_zones"] = [
+        {"id": "free_1", "x_cm": 260, "y_cm": 210, "w_cm": 60, "d_cm": 60}
+    ]
+    with pytest.raises(ValidationError, match="keep-free zone 'free_1' lies outside the room"):
+        Room.model_validate(room_data)
+
+
+def test_keep_free_zone_ids_must_be_unique_in_room(room_data: dict) -> None:
+    room_data["keep_free_zones"][0]["id"] = "rad_1"
+    with pytest.raises(ValidationError, match="duplicate ids"):
+        Room.model_validate(room_data)
+
+
+def test_keep_free_zone_has_no_height(room_data: dict) -> None:
+    room_data["keep_free_zones"][0]["height_cm"] = 100
+    with pytest.raises(ValidationError, match="height_cm"):
+        Room.model_validate(room_data)
+
+
+def test_violation_may_target_keep_free_zone(room_data: dict) -> None:
+    room = Room.model_validate(room_data)
+    plan_data = load("plan.rejected.example.json")
+    plan_data["verification"]["violations"] = [
+        {"code": "KEEP_FREE_BLOCKED", "items": ["it_wardrobe"], "target": "free_yoga"}
+    ]
+    assert check_plan_against_room(Plan.model_validate(plan_data), room) == []
+
+
 # --- contents must lie inside the outline, not just its bounding box -----------
 
 

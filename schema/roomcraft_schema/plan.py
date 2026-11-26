@@ -104,6 +104,7 @@ ViolationCode = Literal[
     "OUT_OF_ROOM",
     "ITEM_OVERLAP",
     "OBSTACLE_OVERLAP",
+    "KEEP_FREE_BLOCKED",
     "DOOR_SWING_BLOCKED",
     "CLEARANCE_BLOCKED",
     "WINDOW_BLOCKED",
@@ -276,7 +277,8 @@ def check_plan_against_room(plan: Plan, room: Room) -> list[str]:
                 f"preference target '{pref.target}' is not an item, opening or obstacle"
             )
     for v in plan.verification.violations if plan.verification else []:
-        if v.target is not None and v.target not in targets | {z.id for z in room.sloped_zones}:
+        zones = {z.id for z in room.sloped_zones} | {z.id for z in room.keep_free_zones}
+        if v.target is not None and v.target not in targets | zones:
             problems.append(f"violation target '{v.target}' does not exist")
     return problems
 

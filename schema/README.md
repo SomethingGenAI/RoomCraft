@@ -9,7 +9,7 @@ agent loop, the independent checker and the LLM-only baseline.
 ```
 roomcraft_schema/   Pydantic models (edit these)
   common.py         units, IDs, rotation, Placement, footprint()
-  room.py           Room, openings, obstacles, sloped zones, owned items
+  room.py           Room, openings, obstacles, sloped zones, keep-free zones, owned items
   plan.py           Plan, selection, preferences, placements, verification,
                     check_plan_against_room(), compute_input_hash(), can_show_plan()
 json/               generated JSON Schema (room, plan, bundle)

@@ -38,7 +38,7 @@
   "verification": {
     "passed": true,
     "checker_version": "0.1.0",
-    "input_hash": "sha256:9aab460ce7d86b240a9047cd9c6cd1a08cc1c5faca613f06175a0cb5bc0f7b9a",
+    "input_hash": "sha256:feb9904471621fef313a8f5f7fbb6c822e8af6a73a00cc194689cc3e09c8f7be",
     "checked_at": "2026-11-25T18:00:00Z",
     "total_cents": 15898,
     "violations": []

@@ -74,6 +74,21 @@ class Obstacle(StrictModel):
     height_cm: PositiveCm
 
 
+class KeepFreeZone(StrictModel):
+    """Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
+
+    Not a physical object (unlike an obstacle): no furniture footprint may overlap it, but door
+    and drawer clearances and the walkway may pass through it.
+    """  # noqa: E501 (docstring is the JSON Schema description)
+
+    id: Id
+    label: str | None = Field(default=None, max_length=80)
+    x_cm: Cm
+    y_cm: Cm
+    w_cm: PositiveCm = Field(description="Extent along x.")
+    d_cm: PositiveCm = Field(description="Extent along y.")
+
+
 class SlopedZone(StrictModel):
     """Sloped ceiling along one whole wall, rising linearly into the room."""
 
@@ -137,6 +152,9 @@ class Room(StrictModel):
     openings: list[Opening] = Field(default_factory=list)
     obstacles: list[Obstacle] = Field(default_factory=list)
     sloped_zones: list[SlopedZone] = Field(default_factory=list)
+    keep_free_zones: list[KeepFreeZone] = Field(
+        default_factory=list, description="User-drawn areas where no furniture may stand."
+    )
     owned_items: list[OwnedItem] = Field(default_factory=list)
 
     # -- geometry helpers (also used by the validators) --
@@ -184,6 +202,7 @@ class Room(StrictModel):
             *(o.id for o in self.openings),
             *(o.id for o in self.obstacles),
             *(z.id for z in self.sloped_zones),
+            *(z.id for z in self.keep_free_zones),
             *(i.id for i in self.owned_items),
         ]
 
@@ -277,6 +296,10 @@ class Room(StrictModel):
                 raise ValueError(f"obstacle '{ob.id}' lies outside the room")
             if ob.height_cm > self.ceiling_height_cm:
                 raise ValueError(f"obstacle '{ob.id}' is taller than the ceiling")
+
+        for z in self.keep_free_zones:
+            if not self.contains_rect(z.x_cm, z.y_cm, z.w_cm, z.d_cm):
+                raise ValueError(f"keep-free zone '{z.id}' lies outside the room")
 
         for item in self.owned_items:
             if item.height_cm > self.ceiling_height_cm:

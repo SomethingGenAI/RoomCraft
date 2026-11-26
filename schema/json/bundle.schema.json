@@ -144,6 +144,58 @@
       "title": "ItemPlacement",
       "type": "object"
     },
+    "KeepFreeZone": {
+      "additionalProperties": false,
+      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances and the walkway may pass through it.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "w_cm": {
+          "description": "Extent along x.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Extent along y.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "x_cm",
+        "y_cm",
+        "w_cm",
+        "d_cm"
+      ],
+      "title": "KeepFreeZone",
+      "type": "object"
+    },
     "Obstacle": {
       "additionalProperties": false,
       "description": "Axis-aligned fixed obstacle, e.g. a radiator or a pillar.",
@@ -618,6 +670,13 @@
           },
           "type": "array"
         },
+        "keep_free_zones": {
+          "description": "User-drawn areas where no furniture may stand.",
+          "items": {
+            "$ref": "#/$defs/KeepFreeZone"
+          },
+          "type": "array"
+        },
         "owned_items": {
           "items": {
             "$ref": "#/$defs/OwnedItem"
@@ -718,6 +777,7 @@
             "OUT_OF_ROOM",
             "ITEM_OVERLAP",
             "OBSTACLE_OVERLAP",
+            "KEEP_FREE_BLOCKED",
             "DOOR_SWING_BLOCKED",
             "CLEARANCE_BLOCKED",
             "WINDOW_BLOCKED",

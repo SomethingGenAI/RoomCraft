@@ -261,6 +261,7 @@
             "OUT_OF_ROOM",
             "ITEM_OVERLAP",
             "OBSTACLE_OVERLAP",
+            "KEEP_FREE_BLOCKED",
             "DOOR_SWING_BLOCKED",
             "CLEARANCE_BLOCKED",
             "WINDOW_BLOCKED",
