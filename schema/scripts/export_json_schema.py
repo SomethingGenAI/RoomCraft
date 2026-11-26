@@ -1,7 +1,7 @@
 """Write JSON Schema files from the Pydantic models.
 
-    python scripts/export_json_schema.py          # write schema/json/*.json
-    python scripts/export_json_schema.py --check  # fail if the files are out of date
+python scripts/export_json_schema.py          # write schema/json/*.json
+python scripts/export_json_schema.py --check  # fail if the files are out of date
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from roomcraft_schema import Plan, Room  # noqa: E402
 OUT = ROOT / "json"
 
 
-def _strip_field_titles(node, keep: bool = True):
+def _strip_field_titles(node: object, keep: bool = True):
     """Drop Pydantic's auto-generated per-field titles; keep titles of models ($defs and root).
 
     Otherwise TypeScript generators turn every field into its own type alias (WCm1, Id5, ...).
@@ -44,13 +44,23 @@ def render() -> dict[str, str]:
     files: dict[str, str] = {}
     for model, name in ((Room, "room"), (Plan, "plan")):
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))
-        schema = {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"roomcraft/{name}.schema.json", **schema}
+        schema = {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": f"roomcraft/{name}.schema.json",
+            **schema,
+        }
         files[f"{name}.schema.json"] = json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
 
-    # One bundle with both models, used to generate a single TypeScript file without duplicate types.
-    _, bundle = models_json_schema([(Room, "validation"), (Plan, "validation")], title="RoomCraftSchema")
+    # One bundle with both models, so the single TypeScript file has no duplicate types.
+    _, bundle = models_json_schema(
+        [(Room, "validation"), (Plan, "validation")], title="RoomCraftSchema"
+    )
     bundle = _strip_field_titles(bundle)
-    bundle = {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "roomcraft/bundle.schema.json", **bundle}
+    bundle = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "roomcraft/bundle.schema.json",
+        **bundle,
+    }
     files["bundle.schema.json"] = json.dumps(bundle, indent=2, ensure_ascii=False) + "\n"
     return files
 
@@ -67,7 +77,10 @@ def main() -> int:
         else:
             path.write_text(text)
     if stale:
-        print(f"Out of date: {', '.join(stale)}. Run: python scripts/export_json_schema.py", file=sys.stderr)
+        print(
+            f"Out of date: {', '.join(stale)}. Run: python scripts/export_json_schema.py",
+            file=sys.stderr,
+        )
         return 1
     return 0
 

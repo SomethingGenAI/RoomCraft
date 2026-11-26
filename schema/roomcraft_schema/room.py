@@ -7,19 +7,34 @@ is the job of the solver and the independent checker (ROO-19).
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, Union
+from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
-from .common import Cm, Id, Placement, Point, PositiveCm, SchemaVersion, StrictInt, StrictModel, footprint
+from .common import (
+    Cm,
+    Id,
+    Placement,
+    Point,
+    PositiveCm,
+    SchemaVersion,
+    StrictInt,
+    StrictModel,
+    footprint,
+)
 
 # --- Openings ------------------------------------------------------------------
 
 
 class _OpeningBase(StrictModel):
     id: Id
-    wall: Annotated[StrictInt, Field(ge=0, description="Index of the wall: wall i runs from outline[i] to outline[i+1].")]
-    offset_cm: Cm = Field(description="Distance from the wall's start corner to the near edge of the opening.")
+    wall: Annotated[
+        StrictInt,
+        Field(ge=0, description="Index of the wall: wall i runs from outline[i] to outline[i+1]."),
+    ]
+    offset_cm: Cm = Field(
+        description="Distance from the wall's start corner to the near edge of the opening."
+    )
     width_cm: PositiveCm
 
 
@@ -29,7 +44,10 @@ class DoorOpening(_OpeningBase):
         description="Which end of the opening the hinge is on, seen along the wall's direction."
     )
     swing: Literal["inward", "outward"] = Field(
-        description="Inward doors block a width x width square inside the room; outward doors block nothing."
+        description=(
+            "Inward doors block a width x width square inside the room; "
+            "outward doors block nothing."
+        )
     )
 
 
@@ -38,7 +56,7 @@ class WindowOpening(_OpeningBase):
     sill_height_cm: Cm
 
 
-Opening = Annotated[Union[DoorOpening, WindowOpening], Field(discriminator="kind")]
+Opening = Annotated[DoorOpening | WindowOpening, Field(discriminator="kind")]
 
 # --- Other room content --------------------------------------------------------
 
@@ -61,14 +79,16 @@ class SlopedZone(StrictModel):
 
     id: Id
     wall: Annotated[StrictInt, Field(ge=0)]
-    low_height_cm: PositiveCm = Field(description="Ceiling height directly at the wall (knee wall).")
+    low_height_cm: PositiveCm = Field(
+        description="Ceiling height directly at the wall (knee wall)."
+    )
     full_height_at_cm: PositiveCm = Field(
         description="Distance from the wall at which the ceiling reaches ceiling_height_cm."
     )
 
 
 class OwnedItem(StrictModel):
-    """Furniture the user already owns. The editor is the source of truth for its size and position."""
+    """Furniture the user already owns. The editor is the source of truth for its size and position."""  # noqa: E501 (docstring is the JSON Schema description)
 
     id: Id
     label: str = Field(min_length=1, max_length=80)
@@ -79,12 +99,14 @@ class OwnedItem(StrictModel):
         default=0, description="Free space needed in front, e.g. for wardrobe doors or drawers."
     )
     mode: Literal["fixed", "place_anywhere", "replace"] = Field(
-        description="fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan."
+        description=(
+            "fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan."
+        )
     )
     placement: Placement | None = Field(default=None, description="Required when mode is 'fixed'.")
 
     @model_validator(mode="after")
-    def _placement_matches_mode(self) -> "OwnedItem":
+    def _placement_matches_mode(self) -> OwnedItem:
         if self.mode == "fixed" and self.placement is None:
             raise ValueError(f"owned item '{self.id}': mode 'fixed' needs a placement")
         return self
@@ -96,7 +118,13 @@ class OwnedItem(StrictModel):
 class Room(StrictModel):
     schema_version: SchemaVersion
     id: Id
-    revision: Annotated[StrictInt, Field(ge=1, description="Incremented on every edit; plans store the revision they were made for.")]
+    revision: Annotated[
+        StrictInt,
+        Field(
+            ge=1,
+            description="Incremented on every edit; plans store the revision they were made for.",
+        ),
+    ]
     name: str | None = Field(default=None, max_length=120)
     ceiling_height_cm: PositiveCm
     outline: list[Point] = Field(
@@ -135,7 +163,7 @@ class Room(StrictModel):
     # -- validators --
 
     @model_validator(mode="after")
-    def _check_outline(self) -> "Room":
+    def _check_outline(self) -> Room:
         pts = self.outline
         n = len(pts)
         walls = self.walls()
@@ -148,13 +176,19 @@ class Room(StrictModel):
 
         for i in range(n):
             if _is_horizontal(walls[i]) == _is_horizontal(walls[(i + 1) % n]):
-                raise ValueError(f"corner {(i + 1) % n} is not a corner (walls {i} and {(i + 1) % n} are parallel)")
+                raise ValueError(
+                    f"corner {(i + 1) % n} is not a corner "
+                    f"(walls {i} and {(i + 1) % n} are parallel)"
+                )
 
         if min(p.x_cm for p in pts) != 0 or min(p.y_cm for p in pts) != 0:
             raise ValueError("outline must be shifted so its bounding box starts at (0, 0)")
 
         # Shoelace sum is positive for clockwise order in y-down screen coordinates.
-        area2 = sum(pts[i].x_cm * pts[(i + 1) % n].y_cm - pts[(i + 1) % n].x_cm * pts[i].y_cm for i in range(n))
+        area2 = sum(
+            pts[i].x_cm * pts[(i + 1) % n].y_cm - pts[(i + 1) % n].x_cm * pts[i].y_cm
+            for i in range(n)
+        )
         if area2 <= 0:
             raise ValueError("outline corners must be in clockwise order on screen")
 
@@ -167,7 +201,7 @@ class Room(StrictModel):
         return self
 
     @model_validator(mode="after")
-    def _check_ids_unique(self) -> "Room":
+    def _check_ids_unique(self) -> Room:
         ids = self.all_ids()
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         if dupes:
@@ -175,29 +209,32 @@ class Room(StrictModel):
         return self
 
     @model_validator(mode="after")
-    def _check_openings(self) -> "Room":
+    def _check_openings(self) -> Room:
         n = len(self.outline)
         by_wall: dict[int, list[tuple[int, int, str]]] = {}
         for o in self.openings:
             if o.wall >= n:
-                raise ValueError(f"opening '{o.id}': wall {o.wall} does not exist (room has {n} walls)")
+                raise ValueError(
+                    f"opening '{o.id}': wall {o.wall} does not exist (room has {n} walls)"
+                )
             length = self.wall_length_cm(o.wall)
             if o.offset_cm + o.width_cm > length:
                 raise ValueError(
-                    f"opening '{o.id}' ends at {o.offset_cm + o.width_cm} cm but wall {o.wall} is {length} cm long"
+                    f"opening '{o.id}' ends at {o.offset_cm + o.width_cm} cm "
+                    f"but wall {o.wall} is {length} cm long"
                 )
             if isinstance(o, WindowOpening) and o.sill_height_cm >= self.ceiling_height_cm:
                 raise ValueError(f"window '{o.id}': sill height is not below the ceiling")
             by_wall.setdefault(o.wall, []).append((o.offset_cm, o.offset_cm + o.width_cm, o.id))
         for wall, spans in by_wall.items():
             spans.sort()
-            for (_, end_a, id_a), (start_b, _, id_b) in zip(spans, spans[1:]):
+            for (_, end_a, id_a), (start_b, _, id_b) in zip(spans, spans[1:], strict=False):
                 if start_b < end_a:
                     raise ValueError(f"openings '{id_a}' and '{id_b}' overlap on wall {wall}")
         return self
 
     @model_validator(mode="after")
-    def _check_contents(self) -> "Room":
+    def _check_contents(self) -> Room:
         n = len(self.outline)
         max_x, max_y = self.bounding_box()
 
@@ -205,7 +242,9 @@ class Room(StrictModel):
             if z.wall >= n:
                 raise ValueError(f"sloped zone '{z.id}': wall {z.wall} does not exist")
             if z.low_height_cm >= self.ceiling_height_cm:
-                raise ValueError(f"sloped zone '{z.id}': low height must be below the ceiling height")
+                raise ValueError(
+                    f"sloped zone '{z.id}': low height must be below the ceiling height"
+                )
 
         for ob in self.obstacles:
             if ob.x_cm + ob.w_cm > max_x or ob.y_cm + ob.d_cm > max_y:
@@ -228,7 +267,7 @@ def _is_horizontal(wall: tuple[Point, Point]) -> bool:
 
 
 def _segments_touch(a: tuple[Point, Point], b: tuple[Point, Point]) -> bool:
-    """For axis-aligned segments, they share a point iff their bounding boxes overlap (inclusive)."""
+    """Axis-aligned segments share a point iff their bounding boxes overlap (inclusive)."""
     ax0, ax1 = sorted((a[0].x_cm, a[1].x_cm))
     ay0, ay1 = sorted((a[0].y_cm, a[1].y_cm))
     bx0, bx1 = sorted((b[0].x_cm, b[1].x_cm))

@@ -28,7 +28,9 @@ Id = Annotated[
     str,
     Field(
         pattern=r"^[a-z][a-z0-9_-]{0,63}$",
-        description="Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        description=(
+            "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+        ),
     ),
 ]
 

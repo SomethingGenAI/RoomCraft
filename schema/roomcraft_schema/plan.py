@@ -7,7 +7,7 @@ and the LLM-only baseline, so one checker can measure all of them (K1).
 from __future__ import annotations
 
 import datetime as dt
-from typing import Annotated, Literal, Union
+from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
@@ -33,7 +33,13 @@ class CatalogueItem(StrictModel):
     product_id: Id
     snapshot: ProductSnapshot
     role: Literal["must_have", "optional"]
-    priority: Annotated[StrictInt, Field(ge=1, description="1 = most important. The revision rule drops the highest number first.")]
+    priority: Annotated[
+        StrictInt,
+        Field(
+            ge=1,
+            description="1 = most important. The revision rule drops the highest number first.",
+        ),
+    ]
     pinned: bool = False
 
 
@@ -45,7 +51,7 @@ class OwnedRef(StrictModel):
     owned_item_id: Id
 
 
-PlanItem = Annotated[Union[CatalogueItem, OwnedRef], Field(discriminator="source")]
+PlanItem = Annotated[CatalogueItem | OwnedRef, Field(discriminator="source")]
 
 # --- Layout preferences (soft constraints set by the agent) --------------------
 
@@ -55,12 +61,15 @@ class Preference(StrictModel):
     item: Id = Field(description="Plan item the preference is about.")
     target: Id | None = Field(
         default=None,
-        description="Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.",
+        description=(
+            "Plan item, opening or obstacle id. "
+            "Required for near/far_from/facing; empty for against_wall."
+        ),
     )
     weight: Annotated[StrictInt, Field(ge=1, le=5)]
 
     @model_validator(mode="after")
-    def _target_matches_type(self) -> "Preference":
+    def _target_matches_type(self) -> Preference:
         if self.type == "against_wall" and self.target is not None:
             raise ValueError("against_wall takes no target")
         if self.type != "against_wall" and self.target is None:
@@ -100,9 +109,15 @@ class Violation(StrictModel):
 
     code: ViolationCode
     items: list[Id] = Field(default_factory=list)
-    target: Id | None = Field(default=None, description="Opening, obstacle or item the violation is against.")
-    amount_cm: Cm | None = Field(default=None, description="E.g. how far a wardrobe reaches into a door swing.")
-    amount_cents: Cents | None = Field(default=None, description="E.g. how far the plan is over budget.")
+    target: Id | None = Field(
+        default=None, description="Opening, obstacle or item the violation is against."
+    )
+    amount_cm: Cm | None = Field(
+        default=None, description="E.g. how far a wardrobe reaches into a door swing."
+    )
+    amount_cents: Cents | None = Field(
+        default=None, description="E.g. how far the plan is over budget."
+    )
 
 
 class Verification(StrictModel):
@@ -113,7 +128,7 @@ class Verification(StrictModel):
     violations: list[Violation] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _passed_iff_no_violations(self) -> "Verification":
+    def _passed_iff_no_violations(self) -> Verification:
         if self.passed == bool(self.violations):
             raise ValueError("passed must be true exactly when there are no violations")
         return self
@@ -127,15 +142,20 @@ class Plan(StrictModel):
     id: Id
     room_id: Id
     room_revision: Annotated[StrictInt, Field(ge=1)]
-    catalogue_snapshot: str = Field(min_length=1, description="Identifies the catalogue version used (format: see docs/decisions.md).")
+    catalogue_snapshot: str = Field(
+        min_length=1,
+        description="Identifies the catalogue version used (format: see docs/decisions.md).",
+    )
     budget_cents: Cents
     items: list[PlanItem]
     preferences: list[Preference] = Field(default_factory=list)
     placements: list[ItemPlacement] = Field(default_factory=list)
-    verification: Verification | None = Field(default=None, description="Empty until the plan has been checked.")
+    verification: Verification | None = Field(
+        default=None, description="Empty until the plan has been checked."
+    )
 
     @model_validator(mode="after")
-    def _check_references(self) -> "Plan":
+    def _check_references(self) -> Plan:
         ids = [i.id for i in self.items]
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         if dupes:
@@ -170,7 +190,9 @@ def check_plan_against_room(plan: Plan, room: Room) -> list[str]:
     if plan.room_id != room.id:
         problems.append(f"plan is for room '{plan.room_id}', not '{room.id}'")
     if plan.room_revision != room.revision:
-        problems.append(f"plan was made for room revision {plan.room_revision}, room is at {room.revision}")
+        problems.append(
+            f"plan was made for room revision {plan.room_revision}, room is at {room.revision}"
+        )
 
     owned = {o.id: o for o in room.owned_items}
     referenced = {i.owned_item_id: i.id for i in plan.items if isinstance(i, OwnedRef)}
@@ -189,13 +211,21 @@ def check_plan_against_room(plan: Plan, room: Room) -> list[str]:
         if o is None or o.mode != "fixed" or o.placement is None:
             continue
         p = placements.get(item_id)
-        if p is not None and (p.x_cm, p.y_cm, p.rotation) != (o.placement.x_cm, o.placement.y_cm, o.placement.rotation):
+        if p is not None and (p.x_cm, p.y_cm, p.rotation) != (
+            o.placement.x_cm,
+            o.placement.y_cm,
+            o.placement.rotation,
+        ):
             problems.append(f"fixed owned item '{owned_id}' was moved")
 
-    targets = {i.id for i in plan.items} | {o.id for o in room.openings} | {o.id for o in room.obstacles}
+    targets = (
+        {i.id for i in plan.items} | {o.id for o in room.openings} | {o.id for o in room.obstacles}
+    )
     for pref in plan.preferences:
         if pref.target is not None and pref.target not in targets:
-            problems.append(f"preference target '{pref.target}' is not an item, opening or obstacle")
+            problems.append(
+                f"preference target '{pref.target}' is not an item, opening or obstacle"
+            )
     for v in plan.verification.violations if plan.verification else []:
         if v.target is not None and v.target not in targets | {z.id for z in room.sloped_zones}:
             problems.append(f"violation target '{v.target}' does not exist")
