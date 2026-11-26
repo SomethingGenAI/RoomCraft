@@ -11,6 +11,8 @@ from .plan import (
     Verification,
     Violation,
     check_plan_against_room,
+    compute_input_hash,
+    is_verification_current,
 )
 from .room import DoorOpening, Obstacle, OwnedItem, Room, SlopedZone, WindowOpening
 
@@ -33,5 +35,7 @@ __all__ = [
     "Violation",
     "WindowOpening",
     "check_plan_against_room",
+    "compute_input_hash",
     "footprint",
+    "is_verification_current",
 ]

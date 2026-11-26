@@ -11,7 +11,7 @@
       "id": "it_wardrobe",
       "source": "catalogue",
       "product_id": "ikea-pax-100",
-      "snapshot": {"w_cm": 100, "d_cm": 58, "height_cm": 201, "price_cents": 19500, "price_checked_at": "2026-11-20"},
+      "snapshot": {"w_cm": 100, "d_cm": 58, "height_cm": 201, "front_clearance_cm": 60, "price_cents": 19500, "delivery_fee_cents": 4900, "price_checked_at": "2026-11-20"},
       "role": "must_have",
       "priority": 1
     }
@@ -23,8 +23,9 @@
   "verification": {
     "passed": false,
     "checker_version": "0.1.0",
+    "input_hash": "sha256:80672d09a5fe3f2b5cb0718a958b9b602d0038201a35a242b2957181d3e09361",
     "checked_at": "2026-11-25T17:58:00Z",
-    "total_cents": 19500,
+    "total_cents": 24400,
     "violations": [
       {"code": "DOOR_SWING_BLOCKED", "items": ["it_wardrobe"], "target": "door_1", "amount_cm": 12}
     ]

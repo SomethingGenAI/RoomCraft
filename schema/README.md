@@ -10,7 +10,8 @@ agent loop, the independent checker and the LLM-only baseline.
 roomcraft_schema/   Pydantic models (edit these)
   common.py         units, IDs, rotation, Placement, footprint()
   room.py           Room, openings, obstacles, sloped zones, owned items
-  plan.py           Plan, selection, preferences, placements, verification, check_plan_against_room()
+  plan.py           Plan, selection, preferences, placements, verification,
+                    check_plan_against_room(), compute_input_hash(), is_verification_current()
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
 examples/           a valid room, a verified plan and a rejected plan
@@ -33,9 +34,15 @@ tests/              structural rules; run on every PR
 ## What the schema checks and what it doesn't
 
 The models check structure: units, IDs and references, right-angle outline,
-openings fit on their wall, fixed owned items have a position, `passed` matches
-the violations. `check_plan_against_room()` checks that a plan matches its room
-(revision, owned items kept or replaced, fixed items not moved).
+openings fit on their wall, obstacles and fixed owned items lie inside the
+outline, unique item priorities, `passed` matches the violations, a passed plan
+has every item placed, and `total_cents` equals price plus delivery of the items.
+`check_plan_against_room()` checks that a plan matches its room (revision, owned
+items kept or replaced, fixed items not moved).
+
+**Before showing a plan**, call `is_verification_current(plan, room)` and check
+`plan.verification.passed`. The verification's `input_hash` covers the room and
+everything in the plan except preferences, so any later change makes it outdated.
 
 **Whether furniture fits is not checked here.** That is the solver and the
 independent checker (ROO-19).
@@ -43,12 +50,12 @@ independent checker (ROO-19).
 ## Commands
 
 ```bash
+uv sync                      # from the repo root; schema/ is a uv workspace member
 cd schema
-pip install -e ".[dev]"
-pytest -q
+uv run pytest -q
 
 # after changing a model:
-python scripts/export_json_schema.py
+uv run python scripts/export_json_schema.py
 npm ci && npm run gen:ts
 ```
 

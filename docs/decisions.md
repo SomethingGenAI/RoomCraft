@@ -11,7 +11,6 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 22 Nov 2026, team sync | Two subgroups with Luis/Ishani as architects; Linear tasks, Notion docs; feature PRs to main; prototypes in separate repos. |
 | 22 Nov 2026, source reconciliation | Proposal KPI targets prevail over the old template. SVG was a suggestion, not an approved replacement for canvas. |
 | 25 Nov 2026, Luis (PR #1 review) | Lecture/tutorial best practices are condensed in [course practices](course-practices.md) with page citations and read per task, not at startup. AGENTS adds prompt delimiters and adversarial dev cases for safety mitigations. Project skills get "use when" descriptions, sections and `evals/cases.md`; the AI log is condensed per milestone. The clean tutorial PDF replaces the annotated copy; tutors' emphasis on test data and a real user problem is recorded in course practices. |
-| 25 Nov 2026, Luis | Rotation is 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90°; door/drawer clearances and access sides depend on facing. See [Rotation and placement](#rotation-and-placement). |
 | 25 Nov 2026, Luis | Branch naming `ROO-<n>/<description>`, enforced in CI; see [Branch naming](#branch-naming-whole-repo). |
 | 25 Nov 2026, Luis (ROO-28) | Scaffold tooling: uv workspace (Python 3.13, one lockfile) with `api` and `solver` packages, the API importing the solver in-process; Vite for `web/`; psycopg 3 with a pool. Postgres via Docker Compose locally and Neon (project `snowy-tooth-66999814`, pooled URL for the app, unpooled for migrations) for the hosted demo. Gemini via an AI Studio API key; model IDs, timeouts, retries and spend cap in env settings. Migrations: Alembic with hand-written revisions (no ORM models), run over the unpooled URL; chosen over Prisma to keep schema work in Python. Python linting/formatting: Ruff. Type checker, CI and demo hosting remain open; Vercel is postponed and tracked in ROO-29. |
 | 25 Nov 2026, Luis | Frontend: Tailwind CSS v4 for styling (no theme or design direction yet) and Vitest with Testing Library for tests. Canvas library, routing, data fetching/state and API type generation are Subgroup B's decision (schema-related parts with A via ROO-16). |
@@ -22,6 +21,7 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 Awaiting review; move to Accepted when approved.
 
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
+- Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected.
 
 ## Settle with implementation
 
@@ -31,6 +31,10 @@ Awaiting review; move to Accepted when approved.
 | Catalogue/verification — A+B | Clearance assumptions, freshness/availability, delivery aggregation, embedding invalidation, geometry tolerances and failure statuses. Timeout must remain distinct from infeasibility. |
 | LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers are not approved replacements. |
 | Persistence/UAT — B and report owners | Consent/deletion lifecycle and participant-data handling; confirm UAT owner and official dates. |
+| Solver outcome — A, before the orchestrator | ROO-16 review item 5: how "no layout found" is represented. Today only `UNPLACED_ITEM` can express it. Proposal: `solver_status: solved \| infeasible \| timeout` next to the verification, and a structured hint for the agent on `infeasible` (e.g. the area/budget pre-check, or items that fail when solved one at a time). |
+| Wish/intake schema — B with a reviewer from A | ROO-16 review item 6: a `Wish` model (budget, must-have categories, style text and presets). Code copies the budget into the plan and checks that the selection covers the wished must-haves, so the LLM no longer decides alone what is a must-have. Also the structured output for the wish-extraction accuracy target. |
+| Revision tracking (K2) — A+B | ROO-16 review item 7: whether `parent_plan_id`, `revision_round` and `resolved_by` (rule/agent) live in the plan schema or only in the request log table. |
+| Chat edits (K3) — B with A | ROO-16 review item 8: whether swap/pin/add/remove are `propose_selection` diffs with `pinned`, or a structured `EditOp` model. A new agent tool needs a team decision. |
 | Evaluation — A+B | Disjoint dev/test paths, freeze manifest, commands, independent checker and isolated baseline; how K4 presents valid layouts while preserving raw baseline failures. |
 
 Close rows with the chosen implementation and real commands. These choices do not block unrelated
@@ -58,7 +62,8 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 #### Source of truth and type generation
 - The Pydantic models in `schema/roomcraft_schema/` are the source of truth.
 - `schema/scripts/export_json_schema.py` writes JSON Schema to `schema/json/`. `npm run gen:ts` (json-schema-to-typescript) writes `schema/ts/roomcraft.ts` from it.
-- Generated files are committed. CI (`.github/workflows/schema.yml`) runs the tests, regenerates both and fails if anything changed.
+- Generated files are committed. CI (`.github/workflows/schema.yml`) runs the tests with uv, regenerates both and fails if anything changed.
+- `schema/` is a member of the repo's uv workspace (Python from `.python-version`, one `uv.lock`), so `uv run pytest` at the root includes its tests and the API and solver can depend on it.
 - *Why:* the backend already validates LLM output with Pydantic, so one side can't drift from the other. JSON Schema in between is language-neutral, and the frontend doesn't depend on the FastAPI app existing yet.
 - *Rejected:* hand-written JSON Schema as the source (codegen needed on both sides); generating TS from FastAPI's OpenAPI (needs a running backend, only covers types that appear in endpoints).
 
@@ -70,6 +75,7 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 - Origin is the top-left corner of the room's bounding box; x grows to the right, y grows downwards (SVG convention).
 - The outline is a list of corners in clockwise order on screen; every wall is horizontal or vertical. Wall `i` runs from `outline[i]` to `outline[i+1]`.
 - Doors and windows are placed by wall index plus `offset_cm` from the wall's start corner, not by absolute position.
+- Obstacles and fixed owned items must lie inside the outline itself, not just its bounding box (`Room.contains_rect()`), so nothing can sit in the missing corner of an L-shaped room.
 - *Why:* the editor needs no conversion. Fixed orientation means the inside of the room is always on the same side of each wall. Wall-anchored openings can't end up off the wall.
 
 #### Rotation and placement
@@ -78,7 +84,7 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 - `x_cm`, `y_cm` of a placement are the top-left corner of the footprint **after** rotation. At 90/270, width and depth swap (`footprint()`).
 - *Why four angles and not two:* door/drawer clearances and the access side depend on which way the item faces.
 - *Why not free rotation:* CP-SAT's no-overlap constraint and the independent checker (K1) stay simple only for axis-aligned rectangles. Diagonal placement rarely helps in small student rooms. Known gap: an armchair angled into a corner.
-- Deviates from the proposal's "rotated 0° or 90°": footprints stay axis-aligned, but the four facing directions are distinct. Accepted by Luis on 25 Nov 2026; AGENTS and ROO-19 match.
+- Deviates from the proposal's "rotated 0° or 90°": footprints stay axis-aligned, but the four facing directions are distinct. **Proposed**, not yet accepted (see [Proposed](#proposed)).
 
 #### Money
 - Whole euro cents (`*_cents`), EUR only. *Why:* the budget check is exact; no float rounding.
@@ -94,8 +100,20 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 #### Plans
 - A plan records `room_id` + `room_revision`. When the room changes, older plans are outdated and must be re-solved.
-- Catalogue items carry a `snapshot` of size and price at planning time, plus `price_checked_at`. The plan records `catalogue_snapshot` (format TBD with ROO-18; proposal: git commit of the catalogue files).
+- Catalogue items carry a `snapshot` of everything the solver and checker need, as it was at planning time: size, height, `front_clearance_cm`, `price_cents`, `delivery_fee_cents` and `price_checked_at`. So a plan can be re-checked from the plan and room alone. The plan records `catalogue_snapshot` (format TBD with ROO-18; proposal: git commit of the catalogue files).
+- Only front clearance in v1, the same as owned items. Side clearances are added with ROO-18 if the catalogue shows they are needed.
+- `priority` is unique across a plan's catalogue items (gaps allowed). So the revision rule ("drop the optional item with the highest number") always picks the same item, and K2 can attribute each fix to the rule or the agent.
 - Verification results are structured: a `code` plus numbers (`amount_cm`, `amount_cents`). User-facing explanations insert these numbers and never generate them.
+
+#### Budget and delivery
+- `Verification.total_cents` = price + delivery fee of every catalogue item; owned items cost nothing (`Plan.total_cents()`). The budget check compares this total with `budget_cents`. The schema rejects a verification whose total doesn't match the items.
+- Delivery fees are added per item in v1. When several items come from one retailer order this overstates the total, which errs on the side of staying within budget. Per-order delivery is decided with ROO-18 ("delivery aggregation").
+
+#### Verification must match its plan and inputs
+- A `passed` verification requires every plan item to be placed exactly once. A failed one may leave items unplaced (`UNPLACED_ITEM`).
+- `checked_at` must include a time zone.
+- `Verification.input_hash` is `compute_input_hash(plan, room)`: SHA-256 over the whole room plus the plan's room id/revision, catalogue snapshot, budget, items (incl. pins and product snapshots) and placements. Preferences are left out because they steer the solver but don't change whether a layout fits.
+- Before showing a plan, the API calls `is_verification_current(plan, room)` and checks `verification.passed`. Any change to those inputs makes the old result outdated, without relying on every code path to clear `verification`.
 - The LLM-only baseline outputs the same plan format, so the same checker measures it (K1).
 
 #### What the schema does not check

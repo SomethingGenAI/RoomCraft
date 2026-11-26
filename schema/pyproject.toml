@@ -2,11 +2,8 @@
 name = "roomcraft-schema"
 version = "1.0.0"
 description = "Shared room/plan schema for RoomCraft (Pydantic models are the source of truth)"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = ["pydantic>=2.7,<3"]
-
-[project.optional-dependencies]
-dev = ["pytest>=8"]
 
 [build-system]
 requires = ["setuptools>=68"]

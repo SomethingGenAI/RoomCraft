@@ -7,9 +7,11 @@ and the LLM-only baseline, so one checker can measure all of them (K1).
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
+import json
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
 from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
 from .room import Room
@@ -23,7 +25,13 @@ class ProductSnapshot(StrictModel):
     w_cm: PositiveCm
     d_cm: PositiveCm
     height_cm: PositiveCm
+    front_clearance_cm: Cm = Field(
+        description="Free space needed in front, e.g. for doors or drawers. 0 if none."
+    )
     price_cents: Cents
+    delivery_fee_cents: Cents = Field(
+        description="Delivery fee for this item; counted in the plan total and the budget check."
+    )
     price_checked_at: dt.date
 
 
@@ -37,7 +45,10 @@ class CatalogueItem(StrictModel):
         StrictInt,
         Field(
             ge=1,
-            description="1 = most important. The revision rule drops the highest number first.",
+            description=(
+                "1 = most important. Unique within a plan. "
+                "The revision rule drops the optional item with the highest number first."
+            ),
         ),
     ]
     pinned: bool = False
@@ -123,8 +134,12 @@ class Violation(StrictModel):
 class Verification(StrictModel):
     passed: bool
     checker_version: str = Field(min_length=1)
-    checked_at: dt.datetime
-    total_cents: Cents
+    checked_at: AwareDatetime
+    input_hash: str = Field(
+        pattern=r"^sha256:[0-9a-f]{64}$",
+        description="compute_input_hash() of the room and plan inputs this result was made for.",
+    )
+    total_cents: Cents = Field(description="Sum of price and delivery fee of all catalogue items.")
     violations: list[Violation] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -154,6 +169,14 @@ class Plan(StrictModel):
         default=None, description="Empty until the plan has been checked."
     )
 
+    def total_cents(self) -> int:
+        """Price plus delivery fee of every catalogue item. Owned items cost nothing."""
+        return sum(
+            i.snapshot.price_cents + i.snapshot.delivery_fee_cents
+            for i in self.items
+            if isinstance(i, CatalogueItem)
+        )
+
     @model_validator(mode="after")
     def _check_references(self) -> Plan:
         ids = [i.id for i in self.items]
@@ -170,6 +193,11 @@ class Plan(StrictModel):
         if twice:
             raise ValueError(f"items placed more than once: {twice}")
 
+        priorities = [i.priority for i in self.items if isinstance(i, CatalogueItem)]
+        tied = sorted({p for p in priorities if priorities.count(p) > 1})
+        if tied:
+            raise ValueError(f"catalogue items share priorities {tied}; priorities must be unique")
+
         for pref in self.preferences:
             if pref.item not in known:
                 raise ValueError(f"preference for unknown item '{pref.item}'")
@@ -178,6 +206,22 @@ class Plan(StrictModel):
             for item in v.items:
                 if item not in known:
                     raise ValueError(f"violation refers to unknown item '{item}'")
+        return self
+
+    @model_validator(mode="after")
+    def _check_verification_matches_plan(self) -> Plan:
+        v = self.verification
+        if v is None:
+            return self
+        if v.total_cents != self.total_cents():
+            raise ValueError(
+                f"verification total is {v.total_cents} cents, "
+                f"but the items add up to {self.total_cents()}"
+            )
+        if v.passed:
+            unplaced = sorted({i.id for i in self.items} - {p.item for p in self.placements})
+            if unplaced:
+                raise ValueError(f"verification passed but items are not placed: {unplaced}")
         return self
 
 
@@ -230,3 +274,41 @@ def check_plan_against_room(plan: Plan, room: Room) -> list[str]:
         if v.target is not None and v.target not in targets | {z.id for z in room.sloped_zones}:
             problems.append(f"violation target '{v.target}' does not exist")
     return problems
+
+
+# --- Is the verification still valid? -------------------------------------------
+
+
+def compute_input_hash(plan: Plan, room: Room) -> str:
+    """Hash of everything a verification result depends on.
+
+    Covers the whole room and the plan's room id/revision, catalogue snapshot, budget,
+    items (incl. pins and product snapshots) and placements. Preferences are left out:
+    they steer the solver but do not change whether a layout fits.
+    """
+    data = {
+        "room": room.model_dump(mode="json"),
+        "plan": plan.model_dump(
+            mode="json",
+            include={
+                "room_id",
+                "room_revision",
+                "catalogue_snapshot",
+                "budget_cents",
+                "items",
+                "placements",
+            },
+        ),
+    }
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def is_verification_current(plan: Plan, room: Room) -> bool:
+    """True if the plan has a verification and it was computed for exactly these inputs.
+
+    Show a plan only if this is true *and* ``plan.verification.passed``.
+    """
+    return plan.verification is not None and plan.verification.input_hash == compute_input_hash(
+        plan, room
+    )

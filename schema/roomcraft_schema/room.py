@@ -152,6 +152,33 @@ class Room(StrictModel):
     def bounding_box(self) -> tuple[int, int]:
         return max(p.x_cm for p in self.outline), max(p.y_cm for p in self.outline)
 
+    def contains_rect(self, x_cm: int, y_cm: int, dx_cm: int, dy_cm: int) -> bool:
+        """True if the rectangle lies inside the outline (touching a wall counts as inside).
+
+        Works for any right-angled outline, e.g. L-shapes, not just the bounding box.
+        """
+        x0, y0, x1, y1 = x_cm, y_cm, x_cm + dx_cm, y_cm + dy_cm
+        # No wall may pass through the rectangle's interior ...
+        for a, b in self.walls():
+            if _is_horizontal((a, b)):
+                lo, hi = sorted((a.x_cm, b.x_cm))
+                if y0 < a.y_cm < y1 and lo < x1 and hi > x0:
+                    return False
+            else:
+                lo, hi = sorted((a.y_cm, b.y_cm))
+                if x0 < a.x_cm < x1 and lo < y1 and hi > y0:
+                    return False
+        # ... so the interior is wholly inside or wholly outside; its centre decides.
+        # Doubled coordinates keep the centre an integer. Ray cast towards +x.
+        cx2, cy2 = x0 + x1, y0 + y1
+        crossings = 0
+        for a, b in self.walls():
+            if not _is_horizontal((a, b)):
+                lo, hi = sorted((a.y_cm, b.y_cm))
+                if 2 * lo <= cy2 < 2 * hi and 2 * a.x_cm > cx2:
+                    crossings += 1
+        return crossings % 2 == 1
+
     def all_ids(self) -> list[str]:
         return [
             *(o.id for o in self.openings),
@@ -236,7 +263,6 @@ class Room(StrictModel):
     @model_validator(mode="after")
     def _check_contents(self) -> Room:
         n = len(self.outline)
-        max_x, max_y = self.bounding_box()
 
         for z in self.sloped_zones:
             if z.wall >= n:
@@ -247,8 +273,8 @@ class Room(StrictModel):
                 )
 
         for ob in self.obstacles:
-            if ob.x_cm + ob.w_cm > max_x or ob.y_cm + ob.d_cm > max_y:
-                raise ValueError(f"obstacle '{ob.id}' lies outside the room's bounding box")
+            if not self.contains_rect(ob.x_cm, ob.y_cm, ob.w_cm, ob.d_cm):
+                raise ValueError(f"obstacle '{ob.id}' lies outside the room")
             if ob.height_cm > self.ceiling_height_cm:
                 raise ValueError(f"obstacle '{ob.id}' is taller than the ceiling")
 
@@ -257,8 +283,8 @@ class Room(StrictModel):
                 raise ValueError(f"owned item '{item.id}' is taller than the ceiling")
             if item.placement is not None:
                 dx, dy = footprint(item.w_cm, item.d_cm, item.placement.rotation)
-                if item.placement.x_cm + dx > max_x or item.placement.y_cm + dy > max_y:
-                    raise ValueError(f"owned item '{item.id}' lies outside the room's bounding box")
+                if not self.contains_rect(item.placement.x_cm, item.placement.y_cm, dx, dy):
+                    raise ValueError(f"owned item '{item.id}' lies outside the room")
         return self
 
 

@@ -6,7 +6,15 @@ from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
-from roomcraft_schema import Plan, Room, check_plan_against_room, footprint
+
+from roomcraft_schema import (
+    Plan,
+    Room,
+    check_plan_against_room,
+    compute_input_hash,
+    footprint,
+    is_verification_current,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
@@ -43,21 +51,29 @@ def test_round_trip_keeps_data(room_data: dict, plan_data: dict) -> None:
     assert Plan.model_validate_json(plan.model_dump_json()) == plan
 
 
-def test_l_shaped_room_is_valid(room_data: dict) -> None:
-    room_data["outline"] = [
-        {"x_cm": 0, "y_cm": 0},
-        {"x_cm": 380, "y_cm": 0},
-        {"x_cm": 380, "y_cm": 200},
-        {"x_cm": 250, "y_cm": 200},
-        {"x_cm": 250, "y_cm": 320},
-        {"x_cm": 0, "y_cm": 320},
-    ]
+# L-shaped room: the bottom-right corner (x > 250, y > 200) is missing.
+L_OUTLINE = [
+    {"x_cm": 0, "y_cm": 0},
+    {"x_cm": 380, "y_cm": 0},
+    {"x_cm": 380, "y_cm": 200},
+    {"x_cm": 250, "y_cm": 200},
+    {"x_cm": 250, "y_cm": 320},
+    {"x_cm": 0, "y_cm": 320},
+]
+
+
+def make_l_shaped(room_data: dict) -> dict:
+    room_data["outline"] = L_OUTLINE
     room_data["openings"] = [
         o | {"wall": 5} if o["kind"] == "door" else o | {"offset_cm": 40}
         for o in room_data["openings"]
     ]
     room_data["obstacles"] = []
-    Room.model_validate(room_data)
+    return room_data
+
+
+def test_l_shaped_room_is_valid(room_data: dict) -> None:
+    Room.model_validate(make_l_shaped(room_data))
 
 
 # --- units and basic types -----------------------------------------------------
@@ -274,6 +290,182 @@ def test_detects_unknown_preference_target(room_data: dict, plan_data: dict) -> 
         Plan.model_validate(plan_data), Room.model_validate(room_data)
     )
     assert any("win_9" in p for p in problems)
+
+
+# --- product snapshot and totals -----------------------------------------------
+
+
+@pytest.mark.parametrize("field", ["front_clearance_cm", "delivery_fee_cents"])
+def test_snapshot_requires_clearance_and_delivery_fee(plan_data: dict, field: str) -> None:
+    del plan_data["items"][1]["snapshot"][field]
+    with pytest.raises(ValidationError, match=field):
+        Plan.model_validate(plan_data)
+
+
+def test_total_includes_delivery_fees(plan_data: dict) -> None:
+    # desk 79.99 + 29.00 delivery, shelf 49.99 + 0.00; the owned bed costs nothing
+    assert Plan.model_validate(plan_data).total_cents() == 7999 + 2900 + 4999
+
+
+def test_rejects_verification_total_that_does_not_match_items(plan_data: dict) -> None:
+    plan_data["verification"]["total_cents"] = 12998  # prices without delivery
+    with pytest.raises(ValidationError, match="items add up to 15898"):
+        Plan.model_validate(plan_data)
+
+
+# --- revision rule needs a strict order ----------------------------------------
+
+
+def test_rejects_tied_priorities(plan_data: dict) -> None:
+    plan_data["items"][2]["priority"] = 1
+    with pytest.raises(ValidationError, match="share priorities"):
+        Plan.model_validate(plan_data)
+
+
+def test_priorities_need_not_be_consecutive(plan_data: dict) -> None:
+    plan_data["items"][2]["priority"] = 7
+    Plan.model_validate(plan_data)
+
+
+# --- verification must match the plan it is attached to -------------------------
+
+
+def test_rejects_passed_verification_with_unplaced_item(plan_data: dict) -> None:
+    plan_data["placements"] = [p for p in plan_data["placements"] if p["item"] != "it_shelf"]
+    with pytest.raises(ValidationError, match=r"not placed: \['it_shelf'\]"):
+        Plan.model_validate(plan_data)
+
+
+def test_failed_verification_may_have_unplaced_items(plan_data: dict) -> None:
+    plan_data["placements"] = [p for p in plan_data["placements"] if p["item"] != "it_shelf"]
+    plan_data["verification"] |= {
+        "passed": False,
+        "violations": [{"code": "UNPLACED_ITEM", "items": ["it_shelf"]}],
+    }
+    Plan.model_validate(plan_data)
+
+
+def test_rejects_checked_at_without_time_zone(plan_data: dict) -> None:
+    plan_data["verification"]["checked_at"] = "2026-11-25T18:00:00"
+    with pytest.raises(ValidationError, match="timezone"):
+        Plan.model_validate(plan_data)
+
+
+@pytest.mark.parametrize("bad", ["", "9aab", "sha256:XYZ", "md5:" + "0" * 64])
+def test_rejects_malformed_input_hash(plan_data: dict, bad: str) -> None:
+    plan_data["verification"]["input_hash"] = bad
+    with pytest.raises(ValidationError):
+        Plan.model_validate(plan_data)
+
+
+# --- verification is tied to the exact inputs ----------------------------------
+
+
+@pytest.mark.parametrize("name", ["plan.example.json", "plan.rejected.example.json"])
+def test_example_verifications_are_current(room_data: dict, name: str) -> None:
+    assert is_verification_current(Plan.model_validate(load(name)), Room.model_validate(room_data))
+
+
+def _set(data: dict, path: tuple, value: object) -> None:
+    for key in path[:-1]:
+        data = data[key]
+    data[path[-1]] = value
+
+
+@pytest.mark.parametrize(
+    ("path", "value"),
+    [
+        (("budget_cents",), 40000),
+        (("catalogue_snapshot",), "git:0000000"),
+        (("items", 2, "pinned"), True),
+        (("items", 1, "snapshot", "price_cents"), 8999),
+        (("placements", 2, "x_cm"), 110),
+    ],
+)
+def test_plan_change_makes_verification_outdated(
+    room_data: dict, plan_data: dict, path: tuple, value: object
+) -> None:
+    room = Room.model_validate(room_data)
+    _set(plan_data, path, value)
+    if path[-1] == "price_cents":
+        plan_data["verification"]["total_cents"] += value - 7999
+    assert not is_verification_current(Plan.model_validate(plan_data), room)
+
+
+def test_room_change_makes_verification_outdated(room_data: dict, plan_data: dict) -> None:
+    plan = Plan.model_validate(plan_data)
+    room_data["obstacles"][0]["d_cm"] = 120
+    assert not is_verification_current(plan, Room.model_validate(room_data))
+
+
+def test_preference_change_keeps_verification_current(room_data: dict, plan_data: dict) -> None:
+    plan_data["preferences"][0]["weight"] = 5
+    assert is_verification_current(Plan.model_validate(plan_data), Room.model_validate(room_data))
+
+
+def test_unverified_plan_is_not_current(room_data: dict, plan_data: dict) -> None:
+    del plan_data["verification"]
+    assert not is_verification_current(
+        Plan.model_validate(plan_data), Room.model_validate(room_data)
+    )
+
+
+def test_input_hash_ignores_omitted_defaults(room_data: dict, plan_data: dict) -> None:
+    room = Room.model_validate(room_data)
+    explicit = Plan.model_validate(plan_data)
+    for item in plan_data["items"]:
+        item.pop("pinned", None)  # default False
+    assert compute_input_hash(Plan.model_validate(plan_data), room) == compute_input_hash(
+        explicit, room
+    )
+
+
+# --- contents must lie inside the outline, not just its bounding box -----------
+
+
+def test_rejects_obstacle_in_missing_corner_of_l_shaped_room(room_data: dict) -> None:
+    room_data = make_l_shaped(room_data)
+    room_data["obstacles"] = [
+        {"id": "rad_1", "kind": "radiator", "x_cm": 300, "y_cm": 250}
+        | {"w_cm": 50, "d_cm": 12, "height_cm": 60}
+    ]
+    with pytest.raises(ValidationError, match="obstacle 'rad_1' lies outside the room"):
+        Room.model_validate(room_data)
+
+
+def test_rejects_owned_item_across_inner_corner(room_data: dict) -> None:
+    room_data = make_l_shaped(room_data)
+    # 90 x 200 cm at (230, 60): inside the bounding box, but reaches into the missing corner
+    room_data["owned_items"][0]["placement"] = {"x_cm": 230, "y_cm": 60, "rotation": 0}
+    with pytest.raises(ValidationError, match="owned item 'own_bed' lies outside the room"):
+        Room.model_validate(room_data)
+
+
+def test_obstacle_touching_inner_corner_is_inside(room_data: dict) -> None:
+    room_data = make_l_shaped(room_data)
+    room_data["obstacles"] = [
+        {"id": "pillar", "kind": "pillar", "x_cm": 230, "y_cm": 180}
+        | {"w_cm": 20, "d_cm": 20, "height_cm": 250},
+        {"id": "shelf", "kind": "built_in", "x_cm": 250, "y_cm": 170}
+        | {"w_cm": 130, "d_cm": 30, "height_cm": 100},
+    ]
+    Room.model_validate(room_data)
+
+
+@pytest.mark.parametrize(
+    ("rect", "inside"),
+    [
+        ((0, 0, 380, 200), True),  # whole top arm
+        ((0, 0, 250, 320), True),  # whole left arm
+        ((0, 0, 380, 320), False),  # bounding box
+        ((250, 200, 130, 120), False),  # exactly the missing corner
+        ((240, 190, 20, 20), False),  # straddles the inner corner
+        ((380, 0, 10, 10), False),  # right of the room
+    ],
+)
+def test_contains_rect(room_data: dict, rect: tuple, inside: bool) -> None:
+    room = Room.model_validate(make_l_shaped(room_data))
+    assert room.contains_rect(*rect) is inside
 
 
 # --- generated files -----------------------------------------------------------

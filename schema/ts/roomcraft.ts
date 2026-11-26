@@ -20,7 +20,7 @@ export interface CatalogueItem {
   snapshot: ProductSnapshot;
   role: "must_have" | "optional";
   /**
-   * 1 = most important. The revision rule drops the highest number first.
+   * 1 = most important. Unique within a plan. The revision rule drops the optional item with the highest number first.
    */
   priority: number;
   pinned?: boolean;
@@ -45,9 +45,17 @@ export interface ProductSnapshot {
    */
   height_cm: number;
   /**
+   * Free space needed in front, e.g. for doors or drawers. 0 if none.
+   */
+  front_clearance_cm: number;
+  /**
    * Amount in whole euro cents.
    */
   price_cents: number;
+  /**
+   * Delivery fee for this item; counted in the plan total and the budget check.
+   */
+  delivery_fee_cents: number;
   price_checked_at: string;
 }
 /**
@@ -267,7 +275,11 @@ export interface Verification {
   checker_version: string;
   checked_at: string;
   /**
-   * Amount in whole euro cents.
+   * compute_input_hash() of the room and plan inputs this result was made for.
+   */
+  input_hash: string;
+  /**
+   * Sum of price and delivery fee of all catalogue items.
    */
   total_cents: number;
   violations?: Violation[];

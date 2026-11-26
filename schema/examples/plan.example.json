@@ -11,7 +11,7 @@
       "id": "it_desk",
       "source": "catalogue",
       "product_id": "ikea-malm-desk-140",
-      "snapshot": {"w_cm": 140, "d_cm": 65, "height_cm": 73, "price_cents": 7999, "price_checked_at": "2026-11-20"},
+      "snapshot": {"w_cm": 140, "d_cm": 65, "height_cm": 73, "front_clearance_cm": 40, "price_cents": 7999, "delivery_fee_cents": 2900, "price_checked_at": "2026-11-20"},
       "role": "must_have",
       "priority": 1,
       "pinned": false
@@ -20,7 +20,7 @@
       "id": "it_shelf",
       "source": "catalogue",
       "product_id": "ikea-kallax-1x4",
-      "snapshot": {"w_cm": 42, "d_cm": 39, "height_cm": 147, "price_cents": 4999, "price_checked_at": "2026-11-20"},
+      "snapshot": {"w_cm": 42, "d_cm": 39, "height_cm": 147, "front_clearance_cm": 30, "price_cents": 4999, "delivery_fee_cents": 0, "price_checked_at": "2026-11-20"},
       "role": "optional",
       "priority": 2,
       "pinned": false
@@ -38,8 +38,9 @@
   "verification": {
     "passed": true,
     "checker_version": "0.1.0",
+    "input_hash": "sha256:9aab460ce7d86b240a9047cd9c6cd1a08cc1c5faca613f06175a0cb5bc0f7b9a",
     "checked_at": "2026-11-25T18:00:00Z",
-    "total_cents": 12998,
+    "total_cents": 15898,
     "violations": []
   }
 }

@@ -1,6 +1,6 @@
-# uv workspace root: `uv sync` installs api, solver and dev tools into one .venv.
+# uv workspace root: `uv sync` installs api, solver, schema and dev tools into one .venv.
 [tool.uv.workspace]
-members = ["api", "solver"]
+members = ["api", "solver", "schema"]
 
 [dependency-groups]
 dev = [
@@ -9,7 +9,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["api/tests", "solver/tests"]
+testpaths = ["api/tests", "solver/tests", "schema/tests"]
 
 # `uv run ruff check` lints, `uv run ruff format` formats. ANN enforces annotated public functions.
 [tool.ruff]
@@ -22,4 +22,4 @@ select = ["E", "F", "W", "I", "UP", "B", "ANN"]
 ignore = ["ANN202"]  # private helpers may omit return types
 
 [tool.ruff.lint.isort]
-known-first-party = ["roomcraft_api", "roomcraft_solver"]
+known-first-party = ["roomcraft_api", "roomcraft_schema", "roomcraft_solver"]
