@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from roomcraft_schema import (  # noqa: E402
+    AlternativeSearchResult,
     CatalogueFile,
     CatalogueValidation,
     CheckReport,
@@ -66,6 +67,7 @@ def render() -> dict[str, str]:
         (CatalogueValidation, "catalogue-validation"),
         (EmbeddingVector, "embedding-vector"),
         (RankingResult, "ranking-result"),
+        (AlternativeSearchResult, "alternative-search-result"),
     )
     for model, name in models:
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))

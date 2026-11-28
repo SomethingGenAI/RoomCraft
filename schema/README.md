@@ -17,6 +17,7 @@ roomcraft_schema/   Pydantic models (edit these)
   catalogue.py      source evidence, review assertions, policies and eligibility results
   commerce.py       trusted delivery rules and per-selection order summaries
   embeddings.py     exact vector provenance and ranking results (no fit acceptance)
+  alternatives.py   bounded search results with independently verified delivered savings
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
 examples/           a valid room, a verified plan and a rejected plan

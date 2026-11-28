@@ -2,6 +2,119 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "roomcraft/bundle.schema.json",
   "$defs": {
+    "AlternativeAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "solver_candidates": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "elapsed_s": {
+          "default": 0,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "product_id",
+        "outcome"
+      ],
+      "title": "AlternativeAttempt",
+      "type": "object"
+    },
+    "AlternativeSearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "limited",
+            "invalid_input",
+            "error"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/CheaperAlternative"
+          },
+          "type": "array"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/AlternativeAttempt"
+          },
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "elapsed_s": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "elapsed_s"
+      ],
+      "title": "AlternativeSearchResult",
+      "type": "object"
+    },
     "Approval": {
       "additionalProperties": false,
       "description": "An assertion from the catalogue review process, not an agent tool argument.\n\nA hash binds the assertion to the exact content reviewed. It is not a signature;\nthe import/API boundary must control who can supply approval records.",
@@ -473,6 +586,48 @@
         "delivery"
       ],
       "title": "CatalogueValidation",
+      "type": "object"
+    },
+    "CheaperAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "delivered_savings_cents": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_difference_cents": {
+          "type": "integer"
+        },
+        "size_difference": {
+          "$ref": "#/$defs/SizeDifference"
+        },
+        "result": {
+          "$ref": "#/$defs/SolveResult"
+        },
+        "context": {
+          "$ref": "#/$defs/VerificationContext"
+        }
+      },
+      "required": [
+        "product_id",
+        "cosine_similarity",
+        "delivered_savings_cents",
+        "unit_price_difference_cents",
+        "size_difference",
+        "result",
+        "context"
+      ],
+      "title": "CheaperAlternative",
       "type": "object"
     },
     "CheckPolicy": {
@@ -2148,6 +2303,28 @@
         "outline"
       ],
       "title": "Room",
+      "type": "object"
+    },
+    "SizeDifference": {
+      "additionalProperties": false,
+      "description": "Replacement minus original dimensions; positive means larger.",
+      "properties": {
+        "w_cm": {
+          "type": "integer"
+        },
+        "d_cm": {
+          "type": "integer"
+        },
+        "height_cm": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "height_cm"
+      ],
+      "title": "SizeDifference",
       "type": "object"
     },
     "SlopedZone": {

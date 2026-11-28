@@ -110,7 +110,8 @@ inputs, never evidence that an item fits or that a delivered selection stays in 
 - Style feedback shifts a normalized direction by explicit weighted means of liked/disliked
   images. Cosine ranking includes eligible products with matching image vectors only. Category
   and unit-price filters do not establish cheaper delivered fit; substitutions must be requoted,
-  solved and independently checked. That substitution workflow remains integration work.
+  solved and independently checked. The backend workflow below implements that check;
+  connecting it to the real application remains integration work.
 - Requests have configured deadlines, maximum attempts and a USD precomputation budget.
   SDK retries are disabled. Each attempt reserves the configured input-token ceiling at the
   configured paid rate. Successful reported usage releases unused reservation; missing usage
@@ -153,3 +154,33 @@ USD 0.20 per million text tokens and USD 0.45 per million image tokens. Actual b
 and final charges are unknown. Unit tests use labelled synthetic vectors/SDK responses;
 they test arithmetic, provenance and failures, not model quality. Database storage, batch
 refresh, catalogue-wide quality checks and independent CLIP evaluation remain outstanding.
+
+## Verified cheaper alternatives
+
+`roomcraft_api.alternatives.find_similar_for_less()` accepts an explicit target catalogue
+item, current room/plan/trusted context, catalogue, image vectors and backend-owned limits.
+It is a backend service, not an additional agent tool. Boundary review owners are Nam/Luis
+(A) and Ishani (B). Shared models are in `roomcraft_schema.alternatives`.
+
+The service revalidates catalogue freshness/eligibility and the source layout, then ranks
+same-category images in the exact embedding space. Each candidate replaces only the target
+item: must-have role, every other selection and original pins/owned items remain intact.
+A pinned target must first be explicitly unpinned. The source plan is not mutated.
+
+Each candidate gets a new order quote, real CP-SAT placement and independent verification.
+Only a strictly lower **delivered total** counts as cheaper: losing free shipping can defeat
+a lower unit price; lower shipping can make a higher unit price worthwhile. The response
+reports measured savings, signed unit-price/size differences and cosine similarity. It does
+not equate similarity with proven style preference. Code never removes another item to
+create a saving, and uses no recovery/model calls in this search.
+
+All candidates share time and solver-attempt limits, with a separate number-of-products cap.
+Limited search reports unknown remaining feasibility. Late/errored results cannot appear
+as offers; attempt diagnostics contain reports/reasons but no layouts. Each offer includes
+its backend verification context for the exact substituted access requirements. The API
+must reconstruct current trusted state before user acceptance; client-returned context is
+never authority. No HTTP/UI acceptance path is claimed by this library implementation.
+
+`api/tests/test_alternatives.py` exercises the actual solver/checker using explicitly synthetic
+catalogue records and vectors. It covers delivery thresholds, non-fitting
+substitutions, pinned-item preservation, stale inputs/vectors, candidate limits and late results.

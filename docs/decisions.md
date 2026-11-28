@@ -46,6 +46,23 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Verified cheaper-alternative search (ROO-34, schema boundary)
+
+**28 Nov 2026, implementation of the proposal's “find similar for less”.** Review owners:
+Nam/Luis (A) and Ishani (B); review remains pending. This adds a backend service and shared
+result types, not a new agent tool or a production UI route.
+
+- Revalidate current catalogue facts and source-plan geometry before searching same-category
+  image neighbours. Replace only the explicitly targeted, unpinned catalogue item; keep its
+  role and all other items/pins/owned furniture. Re-solve and independently check each option.
+- Compare complete delivered totals, not just unit prices. Do not filter out a higher unit
+  price if lower delivery produces a lower total. Never use optional removal to create savings.
+- Share one time/candidate budget across the search; report limited/unknown outcomes honestly.
+  Discard late offers and keep layouts out of attempt diagnostics. Backend-supplied context
+  is not a client authorization token. Source edits still require fresh acceptance checks.
+
+See [interface and limits](../data/catalogue/README.md#verified-cheaper-alternatives).
+
 ### Embedding foundation and provider configuration (ROO-34, schema boundary)
 
 **28 Nov 2026, Nam's full-A implementation request and explicit credential/local-env
