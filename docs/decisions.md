@@ -46,6 +46,41 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Catalogue clearance policy draft (ROO-18)
+
+**28 Nov 2026, Nam requested dimension-derived heuristics. Proposed for A+B review;
+no production assumption or product is approved by this entry.** Reviewers: Nam/Luis
+(catalogue and engineering) and Ishani (editor/API contract). ROO-18 explicitly requires
+category-specific assumptions with rationale, eligibility checks and freshness rules.
+
+Treat three different quantities separately: the closed furniture footprint, space for
+operating the furniture, and a reachable approach of the configured walkway width. A
+corridor can use empty operational-clearance or keep-free space, but no physical furniture.
+Operational space does not by itself prove that the user can reach the item.
+
+| Mechanism / category | Candidate derivation | Evidence required before use |
+| --- | --- | --- |
+| Hinged wardrobe/cabinet front | Largest outward door-leaf width, rounded up to whole cm; add any evidenced extra projection needed beyond the closed footprint | Exact variant's leaf sizes and hinge/opening direction. Total cabinet width divided by door count is allowed only when equal-width leaves are established; a single full-width leaf cannot be treated as two half-width leaves. |
+| Drawers / pull-out storage | Maximum extension beyond the closed footprint, rounded up | Sourced travel is preferred. A depth-derived bound needs an explicitly reviewed category/mechanism policy and evidence that its ratio covers the actual runner; total cabinet depth alone is not a guarantee. |
+| Sliding fronts | Zero outward motion only if established for that mechanism | Confirm handles, tracks and other moving parts remain inside the closed footprint; reachable access still applies. |
+| Open shelves / fixed tables | Zero operational motion only for confirmed fixed construction | Confirm no doors, drawers, folding parts or required pull-out movement. Zero is an evidenced value, not the fallback for missing data. |
+| Desk chair / bed access | Explicit use clearance plus required access side(s) | A chair may need pull-back room; a bed may need side access. Agree and validate these category assumptions using real-room checks. They cannot be inferred solely from width/depth or replaced by a generic front gap. |
+| Folding, reclining or other moving furniture | Verified maximum operating envelope | If the envelope requires unsupported side/back clearance or cannot be represented conservatively by the current model, retain it as an ineligible candidate until support exists. |
+
+For each derivation retain exact variant, raw measurement/unit, source URL and observation
+date, mechanism, formula and inputs, rounding rule, policy/version, rationale and validation
+status/reviewer. Price, geometry and mechanism changes invalidate the affected approval.
+Keep an unknown value distinct from zero. Derived does not mean retailer-measured; the
+catalogue and explanation must identify assumptions. Eligibility also requires assembled
+dimensions, usable-product cost/components, delivery conditions, style/image/link metadata
+and current availability evidence. A clearance calculation alone cannot approve a product.
+
+Production walkway/window/radiator values, price and availability age thresholds, delivery
+aggregation and assumption-validation criteria remain unapproved. Configure them explicitly
+and version them with the catalogue rather than installing the synthetic test policy as a
+default. Next implementation: shared evidence/eligibility models, deterministic derivations
+and order quotation, followed by source-backed candidate curation and policy review.
+
 ### CP-SAT placement and bounded recovery (ROO-19/30/31/33, schema boundary)
 
 **28 Nov 2026, Nam's full-Subgroup-A implementation request; A+B review pending.**
