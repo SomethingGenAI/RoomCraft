@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Inklusive Lattenrost. Matratze und Bettzeug separat erhältlich. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Die Matratze im Unterbett darf höchstens 10 cm stark sein. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Zur Vermeidung von Verletzungen muss der Abstand zwischen Bett und Wand immer weniger als 65 mm resp. soll mehr als 230 mm betragen. Bitte auf keinen Fall Haken oder Griffe am Bett befestigen und keine Seile oder Gürtel aufhängen, in denen sich spielende Kinder verfangen können. Dieser Federholzrahmen ist für Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten. Das Bett wurde geprüft und entspricht der europäischen Norm EN 1725.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

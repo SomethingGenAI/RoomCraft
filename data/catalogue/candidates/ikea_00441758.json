@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 10 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

@@ -53,6 +53,27 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Technical table: Art",
+      "excerpt": "\"Schreibtisch\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Technical table: Eigenschaften",
+      "excerpt": "\"Verstellbare Füße\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Technical table: Montagestatus",
+      "excerpt": "\"Selbstmontage\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

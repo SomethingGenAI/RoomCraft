@@ -62,6 +62,15 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+      "observed_at": "2026-11-28T17:42:24.374778Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"1 Kleiderstange und 1 fester Einlegeboden inkl. Knöpfe und Scharniere sind beigepackt. Eine große Auswahl an Zubehör für perfekte Nutzung des Innenraums ist separat erhältlich. Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 20 Paar gefaltete Hosen oder 40 T-Shirts. In die Schublade passen ca. 12 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

@@ -114,6 +114,8 @@ def make_catalogue() -> CatalogueFile:
         access_sides=["front"],
         access_evidence=evidence.model_copy(deep=True),
         complete_for_use=True,
+        installation="freestanding",
+        use_evidence=[evidence.model_copy(deep=True)],
         delivery_rule_id="tariff",
     )
     for record in (policy, tariff, product):

@@ -62,6 +62,15 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "observed_at": "2026-11-28T17:41:29.470593Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Als Ergänzung empfehlen wir KOLON Fußbodenschutz. Verstellbare Sitzhöhe. Verstellbare Sitztiefe. Verstellbare Stütze im Lendenwirbelbereich. Wippmechanismus. Automatische Neigungsspannung. Synchronisierter Wippmechanismus. Arretierbarer Wippmechanismus. 2-dimensional verstellbare Armlehnen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

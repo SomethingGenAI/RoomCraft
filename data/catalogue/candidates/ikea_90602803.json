@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+      "observed_at": "2026-11-28T17:42:22.905422Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden (separat erhältlich). Passt gut zu den anderen Produkten der Serie BRIMNES. Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 10 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+      "observed_at": "2026-11-28T17:42:22.905422Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Sturzgefahr – um das Risiko zu verringern, dass dieses Produkt herunterfällt, muss es sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

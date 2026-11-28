@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Lässt sich gut mit anderen Möbeln der HAVSTA Serie kombinieren. Knöpfe inklusive. Dieses Möbelstück sollte von zwei Personen montiert werden. Die Kommode bietet Platz für ca. 120 mittelgroße T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

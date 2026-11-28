@@ -264,3 +264,34 @@ def test_snapshot_from_before_optional_price_bounds_still_loads(
             (legacy_id, Jsonb(legacy)),
         )
         assert CatalogueStore(connection).load(legacy_id) == catalogue
+
+
+def test_legacy_snapshot_load_does_not_grandfather_missing_installation_review(
+    database: Database, catalogue: CatalogueFile
+) -> None:
+    from catalogue_fixtures import NOW, approve_record
+
+    from roomcraft_api.catalogue import validate_catalogue
+
+    product = catalogue.products[0]
+    product.installation = None
+    product.use_evidence = []
+    approve_record(product)
+    legacy = catalogue.model_dump(mode="json")
+    for item in legacy["products"]:
+        item.pop("installation")
+        item.pop("use_evidence")
+        item["price"].pop("valid_from")
+        item["price"].pop("valid_until")
+    raw = json.dumps(legacy, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    legacy_id = "sha256:" + hashlib.sha256(raw).hexdigest()
+    with database.connect() as connection:
+        connection.execute(
+            "INSERT INTO catalogue_snapshots (snapshot_id, payload) VALUES (%s, %s)",
+            (legacy_id, Jsonb(legacy)),
+        )
+        loaded = CatalogueStore(connection).load(legacy_id)
+        assert loaded == catalogue
+        result = validate_catalogue(loaded, postal_code="80331", as_of=NOW).assessments[0]
+        assert not result.eligible and result.snapshot is None
+        assert {i.field for i in result.issues} >= {"installation", "use_evidence"}

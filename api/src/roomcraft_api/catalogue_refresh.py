@@ -16,22 +16,34 @@ from pydantic import ValidationError
 
 from roomcraft_schema.catalogue import CatalogueFile, CatalogueProduct
 
-from .catalogue_sources import extract_ikea_candidate
+from .catalogue_sources import extract_ikea_candidate, extract_jysk_candidate
 from .catalogue_store import CatalogueStoreError, read_catalogue_file
 
 
 def refresh_ikea_product(
     original: CatalogueProduct, page: str, *, observed_at: datetime
 ) -> CatalogueProduct:
+    """Compatibility entry point for an explicitly IKEA-only refresh."""
+    if original.retailer_id != "ikea_de":
+        raise ValueError("refresh adapter supports IKEA Germany only")
+    return refresh_product(original, page, observed_at=observed_at)
+
+
+def refresh_product(
+    original: CatalogueProduct, page: str, *, observed_at: datetime
+) -> CatalogueProduct:
     """Create an unapproved exact-variant observation without mutating the archived product.
 
-    Manually reviewed category/access/clearance/component fields remain available for review.
+    Category/access/clearance evidence and component IDs remain available for review.
+    Completeness and installation conclusions reset along with approval.
     No old price/dimension/stock fact fills a missing source field. Image hashes are cleared
     even for the same URL: fresh image bytes must be acquired and hashed before embedding reuse.
     """
     original = CatalogueProduct.model_validate(original.model_dump())
-    if original.retailer_id != "ikea_de":
-        raise ValueError("refresh adapter supports IKEA Germany only")
+    extractors = {"ikea_de": extract_ikea_candidate, "jysk_de": extract_jysk_candidate}
+    extractor = extractors.get(original.retailer_id)
+    if extractor is None:
+        raise ValueError("unsupported retailer refresh adapter")
     if observed_at.tzinfo is None or observed_at.utcoffset() is None:
         raise ValueError("observation timestamp must include a timezone")
     if observed_at > datetime.now(UTC):
@@ -41,10 +53,11 @@ def refresh_ikea_product(
         original.dimensions.evidence if original.dimensions else None,
         original.price.evidence if original.price else None,
         original.availability.evidence if original.availability else None,
+        *original.use_evidence,
     ]
     if any(evidence and evidence.observed_at > observed_at for evidence in observations):
         raise ValueError("refresh cannot replace a newer observation")
-    fresh = extract_ikea_candidate(
+    fresh = extractor(
         page,
         url=str(original.product_url),
         variant_id=original.variant_id,
@@ -52,10 +65,22 @@ def refresh_ikea_product(
         observed_at=observed_at,
     )
     payload = original.model_dump()
-    for field in ("title", "identity_evidence", "dimensions", "price", "availability", "image_url"):
+    for field in (
+        "title",
+        "identity_evidence",
+        "dimensions",
+        "price",
+        "availability",
+        "image_url",
+        "use_evidence",
+    ):
         payload[field] = getattr(fresh, field)
     payload["approval"] = None
     payload["image_sha256"] = None
+    # Installation and completeness are conclusions about these exact source notes. A fresh
+    # warning or newly excluded component must never inherit an old positive conclusion.
+    payload["installation"] = None
+    payload["complete_for_use"] = None
     return CatalogueProduct.model_validate(payload)
 
 
@@ -67,7 +92,7 @@ def refresh_catalogue_product(
     original = next((p for p in catalogue.products if p.id == product_id), None)
     if original is None:
         raise ValueError("unknown catalogue product")
-    fresh = refresh_ikea_product(original, page, observed_at=observed_at)
+    fresh = refresh_product(original, page, observed_at=observed_at)
     catalogue.products = [fresh if p.id == product_id else p for p in catalogue.products]
     return catalogue
 

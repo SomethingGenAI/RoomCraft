@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
+      "observed_at": "2026-11-28T17:43:03.901669Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Zentraler Stützbalken enthalten. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Mit 2 oder 4 GULLABERG Bettkästen entsteht viel zusätzlicher Platz zum Aufbewahren. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
+      "observed_at": "2026-11-28T17:43:03.901669Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

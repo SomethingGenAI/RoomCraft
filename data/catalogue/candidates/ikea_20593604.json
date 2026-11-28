@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+      "observed_at": "2026-11-28T17:42:57.238748Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Kommode bietet Platz für ca. 90 mittelgroße T-Shirts. Die mitgelieferten Schrauben und Dübel können für die meisten massiven und Hohlwände verwendet werden. Für Massivholz Schraube(n) ohne Dübel benutzen. Bei Unsicherheit fachlichen Rat einholen. Mit justierbaren Fußkappen. Um Kratzer auf empfindlichen Oberflächen zu vermeiden, selbstklebende TRIXIG Bodengleiter hinzufügen. Separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+      "observed_at": "2026-11-28T17:42:57.238748Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

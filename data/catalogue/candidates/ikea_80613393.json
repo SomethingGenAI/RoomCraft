@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Normen: EN 1335 und ANSI/BIFMA X5.1.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

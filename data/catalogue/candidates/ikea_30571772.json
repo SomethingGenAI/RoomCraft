@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Es ist möglich, dass du die Schubladenfronten während der Montage oder nach längerem Gebrauch der Kommode anpassen musst, da die Kommode aus Massivholz besteht, einem Naturmaterial, das sich im Laufe der Zeit leicht verziehen kann. Das massive Kiefernholz ist ein lebendiges Naturmaterial – durch seine Varianten in Maserung, Farbe und Struktur wirkt jedes Stück einmalig. Lasiert und lackiert und daher langlebiger und pflegeleichter. Das Gesamtfassungsvermögen von STOREMOLLA beträgt etwa 330 Liter. Mit justierbaren Fußkappen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Wenn die Kommode nicht an der Wand verankert ist, lassen sich maximal 4 kleine Schubladen oder 2 kleine und 2 große Schubladen gleichzeitig öffnen.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

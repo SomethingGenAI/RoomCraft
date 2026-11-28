@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Kommode bietet Platz für ca. 45 mittelgroße T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

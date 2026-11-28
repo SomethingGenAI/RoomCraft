@@ -62,6 +62,15 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+      "observed_at": "2026-11-28T17:43:05.378586Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Das Tagesbett muss mit zwei 80x200 cm großen Matratzen ergänzt werden. Sie werden übereinandergelegt, wenn das Produkt als Einzelbett benutzt wird und nebeneinander, wenn man es als Doppelbett benutzt. Alle Produkte der Serie HEMNES passen gut dazu. Matratze und Bettzeug separat erhältlich. Inklusive Lattenrost. Das Tagesbett kann nicht als zwei Einzelbetten genutzt werden, da die Lattenroste verbunden sind; daher bei herausgezogenem Bettboden nur als Doppelbett verwenden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

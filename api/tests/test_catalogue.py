@@ -353,3 +353,32 @@ def test_price_validity_is_enforced_even_when_observation_is_fresh(
     assessment = validate_catalogue(catalogue, postal_code="80331", as_of=instant).assessments[0]
     assert assessment.eligible is eligible
     assert (assessment.snapshot is not None) is eligible
+
+
+@pytest.mark.parametrize("installation", [None, "wall_anchored", "wall_mounted", "other"])
+def test_unverified_installation_never_releases_solver_snapshot(
+    catalogue: CatalogueFile, installation: str | None
+) -> None:
+    catalogue.products[0].installation = installation
+    approve_record(catalogue.products[0])
+    result = _result(catalogue)
+    assert not result.eligible and result.snapshot is None
+    assert any(issue.field == "installation" for issue in result.issues)
+
+
+def test_approval_cannot_replace_component_and_installation_source_evidence(
+    catalogue: CatalogueFile,
+) -> None:
+    catalogue.products[0].use_evidence = []
+    approve_record(catalogue.products[0])
+    result = _result(catalogue)
+    assert not result.eligible and any(i.field == "use_evidence" for i in result.issues)
+
+
+def test_new_use_requirement_evidence_invalidates_earlier_review(catalogue: CatalogueFile) -> None:
+    evidence = catalogue.products[0].use_evidence[0]
+    evidence.observed_at = NOW
+    evidence.excerpt = "New mounting requirement"
+    result = _result(catalogue)
+    assert not result.eligible
+    assert any(i.code == "REVIEW_OUTDATED" for i in result.issues)

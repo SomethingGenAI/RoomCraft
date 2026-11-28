@@ -620,6 +620,13 @@ export interface CatalogueProduct {
   access_evidence?: Evidence | null;
   complete_for_use?: boolean | null;
   required_component_ids?: string[];
+  installation?: ("freestanding" | "wall_anchored" | "wall_mounted" | "other") | null;
+  /**
+   * Source notes for component and installation review; not approval.
+   *
+   * @maxItems 32
+   */
+  use_evidence?: Evidence[];
   delivery_rule_id?: string | null;
   approval?: Approval | null;
 }

@@ -100,6 +100,9 @@ def extract_ikea_candidate(
     measurements = _IkeaMeasurements()
     measurements.feed(page)
     dimensions = _ikea_dimensions(raw_dims, measurements.values, evidence)
+    notes = _IkeaUseNotes()
+    notes.feed(page)
+    notes.close()
     offer = raw.get("offers")
     if isinstance(offer, list):
         offer = offer[0] if len(offer) == 1 else None
@@ -144,6 +147,7 @@ def extract_ikea_candidate(
         dimensions=dimensions,
         price=price,
         availability=availability,
+        use_evidence=[evidence("#" + section, note) for section, note in notes.notes().items()],
     )
 
 
@@ -169,6 +173,74 @@ def _products(value: object) -> Iterator[dict[str, object]]:
             yield from _products(value["@graph"])
         if _has_type(value, "ProductGroup"):
             yield from _products(value.get("hasVariant", []))
+
+
+class _IkeaUseNotes(HTMLParser):
+    """Capture only source component/safety sections, never navigation or customer reviews.
+
+    A missing mounting warning does not establish freestanding use. The extractor never
+    classifies installation, completeness or clearance; a content-bound review must do that.
+    """
+
+    sections = {
+        "SEC_product-details-good-to-know",
+        "SEC_product-details-safety-and-compliance",
+    }
+    void = {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr",
+    }
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.stack: list[str] = []
+        self.section: str | None = None
+        self.chunks: dict[str, list[str]] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        identity = dict(attrs).get("id")
+        if identity in self.sections:
+            if self.section or identity in self.chunks:
+                raise ValueError("duplicate or nested IKEA use-requirement section")
+            self.section = identity
+            self.chunks[identity] = []
+        if self.section and tag not in self.void:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.section and tag not in self.void:
+            if not self.stack or self.stack[-1] != tag:
+                raise ValueError("malformed IKEA use-requirement section")
+            self.stack.pop()
+            if tag in {"p", "div", "li", "span"}:
+                self.chunks[self.section].append(" ")
+            if not self.stack:
+                self.section = None
+
+    def handle_data(self, data: str) -> None:
+        if self.section and not any(tag in {"script", "style"} for tag in self.stack):
+            self.chunks[self.section].append(data)
+
+    def notes(self) -> dict[str, str]:
+        if self.section:
+            raise ValueError("unclosed IKEA use-requirement section")
+        return {
+            key: note
+            for key, chunks in self.chunks.items()
+            if (note := " ".join("".join(chunks).split()))
+        }
 
 
 class _IkeaMeasurements(HTMLParser):
@@ -333,6 +405,7 @@ class _JyskMeasurements(HTMLParser):
         self.field: str | None = None
         self.row: dict[str, str] = {}
         self.values: list[str] = []
+        self.use_notes: dict[str, str] = {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "tr":
@@ -349,6 +422,20 @@ class _JyskMeasurements(HTMLParser):
             self.field = None
         if tag == "tr" and self.row.get("th", "").strip() == "Größe montiert":
             self.values.append(self.row.get("td", "").strip())
+        if tag == "tr" and self.row.get("th", "").strip() in {
+            "Art",
+            "Montagestatus",
+            "Eigenschaften",
+            "Funktionen",
+            "Inklusive",
+            "Sicherheit",
+        }:
+            key = self.row["th"].strip()
+            value = " ".join(self.row.get("td", "").split())
+            if key in self.use_notes and value != self.use_notes[key]:
+                raise ValueError("conflicting JYSK use-requirement rows")
+            if value:
+                self.use_notes[key] = value
 
 
 def extract_jysk_candidate(
@@ -455,6 +542,10 @@ def extract_jysk_candidate(
         dimensions=dimensions,
         price=_offer_price(offer, evidence),
         availability=availability,
+        use_evidence=[
+            evidence("Technical table: " + key, note)
+            for key, note in measurements.use_notes.items()
+        ],
     )
 
 

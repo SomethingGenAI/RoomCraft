@@ -5,6 +5,9 @@ The catalogue schema, validation/quotation and snapshot storage are implemented.
 The [28 Nov acquisition manifest](acquisition-2026-11-28.json) records exact page URLs, timestamps,
 page hashes, parser hash, candidate file hashes and image evidence for 97 new records. The
 earlier [BILLY 002.638.50](candidates/ikea_00263850.json) remains separately traceable in Git.
+The [use-evidence manifest](use-evidence-2026-11-28.json) records the next candidate revision:
+all 98 now retain source component/installation notes, with before/after hashes. The original
+manifest still describes the original acquisition; it is not overwritten by later enrichment.
 All 98 have a sourced price, image hash and actual Gemini image embedding; 97 have assembled
 width/depth/overall height. Full pages and image/vector caches are ignored, not redistributed
 in Git. Committed excerpts contain product facts, not customer reviews or personal data.
@@ -19,8 +22,8 @@ in Git. Committed excerpts contain product facts, not customer reviews or person
 | Bed frames | 12 |
 
 These counts do not fulfil the commitment to 80–120 **validated** products yet. All still need
-reviewed clearance/access, front/access orientation, complete-product/component confirmation,
-style tags, destination-specific availability, delivery terms and approval. Bed-frame prices
+reviewed clearance/access, front/access orientation, complete-product/component and installation
+confirmation, style tags, destination-specific availability, delivery terms and approval. Bed-frame prices
 must not become the price of a usable bed without its required mattress/slats. Generic InStock
 and country-level shipping do not establish Munich fulfilment. No candidate is automatically
 loaded into the application or solver.
@@ -30,6 +33,21 @@ JYSK HALSTED, HAGE and VANDBORG offers use sale-expiry timestamps without a time
 records were not guessed into the catalogue. TOSSBERG/MALSKÄR `ikea_49508200` publishes seat
 heights but no overall height, so its assembled dimensions remain missing. Unsupported source
 data and failed requests remain visible in the manifest. This is not recurring-scrape approval.
+
+## Installation, component and delivery review
+
+[Source review notes](review-notes.md) retain the confirmed examples and remaining work.
+BILLY requires secure anchoring and overhead installation space; the checker currently verifies
+assembled placement, not mounting feasibility. NEIDEN excludes its slatted base and mattress;
+a frame's height/price cannot stand in for a complete bed. These facts are preserved as source
+text, not inferred by a model or converted into fabricated measurements. The installation gate
+is temporary conservative enforcement, not a decision to remove wardrobes/shelves from scope.
+
+The extractor retains IKEA's specific good-to-know/safety sections and selected JYSK technical
+rows, excluding navigation and reviews. Notes do not replace reading assembly instructions and
+reviewing exact variants. Missing, duplicate, malformed or oversized IKEA sections cannot become
+an automatic approval. The source enrichment leaves prices, dimensions and image hashes untouched;
+it does not advance their observation dates or invalidate matching image vectors.
 
 ## Schema and validation
 
@@ -45,8 +63,11 @@ Catalogue validation:
   rounds physical extents upward to whole cm. Prices must be exact whole EUR cents.
 - Requires assembled dimensions, exact variant identity, image/link, agreed style tags,
   dated price/availability, complete product cost/components, operational clearance and
-  required access sides. Packaging sizes, unknown fields and unsupported operating envelopes
-  are ineligible. Non-front operational clearance is currently unsupported; the other three
+  required access sides. Component/installation source notes and an explicit installation
+  review are mandatory. Only reviewed freestanding products can currently pass; anchored,
+  wall-mounted or other installation needs remain unsupported. Absence of a source warning
+  never establishes freestanding use. Packaging sizes, unknown fields and unsupported operating
+  envelopes are ineligible. Non-front operational clearance is currently unsupported; the other three
   sides must be explicitly established as zero.
 - Computes clearance from sourced travel, door-leaf width, evidenced no-motion construction,
   or an explicitly reviewed category heuristic. Equal-leaf division requires confirmed equal
@@ -166,7 +187,8 @@ facts. These are trusted operator commands, not public client or agent tools. Th
 orchestrator must bind the loaded snapshot to the request and reject a superseded response
 before rendering, alongside room/budget/pin revision checks. No HTTP acceptance path exists yet.
 
-Offline refresh consumes an explicitly acquired exact-variant IKEA page and writes a new file:
+Offline refresh consumes an explicitly acquired exact-variant IKEA Germany or JYSK Germany
+page and writes a new file:
 
 ```bash
 uv run python -m roomcraft_api.catalogue_refresh /path/to/catalogue.json ikea_00263850 /path/to/new-page.html --observed-at ACTUAL_ISO_ACQUISITION_TIME --output /path/to/review-candidate.json
@@ -174,8 +196,9 @@ uv run python -m roomcraft_api.catalogue_refresh /path/to/catalogue.json ikea_00
 
 It replaces observed title/dimensions/price/availability/image URL. Missing source fields remain
 missing; generic stock does not establish delivery to a postcode. It retains manual access,
-clearance and component evidence for review, clears product approval and clears image hash even
-if the URL is unchanged. Acquire and hash fresh image bytes before reusing/generating embeddings;
+clearance evidence and component IDs for review. It replaces source use notes, resets installation
+and completeness conclusions, and clears approval/image hash even if the URL is unchanged.
+Acquire and hash fresh image bytes before reusing/generating embeddings;
 old vectors remain valid only for their original content identity. Every refreshed observation
 requires review under the current content-bound approval model, even if its price is unchanged.
 Splitting routine freshness approvals from geometry review is a possible later policy decision.
@@ -183,13 +206,15 @@ Splitting routine freshness approvals from geometry review is a possible later p
 Invalid/older/future observations fail without changing the original record or advancing its
 dates. A failed acquisition/parse leaves the previous snapshot subject to its existing freshness
 expiry; it is not marked freshly checked. Output cannot overwrite an existing file. There is
-no scheduler or network fetch in this transformer. Recurring acquisition, second-retailer support
-and automatic destination/delivery observations remain outstanding.
+no scheduler or network fetch in this transformer. Recurring acquisition and automatic
+destination/delivery observations remain outstanding.
+Both retailer adapters use the same observation-age and approval-invalidation checks.
 
 The PostgreSQL tests use an explicit loopback `ROOMCRAFT_TEST_DATABASE_URL` ending in `_test`
 and temporary schemas. They exercise actual migrations, concurrent connections, rollback,
 immutability, corrupted rows, stale/destination exclusion and SQL-like retailer text. Refresh
-tests use labelled synthetic pages. These tests do not load an approved production catalogue.
+tests use labelled synthetic pages for both retailers. These tests do not load an approved
+production catalogue.
 
 ## Image embeddings and style ranking
 

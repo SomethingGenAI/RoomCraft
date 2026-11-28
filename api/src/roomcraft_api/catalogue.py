@@ -31,7 +31,7 @@ def review_hash(record: BaseModel) -> str:
     """Hash reviewable content; this computes no approval and authenticates no reviewer."""
     raw = record.model_dump(mode="json", exclude={"approval"})
     if isinstance(record, CatalogueProduct):
-        _omit_unspecified_price_bounds(raw)
+        _omit_unspecified_additions(raw)
     return _hash(raw)
 
 
@@ -45,11 +45,11 @@ def catalogue_snapshot_id(catalogue: CatalogueFile) -> str:
     """Bind catalogue consumers to the exact facts, policy and review assertions."""
     raw = catalogue.model_dump(mode="json")
     for product in raw["products"]:
-        _omit_unspecified_price_bounds(product)
+        _omit_unspecified_additions(product)
     return _hash(raw)
 
 
-def _omit_unspecified_price_bounds(product: dict[str, object]) -> None:
+def _omit_unspecified_additions(product: dict[str, object]) -> None:
     # Bounds were added after immutable catalogue storage. An absent bound and explicit null
     # have the same meaning; preserve old review/snapshot hashes when neither was supplied.
     price = product.get("price")
@@ -57,6 +57,12 @@ def _omit_unspecified_price_bounds(product: dict[str, object]) -> None:
         for key in ("valid_from", "valid_until"):
             if price.get(key) is None:
                 price.pop(key, None)
+    # Historical snapshots remain readable, but the current eligibility rules below require
+    # a sourced installation review. Reading history must not silently grandfather eligibility.
+    if product.get("installation") is None:
+        product.pop("installation", None)
+    if not product.get("use_evidence"):
+        product.pop("use_evidence", None)
 
 
 def validate_catalogue(
@@ -89,6 +95,7 @@ def validate_catalogue(
             )
             if s is not None
         ]
+        sources.extend(product.use_evidence)
         for source in sources:
             issues.extend(_source(source, "evidence", as_of))
             if product.approval is not None and product.approval.reviewed_at < source.observed_at:
@@ -122,6 +129,22 @@ def validate_catalogue(
                     "components",
                     "INCOMPLETE_PRODUCT",
                     "Required components must be included and costed.",
+                )
+            )
+        if not product.use_evidence:
+            issues.append(
+                _issue(
+                    "use_evidence", "MISSING", "Component and installation evidence is required."
+                )
+            )
+        if product.installation is None:
+            issues.append(_issue("installation", "MISSING", "Installation review is required."))
+        elif product.installation != "freestanding":
+            issues.append(
+                _issue(
+                    "installation",
+                    "UNSUPPORTED",
+                    "Mounting, anchoring and other installation requirements are not yet verified.",
                 )
             )
         dimensions = None

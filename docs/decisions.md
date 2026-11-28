@@ -46,6 +46,37 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+
+### Component/installation evidence and two-retailer refresh (ROO-18/35, schema boundary)
+
+**28 Nov 2026, implementation under Nam's full-A goal; review pending Nam/Luis (A) and
+Ishani (B).** Exact source inspection found manufacturer-required anchoring/overhead space
+(BILLY), additional bed components (NEIDEN) and combination-specific installation (BRIMNES).
+Existing geometry checks describe the assembled furniture; they do not verify mounting.
+
+Added required eligibility evidence and explicit installation classification. Only reviewed
+freestanding products can pass today; unknown/anchored/wall-mounted/other requirements remain
+ineligible until exact constraints and user confirmation can be represented and verified. This
+is conservative enforcement of known unsupported requirements, not a scope change removing
+wardrobes/shelves. No mounting gap, assembly envelope, wall material or drilling permission is
+inferred. Retained source notes remain untrusted data; they cannot confer approval or authorize
+an agent tool. Optional schema defaults permit loading old snapshots, while current eligibility
+still rejects missing installation review. Missing additions preserve historical content hashes.
+
+All 98 candidates now have source use notes and chained enrichment hashes. Notes were extracted
+from specific IKEA component/safety sections and selected JYSK technical rows; no absence-based
+installation/completeness classification occurs. Full assembly review is still outstanding.
+Offline refresh now dispatches by the trusted retailer ID to both IKEA and JYSK; exact variant
+checks, freshness ordering and immutable originals apply to both. It replaces source notes and
+resets completeness/installation conclusions, approval and image hash. Missing new facts cannot
+inherit positive conclusions. No recurring acquisition or automatic product approval is added.
+
+[Source review and delivery-model gaps](../data/catalogue/review-notes.md). IKEA's actual public
+fees require order-value bands and/or package limits beyond the current flat/free-threshold
+model. No invented universal delivery tariff was installed. Mounting support, complete bed
+bundles, destination availability, applicable delivery terms and catalogue policy review remain
+full-goal work. Browser source checks do not establish RoomCraft UI acceptance or physical fit.
+
 ### Source coverage, assembled measurements and price validity (ROO-18/34/35, schema boundary)
 
 **28 Nov 2026, implementing Nam's full-catalogue request.** Review owners: Nam/Luis (A) and

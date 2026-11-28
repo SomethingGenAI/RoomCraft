@@ -523,6 +523,31 @@
           },
           "type": "array"
         },
+        "installation": {
+          "anyOf": [
+            {
+              "enum": [
+                "freestanding",
+                "wall_anchored",
+                "wall_mounted",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "use_evidence": {
+          "description": "Source notes for component and installation review; not approval.",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
         "delivery_rule_id": {
           "anyOf": [
             {

@@ -53,6 +53,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+      "observed_at": "2026-11-28T17:40:57.280377Z",
+      "locator": "Technical table: Art",
+      "excerpt": "\"Schreibtisch\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+      "observed_at": "2026-11-28T17:40:57.280377Z",
+      "locator": "Technical table: Montagestatus",
+      "excerpt": "\"Selbstmontage\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

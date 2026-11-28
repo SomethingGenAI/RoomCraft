@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "observed_at": "2026-11-28T17:42:42.277102Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Passt gut zu den anderen Produkten der Serie BRIMNES. In die Schublade passen ca. 15 Paar gefaltete Hosen oder 30 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "observed_at": "2026-11-28T17:42:42.277102Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Vorsichtig hantieren! Beschädigte Kanten oder Kratzer in der Oberfläche können zum plötzlichen Springen oder Zerbrechen des Glases führen. Seitlichen Aufprall vermeiden; an den Kanten ist das Glas besonders empfindlich.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

@@ -139,6 +139,12 @@ class CatalogueProduct(StrictModel):
     access_evidence: Evidence | None = None
     complete_for_use: StrictBool | None = None
     required_component_ids: list[Id] = Field(default_factory=list)
+    installation: Literal["freestanding", "wall_anchored", "wall_mounted", "other"] | None = None
+    use_evidence: list[Evidence] = Field(
+        default_factory=list,
+        max_length=32,
+        description="Source notes for component and installation review; not approval.",
+    )
     delivery_rule_id: Id | None = None
     approval: Approval | None = None
 

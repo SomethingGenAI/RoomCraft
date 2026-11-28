@@ -76,7 +76,9 @@ def test_refresh_preserves_history_but_invalidates_approval_and_vectors(
         product.clearance == original.clearance
         and product.access_evidence == original.access_evidence
     )
-    assert product.style_tags == original.style_tags and product.complete_for_use is True
+    assert product.style_tags == original.style_tags
+    assert product.complete_for_use is None and product.installation is None
+    assert product.use_evidence == []  # Missing new notes must not inherit old evidence.
     assert refreshed.delivery_rules == ikea_catalogue.delivery_rules
     assert refreshed.policy == ikea_catalogue.policy and ikea_catalogue.model_dump_json() == before
     assessment = validate_catalogue(refreshed, postal_code="80331", as_of=REFRESHED_AT)
@@ -167,3 +169,69 @@ def test_catalogue_file_has_a_bounded_read(tmp_path: Path) -> None:
     path.write_bytes(b" " * 8_000_001)
     with pytest.raises(CatalogueStoreError, match="TOO_LARGE"):
         read_catalogue_file(path)
+
+
+def test_jysk_refresh_retains_variant_identity_and_invalidates_use_conclusions(
+    catalogue: CatalogueFile,
+) -> None:
+    product = catalogue.products[0]
+    product.retailer_id = "jysk_de"
+    product.variant_id = "1234567"
+    product.product_url = HttpUrl("https://jysk.de/buro/schreibtische/synthetic-desk")
+    product.image_sha256 = "sha256:" + "c" * 64
+    approve_record(product)
+    before = catalogue.model_dump_json()
+    page = (
+        _html(
+            {
+                "@type": "ProductGroup",
+                "hasVariant": [
+                    {
+                        "@type": "Product",
+                        "sku": "1234567",
+                        "name": "Synthetic JYSK desk",
+                        "image": "https://example.test/new.jpg",
+                        "offers": {
+                            "@type": "Offer",
+                            "url": str(product.product_url),
+                            "price": "80",
+                            "priceCurrency": "EUR",
+                            "availability": "https://schema.org/InStock",
+                        },
+                    }
+                ],
+            }
+        )
+        + """<table>
+        <tr><th>Größe montiert</th><td>Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm</td></tr>
+        <tr><th>Montagestatus</th><td>Selbstmontage</td></tr>
+        <tr><th>Sicherheit</th><td>Must anchor to wall</td></tr>
+        </table>"""
+    )
+    fresh = refresh_catalogue_product(catalogue, product.id, page, observed_at=REFRESHED_AT)
+    updated = fresh.products[0]
+    assert updated.id == product.id and updated.variant_id == "1234567"
+    assert updated.price.amount == "80" and updated.dimensions.height.value == "75"
+    assert updated.approval is updated.installation is updated.complete_for_use is None
+    assert updated.image_sha256 is None
+    assert updated.availability.postal_codes == []
+    assert "Must anchor" in " ".join(e.excerpt for e in updated.use_evidence)
+    assert catalogue.model_dump_json() == before
+    assert fresh.policy == catalogue.policy and fresh.delivery_rules == catalogue.delivery_rules
+    with pytest.raises(ValueError):
+        refresh_catalogue_product(
+            catalogue, product.id, page.replace('"1234567"', '"7654321"'), observed_at=REFRESHED_AT
+        )
+    assert catalogue.model_dump_json() == before
+
+
+def test_refresh_cannot_replace_newer_installation_evidence(
+    ikea_catalogue: CatalogueFile, source: dict[str, object]
+) -> None:
+    ikea_catalogue.products[0].use_evidence[0].observed_at = REFRESHED_AT + timedelta(seconds=1)
+    before = ikea_catalogue.model_dump_json()
+    with pytest.raises(ValueError, match="newer"):
+        refresh_catalogue_product(
+            ikea_catalogue, "test_product", _html(source), observed_at=REFRESHED_AT
+        )
+    assert ikea_catalogue.model_dump_json() == before

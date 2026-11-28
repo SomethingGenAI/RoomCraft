@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Mit Federholzrahmen und Mittelbalken. Matratze und Bettzeug separat erhältlich. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }

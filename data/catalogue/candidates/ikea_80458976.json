@@ -62,6 +62,21 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Matratze und Bettzeug separat erhältlich. Mit Federholzrahmen und Mittelbalken. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Für dieses Bettgestell mit Aufbewahrung eine Matratze mit einem Höchstgewicht von 60 kg verwenden. Ist die Matratze zu schwer, kann der Federholzrahmen plötzlich herunterfallen und Verletzungen verursachen. Die Abriebfestigkeit dieses Bezugs wurde in 50.000 Zyklen getestet. 15.000 Zyklen und mehr sind angemessen für Möbelstücke, die der täglichen Benutzung in Haushalten standhalten sollen. Werte über 30.000 bedeuten gute Abriebfestigkeit. Der Bezug hat einen Lichtechtheitswert (Widerstandskraft gegen Ausbleichen) von 5-6 auf einer Skala von 1 bis 8. Im Branchenstandard gelten Werte ab 4 und höher als angemessen für den Hausgebrauch.\""
+    }
+  ],
   "delivery_rule_id": null,
   "approval": null
 }
