@@ -76,7 +76,10 @@ one does not itself grant permission. A changed manifest or held-out artifact fa
 current development files are not reopened: their freeze-time hashes remain in the manifest.
 Verification prints no case contents and does not run a benchmark or produce a KPI result.
 
-Future final-evaluation runners must bind the exact verified input bytes, manifest digest,
-request reference and actual code/model configuration into their run evidence; a one-time
-integrity check does not authorize consuming subsequently changed files. Those runners, the
-same-model baseline and human rating interfaces are still separate implementation work.
+The [final engine runner](final.md) now binds the exact verified input bytes, manifest digest,
+request reference and actual code/configuration into its run evidence. Its capture helper
+consumes the same bytes it checked, without reopening changed files. Tests use only authored
+temporary fixtures; the actual held-out inventory and final run remain pending. The full
+production-agent/language/same-model comparison remains separate work. Human collection has
+a [draft protocol](human-evaluation.md) and [observation scorer](human-scores.md); actual
+participants, measurements and ratings are not supplied by either tool.

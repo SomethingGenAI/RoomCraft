@@ -46,6 +46,23 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Frozen engine runner and human observation workflow
+
+**28 Nov 2026, implemented under Nam's independent-A goal; methodology review pending
+Nam/Luis (A), Ishani (B) and the eventual study owners.** The final engine runner consumes
+an exact-byte capture only after the existing team-request/digest gate. Each room's sealed
+expectations carry three initial selections and trusted contexts. It retains malformed
+inputs, failures, raw results, missing language coverage and code/limit identity; it never
+repairs data or invents an agent callback. Only authored temporary fixtures have been run.
+
+The human collection kit supplies blank room/physical/edit/blind/UAT forms. The separate
+scorer reports two-rater edit success, standard SUS, ratings and paired times/preferences,
+including missing/invalid/failed observations. Proposed K3 success requires both independent
+raters; this conservative policy still needs review. Pilot users cannot inflate the eligible
+UAT sample. Assertions/digests are not proof of real people, measurements, consent or fit.
+No participant records were accessed, no actual held-out run occurred and no KPI is certified.
+See [final runner](../evaluation/final.md) and [human workflow](../evaluation/human-evaluation.md).
+
 ### Independent A work and local test frontend
 
 **28 Nov 2026, Nam's explicit task clarification.** Finish what A can implement and test

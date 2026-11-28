@@ -12,7 +12,10 @@ A [paired optional feng shui comparison](../docs/feng-shui.md#measured-developme
 also runs on the existing dev cases via `uv run python -m evaluation.feng_shui`. Both modes
 verified 58/60 requests; among 58 fully assessed pairs the enabled weighted penalty improved
 in 16, tied in 38 and worsened in four grid-fallback cases. Raw failures/missing scores remain.
-The actual held-out set is not frozen.
+The [final engine runner](final.md) now executes exact sealed room requests after the explicit
+final-evaluation gate, preserving failures and all three budget slots. Only authored temporary
+fixtures have tested it; the actual held-out set is not frozen. A [human collection kit](human-evaluation.md)
+and [scorer](human-scores.md) prepare K3/K4/K5 arithmetic without supplying human results.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
 

@@ -8,8 +8,11 @@ import os
 import stat
 import sys
 from collections import Counter
+from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
+from types import MappingProxyType
 from typing import Annotated, Literal
 
 from pydantic import Field, StrictInt, field_validator, model_validator
@@ -22,6 +25,7 @@ from .prepare_data import write_immutable
 
 MAX_BYTES = 2_000_000
 MANIFEST_NAME = "freeze-manifest.json"
+MAX_CAPTURE_BYTES = 128_000_000
 RelativePath = Annotated[str, Field(min_length=1, max_length=240)]
 
 
@@ -237,10 +241,23 @@ def seal(root: Path, index: FreezeIndex) -> str:
     return sha256(content.encode())
 
 
-def verify_frozen(
-    root: Path, manifest_path: Path, *, expected_sha256: str, final_evaluation_request: str
-) -> FreezeManifest:
-    """Read held-out bytes only for a team-requested evaluation; verify before consumption."""
+@dataclass(frozen=True)
+class VerifiedFrozenBytes:
+    """Exact bytes checked against the independently recorded manifest digest."""
+
+    manifest_bytes: bytes
+    held_out_bytes: Mapping[str, bytes]
+
+
+def _verify_frozen(
+    root: Path,
+    manifest_path: Path,
+    *,
+    expected_sha256: str,
+    final_evaluation_request: str,
+    capture: bool,
+) -> tuple[FreezeManifest, VerifiedFrozenBytes]:
+    """Shared gate; capture and validate the same read, never reopen for consumption."""
     if not final_evaluation_request.strip():
         raise PermissionError("an explicit team final-evaluation request is required")
     content, _ = _read(manifest_path.parent, manifest_path.name)
@@ -253,11 +270,46 @@ def verify_frozen(
         if case.partition == "held_out"
         for path in (case.input_path, case.expected_path, case.provenance_path)
     }
+    captured = {}
+    byte_count = 0
     for file in manifest.files:
         if file.path in held_out_paths:
+            if capture and byte_count + file.byte_count > MAX_CAPTURE_BYTES:
+                raise ValueError("frozen snapshot exceeds the capture memory limit")
             raw, value = _read(root, file.path)
             if _fingerprint(file.path, raw, value) != file:
                 raise ValueError(f"frozen artifact changed: {file.path}")
+            if capture:
+                captured[file.path] = raw
+                byte_count += len(raw)
+    return manifest, VerifiedFrozenBytes(content, MappingProxyType(captured))
+
+
+def load_verified_frozen(
+    root: Path, manifest_path: Path, *, expected_sha256: str, final_evaluation_request: str
+) -> VerifiedFrozenBytes:
+    """Return immutable captured held-out bytes only after the complete freeze gate passes."""
+    _, snapshot = _verify_frozen(
+        root,
+        manifest_path,
+        expected_sha256=expected_sha256,
+        final_evaluation_request=final_evaluation_request,
+        capture=True,
+    )
+    return snapshot
+
+
+def verify_frozen(
+    root: Path, manifest_path: Path, *, expected_sha256: str, final_evaluation_request: str
+) -> FreezeManifest:
+    """Read held-out bytes only for a team-requested evaluation; verify before consumption."""
+    manifest, _ = _verify_frozen(
+        root,
+        manifest_path,
+        expected_sha256=expected_sha256,
+        final_evaluation_request=final_evaluation_request,
+        capture=False,
+    )
     return manifest
 
 
