@@ -25,6 +25,7 @@ from .room import (
     SlopedZone,
     WindowOpening,
 )
+from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLimits, SolveResult
 
 __all__ = [
     "SCHEMA_VERSION",
@@ -43,8 +44,13 @@ __all__ = [
     "Point",
     "Preference",
     "ProductSnapshot",
+    "RecoveryFeedback",
+    "RecoveryResult",
+    "RevisionAttempt",
     "Room",
     "SlopedZone",
+    "SolveLimits",
+    "SolveResult",
     "Verification",
     "VerificationContext",
     "Violation",

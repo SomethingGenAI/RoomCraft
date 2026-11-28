@@ -1,0 +1,322 @@
+"""CP-SAT geometry and preferences, independent of checker predicates."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import combinations
+
+from ortools.sat.python import cp_model
+
+from roomcraft_schema import CatalogueItem, DoorOpening, Plan, Room, VerificationContext
+
+Expr = cp_model.LinearExpr | int
+Box = tuple[Expr, Expr, Expr, Expr]
+
+
+@dataclass
+class ItemVariables:
+    x: cp_model.IntVar
+    y: cp_model.IntVar
+    rotation: cp_model.IntVar
+    box: Box
+    clearance: Box | None
+
+
+class PlacementModel:
+    """One finite integer placement model; the driver adds walkway cuts."""
+
+    def __init__(self, room: Room, plan: Plan, context: VerificationContext) -> None:
+        self.model = cp_model.CpModel()
+        self.items: dict[str, ItemVariables] = {}
+        self.width = max(p.x_cm for p in room.outline)
+        self.depth = max(p.y_cm for p in room.outline)
+        self._serial = 0
+        outside = _outside_cells(room)
+        obstacles = []
+        for obstacle in room.obstacles:
+            margin = context.policy.radiator_clearance_cm if obstacle.kind == "radiator" else 0
+            obstacles.append(
+                (
+                    obstacle.x_cm - margin,
+                    obstacle.y_cm - margin,
+                    obstacle.x_cm + obstacle.w_cm + margin,
+                    obstacle.y_cm + obstacle.d_cm + margin,
+                )
+            )
+        fixed = {p.item: p for p in context.pinned_placements}
+        owned = {o.id: o for o in room.owned_items}
+        for item in plan.items:
+            data = (
+                context.products[item.product_id]
+                if isinstance(item, CatalogueItem)
+                else owned[item.owned_item_id]
+            )
+            if not isinstance(item, CatalogueItem) and data.mode == "fixed":
+                fixed[item.id] = data.placement
+            variables = self._item(
+                item.id,
+                data.w_cm,
+                data.d_cm,
+                data.front_clearance_cm,
+                context.policy.allowed_rotations,
+            )
+            self.items[item.id] = variables
+            self._contain(variables.box, outside)
+            if variables.clearance is not None:
+                self._contain(variables.clearance, outside)
+                for obstacle in obstacles:
+                    self._separate(variables.clearance, obstacle)
+            for obstacle in obstacles:
+                self._separate(variables.box, obstacle)
+            for zone in room.keep_free_zones:
+                self._separate(
+                    variables.box,
+                    (zone.x_cm, zone.y_cm, zone.x_cm + zone.w_cm, zone.y_cm + zone.d_cm),
+                )
+            for opening in room.openings:
+                if isinstance(opening, DoorOpening):
+                    if opening.swing == "outward":
+                        continue
+                    depth = opening.width_cm
+                else:
+                    if data.height_cm <= opening.sill_height_cm:
+                        continue
+                    depth = context.policy.window_clearance_cm
+                self._separate(
+                    variables.box,
+                    _strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth),
+                )
+            if data.height_cm > room.ceiling_height_cm:
+                self.model.add_bool_or([])
+            for slope in room.sloped_zones:
+                if data.height_cm <= slope.low_height_cm:
+                    continue
+                rise = room.ceiling_height_cm - slope.low_height_cm
+                required = (data.height_cm - slope.low_height_cm) * slope.full_height_at_cm
+                # Whole-cm positions must be at least the exact rational threshold.
+                depth = min(
+                    slope.full_height_at_cm,
+                    (required + rise - 1) // rise,
+                    max(self.width, self.depth),
+                )
+                a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
+                length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
+                self._separate(variables.box, _strip(room, slope.wall, 0, length, depth))
+            if item.id in fixed:
+                pin = fixed[item.id]
+                self.model.add(variables.x == pin.x_cm)
+                self.model.add(variables.y == pin.y_cm)
+                self.model.add(variables.rotation == pin.rotation)
+        for a, b in combinations(self.items.values(), 2):
+            self._separate(a.box, b.box)
+            if a.clearance is not None:
+                self._separate(a.clearance, b.box)
+            if b.clearance is not None:
+                self._separate(b.clearance, a.box)
+        self._access_approaches(room, context, outside)
+        self._preferences(room, plan)
+
+    def assignment_variables(self) -> list[cp_model.IntVar]:
+        return [v for item in self.items.values() for v in (item.x, item.y, item.rotation)]
+
+    def _name(self, prefix: str) -> str:
+        self._serial += 1
+        return f"{prefix}_{self._serial}"
+
+    def _item(
+        self, name: str, width: int, depth: int, clearance: int, rotations: list[int]
+    ) -> ItemVariables:
+        m = self.model
+        x, y = m.new_int_var(0, self.width, f"{name}_x"), m.new_int_var(0, self.depth, f"{name}_y")
+        rotation = m.new_int_var_from_domain(
+            cp_model.Domain.from_values(rotations), f"{name}_rotation"
+        )
+        w = m.new_int_var(min(width, depth), max(width, depth), f"{name}_w")
+        d = m.new_int_var(min(width, depth), max(width, depth), f"{name}_d")
+        reserved = None
+        if clearance:
+            limit = max(self.width, self.depth, width, depth) + clearance
+            reserved = tuple(
+                m.new_int_var(-limit, 2 * limit, f"{name}_clear_{i}") for i in range(4)
+            )
+        choices = []
+        for angle in rotations:
+            active = m.new_bool_var(f"{name}_faces_{angle}")
+            choices.append(active)
+            m.add(rotation == angle).only_enforce_if(active)
+            rw, rd = (depth, width) if angle in (90, 270) else (width, depth)
+            m.add(w == rw).only_enforce_if(active)
+            m.add(d == rd).only_enforce_if(active)
+            if reserved is not None:
+                offsets = {
+                    0: (0, rd, rw, rd + clearance),
+                    90: (-clearance, 0, 0, rd),
+                    180: (0, -clearance, rw, 0),
+                    270: (rw, 0, rw + clearance, rd),
+                }[angle]
+                for v, origin, delta in zip(reserved, (x, y, x, y), offsets, strict=True):
+                    m.add(v == origin + delta).only_enforce_if(active)
+        m.add_exactly_one(choices)
+        return ItemVariables(x, y, rotation, (x, y, x + w, y + d), reserved)
+
+    def _separate(self, a: Box, b: Box) -> None:
+        choices = [self.model.new_bool_var(self._name("apart")) for _ in range(4)]
+        for choice, comparison in zip(
+            choices, (a[2] <= b[0], b[2] <= a[0], a[3] <= b[1], b[3] <= a[1]), strict=True
+        ):
+            self.model.add(comparison).only_enforce_if(choice)
+        self.model.add_bool_or(choices)
+
+    def _contain(self, box: Box, outside: list[Box]) -> None:
+        for constraint in (box[0] >= 0, box[1] >= 0, box[2] <= self.width, box[3] <= self.depth):
+            self.model.add(constraint)
+        for cell in outside:
+            self._separate(box, cell)
+
+    def _abs(self, value: Expr, bound: int) -> cp_model.IntVar:
+        result = self.model.new_int_var(0, bound, self._name("abs"))
+        self.model.add_abs_equality(result, value)
+        return result
+
+    def _max(self, values: list[Expr], bound: int) -> cp_model.IntVar:
+        result = self.model.new_int_var(0, bound, self._name("max"))
+        self.model.add_max_equality(result, values)
+        return result
+
+    def _preferences(self, room: Room, plan: Plan) -> None:
+        # All penalties use twice-centimetres, including centre-to-centre distances.
+        bound = 4 * (self.width + self.depth)
+        targets: dict[str, tuple[Expr, Expr]] = {
+            key: (v.box[0] + v.box[2], v.box[1] + v.box[3]) for key, v in self.items.items()
+        }
+        for opening in room.openings:
+            box = _strip(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
+            targets[opening.id] = (box[0] + box[2], box[1] + box[3])
+        for obstacle in room.obstacles:
+            targets[obstacle.id] = (
+                2 * obstacle.x_cm + obstacle.w_cm,
+                2 * obstacle.y_cm + obstacle.d_cm,
+            )
+        penalties = []
+        for pref in plan.preferences:
+            item = self.items[pref.item]
+            cx, cy = item.box[0] + item.box[2], item.box[1] + item.box[3]
+            if pref.type == "against_wall":
+                distances = []
+                for a, b in zip(room.outline, room.outline[1:] + room.outline[:1], strict=True):
+                    xgap = self._max(
+                        [0, min(a.x_cm, b.x_cm) - item.box[2], item.box[0] - max(a.x_cm, b.x_cm)],
+                        bound,
+                    )
+                    ygap = self._max(
+                        [0, min(a.y_cm, b.y_cm) - item.box[3], item.box[1] - max(a.y_cm, b.y_cm)],
+                        bound,
+                    )
+                    distances.append(2 * (xgap + ygap))
+                penalty = self.model.new_int_var(0, bound, self._name("wall"))
+                self.model.add_min_equality(penalty, distances)
+            else:
+                tx, ty = targets[pref.target]
+                dx, dy = tx - cx, ty - cy
+                ax, ay = self._abs(dx, bound), self._abs(dy, bound)
+                if pref.type == "near":
+                    penalty = ax + ay
+                elif pref.type == "far_from":
+                    penalty = bound - ax - ay
+                else:
+                    # Zero inside the forward 90-degree cone; soft penalty outside it.
+                    penalty = self.model.new_int_var(0, bound, self._name("facing"))
+                    for angle, expression in (
+                        (0, ax - dy),
+                        (90, ay + dx),
+                        (180, ax + dy),
+                        (270, ay - dx),
+                    ):
+                        active = self.model.new_bool_var(self._name("direction"))
+                        self.model.add(item.rotation == angle).only_enforce_if(active)
+                        self.model.add(item.rotation != angle).only_enforce_if(active.Not())
+                        value = self._max([0, expression], bound)
+                        self.model.add(penalty == value).only_enforce_if(active)
+            penalties.append(pref.weight * penalty)
+        if penalties:
+            self.model.minimize(sum(penalties))
+
+    def _access_approaches(
+        self, room: Room, context: VerificationContext, outside: list[Box]
+    ) -> None:
+        """Necessary local access squares; global connectivity remains independently checked.
+
+        Work in doubled centimetres so odd walkway widths retain exact half-cm centres.
+        These squares may overlap one another, operational clearance and keep-free zones.
+        """
+        width = context.policy.walkway_width_cm
+        physical = [(o.x_cm, o.y_cm, o.x_cm + o.w_cm, o.y_cm + o.d_cm) for o in room.obstacles]
+        blockers = [v.box for v in self.items.values()] + physical + outside
+        for key, item in self.items.items():
+            for side in context.access_sides[key]:
+                cx = self.model.new_int_var(0, 2 * self.width, self._name("access_x"))
+                cy = self.model.new_int_var(0, 2 * self.depth, self._name("access_y"))
+                square = (cx - width, cy - width, cx + width, cy + width)
+                for constraint in (
+                    square[0] >= 0,
+                    square[1] >= 0,
+                    square[2] <= 2 * self.width,
+                    square[3] <= 2 * self.depth,
+                ):
+                    self.model.add(constraint)
+                for blocker in blockers:
+                    self._separate(square, tuple(2 * edge for edge in blocker))
+                for angle in context.policy.allowed_rotations:
+                    active = self.model.new_bool_var(self._name("access_direction"))
+                    self.model.add(item.rotation == angle).only_enforce_if(active)
+                    self.model.add(item.rotation != angle).only_enforce_if(active.Not())
+                    direction = (
+                        angle + {"front": 0, "left": 90, "back": 180, "right": 270}[side]
+                    ) % 360
+                    if direction in (0, 180):
+                        normal = (
+                            2 * item.box[3] + width if direction == 0 else 2 * item.box[1] - width
+                        )
+                        conditions = (cy == normal, cx >= 2 * item.box[0], cx <= 2 * item.box[2])
+                    else:
+                        normal = (
+                            2 * item.box[0] - width if direction == 90 else 2 * item.box[2] + width
+                        )
+                        conditions = (cx == normal, cy >= 2 * item.box[1], cy <= 2 * item.box[3])
+                    for condition in conditions:
+                        self.model.add(condition).only_enforce_if(active)
+
+
+def _strip(
+    room: Room, wall: int, offset: int, length: int, depth: int
+) -> tuple[int, int, int, int]:
+    """Construct an inward rectangle by wall direction, without checker helpers."""
+    a, b = room.outline[wall], room.outline[(wall + 1) % len(room.outline)]
+    if b.x_cm > a.x_cm:
+        return a.x_cm + offset, a.y_cm, a.x_cm + offset + length, a.y_cm + depth
+    if b.x_cm < a.x_cm:
+        return a.x_cm - offset - length, a.y_cm - depth, a.x_cm - offset, a.y_cm
+    if b.y_cm > a.y_cm:
+        return a.x_cm - depth, a.y_cm + offset, a.x_cm, a.y_cm + offset + length
+    return a.x_cm, a.y_cm - offset - length, a.x_cm + depth, a.y_cm - offset
+
+
+def _outside_cells(room: Room) -> list[Box]:
+    """Tile the bounding box; ray parity identifies cells outside an orthogonal outline."""
+    xs, ys = sorted({p.x_cm for p in room.outline}), sorted({p.y_cm for p in room.outline})
+    edges = list(zip(room.outline, room.outline[1:] + room.outline[:1], strict=True))
+    result = []
+    for left, right in zip(xs, xs[1:], strict=False):
+        for top, bottom in zip(ys, ys[1:], strict=False):
+            # Doubled midpoints avoid floating-point boundary decisions.
+            mx, my = left + right, top + bottom
+            crossings = sum(
+                1
+                for a, b in edges
+                if a.x_cm == b.x_cm
+                and 2 * a.x_cm > mx
+                and 2 * min(a.y_cm, b.y_cm) < my < 2 * max(a.y_cm, b.y_cm)
+            )
+            if crossings % 2 == 0:
+                result.append((left, top, right, bottom))
+    return result

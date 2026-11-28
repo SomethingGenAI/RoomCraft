@@ -46,6 +46,36 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### CP-SAT placement and bounded recovery (ROO-19/30/31/33, schema boundary)
+
+**28 Nov 2026, Nam's full-Subgroup-A implementation request; A+B review pending.**
+Boundary reviewers remain Luis Leutbecher (A) and Ishani Budhwar (B), not claimed reviews.
+The library adds shared solve limits/outcomes, revision attempts and structured recovery
+feedback, with generated JSON Schema and TypeScript consumers.
+
+- Code places furniture using the four facings selected by Nam. Independent CP-SAT
+  geometry covers concave outlines, operational clearance, room exclusions and each
+  item's height-dependent roof strip. It also requires a local access square; the
+  independent verifier still checks complete door-to-item reachability for every candidate.
+- A failed walkway assignment is excluded and re-solved. Time and candidate limits
+  remain distinct from proven infeasibility. Geometry/checker disagreement stops as an
+  error. Feasible, independently valid candidates need not be proven preference-optimal.
+- Preference penalties use twice-centimetres: Manhattan centres for near/far, a forward
+  90-degree cone for facing, and distance to finite wall segments for against-wall.
+  Weights are 1–5. These implemented semantics still need layout-quality evaluation.
+- Three revision rounds means the initial selection (round zero) plus up to three
+  rule/agent revisions. Code tries one lowest-priority optional removal before requesting
+  substitution. Required/must-have/owned/pinned items remain protected. All retries and
+  revisions share one time and candidate budget; unknown feasibility does not trigger removal.
+- Subgroup B supplies the real substitution adapter, network cancellation, model/spend
+  configuration and persistent request/cost logs. Without that adapter the library returns
+  an explicit substitution-needed result. Late responses are rejected. This adds no agent tool.
+
+See [solver/README](../solver/README.md) for interfaces and limitations. The new tests are
+synthetic development cases, not final KPI measurements or physical validation. Catalogue
+eligibility, category coverage, delivery aggregation and browser integration remain separate
+work; this implementation does not certify those upstream inputs.
+
 ### Independent verification implementation (ROO-19, schema boundary)
 
 **28 Nov 2026, Nam's implementation request; A+B review pending.** Boundary reviewers:
@@ -68,9 +98,9 @@ four facing directions for the engine. The rest of PR #2 is still under review.
   cannot inherit its verification. Report identities include the full policy and
   trusted context as well as room/plan inputs and checker version.
 
-Details and commands are in [solver/README](../solver/README.md). This implements the
-verification foundation only; catalogue eligibility, solver placement and the API
-acceptance gate are not yet wired. Delivery aggregation, clearance-heuristic validation
+Details and commands are in [solver/README](../solver/README.md). This entry records the
+verification foundation; the subsequent placement/recovery entry above extends it.
+Catalogue eligibility and the API acceptance gate are not yet wired. Delivery aggregation, clearance-heuristic validation
 and the production policy still need the review already listed above.
 
 ### Branch naming (whole repo)

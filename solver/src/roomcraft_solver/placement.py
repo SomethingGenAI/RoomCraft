@@ -1,0 +1,162 @@
+"""Bounded CP-SAT placement followed by mandatory independent verification."""
+
+from __future__ import annotations
+
+from time import monotonic
+
+from ortools.sat.python import cp_model
+from pydantic import ValidationError
+
+from roomcraft_schema import (
+    CatalogueItem,
+    ItemPlacement,
+    Plan,
+    Room,
+    SolveLimits,
+    SolveResult,
+    Verification,
+    VerificationContext,
+    check_plan_against_room,
+)
+from roomcraft_schema.solving import SolveStatus
+
+from .checker import report_is_current, verify_plan
+from .placement_model import PlacementModel
+
+
+def solve_layout(
+    room: Room, selection: Plan, context: VerificationContext, limits: SolveLimits
+) -> SolveResult:
+    """Place a trusted selection; proposal positions/verification have no authority.
+
+    Pins come from context and fixed furniture from room. Every other position is
+    decided here. Timeout and candidate exhaustion are never proof of infeasibility.
+    The elapsed budget includes preprocessing and verification; a single checker
+    call is synchronous and additionally bounded by its grid-node policy.
+    """
+    started = monotonic()
+    attempts = 0
+    report = None
+
+    def outcome(status: SolveStatus, reason: str, plan: Plan | None = None) -> SolveResult:
+        return SolveResult(
+            status=status,
+            reason=reason,
+            plan=plan,
+            report=report,
+            attempts=attempts,
+            elapsed_s=monotonic() - started,
+        )
+
+    try:
+        limits = SolveLimits.model_validate(limits.model_dump())
+        room = Room.model_validate(room.model_dump())
+        context = VerificationContext.model_validate(context.model_dump())
+        # Do not parse a candidate-supplied verification or proposed placement.
+        data = selection.model_dump(exclude={"verification", "placements"})
+        data["placements"] = []
+        selection = Plan.model_validate(data)
+    except ValidationError:
+        return outcome("invalid_input", "Input does not conform to the shared schema.")
+    owned = {o.id: o for o in room.owned_items}
+    known = {i.id for i in selection.items}
+    positions = {p.item: p for p in context.pinned_placements if p.item in known}
+    for item in selection.items:
+        if not isinstance(item, CatalogueItem):
+            original = owned.get(item.owned_item_id)
+            if original is not None and original.mode == "fixed":
+                positions[item.id] = ItemPlacement(item=item.id, **original.placement.model_dump())
+    selection.placements = list(positions.values())
+    if check_plan_against_room(selection, room):
+        return outcome("invalid_input", "Selection references do not match the room.")
+    report = verify_plan(room, selection, context)
+    if report.input_issues:
+        if all(issue.code == "GRID_LIMIT" for issue in report.input_issues):
+            return outcome("search_limit", "Verification grid exceeds the configured limit.")
+        return outcome("invalid_input", "Selection conflicts with trusted requirements.")
+    if any(v.code == "OVER_BUDGET" for v in report.violations):
+        return outcome("infeasible", "Selection exceeds the trusted budget, including delivery.")
+    width = max(p.x_cm for p in room.outline)
+    depth = max(p.y_cm for p in room.outline)
+    if (width // 5 + 1) * (depth // 5 + 1) > context.policy.max_grid_nodes:
+        return outcome("search_limit", "Verification grid exceeds the configured limit.")
+    if selection.items and context.policy.walkway_width_cm > min(width, depth):
+        return outcome("infeasible", "Required access width exceeds the room bounds.")
+    for item in selection.items:
+        facts = (
+            context.products[item.product_id]
+            if isinstance(item, CatalogueItem)
+            else owned[item.owned_item_id]
+        )
+        extents = []
+        for angle in context.policy.allowed_rotations:
+            w, d = (facts.d_cm, facts.w_cm) if angle in (90, 270) else (facts.w_cm, facts.d_cm)
+            extents.append(
+                (
+                    w + (facts.front_clearance_cm if angle in (90, 270) else 0),
+                    d + (facts.front_clearance_cm if angle in (0, 180) else 0),
+                )
+            )
+        if facts.height_cm > room.ceiling_height_cm or not any(
+            w <= width and d <= depth for w, d in extents
+        ):
+            return outcome("infeasible", f"Item {item.id} exceeds the room bounds or ceiling.")
+    if selection.items and any(o.kind == "radiator" for o in room.obstacles):
+        if context.policy.radiator_clearance_cm > max(width, depth):
+            return outcome("infeasible", "Radiator clearance covers the entire room.")
+    model = PlacementModel(room, selection, context)
+    if model.model.validate():
+        return outcome("error", "CP-SAT rejected the constructed constraint model.")
+    while attempts < limits.max_candidates:
+        remaining = limits.time_limit_s - (monotonic() - started)
+        if remaining <= 0:
+            return outcome("timeout", "Placement time budget exhausted.")
+        solver = cp_model.CpSolver()
+        solver.parameters.max_time_in_seconds = remaining
+        solver.parameters.num_search_workers = limits.num_workers
+        solver.parameters.random_seed = limits.random_seed
+        status = solver.solve(model.model)
+        if status == cp_model.INFEASIBLE:
+            return outcome(
+                "infeasible", "No layout satisfies the configured constraints and access checks."
+            )
+        if status == cp_model.UNKNOWN:
+            return outcome("timeout", "CP-SAT did not resolve feasibility within the time budget.")
+        if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+            return outcome("error", "CP-SAT could not evaluate the constraint model.")
+        attempts += 1
+        data = selection.model_dump(exclude={"verification"})
+        data["placements"] = [
+            ItemPlacement(
+                item=key,
+                x_cm=solver.value(v.x),
+                y_cm=solver.value(v.y),
+                rotation=solver.value(v.rotation),
+            )
+            for key, v in model.items.items()
+        ]
+        candidate = Plan.model_validate(data)
+        report = verify_plan(room, candidate, context)
+        if monotonic() - started >= limits.time_limit_s:
+            return outcome("timeout", "Time budget exhausted before verified completion.")
+        if not report.complete:
+            if report.input_issues and all(i.code == "GRID_LIMIT" for i in report.input_issues):
+                return outcome("search_limit", "Verification grid exceeds the configured limit.")
+            return outcome("error", "Independent verification could not complete.")
+        if not report_is_current(report, room, candidate, context):
+            return outcome("error", "Independent report does not match the candidate inputs.")
+        if report.passed:
+            candidate.verification = Verification(
+                passed=True,
+                checker_version=report.checker_version,
+                checked_at=report.checked_at,
+                input_hash=report.input_hash,
+                total_cents=report.total_cents,
+                violations=[],
+            )
+            return outcome("verified", "Placement passed every independent check.", candidate)
+        if any(v.code != "NO_WALKWAY" for v in report.violations):
+            return outcome("error", "Solver geometry disagrees with the independent checker.")
+        variables = model.assignment_variables()
+        model.model.add_forbidden_assignments(variables, [[solver.value(v) for v in variables]])
+    return outcome("search_limit", "Candidate limit reached while checking reachable access.")

@@ -438,6 +438,64 @@ export interface Point {
   y_cm: number;
 }
 /**
+ * Facts for a backend substitution adapter, not permission to relax constraints.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RecoveryFeedback".
+ */
+export interface RecoveryFeedback {
+  revision_round: number;
+  reason: string;
+  violations: Violation[];
+  input_issues: InputIssue[];
+  protected_item_ids: string[];
+  removable_item_ids: string[];
+  remaining_time_s: number;
+  remaining_candidates: number;
+}
+/**
+ * Ordered K2 evidence; no result claims that a model was called when none was.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RecoveryResult".
+ */
+export interface RecoveryResult {
+  status: "verified" | "needs_substitution" | "revision_limit" | "stopped";
+  /**
+   * @minItems 1
+   * @maxItems 4
+   */
+  attempts:
+    | [RevisionAttempt]
+    | [RevisionAttempt, RevisionAttempt]
+    | [RevisionAttempt, RevisionAttempt, RevisionAttempt]
+    | [RevisionAttempt, RevisionAttempt, RevisionAttempt, RevisionAttempt];
+  feedback: RecoveryFeedback;
+  elapsed_s: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RevisionAttempt".
+ */
+export interface RevisionAttempt {
+  revision_round: number;
+  resolved_by: "initial" | "rule" | "agent";
+  removed_item_id?: string | null;
+  result: SolveResult;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SolveResult".
+ */
+export interface SolveResult {
+  status: "verified" | "infeasible" | "timeout" | "search_limit" | "invalid_input" | "error";
+  plan?: Plan | null;
+  report?: CheckReport | null;
+  attempts: number;
+  elapsed_s: number;
+  reason: string;
+}
+/**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "Room".
  */
@@ -518,6 +576,18 @@ export interface SlopedZone {
    * Distance from the wall at which the ceiling reaches ceiling_height_cm.
    */
   full_height_at_cm: number;
+}
+/**
+ * Runtime settings supplied by code, never by an agent proposal.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SolveLimits".
+ */
+export interface SolveLimits {
+  time_limit_s: number;
+  max_candidates: number;
+  random_seed?: number;
+  num_workers?: number;
 }
 /**
  * Authoritative constraints, independent of what a candidate plan claims.

@@ -1,10 +1,57 @@
 # Planning engine
 
-The independent verifier is implemented. CP-SAT placement, catalogue eligibility/import,
-orchestration and the application integration are still to be implemented on this branch.
+Independent verification, CP-SAT placement, weighted preferences and bounded rule-first
+recovery are implemented as an in-process library. Catalogue eligibility/import, the real
+model adapter and application integration are still to be implemented on this branch.
 This work is based on the unmerged shared-schema PR #2, not a replacement for it.
 
 ## Library interface
+
+Call `roomcraft_solver.placement.solve_layout(room, selection, context, limits)` for one
+selection or `roomcraft_solver.recovery.solve_with_recovery(...)` for bounded recovery.
+Both consume the shared Pydantic models; `SolveLimits` requires explicit time and candidate
+limits. The solver ignores proposal coordinates/verification and restores original pins
+and fixed owned positions from trusted state. All accepted placements have passed the
+independent checker. Failed outcomes contain no displayable plan.
+
+Statuses distinguish `verified`, proven `infeasible` under the configured policy,
+`timeout`, `search_limit`, `invalid_input` and internal `error`. A timeout or failed
+independent check never becomes a success or an infeasibility claim. `SolveResult.report`
+is the last actual checker report; before a candidate exists it may be incomplete and
+contain unplaced items. The solver reason describes its separate feasibility conclusion.
+
+CP-SAT constructs its own room-complement tiles, rotated rectangles, clearance regions,
+opening/obstacle exclusions and height-dependent roof strips. It also requires a local
+approach square on every access side. This is necessary but insufficient for connectivity:
+every candidate still goes through the independent walkway check. Failed walkway assignments
+are excluded and re-solved within the shared time/candidate limits. Geometry disagreements
+with the independent checker stop as errors. No checker geometry is reused by the solver.
+
+Preference weights (1–5) multiply penalties expressed in twice-centimetres:
+
+- `near` minimizes Manhattan centre distance to the target; `far_from` maximizes it.
+- `facing` penalizes a target outside the item's forward 90-degree cone.
+- `against_wall` minimizes footprint distance to an actual finite wall segment,
+  including concave walls, rather than just the bounding box.
+
+These are soft preferences and cannot override hard constraints. Finding a verified
+candidate does not imply optimality when CP-SAT returns a feasible incumbent at its limit.
+
+Recovery records the initial solve as round zero and allows at most three revisions.
+After proven infeasibility, code first drops the lowest-priority eligible optional item
+(largest priority number); it removes dangling preferences as well. Required, must-have,
+owned and pinned items are protected. If the rule cannot resolve it, an optional backend
+substitution adapter receives structured facts and the remaining resources. A subsequent
+proposal is revalidated and solved from scratch. Without the adapter, the result explicitly
+says `needs_substitution`. It never invents an agent response. The same global time and
+candidate limits cover all solver retries/revisions; incomplete search stops recovery.
+
+The synchronous substitution adapter is Subgroup B's integration point, not a new agent
+tool. It must implement network timeout/cancellation, configured model access, request/API
+cost logging and spend limits. Late responses cannot release plans, but this library cannot
+interrupt a synchronous network call. Each attempt records resolver, revision, any removal,
+actual solver timing and rejection evidence for K2/K6; persistent request logging remains
+an API responsibility. No model/provider or production policy is assumed by the library.
 
 `roomcraft_solver.checker.verify_plan(room, plan, context)` reconstructs the geometry from
 the shared models and returns a `CheckReport`. It revalidates structures, ignores any
@@ -72,7 +119,7 @@ requiring unsupported side/back operational clearance must not be treated as cov
 ## Independent evidence
 
 The checker imports schema types but no OR-Tools, solver predicates or solver preprocessing.
-`checker_walkway.py` belongs to the checker; future solver code must not reuse its geometric
+`checker_walkway.py` belongs to the checker; solver code must not reuse its geometric
 helpers when building constraints. Structural schema validation may invoke schema helpers,
 but the checker independently recalculates containment and every geometric test.
 
@@ -80,6 +127,7 @@ Run from the repository root:
 
 ```bash
 uv run pytest solver/tests/test_checker.py
+uv run pytest solver/tests/test_placement.py solver/tests/test_recovery.py
 uv run pytest
 uv run ruff check
 uv run ruff format --check

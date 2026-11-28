@@ -1,0 +1,201 @@
+"""Bounded rule-first recovery. Model access belongs to Subgroup B's backend adapter."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from time import monotonic
+
+from pydantic import ValidationError
+
+from roomcraft_schema import CatalogueItem, OwnedRef, Plan, Room, SolveLimits, VerificationContext
+from roomcraft_schema.solving import (
+    RecoveryFeedback,
+    RecoveryResult,
+    RevisionAttempt,
+    SolveResult,
+)
+
+Substitute = Callable[[Plan, RecoveryFeedback], Plan | None]
+
+
+def solve_with_recovery(
+    room: Room,
+    selection: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    *,
+    substitute: Substitute | None = None,
+) -> RecoveryResult:
+    """Initial attempt plus at most three revisions, sharing time/candidate limits.
+
+    A backend adapter may supply a proposed selection, never acceptance. Before each
+    adapter call, code first tries one optional removal when possible. Only proven
+    infeasibility permits revision; malformed inputs, unknown feasibility and errors
+    stop. Without an adapter, structured feedback identifies the integration need.
+
+    The adapter must enforce its own network timeout/cancellation and API spend cap
+    using feedback.remaining_time_s and backend configuration. It is synchronous;
+    an over-deadline response is discarded. This library never calls an LLM itself.
+    """
+    from .placement import solve_layout
+
+    started = monotonic()
+    limits = SolveLimits.model_validate(limits.model_dump())
+    room = Room.model_validate(room.model_dump())
+    context = VerificationContext.model_validate(context.model_dump())
+    selection = Plan.model_validate(selection.model_dump(exclude={"verification", "placements"}))
+    original = selection.model_copy(deep=True)
+    protected = set(context.required_item_ids) | {p.item for p in context.pinned_placements}
+    protected |= {
+        i.id for i in original.items if isinstance(i, OwnedRef) or i.role == "must_have" or i.pinned
+    }
+    attempts: list[RevisionAttempt] = []
+    used_candidates = 0
+
+    def feedback() -> RecoveryFeedback:
+        result = attempts[-1].result
+        report = result.report
+        return RecoveryFeedback(
+            revision_round=len(attempts) - 1,
+            reason=result.reason,
+            violations=report.violations if report else [],
+            input_issues=report.input_issues if report else [],
+            protected_item_ids=sorted(protected),
+            removable_item_ids=[i.id for i in _optional(selection, protected)],
+            remaining_time_s=max(0, limits.time_limit_s - (monotonic() - started)),
+            remaining_candidates=max(0, limits.max_candidates - used_candidates),
+        )
+
+    def finish(status: str, reason: str | None = None) -> RecoveryResult:
+        facts = feedback()
+        if reason is not None:
+            facts.reason = reason
+        return RecoveryResult(
+            status=status, attempts=attempts, feedback=facts, elapsed_s=monotonic() - started
+        )
+
+    rule_due = True
+    source = "initial"
+    removed = None
+    for revision in range(4):
+        remaining = limits.time_limit_s - (monotonic() - started)
+        candidates = limits.max_candidates - used_candidates
+        if remaining <= 0 or candidates <= 0:
+            result = SolveResult(
+                status="timeout" if remaining <= 0 else "search_limit",
+                reason="Request resource budget exhausted.",
+                attempts=0,
+                elapsed_s=0,
+            )
+        elif not _protected_unchanged(original, selection, protected):
+            result = SolveResult(
+                status="invalid_input",
+                reason="Protected selection was changed.",
+                attempts=0,
+                elapsed_s=0,
+            )
+        else:
+            per_attempt = SolveLimits.model_validate(
+                {**limits.model_dump(), "time_limit_s": remaining, "max_candidates": candidates}
+            )
+            result = solve_layout(room, selection, context, per_attempt)
+        used_candidates += result.attempts
+        attempts.append(
+            RevisionAttempt(
+                revision_round=revision, resolved_by=source, removed_item_id=removed, result=result
+            )
+        )
+        if result.status == "verified":
+            return finish("verified")
+        if result.status != "infeasible":
+            return finish("stopped")
+        if revision == 3:
+            return finish("revision_limit")
+        choices = _optional(selection, protected)
+        if rule_due and choices:
+            removed = choices[0].id
+            selection = _without(selection, removed)
+            rule_due, source = False, "rule"
+        else:
+            if substitute is None:
+                return finish("needs_substitution")
+            facts = feedback()
+            if facts.remaining_time_s <= 0 or facts.remaining_candidates <= 0:
+                return finish("stopped", "Request resource budget exhausted before substitution.")
+            proposed = substitute(selection.model_copy(deep=True), facts.model_copy(deep=True))
+            if monotonic() - started >= limits.time_limit_s:
+                late = SolveResult(
+                    status="timeout",
+                    reason="Substitution exceeded the time budget.",
+                    attempts=0,
+                    elapsed_s=0,
+                )
+                attempts.append(
+                    RevisionAttempt(revision_round=revision + 1, resolved_by="agent", result=late)
+                )
+                return finish("stopped")
+            if proposed is None:
+                return finish("needs_substitution")
+            try:
+                selection = Plan.model_validate(
+                    proposed.model_dump(exclude={"verification", "placements"})
+                )
+            except ValidationError:
+                invalid = SolveResult(
+                    status="invalid_input",
+                    reason="Invalid substitution schema.",
+                    attempts=0,
+                    elapsed_s=0,
+                )
+                attempts.append(
+                    RevisionAttempt(
+                        revision_round=revision + 1, resolved_by="agent", result=invalid
+                    )
+                )
+                return finish("stopped")
+            rule_due, source, removed = True, "agent", None
+    raise AssertionError("bounded revision loop did not return")
+
+
+def _optional(selection: Plan, protected: set[str]) -> list[CatalogueItem]:
+    return sorted(
+        (
+            i
+            for i in selection.items
+            if isinstance(i, CatalogueItem)
+            and i.role == "optional"
+            and not i.pinned
+            and i.id not in protected
+        ),
+        key=lambda i: i.priority,
+        reverse=True,
+    )
+
+
+def _without(selection: Plan, item_id: str) -> Plan:
+    data = selection.model_dump(exclude={"verification", "placements"})
+    data["items"] = [i.model_dump() for i in selection.items if i.id != item_id]
+    data["preferences"] = [
+        p.model_dump() for p in selection.preferences if p.item != item_id and p.target != item_id
+    ]
+    return Plan.model_validate(data)
+
+
+def _protected_unchanged(original: Plan, selection: Plan, protected: set[str]) -> bool:
+    selected = {i.id: i for i in selection.items}
+    if not protected.issubset(selected):
+        return False
+    for item in original.items:
+        if item.id not in protected:
+            continue
+        other = selected[item.id]
+        if isinstance(item, OwnedRef):
+            if other != item:
+                return False
+        elif (
+            not isinstance(other, CatalogueItem)
+            or (item.role == "must_have" and other.role != "must_have")
+            or (item.pinned and (not other.pinned or item.product_id != other.product_id))
+        ):
+            return False
+    return True

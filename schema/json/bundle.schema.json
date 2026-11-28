@@ -760,6 +760,147 @@
       "title": "ProductSnapshot",
       "type": "object"
     },
+    "RecoveryFeedback": {
+      "additionalProperties": false,
+      "description": "Facts for a backend substitution adapter, not permission to relax constraints.",
+      "properties": {
+        "revision_round": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Violation"
+          },
+          "type": "array"
+        },
+        "input_issues": {
+          "items": {
+            "$ref": "#/$defs/InputIssue"
+          },
+          "type": "array"
+        },
+        "protected_item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removable_item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "remaining_time_s": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "remaining_candidates": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision_round",
+        "reason",
+        "violations",
+        "input_issues",
+        "protected_item_ids",
+        "removable_item_ids",
+        "remaining_time_s",
+        "remaining_candidates"
+      ],
+      "title": "RecoveryFeedback",
+      "type": "object"
+    },
+    "RecoveryResult": {
+      "additionalProperties": false,
+      "description": "Ordered K2 evidence; no result claims that a model was called when none was.",
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "needs_substitution",
+            "revision_limit",
+            "stopped"
+          ],
+          "type": "string"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/RevisionAttempt"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
+        },
+        "feedback": {
+          "$ref": "#/$defs/RecoveryFeedback"
+        },
+        "elapsed_s": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "feedback",
+        "elapsed_s"
+      ],
+      "title": "RecoveryResult",
+      "type": "object"
+    },
+    "RevisionAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "revision_round": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "resolved_by": {
+          "enum": [
+            "initial",
+            "rule",
+            "agent"
+          ],
+          "type": "string"
+        },
+        "removed_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "result": {
+          "$ref": "#/$defs/SolveResult"
+        }
+      },
+      "required": [
+        "revision_round",
+        "resolved_by",
+        "result"
+      ],
+      "title": "RevisionAttempt",
+      "type": "object"
+    },
     "Room": {
       "additionalProperties": false,
       "properties": {
@@ -889,6 +1030,95 @@
         "full_height_at_cm"
       ],
       "title": "SlopedZone",
+      "type": "object"
+    },
+    "SolveLimits": {
+      "additionalProperties": false,
+      "description": "Runtime settings supplied by code, never by an agent proposal.",
+      "properties": {
+        "time_limit_s": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_candidates": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "random_seed": {
+          "default": 0,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "num_workers": {
+          "default": 1,
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "time_limit_s",
+        "max_candidates"
+      ],
+      "title": "SolveLimits",
+      "type": "object"
+    },
+    "SolveResult": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "infeasible",
+            "timeout",
+            "search_limit",
+            "invalid_input",
+            "error"
+          ],
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "attempts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "elapsed_s": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "elapsed_s",
+        "reason"
+      ],
+      "title": "SolveResult",
       "type": "object"
     },
     "Verification": {
