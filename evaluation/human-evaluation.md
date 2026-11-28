@@ -114,6 +114,11 @@ Record **confirmed / discrepancy / not checked** per claim, signed deviations, e
 reasons. Photos need separate consent. Preserve original failures and separately version any
 correction/recheck. Report all five attempted rooms.
 
+The [physical measurement scorer](physical.md) now validates a preregistered anonymous
+claim inventory and supplied observations, computes signed decimal differences with explicit
+uncertainty/tolerance, and retains missing or unchecked claims. It does not supply measurements
+or certify fit. Registration, consent, evidence and protocol completeness still need human review.
+
 ## 4. K3 edit sheet — 40 cases, two independent raters
 
 Review expected intent **before** running each case; reset to its recorded initial state.

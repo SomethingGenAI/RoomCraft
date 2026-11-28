@@ -2,7 +2,7 @@
 
 Implemented: a versioned prompt, bounded Gemini calls, trusted-fact proposal compilation,
 independent grading, raw output retention and offline replay. **No usable live model layout has
-been returned yet.** The first three generation attempts failed at the provider; their records
+been returned yet.** Four baseline generation attempts failed at the provider; their records
 are preserved below. This is not a measured geometry/style comparison against the real B agent.
 
 The baseline lives entirely in evaluation code. Product API/solver/UI code imports none of it.
@@ -83,15 +83,25 @@ Actual 28 Nov observations (same first dev room; no prompt/placement repairs):
 | 20261128T195153007931Z | 3 / 1 | Provider unavailable after 28.30 s; two unattempted. Exact HTTP status was not yet recorded. |
 | 20261128T195335977416Z | 1 / 1 | HTTP 504 after 28.30 s, with the original 30-second timeout. |
 | 20261128T195552564611Z | 1 / 1 | HTTP 503 after 2.93 s, after configuring a 60-second timeout. |
+| 20261128T215902200264Z | 1 / 1 | HTTP 504 after 58.58 s; token counting succeeded (3,313 input tokens), no response or usage returned. |
 
 No response text or usage counts were returned. Each attempt retains US$0.0342 of conservative
-reservation, US$0.1026 across all three runs; actual charges are unknown. These transport failures
-cannot establish a model geometry-failure rate or support an engine-superiority claim. All five
+reservation, US$0.1368 across all four baseline runs; actual charges are unknown. These transport failures
+cannot establish a model geometry-failure rate or support an engine-superiority claim. All six
 separately run engine references passed, but they contain no model/real-catalogue integration.
 The final offline replay at `baseline-replay-20261128T200102074379Z` preserves the first run's
 failed/unattempted observations and explicitly reports no checked candidates (rate undefined).
 An additional replay at `baseline-replay-20261128T200535747328Z` records the complete current
 grader/checker/schema code hashes after the final provenance audit; outcomes remain unchanged.
+
+On Nam's request to diagnose access, a separate one-request diagnostic sent only “Reply exactly
+OK.” to the same configured model, with a 32-token ceiling, thinking disabled, no schema/tools,
+no retry and a 60-second timeout. It returned HTTP 503 after 9.23 s. The sanitized record is
+`artifacts/provider-check/minimal-20261128T220143207985Z.json`; it is not a baseline case or
+model-quality result. This makes the large baseline prompt an unlikely sole cause. Metadata
+and token counting succeed, and embeddings have succeeded, while generation remains unavailable.
+No authentication/quota error was observed; the exact upstream cause and billing remain unknown.
+No key replacement, additional credit, automatic fallback or successful generation is claimed.
 
 Checks: 43 authored baseline tests and the full 815-test Python suite pass, including 18 actual
 local PostgreSQL tests. Coverage includes invalid coordinates/facts, protected items, injection

@@ -22,6 +22,11 @@ and [scorer](human-scores.md) prepare K3/K4/K5 arithmetic without supplying huma
 20 edits, initial contexts and a strict saved-response scorer. Labels are provisional and
 human-review-pending; no actual B/model predictions or extraction accuracy have been measured.
 This contract belongs to evaluation, not the production API. Missing outputs remain explicit.
+The [cheaper-alternatives evaluator](alternatives.md) runs the actual service and independently
+checks every offered replacement, retaining failed targets and missing human ratings. Only
+authored synthetic cases have run; the real 20-product study is pending. The
+[physical measurement scorer](physical.md) compares registered observations with explicit
+uncertainty/tolerance and preserves missing checks. No real measurements have been supplied.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
 

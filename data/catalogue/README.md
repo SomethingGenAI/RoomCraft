@@ -45,6 +45,12 @@ now documents all 19 shelves: 17 fixed-open configurations and two with drawers,
 wall anchoring. The [wardrobe/storage review](wardrobe-use-review-2026-11-28.md) covers 24
 product pages and three visually inspected manuals; the other 21 are page-level triage.
 These research records preserve unresolved numeric installation and movement requirements.
+The [moving-chair review](moving-chair-use-review-2026-11-28.md) covers the other 18 chairs:
+nine selected manual reviews and nine page-only records, with no complete movement envelope.
+The [bed review](bed-use-review-2026-11-28.md) covers all 12 frame/bundle configurations and
+their missing purchases, with the exact manual inspection scope retained. Frame height and
+price cannot substitute for a usable bed; loose wheeled boxes and lifting platforms cannot
+inherit ordinary-drawer clearance rules. No candidates were modified by these review batches.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
 All still need product/policy review, accepted tags, applicable destination availability and
