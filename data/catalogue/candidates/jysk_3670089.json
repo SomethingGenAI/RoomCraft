@@ -16,11 +16,11 @@
   },
   "dimensions": {
     "width": {
-      "value": "60",
+      "value": "120",
       "unit": "cm"
     },
     "depth": {
-      "value": "120",
+      "value": "60",
       "unit": "cm"
     },
     "height": {
@@ -31,8 +31,8 @@
     "evidence": {
       "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
       "observed_at": "2026-11-28T17:41:02.478380Z",
-      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
-      "excerpt": "{\"mounted\":\"Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":{\"@type\":\"QuantitativeValue\",\"value\":\"60\",\"unitText\":\"cm\"},\"depth\":null,\"height\":{\"@type\":\"QuantitativeValue\",\"value\":\"120\",\"unitText\":\"cm\"}}}"
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used; normalized to width along front using linked assembly drawing",
+      "excerpt": "{\"original_source_values\":{\"mounted\":\"Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":{\"@type\":\"QuantitativeValue\",\"value\":\"60\",\"unitText\":\"cm\"},\"depth\":null,\"height\":{\"@type\":\"QuantitativeValue\",\"value\":\"120\",\"unitText\":\"cm\"}}},\"axis_normalization\":{\"width\":\"source length/depth: long seating edge\",\"depth\":\"source width: front-to-back\",\"height\":\"source height unchanged\"},\"orientation_source\":\"https://cdn4.jysk.com/ttr/ai/8150358.pdf\"}"
     }
   },
   "price": {
@@ -48,12 +48,36 @@
     "valid_until": "2027-11-27T21:43:08+01:00"
   },
   "availability": null,
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://cdn4.jysk.com/ttr/ai/8150358.pdf",
+      "observed_at": "2026-11-28T20:13:55.119484+00:00",
+      "locator": "Official assembly manual 8150358; 04.11.2025 Rev.5; pages 1–15; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Page 1 identifies STAUNING 3670089/3670090. Pages 7–15 enumerate and assemble one fixed top, two floor-standing supports and fixed connecting rails with bolts; the last step shows the complete desk and a 40 kg distributed-load limit. Page 14 shows initial foot levelling. Pages 3–6 give assembly, screw-retightening and care advice. No doors, drawers, hinges, sliders or wall attachment are shown.\",\"configured_use\":\"Bare STAUNING 3670089 desk with the complete top/frame assembly, levelled at its declared 75 cm height; no optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://cdn4.jysk.com/ttr/ai/8150358.pdf",
+    "observed_at": "2026-11-28T20:13:55.119484+00:00",
+    "locator": "Official assembly manual 8150358; 04.11.2025 Rev.5; pages 1–15; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"Front is the 120 cm long seating edge on the open side of the supporting frame, with the 60 cm dimension running front to back. Pages 1–2 show 1200×600×750 mm overall dimensions.\",\"interpretation\":\"Canonical front is the seated approach side. This records a required reachable side, not a sourced numerical chair-use clearance or an ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
@@ -84,6 +108,12 @@
       "observed_at": "2026-11-28T17:41:02.478380Z",
       "locator": "Technical table: Gewicht",
       "excerpt": "\"20 kg\""
+    },
+    {
+      "url": "https://cdn4.jysk.com/ttr/ai/8150358.pdf",
+      "observed_at": "2026-11-28T20:13:55.119484+00:00",
+      "locator": "Official assembly manual 8150358; 04.11.2025 Rev.5; pages 1–15; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Page 1 identifies STAUNING 3670089/3670090. Pages 7–15 enumerate and assemble one fixed top, two floor-standing supports and fixed connecting rails with bolts; the last step shows the complete desk and a 40 kg distributed-load limit. Page 14 shows initial foot levelling. Pages 3–6 give assembly, screw-retightening and care advice. No doors, drawers, hinges, sliders or wall attachment are shown.\",\"configured_use\":\"Bare STAUNING 3670089 desk with the complete top/frame assembly, levelled at its declared 75 cm height; no optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
     }
   ],
   "fulfilment": null,

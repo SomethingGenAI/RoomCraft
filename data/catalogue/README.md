@@ -14,6 +14,11 @@ The [packaging manifest](packaging-evidence-2026-11-28.json) chains the next rev
 All 98 have a sourced price, image hash and actual Gemini image embedding; 97 have assembled
 width/depth/overall height. Full pages and image/vector caches are ignored, not redistributed
 in Git. Committed excerpts contain product facts, not customer reviews or personal data.
+The [construction review](construction-review-2026-11-28.json) now records official-manual
+inspection for nine fixed desks: bare-product completeness, freestanding construction,
+no-motion operating clearance and a front access side. Four source width/depth mappings were
+normalized to the seating edge. These are unapproved AI source classifications; no product
+approval, destination stock, tariff, style tag or production policy was supplied.
 
 | Candidate category | Count |
 | --- | ---: |
@@ -24,9 +29,11 @@ in Git. Committed excerpts contain product facts, not customer reviews or person
 | Drawer/storage units | 12 |
 | Bed frames | 12 |
 
-These counts do not fulfil the commitment to 80–120 **validated** products yet. All still need
-reviewed clearance/access, front/access orientation, complete-product/component and installation
-confirmation, style tags, destination-specific availability, delivery terms and approval. Bed-frame prices
+These counts do not fulfil the commitment to 80–120 **validated** products yet. Nine fixed
+desks have source-backed construction/access facts prepared for review; the other 89 still need
+clearance/access, front orientation, complete-product/component and installation classification.
+All still need product review, style tags, destination-specific availability, delivery terms
+and an approved policy. Bed-frame prices
 must not become the price of a usable bed without its required mattress/slats. Generic InStock
 and country-level shipping do not establish Munich fulfilment. No candidate is automatically
 loaded into the application or solver.

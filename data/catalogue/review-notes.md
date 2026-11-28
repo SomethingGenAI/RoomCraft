@@ -37,6 +37,53 @@ This is a separate unapproved part observation. Selecting the mattress, establis
 usable envelope, confirming quantity/compatibility and delivery, and reviewing the complete
 recipe remain necessary before any of these frames can enter a buyable verified plan.
 
+## Fixed-desk construction reviewed from official instructions
+
+The [construction review manifest](construction-review-2026-11-28.json) adds source-backed,
+**unapproved** construction, access-side and completeness classifications for nine desks.
+Codex inspected the linked official assembly PDFs; this is AI source curation, not a human
+approval, physical test or claim of ergonomic suitability. The manual bytes, receipts and
+rendered contact sheets are retained under the ignored `.roomcraft-cache/catalogue-manuals/`.
+The manifest chains the packaging-stage candidate hashes to each updated record.
+
+| Exact candidate | Reviewed construction | Front and configuration |
+| --- | --- | --- |
+| IKEA TORALD 904.939.55 | Fixed top and open shelf, side panels and rear cross braces; complete floor-standing assembly in AA-2292844-5, pp. 1–8. | Open 65 cm seating edge, opposite the rear braces; bare desk. |
+| IKEA KALLAX 005.824.42 | Fixed desk with open cubbies; both mirrored assembly options in AA-2713546-1, pp. 1–36. | Open 111 cm seating/cubby edge; optional doors, drawers and inserts excluded. |
+| IKEA LAGKAPTEN/ADILS 594.172.52 and 694.168.84 | Exact sold combinations each include one top and four ADILS legs; AA-844478-7, pp. 1–8, shows fixed mounting and initial foot levelling. | Respectively 140 cm and 120 cm seating edges, 60 cm deep; bare desks at the declared 73 cm height. The long edges are equivalent. |
+| IKEA UTESPELARE 805.076.27 and 105.715.32 | AA-2262321-2, pp. 1–12, shows screw-fixed leg height and tabletop orientation; changing either requires assembly work. Both exact variant links returned identical manual bytes. | 160 cm seated edge opposite the rear mesh, 80 cm deep. Existing sourced maximum height of 78 cm covers the six 68–78 cm settings; equipment/monitor arms excluded. |
+| JYSK ASTRUP 3650044 and 3650045 | Exact IDs in manuals 5246701/5246702; fixed top, side frames, rails and rear cross braces, pp. 1–11. | Respectively 120 cm and 60 cm open seating edges opposite the braces; 60 cm and 40 cm deep. |
+| JYSK STAUNING 3670089 | Manual 8150358, Rev.5 dated 04.11.2025, pp. 1–15: fixed top/frame, initial foot levelling and 40 kg distributed load limit. Earlier linked Rev.1 manual also retained. | Open 120 cm seating edge, 60 cm deep; bare desk at the declared 75 cm height. |
+
+The `no_motion` records establish zero **furniture operating projection** from these fixed
+constructions. They do not turn chair pull-back, approach width, setup/levelling motion or
+seated knee clearance into zero. `access_sides: [front]` records the seated approach side;
+the production access policy and suitability still need review. A candidate's
+`complete_for_use: true` means the specified bare desk is included in the observed sale,
+not that optional storage, a chair or other room furniture is included.
+
+Four raw source axis mappings needed correction: LAGKAPTEN/ADILS 594.172.52 and all three
+JYSK desks above used the retailer's short dimension as “width”. Their candidate dimensions
+now place the long seating edge along local width and the front-to-back extent along depth.
+The original raw values and observation dates remain in evidence; only the mapping changes.
+The generic extractor still preserves retailer axes, so future refresh must receive this
+same orientation review before approval. No solver/checker convention changed.
+
+The LAGKAPTEN pages also contain promotional video descriptions mentioning drawer units,
+although these exact combinations list a tabletop and four legs. That text was excluded
+from the reviewed component configuration; exact combination/package identity and the
+linked assembly instructions decide these records. Do not infer components from generic
+promotional imagery or video alternative text.
+
+All nine keep `approval: null`, unknown destination availability, no delivery-rule identity
+and empty style tags. They are **not solver eligible**. Prices, price timestamps, images,
+embedding identities and packaging observations are unchanged. Remaining release dependencies
+include product review, style vocabulary/tags, a reviewed policy and destination-specific
+availability/delivery. The other 89 candidates still await construction/access review;
+swivel/reclining chairs cannot inherit this no-motion classification.
+The two MITTZON desks were not given a no-motion record: their source descriptions include
+a cable-management compartment with a lid. Its operating envelope still needs inspection.
+
 ## Delivery observations
 
 [IKEA Germany delivery service](https://www.ikea.com/de/de/customer-service/services/delivery/),

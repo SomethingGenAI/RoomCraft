@@ -57,12 +57,36 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+      "observed_at": "2026-11-28T20:13:53.682152+00:00",
+      "locator": "Official assembly manual AA-844478-7; pages 1–8; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 5–7 show an ADILS leg screwed into a fixed tabletop mounting plate and a four-legged completed table. The only adjustment shown is the foot cap for initial levelling. Product package enumeration for this exact combination includes one LAGKAPTEN top and four ADILS legs; no required extra purchase is identified for the bare desk.\",\"configured_use\":\"Exact sold LAGKAPTEN/ADILS combination: one 120×60 cm top and four legs, levelled at the declared 73 cm height; no drawer unit or other optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+    "observed_at": "2026-11-28T20:13:53.682152+00:00",
+    "locator": "Official assembly manual AA-844478-7; pages 1–8; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"Front is a 120 cm long seating edge, with the 60 cm dimension running front to back. Both long edges are physically equivalent; one is designated front, and rotating the whole desk by 180 degrees selects the other.\",\"interpretation\":\"Canonical front is the seated approach side. This records a required reachable side, not a sourced numerical chair-use clearance or an ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
@@ -75,6 +99,12 @@
       "observed_at": "2026-11-28T17:41:11.184996Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Ist für das Arbeiten von zu Hause aus gestaltet und getestet, aber nicht für die Installation eines Bildschirmständers geeignet. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine Fläche konzentrieren.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+      "observed_at": "2026-11-28T20:13:53.682152+00:00",
+      "locator": "Official assembly manual AA-844478-7; pages 1–8; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 5–7 show an ADILS leg screwed into a fixed tabletop mounting plate and a four-legged completed table. The only adjustment shown is the foot cap for initial levelling. Product package enumeration for this exact combination includes one LAGKAPTEN top and four ADILS legs; no required extra purchase is identified for the bare desk.\",\"configured_use\":\"Exact sold LAGKAPTEN/ADILS combination: one 120×60 cm top and four legs, levelled at the declared 73 cm height; no drawer unit or other optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
     }
   ],
   "fulfilment": {

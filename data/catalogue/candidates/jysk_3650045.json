@@ -16,11 +16,11 @@
   },
   "dimensions": {
     "width": {
-      "value": "40",
+      "value": "60",
       "unit": "cm"
     },
     "depth": {
-      "value": "60",
+      "value": "40",
       "unit": "cm"
     },
     "height": {
@@ -31,8 +31,8 @@
     "evidence": {
       "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-40x60-schwarz",
       "observed_at": "2026-11-28T17:40:55.927403Z",
-      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
-      "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 60 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":{\"@type\":\"QuantitativeValue\",\"value\":\"40\",\"unitText\":\"cm\"},\"depth\":null,\"height\":{\"@type\":\"QuantitativeValue\",\"value\":\"60\",\"unitText\":\"cm\"}}}"
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used; normalized to width along front using linked assembly drawing",
+      "excerpt": "{\"original_source_values\":{\"mounted\":\"Breite: 40 cm, Länge: 60 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":{\"@type\":\"QuantitativeValue\",\"value\":\"40\",\"unitText\":\"cm\"},\"depth\":null,\"height\":{\"@type\":\"QuantitativeValue\",\"value\":\"60\",\"unitText\":\"cm\"}}},\"axis_normalization\":{\"width\":\"source length/depth: long seating edge\",\"depth\":\"source width: front-to-back\",\"height\":\"source height unchanged\"},\"orientation_source\":\"https://cdn2.jysk.com/ttr/ai/5246702.pdf\"}"
     }
   },
   "price": {
@@ -48,12 +48,36 @@
     "valid_until": null
   },
   "availability": null,
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://cdn2.jysk.com/ttr/ai/5246702.pdf",
+      "observed_at": "2026-11-28T20:13:55.561603+00:00",
+      "locator": "Official assembly manual 5246702; 29-01-2024 Rev.1; pages 1–11; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Page 1 identifies ASTRUP 3650045. Pages 7–11 enumerate and assemble one fixed top, two side frames, two fixed rails and rear cross braces with bolts; page 11 shows the complete floor-standing desk. Pages 3–6 give assembly, screw-retightening and care advice. No door, drawer, hinge, slider or wall attachment is shown.\",\"configured_use\":\"Bare ASTRUP 3650045 desk with all components shown in its one-box assembly inventory; no optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://cdn2.jysk.com/ttr/ai/5246702.pdf",
+    "observed_at": "2026-11-28T20:13:55.561603+00:00",
+    "locator": "Official assembly manual 5246702; 29-01-2024 Rev.1; pages 1–11; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"Front is the 60 cm long open seating edge opposite the rear cross braces; the 40 cm dimension runs front to back. Pages 1–2 show 600×400×750 mm overall dimensions.\",\"interpretation\":\"Canonical front is the seated approach side. This records a required reachable side, not a sourced numerical chair-use clearance or an ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-40x60-schwarz",
@@ -72,6 +96,12 @@
       "observed_at": "2026-11-28T17:40:55.927403Z",
       "locator": "Technical table: Größe unmontiert",
       "excerpt": "\"Breite: 45 cm, Länge: 79 cm, Höhe: 6 cm\""
+    },
+    {
+      "url": "https://cdn2.jysk.com/ttr/ai/5246702.pdf",
+      "observed_at": "2026-11-28T20:13:55.561603+00:00",
+      "locator": "Official assembly manual 5246702; 29-01-2024 Rev.1; pages 1–11; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Page 1 identifies ASTRUP 3650045. Pages 7–11 enumerate and assemble one fixed top, two side frames, two fixed rails and rear cross braces with bolts; page 11 shows the complete floor-standing desk. Pages 3–6 give assembly, screw-retightening and care advice. No door, drawer, hinge, slider or wall attachment is shown.\",\"configured_use\":\"Bare ASTRUP 3650045 desk with all components shown in its one-box assembly inventory; no optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
     }
   ],
   "fulfilment": null,
