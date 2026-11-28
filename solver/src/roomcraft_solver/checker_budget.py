@@ -30,6 +30,10 @@ def check_budget_inputs(
         ), issues
     delivery = context.delivery
     amounts: dict[str, int] = {}
+    reference_values: dict[str, int] = {}
+    surcharges: dict[str, int] = {}
+    weights: dict[str, int] = {}
+    volumes: dict[str, int] = {}
     item_ids: dict[str, set[str]] = {}
     for item in catalogue:
         rule_id = delivery.product_rule_ids.get(item.product_id)
@@ -43,6 +47,54 @@ def check_budget_inputs(
             mismatch("Order delivery conflicts with legacy per-item snapshot fees.")
         amounts[rule_id] = amounts.get(rule_id, 0) + context.products[item.product_id].price_cents
         item_ids.setdefault(rule_id, set()).add(item.id)
+        rule = delivery.rules[rule_id]
+        terms = delivery.product_terms.get(item.product_id)
+        if rule.subtotal_basis == "reference":
+            if (
+                terms is None
+                or terms.reference_price_cents is None
+                or terms.reference_price_cents < context.products[item.product_id].price_cents
+            ):
+                mismatch("Reference value for delivery is missing or below the purchase price.")
+                return None, issues
+            reference_values[rule_id] = (
+                reference_values.get(rule_id, 0) + terms.reference_price_cents
+            )
+        if rule.product_surcharges:
+            if terms is None or terms.surcharge_cents is None:
+                mismatch("A selected product's delivery surcharge is unknown.")
+                return None, issues
+            surcharges[rule_id] = surcharges.get(rule_id, 0) + terms.surcharge_cents
+        limits = rule.limits
+        if limits is not None:
+            if terms is None or not terms.packages:
+                mismatch("Delivery restrictions require complete package measurements.")
+                return None, issues
+            for package in terms.packages:
+                dimensions = [package.w_cm, package.d_cm, package.h_cm]
+                volume = package.w_cm * package.d_cm * package.h_cm
+                invalid = (
+                    (
+                        limits.max_package_weight_g is not None
+                        and package.weight_g > limits.max_package_weight_g
+                    )
+                    or (
+                        limits.max_package_volume_cm3 is not None
+                        and volume > limits.max_package_volume_cm3
+                    )
+                    or (
+                        limits.max_package_length_cm is not None
+                        and max(dimensions) > limits.max_package_length_cm
+                    )
+                )
+                if limits.max_package_dimensions_cm is not None:
+                    actual, ceiling = sorted(dimensions), sorted(limits.max_package_dimensions_cm)
+                    invalid = invalid or any(actual[axis] > ceiling[axis] for axis in range(3))
+                if invalid:
+                    mismatch("A selected package is outside the validated delivery limits.")
+                    return None, issues
+                weights[rule_id] = weights.get(rule_id, 0) + package.weight_g * package.quantity
+                volumes[rule_id] = volumes.get(rule_id, 0) + volume * package.quantity
     summary = plan.delivery
     if summary is None or summary.postal_code != delivery.postal_code:
         mismatch("Missing order quotation or destination mismatch.")
@@ -54,11 +106,37 @@ def check_budget_inputs(
         rule = delivery.rules[rule_id]
         if delivery.postal_code not in rule.postal_codes:
             mismatch("Delivery has not been validated for the destination.")
-        fee = rule.fee_cents
-        if rule.mode == "per_item":
-            fee *= len(item_ids[rule_id])
-        if rule.free_at_subtotal_cents is not None and subtotal >= rule.free_at_subtotal_cents:
+        limits = rule.limits
+        if limits is not None and (
+            (limits.max_order_weight_g is not None and weights[rule_id] > limits.max_order_weight_g)
+            or (
+                limits.max_order_volume_cm3 is not None
+                and volumes[rule_id] > limits.max_order_volume_cm3
+            )
+        ):
+            mismatch("The selected order is outside the validated weight or volume limit.")
+            return None, issues
+        basis = reference_values[rule_id] if rule.subtotal_basis == "reference" else subtotal
+        if rule.subtotal_bands:
+            matches = [
+                b
+                for b in rule.subtotal_bands
+                if basis >= b.min_subtotal_cents
+                and (b.max_subtotal_cents is None or basis < b.max_subtotal_cents)
+            ]
+            if len(matches) != 1:
+                mismatch("Order value has no unambiguous supported delivery tariff.")
+                return None, issues
+            fee = matches[0].fee_cents
+        else:
+            assert rule.fee_cents is not None
+            fee = rule.fee_cents
+            if rule.mode == "per_item":
+                fee *= len(item_ids[rule_id])
+        if rule.free_at_subtotal_cents is not None and basis >= rule.free_at_subtotal_cents:
             fee = 0
+        extra = surcharges.get(rule_id, 0)
+        fee += extra
         total += subtotal + fee
         order = stored.get(rule_id)
         if order is None or (
@@ -66,6 +144,15 @@ def check_budget_inputs(
             order.retailer_id,
             order.subtotal_cents,
             order.fee_cents,
-        ) != (item_ids[rule_id], rule.retailer_id, subtotal, fee):
+            order.tariff_subtotal_cents,
+            order.surcharge_cents,
+        ) != (
+            item_ids[rule_id],
+            rule.retailer_id,
+            subtotal,
+            fee,
+            basis if rule.subtotal_basis == "reference" else None,
+            extra,
+        ):
             mismatch("Stored delivery details differ from trusted prices and tariff.")
     return total, issues

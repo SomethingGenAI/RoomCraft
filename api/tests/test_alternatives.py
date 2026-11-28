@@ -289,3 +289,19 @@ def test_late_verified_candidate_is_not_released(
     result = scenario.search()
     assert result.status == "limited" and not result.alternatives
     assert '"placements"' not in result.model_dump_json()
+
+
+def test_replacement_without_applicable_delivery_band_is_skipped(scenario: Scenario) -> None:
+    from roomcraft_schema.commerce import DeliveryBand
+
+    tariff = scenario.catalogue.delivery_rules[0]
+    tariff.rule.fee_cents = None
+    # Original two-product order is covered; cheaper replacements fall below the known range.
+    tariff.rule.subtotal_bands = [DeliveryBand(min_subtotal_cents=9500, fee_cents=1000)]
+    approve_record(tariff)
+    scenario = _setup(scenario.catalogue)
+    before = scenario.source.model_dump()
+    result = scenario.search()
+    assert result.status == "complete" and not result.alternatives
+    assert len(result.attempts) == 2 and {a.outcome for a in result.attempts} == {"invalid_input"}
+    assert scenario.source.model_dump() == before

@@ -253,6 +253,7 @@ def test_snapshot_from_before_optional_price_bounds_still_loads(
     database: Database, catalogue: CatalogueFile
 ) -> None:
     legacy = catalogue.model_dump(mode="json")
+    _remove_later_delivery_fields(legacy)
     for product in legacy["products"]:
         product["price"].pop("valid_from")
         product["price"].pop("valid_until")
@@ -278,6 +279,7 @@ def test_legacy_snapshot_load_does_not_grandfather_missing_installation_review(
     product.use_evidence = []
     approve_record(product)
     legacy = catalogue.model_dump(mode="json")
+    _remove_later_delivery_fields(legacy)
     for item in legacy["products"]:
         item.pop("installation")
         item.pop("use_evidence")
@@ -295,3 +297,47 @@ def test_legacy_snapshot_load_does_not_grandfather_missing_installation_review(
         result = validate_catalogue(loaded, postal_code="80331", as_of=NOW).assessments[0]
         assert not result.eligible and result.snapshot is None
         assert {i.field for i in result.issues} >= {"installation", "use_evidence"}
+
+
+def _remove_later_delivery_fields(payload: dict[str, object]) -> None:
+    for product in payload["products"]:
+        product.pop("fulfilment")
+    for tariff in payload["delivery_rules"]:
+        for key in ("subtotal_bands", "subtotal_basis", "product_surcharges", "limits"):
+            tariff["rule"].pop(key)
+
+
+def test_conditional_tariff_and_package_terms_roundtrip_through_jsonb(
+    database: Database, catalogue: CatalogueFile
+) -> None:
+    from catalogue_fixtures import approve_record
+
+    from roomcraft_schema.catalogue import FulfilmentEvidence, PackageEvidence, SourceMass
+    from roomcraft_schema.commerce import DeliveryBand, DeliveryLimits
+
+    product = catalogue.products[0]
+    package = product.dimensions.model_copy(deep=True)
+    package.kind = "packaging"
+    product.fulfilment = FulfilmentEvidence(
+        packages_complete=True,
+        packages=[
+            PackageEvidence(
+                dimensions=package,
+                weight=SourceMass(value="5", unit="kg"),
+                evidence=product.identity_evidence,
+            ),
+        ],
+    )
+    tariff = catalogue.delivery_rules[0]
+    tariff.rule.fee_cents = None
+    tariff.rule.subtotal_bands = [DeliveryBand(min_subtotal_cents=0, fee_cents=1000)]
+    tariff.rule.limits = DeliveryLimits(max_package_dimensions_cm=(60, 120, 200))
+    approve_record(product)
+    approve_record(tariff)
+    with database.connect() as connection:
+        store = CatalogueStore(connection)
+        imported = store.import_catalogue(catalogue, expected_current=None)
+        assert store.load(imported) == catalogue
+        _, assessed = store.assess_current(postal_code="80331", as_of=NOW)
+        assert assessed.assessments[0].eligible
+        assert assessed.delivery.product_terms[product.id].packages[0].weight_g == 5000

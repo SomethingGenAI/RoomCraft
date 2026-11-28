@@ -228,6 +228,11 @@ export interface DeliveryOrder {
    * Amount in whole euro cents.
    */
   fee_cents: number;
+  tariff_subtotal_cents?: number | null;
+  /**
+   * Amount in whole euro cents.
+   */
+  surcharge_cents?: number;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -455,6 +460,9 @@ export interface DeliveryContext {
      */
     [k: string]: string;
   };
+  product_terms?: {
+    [k: string]: DeliveryProductTerms;
+  };
 }
 /**
  * One validated fulfilment group; unsupported conditional tariffs remain ineligible.
@@ -480,11 +488,74 @@ export interface DeliveryRule {
    */
   postal_codes: [string, ...string[]];
   mode: "per_order" | "per_item";
+  fee_cents?: number | null;
+  free_at_subtotal_cents?: number | null;
+  /**
+   * @maxItems 100
+   */
+  subtotal_bands?: DeliveryBand[];
+  subtotal_basis?: "purchase" | "reference";
+  product_surcharges?: boolean;
+  limits?: DeliveryLimits | null;
+}
+/**
+ * An explicit half-open price interval; a gap means no supported quote.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryBand".
+ */
+export interface DeliveryBand {
+  /**
+   * Amount in whole euro cents.
+   */
+  min_subtotal_cents: number;
+  max_subtotal_cents?: number | null;
   /**
    * Amount in whole euro cents.
    */
   fee_cents: number;
-  free_at_subtotal_cents?: number | null;
+}
+/**
+ * Inclusive ceilings, all enforced simultaneously against packed goods.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryLimits".
+ */
+export interface DeliveryLimits {
+  max_order_weight_g?: number | null;
+  max_order_volume_cm3?: number | null;
+  max_package_weight_g?: number | null;
+  max_package_volume_cm3?: number | null;
+  max_package_length_cm?: number | null;
+  max_package_dimensions_cm?: [unknown, unknown, unknown] | null;
+}
+/**
+ * Trusted sourced terms for one sellable unit, including all of its packages.
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryProductTerms".
+ */
+export interface DeliveryProductTerms {
+  reference_price_cents?: number | null;
+  surcharge_cents?: number | null;
+  /**
+   * @maxItems 100
+   */
+  packages?: DeliveryPackage[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryPackage".
+ */
+export interface DeliveryPackage {
+  w_cm: number;
+  d_cm: number;
+  h_cm: number;
+  weight_g: number;
+  quantity?: number;
 }
 /**
  * An assertion from the catalogue review process, not an agent tool argument.
@@ -627,6 +698,7 @@ export interface CatalogueProduct {
    * @maxItems 32
    */
   use_evidence?: Evidence[];
+  fulfilment?: FulfilmentEvidence | null;
   delivery_rule_id?: string | null;
   approval?: Approval | null;
 }
@@ -680,6 +752,37 @@ export interface ClearanceEvidence {
     [k: string]: number;
   };
   evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FulfilmentEvidence".
+ */
+export interface FulfilmentEvidence {
+  reference_price?: PriceEvidence | null;
+  surcharge?: PriceEvidence | null;
+  /**
+   * @maxItems 100
+   */
+  packages?: PackageEvidence[];
+  packages_complete?: boolean;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PackageEvidence".
+ */
+export interface PackageEvidence {
+  dimensions: DimensionsEvidence;
+  weight: SourceMass;
+  quantity?: number;
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceMass".
+ */
+export interface SourceMass {
+  value: string;
+  unit: "g" | "kg";
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

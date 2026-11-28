@@ -141,6 +141,25 @@
           "description": "Amount in whole euro cents.",
           "minimum": 0,
           "type": "integer"
+        },
+        "tariff_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge_cents": {
+          "default": 0,
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [

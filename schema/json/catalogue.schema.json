@@ -355,6 +355,17 @@
           "maxItems": 32,
           "type": "array"
         },
+        "fulfilment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FulfilmentEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "delivery_rule_id": {
           "anyOf": [
             {
@@ -542,6 +553,136 @@
       "title": "ClearanceHeuristic",
       "type": "object"
     },
+    "DeliveryBand": {
+      "additionalProperties": false,
+      "description": "An explicit half-open price interval; a gap means no supported quote.",
+      "properties": {
+        "min_subtotal_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_subtotal_cents",
+        "fee_cents"
+      ],
+      "title": "DeliveryBand",
+      "type": "object"
+    },
+    "DeliveryLimits": {
+      "additionalProperties": false,
+      "description": "Inclusive ceilings, all enforced simultaneously against packed goods.",
+      "properties": {
+        "max_order_weight_g": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_order_volume_cm3": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_weight_g": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_volume_cm3": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_length_cm": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_dimensions_cm": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "DeliveryLimits",
+      "type": "object"
+    },
     "DeliveryRule": {
       "additionalProperties": false,
       "description": "One validated fulfilment group; unsupported conditional tariffs remain ineligible.",
@@ -577,9 +718,17 @@
           "type": "string"
         },
         "fee_cents": {
-          "description": "Amount in whole euro cents.",
-          "minimum": 0,
-          "type": "integer"
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "free_at_subtotal_cents": {
           "anyOf": [
@@ -593,14 +742,43 @@
             }
           ],
           "default": null
+        },
+        "subtotal_bands": {
+          "items": {
+            "$ref": "#/$defs/DeliveryBand"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "subtotal_basis": {
+          "default": "purchase",
+          "enum": [
+            "purchase",
+            "reference"
+          ],
+          "type": "string"
+        },
+        "product_surcharges": {
+          "default": false,
+          "type": "boolean"
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryLimits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
         "id",
         "retailer_id",
         "postal_codes",
-        "mode",
-        "fee_cents"
+        "mode"
       ],
       "title": "DeliveryRule",
       "type": "object"
@@ -669,6 +847,72 @@
         "excerpt"
       ],
       "title": "Evidence",
+      "type": "object"
+    },
+    "FulfilmentEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/PackageEvidence"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "packages_complete": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "FulfilmentEvidence",
+      "type": "object"
+    },
+    "PackageEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {
+          "$ref": "#/$defs/DimensionsEvidence"
+        },
+        "weight": {
+          "$ref": "#/$defs/SourceMass"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "dimensions",
+        "weight",
+        "evidence"
+      ],
+      "title": "PackageEvidence",
       "type": "object"
     },
     "PriceEvidence": {
@@ -740,6 +984,28 @@
         "unit"
       ],
       "title": "SourceLength",
+      "type": "object"
+    },
+    "SourceMass": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "pattern": "^[0-9]{1,9}([.][0-9]{1,6})?$",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "g",
+            "kg"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "SourceMass",
       "type": "object"
     }
   },

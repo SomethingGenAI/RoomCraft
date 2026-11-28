@@ -53,8 +53,10 @@ and München-Brunnthal pickup options, but no complete priced order was establis
 purchase or account was created. This observation has not been promoted to catalogue availability
 or a delivery rule.
 
-The current code supports per-order/per-item flat fees and free-shipping thresholds. It does
-not yet represent these price bands, package limits, checkout-specific quotations or split-order
-conditions. Keep unsupported tariffs ineligible. Next software work: explicitly bounded tiered
-rules and independent reconstruction tests, then exact source/destination review. No member
-status, universal €4.99 delivery, or universal free shipping is assumed.
+Implementation following this review now supports per-order/per-item flat fees, explicit
+price bands, sourced reference values/surcharges and simultaneous package/order limits, with
+independent reconstruction and bounded selection recovery. Unknown pricing coverage has no
+fallback. These capabilities do not supply the missing source facts or approve the public tariff.
+Exact price-band boundaries, weight-priced service choice, complete package evidence, split-order
+conditions and applicable destination quotes remain outstanding. No member status, universal
+€4.99 delivery, or universal free shipping is assumed. See [the delivery contract](README.md#conditional-delivery-quotation).

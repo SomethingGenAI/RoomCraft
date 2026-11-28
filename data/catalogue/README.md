@@ -154,6 +154,48 @@ context from these validated records and user state, enforce request-time freshn
 only current accepted results. No production catalogue HTTP route, full agent integration,
 browser acceptance or physical validation is claimed here.
 
+## Conditional delivery quotation
+
+The trusted delivery contract now supports an explicit flat fee **or** ordered, non-overlapping
+price bands. Bands include their lower bound and exclude their upper bound. Gaps are allowed
+only as unknown coverage: a selection in a gap has no quote and cannot release a plan. A band
+schedule cannot also specify a flat fallback, per-item fee or free-shipping threshold.
+
+The tariff can use actual purchase value or a separately sourced reference/original value.
+Reference value determines the delivery band; users still pay the actual product prices. It
+cannot be lower than the purchase value. A tariff may require per-unit product surcharges;
+explicit sourced zero is valid, missing is not. Quoted fee includes these surcharges, and its
+separate surcharge field is a breakdown, not another charge. A flat fee's free threshold waives
+only the base delivery fee. Repeated products count repeatedly in every amount.
+
+Conditional rules can constrain order weight/volume and individual package weight, volume,
+longest side or all three dimensions simultaneously. Dimension limits permit axis permutation;
+orientation-sensitive transport is not represented. All limits are inclusive. Catalogue input
+requires source-labelled **packaging** dimensions, explicit g/kg mass and a reviewed complete
+package list with quantities per sellable unit. Assembled furniture dimensions cannot substitute.
+Lengths round upward to whole cm and mass to whole grams using exact rational conversion;
+volume uses the conservative rounded box. This can reject a close real-world boundary, never
+understate it. Products with unconfirmed package completeness stay ineligible for such rules.
+
+The solver's quotation and independent budget checker reconstruct these conditions separately.
+A known package/order limit failure permits the existing bounded optional-removal recovery; a
+missing amount, package fact or price band stops as unknown/invalid input. Every selection change
+requotes, including recovery and cheaper alternatives. An unsupported replacement is recorded
+and skipped; it cannot crash the whole alternative search or fall back to zero delivery. Package,
+tariff and reference-price changes invalidate approval/verification identity. Checker version
+is now independent-0.3.0; older checker reports cannot release a current plan.
+
+Missing new fields preserve legacy catalogue snapshot hashes so archived PostgreSQL rows remain
+readable. Current eligibility still enforces any conditions the selected tariff requires. Refresh
+clears fulfilment observations until the retailer adapters can extract a complete new set; an
+older refresh cannot replace newer fulfilment evidence. No new fields approve a real tariff.
+
+The public IKEA terms in [review notes](review-notes.md) still need exact reviewed bands,
+applicable surcharge/reference-price evidence, complete package data and destination/service
+availability. Dynamic choice between services, weight-priced bands, split-delivery negotiation,
+checkout-specific quotations and source acquisition of all these terms remain outstanding.
+No production fee, checkout result or provider availability was invented.
+
 ## PostgreSQL snapshots and local refresh
 
 The existing PostgreSQL/Alembic/psycopg stack stores a whole catalogue as one immutable JSONB
@@ -197,7 +239,8 @@ uv run python -m roomcraft_api.catalogue_refresh /path/to/catalogue.json ikea_00
 It replaces observed title/dimensions/price/availability/image URL. Missing source fields remain
 missing; generic stock does not establish delivery to a postcode. It retains manual access,
 clearance evidence and component IDs for review. It replaces source use notes, resets installation
-and completeness conclusions, and clears approval/image hash even if the URL is unchanged.
+and completeness conclusions, clears fulfilment observations and clears approval/image hash
+even if the URL is unchanged.
 Acquire and hash fresh image bytes before reusing/generating embeddings;
 old vectors remain valid only for their original content identity. Every refreshed observation
 requires review under the current content-bound approval model, even if its price is unchanged.

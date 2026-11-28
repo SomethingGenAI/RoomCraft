@@ -23,7 +23,12 @@ from roomcraft_schema.catalogue import (
     ProductAssessment,
     SourceLength,
 )
-from roomcraft_schema.commerce import DeliveryContext
+from roomcraft_schema.commerce import (
+    DeliveryContext,
+    DeliveryPackage,
+    DeliveryProductTerms,
+    DeliveryRule,
+)
 from roomcraft_schema.plan import ProductSnapshot
 
 
@@ -32,6 +37,8 @@ def review_hash(record: BaseModel) -> str:
     raw = record.model_dump(mode="json", exclude={"approval"})
     if isinstance(record, CatalogueProduct):
         _omit_unspecified_additions(raw)
+    if isinstance(record, CatalogueDelivery):
+        _omit_unspecified_tariff_fields(raw)
     return _hash(raw)
 
 
@@ -46,6 +53,8 @@ def catalogue_snapshot_id(catalogue: CatalogueFile) -> str:
     raw = catalogue.model_dump(mode="json")
     for product in raw["products"]:
         _omit_unspecified_additions(product)
+    for tariff in raw["delivery_rules"]:
+        _omit_unspecified_tariff_fields(tariff)
     return _hash(raw)
 
 
@@ -63,6 +72,22 @@ def _omit_unspecified_additions(product: dict[str, object]) -> None:
         product.pop("installation", None)
     if not product.get("use_evidence"):
         product.pop("use_evidence", None)
+    if product.get("fulfilment") is None:
+        product.pop("fulfilment", None)
+
+
+def _omit_unspecified_tariff_fields(tariff: dict[str, object]) -> None:
+    rule = tariff.get("rule")
+    if not isinstance(rule, dict):
+        return
+    for key, default in (
+        ("subtotal_bands", []),
+        ("subtotal_basis", "purchase"),
+        ("product_surcharges", False),
+        ("limits", None),
+    ):
+        if rule.get(key) == default:
+            rule.pop(key, None)
 
 
 def validate_catalogue(
@@ -96,6 +121,15 @@ def validate_catalogue(
             if s is not None
         ]
         sources.extend(product.use_evidence)
+        if product.fulfilment is not None:
+            fulfilment = product.fulfilment
+            sources.extend(
+                p.evidence
+                for p in (fulfilment.reference_price, fulfilment.surcharge)
+                if p is not None
+            )
+            for package in fulfilment.packages:
+                sources.extend((package.evidence, package.dimensions.evidence))
         for source in sources:
             issues.extend(_source(source, "evidence", as_of))
             if product.approval is not None and product.approval.reviewed_at < source.observed_at:
@@ -197,6 +231,7 @@ def validate_catalogue(
             )
         clearance = _derive_clearance(product, policy, issues)
         tariff = rules.get(product.delivery_rule_id)
+        terms = None
         if tariff is None or tariff.rule is None:
             issues.append(
                 _issue("delivery", "MISSING", "A supported, sourced delivery rule is required.")
@@ -223,6 +258,7 @@ def validate_catalogue(
                 issues.append(
                     _issue("delivery", "DESTINATION", "Tariff does not cover the destination.")
                 )
+            terms = _delivery_terms(product, tariff.rule, policy, issues, as_of)
         snapshot = None
         if not issues:
             assert dimensions is not None and price_cents is not None and clearance is not None
@@ -239,6 +275,8 @@ def validate_catalogue(
             )
             delivery.rules[tariff.id] = tariff.rule
             delivery.product_rule_ids[product.id] = tariff.id
+            if terms is not None:
+                delivery.product_terms[product.id] = terms
         assessments.append(
             ProductAssessment(
                 product_id=product.id,
@@ -255,6 +293,100 @@ def validate_catalogue(
         assessments=assessments,
         delivery=delivery,
     )
+
+
+def _delivery_terms(
+    product: CatalogueProduct,
+    rule: DeliveryRule,
+    policy: CataloguePolicy,
+    issues: list[EligibilityIssue],
+    as_of: datetime,
+) -> DeliveryProductTerms | None:
+    if not (rule.subtotal_basis == "reference" or rule.product_surcharges or rule.limits):
+        return None
+    data = product.fulfilment
+    if data is None:
+        issues.append(
+            _issue("fulfilment", "MISSING", "Conditional delivery requires sourced product terms.")
+        )
+        return None
+    terms = DeliveryProductTerms()
+    for field, required in (
+        ("reference_price", rule.subtotal_basis == "reference"),
+        ("surcharge", rule.product_surcharges),
+    ):
+        if not required:
+            continue
+        price = getattr(data, field)
+        name = "fulfilment." + field
+        if price is None:
+            issues.append(_issue(name, "MISSING", "Delivery pricing evidence is required."))
+            continue
+        amount = Fraction(price.amount) * 100
+        issues.extend(_source(price.evidence, name, as_of, policy.max_price_age_hours))
+        if price.currency != "EUR" or amount.denominator != 1:
+            issues.append(_issue(name, "UNSUPPORTED", "Delivery amount must be exact EUR cents."))
+            continue
+        if price.valid_from is not None and as_of < price.valid_from:
+            issues.append(_issue(name, "FUTURE_EVIDENCE", "Delivery amount is not yet valid."))
+        if price.valid_until is not None and as_of >= price.valid_until:
+            issues.append(_issue(name, "STALE", "Delivery amount validity has ended."))
+        if field == "reference_price":
+            terms.reference_price_cents = int(amount)
+            if product.price is not None and Fraction(price.amount) < Fraction(
+                product.price.amount
+            ):
+                issues.append(
+                    _issue(name, "INVALID_VALUE", "Reference price is below the purchase price.")
+                )
+        else:
+            terms.surcharge_cents = int(amount)
+    if rule.limits is not None:
+        if not data.packages_complete or not data.packages:
+            issues.append(
+                _issue(
+                    "fulfilment.packages",
+                    "MISSING",
+                    "All packages per sellable unit must be confirmed.",
+                )
+            )
+        for package in data.packages:
+            dimensions = package.dimensions
+            if dimensions.kind != "packaging":
+                issues.append(
+                    _issue(
+                        "fulfilment.packages",
+                        "UNSUPPORTED",
+                        "Assembled dimensions cannot establish package limits.",
+                    )
+                )
+                continue
+            lengths = [
+                _ceil(centimetres(v))
+                for v in (dimensions.width, dimensions.depth, dimensions.height)
+            ]
+            weight = _ceil(
+                Fraction(package.weight.value) * (1000 if package.weight.unit == "kg" else 1)
+            )
+            if min(*lengths, weight) <= 0:
+                issues.append(
+                    _issue(
+                        "fulfilment.packages",
+                        "INVALID_VALUE",
+                        "Package dimensions and mass must be positive.",
+                    )
+                )
+                continue
+            terms.packages.append(
+                DeliveryPackage(
+                    w_cm=lengths[0],
+                    d_cm=lengths[1],
+                    h_cm=lengths[2],
+                    weight_g=weight,
+                    quantity=package.quantity,
+                )
+            )
+    return terms
 
 
 def _derive_clearance(

@@ -235,3 +235,31 @@ def test_refresh_cannot_replace_newer_installation_evidence(
             ikea_catalogue, "test_product", _html(source), observed_at=REFRESHED_AT
         )
     assert ikea_catalogue.model_dump_json() == before
+
+
+def test_refresh_clears_package_and_reference_price_conclusions(
+    ikea_catalogue: CatalogueFile, source: dict[str, object]
+) -> None:
+    from roomcraft_schema.catalogue import FulfilmentEvidence
+
+    product = ikea_catalogue.products[0]
+    product.fulfilment = FulfilmentEvidence(reference_price=product.price.model_copy(deep=True))
+    original = product.model_dump()
+    refreshed = refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
+    assert refreshed.fulfilment is None and refreshed.approval is None
+    assert product.model_dump() == original
+
+
+def test_older_refresh_cannot_replace_newer_fulfilment_evidence(
+    ikea_catalogue: CatalogueFile, source: dict[str, object]
+) -> None:
+    from roomcraft_schema.catalogue import FulfilmentEvidence
+
+    product = ikea_catalogue.products[0]
+    reference = product.price.model_copy(deep=True)
+    reference.evidence.observed_at = REFRESHED_AT + timedelta(seconds=1)
+    product.fulfilment = FulfilmentEvidence(reference_price=reference)
+    before = product.model_dump()
+    with pytest.raises(ValueError, match="newer"):
+        refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
+    assert product.model_dump() == before

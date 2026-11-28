@@ -73,6 +73,25 @@ class AvailabilityEvidence(StrictModel):
     evidence: Evidence
 
 
+class SourceMass(StrictModel):
+    value: DecimalText
+    unit: Literal["g", "kg"]
+
+
+class PackageEvidence(StrictModel):
+    dimensions: DimensionsEvidence
+    weight: SourceMass
+    quantity: Annotated[StrictInt, Field(ge=1)] = 1
+    evidence: Evidence
+
+
+class FulfilmentEvidence(StrictModel):
+    reference_price: PriceEvidence | None = None
+    surcharge: PriceEvidence | None = None
+    packages: list[PackageEvidence] = Field(default_factory=list, max_length=100)
+    packages_complete: StrictBool = False
+
+
 class ClearanceEvidence(StrictModel):
     method: Literal["measured", "no_motion", "door_leaf", "equal_leaves", "depth_ratio"]
     extent: SourceLength | None = None
@@ -145,6 +164,7 @@ class CatalogueProduct(StrictModel):
         max_length=32,
         description="Source notes for component and installation review; not approval.",
     )
+    fulfilment: FulfilmentEvidence | None = None
     delivery_rule_id: Id | None = None
     approval: Approval | None = None
 

@@ -160,3 +160,20 @@ synthetic regression cases, not physical validation, catalogue evidence or the f
 test set. Order delivery aggregation is covered by test_delivery.py; approved real tariffs,
 required-category matching, persistent request logging and browser integration remain work.
 The checker still requires backend-owned eligible snapshots and trusted required item IDs.
+
+## Conditional delivery verification
+
+Catalogue-backed requests use the shared delivery rules and product terms described in
+[the catalogue contract](../data/catalogue/README.md#conditional-delivery-quotation).
+Quotation handles flat/banded costs, purchase/reference bases, surcharges and packed-goods
+limits. The independent checker reconstructs them without importing quotation predicates.
+A known delivery-limit violation can enter bounded recovery; missing conditional facts or
+unknown band coverage cannot become a free quote or proof of general infeasibility.
+Checker version independent-0.3.0 requires fresh verification after this contract change.
+
+The 60-request development benchmark was rerun after these changes:
+58 verified, all 58 independently passed; the same two search-limited requests remain.
+Evidence: artifacts/evaluation/dev-20261128T181817434893Z. This regression run overlapped
+local unit/build checks; its timings are not used as a performance comparison. It still
+uses the synthetic engine profile, so conditional tariffs are exercised by dedicated tests,
+not claimed as evaluated on real orders. No held-out test was read or run.

@@ -5,11 +5,16 @@ from __future__ import annotations
 from collections import defaultdict
 
 from roomcraft_schema import CatalogueItem, Plan, VerificationContext
-from roomcraft_schema.commerce import DeliveryOrder, DeliverySummary
+from roomcraft_schema.commerce import DeliveryOrder, DeliveryPackage, DeliveryRule, DeliverySummary
+
+
+class DeliveryConstraintError(ValueError):
+    """Known packed goods exceed a sourced fulfilment limit; selection may be revised."""
 
 
 def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySummary | None:
     """Requote after every selection change; never use a candidate's claimed fees."""
+    context = VerificationContext.model_validate(context.model_dump())
     delivery = context.delivery
     if delivery is None:
         if any(
@@ -39,9 +44,50 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
         if delivery.postal_code not in rule.postal_codes:
             raise ValueError("delivery is not validated for this destination")
         subtotal = sum(context.products[i.product_id].price_cents for i in items)
-        fee = rule.fee_cents * (len(items) if rule.mode == "per_item" else 1)
-        if rule.free_at_subtotal_cents is not None and subtotal >= rule.free_at_subtotal_cents:
+        tariff_subtotal = subtotal
+        surcharge = 0
+        packages: list[DeliveryPackage] = []
+        if rule.subtotal_basis == "reference":
+            tariff_subtotal = 0
+        for item in items:
+            terms = delivery.product_terms.get(item.product_id)
+            if rule.subtotal_basis == "reference":
+                if terms is None or terms.reference_price_cents is None:
+                    raise ValueError("delivery reference price is unknown")
+                if terms.reference_price_cents < context.products[item.product_id].price_cents:
+                    raise ValueError("delivery reference price is below the purchase price")
+                tariff_subtotal += terms.reference_price_cents
+            if rule.product_surcharges:
+                if terms is None or terms.surcharge_cents is None:
+                    raise ValueError("product delivery surcharge is unknown")
+                surcharge += terms.surcharge_cents
+            if rule.limits is not None:
+                if terms is None or not terms.packages:
+                    raise ValueError("complete packaging data is required for delivery limits")
+                packages.extend(terms.packages)
+        _check_package_limits(rule, packages)
+        if rule.subtotal_bands:
+            band = next(
+                (
+                    b
+                    for b in rule.subtotal_bands
+                    if b.min_subtotal_cents <= tariff_subtotal
+                    and (b.max_subtotal_cents is None or tariff_subtotal < b.max_subtotal_cents)
+                ),
+                None,
+            )
+            if band is None:
+                raise ValueError("order value has no validated delivery price band")
+            fee = band.fee_cents
+        else:
+            assert rule.fee_cents is not None
+            fee = rule.fee_cents * (len(items) if rule.mode == "per_item" else 1)
+        if (
+            rule.free_at_subtotal_cents is not None
+            and tariff_subtotal >= rule.free_at_subtotal_cents
+        ):
             fee = 0
+        fee += surcharge  # A free base fee never silently waives a sourced product surcharge.
         orders.append(
             DeliveryOrder(
                 rule_id=rule_id,
@@ -49,6 +95,40 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
                 item_ids=sorted(i.id for i in items),
                 subtotal_cents=subtotal,
                 fee_cents=fee,
+                tariff_subtotal_cents=tariff_subtotal
+                if rule.subtotal_basis == "reference"
+                else None,
+                surcharge_cents=surcharge,
             )
         )
     return DeliverySummary(postal_code=delivery.postal_code, orders=orders)
+
+
+def _check_package_limits(rule: DeliveryRule, packages: list[DeliveryPackage]) -> None:
+    limits = rule.limits
+    if limits is None:
+        return
+    total_weight = total_volume = 0
+    for package in packages:
+        dimensions = sorted((package.w_cm, package.d_cm, package.h_cm))
+        volume = package.w_cm * package.d_cm * package.h_cm
+        comparisons = (
+            (package.weight_g, limits.max_package_weight_g),
+            (volume, limits.max_package_volume_cm3),
+            (dimensions[-1], limits.max_package_length_cm),
+        )
+        if any(maximum is not None and value > maximum for value, maximum in comparisons):
+            raise DeliveryConstraintError("A package exceeds the validated delivery limits.")
+        if limits.max_package_dimensions_cm is not None and any(
+            value > maximum
+            for value, maximum in zip(
+                dimensions, sorted(limits.max_package_dimensions_cm), strict=True
+            )
+        ):
+            raise DeliveryConstraintError("A package exceeds the validated dimension limits.")
+        total_weight += package.weight_g * package.quantity
+        total_volume += volume * package.quantity
+    if limits.max_order_weight_g is not None and total_weight > limits.max_order_weight_g:
+        raise DeliveryConstraintError("The order exceeds the validated delivery weight limit.")
+    if limits.max_order_volume_cm3 is not None and total_volume > limits.max_order_volume_cm3:
+        raise DeliveryConstraintError("The order exceeds the validated delivery volume limit.")

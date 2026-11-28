@@ -55,6 +55,15 @@ def refresh_product(
         original.availability.evidence if original.availability else None,
         *original.use_evidence,
     ]
+    if original.fulfilment is not None:
+        terms = original.fulfilment
+        observations.extend(
+            price.evidence
+            for price in (terms.reference_price, terms.surcharge)
+            if price is not None
+        )
+        for package in terms.packages:
+            observations.extend((package.evidence, package.dimensions.evidence))
     if any(evidence and evidence.observed_at > observed_at for evidence in observations):
         raise ValueError("refresh cannot replace a newer observation")
     fresh = extractor(
@@ -81,6 +90,9 @@ def refresh_product(
     # warning or newly excluded component must never inherit an old positive conclusion.
     payload["installation"] = None
     payload["complete_for_use"] = None
+    # Package counts/weights and original-price/surcharge terms are also source-dependent.
+    # Neither adapter currently extracts a complete new fulfilment observation.
+    payload["fulfilment"] = None
     return CatalogueProduct.model_validate(payload)
 
 

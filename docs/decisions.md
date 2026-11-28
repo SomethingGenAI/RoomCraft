@@ -47,6 +47,40 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 ## Details
 
 
+### Conditional delivery and independent budget reconstruction (ROO-18/35, schema boundary)
+
+**28 Nov 2026, implementation under Nam's full-A goal; review pending Nam/Luis (A) and
+Ishani (B).** Actual retailer terms motivated explicit price bands, reference/original-price
+basis, sourced product surcharges and packed-goods limits. These are schema capabilities,
+not an approved IKEA/JYSK tariff or a newly adopted acquisition policy.
+
+- Price intervals use inclusive lower/exclusive upper whole-cent bounds. They must be ordered
+  and disjoint; unknown gaps cannot fall back to a flat/zero fee. A flat fee/free threshold and
+  a band schedule are mutually exclusive. The source's ambiguous exact €1,000 boundary has
+  not been guessed into a production rule.
+- Actual purchase subtotal remains the shopping cost. Separately sourced reference prices may
+  determine delivery; they cannot be smaller than purchase prices. Required per-unit surcharges
+  need evidence even for zero. A free base fee does not automatically waive them.
+- Package facts distinguish packing from assembled furniture. All package quantities per sold
+  unit must be confirmed. Exact source decimals/units normalize conservatively upward to cm
+  and grams; volume is the product of rounded lengths. Inclusive package/order limits all apply;
+  dimension bounds permit axis permutation. Orientation-restricted transport is unsupported.
+- Catalogue policy freshness and content-bound review apply to delivery price evidence too.
+  Missing conditional facts prevent eligibility. Refresh clears old fulfilment observations,
+  and refuses to replace newer evidence with an older observation. No source adapter currently
+  claims complete packaging/reference-price extraction.
+- Quotation and the independent checker separately reconstruct fees and restrictions from the
+  shared raw context. Known order-limit failures can trigger protected optional removal, while
+  unknown coverage/data stops without a plan. Alternative search skips unsupported quotes and
+  continues. Checker version independent-0.3.0 invalidates earlier reports; context identity
+  includes all terms. Historical catalogue rows retain their hashes when new terms are absent.
+
+Tests use labelled synthetic tariffs, packages and approvals, including exact boundary failures,
+repeated quantities, discounted goods, old-snapshot reads on actual PostgreSQL, changed evidence,
+recovery and alternatives. Real service selection/availability, complete package data, source
+approval and checkout/split-delivery conditions remain required before a buyable-plan claim.
+
+
 ### Component/installation evidence and two-retailer refresh (ROO-18/35, schema boundary)
 
 **28 Nov 2026, implementation under Nam's full-A goal; review pending Nam/Luis (A) and

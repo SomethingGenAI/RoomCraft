@@ -140,7 +140,17 @@ def find_similar_for_less(
         candidate = Plan.model_validate(candidate_data)
         candidate_context = context.model_copy(deep=True)
         candidate_context.access_sides[target.id] = list(products[hit.product_id].access_sides)
-        candidate.delivery = quote_delivery(candidate, candidate_context)
+        try:
+            candidate.delivery = quote_delivery(candidate, candidate_context)
+        except ValueError:
+            attempts.append(
+                AlternativeAttempt(
+                    product_id=hit.product_id,
+                    outcome="invalid_input",
+                    reason="Replacement has no supported delivery quotation.",
+                )
+            )
+            continue
         if candidate.total_cents() >= source_report.total_cents:
             attempts.append(AlternativeAttempt(product_id=hit.product_id, outcome="not_cheaper"))
             continue

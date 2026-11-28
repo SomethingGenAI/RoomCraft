@@ -4,11 +4,62 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictBool, StrictInt, model_validator
 
 from .common import Cents, Id, StrictModel
 
 PostalCode = Annotated[str, Field(pattern=r"^[0-9]{5}$")]
+PositiveInt = Annotated[StrictInt, Field(ge=1)]
+
+
+class DeliveryBand(StrictModel):
+    """An explicit half-open price interval; a gap means no supported quote."""
+
+    min_subtotal_cents: Cents
+    max_subtotal_cents: Cents | None = None
+    fee_cents: Cents
+
+    @model_validator(mode="after")
+    def _interval(self) -> DeliveryBand:
+        if (
+            self.max_subtotal_cents is not None
+            and self.max_subtotal_cents <= self.min_subtotal_cents
+        ):
+            raise ValueError("delivery band must have positive width")
+        return self
+
+
+class DeliveryLimits(StrictModel):
+    """Inclusive ceilings, all enforced simultaneously against packed goods."""
+
+    max_order_weight_g: PositiveInt | None = None
+    max_order_volume_cm3: PositiveInt | None = None
+    max_package_weight_g: PositiveInt | None = None
+    max_package_volume_cm3: PositiveInt | None = None
+    max_package_length_cm: PositiveInt | None = None
+    max_package_dimensions_cm: tuple[PositiveInt, PositiveInt, PositiveInt] | None = None
+
+    @model_validator(mode="after")
+    def _nonempty(self) -> DeliveryLimits:
+        if all(value is None for value in self.model_dump().values()):
+            raise ValueError("delivery limits must specify at least one ceiling")
+        return self
+
+
+class DeliveryPackage(StrictModel):
+    w_cm: PositiveInt
+    d_cm: PositiveInt
+    h_cm: PositiveInt
+    weight_g: PositiveInt
+    quantity: PositiveInt = 1
+
+
+class DeliveryProductTerms(StrictModel):
+    """Trusted sourced terms for one sellable unit, including all of its packages."""
+
+    reference_price_cents: Cents | None = None
+    surcharge_cents: Cents | None = None
+    packages: list[DeliveryPackage] = Field(default_factory=list, max_length=100)
 
 
 class DeliveryRule(StrictModel):
@@ -19,8 +70,29 @@ class DeliveryRule(StrictModel):
     country: Literal["DE"] = "DE"
     postal_codes: list[PostalCode] = Field(min_length=1)
     mode: Literal["per_order", "per_item"]
-    fee_cents: Cents
+    fee_cents: Cents | None = None
     free_at_subtotal_cents: Cents | None = None
+    subtotal_bands: list[DeliveryBand] = Field(default_factory=list, max_length=100)
+    subtotal_basis: Literal["purchase", "reference"] = "purchase"
+    product_surcharges: StrictBool = False
+    limits: DeliveryLimits | None = None
+
+    @model_validator(mode="after")
+    def _tariff(self) -> DeliveryRule:
+        if (self.fee_cents is None) != bool(self.subtotal_bands):
+            raise ValueError("specify exactly one flat fee or band schedule")
+        if self.subtotal_bands:
+            if self.mode != "per_order" or self.free_at_subtotal_cents is not None:
+                raise ValueError("bands are per-order and cannot also apply a free threshold")
+            for previous, current in zip(
+                self.subtotal_bands, self.subtotal_bands[1:], strict=False
+            ):
+                if (
+                    previous.max_subtotal_cents is None
+                    or previous.max_subtotal_cents > current.min_subtotal_cents
+                ):
+                    raise ValueError("delivery bands must be ordered and non-overlapping")
+        return self
 
 
 class DeliveryContext(StrictModel):
@@ -29,6 +101,7 @@ class DeliveryContext(StrictModel):
     postal_code: PostalCode
     rules: dict[Id, DeliveryRule]
     product_rule_ids: dict[Id, Id]
+    product_terms: dict[Id, DeliveryProductTerms] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _references(self) -> DeliveryContext:
@@ -36,6 +109,8 @@ class DeliveryContext(StrictModel):
             raise ValueError("delivery rule keys must match their ids")
         if not set(self.product_rule_ids.values()).issubset(self.rules):
             raise ValueError("product delivery mapping refers to an unknown rule")
+        if not set(self.product_terms).issubset(self.product_rule_ids):
+            raise ValueError("delivery product terms require a mapped product")
         return self
 
 
@@ -45,6 +120,8 @@ class DeliveryOrder(StrictModel):
     item_ids: list[Id] = Field(min_length=1)
     subtotal_cents: Cents
     fee_cents: Cents
+    tariff_subtotal_cents: Cents | None = None
+    surcharge_cents: Cents = 0
 
     @model_validator(mode="after")
     def _unique_items(self) -> DeliveryOrder:

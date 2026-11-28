@@ -61,6 +61,41 @@
       "title": "CheckPolicy",
       "type": "object"
     },
+    "DeliveryBand": {
+      "additionalProperties": false,
+      "description": "An explicit half-open price interval; a gap means no supported quote.",
+      "properties": {
+        "min_subtotal_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_subtotal_cents",
+        "fee_cents"
+      ],
+      "title": "DeliveryBand",
+      "type": "object"
+    },
     "DeliveryContext": {
       "additionalProperties": false,
       "description": "Backend-owned tariffs and product grouping, never supplied by an agent.",
@@ -92,6 +127,17 @@
             "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
           },
           "type": "object"
+        },
+        "product_terms": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryProductTerms"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
         }
       },
       "required": [
@@ -100,6 +146,176 @@
         "product_rule_ids"
       ],
       "title": "DeliveryContext",
+      "type": "object"
+    },
+    "DeliveryLimits": {
+      "additionalProperties": false,
+      "description": "Inclusive ceilings, all enforced simultaneously against packed goods.",
+      "properties": {
+        "max_order_weight_g": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_order_volume_cm3": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_weight_g": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_volume_cm3": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_length_cm": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_dimensions_cm": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "DeliveryLimits",
+      "type": "object"
+    },
+    "DeliveryPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "w_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "d_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "h_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weight_g": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "h_cm",
+        "weight_g"
+      ],
+      "title": "DeliveryPackage",
+      "type": "object"
+    },
+    "DeliveryProductTerms": {
+      "additionalProperties": false,
+      "description": "Trusted sourced terms for one sellable unit, including all of its packages.",
+      "properties": {
+        "reference_price_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/DeliveryPackage"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "title": "DeliveryProductTerms",
       "type": "object"
     },
     "DeliveryRule": {
@@ -137,9 +353,17 @@
           "type": "string"
         },
         "fee_cents": {
-          "description": "Amount in whole euro cents.",
-          "minimum": 0,
-          "type": "integer"
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "free_at_subtotal_cents": {
           "anyOf": [
@@ -153,14 +377,43 @@
             }
           ],
           "default": null
+        },
+        "subtotal_bands": {
+          "items": {
+            "$ref": "#/$defs/DeliveryBand"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "subtotal_basis": {
+          "default": "purchase",
+          "enum": [
+            "purchase",
+            "reference"
+          ],
+          "type": "string"
+        },
+        "product_surcharges": {
+          "default": false,
+          "type": "boolean"
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryLimits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
         "id",
         "retailer_id",
         "postal_codes",
-        "mode",
-        "fee_cents"
+        "mode"
       ],
       "title": "DeliveryRule",
       "type": "object"

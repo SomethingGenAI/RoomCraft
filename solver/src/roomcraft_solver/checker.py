@@ -30,7 +30,7 @@ from roomcraft_schema import (
 
 # Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
 Rect = tuple[float, float, float, float]
-CHECKER_VERSION = "independent-0.2.0"
+CHECKER_VERSION = "independent-0.3.0"
 
 
 @dataclass(frozen=True)

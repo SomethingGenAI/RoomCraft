@@ -22,7 +22,7 @@ from roomcraft_schema import (
 from roomcraft_schema.solving import SolveStatus
 
 from .checker import report_is_current, verify_plan
-from .costing import quote_delivery
+from .costing import DeliveryConstraintError, quote_delivery
 from .placement_model import PlacementModel
 
 
@@ -79,6 +79,10 @@ def solve_layout(
     selection.placements = list(positions.values())
     try:
         selection.delivery = quote_delivery(selection, context)
+    except DeliveryConstraintError:
+        return outcome(
+            "infeasible", "Selection exceeds the validated package or order delivery limits."
+        )
     except ValueError:
         return outcome("invalid_input", "Delivery cannot be quoted from the trusted catalogue.")
     if check_plan_against_room(selection, room):
