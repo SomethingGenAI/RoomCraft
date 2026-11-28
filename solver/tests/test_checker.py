@@ -454,6 +454,84 @@ def test_two_slopes_use_the_lower_ceiling_over_the_whole_item(
     assert verify_plan(room, plan, context).passed
 
 
+@pytest.mark.parametrize(
+    "rotation,wall,x,y,dx,dy",
+    [
+        (0, 2, 100, 80, 0, 1),
+        (90, 3, 170, 100, -1, 0),
+        (180, 0, 100, 170, 0, -1),
+        (270, 1, 80, 100, 1, 0),
+    ],
+)
+@pytest.mark.parametrize("overrun", [0, 1])
+def test_full_operating_rectangle_needs_roof_headroom_in_each_direction(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    rotation: int,
+    wall: int,
+    x: int,
+    y: int,
+    dx: int,
+    dy: int,
+    overrun: int,
+) -> None:
+    # The closed 200 cm cabinet fits in both cases. Its full-height door reaches
+    # exactly 120 cm from the knee wall, or one cm into insufficient roof height.
+    _resize(plan, context, height_cm=200, front_clearance_cm=50)
+    room.sloped_zones = [SlopedZone(id="roof", wall=wall, low_height_cm=100, full_height_at_cm=180)]
+    plan.placements = [
+        ItemPlacement(
+            item="cabinet", x_cm=x + overrun * dx, y_cm=y + overrun * dy, rotation=rotation
+        )
+    ]
+    report = verify_plan(room, plan, context)
+    assert report.complete and not report.input_issues
+    assert report.passed == (overrun == 0), report
+    assert not any(v.code == "CEILING_TOO_LOW" for v in report.violations)
+    if overrun:
+        assert [(v.code, v.target, v.amount_cm) for v in report.violations] == [
+            ("CLEARANCE_BLOCKED", "roof", 1)
+        ]
+
+
+def test_drag_cannot_open_a_tall_door_into_the_roof(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    _resize(plan, context, height_cm=200, front_clearance_cm=50)
+    room.sloped_zones = [SlopedZone(id="roof", wall=0, low_height_cm=100, full_height_at_cm=180)]
+    plan.placements = [ItemPlacement(item="cabinet", x_cm=100, y_cm=170, rotation=180)]
+    accepted = verify_plan(room, plan, context)
+    assert accepted.passed
+    plan.verification = Verification(
+        passed=True,
+        checker_version=accepted.checker_version,
+        checked_at=accepted.checked_at,
+        input_hash=accepted.input_hash,
+        total_cents=accepted.total_cents,
+        violations=[],
+    )
+    before = plan.model_dump_json()
+    candidate, report = preview_placement(
+        room, plan, context, ItemPlacement(item="cabinet", x_cm=100, y_cm=169, rotation=180)
+    )
+    assert report.complete and not report.passed
+    assert {v.code for v in report.violations} == {"CLEARANCE_BLOCKED"}
+    assert candidate.verification is None
+    assert plan.model_dump_json() == before
+    assert report_is_current(report, room, candidate, context)
+    assert not report_is_current(accepted, room, candidate, context)
+
+
+def test_reports_predating_operational_roof_checks_are_not_current(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    report = verify_plan(room, plan, context)
+    assert report.passed and report_is_current(report, room, plan, context)
+    previous = report.model_copy(update={"checker_version": "independent-0.5.0"})
+    assert not report_is_current(previous, room, plan, context)
+
+
 @pytest.mark.parametrize("x,passes", [(120, True), (251, False)])
 def test_drag_preview_does_not_mutate_the_original_plan(
     room: Room, plan: Plan, context: VerificationContext, x: int, passes: bool

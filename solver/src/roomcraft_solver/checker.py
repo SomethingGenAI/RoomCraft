@@ -30,7 +30,7 @@ from roomcraft_schema import (
 
 # Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
 Rect = tuple[float, float, float, float]
-CHECKER_VERSION = "independent-0.5.0"
+CHECKER_VERSION = "independent-0.6.0"
 
 
 @dataclass(frozen=True)
@@ -435,37 +435,47 @@ def _check_geometry(
                         amount_cm=_penetration(item.occupied, rect),
                     )
                 )
+        reserved = _front_clearance(item) if item.clearance else None
+        roof_envelopes = [
+            (
+                item.occupied,
+                item.installation_height,
+                "INSTALLATION_CLEARANCE_BLOCKED" if item.anchored else "CEILING_TOO_LOW",
+            )
+        ]
+        if reserved is not None:
+            # No separate operation-height fact exists. Reserve the full assembled height
+            # across the operating rectangle; installation overhead applies only to the body.
+            roof_envelopes.append((reserved, item.height, "CLEARANCE_BLOCKED"))
         for slope in room.sloped_zones:
             a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
             length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
             band = _wall_strip(room, slope.wall, 0, length, slope.full_height_at_cm)
-            if not _overlap(item.occupied, band):
-                continue
             x, y, ex, ey = _wall_basis(room, slope.wall)
-            distance = max(
-                0,
-                min(
-                    -(px - x) * ey + (py - y) * ex
-                    for px in (item.occupied[0], item.occupied[2])
-                    for py in (item.occupied[1], item.occupied[3])
-                ),
-            )
-            deficit = (item.installation_height - slope.low_height_cm) * slope.full_height_at_cm - (
-                room.ceiling_height_cm - slope.low_height_cm
-            ) * distance
-            if deficit > 0:
-                violations.append(
-                    Violation(
-                        code=(
-                            "INSTALLATION_CLEARANCE_BLOCKED" if item.anchored else "CEILING_TOO_LOW"
-                        ),
-                        items=[item.id],
-                        target=slope.id,
-                        amount_cm=math.ceil(deficit / slope.full_height_at_cm),
-                    )
+            for rect, height, code in roof_envelopes:
+                if not _overlap(rect, band):
+                    continue
+                distance = max(
+                    0,
+                    min(
+                        -(px - x) * ey + (py - y) * ex
+                        for px in (rect[0], rect[2])
+                        for py in (rect[1], rect[3])
+                    ),
                 )
-        if item.clearance:
-            reserved = _front_clearance(item)
+                deficit = (height - slope.low_height_cm) * slope.full_height_at_cm - (
+                    room.ceiling_height_cm - slope.low_height_cm
+                ) * distance
+                if deficit > 0:
+                    violations.append(
+                        Violation(
+                            code=code,
+                            items=[item.id],
+                            target=slope.id,
+                            amount_cm=math.ceil(deficit / slope.full_height_at_cm),
+                        )
+                    )
+        if reserved is not None:
             if not _inside(room, reserved):
                 violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
             if _overlap(reserved, item.occupied):

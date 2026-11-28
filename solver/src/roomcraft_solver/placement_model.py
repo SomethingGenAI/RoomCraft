@@ -112,20 +112,27 @@ class PlacementModel:
                 )
             if height > room.ceiling_height_cm:
                 self.model.add_bool_or([])
-            for slope in room.sloped_zones:
-                if height <= slope.low_height_cm:
-                    continue
-                rise = room.ceiling_height_cm - slope.low_height_cm
-                required = (height - slope.low_height_cm) * slope.full_height_at_cm
-                # Whole-cm positions must be at least the exact rational threshold.
-                depth = min(
-                    slope.full_height_at_cm,
-                    (required + rise - 1) // rise,
-                    max(self.width, self.depth),
-                )
-                a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
-                length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
-                self._separate(variables.occupied, _strip(room, slope.wall, 0, length, depth))
+            roof_envelopes = [(variables.occupied, height)]
+            if variables.clearance is not None:
+                # Conservatively cover the complete operating volume at assembled height.
+                # Extra installation headroom belongs to the body/anchoring envelope only.
+                roof_envelopes.append((variables.clearance, data.height_cm))
+            for envelope, required_height in roof_envelopes:
+                for slope in room.sloped_zones:
+                    if required_height <= slope.low_height_cm:
+                        continue
+                    rise = room.ceiling_height_cm - slope.low_height_cm
+                    required = (required_height - slope.low_height_cm) * slope.full_height_at_cm
+                    # Whole-cm positions must be at least the exact rational threshold.
+                    depth = min(
+                        slope.full_height_at_cm,
+                        (required + rise - 1) // rise,
+                        max(self.width, self.depth),
+                    )
+                    a = room.outline[slope.wall]
+                    b = room.outline[(slope.wall + 1) % len(room.outline)]
+                    length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
+                    self._separate(envelope, _strip(room, slope.wall, 0, length, depth))
             if item.id in fixed:
                 pin = fixed[item.id]
                 self.model.add(variables.x == pin.x_cm)

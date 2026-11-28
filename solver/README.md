@@ -132,6 +132,14 @@ Current geometric semantics, to review with A+B before application integration:
   Thus roof pitch is represented by measurable rise/run; centre-only height is
   insufficient. Multiple slopes all apply, including two sides of a gabled roof.
   The current schema models wall-aligned slopes, not arbitrary roof-plane polygons.
+- Operational front clearance also needs roof headroom over its **whole rotated rectangle**.
+  Without a separate sourced door/drawer operating height, both solver and checker
+  conservatively require the full assembled furniture height throughout that rectangle.
+  This can reject some low-drawer movements that would physically fit; it prevents a tall
+  door from opening into a roof that clears only the closed cabinet. A violation is
+  `CLEARANCE_BLOCKED`, with the slope as target and the rounded-up height deficit in cm.
+  Installation overhead remains confined to the furniture/anchoring envelope. This is a
+  conservative volume check, not a simulation of moving parts or human headroom.
 - Access uses a square of the specified walkway width on a 5 cm centre grid. Four-way
   movement checks the swept footprint for every edge and the approach from the door
   and to the furniture. A path cannot jump a thin obstacle or cut a corner. Door
@@ -172,7 +180,8 @@ height must cover assembled height plus the specified overhead. Every intersecti
 applies, using the lowest height across the envelope rather than its centre.
 `ANCHOR_WALL_UNAVAILABLE` and `INSTALLATION_CLEARANCE_BLOCKED` identify measured failures.
 Dragging uses the same mandatory checker and cannot reuse acceptance after confirmations,
-requirements or positions change. `independent-0.5.0` invalidates older backend reports.
+requirements or positions change. `independent-0.6.0` invalidates older backend reports,
+including reports that predate the operational roof-clearance check.
 
 Geometry does not certify structural wall capacity, anchors/fasteners, hidden services,
 drilling permission, or the moving/tilting sequence for assembly. Suitability is a user

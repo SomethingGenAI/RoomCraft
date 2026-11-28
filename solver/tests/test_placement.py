@@ -186,12 +186,48 @@ def test_roof_uses_whole_footprint_and_exact_height_boundary(
 ) -> None:
     # 150 cm rise over 180 cm: a 200 cm item needs exactly 120 cm from the wall.
     room.sloped_zones = [SlopedZone(id="roof", wall=wall, low_height_cm=100, full_height_at_cm=180)]
-    _resize(plan, context, height_cm=200)
+    _resize(plan, context, height_cm=200, front_clearance_cm=0)
     positions = {0: (100, 120), 1: (130, 100), 2: (100, 130), 3: (120, 100)}
     x, y = positions[wall]
     dx, dy = {0: (0, -1), 1: (1, 0), 2: (0, 1), 3: (-1, 0)}[wall]
     _pin(plan, context, x + (not valid) * dx, y + (not valid) * dy)
     _geometry_agrees(room, plan, context, valid)
+
+
+@pytest.mark.parametrize(
+    "rotation,wall,x,y,dx,dy",
+    [
+        (0, 2, 100, 80, 0, 1),
+        (90, 3, 170, 100, -1, 0),
+        (180, 0, 100, 170, 0, -1),
+        (270, 1, 80, 100, 1, 0),
+    ],
+)
+@pytest.mark.parametrize("overrun", [0, 1])
+def test_pinned_operating_volume_roof_boundary_is_enforced_by_solver(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    rotation: int,
+    wall: int,
+    x: int,
+    y: int,
+    dx: int,
+    dy: int,
+    overrun: int,
+) -> None:
+    _resize(plan, context, height_cm=200, front_clearance_cm=50)
+    room.sloped_zones = [SlopedZone(id="roof", wall=wall, low_height_cm=100, full_height_at_cm=180)]
+    _pin(plan, context, x + overrun * dx, y + overrun * dy, rotation)
+    result = solve_layout(room, plan, context, limits)
+    assert result.status == ("infeasible" if overrun else "verified"), result
+    if overrun:
+        assert result.plan is None
+        assert {v.code for v in result.report.violations} == {"CLEARANCE_BLOCKED"}
+    else:
+        assert result.plan.placements == plan.placements
+        assert verify_plan(room, result.plan, context).passed
 
 
 @pytest.mark.parametrize("valid", [True, False])

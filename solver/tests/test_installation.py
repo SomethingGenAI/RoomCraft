@@ -206,6 +206,27 @@ def test_roof_checked_across_full_width_not_just_centre(
     assert_agreement(room, plan, context, valid=False, code="INSTALLATION_CLEARANCE_BLOCKED")
 
 
+@pytest.mark.parametrize("height,valid", [(100, True), (101, False)])
+def test_operation_height_excludes_installation_overhead(
+    room: Room, plan: Plan, context: VerificationContext, height: int, valid: bool
+) -> None:
+    setup_anchor(room, plan, context)
+    product = context.products["test_product"]
+    product.height_cm = height
+    product.front_clearance_cm = 80
+    plan.items[0].snapshot = product.model_copy(deep=True)
+    room.ceiling_height_cm = 130
+    room.sloped_zones = [
+        SlopedZone(id="opposite_roof", wall=2, low_height_cm=30, full_height_at_cm=250)
+    ]
+    # Body/anchor envelope y=0..45 has 130 cm headroom, enough for 20 cm overhead.
+    # Operating rectangle y=45..125 reaches 100 cm roof height: it needs assembled
+    # height only, so the exact 100 cm boundary passes and a 101 cm item fails.
+    assert_agreement(room, plan, context, valid=valid, code=None if valid else "CLEARANCE_BLOCKED")
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=5, max_candidates=20))
+    assert result.status == ("verified" if valid else "infeasible"), result
+
+
 @pytest.mark.parametrize("blocker", ["obstacle", "keep_free", "owned"])
 def test_wall_gap_is_reserved(
     room: Room,
