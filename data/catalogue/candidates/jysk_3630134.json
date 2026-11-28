@@ -1,0 +1,58 @@
+{
+  "id": "jysk_3630134",
+  "retailer_id": "jysk_de",
+  "variant_id": "3630134",
+  "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+  "title": "Schreibtisch KNABSTRUP 40x100 1 Schublade Eiche",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://cdn3.jysk.com/getimage/wd3.medium/263757",
+  "image_sha256": "sha256:39d33f54a95d5bb4d20bdbf1aff7a54e6f5a5cdf0bcae1607d7b6cf05142942d",
+  "identity_evidence": {
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+    "observed_at": "2026-11-28T17:40:53.312346Z",
+    "locator": "ProductGroup exact variant SKU/name",
+    "excerpt": "{\"sku\":\"3630134\",\"name\":\"Schreibtisch KNABSTRUP 40x100 1 Schublade Eiche\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "40",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "100",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+      "observed_at": "2026-11-28T17:40:53.312346Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+    }
+  },
+  "price": {
+    "amount": "40",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+      "observed_at": "2026-11-28T17:40:53.312346Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"40\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": null,
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

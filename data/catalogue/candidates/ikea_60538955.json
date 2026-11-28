@@ -1,0 +1,67 @@
+{
+  "id": "ikea_60538955",
+  "retailer_id": "ikea_de",
+  "variant_id": "60538955",
+  "product_url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+  "title": "HATTEFJÄLL Drehstuhl mit Armlehnen - Gunnared beige/weiß",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss__1019089_pe831297_s5.jpg",
+  "image_sha256": "sha256:c034ad4dcc9b8d0feb4e1c692f73dd77f16cdd73769a221deb433e117aacdd1a",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+    "observed_at": "2026-11-28T17:41:26.137414Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"605.389.55\",\"name\":\"HATTEFJÄLL Drehstuhl mit Armlehnen - Gunnared beige/weiß\",\"width\":\"68 cm\",\"depth\":\"68 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "114",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"68 cm\",\"depth\":\"68 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"68 cm\",\"Tiefe\":\"68 cm\",\"Höhe max.\":\"114 cm\",\"Sitzbreite\":\"50 cm\",\"Sitztiefe\":\"40 cm\",\"Sitzhöhe mind.\":\"46 cm\",\"Sitzhöhe max.\":\"56 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "279",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"279\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -245,3 +247,20 @@ def test_corrupt_existing_row_cannot_be_activated(
         with pytest.raises(CatalogueStoreError, match="CORRUPT_SNAPSHOT"):
             store.import_catalogue(catalogue, expected_current=None)
         assert store.current_id() is None
+
+
+def test_snapshot_from_before_optional_price_bounds_still_loads(
+    database: Database, catalogue: CatalogueFile
+) -> None:
+    legacy = catalogue.model_dump(mode="json")
+    for product in legacy["products"]:
+        product["price"].pop("valid_from")
+        product["price"].pop("valid_until")
+    raw = json.dumps(legacy, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    legacy_id = "sha256:" + hashlib.sha256(raw).hexdigest()
+    with database.connect() as connection:
+        connection.execute(
+            "INSERT INTO catalogue_snapshots (snapshot_id, payload) VALUES (%s, %s)",
+            (legacy_id, Jsonb(legacy)),
+        )
+        assert CatalogueStore(connection).load(legacy_id) == catalogue

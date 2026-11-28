@@ -331,3 +331,25 @@ def test_validated_catalogue_runs_through_real_solver_and_independent_checker(
     context.delivery = stale.delivery
     denied = solve_layout(room, plan, context, limits)
     assert denied.status == "invalid_input" and denied.plan is None
+
+
+@pytest.mark.parametrize(
+    "boundary,eligible",
+    [("before_start", False), ("at_start", True), ("before_end", True), ("at_end", False)],
+)
+def test_price_validity_is_enforced_even_when_observation_is_fresh(
+    catalogue: CatalogueFile, boundary: str, eligible: bool
+) -> None:
+    product = catalogue.products[0]
+    start, end = NOW, NOW + timedelta(minutes=10)
+    product.price.valid_from, product.price.valid_until = start, end
+    approve_record(product)
+    instant = {
+        "before_start": start - timedelta(microseconds=1),
+        "at_start": start,
+        "before_end": end - timedelta(microseconds=1),
+        "at_end": end,
+    }[boundary]
+    assessment = validate_catalogue(catalogue, postal_code="80331", as_of=instant).assessments[0]
+    assert assessment.eligible is eligible
+    assert (assessment.snapshot is not None) is eligible

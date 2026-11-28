@@ -1,0 +1,67 @@
+{
+  "id": "ikea_49528118",
+  "retailer_id": "ikea_de",
+  "variant_id": "49528118",
+  "product_url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+  "title": "MITTZON Schreibtisch - Birkenfurnier/weiß 140x80 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-birkenfurnier-weiss__1206045_pe907365_s5.jpg",
+  "image_sha256": "sha256:9ebe7fa51d3056854297756f052d5dc34f3ca8d646c9bbab3e7892c1084c7189",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+    "observed_at": "2026-11-28T17:41:16.328217Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"495.281.18\",\"name\":\"MITTZON Schreibtisch - Birkenfurnier/weiß 140x80 cm\",\"width\":\"140 cm\",\"depth\":\"80 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "85",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+      "observed_at": "2026-11-28T17:41:16.328217Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"80 cm\",\"height\":null},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"80 cm\",\"Höhe max.\":\"85 cm\",\"Höhe mind.\":\"65 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+      "observed_at": "2026-11-28T17:41:16.328217Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+      "observed_at": "2026-11-28T17:41:16.328217Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

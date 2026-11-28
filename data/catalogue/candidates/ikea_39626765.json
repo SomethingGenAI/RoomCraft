@@ -1,0 +1,67 @@
+{
+  "id": "ikea_39626765",
+  "retailer_id": "ikea_de",
+  "variant_id": "39626765",
+  "product_url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+  "title": "STORKLINTA Bettgestell +2 -kästn/Mitba/Fedhzra - weiß/Luröy 140x200 cm",
+  "category": "bed",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey__1542238_pe1018344_s5.jpg",
+  "image_sha256": "sha256:8f915f7f3b04574aabd8e3de6134681d93d4f2f590111cb7a8101318608daed0",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+    "observed_at": "2026-11-28T17:43:16.635680Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"396.267.65\",\"name\":\"STORKLINTA Bettgestell +2 -kästn/Mitba/Fedhzra - weiß/Luröy 140x200 cm\",\"width\":\"149 cm\",\"depth\":\"209 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "149",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "209",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "101",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "observed_at": "2026-11-28T17:43:16.635680Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"149 cm\",\"depth\":\"209 cm\",\"height\":null},\"assembled_measurements\":{\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\",\"Schubladentiefe (innen)\":\"60 cm\",\"Fußteilhöhe\":\"39 cm\",\"Kopfteilhöhe\":\"101 cm\",\"Schubladenhöhe (innen)\":\"13 cm\",\"Länge\":\"209 cm\",\"Breite\":\"149 cm\",\"Schubladenbreite (innen)\":\"95 cm\",\"Fassungsvermögen\":\"148 l\"}}"
+    }
+  },
+  "price": {
+    "amount": "249",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "observed_at": "2026-11-28T17:43:16.635680Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"249\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "observed_at": "2026-11-28T17:43:16.635680Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -46,6 +46,36 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Source coverage, assembled measurements and price validity (ROO-18/34/35, schema boundary)
+
+**28 Nov 2026, implementing Nam's full-catalogue request.** Review owners: Nam/Luis (A) and
+Ishani (B) for optional price-validity fields and source-axis/access interpretation. Review pending.
+
+- One-time public-page research now provides 98 unapproved candidates from IKEA Germany and
+  JYSK Germany. Preserve selected source facts, dates, exact variants, page/image hashes and
+  extraction failures in the [acquisition manifest](../data/catalogue/acquisition-2026-11-28.json).
+  All 98 have actual cached Gemini image embeddings; 97 have assembled dimensions. This is
+  collection/precomputation, not approval of the promised 80–120 solver-eligible products.
+- IKEA JSON-LD sometimes lacks overall height. Use only explicit assembled measurements and
+  maximum overall height; never substitute seat/minimum/packaging heights. For a bare bed
+  frame, both sourced end heights may define its box. Required mattress/slats remain uncosted
+  until reviewed. Keep raw axes and require front/access review; table length is not automatically
+  interchangeable with width when a functional side is involved.
+- The actual JYSK ASTRUP desk demonstrates incorrect JSON-LD height. Prefer its labelled
+  mounted-dimensions table, retain conflicting JSON-LD facts in evidence, and keep the product
+  unapproved. Exact variant and Offer URL must agree. Chrome visual source inspection is not
+  an acceptance test of RoomCraft or a human product review.
+- Add optional aware `PriceEvidence.valid_from/valid_until`. Code enforces the start and exclusive
+  end independently of observation age. Preserve explicit UTC/offset timestamps; interpret
+  plain dates in the German market timezone and inclusive end dates as next-midnight exclusive.
+  Reject timezone-free times of day; three JYSK extractions remain rejected for this reason.
+  Do not select member/quantity/strikethrough or ambiguous prices as unconditional prices.
+- Unspecified new price bounds do not change historical content/review hashes. Existing
+  immutable snapshots without those fields still load; specified bounds change identity.
+- No clearance/access policy, shipping/stock claim, human review, complete-bed price or style
+  quality was invented. Production eligibility, scheduled acquisition and actual application
+  integration remain outstanding. Paid precomputation estimates are separate from K6 plan cost.
+
 ### Catalogue persistence and offline refresh (ROO-18/35)
 
 **28 Nov 2026, Nam allowed simplifying/reforming the database setup.** Keep the existing

@@ -650,6 +650,11 @@ export interface PriceEvidence {
   amount: string;
   currency: string;
   evidence: Evidence;
+  valid_from?: string | null;
+  /**
+   * Exclusive end of a sourced price validity interval.
+   */
+  valid_until?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

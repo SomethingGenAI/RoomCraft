@@ -55,6 +55,16 @@ class PriceEvidence(StrictModel):
     amount: DecimalText
     currency: str = Field(pattern=r"^[A-Z]{3}$")
     evidence: Evidence
+    valid_from: AwareDatetime | None = None
+    valid_until: AwareDatetime | None = Field(
+        default=None, description="Exclusive end of a sourced price validity interval."
+    )
+
+    @model_validator(mode="after")
+    def _valid_interval(self) -> PriceEvidence:
+        if self.valid_from and self.valid_until and self.valid_from >= self.valid_until:
+            raise ValueError("price validity must end after it starts")
+        return self
 
 
 class AvailabilityEvidence(StrictModel):

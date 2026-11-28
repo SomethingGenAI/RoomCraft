@@ -1,0 +1,67 @@
+{
+  "id": "ikea_20538212",
+  "retailer_id": "ikea_de",
+  "variant_id": "20538212",
+  "product_url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+  "title": "TONSTAD Schreibtisch - braun gebeiztes Eichenfurnier 140x75 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__1329845_pe945275_s5.jpg",
+  "image_sha256": "sha256:7738625af573597a84840822bcd8d9456da064cdd2a5a2f36b3eab385fefc5e6",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+    "observed_at": "2026-11-28T17:41:02.116473Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"205.382.12\",\"name\":\"TONSTAD Schreibtisch - braun gebeiztes Eichenfurnier 140x75 cm\",\"width\":\"140 cm\",\"depth\":\"75 cm\",\"height\":\"75 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+      "observed_at": "2026-11-28T17:41:02.116473Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"75 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"2 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"75 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"66 cm\",\"Schubladentiefe (innen)\":\"35 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+      "observed_at": "2026-11-28T17:41:02.116473Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+      "observed_at": "2026-11-28T17:41:02.116473Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

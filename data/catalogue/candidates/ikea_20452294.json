@@ -1,0 +1,67 @@
+{
+  "id": "ikea_20452294",
+  "retailer_id": "ikea_de",
+  "variant_id": "20452294",
+  "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+  "title": "HEMNES Bücherregal - schwarzbraun/hellbraun 90x197 cm",
+  "category": "shelf",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-schwarzbraun-hellbraun__1590299_pe1038938_s5.jpg",
+  "image_sha256": "sha256:449530e96d953c87e84937c00e412075ab5e823a3d6bcbac99925c6cd607fb07",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+    "observed_at": "2026-11-28T17:42:07.017787Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"204.522.94\",\"name\":\"HEMNES Bücherregal - schwarzbraun/hellbraun 90x197 cm\",\"width\":\"90 cm\",\"depth\":\"37 cm\",\"height\":\"197 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "90",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "37",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "197",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+      "observed_at": "2026-11-28T17:42:07.017787Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"37 cm\",\"height\":\"197 cm\"},\"assembled_measurements\":{\"Breite\":\"90 cm\",\"Tiefe\":\"37 cm\",\"Höhe\":\"197 cm\",\"max. Belastung/Regalboden\":\"30 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "169",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+      "observed_at": "2026-11-28T17:42:07.017787Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"169\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+      "observed_at": "2026-11-28T17:42:07.017787Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

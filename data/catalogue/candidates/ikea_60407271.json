@@ -1,0 +1,67 @@
+{
+  "id": "ikea_60407271",
+  "retailer_id": "ikea_de",
+  "variant_id": "60407271",
+  "product_url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+  "title": "HAUGA Kleiderschrank mit Schiebetüren - grau 118x55x199 cm",
+  "category": "wardrobe",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/hauga-kleiderschrank-mit-schiebetueren-grau__0898795_pe782656_s5.jpg",
+  "image_sha256": "sha256:84acb48aed583e88936fb3a6212a539bb7f7a23b4a74b4b70633f5f1616c2885",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+    "observed_at": "2026-11-28T17:42:27.360228Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"604.072.71\",\"name\":\"HAUGA Kleiderschrank mit Schiebetüren - grau 118x55x199 cm\",\"width\":\"118.0 cm\",\"depth\":\"55.0 cm\",\"height\":\"199.0 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "118.0",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "55.0",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "199.0",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+      "observed_at": "2026-11-28T17:42:27.360228Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"118.0 cm\",\"depth\":\"55.0 cm\",\"height\":\"199.0 cm\"},\"assembled_measurements\":{\"Breite\":\"118.0 cm\",\"Tiefe\":\"55.0 cm\",\"Höhe\":\"199.0 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "199",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+      "observed_at": "2026-11-28T17:42:27.360228Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"199\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+      "observed_at": "2026-11-28T17:42:27.360228Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

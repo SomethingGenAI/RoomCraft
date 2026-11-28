@@ -1,0 +1,67 @@
+{
+  "id": "ikea_69416884",
+  "retailer_id": "ikea_de",
+  "variant_id": "69416884",
+  "product_url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+  "title": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 120x60 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz__0977227_pe813470_s5.jpg",
+  "image_sha256": "sha256:7c2284c70ca628ab82625276bc9bc7cc2e45079a7a4fce7a6ce0563b1ea0cd35",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+    "observed_at": "2026-11-28T17:41:11.184996Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"694.168.84\",\"name\":\"LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 120x60 cm\",\"width\":\"120 cm\",\"depth\":\"60 cm\",\"height\":\"73 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "120",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "73",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+      "observed_at": "2026-11-28T17:41:11.184996Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"120 cm\",\"depth\":\"60 cm\",\"height\":\"73 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"120 cm\",\"Tiefe\":\"60 cm\",\"Höhe\":\"73 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "39.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+      "observed_at": "2026-11-28T17:41:11.184996Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"39.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+      "observed_at": "2026-11-28T17:41:11.184996Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

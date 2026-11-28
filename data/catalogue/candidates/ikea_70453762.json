@@ -1,0 +1,67 @@
+{
+  "id": "ikea_70453762",
+  "retailer_id": "ikea_de",
+  "variant_id": "70453762",
+  "product_url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+  "title": "RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm",
+  "category": "wardrobe",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__0823987_pe776018_s5.jpg",
+  "image_sha256": "sha256:7e9e838e58b264673d0249f17e68e9ab9bcfb69d169feb87a278f19606b561d7",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+    "observed_at": "2026-11-28T17:42:33.797961Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"704.537.62\",\"name\":\"RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm\",\"width\":\"117 cm\",\"depth\":\"55 cm\",\"height\":\"176 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "117",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "55",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "176",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"117 cm\",\"depth\":\"55 cm\",\"height\":\"176 cm\"},\"assembled_measurements\":{\"Breite\":\"117 cm\",\"Tiefe\":\"55 cm\",\"Höhe\":\"176 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "149",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"149\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

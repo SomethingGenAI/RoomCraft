@@ -116,3 +116,125 @@ def test_invalid_price_is_not_usable(product: dict[str, object], amount: str) ->
     product["offers"]["price"] = amount
     with pytest.raises(ValidationError):
         extract_ikea_candidate(_html(product), url=URL, variant_id="12345678", observed_at=WHEN)
+
+
+def _measurements(values: dict[str, str], *, packaging: bool = False) -> str:
+    prefix = "pipf-measurements-tab__"
+    kind = "package-measurement-list" if packaging else "measurement-list"
+    rows = "".join(
+        f'<li><span class="{prefix}measurement-name">{key}</span>'
+        f'<span class="{prefix}measurement-value">{value}</span></li>'
+        for key, value in values.items()
+    )
+    return f'<ul class="{prefix}{kind}">{rows}</ul>'
+
+
+def test_combination_url_keeps_exact_component_set_identity(product: dict[str, object]) -> None:
+    url = URL.replace("-12345678/", "-s12345678/")
+    product["offers"]["url"] = url
+    result = extract_ikea_candidate(
+        _html(product), url=url, variant_id="12345678", observed_at=WHEN
+    )
+    assert result.variant_id == "12345678" and result.complete_for_use is None
+
+
+def test_adjustable_chair_uses_maximum_total_height_not_seat_or_minimum(
+    product: dict[str, object],
+) -> None:
+    del product["height"]
+    page = _html(product) + _measurements(
+        {"Höhe mind.": "129 cm", "Höhe max.": "140 cm", "Sitzhöhe max.": "57 cm"}
+    )
+    result = extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
+    assert result.dimensions.height.value == "140"
+    assert '"Sitzhöhe max.":"57 cm"' in result.dimensions.evidence.excerpt
+
+
+def test_bed_frame_uses_both_sourced_end_heights_but_is_not_complete(
+    product: dict[str, object],
+) -> None:
+    del product["height"]
+    page = _html(product) + _measurements({"Kopfteilhöhe": "65 cm", "Fußteilhöhe": "30 cm"})
+    result = extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
+    assert result.dimensions.height.value == "65" and result.complete_for_use is None
+
+
+@pytest.mark.parametrize(
+    "values,packaging",
+    [({"Höhe": "202 cm"}, True), ({"Sitzhöhe": "57 cm"}, False), ({"Höhe mind.": "129 cm"}, False)],
+)
+def test_packaging_seat_and_minimum_height_cannot_fill_missing_overall_height(
+    product: dict[str, object], values: dict[str, str], packaging: bool
+) -> None:
+    del product["height"]
+    page = _html(product) + _measurements(values, packaging=packaging)
+    result = extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
+    assert result.dimensions is None
+
+
+def test_conflicting_assembled_footprint_fails(product: dict[str, object]) -> None:
+    page = _html(product) + _measurements({"Breite": "50 cm"})
+    with pytest.raises(ValueError, match="disagree"):
+        extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
+
+
+@pytest.mark.parametrize("suffix,offset", [("Z", "+00:00"), ("", "+02:00")])
+def test_sale_price_preserves_date_validity_and_excludes_strikethrough(
+    product: dict[str, object],
+    suffix: str,
+    offset: str,
+) -> None:
+    del product["offers"]["price"]
+    del product["offers"]["priceCurrency"]
+    product["offers"]["priceSpecification"] = [
+        {
+            "@type": "UnitPriceSpecification",
+            "price": "149",
+            "priceCurrency": "EUR",
+            "validFrom": "2026-10-01" + suffix,
+            "validThrough": "2027-08-31" + suffix,
+        },
+        {
+            "@type": "UnitPriceSpecification",
+            "price": "179",
+            "priceCurrency": "EUR",
+            "priceType": "https://schema.org/StrikethroughPrice",
+        },
+    ]
+    result = extract_ikea_candidate(
+        _html(product), url=URL, variant_id="12345678", observed_at=WHEN
+    )
+    assert result.price.amount == "149"
+    assert result.price.valid_from.isoformat() == "2026-10-01T00:00:00" + offset
+    assert result.price.valid_until.isoformat() == "2027-09-01T00:00:00" + offset
+
+
+@pytest.mark.parametrize(
+    "qualifier", ["validForMemberTier", "eligibleCustomerType", "eligibleQuantity"]
+)
+def test_conditional_price_is_not_unconditional_budget_evidence(
+    product: dict[str, object], qualifier: str
+) -> None:
+    product["offers"][qualifier] = "unverified condition"
+    result = extract_ikea_candidate(
+        _html(product), url=URL, variant_id="12345678", observed_at=WHEN
+    )
+    assert result.price is None
+
+
+def test_ambiguous_public_prices_are_not_reduced_to_cheapest(product: dict[str, object]) -> None:
+    del product["offers"]["price"]
+    product["offers"]["priceSpecification"] = [
+        {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR"}
+        for price in ("100", "200")
+    ]
+    result = extract_ikea_candidate(
+        _html(product), url=URL, variant_id="12345678", observed_at=WHEN
+    )
+    assert result.price is None
+
+
+def test_time_of_day_without_timezone_is_not_guessed(product: dict[str, object]) -> None:
+    product["offers"]["priceValidUntil"] = "2026-11-30T23:59:59"
+    with pytest.raises(ValueError, match="timezone"):
+        extract_ikea_candidate(_html(product), url=URL, variant_id="12345678", observed_at=WHEN)

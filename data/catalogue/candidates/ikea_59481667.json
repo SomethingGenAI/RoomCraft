@@ -1,0 +1,67 @@
+{
+  "id": "ikea_59481667",
+  "retailer_id": "ikea_de",
+  "variant_id": "59481667",
+  "product_url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+  "title": "KALLAX / LAGKAPTEN Schreibtischkombination - weiß/Eicheneff wlas 77x159x147 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas__1090549_pe862086_s5.jpg",
+  "image_sha256": "sha256:fad4bd91267191ddc6789a72055106dbc8f1792cfcbe96f9a5778a93224c3cb4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+    "observed_at": "2026-11-28T17:40:52.598171Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"594.816.67\",\"name\":\"KALLAX / LAGKAPTEN Schreibtischkombination - weiß/Eicheneff wlas 77x159x147 cm\",\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "76.5",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "159",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "146.5",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"},\"assembled_measurements\":{\"Breite\":\"76.5 cm\",\"Tiefe\":\"159 cm\",\"Höhe\":\"146.5 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "119.98",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"119.98\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

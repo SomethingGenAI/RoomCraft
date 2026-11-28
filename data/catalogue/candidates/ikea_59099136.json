@@ -1,0 +1,67 @@
+{
+  "id": "ikea_59099136",
+  "retailer_id": "ikea_de",
+  "variant_id": "59099136",
+  "product_url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+  "title": "BRIMNES Bettgestell, Kopfteil und Schublade - weiß 140x200 cm",
+  "category": "bed",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/brimnes-bettgestell-kopfteil-und-schublade-weiss__1151032_pe884763_s5.jpg",
+  "image_sha256": "sha256:0ae073ebaf7b854804996fbd2e8278ad7704642adcb93e5d00d8d7cf8440d1ca",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+    "observed_at": "2026-11-28T17:43:00.664144Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"590.991.36\",\"name\":\"BRIMNES Bettgestell, Kopfteil und Schublade - weiß 140x200 cm\",\"width\":\"146 cm\",\"depth\":\"234 cm\",\"height\":\"111 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "146",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "234",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "111",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+      "observed_at": "2026-11-28T17:43:00.664144Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"146 cm\",\"depth\":\"234 cm\",\"height\":\"111 cm\"},\"assembled_measurements\":{\"Länge\":\"234 cm\",\"Breite\":\"146 cm\",\"Höhe\":\"111 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "269",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+      "observed_at": "2026-11-28T17:43:00.664144Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"269\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-10-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+      "observed_at": "2026-11-28T17:43:00.664144Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

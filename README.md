@@ -12,7 +12,7 @@ The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This engineering br
 the shared schema, CP-SAT placement, independent verification, protected-item recovery,
 catalogue validation/storage, embeddings and verified cheaper alternatives. The frontend and
 HTTP application remain scaffolds; the libraries are not yet a complete user-facing flow.
-There is one unapproved real product candidate, not a buyable production catalogue. See
+There are 98 sourced product candidates with image embeddings, but no approved buyable catalogue. See
 [catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
 [development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
 

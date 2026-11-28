@@ -1,0 +1,58 @@
+{
+  "id": "jysk_3670089",
+  "retailer_id": "jysk_de",
+  "variant_id": "3670089",
+  "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+  "title": "Schreibtisch STAUNING 60x120 schwarz",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://cdn4.jysk.com/getimage/wd3.medium/268321",
+  "image_sha256": "sha256:70998aaaae13f4cebfd88138d32c13810a61d502f6a847549a4292cfc2f203ff",
+  "identity_evidence": {
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+    "observed_at": "2026-11-28T17:41:02.478380Z",
+    "locator": "ProductGroup exact variant SKU/name",
+    "excerpt": "{\"sku\":\"3670089\",\"name\":\"Schreibtisch STAUNING 60x120 schwarz\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "120",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":{\"@type\":\"QuantitativeValue\",\"value\":\"60\",\"unitText\":\"cm\"},\"depth\":null,\"height\":{\"@type\":\"QuantitativeValue\",\"value\":\"120\",\"unitText\":\"cm\"}}}"
+    }
+  },
+  "price": {
+    "amount": "50",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"50\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":\"2027-11-27T21:43:08+01:00\"}"
+    },
+    "valid_from": null,
+    "valid_until": "2027-11-27T21:43:08+01:00"
+  },
+  "availability": null,
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -43,7 +43,9 @@
       "observed_at": "2026-11-28T15:54:24.573571Z",
       "locator": "Product JSON-LD offers.price/priceCurrency",
       "excerpt": "{\"price\":\"49.99\",\"priceCurrency\":\"EUR\"}"
-    }
+    },
+    "valid_from": null,
+    "valid_until": null
   },
   "availability": {
     "state": "unknown",

@@ -1,0 +1,67 @@
+{
+  "id": "ikea_00571245",
+  "retailer_id": "ikea_de",
+  "variant_id": "00571245",
+  "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+  "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+  "category": "bed",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/slattum-bettgestell-gepolstert-vissle-dunkelgrau__1259335_pe926650_s5.jpg",
+  "image_sha256": "sha256:5b1d1f532c9a311896568baffe1a7a539bed3f304dd3e9fff68f02af3c8492bb",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+    "observed_at": "2026-11-28T17:43:14.975232Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"005.712.45\",\"name\":\"SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm\",\"width\":\"144 cm\",\"depth\":\"206 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "144",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "206",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "85",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"144 cm\",\"depth\":\"206 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"206 cm\",\"Breite\":\"144 cm\",\"Fußteilhöhe\":\"40 cm\",\"Kopfteilhöhe\":\"85 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

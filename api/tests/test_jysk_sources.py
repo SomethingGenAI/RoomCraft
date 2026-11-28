@@ -1,0 +1,63 @@
+"""Authored ProductGroup and technical-table fragments, not retailer facts."""
+
+import json
+from datetime import UTC, datetime
+
+import pytest
+
+from roomcraft_api.catalogue_sources import extract_jysk_candidate
+
+URL = "https://jysk.de/buro/schreibtische/synthetic-product"
+WHEN = datetime(2026, 11, 28, tzinfo=UTC)
+
+
+def _page(*, sibling: bool = False, mounted: bool = True, duplicate: bool = False) -> str:
+    product = {
+        "@type": "Product",
+        "sku": "3650044",
+        "name": "Synthetic desk 60x120",
+        "height": {"@type": "QuantitativeValue", "value": "120", "unitText": "cm"},
+        "width": {"@type": "QuantitativeValue", "value": "60", "unitText": "cm"},
+        "image": ["https://example.test/image.jpg"],
+        "offers": {
+            "@type": "Offer",
+            "url": URL if not sibling else URL + "-sibling",
+            "price": "35",
+            "priceCurrency": "EUR",
+        },
+    }
+    group = {"@type": "ProductGroup", "hasVariant": [product, product] if duplicate else [product]}
+    label = "Größe montiert" if mounted else "Größe unmontiert"
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(group)
+        + "</script>"
+        + f"<table><tr><th>{label}</th>"
+        + "<td>Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm</td></tr></table>"
+    )
+
+
+def test_mounted_table_not_incorrect_jsonld_defines_dimensions() -> None:
+    result = extract_jysk_candidate(_page(), url=URL, variant_id="3650044", observed_at=WHEN)
+    assert result.dimensions.height.value == "75" and result.dimensions.depth.value == "120"
+    assert '"value":"120"' in result.dimensions.evidence.excerpt
+    assert result.price.amount == "35" and result.approval is None
+    assert result.availability is None and result.delivery_rule_id is None
+
+
+def test_unmounted_dimensions_cannot_establish_fit() -> None:
+    result = extract_jysk_candidate(
+        _page(mounted=False), url=URL, variant_id="3650044", observed_at=WHEN
+    )
+    assert result.dimensions is None
+
+
+@pytest.mark.parametrize("change", ["sku", "sibling", "duplicate"])
+def test_exact_variant_and_offer_are_required(change: str) -> None:
+    with pytest.raises(ValueError):
+        extract_jysk_candidate(
+            _page(sibling=change == "sibling", duplicate=change == "duplicate"),
+            url=URL,
+            variant_id="3650045" if change == "sku" else "3650044",
+            observed_at=WHEN,
+        )

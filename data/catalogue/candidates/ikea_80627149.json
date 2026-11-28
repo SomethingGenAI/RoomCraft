@@ -1,0 +1,67 @@
+{
+  "id": "ikea_80627149",
+  "retailer_id": "ikea_de",
+  "variant_id": "80627149",
+  "product_url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+  "title": "ANKARUDDEN Kommode mit 4 Schubladen - Eichenachbildung 80x48x107 cm",
+  "category": "storage",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/ankarudden-kommode-mit-4-schubladen-eichenachbildung__1486782_pe1002586_s5.jpg",
+  "image_sha256": "sha256:b3aeba5428584b77dd2ffa933f2c694168ae183b6ccdeb39ba46980f5dda964e",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+    "observed_at": "2026-11-28T17:42:40.628845Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"806.271.49\",\"name\":\"ANKARUDDEN Kommode mit 4 Schubladen - Eichenachbildung 80x48x107 cm\",\"width\":\"80 cm\",\"depth\":\"48 cm\",\"height\":\"107 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "48",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "107",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "observed_at": "2026-11-28T17:42:40.628845Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"80 cm\",\"depth\":\"48 cm\",\"height\":\"107 cm\"},\"assembled_measurements\":{\"Tiefe\":\"48 cm\",\"Schubladentiefe (innen)\":\"38 cm\",\"Fassungsvermögen\":\"164 l\",\"Höhe\":\"107 cm\",\"Breite\":\"80 cm\",\"Schubladenbreite (innen)\":\"71 cm\",\"Schubladenauszug\":\"21 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "129",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "observed_at": "2026-11-28T17:42:40.628845Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"129\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "observed_at": "2026-11-28T17:42:40.628845Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

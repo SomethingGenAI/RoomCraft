@@ -1,0 +1,67 @@
+{
+  "id": "ikea_80613393",
+  "retailer_id": "ikea_de",
+  "variant_id": "80613393",
+  "product_url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+  "title": "UTKLASSNING Gamingstuhl - Gräsnäs anthrazit/schwarz",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__1562249_pe1025951_s5.jpg",
+  "image_sha256": "sha256:e1343297dad2527eb637987e0827754fa7cce197d04ae5ed03332685b1766dba",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+    "observed_at": "2026-11-28T17:41:48.722248Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"806.133.93\",\"name\":\"UTKLASSNING Gamingstuhl - Gräsnäs anthrazit/schwarz\",\"width\":\"68 cm\",\"depth\":\"61 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "61",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "142",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"68 cm\",\"depth\":\"61 cm\",\"height\":null},\"assembled_measurements\":{\"Tiefe\":\"61 cm\",\"Höhe max.\":\"142 cm\",\"Sitzhöhe max.\":\"58 cm\",\"Sitzhöhe mind.\":\"47 cm\",\"Sitztiefe\":\"42 cm\",\"Sitzbreite\":\"50 cm\",\"getestet für\":\"110 kg\",\"Breite\":\"68 cm\",\"Höhe mind.\":\"125 cm\",\"Armlehnenhöhe max.\":\"81 cm\",\"Armlehnenhöhe mind.\":\"63 cm\",\"Kopfstützenhöhe max.\":\"142 cm\",\"Kopfstützenhöhe mind.\":\"125 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "179",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"179\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

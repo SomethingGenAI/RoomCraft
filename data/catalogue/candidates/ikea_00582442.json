@@ -1,0 +1,67 @@
+{
+  "id": "ikea_00582442",
+  "retailer_id": "ikea_de",
+  "variant_id": "00582442",
+  "product_url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+  "title": "KALLAX Schreibtisch - schwarzbraun 111x39 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/kallax-schreibtisch-schwarzbraun__1327541_pe944488_s5.jpg",
+  "image_sha256": "sha256:85b56acac89d572e4bcec98a53f1a2f71a476d57aa1e509a40045752abe744a7",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+    "observed_at": "2026-11-28T17:41:20.769494Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"005.824.42\",\"name\":\"KALLAX Schreibtisch - schwarzbraun 111x39 cm\",\"width\":\"111 cm\",\"depth\":\"39 cm\",\"height\":\"77 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "111",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "39",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "77",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"111 cm\",\"depth\":\"39 cm\",\"height\":\"77 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Regalboden\":\"8 kg\",\"Breite\":\"111 cm\",\"Tiefe\":\"39 cm\",\"Höhe\":\"77 cm\",\"freie Höhe unter d. Möbel\":\"72 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "49.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"49.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

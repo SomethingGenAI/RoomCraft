@@ -30,6 +30,8 @@ from roomcraft_schema.plan import ProductSnapshot
 def review_hash(record: BaseModel) -> str:
     """Hash reviewable content; this computes no approval and authenticates no reviewer."""
     raw = record.model_dump(mode="json", exclude={"approval"})
+    if isinstance(record, CatalogueProduct):
+        _omit_unspecified_price_bounds(raw)
     return _hash(raw)
 
 
@@ -41,7 +43,20 @@ def centimetres(length: SourceLength) -> Fraction:
 
 def catalogue_snapshot_id(catalogue: CatalogueFile) -> str:
     """Bind catalogue consumers to the exact facts, policy and review assertions."""
-    return _hash(catalogue.model_dump(mode="json"))
+    raw = catalogue.model_dump(mode="json")
+    for product in raw["products"]:
+        _omit_unspecified_price_bounds(product)
+    return _hash(raw)
+
+
+def _omit_unspecified_price_bounds(product: dict[str, object]) -> None:
+    # Bounds were added after immutable catalogue storage. An absent bound and explicit null
+    # have the same meaning; preserve old review/snapshot hashes when neither was supplied.
+    price = product.get("price")
+    if isinstance(price, dict):
+        for key in ("valid_from", "valid_until"):
+            if price.get(key) is None:
+                price.pop(key, None)
 
 
 def validate_catalogue(
@@ -134,6 +149,10 @@ def validate_catalogue(
             else:
                 price_cents = int(amount)
             issues.extend(_source(price.evidence, "price", as_of, policy.max_price_age_hours))
+            if price.valid_from is not None and as_of < price.valid_from:
+                issues.append(_issue("price", "FUTURE_EVIDENCE", "Sourced price is not valid yet."))
+            if price.valid_until is not None and as_of >= price.valid_until:
+                issues.append(_issue("price", "STALE", "Sourced price validity has ended."))
         if product.availability is not None:
             availability = product.availability
             if availability.state != "available":

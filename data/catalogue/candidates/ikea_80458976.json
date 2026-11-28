@@ -1,0 +1,67 @@
+{
+  "id": "ikea_80458976",
+  "retailer_id": "ikea_de",
+  "variant_id": "80458976",
+  "product_url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+  "title": "IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm",
+  "category": "bed",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__1012432_pe829085_s5.jpg",
+  "image_sha256": "sha256:6b8e32c171f604da568f6527f043b84c95e0b42f7cd3a71f3b4ae28c5b7c07d5",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+    "observed_at": "2026-11-28T17:43:06.862137Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"804.589.76\",\"name\":\"IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm\",\"width\":\"190 cm\",\"depth\":\"224 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "190",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "224",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "120",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"190 cm\",\"depth\":\"224 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"224 cm\",\"Breite\":\"190 cm\",\"Fußteilhöhe\":\"39 cm\",\"Kopfteilhöhe\":\"120 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"180 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "599",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"599\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ikea_80507627",
+  "retailer_id": "ikea_de",
+  "variant_id": "80507627",
+  "product_url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+  "title": "UTESPELARE Gamingschreibtisch - schwarz 160x80 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/utespelare-gamingschreibtisch-schwarz__0985179_pe816538_s5.jpg",
+  "image_sha256": "sha256:36a026fac4f483fee967247d8f6f876ddc54e049d6c3f531ddfeea82af17e2f4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+    "observed_at": "2026-11-28T17:41:19.222619Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"805.076.27\",\"name\":\"UTESPELARE Gamingschreibtisch - schwarz 160x80 cm\",\"width\":\"160 cm\",\"depth\":\"80 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "160",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "78",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"160 cm\",\"depth\":\"80 cm\",\"height\":null},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"160 cm\",\"Tiefe\":\"80 cm\",\"Höhe max.\":\"78 cm\",\"Höhe mind.\":\"68 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "199",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"199\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

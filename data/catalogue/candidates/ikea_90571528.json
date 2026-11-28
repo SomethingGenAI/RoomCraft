@@ -1,0 +1,67 @@
+{
+  "id": "ikea_90571528",
+  "retailer_id": "ikea_de",
+  "variant_id": "90571528",
+  "product_url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+  "title": "MATCHSPEL Gamingstuhl - Bomstad hellgrau",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/matchspel-gamingstuhl-bomstad-hellgrau__1248931_pe923288_s5.jpg",
+  "image_sha256": "sha256:c949f2ae8c9f035494448b09fad89f19aa93e576b804d4650d91ed8725e0b175",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+    "observed_at": "2026-11-28T17:41:37.448293Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"905.715.28\",\"name\":\"MATCHSPEL Gamingstuhl - Bomstad hellgrau\",\"width\":\"66 cm\",\"depth\":\"66 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "66",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "66",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "132",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+      "observed_at": "2026-11-28T17:41:37.448293Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"66 cm\",\"depth\":\"66 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"66 cm\",\"Tiefe\":\"66 cm\",\"Höhe max.\":\"132 cm\",\"Höhe mind.\":\"120 cm\",\"Sitzbreite\":\"54 cm\",\"Sitztiefe\":\"48 cm\",\"Sitzhöhe max.\":\"59 cm\",\"Sitzhöhe mind.\":\"47 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "149",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+      "observed_at": "2026-11-28T17:41:37.448293Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"149\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+      "observed_at": "2026-11-28T17:41:37.448293Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

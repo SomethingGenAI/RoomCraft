@@ -1,0 +1,47 @@
+{
+  "id": "ikea_49508200",
+  "retailer_id": "ikea_de",
+  "variant_id": "49508200",
+  "product_url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+  "title": "TOSSBERG / MALSKÄR Drehstuhl - Grann hellbraun/schwarz",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1199989_pe904797_s5.jpg",
+  "image_sha256": "sha256:a6947a442f7f63de81689ab33ac51d25f5aeb7d9dcbef54f20452ea98363c475",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+    "observed_at": "2026-11-28T17:41:47.275664Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"495.082.00\",\"name\":\"TOSSBERG / MALSKÄR Drehstuhl - Grann hellbraun/schwarz\",\"width\":\"67 cm\",\"depth\":\"67 cm\",\"height\":null}"
+  },
+  "dimensions": null,
+  "price": {
+    "amount": "267.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+      "observed_at": "2026-11-28T17:41:47.275664Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"267.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+      "observed_at": "2026-11-28T17:41:47.275664Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

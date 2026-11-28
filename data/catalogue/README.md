@@ -1,18 +1,35 @@
 # Catalogue evidence and eligibility
 
-The catalogue schema and validation/quotation code are implemented. There is **one real
-unapproved candidate**, not a production catalogue: [IKEA BILLY 002.638.50](candidates/ikea_00263850.json).
-Its German product page was observed on 28 Nov 2026: 80 × 28 × 202 cm and EUR 49.99.
-The file preserves selected JSON-LD facts, source URLs, exact variant and observation time.
-It excludes retailer reviews and other unrelated personal data.
+The catalogue schema, validation/quotation and snapshot storage are implemented. There are
+**98 real candidates: 91 IKEA Germany and 7 JYSK Germany; 0 approved solver products**.
+The [28 Nov acquisition manifest](acquisition-2026-11-28.json) records exact page URLs, timestamps,
+page hashes, parser hash, candidate file hashes and image evidence for 97 new records. The
+earlier [BILLY 002.638.50](candidates/ikea_00263850.json) remains separately traceable in Git.
+All 98 have a sourced price, image hash and actual Gemini image embedding; 97 have assembled
+width/depth/overall height. Full pages and image/vector caches are ignored, not redistributed
+in Git. Committed excerpts contain product facts, not customer reviews or personal data.
 
-Missing for that candidate: reviewed clearance/access, usable-product/component confirmation,
-style tags, destination-specific availability, delivery terms and approval. Generic InStock
-and a country-level shipping destination do not establish Munich fulfilment. No assumption,
-human review, delivery fee, image embedding or eligibility is invented by the importer.
-The complete 80–120-product catalogue and second retailer remain outstanding. The embedding
-pipeline is implemented below and a live image/text smoke check passed. The candidate now
-records the hash of its actually downloaded image. It is not loaded automatically by the app.
+| Candidate category | Count |
+| --- | ---: |
+| Desks | 25 |
+| Chairs | 18 |
+| Shelves | 19 |
+| Wardrobes | 12 |
+| Drawer/storage units | 12 |
+| Bed frames | 12 |
+
+These counts do not fulfil the commitment to 80–120 **validated** products yet. All still need
+reviewed clearance/access, front/access orientation, complete-product/component confirmation,
+style tags, destination-specific availability, delivery terms and approval. Bed-frame prices
+must not become the price of a usable bed without its required mattress/slats. Generic InStock
+and country-level shipping do not establish Munich fulfilment. No candidate is automatically
+loaded into the application or solver.
+
+The one-time acquisition fetched 100 new product pages and retained three extraction failures:
+JYSK HALSTED, HAGE and VANDBORG offers use sale-expiry timestamps without a timezone. Their
+records were not guessed into the catalogue. TOSSBERG/MALSKÄR `ikea_49508200` publishes seat
+heights but no overall height, so its assembled dimensions remain missing. Unsupported source
+data and failed requests remain visible in the manifest. This is not recurring-scrape approval.
 
 ## Schema and validation
 
@@ -41,6 +58,9 @@ Catalogue validation:
 - Rejects future, stale or unavailable observations and unconfirmed destinations. Returns
   reasons for each ineligible product, and no solver snapshot for it. Revalidate at request
   time; archived snapshots are historical evidence, not proof of current buyability.
+- Enforces optional sourced price validity with an inclusive start and exclusive end, even
+  when the observation is fresh. An ended sale price cannot pass by freshness alone. Unspecified
+  bounds preserve historical review/snapshot hashes; adding actual bounds changes the identity.
 
 Validate an assembled catalogue file without approving or importing it:
 
@@ -61,11 +81,31 @@ After acquiring a page by a permitted method, extract its exact German IKEA vari
 uv run python -m roomcraft_api.catalogue_sources /tmp/product.html --url https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/ --variant 00263850 --category shelf --observed-at ACTUAL_ISO_ACQUISITION_TIME
 ```
 
-The parser reads Product JSON-LD without executing scripts. It rejects variant/offer URL
-mismatches and ambiguous product records. Missing dimensions are not guessed from the title;
-multiple offers are not reduced to a cheapest price. Output is always an unapproved candidate.
-It does not crawl or authorize recurring scraping. Other retailer adapters, terms comparison
-and scheduled acquisition remain work in ROO-35. Storage and offline refresh are described below.
+The IKEA parser reads Product JSON-LD and the explicitly assembled measurement list without
+executing scripts. Exact combination URLs (`-sNNNNNNNN`) retain their eight-digit article identity;
+inclusion of all components still needs review. Maximum overall chair height can fill missing
+JSON-LD height; seat/minimum/packaging heights cannot. A bare bed frame can use the maximum of
+both explicitly supplied headboard and footboard heights. Footprint source conflicts fail.
+Source width/depth/length axes are retained; reviewing which side is the furniture's front/access
+side is essential before eligibility, particularly for desks listed as width 60 × length 120.
+
+The JYSK adapter (`--retailer jysk_de --variant ACTUAL_SKU`) selects the exact ProductGroup
+variant and requires its Offer URL to match. It uses only the `Größe montiert` technical-table
+row for dimensions. Actual ASTRUP `3650044` JSON-LD incorrectly labels its 120 cm length as
+height, while the table says height 75 cm. Both facts are retained in evidence; the discrepancy
+was also inspected in the visible Chrome product panel. The screenshot is locally retained at
+`artifacts/catalogue-review/jysk-astrup-measurements.png`. This is retailer-source review,
+not browser acceptance of RoomCraft.
+
+Both adapters reject variant/offer mismatches and ambiguous records. Public sale prices may
+come from a single UnitPriceSpecification, excluding strikethrough, member and quantity prices.
+Explicit timestamp offsets and date `Z` are preserved; date-only German-market prices without
+an offset use Europe/Berlin. Inclusive end dates become next midnight, stored as exclusive.
+A time of day without timezone is rejected. Prices/sizes are never inferred from titles, and
+multiple prices are not reduced to the cheapest. Every result remains unapproved.
+
+These parsers do not crawl or authorize recurring scraping. Acquisition terms comparison and
+scheduled/destination-aware observations remain work in ROO-35. Storage and offline refresh are below.
 Full HTML and generated
 diagnostics belong outside source control; retain only the small evidence excerpts needed.
 
@@ -194,6 +234,17 @@ The command prints sanitized status and per-call timing/usage/cost estimates. It
 vectors only to ignored `.roomcraft-cache/embeddings/`. It does not approve the product.
 Consumers call `embed_text()` in memory and `CatalogueVectorIndex.rank()` with catalogue
 validation freshly computed for the request. No product data, query or API key is printed.
+
+**Candidate batch, 28 Nov 2026:** actual image vectors are cached for all 98 candidates in
+the confirmed 768-dimensional space. The batch made 97 new successful model calls; the earlier
+BILLY vector was reused. Estimated new usage: **USD 0.0112617**, separate from the initial smoke
+check below. One source used JYSK's official cdn4 hostname, absent from the acquisition script's
+initial host list; its initial failure and successful follow-up are both retained. Image bytes,
+hashes, embedding provenance and all 97 new source extractions were rechecked. Local evidence:
+`artifacts/catalogue-review/acquisition-audit-2026-11-28.json`,
+`embedding-batch-2026-11-28.json` and `embedding-cdn4-followup-2026-11-28.json` in the same folder.
+Vectors support later retrieval; the eligibility filter still excludes every unapproved record.
+This precomputation does not establish style quality, K4, or actual billing/account balance.
 
 **Observed 28 Nov 2026:** model discovery succeeded; initial embedding calls failed with
 depleted prepayment credits (text response HTTP 402). After Nam restored credits, the

@@ -1,0 +1,67 @@
+{
+  "id": "ikea_80609744",
+  "retailer_id": "ikea_de",
+  "variant_id": "80609744",
+  "product_url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+  "title": "BRYTNING Schreibtisch - weiß 110x53x75 cm",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/brytning-schreibtisch-weiss__1515725_pe1011553_s5.jpg",
+  "image_sha256": "sha256:2b062d3ff595cd54b33d7bcef619a5cf324e050b8f885e32176f2220be65606a",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+    "observed_at": "2026-11-28T17:41:07.374279Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"806.097.44\",\"name\":\"BRYTNING Schreibtisch - weiß 110x53x75 cm\",\"width\":\"110 cm\",\"depth\":\"53 cm\",\"height\":\"75 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "110",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "53",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+      "observed_at": "2026-11-28T17:41:07.374279Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"110 cm\",\"depth\":\"53 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"3 kg\",\"Breite\":\"110 cm\",\"Tiefe\":\"53 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"93 cm\",\"Schubladentiefe (innen)\":\"38 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "89.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+      "observed_at": "2026-11-28T17:41:07.374279Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"89.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+      "observed_at": "2026-11-28T17:41:07.374279Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

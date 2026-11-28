@@ -1,0 +1,67 @@
+{
+  "id": "ikea_70261150",
+  "retailer_id": "ikea_de",
+  "variant_id": "70261150",
+  "product_url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+  "title": "MARKUS Drehstuhl - Vissle dunkelgrau Mittelgroß",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/markus-drehstuhl-vissle-dunkelgrau__0724714_pe734597_s5.jpg",
+  "image_sha256": "sha256:ad40df0b6bc60084ca41eb07a8e50796c2d9f6e29b3682fa01ebcde6f450d144",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+    "observed_at": "2026-11-28T17:41:40.691870Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"702.611.50\",\"name\":\"MARKUS Drehstuhl - Vissle dunkelgrau Mittelgroß\",\"width\":\"62 cm\",\"depth\":\"60 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "62",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "observed_at": "2026-11-28T17:41:40.691870Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"62 cm\",\"depth\":\"60 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"62 cm\",\"Tiefe\":\"60 cm\",\"Höhe mind.\":\"129 cm\",\"Höhe max.\":\"140 cm\",\"Sitzbreite\":\"53 cm\",\"Sitztiefe\":\"47 cm\",\"Sitzhöhe mind.\":\"46 cm\",\"Sitzhöhe max.\":\"57 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "149",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "observed_at": "2026-11-28T17:41:40.691870Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"149\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-10-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "observed_at": "2026-11-28T17:41:40.691870Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

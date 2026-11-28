@@ -1,0 +1,67 @@
+{
+  "id": "ikea_19627247",
+  "retailer_id": "ikea_de",
+  "variant_id": "19627247",
+  "product_url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+  "title": "RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm",
+  "category": "bed",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey__1540717_pe1017855_s5.jpg",
+  "image_sha256": "sha256:99cb1f0141b0641dd9591610ecab7300dd73d82664391f5765138eb43e6b720d",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+    "observed_at": "2026-11-28T17:43:11.594466Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"196.272.47\",\"name\":\"RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm\",\"width\":\"174 cm\",\"depth\":\"210 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "174",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "210",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "100",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"174 cm\",\"depth\":\"210 cm\",\"height\":null},\"assembled_measurements\":{\"Fußteilhöhe\":\"43 cm\",\"Kopfteilhöhe\":\"100 cm\",\"Länge\":\"210 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"160 cm\",\"Breite\":\"174 cm\",\"freie Höhe unter d. Bett\":\"22 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

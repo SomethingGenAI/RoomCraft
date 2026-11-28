@@ -1,0 +1,67 @@
+{
+  "id": "ikea_70489389",
+  "retailer_id": "ikea_de",
+  "variant_id": "70489389",
+  "product_url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+  "title": "MILLBERGET Drehstuhl - Murum beige",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/millberget-drehstuhl-murum-beige__1020141_pe831795_s5.jpg",
+  "image_sha256": "sha256:1b6578caf8cfb3ff5a4c9d984dda473def8e78e50296211fd30d040ffb11b076",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+    "observed_at": "2026-11-28T17:41:39.118964Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"704.893.89\",\"name\":\"MILLBERGET Drehstuhl - Murum beige\",\"width\":\"70 cm\",\"depth\":\"70 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "123",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+      "observed_at": "2026-11-28T17:41:39.118964Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"70 cm\",\"depth\":\"70 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"70 cm\",\"Tiefe\":\"70 cm\",\"Höhe max.\":\"123 cm\",\"Sitzbreite\":\"50 cm\",\"Sitztiefe\":\"46 cm\",\"Sitzhöhe max.\":\"58 cm\",\"Sitzhöhe mind.\":\"45 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "99.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+      "observed_at": "2026-11-28T17:41:39.118964Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"99.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+      "observed_at": "2026-11-28T17:41:39.118964Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

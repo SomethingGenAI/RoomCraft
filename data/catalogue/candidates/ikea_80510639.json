@@ -1,0 +1,67 @@
+{
+  "id": "ikea_80510639",
+  "retailer_id": "ikea_de",
+  "variant_id": "80510639",
+  "product_url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+  "title": "JÄRVFJÄLLET Drehstuhl mit Armlehnen - Glose schwarz",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz__1009906_pe827773_s5.jpg",
+  "image_sha256": "sha256:a993e8c0c688a9673b87a824813d5b744ea18cd687832dd26e354a82a873d601",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+    "observed_at": "2026-11-28T17:41:29.470593Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"805.106.39\",\"name\":\"JÄRVFJÄLLET Drehstuhl mit Armlehnen - Glose schwarz\",\"width\":\"68 cm\",\"depth\":\"68 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "observed_at": "2026-11-28T17:41:29.470593Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"68 cm\",\"depth\":\"68 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"68 cm\",\"Tiefe\":\"68 cm\",\"Höhe max.\":\"140 cm\",\"Sitzbreite\":\"52 cm\",\"Sitztiefe\":\"46 cm\",\"Sitzhöhe max.\":\"56 cm\",\"Sitzhöhe mind.\":\"45 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "299",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "observed_at": "2026-11-28T17:41:29.470593Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"299\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "observed_at": "2026-11-28T17:41:29.470593Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

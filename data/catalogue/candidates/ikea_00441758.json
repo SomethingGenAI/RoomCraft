@@ -1,0 +1,67 @@
+{
+  "id": "ikea_00441758",
+  "retailer_id": "ikea_de",
+  "variant_id": "00441758",
+  "product_url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+  "title": "KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm",
+  "category": "wardrobe",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/kleppstad-kleiderschrank-mit-3-tueren-weiss__0753594_pe748782_s5.jpg",
+  "image_sha256": "sha256:d303e341a867b142cdcddbb68e862da3b2a35408791e05d4dd858466dbfa620f",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+    "observed_at": "2026-11-28T17:42:28.809627Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"004.417.58\",\"name\":\"KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm\",\"width\":\"117 cm\",\"depth\":\"55 cm\",\"height\":\"176 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "117",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "55",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "176",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"117 cm\",\"depth\":\"55 cm\",\"height\":\"176 cm\"},\"assembled_measurements\":{\"Breite\":\"117 cm\",\"Tiefe\":\"55 cm\",\"Höhe\":\"176 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "99.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"99.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

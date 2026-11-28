@@ -1,0 +1,67 @@
+{
+  "id": "ikea_39501440",
+  "retailer_id": "ikea_de",
+  "variant_id": "39501440",
+  "product_url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+  "title": "PAX / BERGSBO Kleiderschrank - dunkelgrau/dunkelgrau 150x60x236 cm",
+  "category": "wardrobe",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau__1197835_pe903778_s5.jpg",
+  "image_sha256": "sha256:66ba091d1176c1b19321aa1922029f7f1fd17743c3055bc777263958dca4805f",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+    "observed_at": "2026-11-28T17:42:30.697478Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"395.014.40\",\"name\":\"PAX / BERGSBO Kleiderschrank - dunkelgrau/dunkelgrau 150x60x236 cm\",\"width\":\"150.0 cm\",\"depth\":\"60.0 cm\",\"height\":\"236.4 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "150.0",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "60.0",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "236.4",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+      "observed_at": "2026-11-28T17:42:30.697478Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"150.0 cm\",\"depth\":\"60.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"150.0 cm\",\"Tiefe\":\"60.0 cm\",\"Höhe\":\"236.4 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "535",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+      "observed_at": "2026-11-28T17:42:30.697478Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"535\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+      "observed_at": "2026-11-28T17:42:30.697478Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

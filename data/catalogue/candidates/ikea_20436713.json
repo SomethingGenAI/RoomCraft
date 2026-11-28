@@ -1,0 +1,67 @@
+{
+  "id": "ikea_20436713",
+  "retailer_id": "ikea_de",
+  "variant_id": "20436713",
+  "product_url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+  "title": "BAGGEBO Bücherregal - weiß 50x25x160 cm",
+  "category": "shelf",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/baggebo-buecherregal-weiss__1590284_pe1038923_s5.jpg",
+  "image_sha256": "sha256:5ed02c88e62c7a6904cde8818f0c5f4f7e7fc5952c2e2b6f6b20a4f578198681",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+    "observed_at": "2026-11-28T17:41:51.823928Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"204.367.13\",\"name\":\"BAGGEBO Bücherregal - weiß 50x25x160 cm\",\"width\":\"50 cm\",\"depth\":\"25 cm\",\"height\":\"160 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "50",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "25",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "160",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+      "observed_at": "2026-11-28T17:41:51.823928Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"50 cm\",\"depth\":\"25 cm\",\"height\":\"160 cm\"},\"assembled_measurements\":{\"Breite\":\"50 cm\",\"Tiefe\":\"25 cm\",\"Höhe\":\"160 cm\",\"max. Belastung/Regalboden\":\"8 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "27",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+      "observed_at": "2026-11-28T17:41:51.823928Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"27\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+      "observed_at": "2026-11-28T17:41:51.823928Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

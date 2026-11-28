@@ -1,0 +1,58 @@
+{
+  "id": "jysk_3601264",
+  "retailer_id": "jysk_de",
+  "variant_id": "3601264",
+  "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+  "title": "Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://cdn1.jysk.com/getimage/wd3.medium/268348",
+  "image_sha256": "sha256:81fb77982a26f9b9a92551a97b9c42a74db6d5ec37fbd74427eb6fded97331dc",
+  "identity_evidence": {
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+    "observed_at": "2026-11-28T17:40:59.899800Z",
+    "locator": "ProductGroup exact variant SKU/name",
+    "excerpt": "{\"sku\":\"3601264\",\"name\":\"Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "48",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "95",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "76",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+    }
+  },
+  "price": {
+    "amount": "50",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"50\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": null,
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

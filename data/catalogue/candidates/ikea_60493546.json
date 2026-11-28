@@ -1,0 +1,67 @@
+{
+  "id": "ikea_60493546",
+  "retailer_id": "ikea_de",
+  "variant_id": "60493546",
+  "product_url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+  "title": "RENBERGET Drehstuhl - Bomstad schwarz",
+  "category": "chair",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/renberget-drehstuhl-bomstad-schwarz__1020135_pe831794_s5.jpg",
+  "image_sha256": "sha256:510426531495ebf1a214d63f4a12182b8524230ab147f8acbabcbe6e10f723f6",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+    "observed_at": "2026-11-28T17:41:42.263434Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"604.935.46\",\"name\":\"RENBERGET Drehstuhl - Bomstad schwarz\",\"width\":\"67 cm\",\"depth\":\"67 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "67",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "67",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "111",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+      "observed_at": "2026-11-28T17:41:42.263434Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"67 cm\",\"depth\":\"67 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"67 cm\",\"Tiefe\":\"67 cm\",\"Höhe max.\":\"111 cm\",\"Höhe mind.\":\"100 cm\",\"Sitzbreite\":\"48 cm\",\"Sitztiefe\":\"43 cm\",\"Sitzhöhe max.\":\"55 cm\",\"Sitzhöhe mind.\":\"44 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "59.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+      "observed_at": "2026-11-28T17:41:42.263434Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"59.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+      "observed_at": "2026-11-28T17:41:42.263434Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ikea_20520354",
+  "retailer_id": "ikea_de",
+  "variant_id": "20520354",
+  "product_url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+  "title": "SKRUVBY Bücherregal - schwarzblau 60x140 cm",
+  "category": "shelf",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/skruvby-buecherregal-schwarzblau__1590303_pe1038942_s5.jpg",
+  "image_sha256": "sha256:da8f857ea77a2fc6c7c52e4430b0ee487f5bd8b4b14cb64f038221e9ad8c904e",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+    "observed_at": "2026-11-28T17:42:01.758398Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"205.203.54\",\"name\":\"SKRUVBY Bücherregal - schwarzblau 60x140 cm\",\"width\":\"60 cm\",\"depth\":\"37.5 cm\",\"height\":\"140 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "37.5",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+      "observed_at": "2026-11-28T17:42:01.758398Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"60 cm\",\"depth\":\"37.5 cm\",\"height\":\"140 cm\"},\"assembled_measurements\":{\"Tiefe\":\"37.5 cm\",\"Höhe\":\"140 cm\",\"max. Belastung/Regalboden\":\"13 kg\",\"Tiefe, Einlegeboden\":\"33 cm\",\"Breite\":\"60 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "69",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+      "observed_at": "2026-11-28T17:42:01.758398Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"69\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+      "observed_at": "2026-11-28T17:42:01.758398Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

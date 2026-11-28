@@ -1,0 +1,58 @@
+{
+  "id": "jysk_3650044",
+  "retailer_id": "jysk_de",
+  "variant_id": "3650044",
+  "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+  "title": "Schreibtisch ASTRUP 60x120 schwarz",
+  "category": "desk",
+  "style_tags": [],
+  "image_url": "https://cdn3.jysk.com/getimage/wd3.medium/237612",
+  "image_sha256": "sha256:ac04c46d97100c6e24a75c74d30823cff16556b3b6a1e2ff34f1b47d69e0a8c4",
+  "identity_evidence": {
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+    "observed_at": "2026-11-28T17:40:57.280377Z",
+    "locator": "ProductGroup exact variant SKU/name",
+    "excerpt": "{\"sku\":\"3650044\",\"name\":\"Schreibtisch ASTRUP 60x120 schwarz\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "120",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+      "observed_at": "2026-11-28T17:40:57.280377Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":{\"@type\":\"QuantitativeValue\",\"value\":\"60\",\"unitText\":\"cm\"},\"depth\":null,\"height\":{\"@type\":\"QuantitativeValue\",\"value\":\"120\",\"unitText\":\"cm\"}}}"
+    }
+  },
+  "price": {
+    "amount": "35",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+      "observed_at": "2026-11-28T17:40:57.280377Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"35\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": null,
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

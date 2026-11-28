@@ -1,0 +1,67 @@
+{
+  "id": "ikea_79211702",
+  "retailer_id": "ikea_de",
+  "variant_id": "79211702",
+  "product_url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+  "title": "NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm",
+  "category": "storage",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/nordli-kommode-mit-8-schubladen-anthrazit__0555376_pe660454_s5.jpg",
+  "image_sha256": "sha256:cbc3bf52d19c5aaf60ba2d24683b76d1b1f781f6d6e8110ae5bc78a926da9d28",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+    "observed_at": "2026-11-28T17:42:55.786316Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"792.117.02\",\"name\":\"NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm\",\"width\":\"160 cm\",\"depth\":\"47 cm\",\"height\":\"99 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "160",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "47",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "99",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"160 cm\",\"depth\":\"47 cm\",\"height\":\"99 cm\"},\"assembled_measurements\":{\"Breite\":\"160 cm\",\"Tiefe\":\"47 cm\",\"Höhe\":\"99 cm\",\"Schubladentiefe (innen)\":\"37 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "399",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"399\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}
