@@ -16,11 +16,11 @@
   },
   "dimensions": {
     "width": {
-      "value": "40",
+      "value": "100",
       "unit": "cm"
     },
     "depth": {
-      "value": "100",
+      "value": "40",
       "unit": "cm"
     },
     "height": {
@@ -29,10 +29,10 @@
     },
     "kind": "assembled",
     "evidence": {
-      "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
-      "observed_at": "2026-11-28T17:40:53.312346Z",
-      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
-      "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+      "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+      "observed_at": "2026-11-28T21:42:38.007420+00:00",
+      "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+      "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche\", \"observed_at\": \"2026-11-28T17:40:53.312346+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\"}, \"manual\": {\"url\": \"https://cdn3.jysk.com/ttr/ai/7315254.pdf\", \"observed_at\": \"2026-11-28T21:42:38.007420+00:00\", \"revision\": \"10.12.2025 Rev.1\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 1000, \"depth_mm\": 400, \"overall_height_mm\": 750}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"75\", \"manual_cm\": \"75\", \"candidate_cm\": \"75\", \"status\": \"Page and manual agree on the assembled 75 cm height.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
     }
   },
   "price": {
@@ -49,8 +49,15 @@
   },
   "availability": null,
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+    "observed_at": "2026-11-28T21:42:38.007420+00:00",
+    "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+    "excerpt": "{\"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"source_axes\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\", \"canonical_width_cm\": \"100\", \"canonical_depth_cm\": \"40\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -96,6 +103,18 @@
       "observed_at": "2026-11-28T21:42:38.007420+00:00",
       "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.\", \"configuration\": \"Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization required\", \"source_width_cm\": \"40\", \"source_depth_cm\": \"100\", \"source_height_cm\": \"75\", \"proposed_width_cm\": \"100\", \"proposed_depth_cm\": \"40\", \"proposed_height_cm\": \"75\", \"front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer upper bound supported; actual wall installation and assumed use allowance still block use\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+      "observed_at": "2026-11-28T17:40:53.312346Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+    },
+    {
+      "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+      "observed_at": "2026-11-28T21:42:38.007420+00:00",
+      "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+      "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche\", \"observed_at\": \"2026-11-28T17:40:53.312346+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\"}, \"manual\": {\"url\": \"https://cdn3.jysk.com/ttr/ai/7315254.pdf\", \"observed_at\": \"2026-11-28T21:42:38.007420+00:00\", \"revision\": \"10.12.2025 Rev.1\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 1000, \"depth_mm\": 400, \"overall_height_mm\": 750}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"75\", \"manual_cm\": \"75\", \"candidate_cm\": \"75\", \"status\": \"Page and manual agree on the assembled 75 cm height.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
     }
   ],
   "fulfilment": null,

@@ -64,8 +64,11 @@ The later [metadata integration](reviewed-metadata-integration-2026-11-29.md) ap
 definite findings to the 16 desk and 19 shelf candidates, preserving both original review
 manifests. It adds construction/installation evidence, source-consistent access for 29
 records and scoped no-motion mechanical clearance for 17 fixed-open shelves. Six desk
-fronts remain unresolved; all mounting quantities and moving clearances remain unknown
-where unsupported. All 35 still fail eligibility; exact before/after chains are retained.
+fronts were unresolved at that stage; all mounting quantities and moving clearances remain
+unknown where unsupported. The subsequent [JYSK axis normalization](desk-axis-normalization-2026-11-29.md)
+resolves four of those fronts using exact manual labels. TRAPPEDAL retains its 76/76.3 cm
+page/manual discrepancy and uses the larger source bound; two KALLAX/LAGKAPTEN access
+configurations remain open. All 35 still fail eligibility; exact before/after chains are retained.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
 All still need product/policy review, accepted tags, applicable destination availability and

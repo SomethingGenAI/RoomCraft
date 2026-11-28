@@ -16,23 +16,23 @@
   },
   "dimensions": {
     "width": {
-      "value": "48",
-      "unit": "cm"
-    },
-    "depth": {
       "value": "95",
       "unit": "cm"
     },
+    "depth": {
+      "value": "48",
+      "unit": "cm"
+    },
     "height": {
-      "value": "76",
+      "value": "76.3",
       "unit": "cm"
     },
     "kind": "assembled",
     "evidence": {
-      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
-      "observed_at": "2026-11-28T17:41:01.144164Z",
-      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
-      "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+      "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.205927+00:00",
+      "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+      "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz\", \"observed_at\": \"2026-11-28T17:41:01.144164+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn2.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.205927+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
     }
   },
   "price": {
@@ -49,8 +49,15 @@
   },
   "availability": null,
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+    "observed_at": "2026-11-28T21:40:49.205927+00:00",
+    "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+    "excerpt": "{\"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"source_axes\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\", \"canonical_width_cm\": \"95\", \"canonical_depth_cm\": \"48\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -96,6 +103,18 @@
       "observed_at": "2026-11-28T21:40:49.205927+00:00",
       "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+      "observed_at": "2026-11-28T17:41:01.144164Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+    },
+    {
+      "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.205927+00:00",
+      "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+      "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz\", \"observed_at\": \"2026-11-28T17:41:01.144164+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn2.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.205927+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
     }
   ],
   "fulfilment": null,

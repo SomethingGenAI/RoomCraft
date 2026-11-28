@@ -42,7 +42,7 @@ See [fulfilment evidence](minimal-selection-fulfilment-2026-11-28.md).
 | --- | --- | --- |
 | TORALD 90493955 | Exact size/price/image, complete fixed construction, front orientation, source-backed no-motion interpretation, postcode observation. | Applicable delivery service/fee, selected tags, accepted policy and content-bound product review. Seated ergonomics are unmeasured. |
 | HAUGA 30576717 | Exact size/price/image, complete fixed construction, front orientation, explicit draft rear-use rule, postcode observation. | Same commerce/tag/review gaps; acceptance and physical validation of the use assumption are separate. |
-| NEIDEN + LURÖY + ÅGOTNES | Exact compatible recipe, EUR 135 parts subtotal, conservative 94 × 205 × 79 cm full envelope, source manuals, package data and postcode observations. | Bind the reviewed recipe into the catalogue, choose its single-user access configuration/use policy, confirm delivery terms, tags and content-bound review. The 79 cm bound is not a measured sleeping-surface height. |
+| NEIDEN + LURÖY + ÅGOTNES | [Recipe now stored](neiden-assembly-integration-2026-11-29.md), EUR 135 parts subtotal, conservative 94 × 205 × 79 cm full envelope, fixed construction, source manuals, package data and postcode observations. | Choose its single-user access configuration/use policy, confirm delivery terms for all three purchases, tags and content-bound review. The 79 cm bound is not a measured sleeping-surface height. |
 
 The published kerbside weight/volume/length ceilings pass for all five packages. This does
 not confirm the offered service or payable fee. Permission to inspect a separate anonymous

@@ -119,6 +119,11 @@ sanitized artifact is `artifacts/provider-check/minimal-20261128T224444237599Z.j
 Generation remains unconfirmed. This extra connectivity check is separate from the four
 baseline attempts and their reservations; its actual billing is unknown.
 
+After about 52 minutes, one further minimal probe at 23:36 UTC returned HTTP 503 in
+2.07 s, again without a response or usage. The unchanged 32-token/no-retry request is
+recorded in `artifacts/provider-check/minimal-20261128T233648057111Z.json`. Generation
+is still unconfirmed; this is provider-access evidence, not an additional baseline case.
+
 Checks: 43 authored baseline tests and the full 815-test Python suite pass, including 18 actual
 local PostgreSQL tests. Coverage includes invalid coordinates/facts, protected items, injection
 delimiters, error/limit accounting, thinking usage, unexpected tool output and offline replay.
