@@ -64,8 +64,9 @@ uv run python -m roomcraft_api.catalogue_sources /tmp/product.html --url https:/
 The parser reads Product JSON-LD without executing scripts. It rejects variant/offer URL
 mismatches and ambiguous product records. Missing dimensions are not guessed from the title;
 multiple offers are not reduced to a cheapest price. Output is always an unapproved candidate.
-It does not crawl or authorize recurring scraping. Other retailer adapters, terms comparison,
-database persistence and scheduled refresh remain work in ROO-35. Full HTML and generated
+It does not crawl or authorize recurring scraping. Other retailer adapters, terms comparison
+and scheduled acquisition remain work in ROO-35. Storage and offline refresh are described below.
+Full HTML and generated
 diagnostics belong outside source control; retain only the small evidence excerpts needed.
 
 ## Order delivery and integration
@@ -89,8 +90,66 @@ Integration test: api/tests/test_catalogue.py exercises catalogue validation →
 placement → independent geometry/access/budget verification, including stale-data rejection.
 It uses explicitly synthetic data and approvals in tests only. The API/UI must build trusted
 context from these validated records and user state, enforce request-time freshness and render
-only current accepted results. No production catalogue HTTP route, database import, real model
-integration, browser acceptance or physical validation is claimed here.
+only current accepted results. No production catalogue HTTP route, full agent integration,
+browser acceptance or physical validation is claimed here.
+
+## PostgreSQL snapshots and local refresh
+
+The existing PostgreSQL/Alembic/psycopg stack stores a whole catalogue as one immutable JSONB
+snapshot plus a singleton current-snapshot pointer. With 80–120 products, separate per-field
+tables or a vector database are unnecessary. The solver still receives the same shared
+`CatalogueFile`/validated context; it has no database dependency.
+
+`roomcraft_api.catalogue_store.CatalogueStore` provides:
+
+- Atomic, idempotent import with an expected-current ID. Competing different imports cannot
+  silently overwrite each other; the losing transaction leaves no partial snapshot.
+- Exact historical reads with Pydantic validation and a recomputed content hash. Database
+  triggers reject snapshot updates/deletes. Administrative DDL privileges can override this;
+  hashes/approval assertions are not cryptographic reviewer authentication.
+- Request-time eligibility via `assess_current()`: time, destination, approvals and all existing
+  catalogue rules are reevaluated. Importing an ineligible candidate does not approve it.
+  Historical snapshots are for reproducibility, not evidence of current price or availability.
+
+Apply migrations, then explicitly import a reviewed catalogue file into the configured database:
+
+```bash
+uv run alembic -c api/alembic.ini upgrade head
+uv run python -m roomcraft_api.catalogue_store current
+uv run python -m roomcraft_api.catalogue_store import /path/to/catalogue.json --expected-current none
+uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
+```
+
+Use `none` only for initial import; for replacement use the current `sha256:...` ID.
+Repeating the exact already-current content is harmless. `export SNAPSHOT_ID` prints archived
+facts. These are trusted operator commands, not public client or agent tools. The eventual
+orchestrator must bind the loaded snapshot to the request and reject a superseded response
+before rendering, alongside room/budget/pin revision checks. No HTTP acceptance path exists yet.
+
+Offline refresh consumes an explicitly acquired exact-variant IKEA page and writes a new file:
+
+```bash
+uv run python -m roomcraft_api.catalogue_refresh /path/to/catalogue.json ikea_00263850 /path/to/new-page.html --observed-at ACTUAL_ISO_ACQUISITION_TIME --output /path/to/review-candidate.json
+```
+
+It replaces observed title/dimensions/price/availability/image URL. Missing source fields remain
+missing; generic stock does not establish delivery to a postcode. It retains manual access,
+clearance and component evidence for review, clears product approval and clears image hash even
+if the URL is unchanged. Acquire and hash fresh image bytes before reusing/generating embeddings;
+old vectors remain valid only for their original content identity. Every refreshed observation
+requires review under the current content-bound approval model, even if its price is unchanged.
+Splitting routine freshness approvals from geometry review is a possible later policy decision.
+
+Invalid/older/future observations fail without changing the original record or advancing its
+dates. A failed acquisition/parse leaves the previous snapshot subject to its existing freshness
+expiry; it is not marked freshly checked. Output cannot overwrite an existing file. There is
+no scheduler or network fetch in this transformer. Recurring acquisition, second-retailer support
+and automatic destination/delivery observations remain outstanding.
+
+The PostgreSQL tests use an explicit loopback `ROOMCRAFT_TEST_DATABASE_URL` ending in `_test`
+and temporary schemas. They exercise actual migrations, concurrent connections, rollback,
+immutability, corrupted rows, stale/destination exclusion and SQL-like retailer text. Refresh
+tests use labelled synthetic pages. These tests do not load an approved production catalogue.
 
 ## Image embeddings and style ranking
 
@@ -152,8 +211,8 @@ Provider references checked that day:
 [pricing](https://ai.google.dev/gemini-api/docs/pricing). Standard paid estimates configured:
 USD 0.20 per million text tokens and USD 0.45 per million image tokens. Actual billing tier
 and final charges are unknown. Unit tests use labelled synthetic vectors/SDK responses;
-they test arithmetic, provenance and failures, not model quality. Database storage, batch
-refresh, catalogue-wide quality checks and independent CLIP evaluation remain outstanding.
+they test arithmetic, provenance and failures, not model quality. Embeddings currently use the
+local image cache; catalogue-wide refresh/quality checks and independent CLIP remain outstanding.
 
 ## Verified cheaper alternatives
 

@@ -8,9 +8,13 @@ The LLM selects products and preferences; a solver places them and code verifies
 
 ## Status and starting point
 
-The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The repository has an empty, runnable
-scaffold (ROO-28) and the shared room/plan schema v1 ([`schema/`](schema/README.md)); it installs and
-starts, but holds no product features or design yet.
+The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This engineering branch implements
+the shared schema, CP-SAT placement, independent verification, protected-item recovery,
+catalogue validation/storage, embeddings and verified cheaper alternatives. The frontend and
+HTTP application remain scaffolds; the libraries are not yet a complete user-facing flow.
+There is one unapproved real product candidate, not a buyable production catalogue. See
+[catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
+[development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
@@ -46,12 +50,24 @@ resets the database.
 
 | Command | Purpose |
 | --- | --- |
-| `uv run pytest` | Python tests (api, solver) |
+| `uv run pytest` | Python tests (API, solver, schema, evaluation); database integration needs the explicit test URL below |
 | `uv run ruff check` / `uv run ruff format` | Lint / format Python (config in `pyproject.toml`) |
 | `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
 | `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
 | `npm test` | Frontend tests (Vitest + Testing Library, jsdom) |
 | `uv run python -m roomcraft_api.check_llm` | Confirms the Gemini key and configured model IDs |
+
+PostgreSQL integration tests create and remove isolated schemas in an explicitly selected
+local database whose name ends in `_test`. They never use the application database setting.
+With the local Docker service running:
+
+```bash
+docker compose exec db createdb -U roomcraft roomcraft_catalogue_test
+ROOMCRAFT_TEST_DATABASE_URL=postgresql://roomcraft:roomcraft@127.0.0.1:5432/roomcraft_catalogue_test uv run pytest
+```
+
+Create that test database once. Without the test URL, these tests report explicit skips.
+The backend CI workflow provides a disposable PostgreSQL 17 service and runs the full suite.
 
 | Folder | Contents |
 | --- | --- |

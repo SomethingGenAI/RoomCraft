@@ -46,6 +46,28 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Catalogue persistence and offline refresh (ROO-18/35)
+
+**28 Nov 2026, Nam allowed simplifying/reforming the database setup.** Keep the existing
+PostgreSQL/Alembic/psycopg dependencies and use two catalogue tables: immutable JSONB snapshots
+and a single current pointer. No ORM layer, separate catalogue service or vector database is
+needed for 80–120 products. The shared catalogue object remains independent of storage.
+Review owners: Nam/Luis (A), Ishani (B) for eventual application consumption; review pending.
+
+- Import is an operator boundary, never an agent/public-client tool. It validates structure,
+  preserves approval assertions without inventing them, and can archive ineligible candidates.
+  Concurrent replacement requires the expected current ID; old snapshots remain reproducible.
+- Read verifies schema/hash. Request-time assessment rechecks source age, destination and
+  evidence. B's orchestrator still owns rejection of superseded responses before display.
+- Offline IKEA refresh replaces observed fields, including missing data; retains manual
+  metadata for review; invalidates approval and image identity. Same image URL is insufficient
+  for vector reuse. Errors do not advance observation dates. New observations require review;
+  changing the approval model for routine refresh would be a separate decision.
+- Local integration uses PostgreSQL 17 in a disposable test database; no hosted database was
+  written. Tests require an explicit local `*_test` target and use isolated schemas. Backend CI
+  supplies the same major database version. Acquisition/scheduling, full catalogue curation,
+  actual production import and real UI integration are not completed by this storage layer.
+
 ### Development data and bounded search refinement (ROO-22/36, schema boundary)
 
 **28 Nov 2026, Nam's full-Subgroup-A implementation request.** Review owners: Nam/Luis (A)
