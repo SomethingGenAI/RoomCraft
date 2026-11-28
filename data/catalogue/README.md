@@ -2,6 +2,11 @@
 
 The catalogue schema, validation/quotation and snapshot storage are implemented. There are
 **106 real candidates: 99 IKEA Germany and 7 JYSK Germany; 0 approved solver products**.
+The [minimal-selection fulfilment review](minimal-selection-fulfilment-2026-11-28.md)
+now supplies timestamp-preserving home-delivery observations for postcode 80331 in TORALD,
+HAUGA and NEIDEN plus the separate LURÖY/ÅGOTNES components. Their goods subtotal is
+EUR 184.99; published kerbside numeric limits pass, but the actual order service/fee remains
+unknown. Availability-only enrichment does not approve the products or renew other facts.
 The [eight fixed-chair reviews](fixed-chair-review-2026-11-28.md) supplement the original
 98-product batch described below. Current coverage: 105 complete assembled dimension sets,
 106 image hashes and 106 actual Gemini and independent CLIP image vectors. The nine fixed

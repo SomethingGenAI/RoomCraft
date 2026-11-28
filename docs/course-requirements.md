@@ -3,7 +3,9 @@
 Working checklist, checked 24 Nov 2026 against the four-page
 [grading PDF](../resources/important_grading_criteria.pdf). Current official announcements take
 precedence. Product/KPI commitments come from the [approved proposal](proposal.md), especially
-§6 and §8. This checkout has no application or measured evaluation results yet.
+§6 and §8. This engineering branch has implemented libraries and measured development
+checks; the [evaluation record](../evaluation/README.md) distinguishes them from final KPI
+evidence. The integrated application, physical validation and real-user results remain pending.
 
 ## What earns credit
 

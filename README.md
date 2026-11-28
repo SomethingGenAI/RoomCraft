@@ -10,11 +10,15 @@ The LLM selects products and preferences; a solver places them and code verifies
 
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. This engineering branch implements
 the shared schema, CP-SAT placement, independent verification, protected-item recovery,
-catalogue validation/storage, embeddings and verified cheaper alternatives. The frontend and
+catalogue validation/storage, embeddings, verified cheaper alternatives, optional spatial
+feng shui preferences and code-owned explanation facts. The frontend and
 HTTP application remain scaffolds; the libraries are not yet a complete user-facing flow.
-There are 98 sourced product candidates with image embeddings, but no approved buyable catalogue. See
+There are 106 sourced product candidates with Gemini and independent CLIP image vectors,
+but no approved buyable catalogue. See
 [catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
 [development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
+Nam's separate local engineering demo calls these libraries with explicitly synthetic furniture;
+its browser checks do not establish production integration, physical fit or user acceptance.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
@@ -75,6 +79,8 @@ The backend CI workflow provides a disposable PostgreSQL 17 service and runs the
 | `solver/` | CP-SAT placement package (`roomcraft_solver`), imported by the API in-process |
 | `web/` | React + TypeScript (Vite) frontend, styled with Tailwind CSS v4 |
 | `schema/` | Shared room/plan schema v1: Pydantic models, generated JSON Schema and TypeScript ([README](schema/README.md)) |
+| `data/catalogue/` | Sourced, unapproved research candidates, exact source evidence and review workflows |
+| `evaluation/` | Development benchmarks, isolated baseline, independent style/language/human-evidence scoring and gated final-engine tooling |
 | `catalog/`, `eval/` | Placeholders; see each README |
 
 **Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy

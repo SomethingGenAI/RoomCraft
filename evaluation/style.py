@@ -94,7 +94,7 @@ class PairScore(StrictModel):
 
 def score_pair(pair: StylePair, text: ClipVector, images: dict[str, ClipVector]) -> PairScore:
     """Mean per selected item, then paired difference. Repeated products count per slot."""
-    pair = StylePair.model_validate(pair.model_dump())
+    pair = type(pair).model_validate(pair.model_dump())
     if text.source_hash != digest(pair.style_text.encode()) or text.kind != "text":
         raise ValueError("style vector does not match the exact common brief")
     if pair.ranking_space.model == text.space.repository:

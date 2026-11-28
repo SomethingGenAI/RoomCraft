@@ -7,6 +7,7 @@ import json
 import platform
 import subprocess
 from collections import Counter
+from contextlib import ExitStack
 from datetime import UTC, datetime
 from decimal import Decimal
 from importlib.metadata import version
@@ -240,6 +241,135 @@ def replay(source: Path, output: Path | None) -> Path:
     return directory
 
 
+def run_registered(registry_path: Path, output: Path) -> dict:
+    """Generate once per registered dev slot, retaining the same inputs used by pairing."""
+    # Lazy import keeps the offline pairing path free of provider construction.
+    from .alternatives import _encoded, _write
+    from .k4_pairing import (
+        LIMITATIONS,
+        capture_study,
+        code_identity,
+        create_output,
+        finish_output,
+    )
+
+    study = capture_study(registry_path)
+    before = code_identity()
+    captured = dict(study.files)
+    for entry in study.registry.entries:
+        case = study.cases.get(entry.id)
+        request = {
+            "id": entry.id,
+            "trial": entry.trial,
+            **study.metadata.get(entry.id, {}),
+            "input_sha256": study.input_hash(entry.id)
+            if f"inputs/cases/{entry.id}.json" in study.files
+            else None,
+            "error_code": study.errors.get(entry.id),
+        }
+        if case is not None:
+            prompt = render_prompt(case).encode()
+            captured[f"prompts/{entry.id}.txt"] = prompt
+            request["prompt_sha256"] = sha256(prompt)
+        captured[f"requests/{entry.id}.json"] = _encoded(request)
+    create_output(output, captured)
+    config = BaselineSettings()
+    provider_identity = {"settings": config.model_dump(mode="json")}
+    provider = None
+    results = []
+    rows = []
+    with ExitStack() as stack:
+        if study.cases:
+            try:
+                provider = stack.enter_context(GeminiBaseline(get_settings(), config))
+                provider_identity.update(model=provider.model, model_revision=config.model_revision)
+            except GenerationFailure as exc:
+                provider_identity["setup_error"] = str(exc)
+        _write(
+            output / "run.json",
+            _encoded(
+                {
+                    "version": "baseline-registered-run-1",
+                    "purpose": study.registry.purpose,
+                    "started_at": datetime.now(UTC).isoformat(),
+                    "code_before": before,
+                    "provider": provider_identity,
+                    "registered_slots": [entry.id for entry in study.registry.entries],
+                    "limitations": LIMITATIONS,
+                }
+            ),
+        )
+        for entry in study.registry.entries:
+            row = {"id": entry.id, "trial": entry.trial, **study.metadata.get(entry.id, {})}
+            case = study.cases.get(entry.id)
+            if case is None:
+                row.update(state="invalid_registered_input", error_code=study.errors[entry.id])
+            else:
+                prompt = captured[f"prompts/{entry.id}.txt"].decode()
+                if provider is None:
+                    call = GenerationCall(
+                        outcome="not_attempted",
+                        prompt_sha256=sha256(prompt.encode()),
+                        elapsed_s=0,
+                        error_code=provider_identity.get("setup_error", "PROVIDER_NOT_READY"),
+                    )
+                else:
+                    try:
+                        call = provider.generate(prompt)
+                    except Exception as exc:
+                        # No raw call record exists; do not fabricate usage or retry.
+                        row.update(
+                            state="provider_execution_error",
+                            error_type=type(exc).__name__,
+                            attempted_generation_and_cost="unknown",
+                        )
+                        rows.append(row)
+                        _write(output / f"outcomes/{entry.id}.json", _encoded(row))
+                        provider_identity["setup_error"] = "EXECUTION_STOPPED"
+                        provider = None
+                        continue
+                # Save the original call BEFORE parsing or checking its raw reply.
+                _write(output / f"raw/{entry.id}.json", _encoded(call.model_dump(mode="json")))
+                result = BaselineResult(
+                    case=case, trial=entry.trial, call=call, grade=grade_call(case, call)
+                )
+                _write(
+                    output / f"results/{entry.id}.json",
+                    _encoded(result.model_dump(mode="json")),
+                )
+                row.update(
+                    state=result.grade.outcome if result.grade else call.outcome,
+                    generation_attempted=call.generation_attempted,
+                )
+                results.append(result)
+            rows.append(row)
+            _write(output / f"outcomes/{entry.id}.json", _encoded(row))
+    summary = summarize(results)
+    summary.update(
+        scope="registered_development_llm_only",
+        purpose=study.registry.purpose,
+        registered_trials=len(study.registry.entries),
+        requests_including_not_attempted=len(study.registry.entries),
+        invalid_registered_inputs=len(study.errors),
+        unknown_provider_call_outcomes=sum(
+            row["state"] == "provider_execution_error" for row in rows
+        ),
+        registered_outcomes=dict(Counter(row["state"] for row in rows)),
+        source_rooms=len(
+            {m["source_group"] for m in study.metadata.values() if m.get("source_group")}
+        ),
+        valid_rate_all_requests=summary["valid_plans"] / len(study.registry.entries),
+        failure_or_missing_rate_all_requests=(len(study.registry.entries) - summary["valid_plans"])
+        / len(study.registry.entries),
+        limitations=LIMITATIONS
+        + [
+            "One bounded generation per slot; no solver/recovery or response repair.",
+            "USD costs are estimates; no same-model B or human comparison claimed.",
+        ],
+    )
+    return finish_output(output, "baseline-registered-evidence-1", before, summary)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -247,11 +377,28 @@ def main() -> int:
     run.add_argument("--max-cases", type=int, default=3)
     run.add_argument("--trials", type=int, default=1)
     run.add_argument("--output", type=Path)
+    registered = commands.add_parser("run-registered-dev")
+    registered.add_argument("--registry", type=Path, required=True)
+    registered.add_argument("--output", type=Path, required=True)
     offline = commands.add_parser("replay")
     offline.add_argument("results", type=Path)
     offline.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
+        if args.command == "run-registered-dev":
+            value = run_registered(args.registry, args.output)
+            print(json.dumps(value, indent=2, allow_nan=False))
+            summary = value["summary"]
+            return int(
+                not summary["evidence_valid"]
+                or summary["invalid_registered_inputs"]
+                or summary["unknown_provider_call_outcomes"]
+                or any(
+                    state not in {"valid", "invalid", "no_plan", "malformed", "invalid_selection"}
+                    and count
+                    for state, count in summary["registered_outcomes"].items()
+                )
+            )
         if args.command == "run-dev":
             if not 1 <= args.max_cases <= 60 or not 1 <= args.trials <= 10:
                 parser.error("choose 1–60 development cases and 1–10 trials")

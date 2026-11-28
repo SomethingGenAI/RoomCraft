@@ -35,6 +35,12 @@ Its response timestamp was 21:25:37 UTC and remained unchanged on reload around 
 that older timestamp was preserved. [The evidence chain](postcode-availability-evidence-2026-11-28.json)
 binds the previous chair candidate and the new availability-only revision. It remains unapproved.
 
+The later [five-article capture and revision chain](minimal-selection-fulfilment-2026-11-28.md)
+updates TORALD, HAUGA and NEIDEN plus the separate LURÖY and ÅGOTNES components from
+ordinary product-page responses at 22:50–22:51 UTC. The adapter preserved those provider
+timestamps and every non-availability fact; all five remain unapproved and have no delivery
+rule. The earlier HAUGA chain above remains historical evidence.
+
 This does not establish a quantity reservation, selected service, delivery charge, date or
 complete-order fulfilment. Parcel/limited-method hints are retained as source facts but do
 not select a tariff. Other postcode observations are not inferred. Freshness policy, exact

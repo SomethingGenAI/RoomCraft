@@ -72,6 +72,10 @@ Cosine is not a percentage, human rating, or proof of coherent room style.
   language/partition/brief mismatch, missing/stale/wrong-model vectors, invalid numerical
   output, cache conflicts, source-byte changes, model integrity and failure denominators.
 
-Real paired selections, blind-rating collection and the final frozen runner remain work.
+The [registered development pairing](k4-pairing.md) and [gated final comparison adapter](final-comparison.md)
+now derive these style inputs from common registered selections and captured evidence,
+with raw baseline failures separate from verified presentation layouts. Their tests use
+authored sources/vectors; no actual paired superiority result follows. Real paired
+selections and blind-rating collection remain work.
 This evaluation choice awaits methodology review by Nam/Luis and Ishani; it is not a new
 product model or prompt promotion.

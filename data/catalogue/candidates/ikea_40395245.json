@@ -48,13 +48,15 @@
     "valid_until": null
   },
   "availability": {
-    "state": "unknown",
-    "postal_codes": [],
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
     "evidence": {
-      "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
-      "observed_at": "2026-11-28T17:43:10.024904Z",
-      "locator": "Product JSON-LD offers.availability",
-      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=40395245&zip=80331",
+      "observed_at": "2026-11-28T22:50:51.721000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:bf9be6c52a091f3d7aee0c00b36b2aff927ff08ed03d99c108b4dd5a981874e6\",\"acquired_at\":\"2026-11-28T22:51:04+00:00\",\"response_timestamp\":\"2026-11-28T22:50:51.721000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"40395245\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":false,\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"},\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
     }
   },
   "clearance": null,

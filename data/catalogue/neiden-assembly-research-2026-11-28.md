@@ -130,6 +130,8 @@ code behaviour, not a real delivery service's acceptance.
 
 Remaining work is to review the recipe/bound, associate sourced delivery terms, apply the
 bed access/use policy, agree style/freshness requirements and obtain content-bound review.
-The component remains `approval: null`, with unknown destination availability and no
-delivery rule, completeness or installation approval. Physical usability and mattress
-comfort remain untested.
+The component remains `approval: null`, with no delivery rule, completeness or installation
+approval. A [later availability-only source update](minimal-selection-fulfilment-2026-11-28.md)
+adds positive dated home-delivery observations for all three SKUs at postcode 80331, preserving
+the original price/dimension dates. It does not establish an order fee or approve the recipe.
+Physical usability and mattress comfort remain untested.

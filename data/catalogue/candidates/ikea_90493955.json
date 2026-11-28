@@ -48,13 +48,15 @@
     "valid_until": null
   },
   "availability": {
-    "state": "unknown",
-    "postal_codes": [],
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
     "evidence": {
-      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
-      "observed_at": "2026-11-28T17:41:03.990959Z",
-      "locator": "Product JSON-LD offers.availability",
-      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+      "observed_at": "2026-11-28T22:50:08.843000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:1d41dfc3ed26052c3678ba1e7230cfbf7888c57cfe9605913e19027700d7a95c\",\"acquired_at\":\"2026-11-28T22:51:42+00:00\",\"response_timestamp\":\"2026-11-28T22:50:08.843000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90493955\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-10-10T05:37:43.783000Z\"},\"updateDateTime\":\"2026-10-30T12:44:15.488000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
     }
   },
   "clearance": {

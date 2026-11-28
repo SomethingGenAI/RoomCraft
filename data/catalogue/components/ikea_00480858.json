@@ -48,13 +48,15 @@
     "valid_until": null
   },
   "availability": {
-    "state": "unknown",
-    "postal_codes": [],
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
     "evidence": {
-      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
-      "observed_at": "2026-11-28T21:20:17.581836Z",
-      "locator": "Product JSON-LD offers.availability",
-      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+      "observed_at": "2026-11-28T22:51:18.612000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8\",\"acquired_at\":\"2026-11-28T22:51:29+00:00\",\"response_timestamp\":\"2026-11-28T22:51:18.612000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"00480858\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-07-07T03:52:37.514000Z\"},\"updateDateTime\":\"2026-10-30T09:44:48.872000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
     }
   },
   "clearance": null,

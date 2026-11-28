@@ -32,6 +32,23 @@ packets to fresh exact-input checker results. Unsupported/stale amounts stay una
 arbitrary model prose and B application integration are outside this component's coverage.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
+The separate [authored geometry stress suite](adversarial.md) now covers eight further
+development scenarios: L-shaped rooms, inner/opposing slopes, directional use space and
+60/59 cm entrance/divider routes. All 18 intended capability requests independently passed;
+six deliberately undersized passages stayed blocked. These are 24 authored requests,
+kept separate from the dataset benchmark and its denominator.
+The [registered K4 development pairing](k4-pairing.md) preserves raw baseline failures
+while separately verifying presentation layouts for the exact selections. Its current
+smoke uses authored source/model evidence; live B/baseline comparisons remain pending.
+The [gated final comparison adapter](final-comparison.md) now reuses these grading and
+presentation paths with honest held-out labels and exact captured frozen inputs. Baseline
+generation settings must be fully sealed; missing/invalid source evidence retains every
+registered budget row. Only authored temporary freezes have exercised it. The expanded
+Python suite has 1,923 cases: the final full run passed 1,922, including 19 actual local
+PostgreSQL tests, and exposed one flaky exception-sanitization test that matched digits
+inside a random hash. Its assertion now checks the actual exception text; all 64 affected
+adapter tests then passed. Web build/lint/two tests and repository lint/format/settings/
+whitespace checks passed. No runtime code changed to address that test failure.
 
 Current directional-clearance regression:
 `artifacts/evaluation/dev-20261128T211503614697Z`: 58/60 released, 58/58 independent passes,
@@ -218,8 +235,7 @@ across rejected candidates, including attempts preceding successful layouts. The
 violation occurrences, not 409 distinct requests. The two earlier runs predate this logging.
 
 Not yet covered: a real catalogue/agent/browser flow;
-L-shaped and more adversarial benchmark variants (existing solver unit tests cover geometry
-boundaries); actual held-out preparation/freeze; successful real-agent-paired baseline runs;
+actual held-out preparation/freeze; successful real-agent-paired baseline runs;
 real paired CLIP evidence; blind ratings, physical checks
 and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.
 

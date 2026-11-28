@@ -113,7 +113,23 @@ and token counting succeed, and embeddings have succeeded, while generation rema
 No authentication/quota error was observed; the exact upstream cause and billing remain unknown.
 No key replacement, additional credit, automatic fallback or successful generation is claimed.
 
+A later single minimal probe at 22:44 UTC used the same 32-token/no-retry configuration
+and returned HTTP 504 after 58.42 s, with a deadline signal and no response/usage. Its
+sanitized artifact is `artifacts/provider-check/minimal-20261128T224444237599Z.json`.
+Generation remains unconfirmed. This extra connectivity check is separate from the four
+baseline attempts and their reservations; its actual billing is unknown.
+
 Checks: 43 authored baseline tests and the full 815-test Python suite pass, including 18 actual
 local PostgreSQL tests. Coverage includes invalid coordinates/facts, protected items, injection
 delimiters, error/limit accounting, thinking usage, unexpected tool output and offline replay.
 No held-out, real-catalogue/agent, K4/CLIP, physical or application-browser result is claimed.
+
+## Registered comparisons
+
+The [development pairing workflow](k4-pairing.md) now provides a multi-option common
+registry, bounded baseline generation and a separate exact-evidence join. The
+[final comparison adapter](final-comparison.md) consumes sealed room-budget inputs only
+after the explicit final-evaluation gate, preserving their held-out labels. Both retain
+the original raw-coordinate grade even when the exact selection later gets a separately
+verified presentation for K4. All currently tested provider replies in these workflows
+are authored fixtures; no successful live generation or final KPI result is claimed.

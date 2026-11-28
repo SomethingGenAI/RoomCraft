@@ -27,5 +27,8 @@ retains the original source date and raw measurements.
 [NEIDEN assembly research](../neiden-assembly-research-2026-11-28.md) establishes the exact
 one-frame/one-base/one-mattress recipe, observed subtotal €135, and conservative complete
 94 × 205 × 79 cm envelope. The upper height bound uses supported assembly topology and does
-not claim an actual sleeping-surface height. All parts, recipe and policies remain unapproved;
-destination/service evidence, bed-use policy and human physical review are still required.
+not claim an actual sleeping-surface height. All parts, recipe and policies remain unapproved.
+The [later fulfilment capture](../minimal-selection-fulfilment-2026-11-28.md) adds positive
+dated home-delivery observations for the two components and frame at postcode 80331; it
+preserves all other facts and provides no tariff or whole-order quote. Applicable service/fee,
+bed-use policy and human physical review are still required.

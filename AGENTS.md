@@ -7,8 +7,10 @@ or whole apartments, acoustics.
 
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
-Current state: an empty runnable scaffold (`api/`, `solver/`, `web/`, Postgres via Docker or Neon)
-and the shared room/plan schema v1 in `schema/` (see `schema/README.md`); no product features yet.
+Current engineering branch: shared schema, placement/checker/recovery libraries, catalogue
+storage/retrieval and evaluation tooling are implemented. The production HTTP application and
+`web/` remain scaffolds; real catalogue approval and B integration are pending. See
+[catalogue status](data/catalogue/README.md) and [evaluation evidence](evaluation/README.md).
 Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources

@@ -116,7 +116,7 @@ class BaselineGrade(StrictModel):
 
 def render_prompt(case: BaselineCase) -> str:
     """One-pass substitution; retailer/user strings remain escaped JSON inside data delimiters."""
-    case = BaselineCase.model_validate(case.model_dump())
+    case = type(case).model_validate(case.model_dump())
     payload = json.dumps(case.model_dump(mode="json"), sort_keys=True, ensure_ascii=True)
     for char, escape in (("<", "u003c"), (">", "u003e"), ("&", "u0026")):
         payload = payload.replace(char, chr(92) + escape)
@@ -141,7 +141,7 @@ def _reject_constant(value: str) -> None:
 
 def grade_raw(case: BaselineCase, raw: str) -> BaselineGrade:
     """Parse once, attach only trusted facts, and check once. Never solve, retry or repair."""
-    case = BaselineCase.model_validate(case.model_dump())
+    case = type(case).model_validate(case.model_dump())
     digest = sha256(raw.encode())
     try:
         if len(raw.encode()) > 200000:

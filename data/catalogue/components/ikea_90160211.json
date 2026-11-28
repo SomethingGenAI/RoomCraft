@@ -48,13 +48,15 @@
     "valid_until": null
   },
   "availability": {
-    "state": "unknown",
-    "postal_codes": [],
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
     "evidence": {
-      "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
-      "observed_at": "2026-11-28T19:05:14.519791Z",
-      "locator": "Product JSON-LD offers.availability",
-      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+      "observed_at": "2026-11-28T22:51:05.415000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2\",\"acquired_at\":\"2026-11-28T22:51:17+00:00\",\"response_timestamp\":\"2026-11-28T22:51:05.415000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90160211\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-05-27T12:48:08.309000Z\"},\"updateDateTime\":\"2026-10-30T08:25:17.527000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
     }
   },
   "clearance": null,
