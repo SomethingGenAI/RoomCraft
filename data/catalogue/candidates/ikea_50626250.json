@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:21.427740Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+      "observed_at": "2026-11-28T17:42:21.427740+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-overview-summary__description\", \"text\": \"Die ANKARUDDEN Aufbewahrungsserie vereint stilvolles skandinavisches Design mit praktischer Aufbewahrung. Dieser Kleiderschrank hat Schiebetüren, separate Fächer mit versetzbaren Böden und zwei von außen zugängliche Schubladen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Zwei Schiebetüren mit Türstopper sparen Platz und sehen modern aus.\"}]"
     }
   ],
   "fulfilment": {

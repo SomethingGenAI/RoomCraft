@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",

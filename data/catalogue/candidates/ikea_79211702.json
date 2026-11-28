@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:55.786316Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Integrierte Stopper dämpfen den Schwung beim Zuschieben und sorgen für langsames, geräuschloses Schließen der Schubladen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"In den verdeckten Schienen gleiten die Schubladen sanft, auch wenn sie schwerer belastet sind.\"}]"
     }
   ],
   "fulfilment": {

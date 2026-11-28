@@ -55,6 +55,30 @@
       "observed_at": "2026-11-28T17:41:47.275664Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+      "observed_at": "2026-11-28T17:41:47.275664+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 5 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Sitzhöhe – fördert eine gute Arbeitshaltung und entlastet den unteren Rücken.\"}, {\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tossberg-sitzschale-grann-hellbraun__AA-2375783-3-1.pdf",
+      "observed_at": "2026-11-28T21:59:01.415451+00:00",
+      "locator": "Selected assembly review AA-2375783-2; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [3], \"finding\": \"Combination instructions explicitly supersede the base manual.\"}, {\"pages\": [4, 5, 6, 7, 8], \"finding\": \"Selected TOSSBERG/MALSKÄR combination: caster base, column, shell and height operation.\"}, {\"pages\": [9, 10, 11, 12, 13, 14], \"finding\": \"Alternative TOSSBERG/LÅNGFJÄLL assembly and tilt controls; not the selected product.\"}, {\"pages\": [15, 16, 17], \"finding\": \"Gas-lift repair and caster-brake warnings.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-schwarz__AA-2205228-3-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.660960+00:00",
+      "locator": "Selected assembly review AA-2205228-3; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [3, 4, 5, 6, 7], \"finding\": \"Five-leg caster base, gas lift and repair warning.\"}, {\"pages\": [10, 11], \"finding\": \"Generic seat plate and height lever; no tilt operation shown.\"}, {\"pages\": [12], \"finding\": \"Safety casters brake when unoccupied, not a fixed occupied-use position.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1202552_pe906004_s5.jpg",
+      "observed_at": "2026-11-28T21:59:36.165394+00:00",
+      "locator": "Previously inspected exact dimension image; printed labels, no pixel estimate",
+      "excerpt": "{\"printed_labels_cm\": {\"upper_shell_outer_width\": 61, \"upper_shell_interior_span\": 50, \"side_view_span\": 61, \"base_caster_span\": 68, \"seat_height_min\": 45, \"seat_height_max\": 57}, \"overall_height_cm\": null, \"interpretation\": \"No overall-height label. 68 cm base span conflicts with page width/depth 67 cm; 50 cm interior-span and 44 cm page seat-width labels may describe different cross-sections and are not equated.\"}"
     }
   ],
   "fulfilment": {

@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:41:24.614208Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Der Stuhl ist für den Bürogebrauch getestet und erfüllt die Anforderungen bezüglich Haltbarkeit und Stabilität gem. EN 1335.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}, {\"locator\": \"Exact product details paragraph 11 (1-based scoped paragraph order)\", \"text\": \"Zur Entlastung von Armen und Schultern sind Armlehnen separat erhältlich.\"}]"
     }
   ],
   "fulfilment": {

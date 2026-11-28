@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:32.130382Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Mit 4 Schubladen, 1 Kleiderstange, 1 Regal und 1 praktischen, platzsparenden Schiebetür, die im geöffneten Zustand den Weg nicht versperren. Ideal für ein kleines Schlafzimmer oder einen engen Flur.\"}]"
     }
   ],
   "fulfilment": {

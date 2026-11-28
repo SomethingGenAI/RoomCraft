@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:42.277102Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Vorsichtig hantieren! Beschädigte Kanten oder Kratzer in der Oberfläche können zum plötzlichen Springen oder Zerbrechen des Glases führen. Seitlichen Aufprall vermeiden; an den Kanten ist das Glas besonders empfindlich.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "observed_at": "2026-11-28T17:42:42.277102+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Leichtgängige Schubladen mit Ausziehsperre.\"}]"
     }
   ],
   "fulfilment": {

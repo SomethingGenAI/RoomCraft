@@ -60,9 +60,9 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",

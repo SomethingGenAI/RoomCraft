@@ -60,9 +60,9 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:35.331488Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Möbelstück unbedingt mit dem beigepackten Beschlag an der Wand befestigen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-overview-summary__description\", \"text\": \"Die unteren Schubladen sind durch Rollen leicht beweglich.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Leichtgängige Schubladen mit Ausziehsperre.\"}]"
     }
   ],
   "fulfilment": {

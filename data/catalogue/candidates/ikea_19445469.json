@@ -75,6 +75,24 @@
       "observed_at": "2026-11-28T17:41:34.568217Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+      "observed_at": "2026-11-28T17:41:34.568217+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 2 (1-based scoped paragraph order)\", \"text\": \"Höhenverstellbarer Sitz – für komfortables Sitzen unabhängig von der Körpergröße.\"}, {\"locator\": \"Exact product details paragraph 3 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-weiss__AA-2205228-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.012510+00:00",
+      "locator": "Selected assembly review AA-2205228-3; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [3, 4, 5, 6, 7], \"finding\": \"Five-leg caster base, gas lift and repair warning.\"}, {\"pages\": [10, 11], \"finding\": \"Generic seat plate and height lever; no tilt operation shown.\"}, {\"pages\": [12], \"finding\": \"Safety casters brake when unoccupied, not a fixed occupied-use position.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+      "observed_at": "2026-11-28T17:41:34.568217+00:00",
+      "locator": "Reviewed assembled table: Höhe versus Höhe max.",
+      "excerpt": "The source labels 90 cm as Höhe, not Höhe max. The existing generic maximum-height locator is stronger than this label. Maximum overall height across adjustment is unconfirmed; source dimensions remain unchanged."
     }
   ],
   "fulfilment": {

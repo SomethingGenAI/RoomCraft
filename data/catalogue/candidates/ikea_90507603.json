@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:41:27.949802Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Norm: EN 1335.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 5 (1-based scoped paragraph order)\", \"text\": \"Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne.\"}, {\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 8 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
     }
   ],
   "fulfilment": {

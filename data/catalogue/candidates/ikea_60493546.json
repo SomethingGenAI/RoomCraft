@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:41:42.263434Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+      "observed_at": "2026-11-28T17:41:42.263434+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Um die Neigungsspannung einzustellen und den Widerstand zu erhöhen oder zu verringern, drehe den Knopf unter dem Sitz.\"}, {\"locator\": \"Exact product details paragraph 8 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
     }
   ],
   "fulfilment": {

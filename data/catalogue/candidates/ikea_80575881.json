@@ -62,13 +62,19 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
       "observed_at": "2026-11-28T17:42:24.374778Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "\"1 Kleiderstange und 1 fester Einlegeboden inkl. Knöpfe und Scharniere sind beigepackt. Eine große Auswahl an Zubehör für perfekte Nutzung des Innenraums ist separat erhältlich. Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 20 Paar gefaltete Hosen oder 40 T-Shirts. In die Schublade passen ca. 12 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/bruksvara-kleiderschrank-mit-schiebetueren-weiss__AA-2665850-1-2.pdf",
+      "observed_at": "2026-11-28T21:42:03.715655+00:00",
+      "locator": "Completed source review; exact manual scope and cited pages retained",
+      "excerpt": "{\"scope\": \"Complete main wardrobe assembly inspected; optional contents excluded, exterior hook configuration and full envelope unresolved.\", \"locations\": {\"anchoring\": [2, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], \"drawer\": [12, 48, 49, 50, 51], \"sliding_doors\": [13, 14, 36, 37, 38, 39, 40, 41, 42, 43, 44], \"hooks\": [52]}, \"observations\": [\"Manual p2 requires wall restraint even though the captured product safety-note section was absent.\", \"Drawer rails/installation are shown on p12 and pp48-51; sliding-door tracks on pp13-14 and doors on pp36-44 do not eliminate front drawer clearance.\", \"Manual p52 shows two exterior hooks and alternative mounting positions. Verify the selected position and whether advertised width/depth includes the hook projection; do not estimate it from image scale.\"], \"interpretation\": \"AI source interpretation; not a numeric operating/anchoring allowance or human approval.\"}"
     }
   ],
   "fulfilment": {

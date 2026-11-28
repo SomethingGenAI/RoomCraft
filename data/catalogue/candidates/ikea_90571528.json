@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/matchspel-gamingstuhl-bomstad-hellgrau__AA-2255306-6-2.pdf",
+    "observed_at": "2026-11-28T21:59:00.699635+00:00",
+    "locator": "Selected exact chair assembly: open seat edge and backrest orientation",
+    "excerpt": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions. This is the nominal seated front in the retained source axes, not a limit on physical swivel or a quantified use envelope."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": null,
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:37.448293Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Normen: EN 1335 und ANSI/BIFMA X5.1.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+      "observed_at": "2026-11-28T17:41:37.448293+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 5 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Kopfstütze – entspannt Nacken und Schultern.\"}, {\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus (4 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung.\"}, {\"locator\": \"Exact product details paragraph 12 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/matchspel-gamingstuhl-bomstad-hellgrau__AA-2255306-6-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.699635+00:00",
+      "locator": "Selected assembly review AA-2255306-6; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [4, 5], \"finding\": \"Caster base and lift.\"}, {\"pages\": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18], \"finding\": \"Headrest/back, seat mechanism and arm assembly.\"}, {\"pages\": [19, 20, 21], \"finding\": \"Height/tilt lock; headrest tilt/height; arm height and fore/aft pad movement, without numeric bounds.\"}, {\"pages\": [22], \"finding\": \"Caster automatic brake applies when unoccupied.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
     }
   ],
   "fulfilment": {

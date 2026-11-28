@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2666759-3-2.pdf",
+    "observed_at": "2026-11-28T21:59:01.846382+00:00",
+    "locator": "Selected exact chair assembly: open seat edge and backrest orientation",
+    "excerpt": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions. This is the nominal seated front in the retained source axes, not a limit on physical swivel or a quantified use envelope."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": null,
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:48.722248Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Normen: EN 1335 und ANSI/BIFMA X5.1.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 3 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Kopfstütze – entspannt Nacken und Schultern.\"}, {\"locator\": \"Exact product details paragraph 5 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar.\"}, {\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 8 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2666759-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:01.846382+00:00",
+      "locator": "Selected assembly review AA-2666759-3; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [4, 5, 6, 7, 8], \"finding\": \"Caster base, gas lift and trained-personnel repair warning.\"}, {\"pages\": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18], \"finding\": \"Back/headrest, arm/seat mechanism and final assembly; removable cover symbol.\"}, {\"pages\": [19], \"finding\": \"Seat height and tilt lock/unlock.\"}, {\"pages\": [20, 21], \"finding\": \"Headrest tilt/height, arm height and fore/aft pad movement, lumbar height; no numeric travels or angles.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
     }
   ],
   "fulfilment": {

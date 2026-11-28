@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:38.886174Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Das Zuhause sollte ein sicherer Ort für die ganze Familie sein. Darum ist ein Wandbefestigungs-Set im Paket enthalten, um das Produkt an der Wand zu verankern. Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+      "observed_at": "2026-11-28T17:42:38.886174+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Dieser Einzelschrank mit drei Türen und einem Ganzkörperspiegel hat ein traditionelles Design mit dekorativen Details und praktischer Funktionalität.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Der Schrank hat unten 2 Schubladen, in denen Unterwäsche und Accessoires Platz finden.\"}]"
     }
   ],
   "fulfilment": {

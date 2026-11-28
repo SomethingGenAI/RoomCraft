@@ -69,6 +69,11 @@ unknown where unsupported. The subsequent [JYSK axis normalization](desk-axis-no
 resolves four of those fronts using exact manual labels. TRAPPEDAL retains its 76/76.3 cm
 page/manual discrepancy and uses the larger source bound; two KALLAX/LAGKAPTEN access
 configurations remain open. All 35 still fail eligibility; exact before/after chains are retained.
+The later [wardrobe/chair integration](remaining-use-integration-2026-11-29.md) applies
+definite findings to another 42 records: explicit wall restraint for 24 wardrobe/storage
+items, five confirmed incomplete configurations, nine supported fronts and additional
+movement evidence. Page-only reviews remain page-only; every unresolved mechanism,
+mounting dimension and completeness conclusion stays unknown. All 42 remain ineligible.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
 All still need product/policy review, accepted tags, applicable destination availability and

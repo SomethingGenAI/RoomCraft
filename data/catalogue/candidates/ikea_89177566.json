@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:41:33.015163Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Bezug nicht abnehmen und waschen. Stattdessen zum Reinigen Möbelschaum benutzen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+      "observed_at": "2026-11-28T17:41:33.015163+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 9 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
     }
   ],
   "fulfilment": {

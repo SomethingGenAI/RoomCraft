@@ -69,6 +69,12 @@
       "observed_at": "2026-11-28T17:41:26.137414Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "\"Verstellbare Sitzhöhe. Verstellbare Sitztiefe. Verstellbare Stütze im Lendenwirbelbereich. Automatische Neigungsspannung. Arretierbarer Wippmechanismus. Synchronisierter Wippmechanismus. 2-dimensional verstellbare Armlehnen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar.\"}, {\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Rückenlehne mit verstellbarer Höhe (5 Positionen): Passt sich deinem Rücken an und verbessert deine Sitzhaltung.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung.\"}, {\"locator\": \"Exact product details paragraph 13 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
     }
   ],
   "fulfilment": {

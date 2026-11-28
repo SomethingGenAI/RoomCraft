@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+    "observed_at": "2026-11-28T21:58:58.822229+00:00",
+    "locator": "Selected exact chair assembly: open seat edge and backrest orientation",
+    "excerpt": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions. This is the nominal seated front in the retained source axes, not a limit on physical swivel or a quantified use envelope."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": null,
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:31.102644Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 3 (1-based scoped paragraph order)\", \"text\": \"Die praktische und bequeme Drehfunktion ermöglicht es dir, aufzustehen, ohne den Stuhl zu bewegen.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.822229+00:00",
+      "locator": "Selected assembly review AA-2391489-5; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [4, 5], \"finding\": \"Four separate fixed-glide feet bolted to hub; gas column.\"}, {\"pages\": [6, 7, 8], \"finding\": \"Seat/back connection, seat on column and height lever; no rocking operation shown.\"}, {\"pages\": [9, 10, 11], \"finding\": \"Gas-lift repair warning: trained personnel only.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
     }
   ],
   "fulfilment": {

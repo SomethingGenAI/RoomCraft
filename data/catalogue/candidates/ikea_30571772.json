@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:42:58.810181Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Wenn die Kommode nicht an der Wand verankert ist, lassen sich maximal 4 kleine Schubladen oder 2 kleine und 2 große Schubladen gleichzeitig öffnen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die STOREMOLLA Kommode ist für intensive Nutzung entwickelt und besonders langlebig. Die Schubladen sind aus robustem, massivem Kiefernholz gefertigt und laufen sanft schließend auf verdeckten Führungen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die Kommode besitzt die Funktion „Verankern und entriegeln“ – eine Stabilisierungslösung, die in Kombination mit der Wandbefestigung das Kipprisiko reduziert. Ist das Möbelstück an der Wand befestigt, kannst du alle Schubladen auf einmal öffnen.\"}]"
     }
   ],
   "fulfilment": {

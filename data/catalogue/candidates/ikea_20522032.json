@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/styrspel-gamingstuhl-dunkelgrau-grau__AA-2314576-8-2.pdf",
+    "observed_at": "2026-11-28T21:59:01.239651+00:00",
+    "locator": "Selected exact chair assembly: open seat edge and backrest orientation",
+    "excerpt": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions. This is the nominal seated front in the retained source axes, not a limit on physical swivel or a quantified use envelope."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": null,
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:45.612524Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Normen: EN 1335 und ANSI/BIFMA X5.1.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+      "observed_at": "2026-11-28T17:41:45.612524+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 5 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Armlehnen (3D) – für eine bequeme Arm- und Schulterposition. Drehbar und mit verstellbarer Höhe und Breite.\"}, {\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Die Armlehnen sind fest an der Rückenlehne fixiert, sodass sie zusammen mit der Rückenlehne verstellt werden können, um verschiedene Aktivitäten zu unterstützen, z. B. wenn du auf deinem Smartphone spielst.\"}, {\"locator\": \"Exact product details paragraph 9 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus (4 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Sitztiefe – anpassbar für eine bessere Unterstützung von Oberschenkeln und Rücken.\"}, {\"locator\": \"Exact product details paragraph 12 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/styrspel-gamingstuhl-dunkelgrau-grau__AA-2314576-8-2.pdf",
+      "observed_at": "2026-11-28T21:59:01.239651+00:00",
+      "locator": "Selected assembly review AA-2314576-8; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [4, 5], \"finding\": \"Caster base and lift.\"}, {\"pages\": [8, 9, 10, 11, 12, 13], \"finding\": \"Seat mechanism/back, arms on back-linked support and headrest.\"}, {\"pages\": [14], \"finding\": \"Seat-height and seat-depth adjustment.\"}, {\"pages\": [15], \"finding\": \"Tilt lock, lumbar height and headrest height.\"}, {\"pages\": [16], \"finding\": \"Arm-height, fore/aft pad movement and pad rotation; no numeric travel or angle bounds.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
     }
   ],
   "fulfilment": {

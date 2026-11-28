@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+    "observed_at": "2026-11-28T21:42:04.360782+00:00",
+    "locator": "Reviewed cabinet/frame front and rear attachment diagrams; configuration scope retained",
+    "excerpt": "{\"canonical_front\": \"Door and retrieval face, opposite the required rear wall; preserve front-to-back depth.\", \"manual_scope\": \"Frame only; the BERGSBO doors, hardware and exact interior combination still need component-specific review.\", \"scope\": \"Front retrieval orientation only, consistent with unchanged width/depth axes; not clearance or proof of complete combination usability.\"}"
+  },
+  "complete_for_use": false,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
@@ -75,6 +82,12 @@
       "observed_at": "2026-11-28T17:42:30.697478Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Möbelstück unbedingt mit dem beigepackten Beschlag an der Wand befestigen. ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+      "observed_at": "2026-11-28T21:42:04.360782+00:00",
+      "locator": "Completed source review; exact manual scope and cited pages retained",
+      "excerpt": "{\"scope\": \"Frame only; the BERGSBO doors, hardware and exact interior combination still need component-specific review.\", \"locations\": {\"anchoring\": [2, 17, 18, 19, 20, 21, 22], \"numeric_maximum_gap\": [20]}, \"observations\": [\"Frame manual p20 specifies maximum 22 mm rear adjustment/baseboard accommodation; minimum is not established.\", \"Maximum 22 mm can conservatively round down to 2 cm in the integer schema, but does not supply an approved gap interval.\", \"Product notes require ceiling at least 237 cm for upright frame assembly; current overall height is 236 cm. The difference of 1 cm is not a reviewed whole-combination installation or operational roof allowance.\", \"Knobs/handles are separately sold. Hinges are included in price but separately packed.\"], \"interpretation\": \"AI source interpretation; not a numeric operating/anchoring allowance or human approval.\"}"
     }
   ],
   "fulfilment": {
