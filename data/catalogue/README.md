@@ -54,6 +54,11 @@ data and failed requests remain visible in the manifest. This is not recurring-s
 
 ## Installation, component and delivery review
 
+The [postcode availability adapter](availability.md) now preserves an exact public
+home-delivery observation for HAUGA 305.767.17 at 80331. It retains the source response's
+older timestamp even after a later capture. This supplies one destination observation,
+not a quantity reservation, tariff or approval; the catalogue still has zero eligible products.
+
 [Source review notes](review-notes.md) retain the confirmed examples and remaining work.
 BILLY requires secure anchoring and overhead installation space. Quantified floor-standing
 anchoring is now supported, but BILLY's actual permitted gaps and numeric overhead allowance

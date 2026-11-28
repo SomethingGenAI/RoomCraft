@@ -48,13 +48,15 @@
     "valid_until": null
   },
   "availability": {
-    "state": "unknown",
-    "postal_codes": [],
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
     "evidence": {
-      "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
-      "observed_at": "2026-11-28T20:53:28.519003Z",
-      "locator": "Product JSON-LD offers.availability",
-      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+      "observed_at": "2026-11-28T21:25:37.161000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:c1427179c9bf12a79712553aa9a03176c63c220a5bb991ed103d887db269efb3\",\"acquired_at\":\"2026-11-28T21:30:49+00:00\",\"response_timestamp\":\"2026-11-28T21:25:37.161000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"30576717\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"},\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
     }
   },
   "clearance": {

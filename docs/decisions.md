@@ -46,6 +46,24 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Exact-postcode availability intake
+
+Implemented locally on 28 November 2026, boundary review pending Nam/Luis (A), Ishani (B).
+The offline IKEA adapter accepts captured public product-page response bytes, an exact ART
+article, German postcode and actual capture time. Only a unique matching RU/DE home-delivery
+record can supply postcode availability; store stock cannot substitute. Positive availability
+also requires consistent delivery-range evidence. False/unknown outcomes replace previous
+positive observations; invalid, unrelated or contradictory data fails without mutation.
+The source response timestamp governs freshness, so cached responses cannot gain a new age
+merely by being captured later. Product approval resets; other facts and image vectors remain.
+
+The HAUGA 305.767.17 source at postcode 80331 is the first unapproved observation. This is
+not a stock reservation, quantity guarantee, service/date/fee quote or complete-order promise.
+No endpoint credentials, header replay, public API integration, cart or purchase was added.
+The ordinary site's browser request worked; a direct credential-free fetch failed and was
+not retried through a bypass. [Workflow and limits](../data/catalogue/availability.md) and
+[source chain](../data/catalogue/postcode-availability-evidence-2026-11-28.json) preserve scope.
+
 ### Directional use space and explicit chair assumptions (schema)
 
 Implemented locally on 28 November 2026 following Nam's request for clearance heuristics.
