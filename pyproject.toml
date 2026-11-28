@@ -8,6 +8,12 @@ dev = [
     "ruff>=0.8",
     "numpy>=2.2", # Already used by OR-Tools; direct dependency for offline NPZ evaluation data.
 ]
+# Optional local CLIP for proposal K4; excluded from the product/default environment.
+evaluation = [
+    "pillow>=11,<14",
+    "torch>=2.6,<3",
+    "transformers>=4.57,<5",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["api/tests", "solver/tests", "schema/tests", "evaluation/tests"]

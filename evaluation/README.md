@@ -5,6 +5,9 @@ development/held-out allocation, a three-budget engine benchmark, independent re
 [test-set sealing/integrity tooling](freeze.md), and the original-layout comparison below.
 An [isolated LLM-only dev baseline and replay tool](baseline.md) is also implemented;
 live generation has so far returned provider errors, not candidate plans.
+An [independent local CLIP evaluator](style.md) now scores comparable development selections;
+all 98 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
+smoke checks have run, so no style superiority or human-rating claim is made.
 The actual held-out set is not frozen.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
@@ -188,7 +191,7 @@ violation occurrences, not 409 distinct requests. The two earlier runs predate t
 Not yet covered: a real catalogue/agent/browser flow;
 L-shaped and more adversarial benchmark variants (existing solver unit tests cover geometry
 boundaries); actual held-out preparation/freeze; successful real-agent-paired baseline runs;
-independent CLIP; blind ratings, physical checks
+real paired CLIP evidence; blind ratings, physical checks
 and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.
 
 The wall-anchoring/checker-0.4.0 regression run on 28 Nov,
