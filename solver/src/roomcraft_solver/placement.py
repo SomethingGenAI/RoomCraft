@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from time import monotonic
 
 from ortools.sat.python import cp_model
@@ -38,6 +39,10 @@ def solve_layout(
     started = monotonic()
     attempts = 0
     report = None
+    grid_search_attempted = False
+    rejected_candidates = 0
+    first_rejection = None
+    rejection_codes: Counter[str] = Counter()
 
     def outcome(status: SolveStatus, reason: str, plan: Plan | None = None) -> SolveResult:
         return SolveResult(
@@ -47,6 +52,10 @@ def solve_layout(
             report=report,
             attempts=attempts,
             elapsed_s=monotonic() - started,
+            grid_search_attempted=grid_search_attempted,
+            rejected_candidates=rejected_candidates,
+            first_candidate_rejection=first_rejection,
+            candidate_rejection_codes=dict(rejection_codes),
         )
 
     try:
@@ -112,6 +121,8 @@ def solve_layout(
     model = PlacementModel(room, selection, context)
     if model.model.validate():
         return outcome("error", "CP-SAT rejected the constructed constraint model.")
+    search_model = model.model
+    grid_model = None
     while attempts < limits.max_candidates:
         remaining = limits.time_limit_s - (monotonic() - started)
         if remaining <= 0:
@@ -120,8 +131,14 @@ def solve_layout(
         solver.parameters.max_time_in_seconds = remaining
         solver.parameters.num_search_workers = limits.num_workers
         solver.parameters.random_seed = limits.random_seed
-        status = solver.solve(model.model)
+        if search_model is grid_model:
+            grid_search_attempted = True
+        status = solver.solve(search_model)
         if status == cp_model.INFEASIBLE:
+            if search_model is grid_model:
+                # The grid trial is stricter. Only the unrestricted model can prove infeasibility.
+                search_model = model.model
+                continue
             return outcome(
                 "infeasible", "No layout satisfies the configured constraints and access checks."
             )
@@ -160,8 +177,18 @@ def solve_layout(
                 violations=[],
             )
             return outcome("verified", "Placement passed every independent check.", candidate)
+        rejected_candidates += 1
+        if first_rejection is None:
+            first_rejection = report
+        rejection_codes.update(v.code for v in report.violations)
         if any(v.code != "NO_WALKWAY" for v in report.violations):
             return outcome("error", "Solver geometry disagrees with the independent checker.")
         variables = model.assignment_variables()
-        model.model.add_forbidden_assignments(variables, [[solver.value(v) for v in variables]])
+        rejected = [[solver.value(v) for v in variables]]
+        model.model.add_forbidden_assignments(variables, rejected)
+        if grid_model is None:
+            grid_model = model.grid_trial(set(positions), context.policy.grid_cm)
+            search_model = grid_model
+        elif search_model is grid_model:
+            grid_model.add_forbidden_assignments(variables, rejected)
     return outcome("search_limit", "Candidate limit reached while checking reachable access.")

@@ -1,0 +1,130 @@
+# Development data and engine evaluation
+
+Implemented: a pinned dataset adapter, 20 imported development rooms, source-level
+development/held-out allocation, a three-budget engine benchmark and independent rechecks.
+The latest local development run found **58/60 plans**, all independently valid. Two
+requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
+
+This directory is offline evaluation code. The product API/agent/solver do not import it.
+`data/synthetic-engine-profile.json` contains explicitly authored test products, prices,
+fees and policy. These are never seeded into the production catalogue. The cases call
+the actual solver/checker/recovery; no fake successful application or model response exists.
+
+## Source and conversion
+
+[Synthetic Bedroom Layouts](https://huggingface.co/datasets/Spatial1ntelligence/synthetic-bedroom-layouts),
+by Spatial1ntelligence, pinned at `25e84b957e096691dc93531856561cc0c351ee37`, is licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Furniture originates from
+Amazon Berkeley Objects (ABO). [Attribution](data/attribution.json) retains the dataset
+reference and upstream licence rows for all 92 distinct assets in these development rooms.
+No meshes are bundled. The original source archives and acquisition receipts are cached
+outside Git; each committed derivative records both archive hashes and transformations.
+
+The adapter independently reads numeric NPZ arrays; it does not import or execute source
+code and refuses pickle/object arrays, oversized archives and oversized array headers.
+It checks shape, finiteness, class labels, source identity, rectangular room bounds and
+door/window references. Unsupported data fails rather than being silently repaired.
+
+- Source X/Z become domain x/y, source Y is height; shift the minimum X/Z to zero.
+- Source item sizes are **half-extents**, retained as such in the raw evidence fields.
+  No source item is automatically treated as owned furniture or a production product.
+- The source's positive yaw turns its +Z front toward +X. Domain facing is negative
+  yaw in degrees modulo 360. Float32 cardinal angles have a 0.00001-radian tolerance;
+  non-cardinal angles are retained with unsupported domain rotation, not snapped.
+- Floor room extents, ceiling and doorway width to cm; round door offset to nearest cm.
+  Expand projected window intervals outward and floor sill height. Do not clamp invalid
+  boundary cases. These are **quantized derivatives**, not exact original-layout results.
+- Door swing/hinge come from the pinned generator: inward, hinged at the opening's higher
+  source coordinate. The product's square reservation remains more conservative than
+  the upstream sampled quarter-circle check.
+- Elevated/ceiling items remain in source metadata; flattening them onto the floor would
+  create invented collisions. The current benchmark starts with an empty adapted room.
+
+There are source/specification differences to resolve for the original-layout comparison:
+the proposal says door swings are absent, but the current dataset contains a swing check;
+its access check uses a 50 cm body envelope, any-side contact and exemptions for chairs
+and nightstands. RoomCraft requires every explicitly declared access side, and its
+development profile uses 60 cm. Do not interpret the upstream “zero violations” claim
+as a measured result of RoomCraft's stricter checker. Original-layout comparative auditing
+on common constraints is still outstanding; no checker predicate is imported from upstream.
+
+## Partitions and commands
+
+`data/source-split.json` allocates 20 source IDs to development and 20 different source IDs
+to held-out work **before importing or augmenting**. SHA-256 ordering of IDs plus a recorded
+seed makes allocation repeatable. Room 0 had already been inspected and is explicitly kept
+in development. All derivatives and budgets retain their parent source group.
+
+The held-out **contents have not been downloaded, read, run or frozen**. Allocation is not
+completion of the proposal's test set: real rooms, language cases, labelled expected outcomes
+and the formal freeze/checksum workflow remain required. After freezing, the team must
+explicitly request final evaluation before anyone reads or runs held-out inputs.
+
+From the repository root:
+
+```bash
+uv run python -m evaluation.prepare_data allocate
+uv run python -m evaluation.prepare_data import-dev
+uv run python -m evaluation.prepare_data validate-dev
+uv run python -m evaluation.benchmark
+```
+
+Allocation/import are idempotent and refuse to overwrite different artifacts. Download receipts
+bind the pinned URL and bytes. The development reader checks filenames against allocation
+before opening records. A held-out source is refused before any file/network read. Raw cache:
+`.roomcraft-cache/dataset-npz/`; generated run diagnostics: `artifacts/evaluation/` (both ignored).
+
+Each run has a unique directory, immutable manifest, raw request JSONL and summary. The
+manifest records input/code hashes, git head/dirty state, Python/OR-Tools versions, solver
+limits and case identities. A partial smoke run (`--max-cases N`) records its smaller
+denominator. There is no silent skipping or repair of failed requests.
+
+## Benchmark scope and measured development result
+
+Each of the 20 source rooms gets one explicit variant—flat, slope, radiator or keep-free zone—
+and EUR 250/500/900 budgets. The authored additions are in `benchmark.py`, separate from
+the original derivative. The profile requests a must-have bed, desk and chair plus an optional
+wardrobe. The low budget deliberately exercises deterministic optional removal. The source
+selection and required items remain intact unless the actual recovery rule removes that
+optional item. This is a stress scenario, not labelled human intent or ground-truth layout quality.
+
+Measured 28 Nov 2026, same 60 cases, 3 seconds/40 candidates per request, one worker, seed 0:
+
+| Development observation | Before refinement | After refinement |
+| --- | ---: | ---: |
+| Plans found / all requests | 51/60 (85%) | 58/60 (96.7%) |
+| Independent passes / released plans | 51/51 | 58/58 |
+| Search-limited requests | 9 | 2 |
+| Median engine time | 0.061 s | 0.062 s |
+| P95 engine time, nearest rank | 1.624 s | 0.555 s |
+
+Original run: `artifacts/evaluation/dev-20261128T170312673127Z`. After refinement:
+`artifacts/evaluation/dev-20261128T171248438934Z`. Raw failures and manifests are retained
+locally; both runs record a dirty worktree and exact source hashes. The unresolved cases are
+`hf_gen001198_radiator_50000` and `hf_gen001198_radiator_90000`. No infeasibility is claimed.
+
+The refinement tries grid-aligned movable positions after a weighted candidate fails
+reachability. It searches for feasibility without optimizing preferences in that trial,
+retains every hard constraint and original pin, and still requires independent acceptance.
+An infeasible grid trial falls back to the unrestricted model. The result records
+`grid_search_attempted`; 26 requests used it in the later run. Human layout-quality evaluation
+is still needed to assess this preference tradeoff.
+
+Every request remains in the plan-found denominator; K1-like release checks use only released
+plans, and their rate is undefined when none were released. Logs retain each revision, actual
+rule/agent attribution, rejection codes, latency and errors. Solver results now also retain
+the first failed candidate report and aggregate candidate rejection counts, so a successful
+later placement does not erase its earlier failures. This runner makes zero model calls;
+its zero API cost is labelled **engine-only**, excluding precomputation and the future live agent.
+
+After adding candidate-rejection logging, run
+`artifacts/evaluation/dev-20261128T172328372900Z` reproduced 58/60 verified plans,
+58/58 independent passes and the same two search-limited cases. Median engine time was
+0.060 s; p95 was 0.540 s. Its raw records retain 409 `NO_WALKWAY` violation occurrences
+across rejected candidates, including attempts preceding successful layouts. These are
+violation occurrences, not 409 distinct requests. The two earlier runs predate this logging.
+
+Not yet covered: a real catalogue/agent/browser flow; original-source placement comparison;
+L-shaped and more adversarial benchmark variants (existing solver unit tests cover geometry
+boundaries); formal freeze; LLM-only baseline; independent CLIP; blind ratings, physical checks
+and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.

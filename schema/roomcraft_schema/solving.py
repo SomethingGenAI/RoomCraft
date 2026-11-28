@@ -8,7 +8,7 @@ from pydantic import Field, StrictInt, model_validator
 
 from .checking import CheckReport, InputIssue
 from .common import Id, StrictModel
-from .plan import Plan, Violation
+from .plan import Plan, Violation, ViolationCode
 
 SolveStatus = Literal["verified", "infeasible", "timeout", "search_limit", "invalid_input", "error"]
 
@@ -29,9 +29,22 @@ class SolveResult(StrictModel):
     attempts: Annotated[StrictInt, Field(ge=0)]
     elapsed_s: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     reason: str
+    grid_search_attempted: bool = Field(
+        default=False,
+        description="A bounded grid-aligned feasibility search followed a failed walkway check.",
+    )
+    rejected_candidates: Annotated[StrictInt, Field(ge=0)] = 0
+    first_candidate_rejection: CheckReport | None = None
+    candidate_rejection_codes: dict[ViolationCode, Annotated[StrictInt, Field(ge=1)]] = Field(
+        default_factory=dict
+    )
 
     @model_validator(mode="after")
     def _only_release_verified_plan(self) -> SolveResult:
+        if bool(self.rejected_candidates) != (self.first_candidate_rejection is not None):
+            raise ValueError("candidate rejection count and first report must agree")
+        if self.first_candidate_rejection is not None and self.first_candidate_rejection.passed:
+            raise ValueError("first rejected candidate cannot have a passed report")
         if self.status == "verified":
             if self.plan is None or self.report is None or not self.report.passed:
                 raise ValueError("verified outcome requires a plan and a passed independent report")

@@ -119,6 +119,22 @@ class PlacementModel:
     def assignment_variables(self) -> list[cp_model.IntVar]:
         return [v for item in self.items.values() for v in (item.x, item.y, item.rotation)]
 
+    def grid_trial(self, fixed_item_ids: set[str], grid_cm: int) -> cp_model.CpModel:
+        """Try grid-aligned movable poses for feasibility; never replace the unrestricted model.
+
+        This deliberately omits the preference objective after a weighted candidate failed
+        reachability. All hard constraints remain. A failed stricter trial cannot prove
+        unrestricted infeasibility. Original pins/fixed owned items keep their exact positions.
+        """
+        trial = self.model.clone()
+        trial.clear_objective()
+        for key, variables in self.items.items():
+            if key not in fixed_item_ids:
+                for variable in (variables.x, variables.y):
+                    cloned = trial.get_int_var_from_proto_index(variable.index)
+                    trial.add_modulo_equality(0, cloned, grid_cm)
+        return trial
+
     def _name(self, prefix: str) -> str:
         self._serial += 1
         return f"{prefix}_{self._serial}"

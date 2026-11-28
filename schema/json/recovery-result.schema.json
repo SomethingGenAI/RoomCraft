@@ -638,6 +638,50 @@
         },
         "reason": {
           "type": "string"
+        },
+        "grid_search_attempted": {
+          "default": false,
+          "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",
+          "type": "boolean"
+        },
+        "rejected_candidates": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_candidate_rejection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "candidate_rejection_codes": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "OUT_OF_ROOM",
+              "ITEM_OVERLAP",
+              "OBSTACLE_OVERLAP",
+              "KEEP_FREE_BLOCKED",
+              "DOOR_SWING_BLOCKED",
+              "CLEARANCE_BLOCKED",
+              "WINDOW_BLOCKED",
+              "CEILING_TOO_LOW",
+              "NO_WALKWAY",
+              "OVER_BUDGET",
+              "MISSING_MUST_HAVE",
+              "UNPLACED_ITEM"
+            ]
+          },
+          "type": "object"
         }
       },
       "required": [

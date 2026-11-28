@@ -46,6 +46,38 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Development data and bounded search refinement (ROO-22/36, schema boundary)
+
+**28 Nov 2026, Nam's full-Subgroup-A implementation request.** Review owners: Nam/Luis (A)
+and Ishani (B) for the new `SolveResult.grid_search_attempted` metadata. Review pending.
+The same contract also records the first rejected candidate report and rejection counts,
+without exposing rejected layouts, for per-request evaluation evidence.
+
+- Pin Synthetic Bedroom Layouts at `25e84b957e096691dc93531856561cc0c351ee37`; retain
+  CC BY 4.0/ABO attribution, archive hashes and explicit conversion changes. Allocate
+  source-room groups before budget/geometry derivatives. The previously inspected room
+  stays in dev. Import 20 dev rooms; do not read the separate 20 allocated held-out sources.
+- Preserve raw half-extents and source yaw; X/Z map to x/y and positive source yaw maps
+  to negative domain rotation. Floor room/ceiling sizes, round door position and expand
+  window exclusion intervals with recorded quantization. Keep elevated source items as
+  metadata. Do not claim converted empty rooms validate the original furniture layouts.
+- The dataset contains door-swing checks despite the proposal's description. Its 50 cm,
+  any-side access with class exemptions differs from our explicit required-side checks.
+  Common-constraint original-layout evaluation remains work, not an assumed zero-failure result.
+- Keep authored product/policy fixtures in offline evaluation only. The 60-case engine
+  benchmark preserves every failed request and independently rechecks every released plan.
+  Source/code hashes, raw failures and before/after numbers are recorded in the
+  [evaluation README](../evaluation/README.md). No held-out, physical or user KPI is claimed.
+- The first run exposed repeated unreachable nearby candidates. After a weighted
+  candidate fails reachability, try grid-aligned movable poses without a preference
+  objective. Keep all hard constraints and exact original pins, verify independently
+  and share existing resource limits. Fall back to the unrestricted model if the
+  grid model is infeasible; stricter-trial failure cannot establish full infeasibility.
+  Record use of this search mode. This improves the observed dev success rate from
+  51/60 to 58/60; layout preference quality still requires human evaluation.
+
+Formal freeze, remaining data/evaluation tooling and real-room/user work are not complete.
+
 ### Verified cheaper-alternative search (ROO-34, schema boundary)
 
 **28 Nov 2026, implementation of the proposal's “find similar for less”.** Review owners:

@@ -6,10 +6,12 @@ members = ["api", "solver", "schema"]
 dev = [
     "pytest>=8",
     "ruff>=0.8",
+    "numpy>=2.2", # Already used by OR-Tools; direct dependency for offline NPZ evaluation data.
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["api/tests", "solver/tests", "schema/tests"]
+testpaths = ["api/tests", "solver/tests", "schema/tests", "evaluation/tests"]
+pythonpath = ["."]
 
 # `uv run ruff check` lints, `uv run ruff format` formats. ANN enforces annotated public functions.
 [tool.ruff]

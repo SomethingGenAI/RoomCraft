@@ -150,6 +150,15 @@ export interface SolveResult {
   attempts: number;
   elapsed_s: number;
   reason: string;
+  /**
+   * A bounded grid-aligned feasibility search followed a failed walkway check.
+   */
+  grid_search_attempted?: boolean;
+  rejected_candidates?: number;
+  first_candidate_rejection?: CheckReport | null;
+  candidate_rejection_codes?: {
+    [k: string]: number;
+  };
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

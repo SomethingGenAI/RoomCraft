@@ -1,0 +1,36 @@
+{
+  "kind": "synthetic_engine_fixture",
+  "description": "Authored software stress-test dimensions, prices, fees and policy. Not retailer facts, production defaults or evidence of buyability.",
+  "budgets_cents": [25000, 50000, 90000],
+  "policy": {
+    "id": "synthetic_benchmark_v1",
+    "walkway_width_cm": 60,
+    "grid_cm": 5,
+    "window_clearance_cm": 60,
+    "radiator_clearance_cm": 10,
+    "allowed_rotations": [0, 90, 180, 270],
+    "max_grid_nodes": 250000
+  },
+  "products": {
+    "test_bed": {
+      "w_cm": 90, "d_cm": 200, "height_cm": 55, "front_clearance_cm": 0,
+      "price_cents": 12900, "delivery_mode": "per_item", "delivery_fee_cents": 1000,
+      "price_checked_at": "2026-11-28"
+    },
+    "test_desk": {
+      "w_cm": 80, "d_cm": 50, "height_cm": 75, "front_clearance_cm": 0,
+      "price_cents": 6900, "delivery_mode": "per_item", "delivery_fee_cents": 0,
+      "price_checked_at": "2026-11-28"
+    },
+    "test_chair": {
+      "w_cm": 45, "d_cm": 45, "height_cm": 85, "front_clearance_cm": 0,
+      "price_cents": 2500, "delivery_mode": "per_item", "delivery_fee_cents": 0,
+      "price_checked_at": "2026-11-28"
+    },
+    "test_wardrobe": {
+      "w_cm": 80, "d_cm": 55, "height_cm": 200, "front_clearance_cm": 40,
+      "price_cents": 14900, "delivery_mode": "per_item", "delivery_fee_cents": 0,
+      "price_checked_at": "2026-11-28"
+    }
+  }
+}

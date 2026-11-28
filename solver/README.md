@@ -3,7 +3,7 @@
 Independent verification, CP-SAT placement, weighted preferences and bounded rule-first
 recovery are implemented as an in-process library. Catalogue evidence validation and exact
 order quotation are implemented too; see [catalogue status](../data/catalogue/README.md).
-Production product/policy review, persistence, the real model adapter and application
+Production product/policy review, persistence, the real substitution adapter and application
 integration remain outstanding.
 This work is based on the unmerged shared-schema PR #2, not a replacement for it.
 
@@ -21,6 +21,9 @@ Statuses distinguish `verified`, proven `infeasible` under the configured policy
 independent check never becomes a success or an infeasibility claim. `SolveResult.report`
 is the last actual checker report; before a candidate exists it may be incomplete and
 contain unplaced items. The solver reason describes its separate feasibility conclusion.
+`first_candidate_rejection`, `rejected_candidates` and `candidate_rejection_codes` retain
+completed candidate failures even when a later placement succeeds. They contain no rejected
+layout. Prechecks (such as over-budget selections with no placements) remain in `report`.
 
 CP-SAT constructs its own room-complement tiles, rotated rectangles, clearance regions,
 opening/obstacle exclusions and height-dependent roof strips. It also requires a local
@@ -38,6 +41,13 @@ Preference weights (1–5) multiply penalties expressed in twice-centimetres:
 
 These are soft preferences and cannot override hard constraints. Finding a verified
 candidate does not imply optimality when CP-SAT returns a feasible incumbent at its limit.
+After a failed walkway candidate, the solver may try a cloned model with movable origins
+aligned to the walkway grid and the preference objective removed. This is a bounded
+feasibility search: all hard constraints and exact original pins remain. An infeasible
+grid trial falls back to unrestricted search; it cannot prove full infeasibility. Every
+returned candidate still passes independent verification. `grid_search_attempted` records
+this tradeoff; an accepted fallback is not a preference optimum. See the measured
+[development benchmark](../evaluation/README.md#benchmark-scope-and-measured-development-result).
 
 Recovery records the initial solve as round zero and allows at most three revisions.
 After proven infeasibility, code first drops the lowest-priority eligible optional item

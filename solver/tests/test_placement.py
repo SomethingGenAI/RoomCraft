@@ -33,6 +33,21 @@ def limits() -> SolveLimits:
     return SolveLimits(time_limit_s=5, max_candidates=30)
 
 
+def test_grid_trial_preserves_exact_off_grid_pin(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.pinned_placements = [ItemPlacement(item="cabinet", x_cm=101, y_cm=103, rotation=0)]
+    context.pinned_product_ids = {"cabinet": "test_product"}
+    plan.items[0].pinned = True
+    model = PlacementModel(room, plan, context)
+    trial = model.grid_trial({"cabinet"}, 5)
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = 1
+    assert solver.solve(trial) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    assert solver.value(model.items["cabinet"].x) == 101
+    assert solver.value(model.items["cabinet"].y) == 103
+
+
 def _resize(plan: Plan, context: VerificationContext, **values: int) -> None:
     snapshot = context.products["test_product"].model_copy(update=values)
     context.products["test_product"] = snapshot
