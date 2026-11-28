@@ -46,6 +46,26 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Isolated LLM-only development baseline (ROO-37)
+
+**28 Nov 2026, implemented under Nam's full-A goal; A+B integration review pending Nam/Luis
+and Ishani.** The offline baseline uses the configured Gemini model and the shared raw room,
+selection and verification context. Model output supplies IDs and coordinates; code compiles
+only trusted catalogue facts and runs the independent checker once. Raw outputs are saved
+before grading. No solver/tool/repair/retry loop enters the model trial; separate engine
+references are labelled engine-only. Invalid experiment inputs are rejected before model use.
+
+Model metadata/token counting work; three generation attempts returned upstream unavailable/
+504/503 errors, with no candidate layout or reported usage. All runs remain recorded, including
+unattempted requests and conservative cost reservations. A 60-second configured timeout did
+not resolve service unavailability. This is not model geometry-failure or superiority evidence.
+Pricing/model revision, bounded calls, token/thinking cost accounting and offline replay are
+implemented. The v1 prompt is provisional; no model-quality score/promotion is claimed.
+See [contract, rates, exact runs and limits](../evaluation/baseline.md). The real B paired
+adapter, approved catalogue/style alternatives, final frozen-test runner and successful live
+comparison remain work. 815 Python tests pass, including 43 new baseline cases and all 18
+actual PostgreSQL tests. No product/shared-schema dependency, held-out or browser acceptance.
+
 ### Original-layout evaluation and explicit quantization limits (ROO-36)
 
 **28 Nov 2026, implemented under Nam's full-A goal.** Compare original development source
