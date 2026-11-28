@@ -1,7 +1,8 @@
 # Development data and engine evaluation
 
 Implemented: a pinned dataset adapter, 20 imported development rooms, source-level
-development/held-out allocation, a three-budget engine benchmark and independent rechecks.
+development/held-out allocation, a three-budget engine benchmark, independent rechecks and
+[test-set sealing/integrity tooling](freeze.md). The actual held-out set is not frozen.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
 
@@ -57,7 +58,8 @@ in development. All derivatives and budgets retain their parent source group.
 
 The held-out **contents have not been downloaded, read, run or frozen**. Allocation is not
 completion of the proposal's test set: real rooms, language cases, labelled expected outcomes
-and the formal freeze/checksum workflow remain required. After freezing, the team must
+remain required. Freeze/checksum tooling is implemented; the actual curated set and freeze
+remain pending. After freezing, the team must
 explicitly request final evaluation before anyone reads or runs held-out inputs.
 
 From the repository root:
@@ -126,7 +128,7 @@ violation occurrences, not 409 distinct requests. The two earlier runs predate t
 
 Not yet covered: a real catalogue/agent/browser flow; original-source placement comparison;
 L-shaped and more adversarial benchmark variants (existing solver unit tests cover geometry
-boundaries); formal freeze; LLM-only baseline; independent CLIP; blind ratings, physical checks
+boundaries); actual held-out preparation/freeze; LLM-only baseline; independent CLIP; blind ratings, physical checks
 and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.
 
 The wall-anchoring/checker-0.4.0 regression run on 28 Nov,

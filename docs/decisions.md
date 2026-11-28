@@ -46,6 +46,23 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Offline evaluation inventory sealing (ROO-22)
+
+**28 Nov 2026, implemented under Nam's full-A goal.** The freeze tool binds the original
+source allocation, dev/held-out groups, input/expected/provenance files and all three budget
+bands. It distinguishes partial inventories from the proposal's full minimum counts. Atomic
+manifest publication and an independently retained digest detect later changes; resealing
+refuses before case reads. Held-out integrity verification requires the team's actual
+final-evaluation request, asserted by the caller before any file access. This is a workflow
+guard, not permission granted by a command-line string or an OS access-control mechanism.
+
+The actual held-out sources remain unread, unprepared and unfrozen. Human measurement/label
+review and the final runner remain outstanding. Generic label/provenance JSON is checked for
+format, not semantic truth. A+B review owners remain Nam/Luis and Ishani. See the
+[workflow and limitations](../evaluation/freeze.md). Full suite: 728 Python tests passed,
+including 50 new authored fixture cases and all 18 actual local PostgreSQL tests. No model
+calls, real freeze, held-out run, physical or RoomCraft browser acceptance occurred.
+
 ### Complete furniture assemblies and component costing (ROO-18/19/34, schema)
 
 **28 Nov 2026, implemented under Nam's complete-A goal; review pending Nam/Luis (A) and
