@@ -2,7 +2,8 @@
 
 Implemented: a pinned dataset adapter, 20 imported development rooms, source-level
 development/held-out allocation, a three-budget engine benchmark, independent rechecks and
-[test-set sealing/integrity tooling](freeze.md). The actual held-out set is not frozen.
+[test-set sealing/integrity tooling](freeze.md), and the original-layout comparison below.
+The actual held-out set is not frozen.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
 
@@ -41,13 +42,69 @@ door/window references. Unsupported data fails rather than being silently repair
 - Elevated/ceiling items remain in source metadata; flattening them onto the floor would
   create invented collisions. The current benchmark starts with an empty adapted room.
 
-There are source/specification differences to resolve for the original-layout comparison:
+The original-layout comparison records these source/specification differences:
 the proposal says door swings are absent, but the current dataset contains a swing check;
 its access check uses a 50 cm body envelope, any-side contact and exemptions for chairs
 and nightstands. RoomCraft requires every explicitly declared access side, and its
 development profile uses 60 cm. Do not interpret the upstream “zero violations” claim
-as a measured result of RoomCraft's stricter checker. Original-layout comparative auditing
-on common constraints is still outstanding; no checker predicate is imported from upstream.
+as a measured result of RoomCraft's stricter checker. The offline source-rule audit and the
+actual product-checker diagnostic are separate below; no predicate is imported from upstream.
+
+## Original-layout comparison
+
+Run `uv run python -m evaluation.compare_source` against the existing development archives.
+It makes no network/model calls. Source IDs are checked against allocation before cache reads;
+raw archive hashes and reproduced derivatives must agree. The source auditor uses original
+metres, half-extents and yaw, including elevated objects. It implements oriented-box overlap,
+containment, floor/support, window blocking, sampled door swing and access independently.
+It neither imports nor executes the generator or its checkers. The four specification files
+were re-fetched from the pinned revision and matched the cached bytes on 28 Nov; their hashes
+and URLs are retained in each run manifest.
+
+For reproducibility, the source audit follows its declared numerical/sampling policy:
+
+- Box overlap allows 0.00001 m storage tolerance; horizontal containment uses 0.000001 m.
+- Floor penetration/support thresholds are 0.005/0.02 m. Window blocking uses a 0.60 m
+  wall distance and the raw sill height, without introducing a new rounding tolerance.
+- Access uses the source's endpoint-inclusive grid with a nominal 0.05 m count, 0.25 m
+  expansion along each box's axes, nearest free entry within seven cells, four-neighbour
+  connectivity and any-side adjacency. Chairs/dressing chairs/nightstands are exempt targets
+  but still block passage. Objects with bottoms above 1.2 m are excluded from access blocking.
+- Door swing is sampled at 13 angles and three radii, with the same 1.2 m bottom threshold.
+  These sampled checks do not establish continuous movement or a continuous swing guarantee.
+
+A separate diagnostic calls the **actual RoomCraft independent checker**. It rounds footprint
+extrema outward and the room inward to whole cm, preserves source facings, and explicitly
+represents floor objects as fixed test-owned inputs. This creates no production ownership or
+catalogue data and leaves the imported room unchanged. All included objects require front
+access at 50 cm; operational clearances are zero and commerce is not evaluated. Elevated
+items are excluded by ID because the product schema cannot represent their mounting height.
+Non-cardinal or out-of-schema rounded layouts remain unrepresentable, without clamping,
+repairing positions or dropping offending floor objects. Checker exceptions are retained as
+errors separately from schema limitations.
+
+Measured development run: `artifacts/evaluation/source-20261128T193849660755Z`.
+
+| Observation | Result |
+| --- | ---: |
+| Original source rooms audited / requested | 20/20 |
+| Original objects / windows | 122 / 30 |
+| Rooms passing the implemented source rules | 20/20 |
+| Rounded layouts representable by the product schema | 9/20 |
+| Product-checker passes / representable layouts | 5/9 |
+| Product access failures | 4 rooms; 5 NO_WALKWAY occurrences |
+| Unrepresentable rounded layouts retained | 11/20 |
+| Elevated objects excluded from the rounded diagnostic | 20 |
+| Unexpected source/checker errors | 0 |
+
+The 11 schema limitations arise from negative rounded boundary coordinates or fixed objects
+extending past the inward-rounded room. The original run at
+`artifacts/evaluation/source-20261128T193429280716Z` is retained; it initially labelled those
+same limitations as errors. No input or placement was altered to improve these numbers.
+Manifests bind code/input/specification hashes; raw results include the actual checker inputs,
+reports and failures. This validates the implemented source-policy audit on development data;
+it does **not** establish that the whole-cm product checker passes all original layouts, or
+satisfy held-out/physical K1. Mesh, composition/style and installation safety are outside this audit.
 
 ## Partitions and commands
 
@@ -126,7 +183,7 @@ After adding candidate-rejection logging, run
 across rejected candidates, including attempts preceding successful layouts. These are
 violation occurrences, not 409 distinct requests. The two earlier runs predate this logging.
 
-Not yet covered: a real catalogue/agent/browser flow; original-source placement comparison;
+Not yet covered: a real catalogue/agent/browser flow;
 L-shaped and more adversarial benchmark variants (existing solver unit tests cover geometry
 boundaries); actual held-out preparation/freeze; LLM-only baseline; independent CLIP; blind ratings, physical checks
 and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.

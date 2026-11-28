@@ -46,6 +46,27 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Original-layout evaluation and explicit quantization limits (ROO-36)
+
+**28 Nov 2026, implemented under Nam's full-A goal.** Compare original development source
+layouts using an independent offline implementation of the pinned source's geometry policy.
+Keep source float tolerance, grid/exemptions and sampled swing rules out of product code.
+Separately call the real independent checker on conservative whole-cm floor-object fixtures;
+do not silently move, clamp or remove source furniture to obtain passing results. Fixed
+test-owned inputs avoid invented catalogue prices; elevated exclusions and schema limitations
+are explicit. Generic checker failures remain errors, not rounding limitations.
+
+The measured source audit passes 20/20 dev rooms (122 objects, 30 windows); the rounded
+diagnostic represents 9/20 and passes 5/9, with four rooms failing access and 11 layouts
+unrepresentable. These are distinct denominators and are not held-out K1 evidence. The
+proposal's zero-violation source commitment must be reported under the matching policy,
+not presented as proof that every original source layout passes the product's stricter checker.
+See [comparison, evidence and limits](../evaluation/README.md#original-layout-comparison).
+772 Python tests pass, including 44 new comparison cases and all 18 local PostgreSQL cases.
+Two initial boundary test fixtures were corrected for floating subtraction at exact decimal
+thresholds; no source-policy tolerance was relaxed. Review remains with Nam/Luis (A) and
+Ishani (B); no product interface/schema change, actual held-out use or browser acceptance.
+
 ### Offline evaluation inventory sealing (ROO-22)
 
 **28 Nov 2026, implemented under Nam's full-A goal.** The freeze tool binds the original
