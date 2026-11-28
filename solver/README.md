@@ -101,6 +101,17 @@ change. The independent checker computes the total separately and rejects mismat
 destinations or fees. Plan.total_cents() includes order fees and refuses an unquoted order-priced
 selection. Existing per-item snapshots are an explicit legacy format, not an import fallback.
 
+For complete assemblies, `purchase_lines` carries the base SKU and all required component
+purchases inside one trusted product snapshot. Quotation counts each unit for per-item fees,
+reference values, surcharges and package/order limits. The independent budget checker sums
+the raw line prices and quantities separately. Geometry uses the reviewed whole assembly
+envelope; recovery/pinning operates on that indivisible selection. A partially stripped
+purchase list differs from the trusted snapshot and cannot pass. Checker version 0.5.0
+also checks original pinned assembly SKU/quantity pairs from `pinned_assemblies`, preventing
+component substitutions across catalogue refreshes; changed prices still require fresh checks.
+Source compatibility and complete assembly measurements are catalogue-review responsibilities.
+See [the recipe contract](../data/catalogue/README.md#complete-furniture-assemblies).
+
 There are no production defaults for walkway width, window depth, radiator margin or
 allowed rotations. Tests use explicit synthetic policies, not team-approved physical
 measurements. The shared schema uses whole cm, whole euro cents, a top-left domain
@@ -161,7 +172,7 @@ height must cover assembled height plus the specified overhead. Every intersecti
 applies, using the lowest height across the envelope rather than its centre.
 `ANCHOR_WALL_UNAVAILABLE` and `INSTALLATION_CLEARANCE_BLOCKED` identify measured failures.
 Dragging uses the same mandatory checker and cannot reuse acceptance after confirmations,
-requirements or positions change. `independent-0.4.0` invalidates older backend reports.
+requirements or positions change. `independent-0.5.0` invalidates older backend reports.
 
 Geometry does not certify structural wall capacity, anchors/fasteners, hidden services,
 drilling permission, or the moving/tilting sequence for assembly. Suitability is a user

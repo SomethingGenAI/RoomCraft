@@ -74,9 +74,20 @@ Floor-standing restraint requirements travel as `ProductSnapshot.wall_anchoring`
 spans for one product/owned item at a time; this is trusted user intake, not an agent preference.
 Source quantities, confirmations and any edits participate in verification identity. Old
 catalogue/plan hashes remain readable when new optional fields are absent; checker version
-`independent-0.4.0` requires current backend verification. See
+`independent-0.5.0` requires current backend verification. See
 [installation semantics and limits](../solver/README.md#wall-anchoring-and-installation).
 Boundary owners for review: Nam/Luis (A), Ishani (B); reviews and B intake integration are pending.
+
+Curated complete assemblies add optional `CatalogueProduct.assembly` and trusted
+`ProductSnapshot.purchase_lines`. One plan item is one indivisible usable configuration;
+purchase lines retain each required SKU, quantity, source date and conditional delivery terms.
+The base is first, quantity one. A recipe uses one retailer/service group; separate furniture
+selections may use different groups.
+`VerificationContext.pinned_assemblies` preserves original SKU/quantity pairs for pinned
+assemblies, so refreshed component choices cannot silently change while the base ID stays fixed.
+Old hashes omit empty new fields. Checker `independent-0.5.0` independently reconstructs costs
+and requires a fresh report.
+See [complete-assembly rules](../data/catalogue/README.md#complete-furniture-assemblies).
 
 ## Commands
 

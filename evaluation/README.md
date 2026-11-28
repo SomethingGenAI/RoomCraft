@@ -135,3 +135,12 @@ independent passes and the same two search-limited requests. Its median engine t
 0.039 s and p95 0.339 s; these are local observations, not a controlled speed comparison.
 The existing benchmark products do not require anchors: new anchoring boundaries are covered
 by synthetic unit/integration tests, not claimed as real installation evaluation.
+
+The complete-component-costing regression
+`artifacts/evaluation/dev-20261128T190614304717Z` likewise released 58/60 with 58/58 independent
+passes and the same two search limits. Existing benchmark selections have no assembly recipes;
+component quantities, conditional shipping, protected recovery and complete-price alternatives
+are covered by the new synthetic catalogue/engine integration tests. No assembled-bed KPI or
+real product approval follows from either result.
+The final run after preserving original pinned assembly purchases,
+`artifacts/evaluation/dev-20261128T191917456719Z`, reproduced the same counts and search limits.

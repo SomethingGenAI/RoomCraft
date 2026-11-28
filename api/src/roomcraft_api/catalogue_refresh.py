@@ -66,6 +66,10 @@ def refresh_product(
             observations.extend((package.evidence, package.dimensions.evidence))
     if original.wall_anchoring is not None:
         observations.append(original.wall_anchoring.evidence)
+    if original.assembly is not None:
+        from .catalogue_assembly import assembly_sources
+
+        observations.extend(assembly_sources(original.assembly))
     if any(evidence and evidence.observed_at > observed_at for evidence in observations):
         raise ValueError("refresh cannot replace a newer observation")
     fresh = extractor(
@@ -93,6 +97,8 @@ def refresh_product(
     # warning or newly excluded component must never inherit an old positive conclusion.
     payload["installation"] = None
     payload["wall_anchoring"] = None
+    # A base-page refresh does not re-observe its separately purchased components.
+    payload["assembly"] = None
     payload["complete_for_use"] = None
     # Fulfilment above comes only from the fresh adapter result. Missing new package,
     # reference-price and surcharge observations cannot inherit old conclusions.

@@ -13,7 +13,7 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, model_validator
 
-from .commerce import DeliverySummary
+from .commerce import DeliverySummary, PurchaseLine
 from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
 from .installation import WallAnchoring
 from .room import Room
@@ -40,11 +40,28 @@ class ProductSnapshot(StrictModel):
         )
     )
     price_checked_at: dt.date
+    purchase_lines: list[PurchaseLine] = Field(default_factory=list, max_length=33)
 
     @model_validator(mode="after")
     def _delivery_mode(self) -> ProductSnapshot:
         if self.delivery_mode == "order" and self.delivery_fee_cents:
             raise ValueError("order-priced snapshots must not also contain a per-item fee")
+        if self.purchase_lines:
+            if len(self.purchase_lines) < 2:
+                raise ValueError(
+                    "an assembly requires its base and at least one additional purchase"
+                )
+            if self.delivery_mode != "order":
+                raise ValueError("assemblies require order delivery")
+            ids = [line.product_id for line in self.purchase_lines]
+            if len(ids) != len(set(ids)):
+                raise ValueError("assembly purchase SKUs must be unique; use quantities")
+            if self.price_cents != sum(
+                line.quantity * line.unit_price_cents for line in self.purchase_lines
+            ):
+                raise ValueError("assembly price must include every purchased unit")
+            if self.price_checked_at != min(line.price_checked_at for line in self.purchase_lines):
+                raise ValueError("assembly price date must identify its oldest source observation")
         return self
 
 
@@ -363,6 +380,8 @@ def compute_input_hash(plan: Plan, room: Room) -> str:
             del owned["wall_anchoring"]
     # Preserve v1 legacy identities; an explicit order mode is a new, hashed constraint.
     for item in data["plan"]["items"]:
+        if item["source"] == "catalogue" and not item["snapshot"]["purchase_lines"]:
+            del item["snapshot"]["purchase_lines"]
         if item["source"] == "catalogue" and item["snapshot"]["wall_anchoring"] is None:
             del item["snapshot"]["wall_anchoring"]
         if item["source"] == "catalogue" and item["snapshot"]["delivery_mode"] == "per_item":

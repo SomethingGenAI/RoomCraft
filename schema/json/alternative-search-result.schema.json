@@ -1015,6 +1015,13 @@
         "price_checked_at": {
           "format": "date",
           "type": "string"
+        },
+        "purchase_lines": {
+          "items": {
+            "$ref": "#/$defs/PurchaseLine"
+          },
+          "maxItems": 33,
+          "type": "array"
         }
       },
       "required": [
@@ -1027,6 +1034,80 @@
         "price_checked_at"
       ],
       "title": "ProductSnapshot",
+      "type": "object"
+    },
+    "PurchaseIdentity": {
+      "additionalProperties": false,
+      "description": "Original SKU and quantity bound to a user-pinned assembly, independent of prices.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity"
+      ],
+      "title": "PurchaseIdentity",
+      "type": "object"
+    },
+    "PurchaseLine": {
+      "additionalProperties": false,
+      "description": "One exact SKU in an indivisible, reviewed furniture assembly.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "delivery_terms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryProductTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "title",
+        "product_url",
+        "unit_price_cents",
+        "price_checked_at"
+      ],
+      "title": "PurchaseLine",
       "type": "object"
     },
     "SizeDifference": {
@@ -1253,6 +1334,20 @@
               "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
               "pattern": "^[a-z][a-z0-9_-]{0,63}$",
               "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "pinned_assemblies": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "$ref": "#/$defs/PurchaseIdentity"
+              },
+              "type": "array"
             }
           },
           "propertyNames": {

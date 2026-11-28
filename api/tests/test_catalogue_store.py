@@ -303,6 +303,7 @@ def _remove_later_delivery_fields(payload: dict[str, object]) -> None:
     for product in payload["products"]:
         product.pop("fulfilment")
         product.pop("wall_anchoring")
+        product.pop("assembly")
     for tariff in payload["delivery_rules"]:
         for key in ("subtotal_bands", "subtotal_basis", "product_surcharges", "limits"):
             tariff["rule"].pop(key)
@@ -328,6 +329,22 @@ def test_wall_anchoring_evidence_roundtrips_without_losing_requirements(
         assert loaded == catalogue
         result = validate_catalogue(loaded, postal_code="80331", as_of=NOW).assessments[0]
         assert result.eligible and result.snapshot.wall_anchoring.max_gap_cm == 10
+
+
+def test_complete_assembly_and_purchase_lines_roundtrip_through_postgres(
+    database: Database,
+    catalogue: CatalogueFile,
+) -> None:
+    from test_catalogue_assembly import make_assembly, result
+
+    make_assembly(catalogue)
+    with database.connect() as connection:
+        store = CatalogueStore(connection)
+        snapshot = store.import_catalogue(catalogue, expected_current=None)
+        loaded = store.load(snapshot)
+        assert loaded == catalogue
+        assert result(loaded).snapshot.price_cents == 8999
+        assert result(loaded).snapshot.purchase_lines[1].quantity == 2
 
 
 def test_conditional_tariff_and_package_terms_roundtrip_through_jsonb(

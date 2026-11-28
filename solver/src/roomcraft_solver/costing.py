@@ -49,22 +49,36 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
         packages: list[DeliveryPackage] = []
         if rule.subtotal_basis == "reference":
             tariff_subtotal = 0
+        purchase_units = 0
         for item in items:
-            terms = delivery.product_terms.get(item.product_id)
-            if rule.subtotal_basis == "reference":
-                if terms is None or terms.reference_price_cents is None:
-                    raise ValueError("delivery reference price is unknown")
-                if terms.reference_price_cents < context.products[item.product_id].price_cents:
-                    raise ValueError("delivery reference price is below the purchase price")
-                tariff_subtotal += terms.reference_price_cents
-            if rule.product_surcharges:
-                if terms is None or terms.surcharge_cents is None:
-                    raise ValueError("product delivery surcharge is unknown")
-                surcharge += terms.surcharge_cents
-            if rule.limits is not None:
-                if terms is None or not terms.packages:
-                    raise ValueError("complete packaging data is required for delivery limits")
-                packages.extend(terms.packages)
+            snapshot = context.products[item.product_id]
+            purchases = (
+                [
+                    (line.unit_price_cents, line.quantity, line.delivery_terms)
+                    for line in snapshot.purchase_lines
+                ]
+                if snapshot.purchase_lines
+                else [(snapshot.price_cents, 1, delivery.product_terms.get(item.product_id))]
+            )
+            for unit_price, quantity, terms in purchases:
+                purchase_units += quantity
+                if rule.subtotal_basis == "reference":
+                    if terms is None or terms.reference_price_cents is None:
+                        raise ValueError("delivery reference price is unknown")
+                    if terms.reference_price_cents < unit_price:
+                        raise ValueError("delivery reference price is below the purchase price")
+                    tariff_subtotal += quantity * terms.reference_price_cents
+                if rule.product_surcharges:
+                    if terms is None or terms.surcharge_cents is None:
+                        raise ValueError("product delivery surcharge is unknown")
+                    surcharge += quantity * terms.surcharge_cents
+                if rule.limits is not None:
+                    if terms is None or not terms.packages:
+                        raise ValueError("complete packaging data is required for delivery limits")
+                    packages.extend(
+                        package.model_copy(update={"quantity": quantity * package.quantity})
+                        for package in terms.packages
+                    )
         _check_package_limits(rule, packages)
         if rule.subtotal_bands:
             band = next(
@@ -81,7 +95,7 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
             fee = band.fee_cents
         else:
             assert rule.fee_cents is not None
-            fee = rule.fee_cents * (len(items) if rule.mode == "per_item" else 1)
+            fee = rule.fee_cents * (purchase_units if rule.mode == "per_item" else 1)
         if (
             rule.free_at_subtotal_cents is not None
             and tariff_subtotal >= rule.free_at_subtotal_cents

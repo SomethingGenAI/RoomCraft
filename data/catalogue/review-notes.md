@@ -30,6 +30,13 @@ approve them or establish structural safety. No default drilling permission or o
 allowance has been invented. A fresh observation resets installation/anchoring/completeness
 conclusions. See [the implemented contract](../../solver/README.md#wall-anchoring-and-installation).
 
+The software now supports reviewed complete assembly recipes and independent component
+cost/delivery reconstruction. The [component manifest](component-acquisition-2026-11-28.json)
+adds the actual LURÖY 901.602.11 source: EUR 25, 90×200×4 cm, linked from NEIDEN's official page.
+This is a separate unapproved part observation. Selecting the mattress, establishing the full
+usable envelope, confirming quantity/compatibility and delivery, and reviewing the complete
+recipe remain necessary before any of these frames can enter a buyable verified plan.
+
 ## Delivery observations
 
 [IKEA Germany delivery service](https://www.ikea.com/de/de/customer-service/services/delivery/),

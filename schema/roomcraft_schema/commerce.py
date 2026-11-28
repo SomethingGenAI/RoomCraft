@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import Field, StrictBool, StrictInt, model_validator
+from pydantic import Field, HttpUrl, StrictBool, StrictInt, model_validator
 
 from .common import Cents, Id, StrictModel
 
@@ -60,6 +61,23 @@ class DeliveryProductTerms(StrictModel):
     reference_price_cents: Cents | None = None
     surcharge_cents: Cents | None = None
     packages: list[DeliveryPackage] = Field(default_factory=list, max_length=100)
+
+
+class PurchaseIdentity(StrictModel):
+    """Original SKU and quantity bound to a user-pinned assembly, independent of prices."""
+
+    product_id: Id
+    quantity: Annotated[StrictInt, Field(ge=1, le=100)]
+
+
+class PurchaseLine(PurchaseIdentity):
+    """One exact SKU in an indivisible, reviewed furniture assembly."""
+
+    title: str = Field(min_length=1, max_length=240)
+    product_url: HttpUrl
+    unit_price_cents: Cents
+    price_checked_at: date
+    delivery_terms: DeliveryProductTerms | None = None
 
 
 class DeliveryRule(StrictModel):

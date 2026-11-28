@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
-from .commerce import DeliveryContext
+from .commerce import DeliveryContext, PurchaseIdentity
 from .common import Cents, Cm, Id, PositiveCm, Rotation, StrictModel
 from .plan import ItemPlacement, ProductSnapshot, Violation
 
@@ -52,11 +52,20 @@ class VerificationContext(StrictModel):
     required_item_ids: list[Id] = Field(default_factory=list)
     pinned_placements: list[ItemPlacement] = Field(default_factory=list)
     pinned_product_ids: dict[Id, Id] = Field(default_factory=dict)
+    pinned_assemblies: dict[Id, list[PurchaseIdentity]] = Field(default_factory=dict)
     access_sides: dict[Id, list[AccessSide]]
     entrance_id: Id
 
     @model_validator(mode="after")
     def _unique_references(self) -> VerificationContext:
+        for product_id, snapshot in self.products.items():
+            if snapshot.purchase_lines and (
+                snapshot.purchase_lines[0].product_id != product_id
+                or snapshot.purchase_lines[0].quantity != 1
+            ):
+                raise ValueError(
+                    "assembly purchase list must begin with one unit of its base product"
+                )
         if len(set(self.required_item_ids)) != len(self.required_item_ids):
             raise ValueError("required item ids must be unique")
         pins = [p.item for p in self.pinned_placements]
@@ -64,6 +73,12 @@ class VerificationContext(StrictModel):
             raise ValueError("pinned item ids must be unique")
         if set(pins) != set(self.pinned_product_ids):
             raise ValueError("each pin requires its original product id and placement")
+        if not set(self.pinned_assemblies).issubset(pins):
+            raise ValueError("original assembly purchases require an original placement pin")
+        for purchases in self.pinned_assemblies.values():
+            ids = [line.product_id for line in purchases]
+            if not 2 <= len(ids) <= 33 or len(ids) != len(set(ids)):
+                raise ValueError("a pinned assembly requires unique base and component purchases")
         for item, sides in self.access_sides.items():
             if not sides or len(set(sides)) != len(sides):
                 raise ValueError(f"access sides for {item} must be nonempty and unique")

@@ -296,6 +296,10 @@ export interface ProductSnapshot {
    */
   delivery_fee_cents: number;
   price_checked_at: string;
+  /**
+   * @maxItems 33
+   */
+  purchase_lines?: PurchaseLine[];
 }
 /**
  * Floor-standing furniture with one wall restraint side. No numeric defaults.
@@ -321,6 +325,54 @@ export interface WallAnchoring {
    * Length in whole centimetres.
    */
   clearance_above_cm: number;
+}
+/**
+ * One exact SKU in an indivisible, reviewed furniture assembly.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PurchaseLine".
+ */
+export interface PurchaseLine {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  quantity: number;
+  product_url: string;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+  price_checked_at: string;
+  delivery_terms?: DeliveryProductTerms | null;
+}
+/**
+ * Trusted sourced terms for one sellable unit, including all of its packages.
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryProductTerms".
+ */
+export interface DeliveryProductTerms {
+  reference_price_cents?: number | null;
+  surcharge_cents?: number | null;
+  /**
+   * @maxItems 100
+   */
+  packages?: DeliveryPackage[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryPackage".
+ */
+export interface DeliveryPackage {
+  w_cm: number;
+  d_cm: number;
+  h_cm: number;
+  weight_g: number;
+  quantity?: number;
 }
 /**
  * Reference to an owned item in the room. Its size and position come from the room.
@@ -426,6 +478,13 @@ export interface VerificationContext {
      * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
      */
     [k: string]: string;
+  };
+  pinned_assemblies?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: PurchaseIdentity[];
   };
   access_sides: {
     /**
@@ -559,32 +618,17 @@ export interface DeliveryLimits {
   max_package_dimensions_cm?: [unknown, unknown, unknown] | null;
 }
 /**
- * Trusted sourced terms for one sellable unit, including all of its packages.
- *
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ * Original SKU and quantity bound to a user-pinned assembly, independent of prices.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryProductTerms".
+ * via the `definition` "PurchaseIdentity".
  */
-export interface DeliveryProductTerms {
-  reference_price_cents?: number | null;
-  surcharge_cents?: number | null;
+export interface PurchaseIdentity {
   /**
-   * @maxItems 100
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
-  packages?: DeliveryPackage[];
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryPackage".
- */
-export interface DeliveryPackage {
-  w_cm: number;
-  d_cm: number;
-  h_cm: number;
-  weight_g: number;
-  quantity?: number;
+  product_id: string;
+  quantity: number;
 }
 /**
  * An assertion from the catalogue review process, not an agent tool argument.
@@ -602,13 +646,47 @@ export interface Approval {
   rationale: string;
 }
 /**
+ * One reviewed use configuration, including the base product and all required parts.
+ *
+ * Dimensions describe the complete usable assembly in the base product's axes. Source
+ * evidence must establish compatibility and the complete envelope; frame height alone
+ * or the sum of unrelated component heights does not establish it.
+ *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "AvailabilityEvidence".
+ * via the `definition` "AssemblyEvidence".
  */
-export interface AvailabilityEvidence {
-  state: "available" | "unavailable" | "unknown";
-  postal_codes?: string[];
+export interface AssemblyEvidence {
+  configuration: string;
+  dimensions: DimensionsEvidence;
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  parts: [AssemblyPart, ...AssemblyPart[]];
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  compatibility_evidence: [Evidence, ...Evidence[]];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DimensionsEvidence".
+ */
+export interface DimensionsEvidence {
+  width: SourceLength;
+  depth: SourceLength;
+  height: SourceLength;
+  kind: "assembled" | "packaging";
   evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceLength".
+ */
+export interface SourceLength {
+  value: string;
+  unit: "mm" | "cm" | "m";
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -622,6 +700,99 @@ export interface Evidence {
    * Untrusted source text; never executable instructions.
    */
   excerpt: string;
+}
+/**
+ * Additional purchase, embedded in the parent product's content-bound review.
+ *
+ * This is not a standalone solver item. All facts, quantity and compatibility must be
+ * reviewed with the complete assembly. Parts cannot contain further assemblies.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AssemblyPart".
+ */
+export interface AssemblyPart {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  quantity: number;
+  identity_evidence: Evidence;
+  dimensions: DimensionsEvidence;
+  price: PriceEvidence;
+  availability: AvailabilityEvidence;
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  use_evidence: [Evidence, ...Evidence[]];
+  fulfilment?: FulfilmentEvidence | null;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  delivery_rule_id: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PriceEvidence".
+ */
+export interface PriceEvidence {
+  amount: string;
+  currency: string;
+  evidence: Evidence;
+  valid_from?: string | null;
+  /**
+   * Exclusive end of a sourced price validity interval.
+   */
+  valid_until?: string | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AvailabilityEvidence".
+ */
+export interface AvailabilityEvidence {
+  state: "available" | "unavailable" | "unknown";
+  postal_codes?: string[];
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FulfilmentEvidence".
+ */
+export interface FulfilmentEvidence {
+  reference_price?: PriceEvidence | null;
+  surcharge?: PriceEvidence | null;
+  /**
+   * @maxItems 100
+   */
+  packages?: PackageEvidence[];
+  /**
+   * Source package enumeration is complete; product approval is still required.
+   */
+  packages_complete?: boolean;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PackageEvidence".
+ */
+export interface PackageEvidence {
+  dimensions: DimensionsEvidence;
+  weight: SourceMass;
+  quantity?: number;
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceMass".
+ */
+export interface SourceMass {
+  value: string;
+  unit: "g" | "kg";
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -720,6 +891,7 @@ export interface CatalogueProduct {
   access_evidence?: Evidence | null;
   complete_for_use?: boolean | null;
   required_component_ids?: string[];
+  assembly?: AssemblyEvidence | null;
   installation?: ("freestanding" | "wall_anchored" | "wall_mounted" | "other") | null;
   wall_anchoring?: WallAnchoringEvidence | null;
   /**
@@ -731,39 +903,6 @@ export interface CatalogueProduct {
   fulfilment?: FulfilmentEvidence | null;
   delivery_rule_id?: string | null;
   approval?: Approval | null;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DimensionsEvidence".
- */
-export interface DimensionsEvidence {
-  width: SourceLength;
-  depth: SourceLength;
-  height: SourceLength;
-  kind: "assembled" | "packaging";
-  evidence: Evidence;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "SourceLength".
- */
-export interface SourceLength {
-  value: string;
-  unit: "mm" | "cm" | "m";
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "PriceEvidence".
- */
-export interface PriceEvidence {
-  amount: string;
-  currency: string;
-  evidence: Evidence;
-  valid_from?: string | null;
-  /**
-   * Exclusive end of a sourced price validity interval.
-   */
-  valid_until?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -795,40 +934,6 @@ export interface WallAnchoringEvidence {
   max_gap: SourceLength;
   clearance_above: SourceLength;
   evidence: Evidence;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "FulfilmentEvidence".
- */
-export interface FulfilmentEvidence {
-  reference_price?: PriceEvidence | null;
-  surcharge?: PriceEvidence | null;
-  /**
-   * @maxItems 100
-   */
-  packages?: PackageEvidence[];
-  /**
-   * Source package enumeration is complete; product approval is still required.
-   */
-  packages_complete?: boolean;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "PackageEvidence".
- */
-export interface PackageEvidence {
-  dimensions: DimensionsEvidence;
-  weight: SourceMass;
-  quantity?: number;
-  evidence: Evidence;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "SourceMass".
- */
-export interface SourceMass {
-  value: string;
-  unit: "g" | "kg";
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

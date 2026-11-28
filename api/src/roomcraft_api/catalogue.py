@@ -12,6 +12,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from roomcraft_schema.catalogue import (
+    AssemblyPart,
     CatalogueDelivery,
     CatalogueFile,
     CataloguePolicy,
@@ -75,6 +76,8 @@ def _omit_unspecified_additions(product: dict[str, object]) -> None:
         product.pop("use_evidence", None)
     if product.get("fulfilment") is None:
         product.pop("fulfilment", None)
+    if product.get("assembly") is None:
+        product.pop("assembly", None)
     if product.get("wall_anchoring") is None:
         product.pop("wall_anchoring", None)
 
@@ -124,6 +127,10 @@ def validate_catalogue(
             if s is not None
         ]
         sources.extend(product.use_evidence)
+        if product.assembly is not None:
+            from .catalogue_assembly import assembly_sources
+
+            sources.extend(assembly_sources(product.assembly))
         if product.wall_anchoring is not None:
             sources.append(product.wall_anchoring.evidence)
         if product.fulfilment is not None:
@@ -162,7 +169,9 @@ def validate_catalogue(
             issues.append(
                 _issue("access_sides", "MISSING", "Explicit unique access sides are required.")
             )
-        if product.complete_for_use is not True or product.required_component_ids:
+        if product.complete_for_use is not True or (
+            product.required_component_ids and product.assembly is None
+        ):
             issues.append(
                 _issue(
                     "components",
@@ -201,40 +210,7 @@ def validate_catalogue(
                 issues.append(
                     _issue("dimensions", "INVALID_VALUE", "Assembled dimensions must be positive.")
                 )
-        price_cents = None
-        if product.price is not None:
-            price = product.price
-            amount = Fraction(price.amount) * 100
-            if price.currency != "EUR" or amount.denominator != 1:
-                issues.append(
-                    _issue("price", "UNSUPPORTED", "Price must be EUR in exact whole cents.")
-                )
-            else:
-                price_cents = int(amount)
-            issues.extend(_source(price.evidence, "price", as_of, policy.max_price_age_hours))
-            if price.valid_from is not None and as_of < price.valid_from:
-                issues.append(_issue("price", "FUTURE_EVIDENCE", "Sourced price is not valid yet."))
-            if price.valid_until is not None and as_of >= price.valid_until:
-                issues.append(_issue("price", "STALE", "Sourced price validity has ended."))
-        if product.availability is not None:
-            availability = product.availability
-            if availability.state != "available":
-                issues.append(
-                    _issue("availability", "UNAVAILABLE", "Availability is unknown or unavailable.")
-                )
-            if postal_code not in availability.postal_codes:
-                issues.append(
-                    _issue(
-                        "availability",
-                        "DESTINATION",
-                        "Availability is not confirmed for the destination.",
-                    )
-                )
-            issues.extend(
-                _source(
-                    availability.evidence, "availability", as_of, policy.max_availability_age_hours
-                )
-            )
+        price_cents = _commercial_facts(product, policy, postal_code, as_of, issues)
         clearance = _derive_clearance(product, policy, issues)
         tariff = rules.get(product.delivery_rule_id)
         terms = None
@@ -265,6 +241,23 @@ def validate_catalogue(
                     _issue("delivery", "DESTINATION", "Tariff does not cover the destination.")
                 )
             terms = _delivery_terms(product, tariff.rule, policy, issues, as_of)
+        purchase_lines = []
+        if product.assembly is not None and dimensions is not None and price_cents is not None:
+            from .catalogue_assembly import compile_assembly
+
+            dimensions, purchase_lines = compile_assembly(
+                product,
+                policy,
+                postal_code,
+                as_of,
+                dimensions,
+                price_cents,
+                tariff.rule if tariff is not None else None,
+                terms,
+                issues,
+            )
+            if purchase_lines:
+                price_cents = sum(line.quantity * line.unit_price_cents for line in purchase_lines)
         snapshot = None
         if not issues:
             assert dimensions is not None and price_cents is not None and clearance is not None
@@ -278,11 +271,14 @@ def validate_catalogue(
                 price_cents=price_cents,
                 delivery_fee_cents=0,
                 delivery_mode="order",
-                price_checked_at=product.price.evidence.observed_at.date(),
+                price_checked_at=min(line.price_checked_at for line in purchase_lines)
+                if purchase_lines
+                else product.price.evidence.observed_at.date(),
+                purchase_lines=purchase_lines,
             )
             delivery.rules[tariff.id] = tariff.rule
             delivery.product_rule_ids[product.id] = tariff.id
-            if terms is not None:
+            if terms is not None and not purchase_lines:
                 delivery.product_terms[product.id] = terms
         assessments.append(
             ProductAssessment(
@@ -300,6 +296,47 @@ def validate_catalogue(
         assessments=assessments,
         delivery=delivery,
     )
+
+
+def _commercial_facts(
+    product: CatalogueProduct | AssemblyPart,
+    policy: CataloguePolicy,
+    postal_code: str,
+    as_of: datetime,
+    issues: list[EligibilityIssue],
+) -> int | None:
+    """Validate purchase facts for a furniture SKU or one required assembly part."""
+    price_cents = None
+    if product.price is not None:
+        price = product.price
+        amount = Fraction(price.amount) * 100
+        if price.currency != "EUR" or amount.denominator != 1:
+            issues.append(_issue("price", "UNSUPPORTED", "Price must be EUR in exact whole cents."))
+        else:
+            price_cents = int(amount)
+        issues.extend(_source(price.evidence, "price", as_of, policy.max_price_age_hours))
+        if price.valid_from is not None and as_of < price.valid_from:
+            issues.append(_issue("price", "FUTURE_EVIDENCE", "Sourced price is not valid yet."))
+        if price.valid_until is not None and as_of >= price.valid_until:
+            issues.append(_issue("price", "STALE", "Sourced price validity has ended."))
+    if product.availability is not None:
+        availability = product.availability
+        if availability.state != "available":
+            issues.append(
+                _issue("availability", "UNAVAILABLE", "Availability is unknown or unavailable.")
+            )
+        if postal_code not in availability.postal_codes:
+            issues.append(
+                _issue(
+                    "availability",
+                    "DESTINATION",
+                    "Availability is not confirmed for the destination.",
+                )
+            )
+        issues.extend(
+            _source(availability.evidence, "availability", as_of, policy.max_availability_age_hours)
+        )
+    return price_cents
 
 
 def _derive_anchoring(
@@ -337,7 +374,7 @@ def _derive_anchoring(
 
 
 def _delivery_terms(
-    product: CatalogueProduct,
+    product: CatalogueProduct | AssemblyPart,
     rule: DeliveryRule,
     policy: CataloguePolicy,
     issues: list[EligibilityIssue],
@@ -448,6 +485,7 @@ def _derive_clearance(
         )
     method = data.method
     assumed = method in ("equal_leaves", "depth_ratio")
+    dimensions = product.assembly.dimensions if product.assembly is not None else product.dimensions
     extent = None
     if method in ("measured", "door_leaf"):
         if data.extent is not None:
@@ -474,13 +512,11 @@ def _derive_clearance(
                     "No matching category heuristic is approved in the policy.",
                 )
             )
-        elif product.dimensions is not None:
+        elif dimensions is not None:
             if method == "equal_leaves" and data.equal_leaves_confirmed and data.leaf_count:
-                extent = centimetres(product.dimensions.width) / data.leaf_count
+                extent = centimetres(dimensions.width) / data.leaf_count
             elif method == "depth_ratio":
-                extent = centimetres(product.dimensions.depth) * Fraction(
-                    rule.numerator, rule.denominator
-                )
+                extent = centimetres(dimensions.depth) * Fraction(rule.numerator, rule.denominator)
     if extent is None:
         issues.append(
             _issue("clearance", "MISSING", "The derivation lacks required mechanism measurements.")

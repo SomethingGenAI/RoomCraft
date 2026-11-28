@@ -303,3 +303,21 @@ def test_refresh_resets_anchor_requirements_and_preserves_history(
     product.wall_anchoring.evidence.observed_at = REFRESHED_AT + timedelta(seconds=1)
     with pytest.raises(ValueError, match="newer"):
         refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
+
+
+def test_base_refresh_cannot_reaffirm_unobserved_assembly_components(
+    ikea_catalogue: CatalogueFile,
+    source: dict[str, object],
+) -> None:
+    from test_catalogue_assembly import make_assembly
+
+    make_assembly(ikea_catalogue)
+    product = ikea_catalogue.products[0]
+    before = product.model_dump()
+    fresh = refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
+    assert fresh.assembly is fresh.complete_for_use is fresh.approval is None
+    assert fresh.required_component_ids == ["mattress"]
+    assert product.model_dump() == before
+    product.assembly.parts[0].use_evidence[0].observed_at = REFRESHED_AT + timedelta(seconds=1)
+    with pytest.raises(ValueError, match="newer"):
+        refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)

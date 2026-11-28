@@ -112,6 +112,81 @@
       "title": "DeliveryOrder",
       "type": "object"
     },
+    "DeliveryPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "w_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "d_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "h_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weight_g": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "h_cm",
+        "weight_g"
+      ],
+      "title": "DeliveryPackage",
+      "type": "object"
+    },
+    "DeliveryProductTerms": {
+      "additionalProperties": false,
+      "description": "Trusted sourced terms for one sellable unit, including all of its packages.",
+      "properties": {
+        "reference_price_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/DeliveryPackage"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "title": "DeliveryProductTerms",
+      "type": "object"
+    },
     "DeliverySummary": {
       "additionalProperties": false,
       "properties": {
@@ -299,6 +374,13 @@
         "price_checked_at": {
           "format": "date",
           "type": "string"
+        },
+        "purchase_lines": {
+          "items": {
+            "$ref": "#/$defs/PurchaseLine"
+          },
+          "maxItems": 33,
+          "type": "array"
         }
       },
       "required": [
@@ -311,6 +393,58 @@
         "price_checked_at"
       ],
       "title": "ProductSnapshot",
+      "type": "object"
+    },
+    "PurchaseLine": {
+      "additionalProperties": false,
+      "description": "One exact SKU in an indivisible, reviewed furniture assembly.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "delivery_terms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryProductTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "title",
+        "product_url",
+        "unit_price_cents",
+        "price_checked_at"
+      ],
+      "title": "PurchaseLine",
       "type": "object"
     },
     "Verification": {

@@ -68,6 +68,52 @@ it does not advance their observation dates or invalidate matching image vectors
 
 ## Schema and validation
 
+### Complete furniture assemblies
+
+The catalogue can represent a base product plus separately purchased required components as
+one indivisible furniture selection. `assembly` records one named use configuration, the
+complete assembled dimensions in the base product's axes, compatibility evidence and each
+additional purchase's exact SKU/variant, quantity, source dimensions, price, availability and
+delivery evidence. The declared `required_component_ids` must exactly match the unique parts.
+The base SKU is included once automatically. Parts cannot contain nested assemblies.
+
+The parent approval covers the whole recipe and all embedded observations; changing a part's
+price, quantity, geometry or evidence invalidates it. `complete_for_use`, installation, access
+and operating-clearance review refer to the whole configured assembly. Dimension-based
+clearance heuristics use that complete envelope. The compiler rejects impossible size bounds,
+but source review establishes actual compatibility: it does not invent a mattress support
+height, add unrelated heights or solve assembly mechanics. Packaging cannot substitute for
+complete usable dimensions.
+
+Every component must meet the current price/availability/destination policy. In this curated
+recipe format all purchases share the base's retailer and validated delivery service/group.
+Mixed-service or mixed-retailer component recipes are explicitly ineligible; the room can
+still combine separate furniture selections from different retailers. User-owned components
+inside a new purchased assembly are not represented as free purchases; owned furniture remains
+an explicit complete measured item.
+
+The trusted `ProductSnapshot.purchase_lines` retains the base and every extra SKU, its quantity,
+unit price, source date and per-unit delivery facts. The snapshot's price is their exact sum;
+its displayed price date is the oldest observation. Quotation and the independent budget
+checker count every component, surcharge and package, including repeated units. Per-item
+delivery means per purchased SKU unit, not per assembled furniture selection. Recovery can
+drop only a whole eligible optional selection; it cannot remove a mattress to make the budget
+pass. Similar-for-less ranking/verification compares complete assembly prices.
+
+Pinning records original SKU/quantity pairs in backend-owned `pinned_assemblies`, separately
+from the original base product and pose. Missing originals, changed component SKUs/quantities
+or replacing a complete assembly with its bare base produce `PIN_CHANGED`. Price-only refreshes
+can pass a fresh budget/fit check without changing the user's component choices. B must carry
+the original purchase identities forward; it must not recreate them from refreshed facts.
+
+A base-page refresh clears the recipe and completion assertion, because it has not refreshed
+the separately purchased sources. Immutable history preserves prior evidence.
+[Component observations](components/README.md) are separate research candidates; no real
+complete bed has been approved. B must show the full shopping breakdown and collect/use the
+reviewed configuration. Boundary owners: Nam/Luis (A), Ishani (B); review/integration pending.
+
+### Evidence and eligibility
+
 Source of truth: [catalogue.py](../../schema/roomcraft_schema/catalogue.py) and
 [commerce.py](../../schema/roomcraft_schema/commerce.py), with generated JSON Schema/TypeScript.
 A CatalogueFile contains products, delivery rules and an explicit versioned CataloguePolicy.

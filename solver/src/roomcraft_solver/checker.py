@@ -30,7 +30,7 @@ from roomcraft_schema import (
 
 # Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
 Rect = tuple[float, float, float, float]
-CHECKER_VERSION = "independent-0.4.0"
+CHECKER_VERSION = "independent-0.5.0"
 
 
 @dataclass(frozen=True)
@@ -197,6 +197,18 @@ def _check_trusted_inputs(room: Room, plan: Plan, context: VerificationContext) 
     placements = {p.item: p for p in plan.placements}
     for item, pin in pins.items():
         selection = selections.get(item)
+        if isinstance(selection, CatalogueItem):
+            original_parts = context.pinned_assemblies.get(item, [])
+            if sorted((p.product_id, p.quantity) for p in original_parts) != sorted(
+                (p.product_id, p.quantity) for p in selection.snapshot.purchase_lines
+            ):
+                issues.append(
+                    InputIssue(
+                        code="PIN_CHANGED",
+                        item=item,
+                        detail="Pinned purchases changed or the original assembly is unknown.",
+                    )
+                )
         if (
             not isinstance(selection, CatalogueItem)
             or not selection.pinned

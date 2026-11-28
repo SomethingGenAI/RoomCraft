@@ -46,6 +46,51 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Complete furniture assemblies and component costing (ROO-18/19/34, schema)
+
+**28 Nov 2026, implemented under Nam's complete-A goal; review pending Nam/Luis (A) and
+Ishani (B).** Actual bed pages exclude required mattresses/slats. A frame's price and height
+cannot establish a usable bed's complete cost/envelope. The catalogue now supports one curated
+assembly configuration per base product, with embedded additional purchase facts and a
+source-supported complete envelope. Embedding the parts keeps their facts, quantity and
+compatibility inside the parent's content-bound review; it needs no component service or
+recursive assembly abstraction. All declared required IDs must be present exactly once, with
+explicit quantities. Neither the model nor recovery chooses which required parts to omit.
+
+Each part has exact retailer/variant identity, assembled dimensions, current price/stock and
+destination/delivery evidence. Source review establishes compatibility and the complete use
+configuration; code checks necessary size bounds and all existing eligibility policies. No
+sum of unrelated heights or assumed mattress-support height is accepted as an inferred fact.
+Dimension-based clearance assumptions now use the whole assembly envelope. Complete-for-use,
+access, installation and operational-clearance review apply to the configured assembly.
+
+This recipe supports one retailer/service group; unsupported mixed-service component recipes
+are ineligible. Separate furniture selections still support multiple retailers. Nested recipes
+and user-owned subcomponents inside a purchased assembly are not modelled; owned furniture
+remains a separate complete measured item. These are explicit input limits, not free/omitted
+components. Products with unknown required facts remain excluded.
+
+The trusted snapshot retains every purchased SKU, quantity, unit price, source date and raw
+conditional delivery terms. It binds the exact full price and oldest source observation.
+Quotation counts purchased units for per-item fees, reference values, surcharges and packages;
+the checker reconstructs prices and quantities independently. Recovery removes only whole
+eligible optional selections; similar-for-less compares complete totals. Original pinned
+assembly SKU/quantity pairs are retained in `pinned_assemblies`, so a fresh catalogue cannot
+silently replace components behind an unchanged base ID. Price-only refreshes remain subject
+to fresh budget/fit checks. Missing original purchase identities block acceptance. B must
+preserve originals rather than derive them from new facts. A base-page refresh
+clears the recipe/completeness because it did not re-observe the parts. Old absent-field hashes
+remain readable; checker `independent-0.5.0` requires fresh backend verification.
+
+Evidence: 678 Python tests (52 new cases, 18 actual PostgreSQL cases total), generated schema/TS
+and web checks passed. Fixed two new test assertions that initially used a nonexistent
+RecoveryResult.plan accessor. Dev regression again released 58/60, all 58 independently passed;
+same two search limits after the pin audit, `artifacts/evaluation/dev-20261128T191917456719Z`. No held-out run or
+real assembled-bed/checkout/RoomCraft UI acceptance is claimed. The new actual LURÖY 901.602.11
+source observation (EUR 25, 90×200×4 cm) is separate unapproved component research, not an
+approved assembly or addition to the furniture/image-vector count. See the
+[complete assembly contract](../data/catalogue/README.md#complete-furniture-assemblies).
+
 ### Floor-standing wall anchoring and installation envelope (ROO-18/19, schema)
 
 **28 Nov 2026, implemented under Nam's complete-Subgroup-A goal; boundary review pending

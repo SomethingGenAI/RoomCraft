@@ -32,6 +32,127 @@
       "title": "Approval",
       "type": "object"
     },
+    "AssemblyEvidence": {
+      "additionalProperties": false,
+      "description": "One reviewed use configuration, including the base product and all required parts.\n\nDimensions describe the complete usable assembly in the base product's axes. Source\nevidence must establish compatibility and the complete envelope; frame height alone\nor the sum of unrelated component heights does not establish it.",
+      "properties": {
+        "configuration": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/DimensionsEvidence"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/AssemblyPart"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "compatibility_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "configuration",
+        "dimensions",
+        "parts",
+        "compatibility_evidence"
+      ],
+      "title": "AssemblyEvidence",
+      "type": "object"
+    },
+    "AssemblyPart": {
+      "additionalProperties": false,
+      "description": "Additional purchase, embedded in the parent product's content-bound review.\n\nThis is not a standalone solver item. All facts, quantity and compatibility must be\nreviewed with the complete assembly. Parts cannot contain further assemblies.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "identity_evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/DimensionsEvidence"
+        },
+        "price": {
+          "$ref": "#/$defs/PriceEvidence"
+        },
+        "availability": {
+          "$ref": "#/$defs/AvailabilityEvidence"
+        },
+        "use_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "fulfilment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FulfilmentEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delivery_rule_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "title",
+        "product_url",
+        "quantity",
+        "identity_evidence",
+        "dimensions",
+        "price",
+        "availability",
+        "use_evidence",
+        "delivery_rule_id"
+      ],
+      "title": "AssemblyPart",
+      "type": "object"
+    },
     "AvailabilityEvidence": {
       "additionalProperties": false,
       "properties": {
@@ -329,6 +450,17 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "assembly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssemblyEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "installation": {
           "anyOf": [

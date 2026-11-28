@@ -152,6 +152,50 @@ class CataloguePolicy(StrictModel):
         return self
 
 
+class AssemblyPart(StrictModel):
+    """Additional purchase, embedded in the parent product's content-bound review.
+
+    This is not a standalone solver item. All facts, quantity and compatibility must be
+    reviewed with the complete assembly. Parts cannot contain further assemblies.
+    """
+
+    product_id: Id
+    retailer_id: Id
+    variant_id: str = Field(min_length=1)
+    title: str = Field(min_length=1, max_length=240)
+    product_url: HttpUrl
+    quantity: Annotated[StrictInt, Field(ge=1, le=100)]
+    identity_evidence: Evidence
+    dimensions: DimensionsEvidence
+    price: PriceEvidence
+    availability: AvailabilityEvidence
+    use_evidence: list[Evidence] = Field(min_length=1, max_length=32)
+    fulfilment: FulfilmentEvidence | None = None
+    delivery_rule_id: Id
+
+
+class AssemblyEvidence(StrictModel):
+    """One reviewed use configuration, including the base product and all required parts.
+
+    Dimensions describe the complete usable assembly in the base product's axes. Source
+    evidence must establish compatibility and the complete envelope; frame height alone
+    or the sum of unrelated component heights does not establish it.
+    """
+
+    configuration: str = Field(min_length=1, max_length=160)
+    dimensions: DimensionsEvidence
+    parts: list[AssemblyPart] = Field(min_length=1, max_length=32)
+    compatibility_evidence: list[Evidence] = Field(min_length=1, max_length=32)
+
+    @model_validator(mode="after")
+    def _unique_parts(self) -> AssemblyEvidence:
+        ids = [p.product_id for p in self.parts]
+        variants = [(p.retailer_id, p.variant_id) for p in self.parts]
+        if len(set(ids)) != len(ids) or len(set(variants)) != len(variants):
+            raise ValueError("assembly parts must be unique; use explicit quantities")
+        return self
+
+
 class CatalogueProduct(StrictModel):
     id: Id
     retailer_id: Id
@@ -171,6 +215,7 @@ class CatalogueProduct(StrictModel):
     access_evidence: Evidence | None = None
     complete_for_use: StrictBool | None = None
     required_component_ids: list[Id] = Field(default_factory=list)
+    assembly: AssemblyEvidence | None = None
     installation: Literal["freestanding", "wall_anchored", "wall_mounted", "other"] | None = None
     wall_anchoring: WallAnchoringEvidence | None = None
     use_evidence: list[Evidence] = Field(
