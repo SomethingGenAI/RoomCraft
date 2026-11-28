@@ -8,6 +8,10 @@ live generation has so far returned provider errors, not candidate plans.
 An [independent local CLIP evaluator](style.md) now scores comparable development selections;
 all 98 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
 smoke checks have run, so no style superiority or human-rating claim is made.
+A [paired optional feng shui comparison](../docs/feng-shui.md#measured-development-comparison-and-local-demo)
+also runs on the existing dev cases via `uv run python -m evaluation.feng_shui`. Both modes
+verified 58/60 requests; among 58 fully assessed pairs the enabled weighted penalty improved
+in 16, tied in 38 and worsened in four grid-fallback cases. Raw failures/missing scores remain.
 The actual held-out set is not frozen.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.

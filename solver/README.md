@@ -232,3 +232,60 @@ Evidence: artifacts/evaluation/dev-20261128T181817434893Z. This regression run o
 local unit/build checks; its timings are not used as a performance comparison. It still
 uses the synthetic engine profile, so conditional tariffs are exercised by dedicated tests,
 not claimed as evaluated on real orders. No held-out test was read or run.
+
+## Optional spatial bedroom profile
+
+The spatial-bedroom-v1 mode is off by default (VerificationContext.feng_shui=None).
+It accepts only explicitly designated beds with confirmed local headboard sides and
+current product/owned identity, including the catalogue snapshot or room revision.
+A replacement product, refreshed snapshot, removed target or missing confirmation is
+not_assessed and adds no objective cost. Source provenance and traditions/limits are
+recorded in [the research note](../docs/feng-shui.md). Source IDs in reports map to
+cho-bed-position-2021 (Anjie Cho's 2021 bed-position article) and
+roomcraft-spatial-bedroom-v1 (the following application policy).
+
+All coordinates and projections below use the shared whole-cm axes. The headboard's
+outward normal is (rotation + local-side offset) mod 360; offsets are front=0, left=90,
+back=180, right=270. The foot normal is the opposite direction. This does not establish
+an occupant's position, gaze or ability to see the door.
+
+| Rule | Exact implemented spatial approximation | Weight |
+| --- | --- | --- |
+| solid_headboard_support | A wall facing the headboard normal must cover the complete headboard edge projection within that single wall segment. Its perpendicular gap must be from 0 to 5 cm inclusive. Any positive overlap with a door/window span disqualifies support, regardless of sill height or swing. Mere endpoint contact is not overlap. | 3 |
+| avoid_headboard_window | No window on a wall facing the headboard normal may positively overlap its projected edge when the perpendicular gap is from 0 to 5 cm inclusive. This is separate from hard window/sill clearance. | 2 |
+| avoid_foot_door_alignment | Project the complete foot edge forward without widening it. A door on a wall facing the foot normal is aligned if its span has positive projection overlap and the wall is at or beyond the foot edge. This covers every room door, not only the entrance. | 1 |
+
+The 5 cm threshold and 3/2/1 weights are explicit application choices; the sources do
+not establish universal tolerances or weights. Each failed applicable rule contributes
+200 times its weight to the existing CP-SAT soft objective (200 is 100 cm in the existing
+doubled-cm distance cost). These binary costs trade off against existing preferences;
+they are not hard constraints or a claim that all layouts will improve. The whole
+headboard edge, including its rotated width, is used rather than a nearest corner.
+Concave outline wall segments are supported. Door alignment ignores intervening walls,
+furniture, eye height and visibility, and only assesses doors on perpendicular-facing
+walls; this intentionally limited 2D relation is not line-of-sight analysis.
+
+The existing hard containment, door/roof/operating/installation clearance, walking access,
+budget and pin/owned protections are unchanged. In particular, this cultural wall-support
+preference grants no installation, anchoring or drilling permission.
+
+Only after the final candidate passes current independent verification does
+score_feng_shui produce measured facts and satisfied/unsatisfied/not_assessed results.
+The report carries the exact input and context hashes, explicit counts and source IDs.
+Missing/dropped targets never count as satisfied. The report's weighted_penalty sums
+3/2/1 weights of assessed unsatisfied rules; multiply by 200 for this part of the solver
+objective. It excludes generic preference costs and is not a hard verification score.
+
+The grid feasibility fallback clears all soft objectives. A final solution accepted from
+that model reports objective_mode=grid_feasibility_without_soft_objective and the explicit
+limitation. A later unrestricted solution reports spatial_soft_objective even if a grid
+trial was attempted earlier. Accepted drag rechecks use recheck_only and recompute all
+rule results for the newly verified layout. A stopped/infeasible solve exposes no spatial
+report. No compass, luck/health, occupant visibility, desk command position, mirrors,
+overhead beams or balanced bedside furnishing are assessed by this profile.
+
+Synthetic unit cases compare the CP objective and code report, four rotations and
+reflections, complete and partial concave wall support, strict opening boundaries,
+missing/stale identities, owned revisions, protected poses, budgets/access, changed drag
+inputs and final grid-fallback reporting. They are regression evidence, not human ratings,
+physical measurements or proof of the proposal's no-loss K1/K2 criterion.

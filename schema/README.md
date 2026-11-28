@@ -103,3 +103,31 @@ npm ci && npm run gen:ts
 
 Frontend: `import type { Room, Plan } from "../schema/ts/roomcraft";`
 Python: `from roomcraft_schema import Room, Plan`
+
+## Optional spatial bedroom preferences
+
+The trusted backend context has optional FengShuiConfig in VerificationContext.feng_shui;
+None preserves existing behaviour and historical context hashes. The profile is
+spatial-bedroom-v1. Each bed target supplies the plan item_id, exactly one product_id or
+owned_item_id, a local headboard_side (front/left/back/right), and explicit
+semantics_confirmed. Confirming a catalogue bed also binds catalogue_snapshot; confirming
+an owned bed binds room_revision. Missing or changed confirmation is not assessed. No
+bed role or headboard is inferred from the product ID, footprint or canonical front.
+These are trusted user facts, not agent tool arguments.
+
+SolveResult.feng_shui is a separate optional FengShuiReport for the final verified layout.
+It includes input_hash/context_hash, per-rule statuses and measured facts, source IDs,
+counts, weighted penalty, limitations and the final objective mode. It cannot release a
+plan or substitute for CheckReport. Dropped/unknown targets remain not_assessed instead
+of contributing successes. Generated standalone schemas include feng-shui-config and
+feng-shui-report; Python and TypeScript types share these models.
+
+After an accepted drag, call roomcraft_solver.feng_shui.score_feng_shui with the new room,
+plan, trusted context and successful current backend CheckReport. It defaults to
+objective_mode=recheck_only and raises if verification failed or is stale. Do not retain
+a report after changing its inputs. The scoring profile does not assess compass bearing,
+occupant visibility, desks, mirrors, overhead beams or health/luck outcomes.
+
+Schema review owners: Nam/Luis (A), Ishani (B). Human review and B integration remain
+pending; the independent engineering demo consumes this same contract. See the exact
+application policy and geometry in the solver README and research in docs/feng-shui.md.

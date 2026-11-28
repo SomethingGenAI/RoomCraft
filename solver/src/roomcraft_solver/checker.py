@@ -47,7 +47,10 @@ class _Item:
 
 def context_hash(context: VerificationContext) -> str:
     """Bind a result to trusted requirements and the complete constraint policy."""
-    canonical = json.dumps(context.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    data = context.model_dump(mode="json")
+    if data["feng_shui"] is None:
+        del data["feng_shui"]  # Preserve historical identities when this mode is off.
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
 
 

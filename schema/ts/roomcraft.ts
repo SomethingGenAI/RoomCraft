@@ -150,6 +150,7 @@ export interface SolveResult {
   status: "verified" | "infeasible" | "timeout" | "search_limit" | "invalid_input" | "error";
   plan?: Plan | null;
   report?: CheckReport | null;
+  feng_shui?: FengShuiReport | null;
   attempts: number;
   elapsed_s: number;
   reason: string;
@@ -448,6 +449,55 @@ export interface Verification {
   violations?: Violation[];
 }
 /**
+ * Soft preferences for a checked layout, separate from hard verification.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiReport".
+ */
+export interface FengShuiReport {
+  profile: "spatial-bedroom-v1";
+  input_hash: string;
+  context_hash: string;
+  objective_mode: "spatial_soft_objective" | "grid_feasibility_without_soft_objective" | "recheck_only";
+  rules: FengShuiRuleResult[];
+  satisfied: number;
+  unsatisfied: number;
+  not_assessed: number;
+  weighted_penalty: number;
+  limitations: string[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRuleResult".
+ */
+export interface FengShuiRuleResult {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  rule_id: "solid_headboard_support" | "avoid_headboard_window" | "avoid_foot_door_alignment";
+  status: "satisfied" | "unsatisfied" | "not_assessed";
+  reason: string;
+  weight: number;
+  source_ids: string[];
+  facts: FengShuiFacts;
+}
+/**
+ * Measured geometry; missing semantics leaves the measurements absent.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiFacts".
+ */
+export interface FengShuiFacts {
+  headboard_direction?: (0 | 90 | 180 | 270) | null;
+  edge_length_cm?: number | null;
+  minimum_wall_gap_cm?: number | null;
+  maximum_opening_overlap_cm?: number | null;
+  wall_ids?: number[];
+  opening_ids?: string[];
+  support_gap_limit_cm?: 5;
+}
+/**
  * Authoritative constraints, independent of what a candidate plan claims.
  *
  * Only eligible, already validated catalogue entries belong in products. This is a
@@ -497,6 +547,7 @@ export interface VerificationContext {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   entrance_id: string;
+  feng_shui?: FengShuiConfig | null;
 }
 /**
  * Explicit, versioned domain choices; no implicit production defaults.
@@ -629,6 +680,32 @@ export interface PurchaseIdentity {
    */
   product_id: string;
   quantity: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiConfig".
+ */
+export interface FengShuiConfig {
+  profile?: "spatial-bedroom-v1";
+  beds?: FengShuiBed[];
+}
+/**
+ * User-designated bed/headboard edge, bound to the confirmed source version.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiBed".
+ */
+export interface FengShuiBed {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  product_id?: string | null;
+  owned_item_id?: string | null;
+  catalogue_snapshot?: string | null;
+  room_revision?: number | null;
+  headboard_side?: ("front" | "left" | "back" | "right") | null;
+  semantics_confirmed?: boolean;
 }
 /**
  * An assertion from the catalogue review process, not an agent tool argument.

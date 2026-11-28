@@ -92,6 +92,24 @@ checks remain authoritative. The mode is an additional requested feature, not ev
 the original graded MVP or K4 has been completed. Product semantics and any shared-schema
 change will name A/B review owners without waiting for B to build an application.
 
+**Implementation update, 28 Nov:** the proposal already lists this optional feature; Nam
+has prioritized it now. [Research and exact policy](feng-shui.md) distinguish spatial rules
+from compass methods. `spatial-bedroom-v1` is off by default and assesses three bed rules
+only, using explicit source-bound bed/headboard confirmation in the shared verification
+context. Reports are separate from hard acceptance, recomputed from verified final plans,
+and expose missing semantics and grid fallback. Named A/B review owners remain Nam/Luis
+and Ishani; no human sign-off is claimed. Compass, desk/occupant visibility, mirrors, beams
+and LLM explanations are not implemented by this first profile. No new agent tool was added.
+
+All 943 Python tests passed, including 59 new spatial and 20 comparison cases plus 18 real
+PostgreSQL cases; schema generation/TS compilation and web build/lint/two tests passed.
+The 60-pair dev comparison verified 58/60 in both modes, all released plans passed. Weighted
+penalties improved in 16, tied in 38 and worsened in four grid-fallback cases; the full raw
+results remain, with no general no-loss K1/K2 claim. The separate demo now exposes confirmed
+headboard controls and actual rule results; 31 API tests, 29 Chrome assertions and desktop/
+mobile review passed. Source-backed product orientation, human/physical testing and B
+integration remain separate work.
+
 ### Sloped-roof headroom for opening furniture
 
 **28 Nov 2026, fixed during independent boundary review under Nam's authorized solver work.**

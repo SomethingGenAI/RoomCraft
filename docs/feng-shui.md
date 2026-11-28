@@ -1,0 +1,184 @@
+# Optional feng shui mode: research and implementation boundary
+
+**28 November 2026.** Nam requested this optional feature and research while A proceeds
+independently of B. Proposal §6 already describes an opt-in mode with weighted soft
+preferences and code-generated rule results. Nam has prioritized that optional feature now.
+Research, the three-rule engine profile, local demo integration and development comparison
+are implemented and tested. Review owners are
+Nam/Luis (A) and Ishani (B). This is an engineering research note, not a professional
+consultation, human review or evidence that the graded MVP is complete.
+
+## Recommendation
+
+Start with a named, versioned **spatial preference** mode that is off by default. Prefer
+solid support behind a confirmed bed headboard, avoid headboard/window overlap and avoid
+direct alignment with doors. These particular relations need no compass bearing.
+Code chooses placements, enforces fit/access/roof/budget and reports each rule as satisfied,
+unsatisfied or not assessed for the final verified plan. No preference is a new safety rule.
+
+Do not describe this limited set as all of classical Form School or as universal feng shui.
+Traditions differ, and even historical Form practice can incorporate directions. Do not
+combine an entrance-aligned Bagua with compass sectors without declaring the chosen method.
+Health, fortune, wealth and happiness are not outputs or guarantees of this mode.
+
+## Sources and what they establish
+
+Sources were inspected on 28 November by a delegated research agent. The distinction between
+full text and abstract-only access is retained. Several practical articles come from the same
+BTB practitioner; they are an internally described approach, not independent cross-school consensus.
+
+| Source | Evidence used and limits |
+| --- | --- |
+| [Baratta & Magli (2021), The Role of Astronomy and Feng Shui in the Planning of Ming Beijing, Nexus Network Journal](https://link.springer.com/article/10.1007/s00004-021-00555-y) | Open-access full text. Historical landscape/Form and compass/luopan practices, including overlap and north/south siting. Establishes history and concepts, not health or prosperity effects. |
+| [Huang & Seeumpornroj (2024), Comparative Analysis of Form and Compass Schools in Feng Shui Architecture, Nakhara](https://ph01.tci-thaijo.org/index.php/nakhara/article/view/258799) | Public abstract/reference page only; PDF was not read. Distinguishes approaches and their architectural application. Not used as detailed evidence for a numerical placement rule. |
+| [Han (2023), An empirical study of consistency in the judgments of Feng Shui scholars and practitioners regarding taboos for residential space, Heliyon](https://pmc.ncbi.nlm.nih.gov/articles/PMC10119760/) | Full text. Studies judgments concerning 108 taboos, including bed support, door alignment and beams. Good internal consistency but unsatisfactory test–retest reliability. The paper calls links to luck inconclusive; agreement is not causal validation. |
+| [Anjie Cho (2021), The Best Feng Shui Bed Position](https://www.anjiecho.com/holistic-spaces-blog/best-feng-shui-bed-position) | Practitioner guidance: see the door without direct alignment, avoid feet pointing directly out, prefer a solid supporting wall and avoid headboard/window placement. Allows compromises in constrained rooms. |
+| [Anjie Cho (2017), Bed Direction and Entry Mirrors](https://www.anjiecho.com/holistic-spaces-blog/2017/12/qa-sunday-bed-direction-entry-mirrors) | Explicitly BTB. Seeing the entrance from the occupant's position differs from pointing a furniture rectangle's canonical front at it. Diagonal placement is distinct from direct alignment. |
+| [Linda Bischoff / International Feng Shui Guild, Harmonizing Feng Shui and Ergonomics in the Workplace and Home Office](https://www.ifsguild.org/harmonizing-feng-shui-and-ergonomics-in-the-workplace-and-home-office/) | Practitioner desk-command guidance: entrance visibility, support behind the seated occupant, avoid the doorway directly behind/in line. Not a substitute for ergonomic standards or measured chair space. |
+| [International Feng Shui Guild, The Feng Shui Bagua](https://www.ifsguild.org/the-feng-shui-bagua/) | Distinguishes entrance-aligned Western Bagua and compass Bagua. Compass application may include inhabitants and building age. A plan's back-left corner must not silently be equated with geographic southeast. |
+| [Anjie Cho (2019), Schools of Feng Shui](https://www.anjiecho.com/holistic-spaces-blog/2019/8/q-a-sunday-schools-feng-shui) | Describes school differences and her BTB orientation. Supports explicitly selecting an approach rather than combining conflicting advice. |
+| [Anjie Cho (2017), Feng Shui for Dorm Rooms (And Other Tiny Spaces)](https://www.anjiecho.com/holistic-spaces-blog/2017/7/qa-sunday-feng-shui-for-dorm-rooms-and-other-tiny-spaces) | Directly relevant to student rooms: studying and sleeping may share one small room. Prefer better bed/desk positioning without requiring separate rooms. |
+| [The Feng Shui Society, What Is Feng Shui](https://www.fengshuisociety.org.uk/what-is-feng-shui/) | Professional-body overview explicitly says feng shui cannot guarantee wealth, health or happiness. Supports restrained feature descriptions. |
+
+## What must be measured or confirmed
+
+Current furniture snapshots supply dimensions and a canonical front, not a bed category,
+headboard edge, seated use point or human gaze direction. An item ID or a 90 × 200 cm
+rectangle is not evidence of any of those facts. The first implementation needs an explicit
+bed target and confirmed local headboard side. Confirmation must bind to the exact selected
+product/owned item and its current source identity; a substitute or changed catalogue
+orientation cannot inherit it. Missing or changed facts yield **not assessed**.
+
+| Principle | Supported geometric interpretation | Boundary |
+| --- | --- | --- |
+| Headboard supported by solid wall | Evaluate the confirmed headboard edge relative to a wall span covering the whole edge, excluding door/window spans. | Generic nearest-wall distance is insufficient. This cultural preference grants no permission to anchor furniture or drill. |
+| Avoid headboard under a window | Check the headboard's relation and overlap with the window's wall projection. | A low bed may pass the hard sill-height check and still fail this preference. Generic distance from window centre is not the same rule. |
+| Avoid feet directly aligned with entrance | Use a documented foot-facing/door-width geometric approximation. | Sources do not supply a universal centimetre tolerance or angle. Application choices must be declared, soft and tested. |
+| See entrance from bed or desk | Needs confirmed occupant use point/gaze and consideration of intervening walls/furniture. | Existing furniture-front cone scoring is not visibility. A floor-plane ray alone cannot establish eye-height visibility. Defer this claim until its facts and tested approximation exist. |
+| Space at both bed sides / balanced arrangement | Needs bed role, intended accessible sides and occupancy. | Do not impose double-bed advice on every single dorm bed or override the actual access policy. |
+| Avoid overhead beams or mirror reflections | Needs beam height/extent or reflective surface/orientation and occupant geometry. | A floor obstacle is not an overhead beam. Neither fact is inferred from the current schema or images. |
+| Compass-based auspicious orientation | Needs a named method and measured bearing; some methods also need person/building/time inputs. | Deferred. Do not infer top-of-drawing north or collect birth/building details without a concrete selected method. |
+
+## Compass directions (Himmelsrichtung)
+
+For the first relational rules, the UI can truthfully say **north direction is not required**.
+If a later compass preference is selected, define one bearing tied to the drawing, together
+with magnetic versus true north, measurement source and uncertainty. Indoor compass readings
+should not be treated as exact without checking their measurement conditions.
+
+A possible future convention is the bearing toward the top of the drawing. With current
+four-facing rotation, the canonical furniture front would have bearing:
+
+    (room_top_bearing_deg + 180 + rotation) mod 360
+
+The confirmed local headboard/gaze-side offset is applied separately. This is a proposed
+coordinate conversion, not an implemented compass field or an auspicious-direction rule.
+Furniture remains axis-aligned; a compass input does not authorize arbitrary-angle placement.
+
+## Acceptance and reporting
+
+- Mode off preserves the existing behaviour and schema compatibility where optional fields
+  are absent. No new model tool or prompt determines hard geometry or money.
+- Keep-free zones, doors, window access, operation/installation clearance, roofs, walking
+  access, protected items and budget retain their existing enforcement. Every shown plan
+  still needs a current independent report for the exact hard inputs.
+- Show rule statuses and code-derived reasons/measurements for the actual final plan.
+  Missing confirmations, stale identities and removed targets never count as satisfied.
+  Fit verification and the cultural-preference report must be visibly distinct.
+- The engine's grid feasibility fallback drops the preference objective. Report that fact
+  when it occurs and evaluate the returned layout; enabling the mode cannot promise that
+  every rule improved or was satisfied.
+- Compare on/off with identical rooms, products, pins, budgets, limits and input identities.
+  Record fit outcomes and applicable/missing rule counts separately. Report worse outcomes
+  and unknowns; do not claim the proposal's no-loss K1/K2 condition from a few unit tests.
+- Cover all four rotations, concave rooms, doorway/window edges, constrained rooms, pins,
+  missing orientation, changed product/source identity and drag invalidation. No held-out
+  run is authorized by this feature request. Human preference remains a separate evaluation.
+
+## Implemented spatial-bedroom-v1 contract
+
+The off-by-default `VerificationContext.feng_shui` identifies explicit bed targets. Each
+target carries an item ID, exactly one product/owned identity, a confirmed local headboard
+side and a confirmation flag. Product confirmation binds to the original catalogue snapshot;
+owned-item confirmation binds to the original room revision. Missing/mismatched confirmation
+is not carried to a substitute or scored as success. No role is inferred from names or sizes.
+
+The solver adds three reified soft penalties to the existing weighted objective:
+
+| Rule ID | Actual definition | Weight |
+| --- | --- | --- |
+| `solid_headboard_support` | The whole confirmed headboard edge projects inside a parallel wall span, with a 0–5 cm inclusive gap, and no positive overlap with any door/window span. | 3 |
+| `avoid_headboard_window` | No window positively overlaps the headboard projection on a parallel wall within that same 0–5 cm gap. Sill height does not override this cultural preference. | 2 |
+| `avoid_foot_door_alignment` | No door positively intersects the full foot-width forward strip on a parallel wall ahead of the bed's foot edge. | 1 |
+
+Each failed rule contributes its weight multiplied by 200 to the existing doubled-centimetre
+objective. These weights, the scaling and the 5 cm gap are explicit application policy, not
+universal traditional constants. Touching projection endpoints have zero overlap. Door
+alignment checks **every door**, not only the selected walking entrance; it ignores occlusion
+and side/perpendicular doors. It is not a visibility test. A nearby wall report is not proof
+of structural attachment or support. The named report rules retain their measured facts.
+
+`SolveResult.feng_shui` is separate from its mandatory hard verification report. The scorer
+`score_feng_shui(room, plan, context, report)` requires a current successful hard report and
+binds the result to its input/context hashes. Accepted drags are rescored; changed confirmations
+invalidate prior reports. Missing/dropped/stale targets retain three `not_assessed` results.
+An empty target list explicitly says no rules were assessed. The report identifies whether
+the final plan came from the soft objective, the grid fallback without that objective, or
+a recheck. A failed grid trial followed by unrestricted success is distinguished from a
+successful grid result.
+
+Source ID `cho-bed-position-2021` refers to the bed-position article above.
+`roomcraft-spatial-bedroom-v1` identifies these application definitions and their limits.
+The report's unsupported areas include occupant/desk visibility, compass methods, mirrors,
+beams, balance and health/luck outcomes. This first mode is a subset of the optional proposal
+feature; it does not implement its LLM explanation/chat integration or all feng shui traditions.
+
+Initial engine validation passed 426 solver/schema tests, including 59 new cases for rotated
+and reflected rooms, exact gaps/projection edges, concave walls, missing/stale identities,
+pins, budgets/access, accepted/rejected moves, mode-off compatibility, objective/report
+agreement and actual fallback provenance. JSON Schema and TypeScript were regenerated from
+Pydantic. Full integration and measured development comparison results follow separately;
+no physical, human-rating, held-out or compass-school correctness is claimed.
+
+## Measured development comparison and local demo
+
+Run `uv run python -m evaluation.feng_shui` to compare the modes on the 20 existing dev rooms
+at three budgets. This runner has no arbitrary/frozen input path. It uses the explicitly
+synthetic test bed with an authored headboard side, not inferred retailer facts. The two
+arms have identical room, selection, pins, budget, policy, normal preferences and limits;
+only the optional profile differs. Run order alternates. Standard layouts are rechecked
+and scored unchanged under the same profile; raw original outputs are retained first.
+
+Actual run: `artifacts/evaluation/feng-shui-dev-20261128T204216039001Z`, 60 pairs,
+3-second/40-candidate limit per arm, with before/after code and input hashes unchanged.
+
+| Measurement | Standard | Enabled |
+| --- | --- | --- |
+| Verified requests | 58/60 | 58/60 |
+| Released plans passing independent recheck | 58/58 | 58/58 |
+| Solid headboard support, among assessed plans | 31/58 | 42/58 |
+| Window preference, among assessed plans | 55/58 | 58/58 |
+| Door alignment, among assessed plans | 56/58 | 56/58 |
+
+Both modes retain the same two radiator search limits at EUR 500/900 and two missing
+assessments per rule. Of 58 fully comparable pairs, weighted penalties improved in 16,
+tied in 38 and worsened in 4. Mean penalty fell from 1.534 to 0.862. All four regressions
+came from grid fallback; 23/58 enabled layouts used that fallback. These are development
+observations, not a general no-loss K1/K2 result. Missing reports/rules stay in denominators;
+conditional penalty means are explicitly labelled and exclude incomplete pairs.
+
+The separate `RoomCraft-engineering-demo` repository exposes the mode at
+http://127.0.0.1:8765 under “Feng shui: spatial preferences”. It defaults off, with an unknown
+headboard and unchecked confirmation. A marker shows the confirmed headboard. The adapter
+rejects stale displayed-profile identities, clears confirmation when the side changes and
+recomputes cultural scores after accepted moves/pins. Met/unmet/not-assessed statuses are
+separate from fit verification. No paid models or real B application are involved.
+
+Final combined checks: **943 Python tests** including all 18 real PostgreSQL tests, 59 new
+engine/schema spatial tests and 20 comparison-harness tests; Ruff, formatting, JSON/schema
+freshness, generated TypeScript compilation and product web build/lint/two tests passed.
+The demo passed **31 API tests** and **29 Chrome assertions** (17 existing, 12 spatial),
+desktop and 390 px mobile inspection, and clean normal-flow console/network checks. Root
+also manually enabled and confirmed the mode through Chrome and observed a current verified
+layout with three met rules. Demo commit `0fd6f09`; its ignored artifacts contain evidence.
+Human UAT, physical confirmation and real catalogue integration remain pending.

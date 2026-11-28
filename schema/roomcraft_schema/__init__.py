@@ -6,6 +6,13 @@ from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
 from .commerce import DeliveryContext, DeliveryOrder, DeliveryRule, DeliverySummary
 from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
+from .feng_shui import (
+    FengShuiBed,
+    FengShuiConfig,
+    FengShuiFacts,
+    FengShuiReport,
+    FengShuiRuleResult,
+)
 from .installation import WallAnchoring, WallAnchorPermission
 from .plan import (
     CatalogueItem,
@@ -47,6 +54,11 @@ __all__ = [
     "DeliveryOrder",
     "DeliveryRule",
     "DeliverySummary",
+    "FengShuiBed",
+    "FengShuiConfig",
+    "FengShuiFacts",
+    "FengShuiReport",
+    "FengShuiRuleResult",
     "EmbeddingSpace",
     "EmbeddingVector",
     "ItemPlacement",
