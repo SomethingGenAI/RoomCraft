@@ -62,7 +62,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
@@ -75,6 +75,30 @@
       "observed_at": "2026-11-28T17:41:09.138335Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.991114+00:00",
+      "locator": "pp. 2, 13-30; complete manual pp. 1-36",
+      "excerpt": "Wall fixing mandatory; wall screws/plugs not supplied. Fixed open shelf; upright installation/restraints shown separately from horizontal alternative."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.311476+00:00",
+      "locator": "pp. 4-8; complete manual pp. 1-12",
+      "excerpt": "Two legs and rigid bars/brackets screw the top to the upright shelf; not a hinged/folding tabletop."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.371491+00:00",
+      "locator": "pp. 5-8; complete manual pp. 1-8",
+      "excerpt": "Mounting plate fixed to top; height adjusted by rotation and locked."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.991114+00:00",
+      "locator": "pp. 2, 13-30; complete manual pp. 1-36; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Rigid open eight-cubby KALLAX shelf joined to LAGKAPTEN top by INLAGG bars/brackets, with two height-locking OLOV legs.\", \"configuration\": \"Upright 146.5 cm shelf configuration with open cubbies, listed tabletop/connector kit and two OLOV legs; tabletop height set and legs locked at assembly. Horizontal shelf orientation and optional KALLAX inserts excluded.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Sold combination includes shelf, top, connector kit and two legs. Wall-specific screws/plugs are additional and unresolved; parts completeness does not establish installed usability.\", \"front_and_axes_status\": {\"status\": \"configuration decision pending\", \"source_width_cm\": \"76.5\", \"source_depth_cm\": \"159\", \"source_height_cm\": \"146.5\", \"front\": null, \"normalization_applied\": false, \"interpretation\": \"Source rectangle is shelf-width by projecting-table length. With chair at the free narrow table end, retain 76.5 x 159 and place shelf anchoring behind it. Seating along a long tabletop edge would instead use a 159 x 76.5 rectangle and rotate shelf-anchor/retrieval sides. The product photo establishes this arrangement but does not choose user seating or demonstrate reachability of cubbies obstructed by the tabletop.\"}, \"remaining_mechanism_limit\": \"fixed mechanism evidence supports zero normal mechanism motion; whole usable/anchored configuration remains unresolved\"}"
     }
   ],
   "fulfilment": {

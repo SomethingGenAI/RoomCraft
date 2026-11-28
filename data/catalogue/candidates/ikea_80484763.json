@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+    "observed_at": "2026-11-28T21:40:54.626644+00:00",
+    "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: single-stage roller rails, tilt-over-stop drawer insertion, and separate concealed door hinges/adjustment; mirrored cabinet sides. Source page states extraction stops prevent drawers being pulled fully out.\", \"canonical_front\": \"Drawer/cabinet fronts and knee opening on the 105 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:14.720736Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Wenn das Produkt mit einem Anbauelement ergänzt wird, muss die Kombination an der Wand stehen, um ein Kipprisiko auszuschließen. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.626644+00:00",
+      "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40",
+      "excerpt": "Reviewer interpretation: single-stage roller rails, tilt-over-stop drawer insertion, and separate concealed door hinges/adjustment; mirrored cabinet sides. Source page states extraction stops prevent drawers being pulled fully out."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.626644+00:00",
+      "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed desk with two stopped-roller drawers, lower hinged cabinet door and adjustable shelves; cabinet may be fitted left or right.\", \"configuration\": \"Bare MICKE 105x50 with supplied drawers, lower door and shelves; choose cabinet side. Optional high add-on excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk is structurally complete. The optional high add-on changes stability requirements: product page says that combination must stand against a wall; no add-on is included here.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"105\", \"depth_cm\": \"50\", \"height_cm\": \"75\", \"front\": \"Drawer/cabinet fronts and knee opening on the 105 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer-only conservative bounds supported; complete clearance remains unknown because of hinged door\"}"
     }
   ],
   "fulfilment": {

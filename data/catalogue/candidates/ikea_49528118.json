@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+    "observed_at": "2026-11-28T21:40:55.112975+00:00",
+    "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: fixed screwed worktop/frame, height bolts, rear-module fastening, folding/clipped cable tray and optional powerbar access. No wall fixing specified.\", \"canonical_front\": \"Long main-tabletop seating edge opposite rear cable module.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:16.328217Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Der Tisch wurde für den Gebrauch im Büro und zu Hause getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gemäß der folgenden Standards: EN 527, ANSI/BIFMA x6.5 und ANSI/BIFMA 5.5.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.112975+00:00",
+      "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24",
+      "excerpt": "Reviewer interpretation: fixed screwed worktop/frame, height bolts, rear-module fastening, folding/clipped cable tray and optional powerbar access. No wall fixing specified."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.112975+00:00",
+      "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Bolted main tabletop on a T-leg frame with rear add-on cable module, accessible compartment/lid and detachable/flexible cable tray.\", \"configuration\": \"Exact sold tabletop + matching frame + rear module combination, at a bolted height selected within 65-85 cm. No KOPPLA powerbar, screen, monitor or other separately sold accessory.\", \"installation\": \"freestanding\", \"completeness_scope\": \"The sold combination contains the tabletop, frame and rear module shown in the assembly manual. No required additional structural component identified; optional powered accessories excluded.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"front\": \"Long main-tabletop seating edge opposite rear cable module.\", \"normalization_applied\": false, \"height_note\": \"Candidate maximum closed height 85 cm conservatively covers all bolted working heights 65-85; it does not establish open-lid/service height.\", \"width_cm\": \"140\", \"depth_cm\": \"80\", \"height_cm\": \"85\"}, \"remaining_mechanism_limit\": \"fixed main table only; retain whole-product clearance null until cable-access scope is resolved\"}"
     }
   ],
   "fulfilment": {

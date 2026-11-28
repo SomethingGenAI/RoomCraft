@@ -60,6 +60,12 @@ The [bed review](bed-use-review-2026-11-28.md) covers all 12 frame/bundle config
 their missing purchases, with the exact manual inspection scope retained. Frame height and
 price cannot substitute for a usable bed; loose wheeled boxes and lifting platforms cannot
 inherit ordinary-drawer clearance rules. No candidates were modified by these review batches.
+The later [metadata integration](reviewed-metadata-integration-2026-11-29.md) applies the
+definite findings to the 16 desk and 19 shelf candidates, preserving both original review
+manifests. It adds construction/installation evidence, source-consistent access for 29
+records and scoped no-motion mechanical clearance for 17 fixed-open shelves. Six desk
+fronts remain unresolved; all mounting quantities and moving clearances remain unknown
+where unsupported. All 35 still fail eligibility; exact before/after chains are retained.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
 All still need product/policy review, accepted tags, applicable destination availability and

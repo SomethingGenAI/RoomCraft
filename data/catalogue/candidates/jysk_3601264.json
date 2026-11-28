@@ -53,7 +53,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
@@ -84,6 +84,18 @@
       "observed_at": "2026-11-28T17:40:59.899800Z",
       "locator": "Technical table: Anzahl der Pakete",
       "excerpt": "\"1\""
+    },
+    {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839+00:00",
+      "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+      "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+    },
+    {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839+00:00",
+      "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
     }
   ],
   "fulfilment": null,

@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+    "observed_at": "2026-11-28T21:40:54.953311+00:00",
+    "locator": "pp. 4, 8, 10, 15; mirror pp. 18, 23; complete manual pp. 1-24; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: moving rear roller retained on fixed single-stage rail inside desk footprint; tilting insertion over roller stop. Product page also explicitly states an extraction stop prevents drawers being pulled fully out.\", \"canonical_front\": \"Drawer face and knee opening on 73 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:40:57.605906Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.953311+00:00",
+      "locator": "pp. 4, 8, 10, 15; mirror pp. 18, 23; complete manual pp. 1-24",
+      "excerpt": "Reviewer interpretation: moving rear roller retained on fixed single-stage rail inside desk footprint; tilting insertion over roller stop. Product page also explicitly states an extraction stop prevents drawers being pulled fully out."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.953311+00:00",
+      "locator": "pp. 4, 8, 10, 15; mirror pp. 18, 23; complete manual pp. 1-24; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed top/side-panel/metal-leg desk with one wide drawer on stopped single-stage roller rails.\", \"configuration\": \"Bare MICKE 73x50 with supplied drawer; side-panel/metal-leg arrangement may be mirrored without changing front/depth or drawer bound. No add-on.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Manual and page support a complete bare desk; page expressly permits standing freely because the back is finished.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"73\", \"depth_cm\": \"50\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on 73 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"best immediate research candidate for ordinary-drawer policy after review; source-backed bound plus unapproved use allowance\"}"
     }
   ],
   "fulfilment": {

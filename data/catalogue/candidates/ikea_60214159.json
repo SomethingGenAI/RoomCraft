@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+    "observed_at": "2026-11-28T21:40:54.577003+00:00",
+    "locator": "pp. 4, 7-8, 21-23, 28-31; complete manual pp. 1-32; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: single-stage roller rails and lift-in stopped drawer; concealed cabinet hinges/adjustment; both cabinet sides supported. No full door leaf/hinge/sweep dimensions.\", \"canonical_front\": \"Drawer/cabinet front and knee opening on 140 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:12.957686Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.577003+00:00",
+      "locator": "pp. 4, 7-8, 21-23, 28-31; complete manual pp. 1-32",
+      "excerpt": "Reviewer interpretation: single-stage roller rails and lift-in stopped drawer; concealed cabinet hinges/adjustment; both cabinet sides supported. No full door leaf/hinge/sweep dimensions."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.577003+00:00",
+      "locator": "pp. 4, 7-8, 21-23, 28-31; complete manual pp. 1-32; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed desk with one drawer above a hinged lower cabinet door; cabinet may be fitted left or right.\", \"configuration\": \"Bare desk with supplied drawer, cabinet door and shelves; storage side must be selected. Optional SUMMERA insert excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk/cabinet supplied as complete structural product; side choice changes configuration, not purchased parts.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"140\", \"depth_cm\": \"65\", \"height_cm\": \"73\", \"front\": \"Drawer/cabinet front and knee opening on 140 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer-only conservative bound supported; complete clearance remains unknown because of hinged door\"}"
     }
   ],
   "fulfilment": {

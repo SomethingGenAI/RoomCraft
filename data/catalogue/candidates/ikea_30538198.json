@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+    "observed_at": "2026-11-28T21:40:55.870815+00:00",
+    "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified.\", \"canonical_front\": \"Drawer face and knee opening on the 140 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:41:17.777575Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.870815+00:00",
+      "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24",
+      "excerpt": "Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.870815+00:00",
+      "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed four-legged desk frame/worktop with one shallow wide drawer on concealed soft-close runners.\", \"configuration\": \"Bare desk with its supplied drawer and runners installed; no extra storage or accessories.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Source/manual supports a structurally complete bare desk; no extra required furniture component identified. This is not clearance or usability approval.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"140\", \"depth_cm\": \"75\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on the 140 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"unknown; do not use either no_motion or a depth-ratio shortcut for the drawer\"}"
     }
   ],
   "fulfilment": {

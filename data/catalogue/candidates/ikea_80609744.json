@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+    "observed_at": "2026-11-28T21:40:52.712444+00:00",
+    "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel.\", \"canonical_front\": \"Drawer face and knee opening on the 110 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
@@ -75,6 +82,24 @@
       "observed_at": "2026-11-28T17:41:07.374279Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Den Schreibtisch nicht in Nähe eines Rollos, einer Treppe oder eines anderen Objekts stellen, das für dein Kind eine Gefahr darstellen könnte. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Gebrauch durch Kinder getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gem. EN 16122 und EN 1730. Empfohlen ab 7 Jahren. ACHTUNG: Muss von Erwachsenen montiert werden. Vorsicht beim Auspacken. Enthält Kleinteile, die im unmontierten Zustand eine Gefahr für Kinder darstellen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:52.712444+00:00",
+      "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28",
+      "excerpt": "Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-weiss__AA-2622959-3-2.pdf",
+      "observed_at": "2026-11-28T21:40:56.186690+00:00",
+      "locator": "English/German pp. 4-5",
+      "excerpt": "Manufacturer safety notes: recommended from age 7; do not place near blind, stairs or other child hazard; maximum 50 kg evenly distributed and 15 kg concentrated; retighten screws after about two weeks. No independent compliance claim is made by this review."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:52.712444+00:00",
+      "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed side frames, top and cable shelf with one drawer on telescopic ball-bearing runners.\", \"configuration\": \"Bare desk including supplied drawer; separately sold upper add-on and rolling storage excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk assembly is structurally complete. Optional add-ons alter the configuration and are not silently included.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"110\", \"depth_cm\": \"53\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on the 110 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"unknown; telescopic construction does not justify generic T <= D\"}"
     }
   ],
   "fulfilment": {

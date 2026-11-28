@@ -53,7 +53,7 @@
   "access_evidence": null,
   "complete_for_use": null,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
@@ -84,6 +84,18 @@
       "observed_at": "2026-11-28T17:40:54.693682Z",
       "locator": "Technical table: Anzahl der Pakete",
       "excerpt": "\"1\""
+    },
+    {
+      "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+      "observed_at": "2026-11-28T21:43:42.601371+00:00",
+      "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+      "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+    },
+    {
+      "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+      "observed_at": "2026-11-28T21:43:42.601371+00:00",
+      "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.\", \"configuration\": \"Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization required\", \"source_width_cm\": \"40\", \"source_depth_cm\": \"100\", \"source_height_cm\": \"75\", \"proposed_width_cm\": \"100\", \"proposed_depth_cm\": \"40\", \"proposed_height_cm\": \"75\", \"front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer upper bound supported; actual wall installation and assumed use allowance still block use\"}"
     }
   ],
   "fulfilment": null,

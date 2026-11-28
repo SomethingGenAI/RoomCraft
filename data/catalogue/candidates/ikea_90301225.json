@@ -58,11 +58,18 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
-  "complete_for_use": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-weiss__AA-1357641-10-2.pdf",
+    "observed_at": "2026-11-28T21:42:52.368339+00:00",
+    "locator": "Official manual AA-1357641-10-2; completed review of all 28 pages; parts pp. [6, 7], anchoring pp. [19], configuration pp. [17, 18, 20, 21, 22, 23, 24, 25, 26]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone shelf body and shelves, with two supplied drawers.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-weiss-90301225/",
@@ -75,6 +82,12 @@
       "observed_at": "2026-11-28T17:42:05.335913Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-weiss__AA-1357641-10-2.pdf",
+      "observed_at": "2026-11-28T21:42:52.368339+00:00",
+      "locator": "Official manual AA-1357641-10-2; completed review of all 28 pages; parts pp. [6, 7], anchoring pp. [19], configuration pp. [17, 18, 20, 21, 22, 23, 24, 25, 26]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone shelf body and shelves, with two supplied drawers.\", \"mechanism\": \"straight_forward_drawers_on_roller_runners\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.\", \"hardware_method\": \"Two top L-brackets anchor to the rear wall. Upper open shelves and two lower drawers are part of the supplied configuration; the drawer boxes travel forwards on paired roller runners.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
     }
   ],
   "fulfilment": {
