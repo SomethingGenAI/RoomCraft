@@ -16,6 +16,7 @@ roomcraft_schema/   Pydantic models (edit these)
   solving.py        bounded solve/recovery outcomes and feedback
   catalogue.py      source evidence, review assertions, policies and eligibility results
   commerce.py       trusted delivery rules and per-selection order summaries
+  installation.py   quantified wall-restraint requirements and product-specific user confirmations
   embeddings.py     exact vector provenance and ranking results (no fit acceptance)
   alternatives.py   bounded search results with independently verified delivered savings
 json/               generated JSON Schema (room, plan, bundle)
@@ -67,6 +68,15 @@ catalogue products require their trusted delivery context; a missing quote canno
 shipping. Order summaries are part of verification identity. Legacy per-item plan hashes remain
 stable when no order fields are used. See [catalogue intake](../data/catalogue/README.md) for
 source preservation, exact normalization, unapproved candidates and current integration limits.
+
+Floor-standing restraint requirements travel as `ProductSnapshot.wall_anchoring` or
+`OwnedItem.wall_anchoring`. `Room.wall_anchor_permissions` identifies explicit confirmed wall
+spans for one product/owned item at a time; this is trusted user intake, not an agent preference.
+Source quantities, confirmations and any edits participate in verification identity. Old
+catalogue/plan hashes remain readable when new optional fields are absent; checker version
+`independent-0.4.0` requires current backend verification. See
+[installation semantics and limits](../solver/README.md#wall-anchoring-and-installation).
+Boundary owners for review: Nam/Luis (A), Ishani (B); reviews and B intake integration are pending.
 
 ## Commands
 

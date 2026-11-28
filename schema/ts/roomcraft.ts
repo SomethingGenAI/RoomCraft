@@ -53,6 +53,7 @@ export interface InputIssue {
     | "PIN_CHANGED"
     | "ROTATION_NOT_ALLOWED"
     | "MISSING_ACCESS_SIDE"
+    | "MISSING_ANCHOR_PERMISSION"
     | "INVALID_ENTRANCE"
     | "GRID_LIMIT"
     | "DELIVERY_MISMATCH";
@@ -75,6 +76,8 @@ export interface Violation {
     | "CLEARANCE_BLOCKED"
     | "WINDOW_BLOCKED"
     | "CEILING_TOO_LOW"
+    | "ANCHOR_WALL_UNAVAILABLE"
+    | "INSTALLATION_CLEARANCE_BLOCKED"
     | "NO_WALKWAY"
     | "OVER_BUDGET"
     | "MISSING_MUST_HAVE"
@@ -278,6 +281,7 @@ export interface ProductSnapshot {
    * Length in whole centimetres, > 0.
    */
   height_cm: number;
+  wall_anchoring?: WallAnchoring | null;
   /**
    * Free space needed in front, e.g. for doors or drawers. 0 if none.
    */
@@ -292,6 +296,31 @@ export interface ProductSnapshot {
    */
   delivery_fee_cents: number;
   price_checked_at: string;
+}
+/**
+ * Floor-standing furniture with one wall restraint side. No numeric defaults.
+ *
+ * The entire side and the gap to the wall are reserved, conservatively. Overhead is
+ * additional vertical space above the assembled height across that envelope; it does
+ * not establish an assembly/tilting path or certify fixings and wall strength.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "WallAnchoring".
+ */
+export interface WallAnchoring {
+  side: "front" | "left" | "back" | "right";
+  /**
+   * Length in whole centimetres.
+   */
+  min_gap_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  max_gap_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  clearance_above_cm: number;
 }
 /**
  * Reference to an owned item in the room. Its size and position come from the room.
@@ -692,6 +721,7 @@ export interface CatalogueProduct {
   complete_for_use?: boolean | null;
   required_component_ids?: string[];
   installation?: ("freestanding" | "wall_anchored" | "wall_mounted" | "other") | null;
+  wall_anchoring?: WallAnchoringEvidence | null;
   /**
    * Source notes for component and installation review; not approval.
    *
@@ -751,6 +781,19 @@ export interface ClearanceEvidence {
      */
     [k: string]: number;
   };
+  evidence: Evidence;
+}
+/**
+ * Sourced quantitative restraint requirements; no inferred mounting defaults.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "WallAnchoringEvidence".
+ */
+export interface WallAnchoringEvidence {
+  side: "front" | "left" | "back" | "right";
+  min_gap: SourceLength;
+  max_gap: SourceLength;
+  clearance_above: SourceLength;
   evidence: Evidence;
 }
 /**
@@ -1004,6 +1047,7 @@ export interface OwnedItem {
    * Length in whole centimetres, > 0.
    */
   height_cm: number;
+  wall_anchoring?: WallAnchoring | null;
   /**
    * Free space needed in front, e.g. for wardrobe doors or drawers.
    */
@@ -1169,6 +1213,7 @@ export interface Room {
    */
   keep_free_zones?: KeepFreeZone[];
   owned_items?: OwnedItem[];
+  wall_anchor_permissions?: WallAnchorPermission[];
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -1217,6 +1262,35 @@ export interface SlopedZone {
    * Distance from the wall at which the ceiling reaches ceiling_height_cm.
    */
   full_height_at_cm: number;
+}
+/**
+ * User-confirmed wall span for one exact product or owned item.
+ *
+ * Supplied through trusted room intake, never inferred by an agent. Suitability and
+ * permission must be checked for this furniture and its required fixings; geometry
+ * cannot check wall construction, hidden services or structural/installation safety.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "WallAnchorPermission".
+ */
+export interface WallAnchorPermission {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  wall: number;
+  /**
+   * Length in whole centimetres.
+   */
+  offset_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  width_cm: number;
+  product_id?: string | null;
+  owned_item_id?: string | null;
+  permission_confirmed: boolean;
+  suitability_confirmed: boolean;
 }
 /**
  * Runtime settings supplied by code, never by an agent proposal.

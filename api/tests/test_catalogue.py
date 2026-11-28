@@ -17,11 +17,75 @@ from roomcraft_api.catalogue import centimetres, validate_catalogue
 from roomcraft_schema.catalogue import (
     CatalogueFile,
     SourceLength,
+    WallAnchoringEvidence,
 )
 
 
 def _result(catalogue: CatalogueFile):
     return validate_catalogue(catalogue, postal_code="80331", as_of=NOW).assessments[0]
+
+
+def _anchor_evidence(catalogue: CatalogueFile) -> WallAnchoringEvidence:
+    return WallAnchoringEvidence(
+        side="back",
+        min_gap=source_length("5.1"),
+        max_gap=source_length("10.9"),
+        clearance_above=source_length("20.1"),
+        evidence=catalogue.products[0].identity_evidence.model_copy(deep=True),
+    )
+
+
+def test_anchor_evidence_rounds_inward_and_requires_review(catalogue: CatalogueFile) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    assert not _result(catalogue).eligible
+    approve_record(product)
+    result = _result(catalogue)
+    assert result.eligible, result.issues
+    assert result.snapshot.wall_anchoring.model_dump() == dict(
+        side="back",
+        min_gap_cm=6,
+        max_gap_cm=10,
+        clearance_above_cm=21,
+    )
+    product.wall_anchoring.clearance_above.value = "25"
+    assert any(i.code == "REVIEW_OUTDATED" for i in _result(catalogue).issues)
+
+
+@pytest.mark.parametrize("minimum,maximum", [("5.1", "5.9"), ("10", "5")])
+def test_anchor_without_representable_gap_is_ineligible(
+    catalogue: CatalogueFile,
+    minimum: str,
+    maximum: str,
+) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    product.wall_anchoring.min_gap.value = minimum
+    product.wall_anchoring.max_gap.value = maximum
+    approve_record(product)
+    result = _result(catalogue)
+    assert not result.eligible and result.snapshot is None
+    assert any(i.field == "installation" and i.code == "UNSUPPORTED" for i in result.issues)
+
+
+def test_anchor_facts_cannot_be_ignored_as_freestanding(catalogue: CatalogueFile) -> None:
+    product = catalogue.products[0]
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    approve_record(product)
+    assert any(
+        i.field == "installation" and i.code == "INVALID_VALUE" for i in _result(catalogue).issues
+    )
+
+
+def test_anchor_source_cannot_postdate_approval(catalogue: CatalogueFile) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    product.wall_anchoring.evidence.observed_at = NOW
+    approve_record(product)
+    assert any(i.code == "REVIEW_OUTDATED" for i in _result(catalogue).issues)
 
 
 def test_exact_normalization_and_eligible_snapshot(catalogue: CatalogueFile) -> None:

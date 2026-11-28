@@ -22,12 +22,13 @@ dimension or image observations. A keyword audit flagged mounting-related langua
 JYSK notes currently cover selected technical rows; exact assembly/safety documents still need review.
 
 Code now requires sourced component/installation evidence and a content-bound installation
-review. Unknown, anchored, wall-mounted and other unsupported installation types cannot release
-solver snapshots. This closes a missing eligibility check; it does **not** fulfil the mounting
-feature or remove those products from the approved scope. Future support must carry exact wall
-and installation-clearance constraints into both independently implemented geometry paths and
-handle user confirmation of wall suitability. No default drilling permission or overhead allowance
-has been invented. A fresh source observation resets installation/completeness conclusions.
+review. Floor-standing wall anchoring now has separately implemented solver/checker support for
+sourced attachment side, gap limits and overhead plus user-confirmed wall spans. Unknown,
+elevated wall-mounted and other unsupported installation types cannot release snapshots.
+The real candidates still lack reviewed numeric requirements; geometry support does not
+approve them or establish structural safety. No default drilling permission or overhead
+allowance has been invented. A fresh observation resets installation/anchoring/completeness
+conclusions. See [the implemented contract](../../solver/README.md#wall-anchoring-and-installation).
 
 ## Delivery observations
 

@@ -128,3 +128,10 @@ Not yet covered: a real catalogue/agent/browser flow; original-source placement 
 L-shaped and more adversarial benchmark variants (existing solver unit tests cover geometry
 boundaries); formal freeze; LLM-only baseline; independent CLIP; blind ratings, physical checks
 and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.
+
+The wall-anchoring/checker-0.4.0 regression run on 28 Nov,
+`artifacts/evaluation/dev-20261128T184809310593Z`, again released 58/60 plans, with 58/58
+independent passes and the same two search-limited requests. Its median engine time was
+0.039 s and p95 0.339 s; these are local observations, not a controlled speed comparison.
+The existing benchmark products do not require anchors: new anchoring boundaries are covered
+by synthetic unit/integration tests, not claimed as real installation evaluation.

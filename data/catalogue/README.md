@@ -40,11 +40,25 @@ data and failed requests remain visible in the manifest. This is not recurring-s
 ## Installation, component and delivery review
 
 [Source review notes](review-notes.md) retain the confirmed examples and remaining work.
-BILLY requires secure anchoring and overhead installation space; the checker currently verifies
-assembled placement, not mounting feasibility. NEIDEN excludes its slatted base and mattress;
+BILLY requires secure anchoring and overhead installation space. Quantified floor-standing
+anchoring is now supported, but BILLY's actual permitted gaps and numeric overhead allowance
+remain unsourced, so this candidate remains ineligible. NEIDEN excludes its slatted base and mattress;
 a frame's height/price cannot stand in for a complete bed. These facts are preserved as source
 text, not inferred by a model or converted into fabricated measurements. The installation gate
-is temporary conservative enforcement, not a decision to remove wardrobes/shelves from scope.
+does not remove wardrobes/shelves from scope. No real installation record has been approved.
+
+Floor-standing anchored products require `WallAnchoringEvidence`: attachment side, minimum
+and maximum wall gaps, additional overhead space and source evidence for these quantities.
+Every numeric field is required, including an evidenced zero. Minimum gap/overhead round up
+to centimetres; maximum gap rounds down. An interval with no representable whole-centimetre
+gap is ineligible. Contradictory freestanding/anchoring facts also block eligibility. Facts
+participate in review/snapshot hashes and refresh clears them pending a new review.
+
+The trusted snapshot carries these requirements to both geometry implementations. Separately,
+the room intake must collect user-confirmed suitable/permitted wall spans for the exact product
+or owned item. See [solver semantics](../../solver/README.md#wall-anchoring-and-installation).
+These checks do not certify wall strength/fixings or an assembly/tilting path. Elevated
+wall-mounted furniture remains unsupported by the floor-footprint model.
 
 The extractor retains IKEA's specific good-to-know/safety sections and selected JYSK technical
 rows, excluding navigation and reviews. Notes do not replace reading assembly instructions and
@@ -67,8 +81,9 @@ Catalogue validation:
 - Requires assembled dimensions, exact variant identity, image/link, agreed style tags,
   dated price/availability, complete product cost/components, operational clearance and
   required access sides. Component/installation source notes and an explicit installation
-  review are mandatory. Only reviewed freestanding products can currently pass; anchored,
-  wall-mounted or other installation needs remain unsupported. Absence of a source warning
+  review are mandatory. Reviewed freestanding products and floor-standing products with
+  complete sourced anchoring requirements can pass; elevated wall-mounted and other
+  installation types remain unsupported. Absence of a source warning
   never establishes freestanding use. Packaging sizes, unknown fields and unsupported operating
   envelopes are ineligible. Non-front operational clearance is currently unsupported; the other three
   sides must be explicitly established as zero.

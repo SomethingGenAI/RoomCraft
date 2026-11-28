@@ -15,6 +15,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from .commerce import DeliverySummary
 from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
+from .installation import WallAnchoring
 from .room import Room
 
 # --- Selection -----------------------------------------------------------------
@@ -26,6 +27,7 @@ class ProductSnapshot(StrictModel):
     w_cm: PositiveCm
     d_cm: PositiveCm
     height_cm: PositiveCm
+    wall_anchoring: WallAnchoring | None = None
     front_clearance_cm: Cm = Field(
         description="Free space needed in front, e.g. for doors or drawers. 0 if none."
     )
@@ -120,6 +122,8 @@ ViolationCode = Literal[
     "CLEARANCE_BLOCKED",
     "WINDOW_BLOCKED",
     "CEILING_TOO_LOW",
+    "ANCHOR_WALL_UNAVAILABLE",
+    "INSTALLATION_CLEARANCE_BLOCKED",
     "NO_WALKWAY",
     "OVER_BUDGET",
     "MISSING_MUST_HAVE",
@@ -351,8 +355,16 @@ def compute_input_hash(plan: Plan, room: Room) -> str:
     }
     if plan.delivery is not None:
         data["plan"]["delivery"] = plan.delivery.model_dump(mode="json")
+    # Optional installation additions do not invalidate historical plans when absent.
+    if not data["room"]["wall_anchor_permissions"]:
+        del data["room"]["wall_anchor_permissions"]
+    for owned in data["room"]["owned_items"]:
+        if owned["wall_anchoring"] is None:
+            del owned["wall_anchoring"]
     # Preserve v1 legacy identities; an explicit order mode is a new, hashed constraint.
     for item in data["plan"]["items"]:
+        if item["source"] == "catalogue" and item["snapshot"]["wall_anchoring"] is None:
+            del item["snapshot"]["wall_anchoring"]
         if item["source"] == "catalogue" and item["snapshot"]["delivery_mode"] == "per_item":
             del item["snapshot"]["delivery_mode"]
     canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)

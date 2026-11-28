@@ -105,6 +105,16 @@ class ClearanceEvidence(StrictModel):
     evidence: Evidence
 
 
+class WallAnchoringEvidence(StrictModel):
+    """Sourced quantitative restraint requirements; no inferred mounting defaults."""
+
+    side: AccessSide
+    min_gap: SourceLength
+    max_gap: SourceLength
+    clearance_above: SourceLength
+    evidence: Evidence
+
+
 class ClearanceHeuristic(StrictModel):
     id: Id
     method: Literal["equal_leaves", "depth_ratio"]
@@ -162,6 +172,7 @@ class CatalogueProduct(StrictModel):
     complete_for_use: StrictBool | None = None
     required_component_ids: list[Id] = Field(default_factory=list)
     installation: Literal["freestanding", "wall_anchored", "wall_mounted", "other"] | None = None
+    wall_anchoring: WallAnchoringEvidence | None = None
     use_evidence: list[Evidence] = Field(
         default_factory=list,
         max_length=32,

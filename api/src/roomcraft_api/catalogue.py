@@ -29,6 +29,7 @@ from roomcraft_schema.commerce import (
     DeliveryProductTerms,
     DeliveryRule,
 )
+from roomcraft_schema.installation import WallAnchoring
 from roomcraft_schema.plan import ProductSnapshot
 
 
@@ -74,6 +75,8 @@ def _omit_unspecified_additions(product: dict[str, object]) -> None:
         product.pop("use_evidence", None)
     if product.get("fulfilment") is None:
         product.pop("fulfilment", None)
+    if product.get("wall_anchoring") is None:
+        product.pop("wall_anchoring", None)
 
 
 def _omit_unspecified_tariff_fields(tariff: dict[str, object]) -> None:
@@ -121,6 +124,8 @@ def validate_catalogue(
             if s is not None
         ]
         sources.extend(product.use_evidence)
+        if product.wall_anchoring is not None:
+            sources.append(product.wall_anchoring.evidence)
         if product.fulfilment is not None:
             fulfilment = product.fulfilment
             sources.extend(
@@ -173,14 +178,15 @@ def validate_catalogue(
             )
         if product.installation is None:
             issues.append(_issue("installation", "MISSING", "Installation review is required."))
-        elif product.installation != "freestanding":
+        elif product.installation not in ("freestanding", "wall_anchored"):
             issues.append(
                 _issue(
                     "installation",
                     "UNSUPPORTED",
-                    "Mounting, anchoring and other installation requirements are not yet verified.",
+                    "Elevated wall mounting and other installation types are unsupported.",
                 )
             )
+        anchoring = _derive_anchoring(product, issues)
         dimensions = None
         if product.dimensions is not None:
             dims = product.dimensions
@@ -267,6 +273,7 @@ def validate_catalogue(
                 w_cm=dimensions[0],
                 d_cm=dimensions[1],
                 height_cm=dimensions[2],
+                wall_anchoring=anchoring,
                 front_clearance_cm=clearance.front_cm,
                 price_cents=price_cents,
                 delivery_fee_cents=0,
@@ -292,6 +299,40 @@ def validate_catalogue(
         validated_at=as_of,
         assessments=assessments,
         delivery=delivery,
+    )
+
+
+def _derive_anchoring(
+    product: CatalogueProduct, issues: list[EligibilityIssue]
+) -> WallAnchoring | None:
+    data = product.wall_anchoring
+    if product.installation != "wall_anchored":
+        if data is not None:
+            issues.append(
+                _issue(
+                    "installation", "INVALID_VALUE", "Anchoring facts conflict with classification."
+                )
+            )
+        return None
+    if data is None:
+        issues.append(
+            _issue("installation", "MISSING", "Sourced wall gaps and overhead are required.")
+        )
+        return None
+    minimum = _ceil(centimetres(data.min_gap))
+    maximum = centimetres(data.max_gap).__floor__()
+    if minimum > maximum:
+        issues.append(
+            _issue(
+                "installation", "UNSUPPORTED", "No whole-centimetre gap satisfies source bounds."
+            )
+        )
+        return None
+    return WallAnchoring(
+        side=data.side,
+        min_gap_cm=minimum,
+        max_gap_cm=maximum,
+        clearance_above_cm=_ceil(centimetres(data.clearance_above)),
     )
 
 

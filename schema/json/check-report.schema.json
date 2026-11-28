@@ -18,6 +18,7 @@
             "PIN_CHANGED",
             "ROTATION_NOT_ALLOWED",
             "MISSING_ACCESS_SIDE",
+            "MISSING_ANCHOR_PERMISSION",
             "INVALID_ENTRANCE",
             "GRID_LIMIT",
             "DELIVERY_MISMATCH"
@@ -62,6 +63,8 @@
             "CLEARANCE_BLOCKED",
             "WINDOW_BLOCKED",
             "CEILING_TOO_LOW",
+            "ANCHOR_WALL_UNAVAILABLE",
+            "INSTALLATION_CLEARANCE_BLOCKED",
             "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",

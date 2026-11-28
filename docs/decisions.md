@@ -46,6 +46,40 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Floor-standing wall anchoring and installation envelope (ROO-18/19, schema)
+
+**28 Nov 2026, implemented under Nam's complete-Subgroup-A goal; boundary review pending
+Nam/Luis (A) and Ishani (B).** Anchoring is a hard catalogue/user requirement, separate from
+the agent's soft wall preference. Explicit sourced minimum/maximum wall gaps, local attachment
+side and additional overhead travel to both CP-SAT and the independent checker. No numeric
+allowance is inferred from an unquantified warning. Minimums round up, maximums down; an
+unrepresentable interval cannot enter solver input. Refresh clears anchoring conclusions.
+
+The room's confirmed permitted/suitable wall spans bind to an exact product or owned item.
+Missing confirmation is invalid input, not geometric infeasibility. Code requires the whole
+attachment side to fit on one span, facing the wall within its permitted gap, without any
+opening projection. It reserves the entire footprint-to-wall rectangle against other furniture,
+obstacles, operating clearances, keep-free zones and walkway movement. Roof/ceiling checks use
+assembled height plus additional overhead across this rectangle, including opposing slopes.
+This intentionally conservative envelope avoids claiming knowledge of unsourced anchor points
+or letting a path pass through the attachment gap. Four facings and concave walls are supported.
+
+This verifies stated geometry; it does not certify wall/fastener strength, hidden services,
+drilling permission or an assembly/tilting sequence. Suitability and permission remain explicit
+user confirmations, which B must collect and invalidate when relevant intake changes. Elevated
+wall-mounted objects/multiple attachment sides remain unsupported. Real BILLY gaps and numeric
+overhead remain unknown; all real products stay unapproved. Required hardware/components still
+need complete cost evidence. This is not a scope decision to omit shelves/wardrobes.
+
+Absent optional fields preserve historical hashes. Actual requirement/permission edits change
+verification identity; checker `independent-0.4.0` requires a fresh backend check. No agent tool
+was added, and the independent implementation imports no solver preprocessing/predicates.
+Evidence: 626 Python tests, including 17 actual PostgreSQL cases; generated schema/TypeScript
+and web checks passed. The 60-case development benchmark again released 58 plans, all passing
+the independent check, with the same two search limits. Run:
+`artifacts/evaluation/dev-20261128T184809310593Z`. No held-out, physical or application-browser
+acceptance is claimed. See [contract and limits](../solver/README.md#wall-anchoring-and-installation).
+
 
 ### Source packaging intake and count reconciliation (ROO-18/35)
 
@@ -105,6 +139,10 @@ approval and checkout/split-delivery conditions remain required before a buyable
 
 
 ### Component/installation evidence and two-retailer refresh (ROO-18/35, schema boundary)
+
+This records the earlier evidence-gate stage. The subsequent conditional-delivery and
+[wall-anchoring implementation](#floor-standing-wall-anchoring-and-installation-envelope-roo-1819-schema)
+extend the software coverage below; real source completion and approval remain pending.
 
 **28 Nov 2026, implementation under Nam's full-A goal; review pending Nam/Luis (A) and
 Ishani (B).** Exact source inspection found manufacturer-required anchoring/overhead space

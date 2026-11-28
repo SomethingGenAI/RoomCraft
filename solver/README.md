@@ -135,10 +135,45 @@ travel is not zero. A category assumption needs provenance and validation before
 solver eligibility. The current product schema supplies front clearance only; metadata
 requiring unsupported side/back operational clearance must not be treated as covered.
 
+## Wall anchoring and installation
+
+Floor-standing anchored furniture has a hard `wall_anchoring` requirement. It is distinct
+from the agent's soft `against_wall` preference. Catalogue data supplies the local attachment
+side, inclusive minimum/maximum gap and additional overhead space. Owned furniture can carry
+the same measured requirements. There are no implicit gap/headroom defaults.
+
+The room carries `wall_anchor_permissions`: user-confirmed permitted and suitable spans for
+one exact product or owned item. Both confirmations are required. A missing confirmation is
+`MISSING_ANCHOR_PERMISSION` / `invalid_input`, not proof that the furniture cannot fit. These
+fields belong to trusted room intake; no agent tool gains permission to invent them. B must
+collect confirmation for the relevant furniture/fixings and clear it if that input changes.
+
+Both CP-SAT and the independent checker require the attachment side to face the correct wall,
+its entire projected side to fit within one confirmed span, and its gap to satisfy both limits.
+Any overlapping window or door projection blocks anchoring, even below a sill or beside an
+outward-swinging door. This full-side rule is conservative: isolated attachment points above
+openings are not represented. Four facings and concave/internal walls are supported.
+
+The full rectangle from that side to the wall is reserved together with the footprint. It
+must stay inside the room and cannot overlap furniture, obstacles, operating clearances or
+keep-free zones; walkway search cannot pass through it. Across this full envelope, ceiling
+height must cover assembled height plus the specified overhead. Every intersecting roof slope
+applies, using the lowest height across the envelope rather than its centre.
+`ANCHOR_WALL_UNAVAILABLE` and `INSTALLATION_CLEARANCE_BLOCKED` identify measured failures.
+Dragging uses the same mandatory checker and cannot reuse acceptance after confirmations,
+requirements or positions change. `independent-0.4.0` invalidates older backend reports.
+
+Geometry does not certify structural wall capacity, anchors/fasteners, hidden services,
+drilling permission, or the moving/tilting sequence for assembly. Suitability is a user
+confirmation, not a result the solver claims to measure. Elevated wall-mounted objects and
+multiple attachment sides are not modelled. No numeric requirement or real product approval
+was inferred from a vague retailer warning. A+B boundary review (Nam/Luis and Ishani), real
+source completion, physical checks and the real intake/drag UI integration remain pending.
+
 ## Independent evidence
 
 The checker imports schema types but no OR-Tools, solver predicates or solver preprocessing.
-`checker_walkway.py` belongs to the checker; solver code must not reuse its geometric
+`checker_walkway.py` and `checker_installation.py` belong to the checker; solver code must not reuse their geometric
 helpers when building constraints. Structural schema validation may invoke schema helpers,
 but the checker independently recalculates containment and every geometric test.
 

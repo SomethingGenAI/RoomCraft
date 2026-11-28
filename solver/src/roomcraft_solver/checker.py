@@ -30,7 +30,7 @@ from roomcraft_schema import (
 
 # Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
 Rect = tuple[float, float, float, float]
-CHECKER_VERSION = "independent-0.3.0"
+CHECKER_VERSION = "independent-0.4.0"
 
 
 @dataclass(frozen=True)
@@ -40,6 +40,9 @@ class _Item:
     height: int
     clearance: int
     rotation: int
+    occupied: Rect
+    anchored: bool
+    installation_height: int
 
 
 def context_hash(context: VerificationContext) -> str:
@@ -115,13 +118,39 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
         if placement.rotation in (90, 270):
             width, depth = depth, width
         x, y = placement.x_cm, placement.y_cm
+        rect = (x, y, x + width, y + depth)
+        occupied = rect
+        height = data.height_cm
+        if data.wall_anchoring is not None:
+            from .checker_installation import anchoring_envelope
+
+            permissions = [
+                p
+                for p in room.wall_anchor_permissions
+                if (
+                    p.product_id == selection.product_id
+                    if isinstance(selection, CatalogueItem)
+                    else p.owned_item_id == selection.owned_item_id
+                )
+            ]
+            envelope = anchoring_envelope(
+                room, rect, placement.rotation, data.wall_anchoring, permissions
+            )
+            if envelope is None:
+                violations.append(Violation(code="ANCHOR_WALL_UNAVAILABLE", items=[selection.id]))
+            else:
+                occupied = envelope
+            height += data.wall_anchoring.clearance_above_cm
         items.append(
             _Item(
                 selection.id,
-                (x, y, x + width, y + depth),
+                rect,
                 data.height_cm,
                 data.front_clearance_cm,
                 placement.rotation,
+                occupied,
+                data.wall_anchoring is not None,
+                height,
             )
         )
 
@@ -206,6 +235,25 @@ def _check_trusted_inputs(room: Room, plan: Plan, context: VerificationContext) 
                     )
                 )
     for item in plan.items:
+        facts = (
+            context.products.get(item.product_id)
+            if isinstance(item, CatalogueItem)
+            else owned.get(item.owned_item_id)
+        )
+        if facts is not None and facts.wall_anchoring is not None:
+            if not any(
+                p.product_id == item.product_id
+                if isinstance(item, CatalogueItem)
+                else p.owned_item_id == item.owned_item_id
+                for p in room.wall_anchor_permissions
+            ):
+                issues.append(
+                    InputIssue(
+                        code="MISSING_ANCHOR_PERMISSION",
+                        item=item.id,
+                        detail="Wall suitability/permission for this furniture is unconfirmed.",
+                    )
+                )
         if isinstance(item, CatalogueItem):
             trusted = context.products.get(item.product_id)
             if trusted is None:
@@ -324,35 +372,35 @@ def _check_geometry(
             )
         )
     for item in items:
-        if not _inside(room, item.rect):
+        if not _inside(room, item.occupied):
             violations.append(Violation(code="OUT_OF_ROOM", items=[item.id]))
-        if item.height > room.ceiling_height_cm:
+        if item.installation_height > room.ceiling_height_cm:
             violations.append(
                 Violation(
-                    code="CEILING_TOO_LOW",
+                    code=("INSTALLATION_CLEARANCE_BLOCKED" if item.anchored else "CEILING_TOO_LOW"),
                     items=[item.id],
-                    amount_cm=item.height - room.ceiling_height_cm,
+                    amount_cm=item.installation_height - room.ceiling_height_cm,
                 )
             )
         for key, rect in obstacles:
-            if _overlap(item.rect, rect):
+            if _overlap(item.occupied, rect):
                 violations.append(
                     Violation(
                         code="OBSTACLE_OVERLAP",
                         items=[item.id],
                         target=key,
-                        amount_cm=_penetration(item.rect, rect),
+                        amount_cm=_penetration(item.occupied, rect),
                     )
                 )
         for zone in room.keep_free_zones:
             rect = (zone.x_cm, zone.y_cm, zone.x_cm + zone.w_cm, zone.y_cm + zone.d_cm)
-            if _overlap(item.rect, rect):
+            if _overlap(item.occupied, rect):
                 violations.append(
                     Violation(
                         code="KEEP_FREE_BLOCKED",
                         items=[item.id],
                         target=zone.id,
-                        amount_cm=_penetration(item.rect, rect),
+                        amount_cm=_penetration(item.occupied, rect),
                     )
                 )
         for opening in room.openings:
@@ -366,37 +414,39 @@ def _check_geometry(
                     continue
                 depth, code = context.policy.window_clearance_cm, "WINDOW_BLOCKED"
             rect = _wall_strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth)
-            if _overlap(item.rect, rect):
+            if _overlap(item.occupied, rect):
                 violations.append(
                     Violation(
                         code=code,
                         items=[item.id],
                         target=opening.id,
-                        amount_cm=_penetration(item.rect, rect),
+                        amount_cm=_penetration(item.occupied, rect),
                     )
                 )
         for slope in room.sloped_zones:
             a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
             length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
             band = _wall_strip(room, slope.wall, 0, length, slope.full_height_at_cm)
-            if not _overlap(item.rect, band):
+            if not _overlap(item.occupied, band):
                 continue
             x, y, ex, ey = _wall_basis(room, slope.wall)
             distance = max(
                 0,
                 min(
                     -(px - x) * ey + (py - y) * ex
-                    for px in (item.rect[0], item.rect[2])
-                    for py in (item.rect[1], item.rect[3])
+                    for px in (item.occupied[0], item.occupied[2])
+                    for py in (item.occupied[1], item.occupied[3])
                 ),
             )
-            deficit = (item.height - slope.low_height_cm) * slope.full_height_at_cm - (
+            deficit = (item.installation_height - slope.low_height_cm) * slope.full_height_at_cm - (
                 room.ceiling_height_cm - slope.low_height_cm
             ) * distance
             if deficit > 0:
                 violations.append(
                     Violation(
-                        code="CEILING_TOO_LOW",
+                        code=(
+                            "INSTALLATION_CLEARANCE_BLOCKED" if item.anchored else "CEILING_TOO_LOW"
+                        ),
                         items=[item.id],
                         target=slope.id,
                         amount_cm=math.ceil(deficit / slope.full_height_at_cm),
@@ -406,8 +456,10 @@ def _check_geometry(
             reserved = _front_clearance(item)
             if not _inside(room, reserved):
                 violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
+            if _overlap(reserved, item.occupied):
+                violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
             blockers = obstacles + [
-                (other.id, other.rect) for other in items if other.id != item.id
+                (other.id, other.occupied) for other in items if other.id != item.id
             ]
             for key, rect in blockers:
                 if _overlap(reserved, rect):
@@ -420,9 +472,11 @@ def _check_geometry(
                         )
                     )
     for a, b in combinations(items, 2):
-        if _overlap(a.rect, b.rect):
+        if _overlap(a.occupied, b.occupied):
             violations.append(
                 Violation(
-                    code="ITEM_OVERLAP", items=[a.id, b.id], amount_cm=_penetration(a.rect, b.rect)
+                    code="ITEM_OVERLAP",
+                    items=[a.id, b.id],
+                    amount_cm=_penetration(a.occupied, b.occupied),
                 )
             )

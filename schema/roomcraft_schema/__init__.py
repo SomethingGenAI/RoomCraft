@@ -6,6 +6,7 @@ from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
 from .commerce import DeliveryContext, DeliveryOrder, DeliveryRule, DeliverySummary
 from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
+from .installation import WallAnchoring, WallAnchorPermission
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -72,6 +73,8 @@ __all__ = [
     "VerificationContext",
     "Violation",
     "WindowOpening",
+    "WallAnchoring",
+    "WallAnchorPermission",
     "can_show_plan",
     "check_plan_against_room",
     "compute_input_hash",

@@ -28,7 +28,7 @@ def check_access(
     if count > context.policy.max_grid_nodes:
         return [InputIssue(code="GRID_LIMIT", detail="Walkway grid exceeds configured limit.")], []
     half = context.policy.walkway_width_cm / 2
-    blockers = [item.rect for item in items] + [
+    blockers = [item.occupied for item in items] + [
         (o.x_cm, o.y_cm, o.x_cm + o.w_cm, o.y_cm + o.d_cm) for o in room.obstacles
     ]
 

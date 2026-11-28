@@ -347,6 +347,17 @@
           ],
           "default": null
         },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoringEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "use_evidence": {
           "description": "Source notes for component and installation review; not approval.",
           "items": {
@@ -1007,6 +1018,42 @@
         "unit"
       ],
       "title": "SourceMass",
+      "type": "object"
+    },
+    "WallAnchoringEvidence": {
+      "additionalProperties": false,
+      "description": "Sourced quantitative restraint requirements; no inferred mounting defaults.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "max_gap": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "clearance_above": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "side",
+        "min_gap",
+        "max_gap",
+        "clearance_above",
+        "evidence"
+      ],
+      "title": "WallAnchoringEvidence",
       "type": "object"
     }
   },

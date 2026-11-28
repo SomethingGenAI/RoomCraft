@@ -540,6 +540,17 @@
           ],
           "default": null
         },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoringEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "use_evidence": {
           "description": "Source notes for component and installation review; not approval.",
           "items": {
@@ -1718,6 +1729,7 @@
             "PIN_CHANGED",
             "ROTATION_NOT_ALLOWED",
             "MISSING_ACCESS_SIDE",
+            "MISSING_ANCHOR_PERMISSION",
             "INVALID_ENTRANCE",
             "GRID_LIMIT",
             "DELIVERY_MISMATCH"
@@ -1933,6 +1945,17 @@
           "description": "Length in whole centimetres, > 0.",
           "exclusiveMinimum": 0,
           "type": "integer"
+        },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "front_clearance_cm": {
           "default": 0,
@@ -2352,6 +2375,17 @@
           "exclusiveMinimum": 0,
           "type": "integer"
         },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "front_clearance_cm": {
           "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
           "minimum": 0,
@@ -2693,6 +2727,12 @@
             "$ref": "#/$defs/OwnedItem"
           },
           "type": "array"
+        },
+        "wall_anchor_permissions": {
+          "items": {
+            "$ref": "#/$defs/WallAnchorPermission"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -2875,6 +2915,8 @@
               "CLEARANCE_BLOCKED",
               "WINDOW_BLOCKED",
               "CEILING_TOO_LOW",
+              "ANCHOR_WALL_UNAVAILABLE",
+              "INSTALLATION_CLEARANCE_BLOCKED",
               "NO_WALKWAY",
               "OVER_BUDGET",
               "MISSING_MUST_HAVE",
@@ -3095,6 +3137,8 @@
             "CLEARANCE_BLOCKED",
             "WINDOW_BLOCKED",
             "CEILING_TOO_LOW",
+            "ANCHOR_WALL_UNAVAILABLE",
+            "INSTALLATION_CLEARANCE_BLOCKED",
             "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
@@ -3157,6 +3201,147 @@
         "code"
       ],
       "title": "Violation",
+      "type": "object"
+    },
+    "WallAnchorPermission": {
+      "additionalProperties": false,
+      "description": "User-confirmed wall span for one exact product or owned item.\n\nSupplied through trusted room intake, never inferred by an agent. Suitability and\npermission must be checked for this furniture and its required fixings; geometry\ncannot check wall construction, hidden services or structural/installation safety.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "permission_confirmed": {
+          "type": "boolean"
+        },
+        "suitability_confirmed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "permission_confirmed",
+        "suitability_confirmed"
+      ],
+      "title": "WallAnchorPermission",
+      "type": "object"
+    },
+    "WallAnchoring": {
+      "additionalProperties": false,
+      "description": "Floor-standing furniture with one wall restraint side. No numeric defaults.\n\nThe entire side and the gap to the wall are reserved, conservatively. Overhead is\nadditional vertical space above the assembled height across that envelope; it does\nnot establish an assembly/tilting path or certify fixings and wall strength.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "clearance_above_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "side",
+        "min_gap_cm",
+        "max_gap_cm",
+        "clearance_above_cm"
+      ],
+      "title": "WallAnchoring",
+      "type": "object"
+    },
+    "WallAnchoringEvidence": {
+      "additionalProperties": false,
+      "description": "Sourced quantitative restraint requirements; no inferred mounting defaults.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "max_gap": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "clearance_above": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "side",
+        "min_gap",
+        "max_gap",
+        "clearance_above",
+        "evidence"
+      ],
+      "title": "WallAnchoringEvidence",
       "type": "object"
     },
     "WindowOpening": {

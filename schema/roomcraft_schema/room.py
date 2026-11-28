@@ -22,6 +22,7 @@ from .common import (
     StrictModel,
     footprint,
 )
+from .installation import WallAnchoring, WallAnchorPermission
 
 # --- Openings ------------------------------------------------------------------
 
@@ -110,6 +111,7 @@ class OwnedItem(StrictModel):
     w_cm: PositiveCm = Field(description="Width in the item's own frame (along its front).")
     d_cm: PositiveCm = Field(description="Depth in the item's own frame (front to back).")
     height_cm: PositiveCm
+    wall_anchoring: WallAnchoring | None = None
     front_clearance_cm: Cm = Field(
         default=0, description="Free space needed in front, e.g. for wardrobe doors or drawers."
     )
@@ -156,6 +158,7 @@ class Room(StrictModel):
         default_factory=list, description="User-drawn areas where no furniture may stand."
     )
     owned_items: list[OwnedItem] = Field(default_factory=list)
+    wall_anchor_permissions: list[WallAnchorPermission] = Field(default_factory=list)
 
     # -- geometry helpers (also used by the validators) --
 
@@ -204,9 +207,22 @@ class Room(StrictModel):
             *(z.id for z in self.sloped_zones),
             *(z.id for z in self.keep_free_zones),
             *(i.id for i in self.owned_items),
+            *(p.id for p in self.wall_anchor_permissions),
         ]
 
     # -- validators --
+
+    @model_validator(mode="after")
+    def _anchor_permissions(self) -> Room:
+        owned = {item.id for item in self.owned_items}
+        for permission in self.wall_anchor_permissions:
+            if permission.wall >= len(self.outline):
+                raise ValueError("wall permission references an unknown wall")
+            if permission.offset_cm + permission.width_cm > self.wall_length_cm(permission.wall):
+                raise ValueError("wall permission exceeds its wall span")
+            if permission.owned_item_id is not None and permission.owned_item_id not in owned:
+                raise ValueError("wall permission references an unknown owned item")
+        return self
 
     @model_validator(mode="after")
     def _check_outline(self) -> Room:

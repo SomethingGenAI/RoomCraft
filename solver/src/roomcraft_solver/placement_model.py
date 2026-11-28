@@ -7,7 +7,15 @@ from itertools import combinations
 
 from ortools.sat.python import cp_model
 
-from roomcraft_schema import CatalogueItem, DoorOpening, Plan, Room, VerificationContext
+from roomcraft_schema import (
+    CatalogueItem,
+    DoorOpening,
+    Plan,
+    Room,
+    VerificationContext,
+    WallAnchoring,
+    WallAnchorPermission,
+)
 
 Expr = cp_model.LinearExpr | int
 Box = tuple[Expr, Expr, Expr, Expr]
@@ -20,6 +28,7 @@ class ItemVariables:
     rotation: cp_model.IntVar
     box: Box
     clearance: Box | None
+    occupied: Box
 
 
 class PlacementModel:
@@ -61,16 +70,31 @@ class PlacementModel:
                 context.policy.allowed_rotations,
             )
             self.items[item.id] = variables
-            self._contain(variables.box, outside)
+            height = data.height_cm
+            if data.wall_anchoring is not None:
+                permissions = [
+                    p
+                    for p in room.wall_anchor_permissions
+                    if (
+                        p.product_id == item.product_id
+                        if isinstance(item, CatalogueItem)
+                        else p.owned_item_id == item.owned_item_id
+                    )
+                ]
+                variables.occupied = self._anchor(room, variables, data.wall_anchoring, permissions)
+                height += data.wall_anchoring.clearance_above_cm
+            self._contain(variables.occupied, outside)
             if variables.clearance is not None:
                 self._contain(variables.clearance, outside)
+                if data.wall_anchoring is not None:
+                    self._separate(variables.clearance, variables.occupied)
                 for obstacle in obstacles:
                     self._separate(variables.clearance, obstacle)
             for obstacle in obstacles:
-                self._separate(variables.box, obstacle)
+                self._separate(variables.occupied, obstacle)
             for zone in room.keep_free_zones:
                 self._separate(
-                    variables.box,
+                    variables.occupied,
                     (zone.x_cm, zone.y_cm, zone.x_cm + zone.w_cm, zone.y_cm + zone.d_cm),
                 )
             for opening in room.openings:
@@ -83,16 +107,16 @@ class PlacementModel:
                         continue
                     depth = context.policy.window_clearance_cm
                 self._separate(
-                    variables.box,
+                    variables.occupied,
                     _strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth),
                 )
-            if data.height_cm > room.ceiling_height_cm:
+            if height > room.ceiling_height_cm:
                 self.model.add_bool_or([])
             for slope in room.sloped_zones:
-                if data.height_cm <= slope.low_height_cm:
+                if height <= slope.low_height_cm:
                     continue
                 rise = room.ceiling_height_cm - slope.low_height_cm
-                required = (data.height_cm - slope.low_height_cm) * slope.full_height_at_cm
+                required = (height - slope.low_height_cm) * slope.full_height_at_cm
                 # Whole-cm positions must be at least the exact rational threshold.
                 depth = min(
                     slope.full_height_at_cm,
@@ -101,18 +125,18 @@ class PlacementModel:
                 )
                 a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
                 length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
-                self._separate(variables.box, _strip(room, slope.wall, 0, length, depth))
+                self._separate(variables.occupied, _strip(room, slope.wall, 0, length, depth))
             if item.id in fixed:
                 pin = fixed[item.id]
                 self.model.add(variables.x == pin.x_cm)
                 self.model.add(variables.y == pin.y_cm)
                 self.model.add(variables.rotation == pin.rotation)
         for a, b in combinations(self.items.values(), 2):
-            self._separate(a.box, b.box)
+            self._separate(a.occupied, b.occupied)
             if a.clearance is not None:
-                self._separate(a.clearance, b.box)
+                self._separate(a.clearance, b.occupied)
             if b.clearance is not None:
-                self._separate(b.clearance, a.box)
+                self._separate(b.clearance, a.occupied)
         self._access_approaches(room, context, outside)
         self._preferences(room, plan)
 
@@ -173,7 +197,66 @@ class PlacementModel:
                 for v, origin, delta in zip(reserved, (x, y, x, y), offsets, strict=True):
                     m.add(v == origin + delta).only_enforce_if(active)
         m.add_exactly_one(choices)
-        return ItemVariables(x, y, rotation, (x, y, x + w, y + d), reserved)
+        box = (x, y, x + w, y + d)
+        return ItemVariables(x, y, rotation, box, reserved, box)
+
+    def _anchor(
+        self,
+        room: Room,
+        item: ItemVariables,
+        requirement: WallAnchoring,
+        permissions: list[WallAnchorPermission],
+    ) -> Box:
+        """Choose one confirmed wall span; reserve the full side-to-wall envelope."""
+        envelope = tuple(
+            self.model.new_int_var(0, bound, self._name("anchor_edge"))
+            for bound in (self.width, self.depth, self.width, self.depth)
+        )
+        x0, y0, x1, y1 = item.box
+        local = {"front": 0, "left": 90, "back": 180, "right": 270}[requirement.side]
+        choices = []
+        for permission in permissions:
+            a = room.outline[permission.wall]
+            b = room.outline[(permission.wall + 1) % len(room.outline)]
+            if b.x_cm > a.x_cm:
+                direction, gap = 180, y0 - a.y_cm
+                lo, hi = x0 - a.x_cm, x1 - a.x_cm
+                edges = (x0, a.y_cm, x1, y1)
+            elif b.y_cm > a.y_cm:
+                direction, gap = 270, a.x_cm - x1
+                lo, hi = y0 - a.y_cm, y1 - a.y_cm
+                edges = (x0, y0, a.x_cm, y1)
+            elif b.x_cm < a.x_cm:
+                direction, gap = 0, a.y_cm - y1
+                lo, hi = a.x_cm - x1, a.x_cm - x0
+                edges = (x0, y0, x1, a.y_cm)
+            else:
+                direction, gap = 90, x0 - a.x_cm
+                lo, hi = a.y_cm - y1, a.y_cm - y0
+                edges = (a.x_cm, y0, x1, y1)
+            active = self.model.new_bool_var(self._name("anchor_wall"))
+            choices.append(active)
+            for condition in (
+                item.rotation == (direction - local) % 360,
+                gap >= requirement.min_gap_cm,
+                gap <= requirement.max_gap_cm,
+                lo >= permission.offset_cm,
+                hi <= permission.offset_cm + permission.width_cm,
+            ):
+                self.model.add(condition).only_enforce_if(active)
+            for variable, value in zip(envelope, edges, strict=True):
+                self.model.add(variable == value).only_enforce_if(active)
+            # Sill height/outward swing do not make an opening a mounting surface.
+            for opening in room.openings:
+                if opening.wall != permission.wall:
+                    continue
+                before = self.model.new_bool_var(self._name("anchor_opening"))
+                self.model.add(hi <= opening.offset_cm).only_enforce_if([active, before])
+                self.model.add(lo >= opening.offset_cm + opening.width_cm).only_enforce_if(
+                    [active, before.Not()]
+                )
+        self.model.add_exactly_one(choices)
+        return envelope
 
     def _separate(self, a: Box, b: Box) -> None:
         choices = [self.model.new_bool_var(self._name("apart")) for _ in range(4)]
@@ -267,7 +350,7 @@ class PlacementModel:
         """
         width = context.policy.walkway_width_cm
         physical = [(o.x_cm, o.y_cm, o.x_cm + o.w_cm, o.y_cm + o.d_cm) for o in room.obstacles]
-        blockers = [v.box for v in self.items.values()] + physical + outside
+        blockers = [v.occupied for v in self.items.values()] + physical + outside
         for key, item in self.items.items():
             for side in context.access_sides[key]:
                 cx = self.model.new_int_var(0, 2 * self.width, self._name("access_x"))

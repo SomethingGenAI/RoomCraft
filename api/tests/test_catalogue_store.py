@@ -302,9 +302,32 @@ def test_legacy_snapshot_load_does_not_grandfather_missing_installation_review(
 def _remove_later_delivery_fields(payload: dict[str, object]) -> None:
     for product in payload["products"]:
         product.pop("fulfilment")
+        product.pop("wall_anchoring")
     for tariff in payload["delivery_rules"]:
         for key in ("subtotal_bands", "subtotal_basis", "product_surcharges", "limits"):
             tariff["rule"].pop(key)
+
+
+def test_wall_anchoring_evidence_roundtrips_without_losing_requirements(
+    database: Database,
+    catalogue: CatalogueFile,
+) -> None:
+    from catalogue_fixtures import NOW, approve_record
+    from test_catalogue import _anchor_evidence
+
+    from roomcraft_api.catalogue import validate_catalogue
+
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    approve_record(product)
+    with database.connect() as connection:
+        store = CatalogueStore(connection)
+        snapshot = store.import_catalogue(catalogue, expected_current=None)
+        loaded = store.load(snapshot)
+        assert loaded == catalogue
+        result = validate_catalogue(loaded, postal_code="80331", as_of=NOW).assessments[0]
+        assert result.eligible and result.snapshot.wall_anchoring.max_gap_cm == 10
 
 
 def test_conditional_tariff_and_package_terms_roundtrip_through_jsonb(

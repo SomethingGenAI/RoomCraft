@@ -84,6 +84,7 @@ class InputIssue(StrictModel):
         "PIN_CHANGED",
         "ROTATION_NOT_ALLOWED",
         "MISSING_ACCESS_SIDE",
+        "MISSING_ANCHOR_PERMISSION",
         "INVALID_ENTRANCE",
         "GRID_LIMIT",
         "DELIVERY_MISMATCH",

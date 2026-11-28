@@ -64,6 +64,8 @@ def refresh_product(
         )
         for package in terms.packages:
             observations.extend((package.evidence, package.dimensions.evidence))
+    if original.wall_anchoring is not None:
+        observations.append(original.wall_anchoring.evidence)
     if any(evidence and evidence.observed_at > observed_at for evidence in observations):
         raise ValueError("refresh cannot replace a newer observation")
     fresh = extractor(
@@ -90,6 +92,7 @@ def refresh_product(
     # Installation and completeness are conclusions about these exact source notes. A fresh
     # warning or newly excluded component must never inherit an old positive conclusion.
     payload["installation"] = None
+    payload["wall_anchoring"] = None
     payload["complete_for_use"] = None
     # Fulfilment above comes only from the fresh adapter result. Missing new package,
     # reference-price and surcharge observations cannot inherit old conclusions.

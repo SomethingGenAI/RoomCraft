@@ -520,6 +520,17 @@
           "exclusiveMinimum": 0,
           "type": "integer"
         },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "front_clearance_cm": {
           "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
           "minimum": 0,
@@ -558,6 +569,44 @@
         "price_checked_at"
       ],
       "title": "ProductSnapshot",
+      "type": "object"
+    },
+    "WallAnchoring": {
+      "additionalProperties": false,
+      "description": "Floor-standing furniture with one wall restraint side. No numeric defaults.\n\nThe entire side and the gap to the wall are reserved, conservatively. Overhead is\nadditional vertical space above the assembled height across that envelope; it does\nnot establish an assembly/tilting path or certify fixings and wall strength.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "clearance_above_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "side",
+        "min_gap_cm",
+        "max_gap_cm",
+        "clearance_above_cm"
+      ],
+      "title": "WallAnchoring",
       "type": "object"
     }
   },

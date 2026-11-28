@@ -286,3 +286,20 @@ def test_refresh_replaces_all_packages_and_does_not_retain_old_shipping_price_te
             original, page.replace("aus 2 Paketen", "aus 3 Paketen"), observed_at=REFRESHED_AT
         )
     assert original.model_dump() == before
+
+
+def test_refresh_resets_anchor_requirements_and_preserves_history(
+    ikea_catalogue: CatalogueFile, source: dict[str, object]
+) -> None:
+    from test_catalogue import _anchor_evidence
+
+    product = ikea_catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(ikea_catalogue)
+    before = product.model_dump()
+    fresh = refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
+    assert fresh.wall_anchoring is fresh.installation is fresh.approval is None
+    assert product.model_dump() == before
+    product.wall_anchoring.evidence.observed_at = REFRESHED_AT + timedelta(seconds=1)
+    with pytest.raises(ValueError, match="newer"):
+        refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
