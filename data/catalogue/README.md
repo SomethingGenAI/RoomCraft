@@ -86,6 +86,12 @@ reviewing exact variants. Missing, duplicate, malformed or oversized IKEA sectio
 an automatic approval. The source enrichment leaves prices, dimensions and image hashes untouched;
 it does not advance their observation dates or invalidate matching image vectors.
 
+The [complete-bed research](neiden-assembly-research-2026-11-28.md) now identifies an exact
+NEIDEN/LURÖY/ÅGOTNES recipe: €135 before delivery and a conservative 94 × 205 × 79 cm envelope.
+The source importer now supports explicitly classified mattress thickness and cylindrical
+packages as labelled enclosing boxes. The [component records](components/README.md) remain
+separate from the 106 standalone candidate count; no complete bed is approved yet.
+
 ## Schema and validation
 
 ### Complete furniture assemblies
@@ -325,6 +331,13 @@ No production fee, checkout result or provider availability was invented.
 
 ## PostgreSQL snapshots and local refresh
 
+The [operator refresh workflow](refresh.md) can now fetch an explicit bounded selection of
+IKEA/JYSK pages, preserve original/source bytes and failures, and produce separate unapproved
+review candidates. One actual LISABO request succeeded with HTTP 200 and its original unchanged.
+It neither schedules recurring jobs nor imports into PostgreSQL. Source transformations below
+remain available for separately captured pages.
+
+
 The existing PostgreSQL/Alembic/psycopg stack stores a whole catalogue as one immutable JSONB
 snapshot plus a singleton current-snapshot pointer. With 80–120 products, separate per-field
 tables or a vector database are unnecessary. The solver still receives the same shared
@@ -377,8 +390,9 @@ Splitting routine freshness approvals from geometry review is a possible later p
 Invalid/older/future observations fail without changing the original record or advancing its
 dates. A failed acquisition/parse leaves the previous snapshot subject to its existing freshness
 expiry; it is not marked freshly checked. Output cannot overwrite an existing file. There is
-no scheduler or network fetch in this transformer. Recurring acquisition and automatic
-destination/delivery observations remain outstanding.
+no scheduler or network fetch in this transformer. The separate [operator acquisition command](refresh.md)
+now supports repeatable bounded public-page fetches with immutable evidence and unapproved
+outputs. Hosted scheduling, images and automatic destination/delivery acquisition remain outstanding.
 Both retailer adapters use the same observation-age and approval-invalidation checks.
 
 The PostgreSQL tests use an explicit loopback `ROOMCRAFT_TEST_DATABASE_URL` ending in `_test`

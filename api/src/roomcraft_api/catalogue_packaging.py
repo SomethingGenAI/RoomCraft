@@ -186,7 +186,16 @@ def extract_ikea_packaging(
                     raise ValueError("duplicate package measurement")
                 values[label] = value
             weight_label = "Gewicht" if "Gewicht" in values else "Gewicht bis zu"
-            if set(values) != {"Breite", "Länge", "Höhe", weight_label}:
+            if set(values) == {"Breite", "Länge", "Höhe", weight_label}:
+                width, depth, height = (values[key] for key in ("Breite", "Länge", "Höhe"))
+                cylindrical = False
+            elif set(values) == {"Länge", "Durchmesser", weight_label}:
+                # A cylinder fits inside D × L × D. Keep the raw shape and derivation;
+                # these dimensions are conservative transport bounds, not an actual carton.
+                width = height = values["Durchmesser"]
+                depth = values["Länge"]
+                cylindrical = True
+            else:
                 raise ValueError("missing or unsupported package measurement")
             facts = {
                 "component_article_number": component,
@@ -196,13 +205,25 @@ def extract_ikea_packaging(
                 "declared_total_packages": total,
                 "measurements": values,
             }
-            source = evidence(f"#SEC_measurements-packaging / {component} / Paket {index}", facts)
+            locator = f"#SEC_measurements-packaging / {component} / Paket {index}"
+            if cylindrical:
+                facts.update(
+                    shape="cylinder",
+                    dimensions_interpretation="conservative_enclosing_box",
+                    dimension_mapping={
+                        "width": "Durchmesser",
+                        "depth": "Länge",
+                        "height": "Durchmesser",
+                    },
+                )
+                locator += " / cylinder enclosing box, not actual carton dimensions"
+            source = evidence(locator, facts)
             packages.append(
                 PackageEvidence(
                     dimensions=DimensionsEvidence(
-                        width=_length(values["Breite"]),
-                        depth=_length(values["Länge"]),
-                        height=_length(values["Höhe"]),
+                        width=_length(width),
+                        depth=_length(depth),
+                        height=_length(height),
                         kind="packaging",
                         evidence=source,
                     ),

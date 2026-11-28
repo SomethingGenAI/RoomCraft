@@ -18,6 +18,10 @@ The [final engine runner](final.md) now executes exact sealed room requests afte
 final-evaluation gate, preserving failures and all three budget slots. Only authored temporary
 fixtures have tested it; the actual held-out set is not frozen. A [human collection kit](human-evaluation.md)
 and [scorer](human-scores.md) prepare K3/K4/K5 arithmetic without supplying human results.
+[Development language data and grading](language.md) now supplies 20 authored wishes and
+20 edits, initial contexts and a strict saved-response scorer. Labels are provisional and
+human-review-pending; no actual B/model predictions or extraction accuracy have been measured.
+This contract belongs to evaluation, not the production API. Missing outputs remain explicit.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
 

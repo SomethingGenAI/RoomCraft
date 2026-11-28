@@ -101,7 +101,7 @@ def extract_ikea_candidate(
     raw_dims = {field: raw.get(field) for field in ("width", "depth", "height")}
     measurements = _IkeaMeasurements()
     measurements.feed(page)
-    dimensions = _ikea_dimensions(raw_dims, measurements.values, evidence)
+    dimensions = _ikea_dimensions(raw_dims, measurements.values, evidence, category=category)
     notes = _IkeaUseNotes()
     notes.feed(page)
     notes.close()
@@ -297,6 +297,8 @@ def _ikea_dimensions(
     raw: dict[str, object],
     measurements: dict[str, str],
     evidence: Callable[[str, object], Evidence],
+    *,
+    category: str | None = None,
 ) -> DimensionsEvidence | None:
     lengths = {field: _length(raw[field]) for field in ("width", "depth", "height")}
     for field, labels in (("width", ("Breite",)), ("depth", ("Tiefe", "Länge"))):
@@ -313,6 +315,25 @@ def _ikea_dimensions(
     ]
     if lengths["height"] is not None:
         heights.append(lengths["height"])
+    thickness = None
+    # Only an explicit caller classification makes mattress thickness an overall height.
+    # Titles and generic board/material thickness must never supply this interpretation.
+    if category == "bed_mattress" and "Stärke" in measurements:
+        thickness = _length(measurements["Stärke"])
+        if thickness is None or _cm(thickness) <= 0:
+            raise ValueError("invalid assembled mattress thickness")
+        supplied_heights: list[object] = [
+            measurements[key] for key in ("Höhe", "Höhe max.", "Max. Höhe") if key in measurements
+        ]
+        if raw["height"] is not None:
+            supplied_heights.append(raw["height"])
+        for supplied in supplied_heights:
+            height = _length(supplied)
+            if height is None or _cm(height) <= 0:
+                raise ValueError("invalid assembled mattress height")
+            if _cm(height) != _cm(thickness):
+                raise ValueError("mattress height and thickness measurements disagree")
+        heights.append(thickness)
     # Bare bed-frame envelope only; mattresses/slats and all components still need review.
     if not heights and {"Kopfteilhöhe", "Fußteilhöhe"}.issubset(measurements):
         bounds = [_length(measurements[key]) for key in ("Kopfteilhöhe", "Fußteilhöhe")]
@@ -321,13 +342,15 @@ def _ikea_dimensions(
     lengths["height"] = max(heights, key=_cm) if heights else None
     if not all(lengths.values()):
         return None
+    locator = "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained"
+    facts = {"json_ld": raw, "assembled_measurements": measurements}
+    if thickness is not None:
+        locator = "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height"
+        facts["height_mapping"] = {"category": category, "source_label": "Stärke"}
     return DimensionsEvidence(
         **lengths,
         kind="assembled",
-        evidence=evidence(
-            "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
-            {"json_ld": raw, "assembled_measurements": measurements},
-        ),
+        evidence=evidence(locator, facts),
     )
 
 

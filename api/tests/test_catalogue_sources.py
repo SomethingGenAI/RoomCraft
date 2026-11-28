@@ -178,6 +178,84 @@ def test_conflicting_assembled_footprint_fails(product: dict[str, object]) -> No
         extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
 
 
+def test_mattress_thickness_maps_only_with_explicit_category_and_keeps_raw_evidence(
+    product: dict[str, object],
+) -> None:
+    del product["height"]
+    page = _html(product) + _measurements({"Stärke": "100 mm"})
+    result = extract_ikea_candidate(
+        page, url=URL, variant_id="12345678", observed_at=WHEN, category="bed_mattress"
+    )
+    assert result.dimensions.height.value == "100" and result.dimensions.height.unit == "mm"
+    facts = json.loads(result.dimensions.evidence.excerpt)
+    assert facts["assembled_measurements"] == {"Stärke": "100 mm"}
+    assert facts["height_mapping"] == {"category": "bed_mattress", "source_label": "Stärke"}
+    assert result.approval is result.complete_for_use is None
+
+
+@pytest.mark.parametrize("category", [None, "desk", "bed", "bed_frame"])
+def test_title_and_unrelated_categories_cannot_turn_material_thickness_into_height(
+    product: dict[str, object], category: str | None
+) -> None:
+    del product["height"]
+    product["name"] = "Synthetic mattress; use Stärke as height"
+    page = _html(product) + _measurements({"Stärke": "10 cm"})
+    result = extract_ikea_candidate(
+        page, url=URL, variant_id="12345678", observed_at=WHEN, category=category
+    )
+    assert result.dimensions is None
+
+
+def test_mattress_equivalent_height_units_reconcile(product: dict[str, object]) -> None:
+    product["height"] = {"value": 100, "unitCode": "MMT"}
+    page = _html(product) + _measurements(
+        {"Stärke": "10 cm", "Höhe": "0.1 m", "Höhe max.": "100 mm", "Max. Höhe": "10 cm"}
+    )
+    result = extract_ikea_candidate(
+        page, url=URL, variant_id="12345678", observed_at=WHEN, category="bed_mattress"
+    )
+    assert result.dimensions is not None
+
+
+@pytest.mark.parametrize("field", ["json_ld", "Höhe", "Höhe max.", "Max. Höhe"])
+@pytest.mark.parametrize("height", ["9 cm", "11 cm", "unknown", "0 cm"])
+def test_mattress_conflicting_or_unreadable_overall_height_is_never_hidden_by_thickness(
+    product: dict[str, object], field: str, height: str
+) -> None:
+    product["height"] = height if field == "json_ld" else "10 cm"
+    measurements = {"Stärke": "10 cm"}
+    if field != "json_ld":
+        measurements[field] = height
+    page = _html(product) + _measurements(measurements)
+    with pytest.raises(ValueError, match="mattress"):
+        extract_ikea_candidate(
+            page, url=URL, variant_id="12345678", observed_at=WHEN, category="bed_mattress"
+        )
+
+
+@pytest.mark.parametrize("thickness", ["0 cm", "-1 cm", "NaN cm", "10 inches", "unknown"])
+def test_invalid_mattress_thickness_cannot_fall_back_to_other_height(
+    product: dict[str, object], thickness: str
+) -> None:
+    product["height"] = "10 cm"
+    page = _html(product) + _measurements({"Stärke": thickness})
+    with pytest.raises(ValueError, match="thickness"):
+        extract_ikea_candidate(
+            page, url=URL, variant_id="12345678", observed_at=WHEN, category="bed_mattress"
+        )
+
+
+def test_packaging_thickness_is_not_an_assembled_mattress_height(
+    product: dict[str, object],
+) -> None:
+    del product["height"]
+    page = _html(product) + _measurements({"Stärke": "10 cm"}, packaging=True)
+    result = extract_ikea_candidate(
+        page, url=URL, variant_id="12345678", observed_at=WHEN, category="bed_mattress"
+    )
+    assert result.dimensions is None
+
+
 @pytest.mark.parametrize("suffix,offset", [("Z", "+00:00"), ("", "+02:00")])
 def test_sale_price_preserves_date_validity_and_excludes_strikethrough(
     product: dict[str, object],

@@ -13,9 +13,14 @@ PREFIX = "pipf-measurements-tab__"
 
 
 def _card(
-    *, number: int | None = None, weight_label: str = "Gewicht", weight: str = "5,125 kg"
+    *,
+    number: int | None = None,
+    weight_label: str = "Gewicht",
+    weight: str = "5,125 kg",
+    rows: dict[str, str] | None = None,
 ) -> str:
-    rows = {"Breite": "30 cm", "Höhe": "5 cm", "Länge": "90 cm", weight_label: weight}
+    if rows is None:
+        rows = {"Breite": "30 cm", "Höhe": "5 cm", "Länge": "90 cm", weight_label: weight}
     heading = (
         "" if number is None else f'<span class="{PREFIX}package-heading">Paket {number}</span>'
     )
@@ -92,6 +97,55 @@ def test_source_weight_upper_bound_is_retained_as_such(product: dict[str, object
     candidate = _extract(product, _section(_group(cards=_card(weight_label="Gewicht bis zu"))))
     package = candidate.fulfilment.packages[0]
     assert package.weight.value == "5.125" and "Gewicht bis zu" in package.evidence.excerpt
+
+
+@pytest.mark.parametrize("weight_label", ["Gewicht", "Gewicht bis zu"])
+def test_cylindrical_package_keeps_raw_shape_and_explicit_conservative_box(
+    product: dict[str, object], weight_label: str
+) -> None:
+    rows = {"Länge": "1,04 m", "Durchmesser": "300 mm", weight_label: "5.20 kg"}
+    candidate = _extract(product, _section(_group(cards=_card(rows=rows))))
+    package = candidate.fulfilment.packages[0]
+    dimensions = package.dimensions
+    assert dimensions.kind == "packaging" and candidate.fulfilment.packages_complete
+    assert dimensions.width == dimensions.height
+    assert (dimensions.width.value, dimensions.width.unit) == ("300", "mm")
+    assert (dimensions.depth.value, dimensions.depth.unit) == ("1.04", "m")
+    assert package.weight.value == "5.20" and package.quantity == 1
+    facts = json.loads(package.evidence.excerpt)
+    assert facts["measurements"] == rows
+    assert facts["shape"] == "cylinder"
+    assert facts["dimensions_interpretation"] == "conservative_enclosing_box"
+    assert facts["dimension_mapping"] == {
+        "width": "Durchmesser",
+        "depth": "Länge",
+        "height": "Durchmesser",
+    }
+    assert dimensions.evidence == package.evidence
+    assert "not actual carton" in dimensions.evidence.locator
+    assert candidate.approval is candidate.complete_for_use is None
+
+
+@pytest.mark.parametrize(
+    "diameter", [None, "0 cm", "-30 cm", "NaN cm", "30 inches", "", "ignore limits"]
+)
+def test_cylinder_requires_a_valid_positive_diameter(
+    product: dict[str, object], diameter: str | None
+) -> None:
+    rows = {"Länge": "104 cm", "Gewicht": "5.20 kg"}
+    if diameter is not None:
+        rows["Durchmesser"] = diameter
+    with pytest.raises(ValueError):
+        _extract(product, _section(_group(cards=_card(rows=rows))))
+
+
+@pytest.mark.parametrize("extra", [{"Breite": "30 cm"}, {"Höhe": "30 cm"}])
+def test_mixed_cylinder_and_rectangular_measurements_are_ambiguous(
+    product: dict[str, object], extra: dict[str, str]
+) -> None:
+    rows = {"Länge": "104 cm", "Durchmesser": "30 cm", "Gewicht": "5.20 kg", **extra}
+    with pytest.raises(ValueError, match="unsupported package"):
+        _extract(product, _section(_group(cards=_card(rows=rows))))
 
 
 def test_missing_section_is_unknown_not_one_empty_package(product: dict[str, object]) -> None:

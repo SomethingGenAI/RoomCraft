@@ -46,6 +46,70 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Independent development language labels and scoring
+
+Implemented locally on 28 November 2026 to prepare evaluation without waiting for B. Twenty
+AI-authored wishes and twenty edit cases have initial semantic context, expected interpretations
+and explicit pending human label review. The offline WishAnswer/EditAnswer types are owned by
+evaluation and reuse shared IDs/cents/soft preferences. They do not establish a production
+schema, new agent tools or permission to execute an interpretation. Category/style tokens and
+neutral preference weight3 are provisional conventions; Nam/Luis(A),Ishani(B) review is pending.
+
+Explicit user budget changes and unpin requests are recognized as intent. Model/retailer
+invented facts, budget increases and bypasses cannot supply authority. Owned/must-have removal
+and pinned edits retain confirmation/intake requirements. Saved prediction scoring binds source
+and case identities, retains all case/field denominators and reports missing/malformed/unsafe
+answers, macro/micro accuracy and nonempty-field diagnostics. No fuzzy judge, model call or
+held-out read is introduced. Metadata/timing/costs remain caller assertions or unknown.
+
+[Workflow](../evaluation/language.md): labels need review and a future B output adapter before
+actual extraction results. The coverage-only run has40 missing responses, not40 model failures.
+The final40-wish check and K3's actual execution/two-rater assessment remain separate work.
+
+
+### Repeatable operator catalogue acquisition
+
+Implemented locally on 28 November 2026 as the lean local refresh path for ROO-35. The
+existing offline source transformer remains responsible for exact-variant extraction and
+review invalidation. A separate CLI performs bounded public HTTPS GETs for explicitly selected
+candidate IDs, with no cookies/authentication, proxy, JavaScript, retries or hosted scheduler.
+Default limits are ten products/twenty requests, two-second pacing, twenty seconds per request,
+180 seconds per acquisition batch, 10 MB per body and 50 MB retained bodies. Access/rate-limit
+responses stop the batch. Only same-path trailing-slash redirects are accepted.
+
+A new ignored run directory retains original inputs, source bytes, timestamps, hashes, failed/
+skipped results and all selected IDs. A per-checkout advisory lock prevents concurrent runs;
+existing files, arbitrary output paths and symlink output roots are refused. Changed source
+code during a run invalidates reviewability. No original candidate, database, approval or
+embedding is automatically updated. Successful fresh candidates clear image identity and
+installation/complete-assembly conclusions; missing new facts remain missing. Interrupted
+runs retain their started manifest and completed evidence for explicit later continuation.
+
+[Operator instructions](../data/catalogue/refresh.md) describe bounds and remaining image,
+component/manual/postcode/delivery acquisition. A single live LISABO public request succeeded;
+this is transport/source evidence, not approval or scheduled-crawling authorization. Review
+owners Nam/Luis(A),Ishani(B); production hosting, acquisition policy and catalogue review remain.
+
+
+### Mattress source dimensions and cylindrical transport bounds
+
+Implemented locally on 28 November 2026 after exact ÅGOTNES source evidence exposed two
+importer gaps. Only the explicit bed_mattress category maps assembled Stärke to overall
+height; titles and arbitrary board thickness do not. Conflicting/invalid height evidence
+fails, and original source labels/units remain attached. Cylindrical package cards require
+length, diameter and mass; the derived D × L × D box is a conservative transport bound,
+not a claim about carton shape or actual cylinder volume. Mixed shape labels are rejected.
+No schema or delivery-quotation contract changed. The existing independent budget checker
+uses the same trusted bounded package facts and separately reconstructs tariff conditions.
+
+Official source/manual research identifies one NEIDEN403.952.45, LURÖY901.602.11 and
+ÅGOTNES004.808.58 as a candidate structural recipe. Its €135 subtotal excludes delivery.
+The 94 × 205 × 79 cm complete envelope uses a source-supported stacking upper bound;
+79 cm is deliberately not described as measured assembled height. [Research and limits](../data/catalogue/neiden-assembly-research-2026-11-28.md)
+remain review-pending, with no real assembly/product/policy approval. Review owners Nam/Luis(A)
+and Ishani(B) still need to confirm the recipe and use policy; physical usability is untested.
+
+
 ### Exact-postcode availability intake
 
 Implemented locally on 28 November 2026, boundary review pending Nam/Luis (A), Ishani (B).
