@@ -21,6 +21,7 @@ from roomcraft_schema import (
 )
 from roomcraft_schema.common import Id, StrictModel
 from roomcraft_solver.checker import verify_plan
+from roomcraft_solver.costing import quote_delivery
 
 from .dataset import sha256
 
@@ -177,7 +178,7 @@ def grade_raw(case: BaselineCase, raw: str) -> BaselineGrade:
                 selected.append(original.model_copy(deep=True))
         candidate = Plan.model_validate(
             {
-                **case.initial_selection.model_dump(exclude={"verification"}),
+                **case.initial_selection.model_dump(exclude={"verification", "delivery"}),
                 "items": selected,
                 "placements": reply.placements,
                 # Preferences for omitted optional slots do not become dangling schema references.
@@ -194,7 +195,16 @@ def grade_raw(case: BaselineCase, raw: str) -> BaselineGrade:
         return BaselineGrade(
             outcome="invalid_selection", raw_sha256=digest, error_code="SELECTION_SCHEMA"
         )
+    quote_error = None
     try:
+        try:
+            # The reply contains no fee claim. Attach code-owned charges for its exact
+            # selection, never the initial selection's possibly stale quotation.
+            candidate.delivery = quote_delivery(candidate, case.context)
+        except ValueError:
+            # Retain the unquoted candidate and raw coordinates. The independent checker
+            # still records delivery/input and geometry failures; unknown is not free.
+            quote_error = "DELIVERY_QUOTE_UNAVAILABLE"
         report = verify_plan(case.room, candidate, case.context)
     except Exception as exc:
         return BaselineGrade(
@@ -204,8 +214,9 @@ def grade_raw(case: BaselineCase, raw: str) -> BaselineGrade:
             error_code=type(exc).__name__,
         )
     return BaselineGrade(
-        outcome="valid" if report.passed else "invalid",
+        outcome="valid" if report.passed and quote_error is None else "invalid",
         raw_sha256=digest,
         candidate=candidate,
         report=report,
+        error_code=quote_error,
     )

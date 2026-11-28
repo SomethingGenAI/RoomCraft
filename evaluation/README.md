@@ -27,6 +27,9 @@ checks every offered replacement, retaining failed targets and missing human rat
 authored synthetic cases have run; the real 20-product study is pending. The
 [physical measurement scorer](physical.md) compares registered observations with explicit
 uncertainty/tolerance and preserves missing checks. No real measurements have been supplied.
+The [numeric explanation renderer and auditor](explanations.md) now bind code-owned fact
+packets to fresh exact-input checker results. Unsupported/stale amounts stay unavailable;
+arbitrary model prose and B application integration are outside this component's coverage.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
 

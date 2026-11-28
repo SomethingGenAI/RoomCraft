@@ -713,6 +713,29 @@ synthetic development cases, not final KPI measurements or physical validation. 
 eligibility, category coverage, delivery aggregation and browser integration remain separate
 work; this implementation does not certify those upstream inputs.
 
+### Source-bound numeric facts (Subgroup A support, no new shared schema)
+
+**28 Nov 2026, Nam's complete independent-A goal; boundary review pending.** Nam Tran
+owns A implementation; Luis Leutbecher (A) and Ishani Budhwar (B) are the review owners.
+No review or B application integration is claimed.
+
+- An A-private deterministic renderer consumes the existing shared room/plan/context/report,
+  rechecks exact identities and recomputes independent verification. Report equality ignores
+  only the timestamp. Missing, stale, forged, errored or incomplete reports supply no numbers.
+- Complete passes show code-derived integer-cent totals; complete rejected candidates may
+  show diagnostics bound to their exact violation. Separation metrics are not recommended
+  movements; roof deficits are vertical; absent walkway measurements stay absent.
+- Frozen output dataclasses are facts panels, never release authority, agent tools or a
+  second room/plan model. Exposing them across the A/B API requires shared-schema review.
+- The offline development auditor independently resolves fields and exact templates, retaining
+  missing/altered packets. It does not audit arbitrary model prose. B still owns safe assembly
+  of prose with backend-owned facts and the existing exact-current-plan display gate.
+- Rechecking has a runtime cost. No cache/authenticity shortcut or performance claim is
+  introduced. No provider, endpoint, held-out evaluation or human evidence is required by
+  this component, and none is inferred from its synthetic tests.
+
+See [explanation workflow and evidence](../evaluation/explanations.md).
+
 ### Independent verification implementation (ROO-19, schema boundary)
 
 **28 Nov 2026, Nam's implementation request; A+B review pending.** Boundary reviewers:

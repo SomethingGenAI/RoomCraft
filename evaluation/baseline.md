@@ -28,6 +28,13 @@ Code attaches dimensions, prices, quantities, roles and protection flags from tr
 it does not accept model-supplied facts or verification. It removes soft preferences referring
 to omitted optional slots so the assembled plan remains structurally valid; no geometry, hard
 requirement or budget is changed. The independent checker then runs once on those exact inputs.
+After an omission or product swap, code recalculates delivery for the exact selected items
+from the trusted tariff context. It discards the initial selection's quote; free-shipping
+thresholds and fees cannot carry over to a different order. Unsupported delivery remains
+an explicitly unquoted failed candidate and still receives the raw-coordinate check. This
+attaches commercial facts, without solving or repairing the model's layout. Nine synthetic
+regressions cover omission, threshold/budget boundaries and missing tariff evidence. Historical
+raw outputs and their saved grades remain unchanged.
 Missing must-haves/owned items, moved pins and invalid fit/budget remain failures. Unknown IDs,
 extra fields, duplicate keys, nonfinite numbers, Markdown-wrapped JSON and invalid coordinates
 are not silently repaired. No-plan, malformed, truncated, blocked and unattempted requests stay
@@ -37,6 +44,9 @@ The current CLI supplies authored wishes and four synthetic products, with one p
 per slot. This exercises placement/optional omission; it does not test real product/style choice.
 The contract supports multiple trusted options, but real catalogue approval, B's paired input
 adapter and held-out runner are still outstanding. Frozen inputs remain untouched.
+Multi-option studies must also bind every candidate's access sides: the current case context
+declares access by item slot. Heterogeneous candidate access requirements need an explicit
+adapter/contract extension; the current singleton smoke does not test that capability.
 
 ## Provider, limits and costs
 

@@ -35,6 +35,8 @@ from roomcraft_schema import (
     Room,
     VerificationContext,
 )
+from roomcraft_schema.commerce import DeliveryBand, DeliveryContext, DeliveryRule
+from roomcraft_solver.costing import quote_delivery
 
 
 @pytest.fixture
@@ -190,6 +192,129 @@ def test_allowed_alternative_uses_its_actual_cost(case: BaselineCase) -> None:
     grade = grade_raw(case, json.dumps(data))
     assert grade.outcome == "valid"
     assert grade.candidate.items[0].snapshot.price_cents == 9000
+
+
+@pytest.fixture
+def order_case(case: BaselineCase) -> BaselineCase:
+    product = case.context.products["test_product"].model_copy(
+        update={"delivery_mode": "order", "delivery_fee_cents": 0}
+    )
+    case.context.products["test_product"] = product
+    case.initial_selection.items[0].snapshot = product.model_copy(deep=True)
+    case.context.delivery = DeliveryContext(
+        postal_code="80331",
+        rules={
+            "tariff": DeliveryRule(
+                id="tariff",
+                retailer_id="test_shop",
+                postal_codes=["80331"],
+                mode="per_order",
+                fee_cents=3000,
+                free_at_subtotal_cents=10000,
+            )
+        },
+        product_rule_ids={"test_product": "tariff"},
+    )
+    case.initial_selection.delivery = quote_delivery(case.initial_selection, case.context)
+    return case
+
+
+def test_optional_omission_requotes_existing_order_without_changing_raw_layout(
+    order_case: BaselineCase,
+) -> None:
+    case = order_case
+    optional = case.initial_selection.items[0].model_copy(
+        deep=True, update={"id": "shelf", "role": "optional", "priority": 2}
+    )
+    case.initial_selection.items.append(optional)
+    case.allowed_products["shelf"] = ["test_product"]
+    case.context.access_sides["shelf"] = ["front"]
+    case.context.budget_cents = case.initial_selection.budget_cents = 25000
+    case.context.delivery.rules["tariff"].free_at_subtotal_cents = 15000
+    case.initial_selection.delivery = quote_delivery(case.initial_selection, case.context)
+    assert case.initial_selection.delivery.orders[0].item_ids == ["desk", "shelf"]
+    assert case.initial_selection.total_cents() == 20000
+    before = case.model_dump_json()
+    raw = _reply()
+
+    grade = grade_raw(case, raw)
+
+    assert grade.outcome == "valid" and grade.report.passed
+    assert [item.id for item in grade.candidate.items] == ["desk"]
+    order = grade.candidate.delivery.orders[0]
+    assert order.item_ids == ["desk"] and order.subtotal_cents == 10000
+    assert order.fee_cents == 3000 and grade.report.total_cents == 13000
+    assert [p.model_dump(mode="json") for p in grade.candidate.placements] == json.loads(raw)[
+        "placements"
+    ]
+    assert grade.raw_sha256 == sha256(raw.encode()) and case.model_dump_json() == before
+
+
+@pytest.mark.parametrize(
+    "price,fee,total,outcome",
+    [(9000, 3000, 12000, "invalid"), (10000, 0, 10000, "valid"), (11000, 0, 11000, "valid")],
+)
+def test_product_swap_requotes_delivery_threshold_before_budget_check(
+    order_case: BaselineCase, price: int, fee: int, total: int, outcome: str
+) -> None:
+    case = order_case
+    case.context.products["alternative"] = case.context.products["test_product"].model_copy(
+        update={"price_cents": price}
+    )
+    case.context.delivery.product_rule_ids["alternative"] = "tariff"
+    case.allowed_products["desk"].append("alternative")
+    assert case.initial_selection.delivery.orders[0].fee_cents == 0
+    before = case.model_dump_json()
+    raw = _reply(items=[{"id": "desk", "product_id": "alternative"}])
+
+    grade = grade_raw(case, raw)
+
+    assert grade.outcome == outcome and grade.report.total_cents == total
+    assert grade.candidate.items[0].product_id == "alternative"
+    assert grade.candidate.delivery.orders[0].subtotal_cents == price
+    assert grade.candidate.delivery.orders[0].fee_cents == fee
+    assert not grade.report.input_issues
+    assert ("OVER_BUDGET" in {v.code for v in grade.report.violations}) == (total > 11000)
+    assert [p.model_dump(mode="json") for p in grade.candidate.placements] == json.loads(raw)[
+        "placements"
+    ]
+    assert grade.raw_sha256 == sha256(raw.encode()) and case.model_dump_json() == before
+
+
+@pytest.mark.parametrize(
+    "missing", ["context", "product_rule", "price_band", "reference_price", "surcharge"]
+)
+def test_unsupported_delivery_retains_unquoted_raw_candidate_and_checker_failure(
+    order_case: BaselineCase, missing: str
+) -> None:
+    case = order_case
+    if missing == "context":
+        case.context.delivery = None
+    elif missing == "product_rule":
+        case.context.delivery.product_rule_ids = {}
+    else:
+        rule = case.context.delivery.rules["tariff"]
+        if missing == "price_band":
+            rule.fee_cents = rule.free_at_subtotal_cents = None
+            rule.subtotal_bands = [DeliveryBand(min_subtotal_cents=15000, fee_cents=1000)]
+        elif missing == "reference_price":
+            rule.subtotal_basis = "reference"
+        else:
+            rule.product_surcharges = True
+    before = case.model_dump_json()
+    # Geometry must still be checked, not repaired or hidden by a quotation failure.
+    raw = _reply(placements=[{"item": "desk", "x_cm": 350, "y_cm": 100, "rotation": 0}])
+
+    grade = grade_raw(case, raw)
+
+    assert grade.outcome == "invalid" and not grade.report.passed
+    assert grade.error_code == "DELIVERY_QUOTE_UNAVAILABLE"
+    assert grade.candidate.delivery is None and grade.report.total_cents is None
+    assert "DELIVERY_MISMATCH" in {issue.code for issue in grade.report.input_issues}
+    assert "OUT_OF_ROOM" in {v.code for v in grade.report.violations}
+    assert grade.candidate.items[0].product_id == "test_product"
+    assert grade.candidate.placements[0].x_cm == 350
+    assert grade.raw_sha256 == sha256(raw.encode()) and case.model_dump_json() == before
 
 
 def test_omitted_must_have_does_not_disappear_from_checker_requirements(case: BaselineCase) -> None:

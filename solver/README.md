@@ -86,6 +86,13 @@ verification fields. Application integration must run the independent checker an
 its complete, passed, current report before constructing an accepted response. There is
 no HTTP route accepting a client-supplied `VerificationContext` or `CheckReport`.
 
+`roomcraft_solver.explanations.render_verification_explanation(room, plan, context, report)`
+independently rechecks and renders code-owned totals/diagnostics for the exact candidate.
+`render_solve_explanation(room, context, result)` keeps failure/search statuses distinct and
+does not borrow measurements from earlier candidates. These A-private fact panels are not
+plan-release authority. [Contract, numeric semantics and offline audit](../evaluation/explanations.md)
+describe the boundary; B prose/application integration remains pending.
+
 ## Trusted input and policy
 
 Application code must build `VerificationContext` from validated catalogue and user state:
