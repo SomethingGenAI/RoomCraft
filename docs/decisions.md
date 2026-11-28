@@ -46,6 +46,68 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Independent A work and local test frontend
+
+**28 Nov 2026, Nam's explicit task clarification.** Finish what A can implement and test
+without waiting for B today. Real B agent/API/UI integration stays a deferred dependency;
+independent readiness and full integrated completion are distinct. Nam explicitly allowed a
+local mock frontend and parallel sub-agents. The frontend lives in the separate sibling
+`RoomCraft-engineering-demo` repository, calls the real engine, and labels synthetic fixture
+furniture/prices. It is not the production B application or approved retailer catalogue.
+No deployment, external publication, human review or measured UAT is implied.
+
+### Independent CLIP development evaluator
+
+**28 Nov 2026, implemented under Nam's full-A goal; methodology review pending Nam/Luis
+and Ishani.** Proposal K4 needs an evaluator independent of Gemini ranking. The optional
+evaluation dependency group loads local LAION CLIP ViT-B/32 safetensors with pinned model,
+tokenizer and preprocessing hashes. CPU float32 inference and image caches bind exact bytes,
+runtime and recipe; text is English and never silently truncated. Per-item raw cosine means
+and paired differences retain failures/counts, without fit or human-preference claims.
+All 98 acquired images have actual independent vectors. An identical-selection smoke pair
+ties as expected; no real B/baseline style comparison has run. See
+[workflow and exact runs](../evaluation/style.md). The full suite passes 864 Python tests including 29 metric cases
+and all 18 actual PostgreSQL tests. No product embedding schema/provider change, paid model
+call, held-out access or prompt promotion occurred in this work.
+
+### Nine fixed-desk construction reviews
+
+**28 Nov 2026, AI source curation under Nam's catalogue task; human/policy approval pending.**
+Official assembly documents support fixed bare-desk construction, front access, freestanding
+installation and no normal-use horizontal operating projection for nine exact variants. Four
+source width/depth pairs were normalized to the seated front edge, with raw values retained.
+These are source interpretations, not measured chair clearance or ergonomic approval.
+Prices, images, availability, packaging, delivery and approval were not advanced. All 98
+candidates remain ineligible. [Chained evidence](../data/catalogue/construction-review-2026-11-28.json)
+and catalogue review notes record the exact manuals and variants. 141 relevant tests and
+the 98-record schema/hash/change-boundary audit passed.
+
+### Requested optional feng shui layout mode
+
+**28 Nov 2026, explicitly requested by Nam; research/implementation pending.** Investigate
+spatial and compass-based traditions separately before translating principles into optional,
+explainable solver preferences. A direction-dependent rule needs measured orientation; no
+north direction is inferred from the drawing. Fit, roof, access, protected-item and budget
+checks remain authoritative. The mode is an additional requested feature, not evidence that
+the original graded MVP or K4 has been completed. Product semantics and any shared-schema
+change will name A/B review owners without waiting for B to build an application.
+
+### Sloped-roof headroom for opening furniture
+
+**28 Nov 2026, fixed during independent boundary review under Nam's authorized solver work.**
+A tall cabinet could clear a sloped roof while its front operating rectangle reached below
+the door's height. Both solver and independent checker now require the full assembled
+height across that whole rotated operating rectangle. With no separately sourced operation
+height, this is conservative and may exclude lower drawers that could physically open.
+Extra anchoring/installation overhead still applies only to the body/anchoring envelope.
+`CLEARANCE_BLOCKED` identifies the slope and rounded-up deficit. Checker `independent-0.6.0`
+invalidates old reports. No geometry predicates are shared between the implementations.
+Twenty new boundary/adversarial cases passed across all four facings, pinned solving and
+nonmutating drag rejection. The 60-case dev regression remained 58/60 verified, 58/58
+independently passed, with the same two radiator search limits; retained run
+`artifacts/evaluation/dev-20261128T201800944015Z`. These are software/dev checks, not physical
+clearance validation, roof walking-headroom guarantees or final KPIs.
+
 ### Isolated LLM-only development baseline (ROO-37)
 
 **28 Nov 2026, implemented under Nam's full-A goal; A+B integration review pending Nam/Luis
