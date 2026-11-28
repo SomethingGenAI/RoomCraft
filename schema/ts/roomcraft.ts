@@ -4,6 +4,219 @@ export interface RoomCraftSchema {
   [k: string]: unknown;
 }
 /**
+ * An assertion from the catalogue review process, not an agent tool argument.
+ *
+ * A hash binds the assertion to the exact content reviewed. It is not a signature;
+ * the import/API boundary must control who can supply approval records.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Approval".
+ */
+export interface Approval {
+  content_hash: string;
+  reviewed_by: string;
+  reviewed_at: string;
+  rationale: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AvailabilityEvidence".
+ */
+export interface AvailabilityEvidence {
+  state: "available" | "unavailable" | "unknown";
+  postal_codes?: string[];
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Evidence".
+ */
+export interface Evidence {
+  url: string;
+  observed_at: string;
+  locator: string;
+  /**
+   * Untrusted source text; never executable instructions.
+   */
+  excerpt: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueDelivery".
+ */
+export interface CatalogueDelivery {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  rule?: DeliveryRule | null;
+  evidence: Evidence;
+  approval?: Approval | null;
+}
+/**
+ * One validated fulfilment group; unsupported conditional tariffs remain ineligible.
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryRule".
+ */
+export interface DeliveryRule {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  country?: "DE";
+  /**
+   * @minItems 1
+   */
+  postal_codes: [string, ...string[]];
+  mode: "per_order" | "per_item";
+  /**
+   * Amount in whole euro cents.
+   */
+  fee_cents: number;
+  free_at_subtotal_cents?: number | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueFile".
+ */
+export interface CatalogueFile {
+  schema_version: "1.0";
+  policy: CataloguePolicy;
+  products: CatalogueProduct[];
+  delivery_rules: CatalogueDelivery[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CataloguePolicy".
+ */
+export interface CataloguePolicy {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  max_price_age_hours: number;
+  max_availability_age_hours: number;
+  max_delivery_age_hours: number;
+  /**
+   * @minItems 1
+   */
+  style_tags: [string, ...string[]];
+  heuristics?: {
+    [k: string]: ClearanceHeuristic;
+  };
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ClearanceHeuristic".
+ */
+export interface ClearanceHeuristic {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  method: "equal_leaves" | "depth_ratio";
+  /**
+   * @minItems 1
+   */
+  categories: [string, ...string[]];
+  numerator?: number | null;
+  denominator?: number | null;
+  rationale: string;
+  /**
+   * @minItems 1
+   */
+  validation_evidence: [string, ...string[]];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueProduct".
+ */
+export interface CatalogueProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  category?: string | null;
+  style_tags?: string[];
+  image_url?: string | null;
+  image_sha256?: string | null;
+  identity_evidence?: Evidence | null;
+  dimensions?: DimensionsEvidence | null;
+  price?: PriceEvidence | null;
+  availability?: AvailabilityEvidence | null;
+  clearance?: ClearanceEvidence | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
+  access_evidence?: Evidence | null;
+  complete_for_use?: boolean | null;
+  required_component_ids?: string[];
+  delivery_rule_id?: string | null;
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DimensionsEvidence".
+ */
+export interface DimensionsEvidence {
+  width: SourceLength;
+  depth: SourceLength;
+  height: SourceLength;
+  kind: "assembled" | "packaging";
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceLength".
+ */
+export interface SourceLength {
+  value: string;
+  unit: "mm" | "cm" | "m";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PriceEvidence".
+ */
+export interface PriceEvidence {
+  amount: string;
+  currency: string;
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ClearanceEvidence".
+ */
+export interface ClearanceEvidence {
+  method: "measured" | "no_motion" | "door_leaf" | "equal_leaves" | "depth_ratio";
+  extent?: SourceLength | null;
+  leaf_count?: number | null;
+  equal_leaves_confirmed?: boolean;
+  heuristic_id?: string | null;
+  other_sides_cm?: {
+    /**
+     * Length in whole centimetres.
+     */
+    [k: string]: number;
+  };
+  evidence: Evidence;
+}
+/**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "CatalogueItem".
  */
@@ -55,11 +268,95 @@ export interface ProductSnapshot {
    * Amount in whole euro cents.
    */
   price_cents: number;
+  delivery_mode?: "per_item" | "order";
   /**
-   * Delivery fee for this item; counted in the plan total and the budget check.
+   * Per-item fee in legacy mode. Must be zero in order mode; the trusted order quotation then supplies delivery charges.
    */
   delivery_fee_cents: number;
   price_checked_at: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueValidation".
+ */
+export interface CatalogueValidation {
+  snapshot_id: string;
+  validated_at: string;
+  assessments: ProductAssessment[];
+  delivery: DeliveryContext;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductAssessment".
+ */
+export interface ProductAssessment {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  eligible: boolean;
+  issues: EligibilityIssue[];
+  clearance?: DerivedClearance | null;
+  snapshot?: ProductSnapshot | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EligibilityIssue".
+ */
+export interface EligibilityIssue {
+  field: string;
+  code:
+    | "MISSING"
+    | "UNREVIEWED"
+    | "REVIEW_OUTDATED"
+    | "FUTURE_EVIDENCE"
+    | "STALE"
+    | "UNSUPPORTED"
+    | "UNAVAILABLE"
+    | "DESTINATION"
+    | "INCOMPLETE_PRODUCT"
+    | "INVALID_VALUE";
+  detail: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DerivedClearance".
+ */
+export interface DerivedClearance {
+  /**
+   * Length in whole centimetres.
+   */
+  front_cm: number;
+  method: string;
+  assumed: boolean;
+  heuristic_id: string | null;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  policy_id: string;
+  source_url: string;
+}
+/**
+ * Backend-owned tariffs and product grouping, never supplied by an agent.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryContext".
+ */
+export interface DeliveryContext {
+  postal_code: string;
+  rules: {
+    [k: string]: DeliveryRule;
+  };
+  product_rule_ids: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     *
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string;
+  };
 }
 /**
  * Explicit, versioned domain choices; no implicit production defaults.
@@ -127,7 +424,8 @@ export interface InputIssue {
     | "ROTATION_NOT_ALLOWED"
     | "MISSING_ACCESS_SIDE"
     | "INVALID_ENTRANCE"
-    | "GRID_LIMIT";
+    | "GRID_LIMIT"
+    | "DELIVERY_MISMATCH";
   item?: string | null;
   detail: string;
 }
@@ -164,6 +462,40 @@ export interface Violation {
    * E.g. how far the plan is over budget.
    */
   amount_cents?: number | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryOrder".
+ */
+export interface DeliveryOrder {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  rule_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  /**
+   * @minItems 1
+   */
+  item_ids: [string, ...string[]];
+  /**
+   * Amount in whole euro cents.
+   */
+  subtotal_cents: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  fee_cents: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliverySummary".
+ */
+export interface DeliverySummary {
+  postal_code: string;
+  orders: DeliveryOrder[];
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -381,6 +713,10 @@ export interface Plan {
    * Amount in whole euro cents.
    */
   budget_cents: number;
+  /**
+   * Order-level delivery. None retains legacy per-item snapshot fees.
+   */
+  delivery?: DeliverySummary | null;
   items: (CatalogueItem | OwnedRef)[];
   preferences?: Preference[];
   placements?: ItemPlacement[];
@@ -418,7 +754,7 @@ export interface Verification {
    */
   input_hash: string;
   /**
-   * Sum of price and delivery fee of all catalogue items.
+   * Product prices plus order charges or legacy per-item delivery.
    */
   total_cents: number;
   violations?: Violation[];
@@ -609,6 +945,7 @@ export interface VerificationContext {
   products: {
     [k: string]: ProductSnapshot;
   };
+  delivery?: DeliveryContext | null;
   required_item_ids?: string[];
   pinned_placements?: ItemPlacement[];
   pinned_product_ids?: {

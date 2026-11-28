@@ -50,6 +50,70 @@
       "title": "CatalogueItem",
       "type": "object"
     },
+    "DeliveryOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "subtotal_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "retailer_id",
+        "item_ids",
+        "subtotal_cents",
+        "fee_cents"
+      ],
+      "title": "DeliveryOrder",
+      "type": "object"
+    },
+    "DeliverySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/DeliveryOrder"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "postal_code",
+        "orders"
+      ],
+      "title": "DeliverySummary",
+      "type": "object"
+    },
     "ItemPlacement": {
       "additionalProperties": false,
       "properties": {
@@ -189,8 +253,16 @@
           "minimum": 0,
           "type": "integer"
         },
+        "delivery_mode": {
+          "default": "per_item",
+          "enum": [
+            "per_item",
+            "order"
+          ],
+          "type": "string"
+        },
         "delivery_fee_cents": {
-          "description": "Delivery fee for this item; counted in the plan total and the budget check.",
+          "description": "Per-item fee in legacy mode. Must be zero in order mode; the trusted order quotation then supplies delivery charges.",
           "minimum": 0,
           "type": "integer"
         },
@@ -231,7 +303,7 @@
           "type": "string"
         },
         "total_cents": {
-          "description": "Sum of price and delivery fee of all catalogue items.",
+          "description": "Product prices plus order charges or legacy per-item delivery.",
           "minimum": 0,
           "type": "integer"
         },
@@ -360,6 +432,18 @@
       "description": "Amount in whole euro cents.",
       "minimum": 0,
       "type": "integer"
+    },
+    "delivery": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DeliverySummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Order-level delivery. None retains legacy per-item snapshot fees."
     },
     "items": {
       "items": {

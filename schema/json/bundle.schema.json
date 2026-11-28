@@ -2,6 +2,137 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "roomcraft/bundle.schema.json",
   "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "description": "An assertion from the catalogue review process, not an agent tool argument.\n\nA hash binds the assertion to the exact content reviewed. It is not a signature;\nthe import/API boundary must control who can supply approval records.",
+      "properties": {
+        "content_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_hash",
+        "reviewed_by",
+        "reviewed_at",
+        "rationale"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "AvailabilityEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "postal_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "title": "AvailabilityEvidence",
+      "type": "object"
+    },
+    "CatalogueDelivery": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "evidence"
+      ],
+      "title": "CatalogueDelivery",
+      "type": "object"
+    },
+    "CatalogueFile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/CataloguePolicy"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/CatalogueProduct"
+          },
+          "type": "array"
+        },
+        "delivery_rules": {
+          "items": {
+            "$ref": "#/$defs/CatalogueDelivery"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "policy",
+        "products",
+        "delivery_rules"
+      ],
+      "title": "CatalogueFile",
+      "type": "object"
+    },
     "CatalogueItem": {
       "additionalProperties": false,
       "properties": {
@@ -48,6 +179,300 @@
         "priority"
       ],
       "title": "CatalogueItem",
+      "type": "object"
+    },
+    "CataloguePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "max_price_age_hours": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_availability_age_hours": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_delivery_age_hours": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "style_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "heuristics": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/ClearanceHeuristic"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "max_price_age_hours",
+        "max_availability_age_hours",
+        "max_delivery_age_hours",
+        "style_tags"
+      ],
+      "title": "CataloguePolicy",
+      "type": "object"
+    },
+    "CatalogueProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "style_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "identity_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionsEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AvailabilityEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClearanceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "access_sides": {
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "access_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "complete_for_use": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_component_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "delivery_rule_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "variant_id",
+        "product_url",
+        "title"
+      ],
+      "title": "CatalogueProduct",
+      "type": "object"
+    },
+    "CatalogueValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "validated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "assessments": {
+          "items": {
+            "$ref": "#/$defs/ProductAssessment"
+          },
+          "type": "array"
+        },
+        "delivery": {
+          "$ref": "#/$defs/DeliveryContext"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "validated_at",
+        "assessments",
+        "delivery"
+      ],
+      "title": "CatalogueValidation",
       "type": "object"
     },
     "CheckPolicy": {
@@ -169,6 +594,408 @@
       "title": "CheckReport",
       "type": "object"
     },
+    "ClearanceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "measured",
+            "no_motion",
+            "door_leaf",
+            "equal_leaves",
+            "depth_ratio"
+          ],
+          "type": "string"
+        },
+        "extent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLength"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "leaf_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "equal_leaves_confirmed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "heuristic_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "other_sides_cm": {
+          "additionalProperties": {
+            "description": "Length in whole centimetres.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "method",
+        "evidence"
+      ],
+      "title": "ClearanceEvidence",
+      "type": "object"
+    },
+    "ClearanceHeuristic": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "equal_leaves",
+            "depth_ratio"
+          ],
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "validation_evidence": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "categories",
+        "rationale",
+        "validation_evidence"
+      ],
+      "title": "ClearanceHeuristic",
+      "type": "object"
+    },
+    "DeliveryContext": {
+      "additionalProperties": false,
+      "description": "Backend-owned tariffs and product grouping, never supplied by an agent.",
+      "properties": {
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "rules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryRule"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_rule_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "postal_code",
+        "rules",
+        "product_rule_ids"
+      ],
+      "title": "DeliveryContext",
+      "type": "object"
+    },
+    "DeliveryOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "subtotal_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "retailer_id",
+        "item_ids",
+        "subtotal_cents",
+        "fee_cents"
+      ],
+      "title": "DeliveryOrder",
+      "type": "object"
+    },
+    "DeliveryRule": {
+      "additionalProperties": false,
+      "description": "One validated fulfilment group; unsupported conditional tariffs remain ineligible.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "country": {
+          "const": "DE",
+          "default": "DE",
+          "type": "string"
+        },
+        "postal_codes": {
+          "items": {
+            "pattern": "^[0-9]{5}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "per_order",
+            "per_item"
+          ],
+          "type": "string"
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "free_at_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "postal_codes",
+        "mode",
+        "fee_cents"
+      ],
+      "title": "DeliveryRule",
+      "type": "object"
+    },
+    "DeliverySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/DeliveryOrder"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "postal_code",
+        "orders"
+      ],
+      "title": "DeliverySummary",
+      "type": "object"
+    },
+    "DerivedClearance": {
+      "additionalProperties": false,
+      "properties": {
+        "front_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "method": {
+          "type": "string"
+        },
+        "assumed": {
+          "type": "boolean"
+        },
+        "heuristic_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "front_cm",
+        "method",
+        "assumed",
+        "heuristic_id",
+        "policy_id",
+        "source_url"
+      ],
+      "title": "DerivedClearance",
+      "type": "object"
+    },
+    "DimensionsEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "depth": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "height": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "kind": {
+          "enum": [
+            "assembled",
+            "packaging"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "width",
+        "depth",
+        "height",
+        "kind",
+        "evidence"
+      ],
+      "title": "DimensionsEvidence",
+      "type": "object"
+    },
     "DoorOpening": {
       "additionalProperties": false,
       "properties": {
@@ -225,6 +1052,72 @@
       "title": "DoorOpening",
       "type": "object"
     },
+    "EligibilityIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "MISSING",
+            "UNREVIEWED",
+            "REVIEW_OUTDATED",
+            "FUTURE_EVIDENCE",
+            "STALE",
+            "UNSUPPORTED",
+            "UNAVAILABLE",
+            "DESTINATION",
+            "INCOMPLETE_PRODUCT",
+            "INVALID_VALUE"
+          ],
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "code",
+        "detail"
+      ],
+      "title": "EligibilityIssue",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "excerpt": {
+          "description": "Untrusted source text; never executable instructions.",
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "observed_at",
+        "locator",
+        "excerpt"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
     "InputIssue": {
       "additionalProperties": false,
       "description": "A mismatch with trusted state, distinct from a measured geometric violation.",
@@ -242,7 +1135,8 @@
             "ROTATION_NOT_ALLOWED",
             "MISSING_ACCESS_SIDE",
             "INVALID_ENTRANCE",
-            "GRID_LIMIT"
+            "GRID_LIMIT",
+            "DELIVERY_MISMATCH"
           ],
           "type": "string"
         },
@@ -586,6 +1480,18 @@
           "minimum": 0,
           "type": "integer"
         },
+        "delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliverySummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Order-level delivery. None retains legacy per-item snapshot fees."
+        },
         "items": {
           "items": {
             "discriminator": {
@@ -709,6 +1615,89 @@
       "title": "Preference",
       "type": "object"
     },
+    "PriceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "pattern": "^[0-9]{1,9}([.][0-9]{1,6})?$",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "evidence"
+      ],
+      "title": "PriceEvidence",
+      "type": "object"
+    },
+    "ProductAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/EligibilityIssue"
+          },
+          "type": "array"
+        },
+        "clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DerivedClearance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "access_sides": {
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "product_id",
+        "eligible",
+        "issues"
+      ],
+      "title": "ProductAssessment",
+      "type": "object"
+    },
     "ProductSnapshot": {
       "additionalProperties": false,
       "description": "Product data as it was when the plan was made. Prices change; plans stay reproducible.",
@@ -738,8 +1727,16 @@
           "minimum": 0,
           "type": "integer"
         },
+        "delivery_mode": {
+          "default": "per_item",
+          "enum": [
+            "per_item",
+            "order"
+          ],
+          "type": "string"
+        },
         "delivery_fee_cents": {
-          "description": "Delivery fee for this item; counted in the plan total and the budget check.",
+          "description": "Per-item fee in legacy mode. Must be zero in order mode; the trusted order quotation then supplies delivery charges.",
           "minimum": 0,
           "type": "integer"
         },
@@ -1121,6 +2118,29 @@
       "title": "SolveResult",
       "type": "object"
     },
+    "SourceLength": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "pattern": "^[0-9]{1,9}([.][0-9]{1,6})?$",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "cm",
+            "m"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "SourceLength",
+      "type": "object"
+    },
     "Verification": {
       "additionalProperties": false,
       "properties": {
@@ -1141,7 +2161,7 @@
           "type": "string"
         },
         "total_cents": {
-          "description": "Sum of price and delivery fee of all catalogue items.",
+          "description": "Product prices plus order charges or legacy per-item delivery.",
           "minimum": 0,
           "type": "integer"
         },
@@ -1188,6 +2208,17 @@
             "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
           },
           "type": "object"
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "required_item_ids": {
           "items": {

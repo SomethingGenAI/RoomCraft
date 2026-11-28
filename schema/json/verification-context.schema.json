@@ -61,6 +61,110 @@
       "title": "CheckPolicy",
       "type": "object"
     },
+    "DeliveryContext": {
+      "additionalProperties": false,
+      "description": "Backend-owned tariffs and product grouping, never supplied by an agent.",
+      "properties": {
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "rules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryRule"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_rule_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "postal_code",
+        "rules",
+        "product_rule_ids"
+      ],
+      "title": "DeliveryContext",
+      "type": "object"
+    },
+    "DeliveryRule": {
+      "additionalProperties": false,
+      "description": "One validated fulfilment group; unsupported conditional tariffs remain ineligible.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "country": {
+          "const": "DE",
+          "default": "DE",
+          "type": "string"
+        },
+        "postal_codes": {
+          "items": {
+            "pattern": "^[0-9]{5}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "per_order",
+            "per_item"
+          ],
+          "type": "string"
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "free_at_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "postal_codes",
+        "mode",
+        "fee_cents"
+      ],
+      "title": "DeliveryRule",
+      "type": "object"
+    },
     "ItemPlacement": {
       "additionalProperties": false,
       "properties": {
@@ -128,8 +232,16 @@
           "minimum": 0,
           "type": "integer"
         },
+        "delivery_mode": {
+          "default": "per_item",
+          "enum": [
+            "per_item",
+            "order"
+          ],
+          "type": "string"
+        },
         "delivery_fee_cents": {
-          "description": "Delivery fee for this item; counted in the plan total and the budget check.",
+          "description": "Per-item fee in legacy mode. Must be zero in order mode; the trusted order quotation then supplies delivery charges.",
           "minimum": 0,
           "type": "integer"
         },
@@ -176,6 +288,17 @@
         "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
       },
       "type": "object"
+    },
+    "delivery": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DeliveryContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "required_item_ids": {
       "items": {

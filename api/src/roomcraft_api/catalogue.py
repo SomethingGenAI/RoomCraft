@@ -1,0 +1,334 @@
+"""Evidence-aware catalogue intake. No networking, model calls or implied approvals."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from datetime import UTC, datetime, timedelta
+from fractions import Fraction
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from roomcraft_schema.catalogue import (
+    CatalogueDelivery,
+    CatalogueFile,
+    CataloguePolicy,
+    CatalogueProduct,
+    CatalogueValidation,
+    DerivedClearance,
+    EligibilityIssue,
+    Evidence,
+    ProductAssessment,
+    SourceLength,
+)
+from roomcraft_schema.commerce import DeliveryContext
+from roomcraft_schema.plan import ProductSnapshot
+
+
+def review_hash(record: BaseModel) -> str:
+    """Hash reviewable content; this computes no approval and authenticates no reviewer."""
+    raw = record.model_dump(mode="json", exclude={"approval"})
+    return _hash(raw)
+
+
+def centimetres(length: SourceLength) -> Fraction:
+    """Convert explicit source units exactly, retaining the source value in the record."""
+    length = SourceLength.model_validate(length.model_dump())
+    return Fraction(length.value) * {"mm": Fraction(1, 10), "cm": 1, "m": 100}[length.unit]
+
+
+def validate_catalogue(
+    catalogue: CatalogueFile, *, postal_code: str, as_of: datetime
+) -> CatalogueValidation:
+    """Release only eligible snapshots at an explicit instant and delivery destination.
+
+    The caller controls the review/import boundary; agent arguments must never supply
+    this file or approvals. Existing plan snapshots are immutable when new data arrives.
+    """
+    if as_of.tzinfo is None or as_of.utcoffset() is None:
+        raise ValueError("catalogue validation requires an aware timestamp")
+    catalogue = CatalogueFile.model_validate(catalogue.model_dump())
+    delivery = DeliveryContext(postal_code=postal_code, rules={}, product_rule_ids={})
+    policy = catalogue.policy
+    policy_issues = _review(policy, "policy", as_of)
+    rules = {r.id: r for r in catalogue.delivery_rules}
+    assessments = []
+    for product in catalogue.products:
+        issues = policy_issues + _review(product, "product", as_of)
+        sources = [
+            s
+            for s in (
+                product.identity_evidence,
+                product.access_evidence,
+                product.dimensions.evidence if product.dimensions else None,
+                product.price.evidence if product.price else None,
+                product.availability.evidence if product.availability else None,
+                product.clearance.evidence if product.clearance else None,
+            )
+            if s is not None
+        ]
+        for source in sources:
+            issues.extend(_source(source, "evidence", as_of))
+            if product.approval is not None and product.approval.reviewed_at < source.observed_at:
+                issues.append(
+                    _issue("product", "REVIEW_OUTDATED", "Review predates source observation.")
+                )
+        for field in (
+            "identity_evidence",
+            "category",
+            "image_url",
+            "dimensions",
+            "price",
+            "availability",
+            "clearance",
+            "access_evidence",
+            "delivery_rule_id",
+        ):
+            if getattr(product, field) is None:
+                issues.append(_issue(field, "MISSING", "Required catalogue evidence is missing."))
+        if not product.style_tags or not set(product.style_tags).issubset(policy.style_tags):
+            issues.append(
+                _issue("style_tags", "UNSUPPORTED", "Style tags must use the agreed vocabulary.")
+            )
+        if not product.access_sides or len(set(product.access_sides)) != len(product.access_sides):
+            issues.append(
+                _issue("access_sides", "MISSING", "Explicit unique access sides are required.")
+            )
+        if product.complete_for_use is not True or product.required_component_ids:
+            issues.append(
+                _issue(
+                    "components",
+                    "INCOMPLETE_PRODUCT",
+                    "Required components must be included and costed.",
+                )
+            )
+        dimensions = None
+        if product.dimensions is not None:
+            dims = product.dimensions
+            if dims.kind != "assembled":
+                issues.append(
+                    _issue(
+                        "dimensions", "UNSUPPORTED", "Packaging dimensions cannot establish fit."
+                    )
+                )
+            dimensions = tuple(_ceil(centimetres(v)) for v in (dims.width, dims.depth, dims.height))
+            if min(dimensions) <= 0:
+                issues.append(
+                    _issue("dimensions", "INVALID_VALUE", "Assembled dimensions must be positive.")
+                )
+        price_cents = None
+        if product.price is not None:
+            price = product.price
+            amount = Fraction(price.amount) * 100
+            if price.currency != "EUR" or amount.denominator != 1:
+                issues.append(
+                    _issue("price", "UNSUPPORTED", "Price must be EUR in exact whole cents.")
+                )
+            else:
+                price_cents = int(amount)
+            issues.extend(_source(price.evidence, "price", as_of, policy.max_price_age_hours))
+        if product.availability is not None:
+            availability = product.availability
+            if availability.state != "available":
+                issues.append(
+                    _issue("availability", "UNAVAILABLE", "Availability is unknown or unavailable.")
+                )
+            if postal_code not in availability.postal_codes:
+                issues.append(
+                    _issue(
+                        "availability",
+                        "DESTINATION",
+                        "Availability is not confirmed for the destination.",
+                    )
+                )
+            issues.extend(
+                _source(
+                    availability.evidence, "availability", as_of, policy.max_availability_age_hours
+                )
+            )
+        clearance = _derive_clearance(product, policy, issues)
+        tariff = rules.get(product.delivery_rule_id)
+        if tariff is None or tariff.rule is None:
+            issues.append(
+                _issue("delivery", "MISSING", "A supported, sourced delivery rule is required.")
+            )
+        else:
+            issues.extend(_review(tariff, "delivery", as_of))
+            issues.extend(
+                _source(tariff.evidence, "delivery", as_of, policy.max_delivery_age_hours)
+            )
+            if (
+                tariff.approval is not None
+                and tariff.approval.reviewed_at < tariff.evidence.observed_at
+            ):
+                issues.append(
+                    _issue(
+                        "delivery", "REVIEW_OUTDATED", "Delivery review predates the observation."
+                    )
+                )
+            if tariff.rule.retailer_id != product.retailer_id:
+                issues.append(
+                    _issue("delivery", "INVALID_VALUE", "Tariff belongs to a different retailer.")
+                )
+            if postal_code not in tariff.rule.postal_codes:
+                issues.append(
+                    _issue("delivery", "DESTINATION", "Tariff does not cover the destination.")
+                )
+        snapshot = None
+        if not issues:
+            assert dimensions is not None and price_cents is not None and clearance is not None
+            assert tariff is not None and tariff.rule is not None and product.price is not None
+            snapshot = ProductSnapshot(
+                w_cm=dimensions[0],
+                d_cm=dimensions[1],
+                height_cm=dimensions[2],
+                front_clearance_cm=clearance.front_cm,
+                price_cents=price_cents,
+                delivery_fee_cents=0,
+                delivery_mode="order",
+                price_checked_at=product.price.evidence.observed_at.date(),
+            )
+            delivery.rules[tariff.id] = tariff.rule
+            delivery.product_rule_ids[product.id] = tariff.id
+        assessments.append(
+            ProductAssessment(
+                product_id=product.id,
+                eligible=not issues,
+                issues=issues,
+                clearance=clearance,
+                snapshot=snapshot,
+                access_sides=product.access_sides,
+            )
+        )
+    return CatalogueValidation(
+        snapshot_id=_hash(catalogue.model_dump(mode="json")),
+        validated_at=as_of,
+        assessments=assessments,
+        delivery=delivery,
+    )
+
+
+def _derive_clearance(
+    product: CatalogueProduct, policy: CataloguePolicy, issues: list[EligibilityIssue]
+) -> DerivedClearance | None:
+    data = product.clearance
+    if data is None:
+        return None
+    if set(data.other_sides_cm) != {"left", "back", "right"}:
+        issues.append(
+            _issue("clearance", "MISSING", "Other operational clearance sides are unknown.")
+        )
+    elif any(data.other_sides_cm.values()):
+        issues.append(
+            _issue(
+                "clearance", "UNSUPPORTED", "Non-front operating envelopes need geometry support."
+            )
+        )
+    method = data.method
+    assumed = method in ("equal_leaves", "depth_ratio")
+    extent = None
+    if method in ("measured", "door_leaf"):
+        if data.extent is not None:
+            extent = centimetres(data.extent)
+            if method == "door_leaf" and extent <= 0:
+                extent = None
+    elif method == "no_motion":
+        extent = Fraction(0)
+        if data.extent is not None or data.heuristic_id is not None or data.leaf_count is not None:
+            issues.append(
+                _issue(
+                    "clearance",
+                    "INVALID_VALUE",
+                    "No-motion evidence has conflicting mechanism fields.",
+                )
+            )
+    else:
+        rule = policy.heuristics.get(data.heuristic_id)
+        if rule is None or rule.method != method or product.category not in rule.categories:
+            issues.append(
+                _issue(
+                    "clearance",
+                    "UNREVIEWED",
+                    "No matching category heuristic is approved in the policy.",
+                )
+            )
+        elif product.dimensions is not None:
+            if method == "equal_leaves" and data.equal_leaves_confirmed and data.leaf_count:
+                extent = centimetres(product.dimensions.width) / data.leaf_count
+            elif method == "depth_ratio":
+                extent = centimetres(product.dimensions.depth) * Fraction(
+                    rule.numerator, rule.denominator
+                )
+    if extent is None:
+        issues.append(
+            _issue("clearance", "MISSING", "The derivation lacks required mechanism measurements.")
+        )
+        return None
+    return DerivedClearance(
+        front_cm=_ceil(extent),
+        method=method,
+        assumed=assumed,
+        heuristic_id=data.heuristic_id,
+        policy_id=policy.id,
+        source_url=data.evidence.url,
+    )
+
+
+def _ceil(value: Fraction) -> int:
+    return (value.numerator + value.denominator - 1) // value.denominator
+
+
+def _hash(value: object) -> str:
+    data = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(data.encode()).hexdigest()
+
+
+def _issue(field: str, code: str, detail: str) -> EligibilityIssue:
+    return EligibilityIssue(field=field, code=code, detail=detail)
+
+
+def _review(
+    record: CataloguePolicy | CatalogueProduct | CatalogueDelivery, field: str, as_of: datetime
+) -> list[EligibilityIssue]:
+    approval = record.approval
+    if approval is None:
+        return [_issue(field, "UNREVIEWED", "No recorded approval for these facts.")]
+    if approval.content_hash != review_hash(record):
+        return [_issue(field, "REVIEW_OUTDATED", "The record changed after approval.")]
+    if approval.reviewed_at > as_of:
+        return [_issue(field, "FUTURE_EVIDENCE", "Review timestamp is in the future.")]
+    return []
+
+
+def _source(
+    evidence: Evidence, field: str, as_of: datetime, max_age_hours: int | None = None
+) -> list[EligibilityIssue]:
+    age = as_of - evidence.observed_at
+    if age < timedelta(0):
+        return [_issue(field, "FUTURE_EVIDENCE", "Observation timestamp is in the future.")]
+    if max_age_hours is not None and age > timedelta(hours=max_age_hours):
+        return [_issue(field, "STALE", "Observation exceeds the configured freshness limit.")]
+    return []
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Validate a catalogue without importing or approving it."
+    )
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--postal-code", required=True)
+    parser.add_argument(
+        "--at", help="ISO timestamp for reproducible checks; default: current UTC time"
+    )
+    args = parser.parse_args()
+    catalogue = CatalogueFile.model_validate_json(args.file.read_text())
+    as_of = datetime.fromisoformat(args.at) if args.at else datetime.now(UTC)
+    result = validate_catalogue(catalogue, postal_code=args.postal_code, as_of=as_of)
+    print(result.model_dump_json(indent=2))
+    return 0 if all(a.eligible for a in result.assessments) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

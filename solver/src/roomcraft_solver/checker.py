@@ -30,7 +30,7 @@ from roomcraft_schema import (
 
 # Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
 Rect = tuple[float, float, float, float]
-CHECKER_VERSION = "independent-0.1.0"
+CHECKER_VERSION = "independent-0.2.0"
 
 
 @dataclass(frozen=True)
@@ -90,19 +90,19 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
     plan = Plan.model_validate(plan.model_dump(exclude={"verification"}))
     context = VerificationContext.model_validate(context.model_dump())
     issues = _check_trusted_inputs(room, plan, context)
+    from .checker_budget import check_budget_inputs
+
+    total, budget_issues = check_budget_inputs(plan, context)
+    issues.extend(budget_issues)
     violations: list[Violation] = []
     placed = {p.item: p for p in plan.placements}
     owned = {o.id: o for o in room.owned_items}
     items: list[_Item] = []
-    total: int | None = 0
     for selection in plan.items:
         if isinstance(selection, CatalogueItem):
             data = context.products.get(selection.product_id)
             if data is None:
-                total = None
                 continue
-            if total is not None:
-                total += data.price_cents + data.delivery_fee_cents
         else:
             data = owned.get(selection.owned_item_id)
             if data is None or data.mode == "replace":

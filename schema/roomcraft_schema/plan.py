@@ -13,6 +13,7 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from .commerce import DeliverySummary
 from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
 from .room import Room
 
@@ -29,10 +30,20 @@ class ProductSnapshot(StrictModel):
         description="Free space needed in front, e.g. for doors or drawers. 0 if none."
     )
     price_cents: Cents
+    delivery_mode: Literal["per_item", "order"] = "per_item"
     delivery_fee_cents: Cents = Field(
-        description="Delivery fee for this item; counted in the plan total and the budget check."
+        description=(
+            "Per-item fee in legacy mode. Must be zero in order mode; "
+            "the trusted order quotation then supplies delivery charges."
+        )
     )
     price_checked_at: dt.date
+
+    @model_validator(mode="after")
+    def _delivery_mode(self) -> ProductSnapshot:
+        if self.delivery_mode == "order" and self.delivery_fee_cents:
+            raise ValueError("order-priced snapshots must not also contain a per-item fee")
+        return self
 
 
 class CatalogueItem(StrictModel):
@@ -140,7 +151,9 @@ class Verification(StrictModel):
         pattern=r"^sha256:[0-9a-f]{64}$",
         description="compute_input_hash() of the room and plan inputs this result was made for.",
     )
-    total_cents: Cents = Field(description="Sum of price and delivery fee of all catalogue items.")
+    total_cents: Cents = Field(
+        description="Product prices plus order charges or legacy per-item delivery."
+    )
     violations: list[Violation] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -163,6 +176,10 @@ class Plan(StrictModel):
         description="Identifies the catalogue version used (format: see docs/decisions.md).",
     )
     budget_cents: Cents
+    delivery: DeliverySummary | None = Field(
+        default=None,
+        description="Order-level delivery. None retains legacy per-item snapshot fees.",
+    )
     items: list[PlanItem]
     preferences: list[Preference] = Field(default_factory=list)
     placements: list[ItemPlacement] = Field(default_factory=list)
@@ -171,7 +188,15 @@ class Plan(StrictModel):
     )
 
     def total_cents(self) -> int:
-        """Price plus delivery fee of every catalogue item. Owned items cost nothing."""
+        """Product prices plus order delivery, or explicit legacy per-item fees."""
+        if self.delivery is not None:
+            return sum(
+                i.snapshot.price_cents for i in self.items if isinstance(i, CatalogueItem)
+            ) + sum(order.fee_cents for order in self.delivery.orders)
+        if any(
+            i.snapshot.delivery_mode == "order" for i in self.items if isinstance(i, CatalogueItem)
+        ):
+            raise ValueError("order-priced products need a delivery quotation before totalling")
         return sum(
             i.snapshot.price_cents + i.snapshot.delivery_fee_cents
             for i in self.items
@@ -185,6 +210,23 @@ class Plan(StrictModel):
         if dupes:
             raise ValueError(f"duplicate plan item ids: {dupes}")
         known = set(ids)
+        if self.delivery is not None:
+            catalogue_ids = {i.id for i in self.items if isinstance(i, CatalogueItem)}
+            delivered = {item for order in self.delivery.orders for item in order.item_ids}
+            if delivered != catalogue_ids:
+                raise ValueError("delivery must cover every selected catalogue item exactly once")
+            if any(
+                i.snapshot.delivery_fee_cents for i in self.items if isinstance(i, CatalogueItem)
+            ):
+                raise ValueError("order delivery cannot also charge legacy per-item delivery fees")
+            if any(
+                i.snapshot.delivery_mode != "order"
+                for i in self.items
+                if isinstance(i, CatalogueItem)
+            ):
+                raise ValueError(
+                    "order delivery requires explicitly order-priced product snapshots"
+                )
 
         owned_refs = [i.owned_item_id for i in self.items if isinstance(i, OwnedRef)]
         twice_owned = sorted({o for o in owned_refs if owned_refs.count(o) > 1})
@@ -307,6 +349,12 @@ def compute_input_hash(plan: Plan, room: Room) -> str:
             },
         ),
     }
+    if plan.delivery is not None:
+        data["plan"]["delivery"] = plan.delivery.model_dump(mode="json")
+    # Preserve v1 legacy identities; an explicit order mode is a new, hashed constraint.
+    for item in data["plan"]["items"]:
+        if item["source"] == "catalogue" and item["snapshot"]["delivery_mode"] == "per_item":
+            del item["snapshot"]["delivery_mode"]
     canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 

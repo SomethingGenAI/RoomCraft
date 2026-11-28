@@ -1,8 +1,10 @@
 # Planning engine
 
 Independent verification, CP-SAT placement, weighted preferences and bounded rule-first
-recovery are implemented as an in-process library. Catalogue eligibility/import, the real
-model adapter and application integration are still to be implemented on this branch.
+recovery are implemented as an in-process library. Catalogue evidence validation and exact
+order quotation are implemented too; see [catalogue status](../data/catalogue/README.md).
+Production product/policy review, persistence, the real model adapter and application
+integration remain outstanding.
 This work is based on the unmerged shared-schema PR #2, not a replacement for it.
 
 ## Library interface
@@ -82,6 +84,13 @@ original pin positions **and product identities**, required access sides, entran
 and explicit `CheckPolicy`. All required access sides must be reachable. Directions are
 local to the item and rotate with it. Missing access information blocks acceptance.
 
+New catalogue snapshots are explicitly order-priced. Pass their validated DeliveryContext;
+missing context cannot fall back to zero delivery. The solver discards candidate quotations
+and recalculates flat-order/per-item charges and subtotal thresholds after every selection
+change. The independent checker computes the total separately and rejects mismatched groups,
+destinations or fees. Plan.total_cents() includes order fees and refuses an unquoted order-priced
+selection. Existing per-item snapshots are an explicit legacy format, not an import fallback.
+
 There are no production defaults for walkway width, window depth, radiator margin or
 allowed rotations. Tests use explicit synthetic policies, not team-approved physical
 measurements. The shared schema uses whole cm, whole euro cents, a top-left domain
@@ -138,6 +147,6 @@ clearances/access, concave rooms, one-cm walkway/budget boundaries, roof edges a
 slopes, thin barriers, forged verification, altered catalogue facts, fixed/owned items,
 pin substitution, incomplete results and non-mutating drag previews. These are labelled
 synthetic regression cases, not physical validation, catalogue evidence or the frozen
-test set. Real catalogue delivery aggregation and required-category matching remain
-upstream integration work; this checker currently verifies the supplied eligible product
-snapshots and trusted required item IDs.
+test set. Order delivery aggregation is covered by test_delivery.py; approved real tariffs,
+required-category matching, persistent request logging and browser integration remain work.
+The checker still requires backend-owned eligible snapshots and trusted required item IDs.

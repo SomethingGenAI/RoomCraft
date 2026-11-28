@@ -19,7 +19,8 @@
             "ROTATION_NOT_ALLOWED",
             "MISSING_ACCESS_SIDE",
             "INVALID_ENTRANCE",
-            "GRID_LIMIT"
+            "GRID_LIMIT",
+            "DELIVERY_MISMATCH"
           ],
           "type": "string"
         },

@@ -43,7 +43,9 @@ def solve_with_recovery(
     limits = SolveLimits.model_validate(limits.model_dump())
     room = Room.model_validate(room.model_dump())
     context = VerificationContext.model_validate(context.model_dump())
-    selection = Plan.model_validate(selection.model_dump(exclude={"verification", "placements"}))
+    selection = Plan.model_validate(
+        selection.model_dump(exclude={"verification", "placements", "delivery"})
+    )
     original = selection.model_copy(deep=True)
     protected = set(context.required_item_ids) | {p.item for p in context.pinned_placements}
     protected |= {
@@ -138,7 +140,7 @@ def solve_with_recovery(
                 return finish("needs_substitution")
             try:
                 selection = Plan.model_validate(
-                    proposed.model_dump(exclude={"verification", "placements"})
+                    proposed.model_dump(exclude={"verification", "placements", "delivery"})
                 )
             except ValidationError:
                 invalid = SolveResult(
@@ -173,7 +175,7 @@ def _optional(selection: Plan, protected: set[str]) -> list[CatalogueItem]:
 
 
 def _without(selection: Plan, item_id: str) -> Plan:
-    data = selection.model_dump(exclude={"verification", "placements"})
+    data = selection.model_dump(exclude={"verification", "placements", "delivery"})
     data["items"] = [i.model_dump() for i in selection.items if i.id != item_id]
     data["preferences"] = [
         p.model_dump() for p in selection.preferences if p.item != item_id and p.target != item_id

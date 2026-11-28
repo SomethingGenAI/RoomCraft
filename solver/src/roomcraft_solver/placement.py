@@ -21,6 +21,7 @@ from roomcraft_schema import (
 from roomcraft_schema.solving import SolveStatus
 
 from .checker import report_is_current, verify_plan
+from .costing import quote_delivery
 from .placement_model import PlacementModel
 
 
@@ -53,7 +54,7 @@ def solve_layout(
         room = Room.model_validate(room.model_dump())
         context = VerificationContext.model_validate(context.model_dump())
         # Do not parse a candidate-supplied verification or proposed placement.
-        data = selection.model_dump(exclude={"verification", "placements"})
+        data = selection.model_dump(exclude={"verification", "placements", "delivery"})
         data["placements"] = []
         selection = Plan.model_validate(data)
     except ValidationError:
@@ -67,6 +68,10 @@ def solve_layout(
             if original is not None and original.mode == "fixed":
                 positions[item.id] = ItemPlacement(item=item.id, **original.placement.model_dump())
     selection.placements = list(positions.values())
+    try:
+        selection.delivery = quote_delivery(selection, context)
+    except ValueError:
+        return outcome("invalid_input", "Delivery cannot be quoted from the trusted catalogue.")
     if check_plan_against_room(selection, room):
         return outcome("invalid_input", "Selection references do not match the room.")
     report = verify_plan(room, selection, context)

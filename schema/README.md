@@ -12,6 +12,10 @@ roomcraft_schema/   Pydantic models (edit these)
   room.py           Room, openings, obstacles, sloped zones, keep-free zones, owned items
   plan.py           Plan, selection, preferences, placements, verification,
                     check_plan_against_room(), compute_input_hash(), can_show_plan()
+  checking.py       trusted verification context, policy and independent reports
+  solving.py        bounded solve/recovery outcomes and feedback
+  catalogue.py      source evidence, review assertions, policies and eligibility results
+  commerce.py       trusted delivery rules and per-selection order summaries
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
 examples/           a valid room, a verified plan and a rejected plan
@@ -55,6 +59,12 @@ JSON Schema and TypeScript are generated with the room/plan types. A candidate's
 `verification` field is never sufficient evidence: the backend must run the real
 checker and ensure its report is complete, passed and current for the trusted context.
 See [the verifier interface and limitations](../solver/README.md).
+
+ROO-18 extends this with catalogue evidence/eligibility and explicit order delivery. New
+catalogue products require their trusted delivery context; a missing quote cannot mean free
+shipping. Order summaries are part of verification identity. Legacy per-item plan hashes remain
+stable when no order fields are used. See [catalogue intake](../data/catalogue/README.md) for
+source preservation, exact normalization, unapproved candidates and current integration limits.
 
 ## Commands
 

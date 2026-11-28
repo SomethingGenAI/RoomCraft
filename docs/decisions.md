@@ -46,6 +46,40 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Catalogue evidence and order delivery implementation (ROO-18, schema boundary)
+
+**28 Nov 2026, Nam's full-Subgroup-A request; shared contract review pending.** Owners for
+review: Nam/Luis (A) and Ishani (B). Implemented code does not mean these reviewers approved
+the policy, data or contract. No production numeric clearance/freshness default is selected.
+
+- Shared catalogue models retain exact variants, source excerpts/URLs/dates, decimal source
+  units, review assertions and a versioned policy. Validation releases no solver snapshot for
+  missing, unreviewed, changed-after-review, stale, unavailable or unsupported data. Approval
+  hashes bind content, not reviewer identity; only the controlled import/review path may supply
+  them. No agent tool or public HTTP route accepts approvals or trusted context.
+- Use exact rational unit conversion and round dimensions/operating extents upward to cm.
+  Money must resolve to exact EUR cents. Preserve the original source values. Clearance can
+  use measured extent, leaf width or evidenced zero; equal-leaf/depth-ratio heuristics require
+  matching category policy, inputs and recorded validation evidence. Non-front operational
+  envelopes remain unsupported and ineligible. Access sides are still explicit.
+- New eligible products use explicit order delivery. Trusted fulfilment rules support flat
+  order/item fees and optional subtotal thresholds for specified postcodes. The solver
+  requotes after every selection change, including lost free shipping. The independent budget
+  checker recomputes from raw prices/rules and compares the quote. Missing delivery context
+  blocks acceptance rather than treating a zero per-item field as free shipping.
+- Existing per-item snapshots retain their legacy semantics. Order summaries and pricing mode
+  enter verification identity; legacy hashes remain stable when no order fields are used.
+  Unsupported tariff conditions must remain unquoted/ineligible, not approximated silently.
+- An offline IKEA Germany JSON-LD parser verifies exact variant/offer identity and extracts
+  candidates without executing page code. A real BILLY candidate is recorded from 28 Nov;
+  it is unapproved and lacks fulfilment/clearance/access evidence. Generic InStock is not
+  destination-specific stock. No recurring acquisition policy or external write is implied.
+
+[Catalogue interface, commands and limitations](../data/catalogue/README.md). The full catalogue,
+production policy review, database persistence/refresh, second retailer and image embeddings
+remain outstanding. A synthetic integration test reaches real CP-SAT and independent checking;
+it is not evidence of a real buyable plan, browser acceptance or physical evaluation.
+
 ### Catalogue clearance policy draft (ROO-18)
 
 **28 Nov 2026, Nam requested dimension-derived heuristics. Proposed for A+B review;
@@ -78,8 +112,8 @@ and current availability evidence. A clearance calculation alone cannot approve 
 Production walkway/window/radiator values, price and availability age thresholds, delivery
 aggregation and assumption-validation criteria remain unapproved. Configure them explicitly
 and version them with the catalogue rather than installing the synthetic test policy as a
-default. Next implementation: shared evidence/eligibility models, deterministic derivations
-and order quotation, followed by source-backed candidate curation and policy review.
+default. The implementation entry above now covers shared evidence/eligibility models,
+deterministic derivations and order quotation. Source-backed curation and policy review remain.
 
 ### CP-SAT placement and bounded recovery (ROO-19/30/31/33, schema boundary)
 
@@ -207,6 +241,8 @@ and the production policy still need the review already listed above.
 - Verification results are structured: a `code` plus numbers (`amount_cm`, `amount_cents`). User-facing explanations insert these numbers and never generate them.
 
 #### Budget and delivery
+- The following describes the original schema PR. New catalogue-backed plans use explicit
+  order mode, described in the ROO-18 implementation entry above.
 - `Verification.total_cents` = price + delivery fee of every catalogue item; owned items cost nothing (`Plan.total_cents()`). The budget check compares this total with `budget_cents`. The schema rejects a verification whose total doesn't match the items.
 - Delivery fees are added per item in v1. When several items come from one retailer order this overstates the total, which errs on the side of staying within budget. Per-order delivery is decided with ROO-18 ("delivery aggregation").
 

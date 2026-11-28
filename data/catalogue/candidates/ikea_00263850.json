@@ -1,0 +1,65 @@
+{
+  "id": "ikea_00263850",
+  "retailer_id": "ikea_de",
+  "variant_id": "00263850",
+  "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/",
+  "title": "BILLY Bücherregal - weiß 80x28x202 cm",
+  "category": "shelf",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-weiss__1590272_pe1038911_s5.jpg",
+  "image_sha256": null,
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/",
+    "observed_at": "2026-11-28T15:54:24.573571Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"002.638.50\",\"name\":\"BILLY Bücherregal - weiß 80x28x202 cm\",\"width\":\"80 cm\",\"depth\":\"28 cm\",\"height\":\"202 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "28",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "202",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/",
+      "observed_at": "2026-11-28T15:54:24.573571Z",
+      "locator": "Product JSON-LD width/depth/height",
+      "excerpt": "{\"width\":\"80 cm\",\"depth\":\"28 cm\",\"height\":\"202 cm\"}"
+    }
+  },
+  "price": {
+    "amount": "49.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/",
+      "observed_at": "2026-11-28T15:54:24.573571Z",
+      "locator": "Product JSON-LD offers.price/priceCurrency",
+      "excerpt": "{\"price\":\"49.99\",\"priceCurrency\":\"EUR\"}"
+    }
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/",
+      "observed_at": "2026-11-28T15:54:24.573571Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "delivery_rule_id": null,
+  "approval": null
+}

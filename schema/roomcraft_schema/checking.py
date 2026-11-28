@@ -11,6 +11,7 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
+from .commerce import DeliveryContext
 from .common import Cents, Cm, Id, PositiveCm, Rotation, StrictModel
 from .plan import ItemPlacement, ProductSnapshot, Violation
 
@@ -47,6 +48,7 @@ class VerificationContext(StrictModel):
     budget_cents: Cents
     catalogue_snapshot: str = Field(min_length=1)
     products: dict[Id, ProductSnapshot]
+    delivery: DeliveryContext | None = None
     required_item_ids: list[Id] = Field(default_factory=list)
     pinned_placements: list[ItemPlacement] = Field(default_factory=list)
     pinned_product_ids: dict[Id, Id] = Field(default_factory=dict)
@@ -84,6 +86,7 @@ class InputIssue(StrictModel):
         "MISSING_ACCESS_SIDE",
         "INVALID_ENTRANCE",
         "GRID_LIMIT",
+        "DELIVERY_MISMATCH",
     ]
     item: Id | None = None
     detail: str

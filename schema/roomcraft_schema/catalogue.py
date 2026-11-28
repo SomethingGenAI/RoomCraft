@@ -1,0 +1,216 @@
+"""Catalogue candidates and evidence. Presence in a file never implies solver eligibility."""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal
+
+from pydantic import AwareDatetime, Field, HttpUrl, StrictBool, StrictInt, model_validator
+
+from .checking import AccessSide
+from .commerce import DeliveryContext, DeliveryRule
+from .common import Cm, Id, StrictModel
+from .plan import ProductSnapshot
+
+DecimalText = Annotated[str, Field(pattern=r"^[0-9]{1,9}([.][0-9]{1,6})?$")]
+
+
+class Evidence(StrictModel):
+    url: HttpUrl
+    observed_at: AwareDatetime
+    locator: str = Field(min_length=1)
+    excerpt: str = Field(
+        min_length=1,
+        max_length=4000,
+        description="Untrusted source text; never executable instructions.",
+    )
+
+
+class Approval(StrictModel):
+    """An assertion from the catalogue review process, not an agent tool argument.
+
+    A hash binds the assertion to the exact content reviewed. It is not a signature;
+    the import/API boundary must control who can supply approval records.
+    """
+
+    content_hash: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    reviewed_by: str = Field(min_length=1)
+    reviewed_at: AwareDatetime
+    rationale: str = Field(min_length=1)
+
+
+class SourceLength(StrictModel):
+    value: DecimalText
+    unit: Literal["mm", "cm", "m"]
+
+
+class DimensionsEvidence(StrictModel):
+    width: SourceLength
+    depth: SourceLength
+    height: SourceLength
+    kind: Literal["assembled", "packaging"]
+    evidence: Evidence
+
+
+class PriceEvidence(StrictModel):
+    amount: DecimalText
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    evidence: Evidence
+
+
+class AvailabilityEvidence(StrictModel):
+    state: Literal["available", "unavailable", "unknown"]
+    postal_codes: list[str] = Field(default_factory=list)
+    evidence: Evidence
+
+
+class ClearanceEvidence(StrictModel):
+    method: Literal["measured", "no_motion", "door_leaf", "equal_leaves", "depth_ratio"]
+    extent: SourceLength | None = None
+    leaf_count: Annotated[StrictInt, Field(ge=1)] | None = None
+    equal_leaves_confirmed: StrictBool = False
+    heuristic_id: Id | None = None
+    other_sides_cm: dict[Literal["left", "back", "right"], Cm] = Field(default_factory=dict)
+    evidence: Evidence
+
+
+class ClearanceHeuristic(StrictModel):
+    id: Id
+    method: Literal["equal_leaves", "depth_ratio"]
+    categories: list[Id] = Field(min_length=1)
+    numerator: Annotated[StrictInt, Field(ge=1)] | None = None
+    denominator: Annotated[StrictInt, Field(ge=1)] | None = None
+    rationale: str = Field(min_length=1)
+    validation_evidence: list[HttpUrl] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _ratio(self) -> ClearanceHeuristic:
+        has_ratio = self.numerator is not None and self.denominator is not None
+        if self.method == "depth_ratio" and not has_ratio:
+            raise ValueError("depth heuristic requires an explicit ratio")
+        if self.method == "equal_leaves" and (
+            self.numerator is not None or self.denominator is not None
+        ):
+            raise ValueError("equal-leaf derivation does not take a depth ratio")
+        return self
+
+
+class CataloguePolicy(StrictModel):
+    id: Id
+    max_price_age_hours: Annotated[StrictInt, Field(ge=1)]
+    max_availability_age_hours: Annotated[StrictInt, Field(ge=1)]
+    max_delivery_age_hours: Annotated[StrictInt, Field(ge=1)]
+    style_tags: list[Id] = Field(min_length=1)
+    heuristics: dict[Id, ClearanceHeuristic] = Field(default_factory=dict)
+    approval: Approval | None = None
+
+    @model_validator(mode="after")
+    def _keys(self) -> CataloguePolicy:
+        if any(key != value.id for key, value in self.heuristics.items()):
+            raise ValueError("heuristic keys must match their ids")
+        return self
+
+
+class CatalogueProduct(StrictModel):
+    id: Id
+    retailer_id: Id
+    variant_id: str = Field(min_length=1)
+    product_url: HttpUrl
+    title: str = Field(min_length=1, max_length=240)
+    category: Id | None = None
+    style_tags: list[Id] = Field(default_factory=list)
+    image_url: HttpUrl | None = None
+    image_sha256: str | None = Field(default=None, pattern=r"^sha256:[0-9a-f]{64}$")
+    identity_evidence: Evidence | None = None
+    dimensions: DimensionsEvidence | None = None
+    price: PriceEvidence | None = None
+    availability: AvailabilityEvidence | None = None
+    clearance: ClearanceEvidence | None = None
+    access_sides: list[AccessSide] = Field(default_factory=list)
+    access_evidence: Evidence | None = None
+    complete_for_use: StrictBool | None = None
+    required_component_ids: list[Id] = Field(default_factory=list)
+    delivery_rule_id: Id | None = None
+    approval: Approval | None = None
+
+
+class CatalogueDelivery(StrictModel):
+    id: Id
+    rule: DeliveryRule | None = None
+    evidence: Evidence
+    approval: Approval | None = None
+
+    @model_validator(mode="after")
+    def _same_id(self) -> CatalogueDelivery:
+        if self.rule is not None and self.rule.id != self.id:
+            raise ValueError("delivery evidence must identify its rule")
+        return self
+
+
+class CatalogueFile(StrictModel):
+    schema_version: Literal["1.0"]
+    policy: CataloguePolicy
+    products: list[CatalogueProduct]
+    delivery_rules: list[CatalogueDelivery]
+
+    @model_validator(mode="after")
+    def _unique(self) -> CatalogueFile:
+        for records in (self.products, self.delivery_rules):
+            ids = [r.id for r in records]
+            if len(ids) != len(set(ids)):
+                raise ValueError("catalogue ids must be unique within each collection")
+        variants = [(p.retailer_id, p.variant_id) for p in self.products]
+        if len(variants) != len(set(variants)):
+            raise ValueError("one exact retailer variant must not have multiple catalogue ids")
+        return self
+
+
+class EligibilityIssue(StrictModel):
+    field: str
+    code: Literal[
+        "MISSING",
+        "UNREVIEWED",
+        "REVIEW_OUTDATED",
+        "FUTURE_EVIDENCE",
+        "STALE",
+        "UNSUPPORTED",
+        "UNAVAILABLE",
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "INVALID_VALUE",
+    ]
+    detail: str
+
+
+class DerivedClearance(StrictModel):
+    front_cm: Cm
+    method: str
+    assumed: bool
+    heuristic_id: Id | None
+    policy_id: Id
+    source_url: HttpUrl
+
+
+class ProductAssessment(StrictModel):
+    product_id: Id
+    eligible: bool
+    issues: list[EligibilityIssue]
+    clearance: DerivedClearance | None = None
+    snapshot: ProductSnapshot | None = None
+    access_sides: list[AccessSide] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _closed_gate(self) -> ProductAssessment:
+        if self.eligible != (
+            not self.issues and self.snapshot is not None and self.clearance is not None
+        ):
+            raise ValueError("eligible requires complete data and no eligibility issues")
+        if not self.eligible and self.snapshot is not None:
+            raise ValueError("ineligible products must not release solver snapshots")
+        return self
+
+
+class CatalogueValidation(StrictModel):
+    snapshot_id: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    validated_at: AwareDatetime
+    assessments: list[ProductAssessment]
+    delivery: DeliveryContext
