@@ -10,8 +10,9 @@ Missing for that candidate: reviewed clearance/access, usable-product/component 
 style tags, destination-specific availability, delivery terms and approval. Generic InStock
 and a country-level shipping destination do not establish Munich fulfilment. No assumption,
 human review, delivery fee, image embedding or eligibility is invented by the importer.
-The complete 80–120-product catalogue, second retailer and confirmed embedding pipeline remain
-outstanding. This candidate is not loaded automatically by the application or tests.
+The complete 80–120-product catalogue and second retailer remain outstanding. The embedding
+pipeline is implemented below and a live image/text smoke check passed. The candidate now
+records the hash of its actually downloaded image. It is not loaded automatically by the app.
 
 ## Schema and validation
 
@@ -89,4 +90,66 @@ placement → independent geometry/access/budget verification, including stale-d
 It uses explicitly synthetic data and approvals in tests only. The API/UI must build trusted
 context from these validated records and user state, enforce request-time freshness and render
 only current accepted results. No production catalogue HTTP route, database import, real model
-adapter, browser acceptance or physical validation is claimed here.
+integration, browser acceptance or physical validation is claimed here.
+
+## Image embeddings and style ranking
+
+Implemented in [embeddings.py](../../api/src/roomcraft_api/embeddings.py) and
+[embedding_provider.py](../../api/src/roomcraft_api/embedding_provider.py); shared vector/ranking
+contracts live in [schema](../../schema/roomcraft_schema/embeddings.py). These are ranking
+inputs, never evidence that an item fits or that a delivered selection stays in budget.
+
+- The producer confirms the configured model and revision, accepts bounded local PNG/JPEG
+  bytes with a matching recorded SHA-256, and rejects missing, truncated, zero, nonfinite,
+  wrong-sized or late vectors. No generated-vector fallback exists. Format signatures are
+  checked locally; Gemini must also accept the image. Input bytes are not decoded locally.
+- The versioned text recipe uses the provider's retrieval prefix and escapes user text
+  inside delimiters. Embedding 2's unsupported `task_type` field is never sent. Images use
+  raw bytes without a text prefix. Model/revision/dimensions/recipe and content hash form
+  the cache identity. Atomic local storage refuses conflicts and never persists text queries.
+- Style feedback shifts a normalized direction by explicit weighted means of liked/disliked
+  images. Cosine ranking includes eligible products with matching image vectors only. Category
+  and unit-price filters do not establish cheaper delivered fit; substitutions must be requoted,
+  solved and independently checked. That substitution workflow remains integration work.
+- Requests have configured deadlines, maximum attempts and a USD precomputation budget.
+  SDK retries are disabled. Each attempt reserves the configured input-token ceiling at the
+  configured paid rate. Successful reported usage releases unused reservation; missing usage
+  or failures retain it. These are conservative **estimates**, not invoices or a claim that
+  a failed request was billed. A 402 stops further calls on that producer.
+- Reuse one producer for a whole batch/operation; its limits do not span separate processes.
+  The full plan's EUR ledger must include query costs, other model calls and an explicit
+  exchange rate in B's orchestrator. Offline precomputation is recorded separately.
+
+Copy the safe defaults in [.env.example](../../.env.example) to the ignored local `.env`.
+The selected initial space is Gemini Embedding 2, revision 2, 768 dimensions. This is an
+implementation choice awaiting quality evaluation, not a claim that 768 is optimal.
+
+After acquiring and hashing a catalogue image, generate/reuse its local vector:
+
+```bash
+uv run python -m roomcraft_api.embedding_provider /path/to/image.jpg --sha256 sha256:ACTUAL_HASH
+```
+
+The command prints sanitized status and per-call timing/usage/cost estimates. It writes image
+vectors only to ignored `.roomcraft-cache/embeddings/`. It does not approve the product.
+Consumers call `embed_text()` in memory and `CatalogueVectorIndex.rank()` with catalogue
+validation freshly computed for the request. No product data, query or API key is printed.
+
+**Observed 28 Nov 2026:** model discovery succeeded; initial embedding calls failed with
+depleted prepayment credits (text response HTTP 402). After Nam restored credits, the
+implemented adapter generated one actual BILLY image vector and two authored text vectors.
+Cosine similarity was **0.678803** for a tall white open bookcase and **0.501290** for a red
+upholstered armchair. Reported inputs: 258 image tokens, 25 and 21 text tokens; call durations
+0.911/0.513/0.346 seconds. Estimated standard-price total: **USD 0.0001253**. Only the image
+vector is cached; no text query/vector was persisted. These are connectivity observations,
+**not K4 quality evidence or product approval**. The independent CLIP model and blind ratings
+are still required. Sanitized local diagnostics retain both the failure and success in ignored
+`artifacts/embedding-live-smoke.json` and `artifacts/embedding-live-smoke-success.json`.
+
+Provider references checked that day:
+[embedding input/recipe documentation](https://ai.google.dev/gemini-api/docs/embeddings),
+[pricing](https://ai.google.dev/gemini-api/docs/pricing). Standard paid estimates configured:
+USD 0.20 per million text tokens and USD 0.45 per million image tokens. Actual billing tier
+and final charges are unknown. Unit tests use labelled synthetic vectors/SDK responses;
+they test arithmetic, provenance and failures, not model quality. Database storage, batch
+refresh, catalogue-wide quality checks and independent CLIP evaluation remain outstanding.

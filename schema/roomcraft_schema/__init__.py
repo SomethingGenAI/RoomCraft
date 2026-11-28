@@ -4,6 +4,7 @@ from .catalogue import CatalogueFile, CatalogueValidation
 from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
 from .commerce import DeliveryContext, DeliveryOrder, DeliveryRule, DeliverySummary
 from .common import SCHEMA_VERSION, Placement, Point, footprint
+from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -41,6 +42,8 @@ __all__ = [
     "DeliveryOrder",
     "DeliveryRule",
     "DeliverySummary",
+    "EmbeddingSpace",
+    "EmbeddingVector",
     "ItemPlacement",
     "InputIssue",
     "KeepFreeZone",
@@ -52,6 +55,8 @@ __all__ = [
     "Point",
     "Preference",
     "ProductSnapshot",
+    "RankedProduct",
+    "RankingResult",
     "RecoveryFeedback",
     "RecoveryResult",
     "RevisionAttempt",

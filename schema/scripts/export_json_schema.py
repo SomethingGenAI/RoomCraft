@@ -19,7 +19,9 @@ from roomcraft_schema import (  # noqa: E402
     CatalogueFile,
     CatalogueValidation,
     CheckReport,
+    EmbeddingVector,
     Plan,
+    RankingResult,
     RecoveryResult,
     Room,
     SolveLimits,
@@ -62,6 +64,8 @@ def render() -> dict[str, str]:
         (RecoveryResult, "recovery-result"),
         (CatalogueFile, "catalogue"),
         (CatalogueValidation, "catalogue-validation"),
+        (EmbeddingVector, "embedding-vector"),
+        (RankingResult, "ranking-result"),
     )
     for model, name in models:
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))

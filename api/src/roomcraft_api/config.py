@@ -1,9 +1,10 @@
 """All runtime settings come from environment variables or .env (see .env.example)."""
 
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -23,10 +24,32 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-3.8-flash"
     llm_fallback_model: str | None = None
     embedding_model: str = "gemini-embedding-2"
+    # This adapter requires the confirmed multimodal model revision, not an alias alone.
+    embedding_model_revision: str = "2"
+    embedding_dimensions: int = 768
+    embedding_timeout_s: float = Field(default=20, gt=0, le=120, allow_inf_nan=False)
+    embedding_max_retries: int = Field(default=0, ge=0, le=2)
+    embedding_retry_delay_s: float = Field(default=1, ge=0, le=10, allow_inf_nan=False)
+    embedding_max_image_bytes: int = Field(default=2_000_000, gt=0, le=10_000_000)
+    embedding_max_text_bytes: int = Field(default=8_000, gt=0, le=8_000)
+    embedding_max_requests: int = Field(default=200, gt=0, le=10_000)
+    # Offline precomputation budget in USD; this is not the full plan's EUR/K6 cost.
+    embedding_spend_cap_usd: Decimal = Field(default=Decimal("0.05"), gt=0)
+    embedding_text_usd_per_million_tokens: Decimal = Field(default=Decimal("0.20"), gt=0)
+    embedding_image_usd_per_million_tokens: Decimal = Field(default=Decimal("0.45"), gt=0)
+    # Reserve at least the documented per-request token ceiling, even if usage is absent.
+    embedding_reservation_tokens: int = Field(default=8192, ge=8192)
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
     session_spend_cap_eur: float = 0.50
     cors_origins: list[str] = ["http://localhost:5173"]
+
+    @field_validator("embedding_dimensions")
+    @classmethod
+    def supported_embedding_dimensions(cls, value: int) -> int:
+        if value not in {768, 1536, 3072}:
+            raise ValueError("embedding dimensions must be 768, 1536 or 3072")
+        return value
 
 
 @lru_cache

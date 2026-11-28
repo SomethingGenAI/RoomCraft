@@ -1,0 +1,274 @@
+"""Bounded Gemini image/text embeddings; no generated or random-vector fallback.
+
+One producer owns one sequential precomputation/query budget. The application must
+reuse its budget for the whole operation, not construct a fresh producer per retry.
+It returns estimates in USD; B must include all providers and a configured currency
+conversion in the plan-wide EUR ledger before enabling paid style queries in the UI.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from decimal import Decimal
+from importlib.resources import files
+from pathlib import Path
+from typing import Literal
+
+from google import genai
+from google.genai import types
+
+from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
+
+from .config import Settings, get_settings
+from .embeddings import ImageEmbeddingCache, content_hash
+
+# Changing preprocessing must change this identity to invalidate cached vectors.
+RECIPE_ID = "image-raw-text-retrieval-v1"
+QUERY_TEMPLATE = (
+    files("roomcraft_api").joinpath("prompts/embedding_query_v1.txt").read_text().strip()
+)
+
+
+class EmbeddingFailure(Exception):
+    """Sanitized failure; SDK messages/headers/inputs never enter application logs."""
+
+    def __init__(self, code: str) -> None:
+        self.code = code
+        super().__init__(code)
+
+
+@dataclass(frozen=True)
+class EmbeddingCall:
+    input_kind: Literal["image", "text"]
+    outcome: str
+    elapsed_s: float
+    input_tokens: int | None
+    accounted_usd: str
+    cost_basis: Literal["reported_tokens", "conservative_reservation"]
+
+
+class GeminiEmbeddingProducer:
+    """Context-managed, sequential producer. Text and style vectors are never persisted."""
+
+    def __init__(self, settings: Settings, cache: ImageEmbeddingCache) -> None:
+        if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
+            raise EmbeddingFailure("MISSING_CREDENTIAL")
+        self.settings = settings
+        self.cache = cache
+        self.calls: list[EmbeddingCall] = []
+        self.accounted_usd = Decimal(0)
+        self._terminal_error: str | None = None
+        self.space = EmbeddingSpace(
+            provider="google",
+            model=settings.embedding_model,
+            model_revision=settings.embedding_model_revision,
+            dimensions=settings.embedding_dimensions,
+            recipe_id=RECIPE_ID,
+        )
+        self._client = genai.Client(
+            api_key=settings.gemini_api_key.get_secret_value(),
+            http_options=self._http_options(settings.embedding_timeout_s),
+        )
+        try:
+            model = self._client.models.get(model=settings.embedding_model)
+            if (
+                model.version != settings.embedding_model_revision
+                or "embedContent" not in (model.supported_actions or [])
+                or model.name != "models/" + settings.embedding_model.removeprefix("models/")
+            ):
+                raise EmbeddingFailure("MODEL_MISMATCH")
+        except Exception as exc:
+            self._client.close()
+            if isinstance(exc, EmbeddingFailure):
+                raise
+            raise EmbeddingFailure(_failure_code(exc)) from None
+
+    def __enter__(self) -> GeminiEmbeddingProducer:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self._client.close()
+
+    def embed_image(self, data: bytes, *, expected_hash: str) -> EmbeddingVector:
+        """Embed local catalogue bytes only when they match the recorded source hash."""
+        if (
+            not isinstance(data, bytes)
+            or not 0 < len(data) <= self.settings.embedding_max_image_bytes
+        ):
+            raise EmbeddingFailure("IMAGE_SIZE")
+        if content_hash(data) != expected_hash:
+            raise EmbeddingFailure("IMAGE_HASH_MISMATCH")
+        if data.startswith(bytes.fromhex("ffd8ff")) and data.endswith(bytes.fromhex("ffd9")):
+            mime_type = "image/jpeg"
+        elif data.startswith(bytes.fromhex("89504e470d0a1a0a")) and data.endswith(
+            bytes.fromhex("0000000049454e44ae426082")
+        ):
+            mime_type = "image/png"
+        else:
+            # This is a format gate, not a decoder; Gemini must also accept the image.
+            raise EmbeddingFailure("IMAGE_FORMAT")
+        cached = self.cache.get(self.space, expected_hash)
+        if cached is not None:
+            return cached
+        vector = self._embed("image", data, [types.Part.from_bytes(data=data, mime_type=mime_type)])
+        self.cache.put(vector)
+        return vector
+
+    def embed_text(self, text: str) -> EmbeddingVector:
+        """Encode taste as delimited data; this cannot produce fit/budget decisions."""
+        if not isinstance(text, str) or not text.strip():
+            raise EmbeddingFailure("EMPTY_QUERY")
+        # Escape delimiters in untrusted text rather than allowing it to close its wrapper.
+        escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        prepared = QUERY_TEMPLATE.format(style_text=escaped)
+        raw = prepared.encode("utf-8")
+        if len(raw) > self.settings.embedding_max_text_bytes:
+            raise EmbeddingFailure("QUERY_SIZE")
+        return self._embed("text", raw, prepared)
+
+    def _http_options(self, timeout_s: float) -> types.HttpOptions:
+        return types.HttpOptions(
+            timeout=max(1, int(timeout_s * 1000)),
+            # SDK retries would bypass this producer's budget/deadline accounting.
+            retry_options=types.HttpRetryOptions(attempts=1),
+        )
+
+    def _embed(
+        self, kind: Literal["image", "text"], raw: bytes, contents: str | list[types.Part]
+    ) -> EmbeddingVector:
+        settings = self.settings
+        rate = (
+            settings.embedding_image_usd_per_million_tokens
+            if kind == "image"
+            else settings.embedding_text_usd_per_million_tokens
+        )
+        reservation = Decimal(settings.embedding_reservation_tokens) * rate / 1_000_000
+        deadline = time.monotonic() + settings.embedding_timeout_s
+        for attempt in range(settings.embedding_max_retries + 1):
+            if self._terminal_error:
+                raise EmbeddingFailure(self._terminal_error)
+            if len(self.calls) >= settings.embedding_max_requests:
+                raise EmbeddingFailure("REQUEST_LIMIT")
+            if self.accounted_usd + reservation > settings.embedding_spend_cap_usd:
+                raise EmbeddingFailure("SPEND_LIMIT")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise EmbeddingFailure("DEADLINE")
+            self.accounted_usd += reservation
+            start = time.monotonic()
+            try:
+                result = self._client.models.embed_content(
+                    model=settings.embedding_model,
+                    contents=contents,
+                    # Embedding 2 does not accept task_type; the text prefix is deliberate.
+                    config=types.EmbedContentConfig(
+                        output_dimensionality=self.space.dimensions,
+                        http_options=self._http_options(remaining),
+                    ),
+                )
+            except Exception as exc:
+                code = _failure_code(exc)
+                self._record(kind, code, start, None, reservation, "conservative_reservation")
+                if code in {"CREDITS_EXHAUSTED", "AUTHENTICATION", "MODEL_UNAVAILABLE"}:
+                    self._terminal_error = code
+                retryable = code in {"RATE_LIMIT", "PROVIDER_UNAVAILABLE"}
+                delay = settings.embedding_retry_delay_s
+                if retryable and attempt < settings.embedding_max_retries:
+                    if time.monotonic() + delay >= deadline:
+                        raise EmbeddingFailure("DEADLINE") from None
+                    time.sleep(delay)
+                    continue
+                raise EmbeddingFailure(code) from None
+            tokens = result.usage_metadata.prompt_token_count if result.usage_metadata else None
+            if type(tokens) is not int or tokens <= 0:
+                tokens = None
+            charge = Decimal(tokens) * rate / 1_000_000 if tokens is not None else reservation
+            basis = "reported_tokens" if tokens is not None else "conservative_reservation"
+            self.accounted_usd += charge - reservation
+            try:
+                if tokens is not None and tokens > settings.embedding_reservation_tokens:
+                    self._terminal_error = "TOKEN_BOUND_EXCEEDED"
+                    raise EmbeddingFailure(self._terminal_error)
+                if time.monotonic() > deadline:
+                    raise EmbeddingFailure("DEADLINE")
+                if result.truncated or not result.embeddings or len(result.embeddings) != 1:
+                    raise EmbeddingFailure("INVALID_RESPONSE")
+                vector = EmbeddingVector(
+                    space=self.space,
+                    input_kind=kind,
+                    source_hash=content_hash(raw),
+                    values=result.embeddings[0].values,
+                    created_at=datetime.now(UTC),
+                )
+            except Exception as exc:
+                code = exc.code if isinstance(exc, EmbeddingFailure) else "INVALID_RESPONSE"
+                self._record(kind, code, start, tokens, charge, basis)
+                raise EmbeddingFailure(code) from None
+            self._record(kind, "ok", start, tokens, charge, basis)
+            return vector
+        raise EmbeddingFailure("RETRIES_EXHAUSTED")
+
+    def _record(
+        self,
+        kind: Literal["image", "text"],
+        outcome: str,
+        start: float,
+        tokens: int | None,
+        charge: Decimal,
+        basis: Literal["reported_tokens", "conservative_reservation"],
+    ) -> None:
+        self.calls.append(
+            EmbeddingCall(kind, outcome, time.monotonic() - start, tokens, str(charge), basis)
+        )
+
+
+def _failure_code(exc: Exception) -> str:
+    # Never expose the original message: it may contain a credential, URL or user text.
+    code = getattr(exc, "code", None)
+    return {
+        400: "INVALID_INPUT",
+        401: "AUTHENTICATION",
+        402: "CREDITS_EXHAUSTED",
+        403: "AUTHENTICATION",
+        404: "MODEL_UNAVAILABLE",
+        429: "RATE_LIMIT",
+        500: "PROVIDER_UNAVAILABLE",
+        502: "PROVIDER_UNAVAILABLE",
+        503: "PROVIDER_UNAVAILABLE",
+        504: "PROVIDER_UNAVAILABLE",
+    }.get(code, "PROVIDER_ERROR")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "image", type=Path, help="Local PNG/JPEG already acquired from a known source"
+    )
+    parser.add_argument("--sha256", required=True, help="Recorded sha256:... of the image bytes")
+    parser.add_argument("--cache", type=Path, default=Path(".roomcraft-cache/embeddings"))
+    args = parser.parse_args()
+    producer = None
+    try:
+        settings = get_settings()
+        with args.image.open("rb") as handle:
+            data = handle.read(settings.embedding_max_image_bytes + 1)
+        with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(args.cache)) as producer:
+            vector = producer.embed_image(data, expected_hash=args.sha256)
+        print(json.dumps({"status": "ok", "space": vector.space.model_dump()}))
+        return 0
+    except (EmbeddingFailure, OSError, ValueError) as exc:
+        code = exc.code if isinstance(exc, EmbeddingFailure) else "LOCAL_INPUT_OR_CACHE_ERROR"
+        print(json.dumps({"status": "error", "code": code}))
+        return 1
+    finally:
+        if producer is not None:
+            print(json.dumps({"calls": [asdict(call) for call in producer.calls]}))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

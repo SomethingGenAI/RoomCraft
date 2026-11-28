@@ -46,6 +46,34 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Embedding foundation and provider configuration (ROO-34, schema boundary)
+
+**28 Nov 2026, Nam's full-A implementation request and explicit credential/local-env
+authorization.** Review owners: Nam/Luis (A), Ishani (B). Shared contract review remains
+pending; no human review, model-quality result or production catalogue approval is implied.
+
+- Use the proposal's Gemini Embedding 2 after confirming model metadata/version with the
+  supplied account. Pin revision 2 and initially request 768 dimensions. Configuration
+  lives in `.env` with non-secret names/defaults in committed `.env.example`; actual keys
+  remain ignored. The initial retrieval text template is versioned, unpromoted and not
+  quality-tuned. Follow the official Embedding 2 prefix recipe, not `task_type`.
+- Preserve source-byte SHA-256, provider/model/revision/dimensions and preprocessing recipe
+  on every vector. Reuse only exact matches. Cache image vectors atomically; do not persist
+  user query/style vectors. Ranking checks eligibility and exact image provenance and
+  cannot release placement/budget acceptance. Swipe arithmetic has explicit weights.
+- Configure bounded input size, deadlines, retries, request count and USD precomputation
+  spending. Disable hidden SDK retries. Reserve the documented 8192-token maximum per
+  attempt and reconcile reported usage; retain reservations when charging is uncertain.
+  Unknown charges are not zero. The whole-plan EUR accounting/conversion is still a B
+  integration requirement, not fulfilled by this offline budget.
+- Initial requests failed with depleted prepayment credits (text probe HTTP 402). Nam
+  restored credits, then a live call through the adapter generated a BILLY image vector
+  and two text vectors in the same space. The matching description scored higher in
+  this one smoke case. Measured details are recorded below; it is not K4 evidence,
+  a tuned retrieval recipe, or production product approval.
+
+See [catalogue embedding commands and limits](../data/catalogue/README.md#image-embeddings-and-style-ranking).
+
 ### Catalogue evidence and order delivery implementation (ROO-18, schema boundary)
 
 **28 Nov 2026, Nam's full-Subgroup-A request; shared contract review pending.** Owners for

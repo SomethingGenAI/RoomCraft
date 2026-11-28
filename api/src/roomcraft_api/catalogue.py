@@ -39,6 +39,11 @@ def centimetres(length: SourceLength) -> Fraction:
     return Fraction(length.value) * {"mm": Fraction(1, 10), "cm": 1, "m": 100}[length.unit]
 
 
+def catalogue_snapshot_id(catalogue: CatalogueFile) -> str:
+    """Bind catalogue consumers to the exact facts, policy and review assertions."""
+    return _hash(catalogue.model_dump(mode="json"))
+
+
 def validate_catalogue(
     catalogue: CatalogueFile, *, postal_code: str, as_of: datetime
 ) -> CatalogueValidation:
@@ -203,7 +208,7 @@ def validate_catalogue(
             )
         )
     return CatalogueValidation(
-        snapshot_id=_hash(catalogue.model_dump(mode="json")),
+        snapshot_id=catalogue_snapshot_id(catalogue),
         validated_at=as_of,
         assessments=assessments,
         delivery=delivery,

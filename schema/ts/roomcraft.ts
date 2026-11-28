@@ -529,6 +529,40 @@ export interface DoorOpening {
   swing: "inward" | "outward";
 }
 /**
+ * Exact provider/model revision and preprocessing recipe shared by image/text vectors.
+ *
+ * The producer must confirm multimodal compatibility before using a real model.
+ * Merely constructing this metadata is not evidence of provider access or quality.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EmbeddingSpace".
+ */
+export interface EmbeddingSpace {
+  provider: "google";
+  model: string;
+  model_revision: string;
+  dimensions: number;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  recipe_id: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EmbeddingVector".
+ */
+export interface EmbeddingVector {
+  space: EmbeddingSpace;
+  input_kind: "image" | "text" | "style_mix";
+  source_hash: string;
+  /**
+   * @minItems 1
+   * @maxItems 8192
+   */
+  values: [number, ...number[]];
+  created_at: string;
+}
+/**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "ItemPlacement".
  */
@@ -772,6 +806,45 @@ export interface Point {
    * Length in whole centimetres.
    */
   y_cm: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RankedProduct".
+ */
+export interface RankedProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  cosine_similarity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RankingResult".
+ */
+export interface RankingResult {
+  catalogue_snapshot: string;
+  space: EmbeddingSpace;
+  hits: RankedProduct[];
+  excluded: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]:
+      | "INELIGIBLE"
+      | "MISSING_IMAGE_HASH"
+      | "MISSING_EMBEDDING"
+      | "STALE_IMAGE"
+      | "WRONG_SPACE"
+      | "WRONG_INPUT_KIND"
+      | "CATEGORY_FILTER"
+      | "PRICE_FILTER";
+  };
 }
 /**
  * Facts for a backend substitution adapter, not permission to relax constraints.
