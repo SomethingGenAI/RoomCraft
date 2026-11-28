@@ -50,6 +50,125 @@
       "title": "CatalogueItem",
       "type": "object"
     },
+    "CheckPolicy": {
+      "additionalProperties": false,
+      "description": "Explicit, versioned domain choices; no implicit production defaults.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "walkway_width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "grid_cm": {
+          "const": 5,
+          "default": 5,
+          "type": "integer"
+        },
+        "window_clearance_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "radiator_clearance_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "allowed_rotations": {
+          "items": {
+            "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "max_grid_nodes": {
+          "default": 250000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "walkway_width_cm",
+        "window_clearance_cm",
+        "radiator_clearance_cm",
+        "allowed_rotations"
+      ],
+      "title": "CheckPolicy",
+      "type": "object"
+    },
+    "CheckReport": {
+      "additionalProperties": false,
+      "description": "An incomplete check or input mismatch never passes.",
+      "properties": {
+        "checker_version": {
+          "type": "string"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "input_hash": {
+          "type": "string"
+        },
+        "context_hash": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "total_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_issues": {
+          "items": {
+            "$ref": "#/$defs/InputIssue"
+          },
+          "type": "array"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Violation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "checker_version",
+        "checked_at",
+        "input_hash",
+        "context_hash",
+        "complete",
+        "passed",
+        "total_cents"
+      ],
+      "title": "CheckReport",
+      "type": "object"
+    },
     "DoorOpening": {
       "additionalProperties": false,
       "properties": {
@@ -104,6 +223,51 @@
         "swing"
       ],
       "title": "DoorOpening",
+      "type": "object"
+    },
+    "InputIssue": {
+      "additionalProperties": false,
+      "description": "A mismatch with trusted state, distinct from a measured geometric violation.",
+      "properties": {
+        "code": {
+          "enum": [
+            "ROOM_MISMATCH",
+            "BUDGET_CHANGED",
+            "CATALOGUE_MISMATCH",
+            "UNKNOWN_PRODUCT",
+            "PRODUCT_CHANGED",
+            "MISSING_REQUIRED_ITEM",
+            "OWNED_ITEM_CHANGED",
+            "PIN_CHANGED",
+            "ROTATION_NOT_ALLOWED",
+            "MISSING_ACCESS_SIDE",
+            "INVALID_ENTRANCE",
+            "GRID_LIMIT"
+          ],
+          "type": "string"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "title": "InputIssue",
       "type": "object"
     },
     "ItemPlacement": {
@@ -766,6 +930,97 @@
         "total_cents"
       ],
       "title": "Verification",
+      "type": "object"
+    },
+    "VerificationContext": {
+      "additionalProperties": false,
+      "description": "Authoritative constraints, independent of what a candidate plan claims.\n\nOnly eligible, already validated catalogue entries belong in products. This is a\nchecker input, not a catalogue importer or a shortcut around catalogue eligibility.\nAccess sides are in each item's local frame and rotate with the furniture.",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/CheckPolicy"
+        },
+        "budget_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "catalogue_snapshot": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "products": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/ProductSnapshot"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "required_item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pinned_placements": {
+          "items": {
+            "$ref": "#/$defs/ItemPlacement"
+          },
+          "type": "array"
+        },
+        "pinned_product_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "access_sides": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "enum": [
+                  "front",
+                  "left",
+                  "back",
+                  "right"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "entrance_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy",
+        "budget_cents",
+        "catalogue_snapshot",
+        "products",
+        "access_sides",
+        "entrance_id"
+      ],
+      "title": "VerificationContext",
       "type": "object"
     },
     "Violation": {

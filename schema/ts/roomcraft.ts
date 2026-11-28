@@ -30,6 +30,9 @@ export interface CatalogueItem {
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "ProductSnapshot".
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
  */
 export interface ProductSnapshot {
   /**
@@ -57,6 +60,110 @@ export interface ProductSnapshot {
    */
   delivery_fee_cents: number;
   price_checked_at: string;
+}
+/**
+ * Explicit, versioned domain choices; no implicit production defaults.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CheckPolicy".
+ */
+export interface CheckPolicy {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  walkway_width_cm: number;
+  grid_cm?: 5;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  window_clearance_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  radiator_clearance_cm: number;
+  /**
+   * @minItems 1
+   */
+  allowed_rotations: [0 | 90 | 180 | 270, ...(0 | 90 | 180 | 270)[]];
+  max_grid_nodes?: number;
+}
+/**
+ * An incomplete check or input mismatch never passes.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CheckReport".
+ */
+export interface CheckReport {
+  checker_version: string;
+  checked_at: string;
+  input_hash: string;
+  context_hash: string;
+  complete: boolean;
+  passed: boolean;
+  total_cents: number | null;
+  input_issues?: InputIssue[];
+  violations?: Violation[];
+}
+/**
+ * A mismatch with trusted state, distinct from a measured geometric violation.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "InputIssue".
+ */
+export interface InputIssue {
+  code:
+    | "ROOM_MISMATCH"
+    | "BUDGET_CHANGED"
+    | "CATALOGUE_MISMATCH"
+    | "UNKNOWN_PRODUCT"
+    | "PRODUCT_CHANGED"
+    | "MISSING_REQUIRED_ITEM"
+    | "OWNED_ITEM_CHANGED"
+    | "PIN_CHANGED"
+    | "ROTATION_NOT_ALLOWED"
+    | "MISSING_ACCESS_SIDE"
+    | "INVALID_ENTRANCE"
+    | "GRID_LIMIT";
+  item?: string | null;
+  detail: string;
+}
+/**
+ * Structured finding. User-facing text is written from these numbers, never generated.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Violation".
+ */
+export interface Violation {
+  code:
+    | "OUT_OF_ROOM"
+    | "ITEM_OVERLAP"
+    | "OBSTACLE_OVERLAP"
+    | "KEEP_FREE_BLOCKED"
+    | "DOOR_SWING_BLOCKED"
+    | "CLEARANCE_BLOCKED"
+    | "WINDOW_BLOCKED"
+    | "CEILING_TOO_LOW"
+    | "NO_WALKWAY"
+    | "OVER_BUDGET"
+    | "MISSING_MUST_HAVE"
+    | "UNPLACED_ITEM";
+  items?: string[];
+  /**
+   * Opening, obstacle or item the violation is against.
+   */
+  target?: string | null;
+  /**
+   * E.g. how far a wardrobe reaches into a door swing.
+   */
+  amount_cm?: number | null;
+  /**
+   * E.g. how far the plan is over budget.
+   */
+  amount_cents?: number | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -317,40 +424,6 @@ export interface Verification {
   violations?: Violation[];
 }
 /**
- * Structured finding. User-facing text is written from these numbers, never generated.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Violation".
- */
-export interface Violation {
-  code:
-    | "OUT_OF_ROOM"
-    | "ITEM_OVERLAP"
-    | "OBSTACLE_OVERLAP"
-    | "KEEP_FREE_BLOCKED"
-    | "DOOR_SWING_BLOCKED"
-    | "CLEARANCE_BLOCKED"
-    | "WINDOW_BLOCKED"
-    | "CEILING_TOO_LOW"
-    | "NO_WALKWAY"
-    | "OVER_BUDGET"
-    | "MISSING_MUST_HAVE"
-    | "UNPLACED_ITEM";
-  items?: string[];
-  /**
-   * Opening, obstacle or item the violation is against.
-   */
-  target?: string | null;
-  /**
-   * E.g. how far a wardrobe reaches into a door swing.
-   */
-  amount_cm?: number | null;
-  /**
-   * E.g. how far the plan is over budget.
-   */
-  amount_cents?: number | null;
-}
-/**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "Point".
  */
@@ -445,4 +518,47 @@ export interface SlopedZone {
    * Distance from the wall at which the ceiling reaches ceiling_height_cm.
    */
   full_height_at_cm: number;
+}
+/**
+ * Authoritative constraints, independent of what a candidate plan claims.
+ *
+ * Only eligible, already validated catalogue entries belong in products. This is a
+ * checker input, not a catalogue importer or a shortcut around catalogue eligibility.
+ * Access sides are in each item's local frame and rotate with the furniture.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "VerificationContext".
+ */
+export interface VerificationContext {
+  policy: CheckPolicy;
+  /**
+   * Amount in whole euro cents.
+   */
+  budget_cents: number;
+  catalogue_snapshot: string;
+  products: {
+    [k: string]: ProductSnapshot;
+  };
+  required_item_ids?: string[];
+  pinned_placements?: ItemPlacement[];
+  pinned_product_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     *
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string;
+  };
+  access_sides: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: ("front" | "left" | "back" | "right")[];
+  };
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  entrance_id: string;
 }

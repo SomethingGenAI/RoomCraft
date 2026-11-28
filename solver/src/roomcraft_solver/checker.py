@@ -1,0 +1,428 @@
+"""Independent verifier for raw room/plan inputs.
+
+No CP-SAT, solver preprocessing or schema geometry helpers are used here. All geometry
+is reconstructed from the raw schema fields. The solver may consume the resulting
+report, but must not import these predicates when constructing its constraints.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from itertools import combinations
+
+from roomcraft_schema import (
+    CatalogueItem,
+    CheckReport,
+    DoorOpening,
+    InputIssue,
+    ItemPlacement,
+    Plan,
+    Room,
+    VerificationContext,
+    Violation,
+    WindowOpening,
+    compute_input_hash,
+)
+
+# Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
+Rect = tuple[float, float, float, float]
+CHECKER_VERSION = "independent-0.1.0"
+
+
+@dataclass(frozen=True)
+class _Item:
+    id: str
+    rect: Rect
+    height: int
+    clearance: int
+    rotation: int
+
+
+def context_hash(context: VerificationContext) -> str:
+    """Bind a result to trusted requirements and the complete constraint policy."""
+    canonical = json.dumps(context.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def report_is_current(
+    report: CheckReport, room: Room, plan: Plan, context: VerificationContext
+) -> bool:
+    """Check identities, not authenticity: only use reports created by the backend."""
+    return (
+        report.checker_version == CHECKER_VERSION
+        and report.input_hash == compute_input_hash(plan, room)
+        and report.context_hash == context_hash(context)
+    )
+
+
+def preview_placement(
+    room: Room, plan: Plan, context: VerificationContext, proposed: ItemPlacement
+) -> tuple[Plan, CheckReport]:
+    """Check a drag/rotation without mutating or accepting the existing plan.
+
+    The caller commits only a current, successful report for this exact candidate.
+    User confirmation/unpinning belongs to the trusted input flow; this function
+    does not move protected items or relax the constraints to accommodate a drag.
+    """
+    proposed = ItemPlacement.model_validate(proposed.model_dump())
+    if proposed.item not in {item.id for item in plan.items}:
+        raise ValueError("cannot move an item that is not in the selection")
+    data = plan.model_dump(exclude={"verification"})
+    data["placements"] = [p.model_dump() for p in plan.placements if p.item != proposed.item] + [
+        proposed.model_dump()
+    ]
+    candidate = Plan.model_validate(data)
+    return candidate, verify_plan(room, candidate, context)
+
+
+def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckReport:
+    """Verify against trusted input; never trust an existing plan.verification.
+
+    Malformed structures raise Pydantic validation errors. Input mismatches and
+    geometric failures return structured findings. Neither can release a plan.
+    Catalogue eligibility/fulfilment must be established before building context.
+    """
+    room = Room.model_validate(room.model_dump())
+    plan = Plan.model_validate(plan.model_dump(exclude={"verification"}))
+    context = VerificationContext.model_validate(context.model_dump())
+    issues = _check_trusted_inputs(room, plan, context)
+    violations: list[Violation] = []
+    placed = {p.item: p for p in plan.placements}
+    owned = {o.id: o for o in room.owned_items}
+    items: list[_Item] = []
+    total: int | None = 0
+    for selection in plan.items:
+        if isinstance(selection, CatalogueItem):
+            data = context.products.get(selection.product_id)
+            if data is None:
+                total = None
+                continue
+            if total is not None:
+                total += data.price_cents + data.delivery_fee_cents
+        else:
+            data = owned.get(selection.owned_item_id)
+            if data is None or data.mode == "replace":
+                continue
+        placement = placed.get(selection.id)
+        if placement is None:
+            violations.append(Violation(code="UNPLACED_ITEM", items=[selection.id]))
+            continue
+        width, depth = data.w_cm, data.d_cm
+        if placement.rotation in (90, 270):
+            width, depth = depth, width
+        x, y = placement.x_cm, placement.y_cm
+        items.append(
+            _Item(
+                selection.id,
+                (x, y, x + width, y + depth),
+                data.height_cm,
+                data.front_clearance_cm,
+                placement.rotation,
+            )
+        )
+
+    if total is not None and total > context.budget_cents:
+        violations.append(Violation(code="OVER_BUDGET", amount_cents=total - context.budget_cents))
+    _check_geometry(room, items, context, violations)
+    complete = not issues and len(items) == len(plan.items)
+    if complete:
+        # This module shares only checker-private geometry, never solver geometry.
+        from .checker_walkway import check_access
+
+        access_issues, unreachable = check_access(room, items, context)
+        issues.extend(access_issues)
+        violations.extend(Violation(code="NO_WALKWAY", items=[item]) for item in unreachable)
+        complete = not access_issues
+    return CheckReport(
+        checker_version=CHECKER_VERSION,
+        checked_at=datetime.now(UTC),
+        input_hash=compute_input_hash(plan, room),
+        context_hash=context_hash(context),
+        complete=complete,
+        passed=complete and not violations and not issues,
+        total_cents=total,
+        input_issues=issues,
+        violations=violations,
+    )
+
+
+def _check_trusted_inputs(room: Room, plan: Plan, context: VerificationContext) -> list[InputIssue]:
+    issues: list[InputIssue] = []
+    if (plan.room_id, plan.room_revision) != (room.id, room.revision):
+        issues.append(InputIssue(code="ROOM_MISMATCH", detail="Room identity/revision differs."))
+    if plan.budget_cents != context.budget_cents:
+        issues.append(InputIssue(code="BUDGET_CHANGED", detail="Budget differs from user input."))
+    if plan.catalogue_snapshot != context.catalogue_snapshot:
+        issues.append(InputIssue(code="CATALOGUE_MISMATCH", detail="Catalogue snapshot differs."))
+    selections = {i.id: i for i in plan.items}
+    for item in context.required_item_ids:
+        if item not in selections:
+            issues.append(
+                InputIssue(code="MISSING_REQUIRED_ITEM", item=item, detail="Required item omitted.")
+            )
+    pins = {p.item: p for p in context.pinned_placements}
+    placements = {p.item: p for p in plan.placements}
+    for item, pin in pins.items():
+        selection = selections.get(item)
+        if (
+            not isinstance(selection, CatalogueItem)
+            or not selection.pinned
+            or selection.product_id != context.pinned_product_ids[item]
+            or placements.get(item) != pin
+        ):
+            issues.append(InputIssue(code="PIN_CHANGED", item=item, detail="Original pin changed."))
+    refs = {i.owned_item_id: i.id for i in plan.items if not isinstance(i, CatalogueItem)}
+    owned = {o.id: o for o in room.owned_items}
+    for key in refs.keys() - owned.keys():
+        issues.append(
+            InputIssue(code="OWNED_ITEM_CHANGED", item=refs[key], detail="Unknown owned furniture.")
+        )
+    for original in room.owned_items:
+        item = refs.get(original.id)
+        if (original.mode == "replace") != (item is None):
+            issues.append(
+                InputIssue(
+                    code="OWNED_ITEM_CHANGED", item=item, detail="Owned keep/replace state differs."
+                )
+            )
+        if original.mode == "fixed" and item is not None:
+            position = placements.get(item)
+            fixed = original.placement
+            if (
+                position is None
+                or fixed is None
+                or (position.x_cm, position.y_cm, position.rotation)
+                != (fixed.x_cm, fixed.y_cm, fixed.rotation)
+            ):
+                issues.append(
+                    InputIssue(
+                        code="OWNED_ITEM_CHANGED",
+                        item=item,
+                        detail="Fixed furniture moved or missing.",
+                    )
+                )
+    for item in plan.items:
+        if isinstance(item, CatalogueItem):
+            trusted = context.products.get(item.product_id)
+            if trusted is None:
+                issues.append(
+                    InputIssue(
+                        code="UNKNOWN_PRODUCT",
+                        item=item.id,
+                        detail="Product is not in trusted input.",
+                    )
+                )
+            elif item.snapshot != trusted:
+                issues.append(
+                    InputIssue(
+                        code="PRODUCT_CHANGED", item=item.id, detail="Product facts were altered."
+                    )
+                )
+            if item.pinned and item.id not in pins:
+                issues.append(
+                    InputIssue(
+                        code="PIN_CHANGED",
+                        item=item.id,
+                        detail="Pinned item has no original position.",
+                    )
+                )
+        if item.id not in context.access_sides:
+            issues.append(
+                InputIssue(
+                    code="MISSING_ACCESS_SIDE", item=item.id, detail="Required access is unknown."
+                )
+            )
+    for position in plan.placements:
+        if position.rotation not in context.policy.allowed_rotations:
+            issues.append(
+                InputIssue(
+                    code="ROTATION_NOT_ALLOWED",
+                    item=position.item,
+                    detail="Rotation violates policy.",
+                )
+            )
+    if not any(isinstance(o, DoorOpening) and o.id == context.entrance_id for o in room.openings):
+        issues.append(InputIssue(code="INVALID_ENTRANCE", detail="Entrance must identify a door."))
+    return issues
+
+
+def _inside(room: Room, rect: Rect) -> bool:
+    """Independent scan-line containment for a closed axis-aligned rectangle."""
+    x0, y0, x1, y1 = rect
+    if x0 >= x1 or y0 >= y1:
+        return False
+    points = [(p.x_cm, p.y_cm) for p in room.outline]
+    levels = sorted({y0, y1, *(y for _, y in points if y0 < y < y1)})
+    for low, high in zip(levels, levels[1:], strict=False):
+        middle = (low + high) / 2
+        crossings = sorted(
+            a[0]
+            for a, b in zip(points, points[1:] + points[:1], strict=True)
+            if a[0] == b[0] and min(a[1], b[1]) < middle < max(a[1], b[1])
+        )
+        if not any(
+            left <= x0 and x1 <= right
+            for left, right in zip(crossings[::2], crossings[1::2], strict=True)
+        ):
+            return False
+    return True
+
+
+def _overlap(a: Rect, b: Rect) -> bool:
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def _penetration(a: Rect, b: Rect) -> int:
+    """Smallest axis-aligned translation separating intersecting rectangles, in cm."""
+    return math.ceil(min(a[2] - b[0], b[2] - a[0], a[3] - b[1], b[3] - a[1]))
+
+
+def _wall_basis(room: Room, wall: int) -> tuple[int, int, int, int]:
+    a, b = room.outline[wall], room.outline[(wall + 1) % len(room.outline)]
+    ex = (b.x_cm > a.x_cm) - (b.x_cm < a.x_cm)
+    ey = (b.y_cm > a.y_cm) - (b.y_cm < a.y_cm)
+    return a.x_cm, a.y_cm, ex, ey
+
+
+def _wall_strip(room: Room, wall: int, offset: int, width: int, depth: int) -> Rect:
+    x, y, ex, ey = _wall_basis(room, wall)
+    ax, ay = x + offset * ex, y + offset * ey
+    bx, by = ax + width * ex - depth * ey, ay + width * ey + depth * ex
+    return min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)
+
+
+def _front_clearance(item: _Item) -> Rect:
+    x0, y0, x1, y1 = item.rect
+    c = item.clearance
+    return {
+        0: (x0, y1, x1, y1 + c),
+        90: (x0 - c, y0, x0, y1),
+        180: (x0, y0 - c, x1, y0),
+        270: (x1, y0, x1 + c, y1),
+    }[item.rotation]
+
+
+def _check_geometry(
+    room: Room, items: list[_Item], context: VerificationContext, violations: list[Violation]
+) -> None:
+    obstacles: list[tuple[str, Rect]] = []
+    for obstacle in room.obstacles:
+        margin = context.policy.radiator_clearance_cm if obstacle.kind == "radiator" else 0
+        obstacles.append(
+            (
+                obstacle.id,
+                (
+                    obstacle.x_cm - margin,
+                    obstacle.y_cm - margin,
+                    obstacle.x_cm + obstacle.w_cm + margin,
+                    obstacle.y_cm + obstacle.d_cm + margin,
+                ),
+            )
+        )
+    for item in items:
+        if not _inside(room, item.rect):
+            violations.append(Violation(code="OUT_OF_ROOM", items=[item.id]))
+        if item.height > room.ceiling_height_cm:
+            violations.append(
+                Violation(
+                    code="CEILING_TOO_LOW",
+                    items=[item.id],
+                    amount_cm=item.height - room.ceiling_height_cm,
+                )
+            )
+        for key, rect in obstacles:
+            if _overlap(item.rect, rect):
+                violations.append(
+                    Violation(
+                        code="OBSTACLE_OVERLAP",
+                        items=[item.id],
+                        target=key,
+                        amount_cm=_penetration(item.rect, rect),
+                    )
+                )
+        for zone in room.keep_free_zones:
+            rect = (zone.x_cm, zone.y_cm, zone.x_cm + zone.w_cm, zone.y_cm + zone.d_cm)
+            if _overlap(item.rect, rect):
+                violations.append(
+                    Violation(
+                        code="KEEP_FREE_BLOCKED",
+                        items=[item.id],
+                        target=zone.id,
+                        amount_cm=_penetration(item.rect, rect),
+                    )
+                )
+        for opening in room.openings:
+            if isinstance(opening, DoorOpening):
+                if opening.swing == "outward":
+                    continue
+                depth, code = opening.width_cm, "DOOR_SWING_BLOCKED"
+            else:
+                assert isinstance(opening, WindowOpening)
+                if item.height <= opening.sill_height_cm:
+                    continue
+                depth, code = context.policy.window_clearance_cm, "WINDOW_BLOCKED"
+            rect = _wall_strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth)
+            if _overlap(item.rect, rect):
+                violations.append(
+                    Violation(
+                        code=code,
+                        items=[item.id],
+                        target=opening.id,
+                        amount_cm=_penetration(item.rect, rect),
+                    )
+                )
+        for slope in room.sloped_zones:
+            a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
+            length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
+            band = _wall_strip(room, slope.wall, 0, length, slope.full_height_at_cm)
+            if not _overlap(item.rect, band):
+                continue
+            x, y, ex, ey = _wall_basis(room, slope.wall)
+            distance = max(
+                0,
+                min(
+                    -(px - x) * ey + (py - y) * ex
+                    for px in (item.rect[0], item.rect[2])
+                    for py in (item.rect[1], item.rect[3])
+                ),
+            )
+            deficit = (item.height - slope.low_height_cm) * slope.full_height_at_cm - (
+                room.ceiling_height_cm - slope.low_height_cm
+            ) * distance
+            if deficit > 0:
+                violations.append(
+                    Violation(
+                        code="CEILING_TOO_LOW",
+                        items=[item.id],
+                        target=slope.id,
+                        amount_cm=math.ceil(deficit / slope.full_height_at_cm),
+                    )
+                )
+        if item.clearance:
+            reserved = _front_clearance(item)
+            if not _inside(room, reserved):
+                violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
+            blockers = obstacles + [
+                (other.id, other.rect) for other in items if other.id != item.id
+            ]
+            for key, rect in blockers:
+                if _overlap(reserved, rect):
+                    violations.append(
+                        Violation(
+                            code="CLEARANCE_BLOCKED",
+                            items=[item.id],
+                            target=key,
+                            amount_cm=_penetration(reserved, rect),
+                        )
+                    )
+    for a, b in combinations(items, 2):
+        if _overlap(a.rect, b.rect):
+            violations.append(
+                Violation(
+                    code="ITEM_OVERLAP", items=[a.id, b.id], amount_cm=_penetration(a.rect, b.rect)
+                )
+            )

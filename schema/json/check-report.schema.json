@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/check-report.schema.json",
+  "$defs": {
+    "InputIssue": {
+      "additionalProperties": false,
+      "description": "A mismatch with trusted state, distinct from a measured geometric violation.",
+      "properties": {
+        "code": {
+          "enum": [
+            "ROOM_MISMATCH",
+            "BUDGET_CHANGED",
+            "CATALOGUE_MISMATCH",
+            "UNKNOWN_PRODUCT",
+            "PRODUCT_CHANGED",
+            "MISSING_REQUIRED_ITEM",
+            "OWNED_ITEM_CHANGED",
+            "PIN_CHANGED",
+            "ROTATION_NOT_ALLOWED",
+            "MISSING_ACCESS_SIDE",
+            "INVALID_ENTRANCE",
+            "GRID_LIMIT"
+          ],
+          "type": "string"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "title": "InputIssue",
+      "type": "object"
+    },
+    "Violation": {
+      "additionalProperties": false,
+      "description": "Structured finding. User-facing text is written from these numbers, never generated.",
+      "properties": {
+        "code": {
+          "enum": [
+            "OUT_OF_ROOM",
+            "ITEM_OVERLAP",
+            "OBSTACLE_OVERLAP",
+            "KEEP_FREE_BLOCKED",
+            "DOOR_SWING_BLOCKED",
+            "CLEARANCE_BLOCKED",
+            "WINDOW_BLOCKED",
+            "CEILING_TOO_LOW",
+            "NO_WALKWAY",
+            "OVER_BUDGET",
+            "MISSING_MUST_HAVE",
+            "UNPLACED_ITEM"
+          ],
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Opening, obstacle or item the violation is against."
+        },
+        "amount_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "E.g. how far a wardrobe reaches into a door swing."
+        },
+        "amount_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "E.g. how far the plan is over budget."
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Violation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An incomplete check or input mismatch never passes.",
+  "properties": {
+    "checker_version": {
+      "type": "string"
+    },
+    "checked_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "input_hash": {
+      "type": "string"
+    },
+    "context_hash": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "total_cents": {
+      "anyOf": [
+        {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_issues": {
+      "items": {
+        "$ref": "#/$defs/InputIssue"
+      },
+      "type": "array"
+    },
+    "violations": {
+      "items": {
+        "$ref": "#/$defs/Violation"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "checker_version",
+    "checked_at",
+    "input_hash",
+    "context_hash",
+    "complete",
+    "passed",
+    "total_cents"
+  ],
+  "title": "CheckReport",
+  "type": "object"
+}

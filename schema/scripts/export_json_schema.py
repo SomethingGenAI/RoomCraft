@@ -15,7 +15,7 @@ from pydantic.json_schema import models_json_schema
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from roomcraft_schema import Plan, Room  # noqa: E402
+from roomcraft_schema import CheckReport, Plan, Room, VerificationContext  # noqa: E402
 
 OUT = ROOT / "json"
 
@@ -42,7 +42,13 @@ def _strip_field_titles(node: object, keep: bool = True):
 
 def render() -> dict[str, str]:
     files: dict[str, str] = {}
-    for model, name in ((Room, "room"), (Plan, "plan")):
+    models = (
+        (Room, "room"),
+        (Plan, "plan"),
+        (VerificationContext, "verification-context"),
+        (CheckReport, "check-report"),
+    )
+    for model, name in models:
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))
         schema = {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -51,9 +57,9 @@ def render() -> dict[str, str]:
         }
         files[f"{name}.schema.json"] = json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
 
-    # One bundle with both models, so the single TypeScript file has no duplicate types.
+    # One bundle, so the single TypeScript file has no duplicate types.
     _, bundle = models_json_schema(
-        [(Room, "validation"), (Plan, "validation")], title="RoomCraftSchema"
+        [(model, "validation") for model, _ in models], title="RoomCraftSchema"
     )
     bundle = _strip_field_titles(bundle)
     bundle = {

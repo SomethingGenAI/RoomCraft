@@ -49,6 +49,13 @@ verification outdated.
 **Whether furniture fits is not checked here.** That is the solver and the
 independent checker (ROO-19).
 
+ROO-19 adds `CheckPolicy`, `VerificationContext` and `CheckReport` in `checking.py`.
+They carry explicit backend-owned constraints and the independent checker's results;
+JSON Schema and TypeScript are generated with the room/plan types. A candidate's
+`verification` field is never sufficient evidence: the backend must run the real
+checker and ensure its report is complete, passed and current for the trusted context.
+See [the verifier interface and limitations](../solver/README.md).
+
 ## Commands
 
 ```bash

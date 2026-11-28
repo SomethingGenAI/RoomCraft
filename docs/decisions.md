@@ -46,6 +46,33 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Independent verification implementation (ROO-19, schema boundary)
+
+**28 Nov 2026, Nam's implementation request; A+B review pending.** Boundary reviewers:
+Luis Leutbecher (A) and Ishani Budhwar (B); these are the existing architect roles, not
+a claim that either has reviewed this change. Nam explicitly selected the schema PR's
+four facing directions for the engine. The rest of PR #2 is still under review.
+
+- Add shared `CheckPolicy`, `VerificationContext`, `InputIssue` and `CheckReport` models.
+  The context is backend-owned: trusted budget/catalogue facts, required item IDs,
+  original pins including product identity, required access sides and an entrance door.
+  Candidate plans cannot grant themselves acceptance or rewrite those requirements.
+- Every policy supplies walkway width, window strip depth, radiator margin and rotations
+  explicitly. No synthetic test value is promoted to a production assumption.
+- Use an independent scan-line geometry checker and width-aware 5 cm reachability.
+  Each graph edge checks its complete swept footprint. A grid resource limit reports
+  an incomplete check. Record conservative off-grid/path and square-door limitations.
+- Calculate roof clearance at the lowest point above the whole item, applying every
+  overlapping slope. The measured rise/run expresses pitch; no 3D UI is required.
+- A drag preview verifies a copy and leaves the accepted plan unchanged; invalid edits
+  cannot inherit its verification. Report identities include the full policy and
+  trusted context as well as room/plan inputs and checker version.
+
+Details and commands are in [solver/README](../solver/README.md). This implements the
+verification foundation only; catalogue eligibility, solver placement and the API
+acceptance gate are not yet wired. Delivery aggregation, clearance-heuristic validation
+and the production policy still need the review already listed above.
+
 ### Branch naming (whole repo)
 
 **Status:** decided by Luis, 25 Nov 2026.
