@@ -41,6 +41,8 @@ def review_hash(record: BaseModel) -> str:
         _omit_unspecified_additions(raw)
     if isinstance(record, CatalogueDelivery):
         _omit_unspecified_tariff_fields(raw)
+    if isinstance(record, CataloguePolicy):
+        _omit_unspecified_policy_fields(raw)
     return _hash(raw)
 
 
@@ -57,7 +59,14 @@ def catalogue_snapshot_id(catalogue: CatalogueFile) -> str:
         _omit_unspecified_additions(product)
     for tariff in raw["delivery_rules"]:
         _omit_unspecified_tariff_fields(tariff)
+    _omit_unspecified_policy_fields(raw["policy"])
     return _hash(raw)
+
+
+def _omit_unspecified_policy_fields(policy: dict[str, object]) -> None:
+    for rule in policy.get("heuristics", {}).values():
+        if rule.get("minimum_cm") == 0:
+            rule.pop("minimum_cm", None)
 
 
 def _omit_unspecified_additions(product: dict[str, object]) -> None:
@@ -80,6 +89,9 @@ def _omit_unspecified_additions(product: dict[str, object]) -> None:
         product.pop("assembly", None)
     if product.get("wall_anchoring") is None:
         product.pop("wall_anchoring", None)
+    clearance = product.get("clearance")
+    if isinstance(clearance, dict) and not clearance.get("side_heuristic_ids"):
+        clearance.pop("side_heuristic_ids", None)
 
 
 def _omit_unspecified_tariff_fields(tariff: dict[str, object]) -> None:
@@ -268,6 +280,9 @@ def validate_catalogue(
                 height_cm=dimensions[2],
                 wall_anchoring=anchoring,
                 front_clearance_cm=clearance.front_cm,
+                left_clearance_cm=clearance.other_sides_cm["left"],
+                back_clearance_cm=clearance.other_sides_cm["back"],
+                right_clearance_cm=clearance.other_sides_cm["right"],
                 price_cents=price_cents,
                 delivery_fee_cents=0,
                 delivery_mode="order",
@@ -473,19 +488,33 @@ def _derive_clearance(
     data = product.clearance
     if data is None:
         return None
-    if set(data.other_sides_cm) != {"left", "back", "right"}:
+    side_values = dict(data.other_sides_cm)
+    dimensions = product.assembly.dimensions if product.assembly is not None else product.dimensions
+    for side, heuristic_id in data.side_heuristic_ids.items():
+        rule = policy.heuristics.get(heuristic_id)
+        if side in side_values:
+            issues.append(
+                _issue("clearance", "INVALID_VALUE", "A side cannot be measured and assumed.")
+            )
+        elif (
+            rule is None or rule.method != "depth_ratio" or product.category not in rule.categories
+        ):
+            issues.append(
+                _issue("clearance", "UNREVIEWED", "No matching directional use policy exists.")
+            )
+        elif dimensions is not None:
+            side_values[side] = _ceil(
+                max(
+                    centimetres(dimensions.depth) * Fraction(rule.numerator, rule.denominator),
+                    Fraction(rule.minimum_cm),
+                )
+            )
+    if set(side_values) != {"left", "back", "right"}:
         issues.append(
             _issue("clearance", "MISSING", "Other operational clearance sides are unknown.")
         )
-    elif any(data.other_sides_cm.values()):
-        issues.append(
-            _issue(
-                "clearance", "UNSUPPORTED", "Non-front operating envelopes need geometry support."
-            )
-        )
     method = data.method
-    assumed = method in ("equal_leaves", "depth_ratio")
-    dimensions = product.assembly.dimensions if product.assembly is not None else product.dimensions
+    assumed = method in ("equal_leaves", "depth_ratio") or bool(data.side_heuristic_ids)
     extent = None
     if method in ("measured", "door_leaf"):
         if data.extent is not None:
@@ -516,7 +545,10 @@ def _derive_clearance(
             if method == "equal_leaves" and data.equal_leaves_confirmed and data.leaf_count:
                 extent = centimetres(dimensions.width) / data.leaf_count
             elif method == "depth_ratio":
-                extent = centimetres(dimensions.depth) * Fraction(rule.numerator, rule.denominator)
+                extent = max(
+                    centimetres(dimensions.depth) * Fraction(rule.numerator, rule.denominator),
+                    Fraction(rule.minimum_cm),
+                )
     if extent is None:
         issues.append(
             _issue("clearance", "MISSING", "The derivation lacks required mechanism measurements.")
@@ -524,6 +556,8 @@ def _derive_clearance(
         return None
     return DerivedClearance(
         front_cm=_ceil(extent),
+        other_sides_cm=side_values,
+        side_heuristic_ids=data.side_heuristic_ids,
         method=method,
         assumed=assumed,
         heuristic_id=data.heuristic_id,

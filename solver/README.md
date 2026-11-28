@@ -119,20 +119,26 @@ origin and x-right/y-down axes; pixels are not used in these calculations.
 
 Current geometric semantics, to review with A+B before application integration:
 
-- Footprints and operational front clearance must lie inside the actual orthogonal
+- Footprints and every directional operating rectangle must lie inside the actual orthogonal
   outline, including concave corners. Boundary touching is allowed; positive-area
   overlap is not. Operational clearance can overlap another empty clearance area or
-  a keep-free zone, but cannot overlap furniture or obstacles.
+  a keep-free zone, but cannot overlap furniture, anchor envelopes or obstacles.
+  Each positive local front/left/back/right clearance creates its own edge-wide strip;
+  their diagonal corners are not filled by a single expanded bounding rectangle.
 - Inward doors reserve the schema's conservative width-by-width square. Outward doors
   do not reserve an interior square. A window blocks furniture strictly taller than
-  its sill in the configured inward strip. Radiator margin expands its rectangle.
+  its sill in the configured inward strip. Both rules also block applicable operating
+  rectangles. This is a conservative correction in independent-0.7.0 and can reject
+  arrangements previously accepted when only the closed body avoided the opening.
+  The window exemption still applies when assembled height is at or below sill height.
+  Radiator margin expands its rectangle for body and operating checks.
 - A sloped roof rises linearly from the wall. The check uses the **lowest height over
   the complete footprint**, with exact integer cross-multiplication. For inward
   distance `s` in the sloped strip, height is `low + (ceiling - low) * s / run`.
   Thus roof pitch is represented by measurable rise/run; centre-only height is
   insufficient. Multiple slopes all apply, including two sides of a gabled roof.
   The current schema models wall-aligned slopes, not arbitrary roof-plane polygons.
-- Operational front clearance also needs roof headroom over its **whole rotated rectangle**.
+- Every directional operating clearance needs roof headroom over its **whole rotated rectangle**.
   Without a separate sourced door/drawer operating height, both solver and checker
   conservatively require the full assembled furniture height throughout that rectangle.
   This can reject some low-drawer movements that would physically fit; it prevents a tall
@@ -151,8 +157,24 @@ Current geometric semantics, to review with A+B before application integration:
 Source dimensions and validated heuristics are upstream responsibilities. For example,
 a door-leaf width or measured drawer travel can define operational clearance; unknown
 travel is not zero. A category assumption needs provenance and validation before
-solver eligibility. The current product schema supplies front clearance only; metadata
-requiring unsupported side/back operational clearance must not be treated as covered.
+solver eligibility. ProductSnapshot and OwnedItem support front_clearance_cm plus
+left_clearance_cm, back_clearance_cm and right_clearance_cm. The canonical front remains
+unchanged: local side normals rotate by front=0, left=90, back=180 and right=270 degrees
+relative to the item's facing. Chair pullback can therefore reserve the back side while
+front access, soft facing preferences and headboard semantics retain their actual meaning.
+A size heuristic does not establish physical or ergonomic accuracy; catalogue intake
+must identify its assumption and review evidence. The engine never invents a clearance.
+
+The three added sides default to zero for schema compatibility, not as a claim that an
+unknown real product needs no space. Catalogue eligibility and user intake own that
+validation. Whole-cm nonnegative integers are enforced; negative, fractional, string and
+boolean values fail. New zero-valued sides are omitted from legacy plan/context hashes;
+nonzero values bind the exact plan, owned input and trusted catalogue context. Checker
+independent-0.7.0 requires fresh verification even for preserved historical input hashes.
+Body/anchor and all operating-side volumes are checked independently in solver and checker;
+operating volumes may overlap each other or keep-free zones, and remain walkable. They
+cannot enter an item's own reserved anchoring gap. Installation overhead applies only to
+the body/anchoring envelope; operating rectangles use assembled item height.
 
 ## Wall anchoring and installation
 
@@ -180,8 +202,8 @@ height must cover assembled height plus the specified overhead. Every intersecti
 applies, using the lowest height across the envelope rather than its centre.
 `ANCHOR_WALL_UNAVAILABLE` and `INSTALLATION_CLEARANCE_BLOCKED` identify measured failures.
 Dragging uses the same mandatory checker and cannot reuse acceptance after confirmations,
-requirements or positions change. `independent-0.6.0` invalidates older backend reports,
-including reports that predate the operational roof-clearance check.
+requirements or positions change. `independent-0.7.0` invalidates older backend reports,
+including reports that predate directional operation or opening-reservation checks.
 
 Geometry does not certify structural wall capacity, anchors/fasteners, hidden services,
 drilling permission, or the moving/tilting sequence for assembly. Suitability is a user
@@ -207,7 +229,7 @@ uv run ruff check
 uv run ruff format --check
 ```
 
-Cases include violating and boundary inputs for each hard constraint, rotated front
+Cases include violating and boundary inputs for each hard constraint, rotated directional
 clearances/access, concave rooms, one-cm walkway/budget boundaries, roof edges and opposing
 slopes, thin barriers, forged verification, altered catalogue facts, fixed/owned items,
 pin substitution, incomplete results and non-mutating drag previews. These are labelled

@@ -30,7 +30,7 @@ from roomcraft_schema import (
 
 # Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
 Rect = tuple[float, float, float, float]
-CHECKER_VERSION = "independent-0.6.0"
+CHECKER_VERSION = "independent-0.7.0"
 
 
 @dataclass(frozen=True)
@@ -38,7 +38,7 @@ class _Item:
     id: str
     rect: Rect
     height: int
-    clearance: int
+    clearances: tuple[int, int, int, int]
     rotation: int
     occupied: Rect
     anchored: bool
@@ -50,6 +50,10 @@ def context_hash(context: VerificationContext) -> str:
     data = context.model_dump(mode="json")
     if data["feng_shui"] is None:
         del data["feng_shui"]  # Preserve historical identities when this mode is off.
+    for product in data["products"].values():
+        for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+            if product[field] == 0:
+                del product[field]
     canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
 
@@ -149,7 +153,12 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
                 selection.id,
                 rect,
                 data.height_cm,
-                data.front_clearance_cm,
+                (
+                    data.front_clearance_cm,
+                    data.left_clearance_cm,
+                    data.back_clearance_cm,
+                    data.right_clearance_cm,
+                ),
                 placement.rotation,
                 occupied,
                 data.wall_anchoring is not None,
@@ -358,15 +367,23 @@ def _wall_strip(room: Room, wall: int, offset: int, width: int, depth: int) -> R
     return min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)
 
 
-def _front_clearance(item: _Item) -> Rect:
+def _operating_clearances(item: _Item) -> list[Rect]:
+    """Reconstruct every local side independently; the canonical front does not change."""
     x0, y0, x1, y1 = item.rect
-    c = item.clearance
-    return {
-        0: (x0, y1, x1, y1 + c),
-        90: (x0 - c, y0, x0, y1),
-        180: (x0, y0 - c, x1, y0),
-        270: (x1, y0, x1 + c, y1),
-    }[item.rotation]
+    rectangles = []
+    for local, distance in enumerate(item.clearances):
+        if distance == 0:
+            continue
+        direction = (item.rotation + local * 90) % 360
+        rectangles.append(
+            {
+                0: (x0, y1, x1, y1 + distance),
+                90: (x0 - distance, y0, x0, y1),
+                180: (x0, y0 - distance, x1, y0),
+                270: (x1, y0, x1 + distance, y1),
+            }[direction]
+        )
+    return rectangles
 
 
 def _check_geometry(
@@ -418,6 +435,7 @@ def _check_geometry(
                         amount_cm=_penetration(item.occupied, rect),
                     )
                 )
+        opening_blockers = []
         for opening in room.openings:
             if isinstance(opening, DoorOpening):
                 if opening.swing == "outward":
@@ -429,6 +447,7 @@ def _check_geometry(
                     continue
                 depth, code = context.policy.window_clearance_cm, "WINDOW_BLOCKED"
             rect = _wall_strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth)
+            opening_blockers.append((opening.id, rect))
             if _overlap(item.occupied, rect):
                 violations.append(
                     Violation(
@@ -438,7 +457,7 @@ def _check_geometry(
                         amount_cm=_penetration(item.occupied, rect),
                     )
                 )
-        reserved = _front_clearance(item) if item.clearance else None
+        operating = _operating_clearances(item)
         roof_envelopes = [
             (
                 item.occupied,
@@ -446,7 +465,7 @@ def _check_geometry(
                 "INSTALLATION_CLEARANCE_BLOCKED" if item.anchored else "CEILING_TOO_LOW",
             )
         ]
-        if reserved is not None:
+        for reserved in operating:
             # No separate operation-height fact exists. Reserve the full assembled height
             # across the operating rectangle; installation overhead applies only to the body.
             roof_envelopes.append((reserved, item.height, "CLEARANCE_BLOCKED"))
@@ -478,14 +497,16 @@ def _check_geometry(
                             amount_cm=math.ceil(deficit / slope.full_height_at_cm),
                         )
                     )
-        if reserved is not None:
+        for reserved in operating:
             if not _inside(room, reserved):
                 violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
             if _overlap(reserved, item.occupied):
                 violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
-            blockers = obstacles + [
-                (other.id, other.occupied) for other in items if other.id != item.id
-            ]
+            blockers = (
+                obstacles
+                + opening_blockers
+                + [(other.id, other.occupied) for other in items if other.id != item.id]
+            )
             for key, rect in blockers:
                 if _overlap(reserved, rect):
                     violations.append(

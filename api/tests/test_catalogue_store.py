@@ -253,7 +253,7 @@ def test_snapshot_from_before_optional_price_bounds_still_loads(
     database: Database, catalogue: CatalogueFile
 ) -> None:
     legacy = catalogue.model_dump(mode="json")
-    _remove_later_delivery_fields(legacy)
+    _remove_later_catalogue_fields(legacy)
     for product in legacy["products"]:
         product["price"].pop("valid_from")
         product["price"].pop("valid_until")
@@ -279,7 +279,7 @@ def test_legacy_snapshot_load_does_not_grandfather_missing_installation_review(
     product.use_evidence = []
     approve_record(product)
     legacy = catalogue.model_dump(mode="json")
-    _remove_later_delivery_fields(legacy)
+    _remove_later_catalogue_fields(legacy)
     for item in legacy["products"]:
         item.pop("installation")
         item.pop("use_evidence")
@@ -299,14 +299,41 @@ def test_legacy_snapshot_load_does_not_grandfather_missing_installation_review(
         assert {i.field for i in result.issues} >= {"installation", "use_evidence"}
 
 
-def _remove_later_delivery_fields(payload: dict[str, object]) -> None:
+def _remove_later_catalogue_fields(payload: dict[str, object]) -> None:
+    # Reconstruct the historical JSON, which did not contain these new optional fields.
+    for rule in payload["policy"]["heuristics"].values():
+        rule.pop("minimum_cm")
     for product in payload["products"]:
         product.pop("fulfilment")
         product.pop("wall_anchoring")
         product.pop("assembly")
+        product["clearance"].pop("side_heuristic_ids")
     for tariff in payload["delivery_rules"]:
         for key in ("subtotal_bands", "subtotal_basis", "product_surcharges", "limits"):
             tariff["rule"].pop(key)
+
+
+def test_directional_use_assumptions_roundtrip_with_policy_identity(
+    database: Database, catalogue: CatalogueFile
+) -> None:
+    from catalogue_fixtures import NOW, approve_record
+
+    from roomcraft_api.catalogue import validate_catalogue
+
+    product = catalogue.products[0]
+    product.clearance.other_sides_cm.pop("back")
+    product.clearance.side_heuristic_ids = {"back": "depth"}
+    catalogue.policy.heuristics["depth"].minimum_cm = 70
+    approve_record(product)
+    approve_record(catalogue.policy)
+    with database.connect() as connection:
+        store = CatalogueStore(connection)
+        snapshot = store.import_catalogue(catalogue, expected_current=None)
+        loaded = store.load(snapshot)
+        assert loaded == catalogue
+        result = validate_catalogue(loaded, postal_code="80331", as_of=NOW).assessments[0]
+        assert result.eligible and result.snapshot.back_clearance_cm == 70
+        assert result.clearance.assumed and result.clearance.side_heuristic_ids == {"back": "depth"}
 
 
 def test_wall_anchoring_evidence_roundtrips_without_losing_requirements(

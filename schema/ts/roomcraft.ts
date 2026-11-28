@@ -288,6 +288,18 @@ export interface ProductSnapshot {
    */
   front_clearance_cm: number;
   /**
+   * Operating space outside the local left edge.
+   */
+  left_clearance_cm?: number;
+  /**
+   * Operating space behind the true local front.
+   */
+  back_clearance_cm?: number;
+  /**
+   * Operating space outside the local right edge.
+   */
+  right_clearance_cm?: number;
+  /**
    * Amount in whole euro cents.
    */
   price_cents: number;
@@ -934,6 +946,10 @@ export interface ClearanceHeuristic {
   categories: [string, ...string[]];
   numerator?: number | null;
   denominator?: number | null;
+  /**
+   * Explicit policy minimum for a depth-derived use allowance.
+   */
+  minimum_cm?: number;
   rationale: string;
   /**
    * @minItems 1
@@ -996,6 +1012,15 @@ export interface ClearanceEvidence {
      * Length in whole centimetres.
      */
     [k: string]: number;
+  };
+  /**
+   * Policy depth-derived use allowance for a side without a direct measurement.
+   */
+  side_heuristic_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     */
+    [k: string]: string;
   };
   evidence: Evidence;
 }
@@ -1065,6 +1090,18 @@ export interface DerivedClearance {
    * Length in whole centimetres.
    */
   front_cm: number;
+  other_sides_cm?: {
+    /**
+     * Length in whole centimetres.
+     */
+    [k: string]: number;
+  };
+  side_heuristic_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     */
+    [k: string]: string;
+  };
   method: string;
   assumed: boolean;
   heuristic_id: string | null;
@@ -1234,6 +1271,18 @@ export interface OwnedItem {
    * Free space needed in front, e.g. for wardrobe doors or drawers.
    */
   front_clearance_cm?: number;
+  /**
+   * Operating space outside the local left edge.
+   */
+  left_clearance_cm?: number;
+  /**
+   * Operating space behind the true local front.
+   */
+  back_clearance_cm?: number;
+  /**
+   * Operating space outside the local right edge.
+   */
+  right_clearance_cm?: number;
   /**
    * fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan.
    */

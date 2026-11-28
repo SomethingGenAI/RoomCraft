@@ -765,6 +765,24 @@
           "minimum": 0,
           "type": "integer"
         },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
         "price_cents": {
           "description": "Amount in whole euro cents.",
           "minimum": 0,

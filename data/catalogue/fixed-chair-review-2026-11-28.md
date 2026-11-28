@@ -4,6 +4,14 @@ Eight exact IKEA Germany variants supplement the original 98 candidates: **106 c
 (99 IKEA, 7 JYSK), 0 approved products**. This is AI source curation pending human review.
 The earlier acquisition/construction manifests remain unchanged historical batches.
 
+**Subsequent enrichment:** [the clearance revision](chair-clearance-enrichment-2026-11-28.json)
+now gives these eight candidates a named, unapproved rear-use assumption of
+max(ceil(assembled depth), 60 cm). Front and lateral zero values concern fixed mechanical
+extension only. [Research](clearance-heuristics.md) records the human-space limitations.
+All eight now also have actual Gemini and independent CLIP vectors; see the current
+[catalogue overview](README.md). The observations below describe the original source-review
+batch, when clearance and embeddings were still absent; they are retained as historical evidence.
+
 The [batch manifest](fixed-chair-review-2026-11-28.json) retains each exact product URL,
 retrieval time, page/image/manual hashes, parser hashes, candidate hash and inspected PDF pages.
 All eight pages parsed successfully through the existing importer. Each supplies assembled

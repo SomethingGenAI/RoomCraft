@@ -57,7 +57,22 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
+  "clearance": {
+    "method": "no_motion",
+    "other_sides_cm": {
+      "left": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {
+      "back": "fixed_chair_straight_pullback_v1"
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-weiss__AA-2407758-1-2.pdf",
+      "observed_at": "2026-11-28T20:53:50.080350Z",
+      "locator": "Official assembly manual AA-2407758-1; pages 1–12; AI visual source transcription, not a retailer quotation; fixed-mechanism interpretation and explicit draft policy reference",
+      "excerpt": "{\"source_diagram_observation\": \"Complete assembly sequence shows a fixed chair with a rear backrest and no forward or lateral moving mechanism; see original use_evidence for model-specific observations.\", \"interpretation\": \"Front/left/right mechanical extension is zero in the specified straight rear pull-back use model. This does not establish zero human-use space or desk compatibility.\", \"assumed_rear_use_rule\": \"fixed_chair_straight_pullback_v1\", \"rule_file\": \"data/catalogue/draft-fixed-chair-heuristic.json\", \"status\": \"Unapproved draft assumption; source manual does not prescribe this rear clearance. Physical validation pending.\"}"
+    }
+  },
   "access_sides": [
     "front"
   ],

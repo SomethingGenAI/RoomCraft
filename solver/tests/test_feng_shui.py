@@ -78,6 +78,9 @@ def test_mode_off_preserves_context_hash_and_model(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     legacy_data = context.model_dump(mode="json", exclude={"feng_shui"})
+    for product in legacy_data["products"].values():
+        for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+            del product[field]
     legacy_hash = (
         "sha256:"
         + hashlib.sha256(

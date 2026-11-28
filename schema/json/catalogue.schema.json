@@ -612,6 +612,22 @@
           },
           "type": "object"
         },
+        "side_heuristic_ids": {
+          "additionalProperties": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "description": "Policy depth-derived use allowance for a side without a direct measurement.",
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
         "evidence": {
           "$ref": "#/$defs/Evidence"
         }
@@ -670,6 +686,12 @@
             }
           ],
           "default": null
+        },
+        "minimum_cm": {
+          "default": 0,
+          "description": "Explicit policy minimum for a depth-derived use allowance.",
+          "minimum": 0,
+          "type": "integer"
         },
         "rationale": {
           "minLength": 1,

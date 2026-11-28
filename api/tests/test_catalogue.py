@@ -245,14 +245,28 @@ def test_wrong_category_cannot_reuse_assumption(catalogue: CatalogueFile) -> Non
     assert any(i.field == "clearance" and i.code == "UNREVIEWED" for i in _result(catalogue).issues)
 
 
-@pytest.mark.parametrize("sides", [{}, {"left": 1, "back": 0, "right": 0}])
-def test_unknown_or_unsupported_side_clearance_blocks_input(
+@pytest.mark.parametrize("sides", [{}, {"left": 1, "back": 0}])
+def test_unknown_side_clearance_blocks_input(
     catalogue: CatalogueFile, sides: dict[str, int]
 ) -> None:
     product = catalogue.products[0]
     product.clearance.other_sides_cm = sides
     approve_record(product)
     assert not _result(catalogue).eligible
+
+
+@pytest.mark.parametrize("side", ["left", "back", "right"])
+def test_sourced_directional_clearance_enters_trusted_snapshot(
+    catalogue: CatalogueFile, side: str
+) -> None:
+    product = catalogue.products[0]
+    product.clearance.other_sides_cm[side] = 60
+    approve_record(product)
+    result = _result(catalogue)
+    assert result.eligible, result.issues
+    assert getattr(result.snapshot, side + "_clearance_cm") == 60
+    assert result.clearance.other_sides_cm[side] == 60
+    assert not result.clearance.assumed
 
 
 def test_explicit_evidenced_zero_is_allowed(catalogue: CatalogueFile) -> None:
@@ -314,8 +328,10 @@ def test_cli_reports_ineligibility_without_approving(
     assert path.read_bytes() == before
 
 
+@pytest.mark.parametrize("back_cm", [0, 70])
 def test_validated_catalogue_runs_through_real_solver_and_independent_checker(
     catalogue: CatalogueFile,
+    back_cm: int,
 ) -> None:
     from roomcraft_schema import (
         CatalogueItem,
@@ -330,6 +346,8 @@ def test_validated_catalogue_runs_through_real_solver_and_independent_checker(
     from roomcraft_solver.checker import verify_plan
     from roomcraft_solver.placement import solve_layout
 
+    catalogue.products[0].clearance.other_sides_cm["back"] = back_cm
+    approve_record(catalogue.products[0])
     checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
     product = checked.assessments[0]
     room = Room(

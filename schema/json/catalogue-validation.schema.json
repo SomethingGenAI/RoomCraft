@@ -367,6 +367,36 @@
           "minimum": 0,
           "type": "integer"
         },
+        "other_sides_cm": {
+          "additionalProperties": {
+            "description": "Length in whole centimetres.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "side_heuristic_ids": {
+          "additionalProperties": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
         "method": {
           "type": "string"
         },
@@ -533,6 +563,24 @@
         },
         "front_clearance_cm": {
           "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
           "minimum": 0,
           "type": "integer"
         },

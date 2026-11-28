@@ -46,6 +46,37 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Directional use space and explicit chair assumptions (schema)
+
+Implemented locally on 28 November 2026 following Nam's request for clearance heuristics.
+Boundary reviewers remain Nam/Luis (A) and Ishani (B); review is pending. Product snapshots
+and owned items add whole-cm left/back/right clearance alongside the existing front field.
+The canonical front stays unchanged. Both independent geometry implementations rotate all
+four straight-side rectangles through four facings and check walls, furniture, obstacle/
+radiator margins, anchoring gaps and roof height over the complete operating rectangle.
+They now also prevent use space intersecting inward-door reservations or applicable window
+strips, a conservative tightening of the previous front-only policy. The window sill/body
+height exemption still applies. Operation rectangles may overlap each other and keep-free
+zones: this represents sequential use, not guaranteed simultaneous clearance. These are not
+diagonal motion envelopes or guarantees of standing-person headroom.
+
+Catalogue evidence names a sourced number or category depth heuristic for every side;
+missing and conflicting sources fail eligibility. A depth heuristic computes
+ceil(max(complete-product depth × ratio, explicit minimum)). The
+[draft fixed-chair rule](../data/catalogue/draft-fixed-chair-heuristic.json) uses ratio 1/1
+and minimum 60 cm behind the backrest. Eight source-reviewed fixed-chair candidates now
+reference it, with chained evidence hashes. This is an engineering assumption, not a
+manufacturer value or physical validation. No production policy, product or commerce
+approval is created. [Research and scope limits](../data/catalogue/clearance-heuristics.md)
+cover knee/shoulder space, chair/table pairing and category-specific future work.
+
+Checker version independent-0.7.0 invalidates earlier reports. Absent optional fields
+preserve historical catalogue/context hashes; nonzero values and policy changes alter
+the exact input identity. Existing stored snapshots remain readable. Tests cover all
+facings, violation and boundary cases, stale evidence, drag rejection and real PostgreSQL
+roundtrip. The separate local frontend labels its synthetic chair use allowance and can
+hide the overlay without changing enforcement. Human physical/policy review remains pending.
+
 ### Frozen engine runner and human observation workflow
 
 **28 Nov 2026, implemented under Nam's independent-A goal; methodology review pending

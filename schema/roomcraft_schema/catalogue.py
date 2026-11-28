@@ -102,6 +102,10 @@ class ClearanceEvidence(StrictModel):
     equal_leaves_confirmed: StrictBool = False
     heuristic_id: Id | None = None
     other_sides_cm: dict[Literal["left", "back", "right"], Cm] = Field(default_factory=dict)
+    side_heuristic_ids: dict[Literal["left", "back", "right"], Id] = Field(
+        default_factory=dict,
+        description="Policy depth-derived use allowance for a side without a direct measurement.",
+    )
     evidence: Evidence
 
 
@@ -121,6 +125,9 @@ class ClearanceHeuristic(StrictModel):
     categories: list[Id] = Field(min_length=1)
     numerator: Annotated[StrictInt, Field(ge=1)] | None = None
     denominator: Annotated[StrictInt, Field(ge=1)] | None = None
+    minimum_cm: Cm = Field(
+        default=0, description="Explicit policy minimum for a depth-derived use allowance."
+    )
     rationale: str = Field(min_length=1)
     validation_evidence: list[HttpUrl] = Field(min_length=1)
 
@@ -130,7 +137,7 @@ class ClearanceHeuristic(StrictModel):
         if self.method == "depth_ratio" and not has_ratio:
             raise ValueError("depth heuristic requires an explicit ratio")
         if self.method == "equal_leaves" and (
-            self.numerator is not None or self.denominator is not None
+            self.numerator is not None or self.denominator is not None or self.minimum_cm != 0
         ):
             raise ValueError("equal-leaf derivation does not take a depth ratio")
         return self
@@ -278,6 +285,8 @@ class EligibilityIssue(StrictModel):
 
 class DerivedClearance(StrictModel):
     front_cm: Cm
+    other_sides_cm: dict[Literal["left", "back", "right"], Cm] = Field(default_factory=dict)
+    side_heuristic_ids: dict[Literal["left", "back", "right"], Id] = Field(default_factory=dict)
     method: str
     assumed: bool
     heuristic_id: Id | None

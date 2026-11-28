@@ -1,7 +1,15 @@
 # Catalogue evidence and eligibility
 
 The catalogue schema, validation/quotation and snapshot storage are implemented. There are
-**98 real candidates: 91 IKEA Germany and 7 JYSK Germany; 0 approved solver products**.
+**106 real candidates: 99 IKEA Germany and 7 JYSK Germany; 0 approved solver products**.
+The [eight fixed-chair reviews](fixed-chair-review-2026-11-28.md) supplement the original
+98-product batch described below. Current coverage: 105 complete assembled dimension sets,
+106 image hashes and 106 actual Gemini and independent CLIP image vectors. The nine fixed
+desks and eight fixed chairs have source construction/access interpretations awaiting review.
+The chairs now reference an explicit [draft rear-use heuristic](draft-fixed-chair-heuristic.json):
+max(ceil(assembled depth), 60 cm), giving 60 cm for these eight. It is our assumption, not a
+retailer measurement or physical validation; [research and limits](clearance-heuristics.md)
+and [chained candidate revisions](chair-clearance-enrichment-2026-11-28.json) retain that distinction.
 The [28 Nov acquisition manifest](acquisition-2026-11-28.json) records exact page URLs, timestamps,
 page hashes, parser hash, candidate file hashes and image evidence for 97 new records. The
 earlier [BILLY 002.638.50](candidates/ikea_00263850.json) remains separately traceable in Git.
@@ -11,7 +19,7 @@ manifest still describes the original acquisition; it is not overwritten by late
 The [packaging manifest](packaging-evidence-2026-11-28.json) chains the next revision: all
 91 IKEA variants now have complete source package observations (191 measurement cards,
 223 package units); the seven JYSK records retain partial technical observations for review.
-All 98 have a sourced price, image hash and actual Gemini image embedding; 97 have assembled
+The original 98 have a sourced price, image hash and actual Gemini image embedding; 97 have assembled
 width/depth/overall height. Full pages and image/vector caches are ignored, not redistributed
 in Git. Committed excerpts contain product facts, not customer reviews or personal data.
 The [construction review](construction-review-2026-11-28.json) now records official-manual
@@ -23,14 +31,14 @@ approval, destination stock, tariff, style tag or production policy was supplied
 | Candidate category | Count |
 | --- | ---: |
 | Desks | 25 |
-| Chairs | 18 |
+| Chairs | 26 |
 | Shelves | 19 |
 | Wardrobes | 12 |
 | Drawer/storage units | 12 |
 | Bed frames | 12 |
 
 These counts do not fulfil the commitment to 80–120 **validated** products yet. Nine fixed
-desks have source-backed construction/access facts prepared for review; the other 89 still need
+desks and eight fixed chairs have construction/access facts prepared for review; the other 89 still need
 clearance/access, front orientation, complete-product/component and installation classification.
 All still need product review, style tags, destination-specific availability, delivery terms
 and an approved policy. Bed-frame prices
@@ -138,11 +146,15 @@ Catalogue validation:
   complete sourced anchoring requirements can pass; elevated wall-mounted and other
   installation types remain unsupported. Absence of a source warning
   never establishes freestanding use. Packaging sizes, unknown fields and unsupported operating
-  envelopes are ineligible. Non-front operational clearance is currently unsupported; the other three
-  sides must be explicitly established as zero.
+  envelopes are ineligible. All four local-side operating rectangles are supported and rotate
+  with the canonical front. Every side needs a sourced value or explicit applicable heuristic;
+  unknown never becomes zero.
 - Computes clearance from sourced travel, door-leaf width, evidenced no-motion construction,
   or an explicitly reviewed category heuristic. Equal-leaf division requires confirmed equal
-  leaves/count; a depth ratio comes from policy. It retains method, source and assumption status.
+  leaves/count; a depth ratio comes from policy. A depth rule can specify an explicit minimum:
+  ceil(max(complete assembled depth × ratio, minimum cm)). Rear/left/right policies are named
+  separately; a side cannot contain both a direct number and a heuristic. It retains method,
+  source, side policy IDs and assumption status. Draft rules alone confer no eligibility.
 - Requires content-bound approvals for product facts, policy and delivery terms. An approval
   records reviewer, timestamp and rationale; any subsequent content change invalidates it.
   These are assertions from a controlled review/import process, not cryptographic signatures.
@@ -414,7 +426,16 @@ vectors only to ignored `.roomcraft-cache/embeddings/`. It does not approve the 
 Consumers call `embed_text()` in memory and `CatalogueVectorIndex.rank()` with catalogue
 validation freshly computed for the request. No product data, query or API key is printed.
 
-**Candidate batch, 28 Nov 2026:** actual image vectors are cached for all 98 candidates in
+**Current coverage, 28 Nov 2026:** all 106 candidates have actual Gemini image vectors and
+independent local CLIP image vectors. The eight fixed-chair additions made eight successful
+Gemini calls, estimated USD 0.0009288; final billing is unknown. Evidence:
+`artifacts/catalogue-review/chair-embeddings-20261128T210628739340Z.json` and
+`artifacts/evaluation/clip-images-20261128T210610242342Z`. The initial CLIP attempt retained
+eight missing-local-image failures; existing hash-verified image bytes were then copied to
+the canonical cache, and all 106 succeeded. These are coverage/connectivity observations,
+not style quality or buyable-product approval.
+
+**Original candidate batch, 28 Nov 2026:** actual image vectors were cached for all 98 candidates in
 the confirmed 768-dimensional space. The batch made 97 new successful model calls; the earlier
 BILLY vector was reused. Estimated new usage: **USD 0.0112617**, separate from the initial smoke
 check below. One source used JYSK's official cdn4 hostname, absent from the acquisition script's
@@ -442,7 +463,9 @@ Provider references checked that day:
 USD 0.20 per million text tokens and USD 0.45 per million image tokens. Actual billing tier
 and final charges are unknown. Unit tests use labelled synthetic vectors/SDK responses;
 they test arithmetic, provenance and failures, not model quality. Embeddings currently use the
-local image cache; catalogue-wide refresh/quality checks and independent CLIP remain outstanding.
+local image cache; catalogue-wide refresh and paired style-quality checks remain outstanding.
+The independent CLIP evaluator and all 106 image vectors are now available; an actual
+paired product selection comparison and human ratings have not been supplied.
 
 ## Verified cheaper alternatives
 

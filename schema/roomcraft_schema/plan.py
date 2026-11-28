@@ -31,6 +31,15 @@ class ProductSnapshot(StrictModel):
     front_clearance_cm: Cm = Field(
         description="Free space needed in front, e.g. for doors or drawers. 0 if none."
     )
+    left_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local left edge."
+    )
+    back_clearance_cm: Cm = Field(
+        default=0, description="Operating space behind the true local front."
+    )
+    right_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local right edge."
+    )
     price_cents: Cents
     delivery_mode: Literal["per_item", "order"] = "per_item"
     delivery_fee_cents: Cents = Field(
@@ -376,10 +385,17 @@ def compute_input_hash(plan: Plan, room: Room) -> str:
     if not data["room"]["wall_anchor_permissions"]:
         del data["room"]["wall_anchor_permissions"]
     for owned in data["room"]["owned_items"]:
+        for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+            if owned[field] == 0:
+                del owned[field]
         if owned["wall_anchoring"] is None:
             del owned["wall_anchoring"]
     # Preserve v1 legacy identities; an explicit order mode is a new, hashed constraint.
     for item in data["plan"]["items"]:
+        if item["source"] == "catalogue":
+            for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+                if item["snapshot"][field] == 0:
+                    del item["snapshot"][field]
         if item["source"] == "catalogue" and not item["snapshot"]["purchase_lines"]:
             del item["snapshot"]["purchase_lines"]
         if item["source"] == "catalogue" and item["snapshot"]["wall_anchoring"] is None:

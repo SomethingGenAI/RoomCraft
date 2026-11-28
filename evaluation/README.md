@@ -6,18 +6,28 @@ development/held-out allocation, a three-budget engine benchmark, independent re
 An [isolated LLM-only dev baseline and replay tool](baseline.md) is also implemented;
 live generation has so far returned provider errors, not candidate plans.
 An [independent local CLIP evaluator](style.md) now scores comparable development selections;
-all 98 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
+all 106 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
 smoke checks have run, so no style superiority or human-rating claim is made.
 A [paired optional feng shui comparison](../docs/feng-shui.md#measured-development-comparison-and-local-demo)
 also runs on the existing dev cases via `uv run python -m evaluation.feng_shui`. Both modes
-verified 58/60 requests; among 58 fully assessed pairs the enabled weighted penalty improved
-in 16, tied in 38 and worsened in four grid-fallback cases. Raw failures/missing scores remain.
+under checker independent-0.7.0 released 58/60 standard and 60/60 enabled plans, all independently
+passed; among 58 fully assessed pairs the enabled weighted penalty improved in 22, tied in 30
+and worsened in six grid-fallback cases. Two pairs remain incomparable. Raw failures/missing
+scores remain; this does not establish universal improvement or a final KPI.
 The [final engine runner](final.md) now executes exact sealed room requests after the explicit
 final-evaluation gate, preserving failures and all three budget slots. Only authored temporary
 fixtures have tested it; the actual held-out set is not frozen. A [human collection kit](human-evaluation.md)
 and [scorer](human-scores.md) prepare K3/K4/K5 arithmetic without supplying human results.
 The latest local development run found **58/60 plans**, all independently valid. Two
 requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
+
+Current directional-clearance regression:
+`artifacts/evaluation/dev-20261128T211503614697Z`: 58/60 released, 58/58 independent passes,
+median 0.0405 s, p95 0.1350 s; 18 requests used grid fallback and 269 NO_WALKWAY violation
+occurrences were retained. Current search limits are hf_gen003715_radiator_50000 and
+hf_gen003715_radiator_90000; the previously limited gen001198 cases pass. The paired run
+is artifacts/evaluation/feng-shui-dev-20261128T211819421531Z. Both runs use synthetic products
+whose side/rear clearances remain zero; dedicated boundary tests cover non-front geometry.
 
 This directory is offline evaluation code. The product API/agent/solver do not import it.
 `data/synthetic-engine-profile.json` contains explicitly authored test products, prices,

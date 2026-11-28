@@ -996,6 +996,22 @@
           },
           "type": "object"
         },
+        "side_heuristic_ids": {
+          "additionalProperties": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "description": "Policy depth-derived use allowance for a side without a direct measurement.",
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
         "evidence": {
           "$ref": "#/$defs/Evidence"
         }
@@ -1054,6 +1070,12 @@
             }
           ],
           "default": null
+        },
+        "minimum_cm": {
+          "default": 0,
+          "description": "Explicit policy minimum for a depth-derived use allowance.",
+          "minimum": 0,
+          "type": "integer"
         },
         "rationale": {
           "minLength": 1,
@@ -1527,6 +1549,36 @@
           "description": "Length in whole centimetres.",
           "minimum": 0,
           "type": "integer"
+        },
+        "other_sides_cm": {
+          "additionalProperties": {
+            "description": "Length in whole centimetres.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "side_heuristic_ids": {
+          "additionalProperties": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
         },
         "method": {
           "type": "string"
@@ -2405,6 +2457,24 @@
           "minimum": 0,
           "type": "integer"
         },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
         "mode": {
           "description": "fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan.",
           "enum": [
@@ -2830,6 +2900,24 @@
         },
         "front_clearance_cm": {
           "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
           "minimum": 0,
           "type": "integer"
         },

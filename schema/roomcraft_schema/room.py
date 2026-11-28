@@ -115,6 +115,15 @@ class OwnedItem(StrictModel):
     front_clearance_cm: Cm = Field(
         default=0, description="Free space needed in front, e.g. for wardrobe doors or drawers."
     )
+    left_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local left edge."
+    )
+    back_clearance_cm: Cm = Field(
+        default=0, description="Operating space behind the true local front."
+    )
+    right_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local right edge."
+    )
     mode: Literal["fixed", "place_anywhere", "replace"] = Field(
         description=(
             "fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan."

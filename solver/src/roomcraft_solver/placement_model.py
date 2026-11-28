@@ -29,7 +29,7 @@ class ItemVariables:
     y: cp_model.IntVar
     rotation: cp_model.IntVar
     box: Box
-    clearance: Box | None
+    clearances: list[Box]
     occupied: Box
 
 
@@ -68,7 +68,12 @@ class PlacementModel:
                 item.id,
                 data.w_cm,
                 data.d_cm,
-                data.front_clearance_cm,
+                (
+                    data.front_clearance_cm,
+                    data.left_clearance_cm,
+                    data.back_clearance_cm,
+                    data.right_clearance_cm,
+                ),
                 context.policy.allowed_rotations,
             )
             self.items[item.id] = variables
@@ -86,12 +91,12 @@ class PlacementModel:
                 variables.occupied = self._anchor(room, variables, data.wall_anchoring, permissions)
                 height += data.wall_anchoring.clearance_above_cm
             self._contain(variables.occupied, outside)
-            if variables.clearance is not None:
-                self._contain(variables.clearance, outside)
+            for clearance in variables.clearances:
+                self._contain(clearance, outside)
                 if data.wall_anchoring is not None:
-                    self._separate(variables.clearance, variables.occupied)
+                    self._separate(clearance, variables.occupied)
                 for obstacle in obstacles:
-                    self._separate(variables.clearance, obstacle)
+                    self._separate(clearance, obstacle)
             for obstacle in obstacles:
                 self._separate(variables.occupied, obstacle)
             for zone in room.keep_free_zones:
@@ -108,17 +113,17 @@ class PlacementModel:
                     if data.height_cm <= opening.sill_height_cm:
                         continue
                     depth = context.policy.window_clearance_cm
-                self._separate(
-                    variables.occupied,
-                    _strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth),
-                )
+                opening_box = _strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth)
+                self._separate(variables.occupied, opening_box)
+                for clearance in variables.clearances:
+                    self._separate(clearance, opening_box)
             if height > room.ceiling_height_cm:
                 self.model.add_bool_or([])
             roof_envelopes = [(variables.occupied, height)]
-            if variables.clearance is not None:
-                # Conservatively cover the complete operating volume at assembled height.
-                # Extra installation headroom belongs to the body/anchoring envelope only.
-                roof_envelopes.append((variables.clearance, data.height_cm))
+            for clearance in variables.clearances:
+                # Every side reserves the full assembled height; installation overhead
+                # still belongs only to the body/anchoring envelope.
+                roof_envelopes.append((clearance, data.height_cm))
             for envelope, required_height in roof_envelopes:
                 for slope in room.sloped_zones:
                     if required_height <= slope.low_height_cm:
@@ -142,10 +147,10 @@ class PlacementModel:
                 self.model.add(variables.rotation == pin.rotation)
         for a, b in combinations(self.items.values(), 2):
             self._separate(a.occupied, b.occupied)
-            if a.clearance is not None:
-                self._separate(a.clearance, b.occupied)
-            if b.clearance is not None:
-                self._separate(b.clearance, a.occupied)
+            for clearance in a.clearances:
+                self._separate(clearance, b.occupied)
+            for clearance in b.clearances:
+                self._separate(clearance, a.occupied)
         self._access_approaches(room, context, outside)
         self._preferences(room, plan, context)
 
@@ -173,7 +178,12 @@ class PlacementModel:
         return f"{prefix}_{self._serial}"
 
     def _item(
-        self, name: str, width: int, depth: int, clearance: int, rotations: list[int]
+        self,
+        name: str,
+        width: int,
+        depth: int,
+        clearances: tuple[int, int, int, int],
+        rotations: list[int],
     ) -> ItemVariables:
         m = self.model
         x, y = m.new_int_var(0, self.width, f"{name}_x"), m.new_int_var(0, self.depth, f"{name}_y")
@@ -182,12 +192,13 @@ class PlacementModel:
         )
         w = m.new_int_var(min(width, depth), max(width, depth), f"{name}_w")
         d = m.new_int_var(min(width, depth), max(width, depth), f"{name}_d")
-        reserved = None
-        if clearance:
-            limit = max(self.width, self.depth, width, depth) + clearance
-            reserved = tuple(
-                m.new_int_var(-limit, 2 * limit, f"{name}_clear_{i}") for i in range(4)
-            )
+        reserved = {}
+        for local, clearance in enumerate(clearances):
+            if clearance:
+                limit = max(self.width, self.depth, width, depth) + clearance
+                reserved[local] = tuple(
+                    m.new_int_var(-limit, 2 * limit, f"{name}_clear_{local}_{i}") for i in range(4)
+                )
         choices = []
         for angle in rotations:
             active = m.new_bool_var(f"{name}_faces_{angle}")
@@ -196,18 +207,19 @@ class PlacementModel:
             rw, rd = (depth, width) if angle in (90, 270) else (width, depth)
             m.add(w == rw).only_enforce_if(active)
             m.add(d == rd).only_enforce_if(active)
-            if reserved is not None:
+            for local, rectangle in reserved.items():
+                clearance = clearances[local]
                 offsets = {
                     0: (0, rd, rw, rd + clearance),
                     90: (-clearance, 0, 0, rd),
                     180: (0, -clearance, rw, 0),
                     270: (rw, 0, rw + clearance, rd),
-                }[angle]
-                for v, origin, delta in zip(reserved, (x, y, x, y), offsets, strict=True):
+                }[(angle + local * 90) % 360]
+                for v, origin, delta in zip(rectangle, (x, y, x, y), offsets, strict=True):
                     m.add(v == origin + delta).only_enforce_if(active)
         m.add_exactly_one(choices)
         box = (x, y, x + w, y + d)
-        return ItemVariables(x, y, rotation, box, reserved, box)
+        return ItemVariables(x, y, rotation, box, list(reserved.values()), box)
 
     def _anchor(
         self,

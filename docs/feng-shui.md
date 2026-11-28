@@ -182,3 +182,21 @@ desktop and 390 px mobile inspection, and clean normal-flow console/network chec
 also manually enabled and confirmed the mode through Chrome and observed a current verified
 layout with three met rules. Demo commit `0fd6f09`; its ignored artifacts contain evidence.
 Human UAT, physical confirmation and real catalogue integration remain pending.
+
+### Directional-clearance regression, checker 0.7.0
+
+The subsequent paired development run is
+artifacts/evaluation/feng-shui-dev-20261128T211819421531Z. It retains all 60 pairs under the
+tightened door/window operating-space rules: standard released 58/60, enabled 60/60; every
+released plan independently passed. Enabled alone solved the two gen003715 radiator cases.
+Among 58 comparable pairs, enabled penalties improved in 22, tied in 30 and worsened in six.
+Mean penalty conditional on those pairs was 1.983 standard and 1.034 enabled. All six worse
+layouts used the grid fallback that clears soft objectives; 23/60 enabled results used it.
+The six cases and raw failures are retained. These are one development observation, not a
+general no-loss or superiority claim. No held-out inputs or model calls were used.
+
+The benchmark profile still has zero side/rear furniture allowances. Dedicated violation,
+boundary and rotation tests exercise the new directional geometry; this paired run does not
+substitute for those tests or physical validation. The new local demo commit f8956ff passed
+35 actual-engine API tests, 46 Chrome assertions, real accepted/rejected pointer drags and
+true 390 px mobile inspection. Hiding use-space hatching leaves verification enforced.

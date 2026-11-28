@@ -109,15 +109,12 @@ def solve_layout(
             if isinstance(item, CatalogueItem)
             else owned[item.owned_item_id]
         )
-        extents = []
-        for angle in context.policy.allowed_rotations:
-            w, d = (facts.d_cm, facts.w_cm) if angle in (90, 270) else (facts.w_cm, facts.d_cm)
-            extents.append(
-                (
-                    w + (facts.front_clearance_cm if angle in (90, 270) else 0),
-                    d + (facts.front_clearance_cm if angle in (0, 180) else 0),
-                )
-            )
+        local_width = facts.w_cm + facts.left_clearance_cm + facts.right_clearance_cm
+        local_depth = facts.d_cm + facts.front_clearance_cm + facts.back_clearance_cm
+        extents = [
+            (local_depth, local_width) if angle in (90, 270) else (local_width, local_depth)
+            for angle in context.policy.allowed_rotations
+        ]
         if facts.height_cm > room.ceiling_height_cm or not any(
             w <= width and d <= depth for w, d in extents
         ):

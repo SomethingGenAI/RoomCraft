@@ -74,7 +74,7 @@ Floor-standing restraint requirements travel as `ProductSnapshot.wall_anchoring`
 spans for one product/owned item at a time; this is trusted user intake, not an agent preference.
 Source quantities, confirmations and any edits participate in verification identity. Old
 catalogue/plan hashes remain readable when new optional fields are absent; checker version
-`independent-0.6.0` requires current backend verification, including operational roof clearance. See
+`independent-0.7.0` requires current backend verification, including operational roof clearance. See
 [installation semantics and limits](../solver/README.md#wall-anchoring-and-installation).
 Boundary owners for review: Nam/Luis (A), Ishani (B); reviews and B intake integration are pending.
 
@@ -85,7 +85,7 @@ The base is first, quantity one. A recipe uses one retailer/service group; separ
 selections may use different groups.
 `VerificationContext.pinned_assemblies` preserves original SKU/quantity pairs for pinned
 assemblies, so refreshed component choices cannot silently change while the base ID stays fixed.
-Old hashes omit empty new fields. Checker `independent-0.6.0` independently reconstructs costs
+Old hashes omit empty new fields. Checker `independent-0.7.0` independently reconstructs costs
 and requires a fresh report.
 See [complete-assembly rules](../data/catalogue/README.md#complete-furniture-assemblies).
 
@@ -131,3 +131,22 @@ occupant visibility, desks, mirrors, overhead beams or health/luck outcomes.
 Schema review owners: Nam/Luis (A), Ishani (B). Human review and B integration remain
 pending; the independent engineering demo consumes this same contract. See the exact
 application policy and geometry in the solver README and research in docs/feng-shui.md.
+
+
+## Directional operation clearances
+
+ProductSnapshot and OwnedItem preserve front_clearance_cm and add left_clearance_cm,
+back_clearance_cm and right_clearance_cm as nonnegative whole centimetres, defaulting to
+zero for compatibility. The local front is the physical front; a chair's back pullback
+must not be modelled by rotating that front. Each positive side defines its own full-edge
+operating rectangle, rotating with the item by the same four-facing convention. Default
+zero does not validate absent retailer/user evidence; that remains an intake responsibility.
+
+Plan input hashes and trusted context hashes omit the added sides when zero, retaining
+historical identities. Every nonzero value participates in identity, including owned
+furniture. Checker independent-0.7.0 requires a fresh report and independently enforces
+all side rectangles, their full-height roof envelope, obstacles, other bodies/anchors,
+and applicable inward-door/window strips. Operation-operation and keep-free overlap
+remain allowed. The opening-strip enforcement is a conservative tightening of the older
+front-only behaviour, documented in the solver README. Boundary review owners remain
+Nam/Luis (A) and Ishani (B); human review is pending.
