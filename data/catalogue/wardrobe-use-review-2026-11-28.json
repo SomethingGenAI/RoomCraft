@@ -1,0 +1,1678 @@
+{
+  "kind": "unapproved_wardrobe_and_drawer_source_review",
+  "prepared_at": "2026-11-28T21:49:30.749574+00:00",
+  "prepared_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "approval": null,
+  "scope": "Review evidence only; no candidate, policy, schema, vector, database or runtime mutation. Not an import-ready CatalogueFile.",
+  "counts": {
+    "products": 24,
+    "categories": {
+      "storage": 12,
+      "wardrobe": 12
+    },
+    "product_pages_checked": 24,
+    "manuals_visually_reviewed": 3,
+    "manual_pages_visually_reviewed": 116,
+    "approved_products": 0
+  },
+  "limits": [
+    "Page triage is not complete construction review. Twenty-one records still require manual/component inspection.",
+    "Source dimensions, interior drawer depth and the existence of a stop do not alone establish maximum operating travel.",
+    "No image-scale dimension estimates, physical measurements, stock updates, commerce approval or user testing."
+  ],
+  "records": [
+    {
+      "product_id": "ikea_00309235",
+      "title": "KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_00309235.json",
+      "candidate_sha256": "sha256:589e473ad72670ee68272f653d03a86bc3d90ef51b9e2eaab226c5680747dca4",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+        "observed_at": "2026-11-28T17:42:50.948610+00:00",
+        "source_sha256": "sha256:0211505627471873d942de53d1e85a8ba4820ffe290de2e90bd34967adc1b309",
+        "cache_key": "78db6af66f42f63f303eae280d9e930672b78aeab425663edd3eb10b44f29b1c"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "In die kleine Schublade passen ca. 4 Paar gefaltete Hosen oder 8 T-Shirts."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "In die große Schublade passen ca. 8 Paar gefaltete Hosen oder 16 T-Shirts."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+            "observed_at": "2026-11-28T17:42:50.948610Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+          "label": "KULLEN Kommode mit 6 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_00441758",
+      "title": "KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_00441758.json",
+      "candidate_sha256": "sha256:a317cb43518971ab99fcd473ee3e29f62d33a2ee895e67f2083fafe2092c147d",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+        "observed_at": "2026-11-28T17:42:28.809627+00:00",
+        "source_sha256": "sha256:b65e50fd527f6be447a7571590c9225579be1acd8c979707d7ec7cb48b2c07fc",
+        "cache_key": "f388f81bf078c4959b76823db581d47aa8451fd34aa462bda1460f240de3870f"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "doors_exact_mechanism_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "product title",
+          "excerpt": "KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm"
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+            "observed_at": "2026-11-28T17:42:28.809627Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+          "label": "KLEPPSTAD Kleiderschrank mit 3 Türen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_00609903",
+      "title": "GULLABERG Kleiderschrank - grau 128x64x201 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_00609903.json",
+      "candidate_sha256": "sha256:725eded38be5ec61726760547e2022dfab75f761cfeb022cb4a466e1224b4d0e",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-grau-00609903/",
+        "observed_at": "2026-11-28T17:42:25.848778+00:00",
+        "source_sha256": "sha256:c75bddc562f19411e9774c8f09324792b6e3af024ef5c6b37f5401e6e85f709d",
+        "cache_key": "f2ccecd5bcb82509c04ec596b2c999687a60c8b09bd5eaf084b11c035c51abfc"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "three_doors_and_two_drawers",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Dieser Einzelschrank mit drei Türen und einem Ganzkörperspiegel hat ein traditionelles Design mit dekorativen Details und praktischer Funktionalität."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Der Schrank hat unten 2 Schubladen, in denen Unterwäsche und Accessoires Platz finden."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-grau-00609903/",
+            "observed_at": "2026-11-28T17:42:25.848778Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf",
+          "label": "GULLABERG Kleiderschrank - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_20593604",
+      "title": "RÅDMANSÖ Kommode mit 3 Schubladen - braun Nussbaumnachbildung 90x48x81 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_20593604.json",
+      "candidate_sha256": "sha256:6dd81d373897e2243d367ff8a612333650660f6b38c7e5db5d7fa8a94a6458af",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+        "observed_at": "2026-11-28T17:42:57.238748+00:00",
+        "source_sha256": "sha256:c1fd522b638cfc1a9598ccb63af264af62d299a49c96ca4068dc7e2dc8f05fa1",
+        "cache_key": "96364873fd3a028b5e085547c7e87365501a0e216d5eade1a8290c0044444e35"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Die RÅDMANSÖ Serie ist inspiriert vom Design der Mitte des letzten Jahrhunderts – mit schlanken Linien, praktischen Funktionen und einem warmen Holzton. Diese Kommode ist mit 3 großen Schubladen ausgestattet und einer Oberfläche für schöne Dekoration."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die großzügigen Schubladen öffnen und schließen leichtgängig."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+            "observed_at": "2026-11-28T17:42:57.238748Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung__AA-2555066-7-2.pdf",
+          "label": "RÅDMANSÖ Kommode mit 3 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_20598606",
+      "title": "FÅGELFJÄLLET Kommode mit 4 Schubladen - dunkel graublau 82x51x101 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_20598606.json",
+      "candidate_sha256": "sha256:5fe686debbb50f7cd428e7859eefeeeffac630784d8aee433cbb7d719b66b69f",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+        "observed_at": "2026-11-28T17:42:44.165592+00:00",
+        "source_sha256": "sha256:1b008ec0ac79076a882d7b4917d11fb1b190013d1776a24d4fc25de4218d79f5",
+        "cache_key": "48d3893a693465a1a62bb39cb8565b84014038976fac43c80cb3e415a35240b1"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Für diese Kommode mit 4 leichtgängigen, geräumigen Schubladen findet sich überall leicht ein Platz."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+            "observed_at": "2026-11-28T17:42:44.165592Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau__AA-2622614-2-2.pdf",
+          "label": "FÅGELFJÄLLET Kommode mit 4 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ],
+      "excluded_unrelated_link": "NISSAFORS serving-trolley manual found elsewhere in page recommendations; not a FÅGELFJÄLLET component."
+    },
+    {
+      "product_id": "ikea_20599352",
+      "title": "LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_20599352.json",
+      "candidate_sha256": "sha256:02e56e3a6696b10918b50355465e11fe60ab8f6d44384bc6dbf221fcdfda855e",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+        "observed_at": "2026-11-28T17:42:52.635439+00:00",
+        "source_sha256": "sha256:d35f6e828470069df699c9ed69d27a299675e905dab6f9fe406ebba629e05a7a",
+        "cache_key": "36f7c925f6d7a407c44b877b237c1550565056db2f172beea8b6165856414153"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die Kommode hat 3 tiefe und 1 flache Schublade, sodass du flexibel planen und deine Sachen bestens organisieren kannst."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Knöpfe und Griffe sind separat erhältlich."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+            "observed_at": "2026-11-28T17:42:52.635439Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lastare-kommode-mit-4-schubladen-weiss__AA-2590407-8-2.pdf",
+          "label": "LASTARE Kommode mit 4 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence.",
+        "Knobs/handles explicitly separate: select, price and bound the intended complete configuration."
+      ]
+    },
+    {
+      "product_id": "ikea_30571772",
+      "title": "STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_30571772.json",
+      "candidate_sha256": "sha256:4121d29ea036eec5f9c5986fea1330e4633ae104f23d6dd02dfd76b1888ec4f1",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+        "observed_at": "2026-11-28T17:42:58.810181+00:00",
+        "source_sha256": "sha256:ec1dc32cd5d306ecd326c4bca1d9020bfaa7b84e98c648af48d5831923c8776b",
+        "cache_key": "0d17d8de621a304fbcabe109c2cb5ff22f6543adb1043a88d4e59a1cd306be10"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die STOREMOLLA Kommode ist für intensive Nutzung entwickelt und besonders langlebig. Die Schubladen sind aus robustem, massivem Kiefernholz gefertigt und laufen sanft schließend auf verdeckten Führungen."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Alle Schubladen haben gusseiserne Knöpfe in einem zeitlosen Design, das gut mit dem Massivholz harmoniert."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die Kommode besitzt die Funktion „Verankern und entriegeln“ – eine Stabilisierungslösung, die in Kombination mit der Wandbefestigung das Kipprisiko reduziert. Ist das Möbelstück an der Wand befestigt, kannst du alle Schubladen auf einmal öffnen."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__AA-2484089-4-2.pdf",
+          "label": "STOREMOLLA Kommode mit 8 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_30599479",
+      "title": "HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_30599479.json",
+      "candidate_sha256": "sha256:bef7054aafc33de562812e82eaa0d32b9b0159b8d3e67ba4c14a3f224cded3b7",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+        "observed_at": "2026-11-28T17:42:45.702281+00:00",
+        "source_sha256": "sha256:3569fff6f87745ebeef5990e715c1d803e284055f97401626cf62c727d02d2a7",
+        "cache_key": "35d9dac85b8ec02c5b2587bacdb39d8c3db7852f184dbe54922d23752eeb74b0"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die Schubladen schließen leise und sanft."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+            "observed_at": "2026-11-28T17:42:45.702281Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/havsta-kommode-mit-6-schubladen-graubeige__AA-2578724-4-2.pdf",
+          "label": "HAVSTA Kommode mit 6 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_30602801",
+      "title": "BRIMNES Kommode mit 3 Schubladen - grau/Frostglas 78x46x95 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_30602801.json",
+      "candidate_sha256": "sha256:c19ad819dc2007644e7c54d6ee101eca5df7487cef87967370ad8032f2cc6f4a",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+        "observed_at": "2026-11-28T17:42:42.277102+00:00",
+        "source_sha256": "sha256:52cc9db99a321e9b1069b62b10d258cd145298c32e12097aec9307d249752e97",
+        "cache_key": "6cb23d220bb2fa02f6506f00df046294fa266bf0755efdf6c7dc4bacadd19620"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Die matte Glasscheibe hebt die Schublade dekorativ hervor - ob die Kommode einzeln oder - zur Verstärkung der Wirkung - zu mehreren eingesetzt wird. Pssst! ... Unbedingt an der Wand verankern!!"
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Leichtgängige Schubladen mit Ausziehsperre."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "In die Schublade passen ca. 15 Paar gefaltete Hosen oder 30 T-Shirts."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+            "observed_at": "2026-11-28T17:42:42.277102Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kommode-mit-3-schubladen-grau-frostglas__AA-2019978-10-2.pdf",
+          "label": "BRIMNES Kommode mit 3 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_39501440",
+      "title": "PAX / BERGSBO Kleiderschrank - dunkelgrau/dunkelgrau 150x60x236 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_39501440.json",
+      "candidate_sha256": "sha256:307f7384a678c86f93a226e2421a1ab45152a24c9373b9eb81b5368cc1f75859",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+        "observed_at": "2026-11-28T17:42:30.697478+00:00",
+        "source_sha256": "sha256:8b2d0c6c77b1a964932ffab7594742785fd5f533789a738586f420c4fac40f20",
+        "cache_key": "e0db03d3055288a0ea12cd87afef2f890985585e8c23d483cd21c8601283bde2"
+      },
+      "review_level": "page_plus_linked_manual_visual_review",
+      "mechanism_observation": "hinged_doors_combination_interior_review_pending",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Scharniere mit integriertem Stopper für langsames, geräuschloses Schließen der Türen."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Knöpfe und Griffe sind separat erhältlich."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die zu diesem Produkt erforderlichen Scharniere sind im Preis enthalten, aber separat verpackt."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+            "observed_at": "2026-11-28T17:42:30.697478Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück unbedingt mit dem beigepackten Beschlag an der Wand befestigen."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+          "label": "PAX Korpus Kleiderschrank - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-scharnier-sanft-schliessend__AA-2416848-2-2.pdf",
+          "label": "KOMPLEMENT Scharnier, sanft schließend - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-dunkelgrau__AA-938836-3-2.pdf",
+          "label": "KOMPLEMENT Kleiderstange - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-trenner-dunkelgrau__AA-844377-6-2.pdf",
+          "label": "KOMPLEMENT Trenner - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-auszugschienen-fuer-koerbe-dunkelgrau__AA-946855-4-2.pdf",
+          "label": "KOMPLEMENT Auszugschienen für Körbe - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door and retrieval face, opposite the required rear wall; preserve front-to-back depth.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ],
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+        "captured_at": "2026-11-28T21:42:04.360782+00:00",
+        "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+        "bytes": 3678384,
+        "product_id": "ikea_39501440",
+        "page_count": 24,
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "observations": [
+        "Frame manual p20 specifies maximum 22 mm rear adjustment/baseboard accommodation; minimum is not established.",
+        "Maximum 22 mm can conservatively round down to 2 cm in the integer schema, but does not supply an approved gap interval.",
+        "Product notes require ceiling at least 237 cm for upright frame assembly; current overall height is 236 cm. The difference of 1 cm is not a reviewed whole-combination installation or operational roof allowance.",
+        "Knobs/handles are separately sold. Hinges are included in price but separately packed."
+      ],
+      "manual_scope": "Frame only; the BERGSBO doors, hardware and exact interior combination still need component-specific review.",
+      "manual_locations": {
+        "anchoring": [
+          2,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "numeric_maximum_gap": [
+          20
+        ]
+      },
+      "additional_gaps": [
+        "Exact included interior/door configuration, separate handle choice/cost/projection, complete assembly geometry.",
+        "Minimum anchor gap and whole-combination overhead; manufacturer limit is not permission to assume zero."
+      ]
+    },
+    {
+      "product_id": "ikea_50626250",
+      "title": "ANKARUDDEN Kleiderschrank mit Schiebetüren - Eichenachbildung 98x60x190 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_50626250.json",
+      "candidate_sha256": "sha256:cde7d3dc98f88c28ea7c77dc6021e228792db03b27eeded46d4faa9531e461ce",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+        "observed_at": "2026-11-28T17:42:21.427740+00:00",
+        "source_sha256": "sha256:636f938e18edb27664be6033a8d5e45c37cf43679fb92c1c741835f93d5b2577",
+        "cache_key": "667ea0d0a05f234ecf1f6b21e1b326ab5e0fd6da44ddf6409e532ecc1b42d9f6"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "two_sliding_doors_and_two_external_drawers",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Die ANKARUDDEN Aufbewahrungsserie vereint stilvolles skandinavisches Design mit praktischer Aufbewahrung. Dieser Kleiderschrank hat Schiebetüren, separate Fächer mit versetzbaren Böden und zwei von außen zugängliche Schubladen."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Eine elegante Kommode mit integrierten Griffen, die viel praktischen Stauraum für hängende und auch für gefaltete Kleidung bietet."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Zwei Schiebetüren mit Türstopper sparen Platz und sehen modern aus."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+            "observed_at": "2026-11-28T17:42:21.427740Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+          "label": "ANKARUDDEN Kleiderschrank mit Schiebetüren - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_60407271",
+      "title": "HAUGA Kleiderschrank mit Schiebetüren - grau 118x55x199 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_60407271.json",
+      "candidate_sha256": "sha256:0e7055a1eb4a825d5ba67ebc8edb4f2746532edd45000d231aa637400d87ef0c",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+        "observed_at": "2026-11-28T17:42:27.360228+00:00",
+        "source_sha256": "sha256:7d3e146e7cce5722ddad80c9a76d71eca4d4f66115d11fe9505ba0c0646706ec",
+        "cache_key": "5b719942f1ca50d90552432d684d6eaa1bdbc1b61fb86e2a35c5abc94e8a45a8"
+      },
+      "review_level": "page_plus_linked_manual_visual_review",
+      "mechanism_observation": "two_sliding_doors_fixed_shelves_and_rail_no_drawers",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Überall daheim einsetzbar, einzeln oder kombiniert mit anderen Möbeln der HAUGA Serie. Schiebetüren geben dir den Raum, den du brauchst. Kleidung falten oder lieber aufhängen? Da ist hier keine Frage, denn der Kleiderschrank bietet beide Möglichkeiten."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Schiebetüren sorgen für mehr Bewegungsfreiheit im Raum, da sie beim Öffnen weniger Platz erfordern."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+            "observed_at": "2026-11-28T17:42:27.360228Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-kleiderschrank-mit-schiebetueren-grau__AA-2205173-8-2.pdf",
+          "label": "HAUGA Kleiderschrank mit Schiebetüren - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door and retrieval face, opposite the required rear wall; preserve front-to-back depth.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ],
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-kleiderschrank-mit-schiebetueren-grau__AA-2205173-8-2.pdf",
+        "captured_at": "2026-11-28T21:47:30.978690+00:00",
+        "sha256": "sha256:e93315b4c5c0f72730bddbf798b9401eacac76f6a59b0c6178babe3576856dbd",
+        "bytes": 5069309,
+        "product_id": "ikea_60407271",
+        "page_count": 40,
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      "observations": [
+        "Manual shows fixed frame, shelves, hanging rail and two sliding doors; no drawer, hinged leaf or pull-out storage in this configuration.",
+        "Door travel follows parallel tracks inside the cabinet width (pp27-37); no extra front swing is introduced by normal sliding. Initial installation/removal and repair are separate activities.",
+        "Wall restraint is required (p2, pp20-25). The top-mounted slotted brackets are pictured without a numeric rear-gap or overhead interval."
+      ],
+      "manual_scope": "Bare sold wardrobe with included knobs, shelves/rail and sliding doors; optional inserts/contents excluded.",
+      "manual_locations": {
+        "anchoring": [
+          2,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "sliding_doors": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "removal": [
+          38,
+          39
+        ]
+      },
+      "additional_gaps": [
+        "Source-backed numeric attachment gap and assembly/top-access overhead; structural wall suitability remains user-specific."
+      ],
+      "provisional_clearance": {
+        "mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "proposed_front_retrieval_cm": 60,
+        "status": "unapproved_research_only",
+        "rationale": "Sliding leaves stay in the existing track envelope; 60 cm is our single-user approach assumption, not a manufacturer dimension or accessibility standard.",
+        "policy_reference": "clearance-heuristics.md"
+      }
+    },
+    {
+      "product_id": "ikea_70453762",
+      "title": "RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_70453762.json",
+      "candidate_sha256": "sha256:382b7b760d89a57a1c951d6e6b747d64485d5e550002e331cd4ed4e4cd073eb9",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+        "observed_at": "2026-11-28T17:42:33.797961+00:00",
+        "source_sha256": "sha256:3f136be5cd5467aab6354e3d4afb5da325b7ca83c6276d982c9344fba613013d",
+        "cache_key": "5e49f302a98d32fedd13d734cc9245778a5829bf75704102f7dc12b13de10282"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "doors_exact_mechanism_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "product title",
+          "excerpt": "RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm"
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+            "observed_at": "2026-11-28T17:42:33.797961Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+          "label": "RAKKESTAD Kleiderschrank mit 3 Türen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_70593606",
+      "title": "RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_70593606.json",
+      "candidate_sha256": "sha256:23d76c57b9c82a4d48eadcf270ed9a56c8945727866a337eb116e4b980889085",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+        "observed_at": "2026-11-28T17:42:32.130382+00:00",
+        "source_sha256": "sha256:63aceb778142f7243a8058660f1ce2a113f7d3678628b61b3ee97a56bfb97512",
+        "cache_key": "1453645f2ba060e815b195695f1541a7aa2b3ea9367f54b84a724c2cf64ad93c"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "one_sliding_door_and_four_drawers",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Die RÅDMANSÖ Serie ist inspiriert vom Design der Mitte des letzten Jahrhunderts – mit schlanken Linien, praktischen Funktionen und einem warmen Holzton. Der Kleiderschrank bietet Platz für hängende und gefaltete Kleidung sowie eine praktische Schiebetür."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Das Innere der Schubladen und die Rückwand sind dunkelblau, was dem Design zusätzliche Tiefe verleiht."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Mit 4 Schubladen, 1 Kleiderstange, 1 Regal und 1 praktischen, platzsparenden Schiebetür, die im geöffneten Zustand den Weg nicht versperren. Ideal für ein kleines Schlafzimmer oder einen engen Flur."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+          "label": "RÅDMANSÖ Kleiderschrank - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_70609914",
+      "title": "KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_70609914.json",
+      "candidate_sha256": "sha256:23ea171bb610ecf53d8a00ab974139d5412981705451e435839f42c6365f273a",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+        "observed_at": "2026-11-28T17:42:49.034231+00:00",
+        "source_sha256": "sha256:a6dbe1952009a74540afcfd82e60023c0482fe2e17ed7181fdc31d0049f96cde",
+        "cache_key": "433d4686092d12749039426d9a57684c6465dc3cf1401f42e9103561bb6a930a"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Diese Kommode mit 3 Schubladen im einfachen, traditionellen Design erfüllt den grundlegenden Aufbewahrungsbedarf."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Eine klassische Kommode mit drei Schubladen, in der du viele Sachen geordnet verstauen kannst."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Bevor die Kommode an der Wand verankert wird, kann jeweils nur eine Schublade geöffnet werden."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+            "observed_at": "2026-11-28T17:42:49.034231Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kilberget-kommode-mit-3-schubladen-weiss__AA-2622577-3-2.pdf",
+          "label": "KILBERGET Kommode mit 3 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_70610738",
+      "title": "HEMNES Kommode mit 3 Schubladen - graugrün/hellbraun lasiert 108x96 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_70610738.json",
+      "candidate_sha256": "sha256:c5d912c107db5588879c6c9bfa8b5cae6787451f6fba17edc5ce1e4b997357bb",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+        "observed_at": "2026-11-28T17:42:47.278172+00:00",
+        "source_sha256": "sha256:fdd1e5786e189687b84bd98c1b08c2eeafb8f9e3dec836db938033cdb2e266a6",
+        "cache_key": "32618c23f7568a18847fd18ce682065e46123bfd4e71f30eb3bbfa64fee4f2be"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Eine klassische, graugrüne Kommode mit lasierten Elementen, die die Schönheit des Holzes durchscheinen lassen. Leise, leichtgängige Schubladen machen es dir leicht, deine Sachen zu ordnen. Pssst! Bitte an der Wand befestigen."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Leichtgängige Schubladen mit Ausziehsperre."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "In die kleine Schublade passen ca. 10 Paar gefaltete Hosen oder 20 T-Shirts."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+            "observed_at": "2026-11-28T17:42:47.278172Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2129457-9-2.pdf",
+          "label": "HEMNES Kommode mit 3 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2542325-1-2.pdf",
+          "label": "HEMNES Kommode mit 3 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_79211702",
+      "title": "NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_79211702.json",
+      "candidate_sha256": "sha256:997efc796b1052bad3c0f0b57ea03e7435682ac1d3e97d0d1c663a295a89f657",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+        "observed_at": "2026-11-28T17:42:55.786316+00:00",
+        "source_sha256": "sha256:8578030c72fbd8a31239e5bab3dafbfa89e03336fd4110f70ce6b7f2ccfd6964",
+        "cache_key": "2f8b2da9d2e2dcf48255b399ad84d489c4ddd073a9822509de9269495650a305"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Integrierte Stopper dämpfen den Schwung beim Zuschieben und sorgen für langsames, geräuschloses Schließen der Schubladen."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "In den verdeckten Schienen gleiten die Schubladen sanft, auch wenn sie schwerer belastet sind."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "NORDLI Schubladenelemente nicht höher als 145 cm stapeln."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+            "observed_at": "2026-11-28T17:42:55.786316Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/nordli-deckplatte-und-sockel-anthrazit__AA-2026086-4-2.pdf",
+          "label": "NORDLI Deckplatte und Sockel - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/nordli-schubladenelement-2-schubl-anthrazit__AA-2015956-5-2.pdf",
+          "label": "NORDLI Schubladenelement/2 Schubl. - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_80400476",
+      "title": "BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_80400476.json",
+      "candidate_sha256": "sha256:baf36d6184d7e55f09c070b483a38152e01915ce74974d4968ad4a73e1a41852",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+        "observed_at": "2026-11-28T17:42:37.327335+00:00",
+        "source_sha256": "sha256:e942cf298a488d3c497bc2a5905bfe42f6b2168e161c42dc83805ba08714cd2a",
+        "cache_key": "5754f6b7fe4584db3bd1dfc6cb68d87f7172a4b4eb341bc82e282ec7132c0793"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "doors_exact_mechanism_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "product title",
+          "excerpt": "BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm"
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+            "observed_at": "2026-11-28T17:42:37.327335Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+          "label": "BRIMNES Kleiderschrank 2-türig - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_80575881",
+      "title": "BRUKSVARA Kleiderschrank mit Schiebetüren - weiß 80x191 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_80575881.json",
+      "candidate_sha256": "sha256:4f43d658b8c92ca6191fdd5b73e68de8fc50aec9b10d0be9bc0b2415f8e64fb0",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+        "observed_at": "2026-11-28T17:42:24.374778+00:00",
+        "source_sha256": "sha256:2d180331a578026f159088fdafe418843744f0ae5a446caedf993c8cad70986f",
+        "cache_key": "91d9e975015ee2eff284fa3bf2a129eda37c46c4c766126a7995ddb639735602"
+      },
+      "review_level": "page_plus_linked_manual_visual_review",
+      "mechanism_observation": "sliding_doors_and_one_bottom_drawer_exterior_hooks",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Dieser schlichte Kleiderschrank in Weiß besitzt eine Kleiderstange, einen Boden, eine Schublade und Haken an der Seite. Eine clevere Lösung, die es dir leicht macht, deine Kleidung zu ordnen und aufzubewahren – hängend und ordentlich gefaltet."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Ein praktischer Schrank, der leicht einen Platz findet, da die Schiebetüren keinen Platz wegnehmen, wenn du sie öffnest."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die Schublade ist ideal für Unterwäsche, Socken oder Accessoires."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "BRUKSVARA manual p2",
+        "source_evidence": [],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/bruksvara-kleiderschrank-mit-schiebetueren-weiss__AA-2665850-1-2.pdf",
+          "label": "BRUKSVARA Kleiderschrank mit Schiebetüren - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door and retrieval face, opposite the required rear wall; preserve front-to-back depth.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ],
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/bruksvara-kleiderschrank-mit-schiebetueren-weiss__AA-2665850-1-2.pdf",
+        "captured_at": "2026-11-28T21:42:03.715655+00:00",
+        "sha256": "sha256:ca4c19a14d5d0c0e7f6e1f1cd7e369bf7570eaf9691c87002dacf83bacfb64f8",
+        "bytes": 6671963,
+        "product_id": "ikea_80575881",
+        "page_count": 52,
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ]
+      },
+      "observations": [
+        "Manual p2 requires wall restraint even though the captured product safety-note section was absent.",
+        "Drawer rails/installation are shown on p12 and pp48-51; sliding-door tracks on pp13-14 and doors on pp36-44 do not eliminate front drawer clearance.",
+        "Manual p52 shows two exterior hooks and alternative mounting positions. Verify the selected position and whether advertised width/depth includes the hook projection; do not estimate it from image scale."
+      ],
+      "manual_scope": "Complete main wardrobe assembly inspected; optional contents excluded, exterior hook configuration and full envelope unresolved.",
+      "manual_locations": {
+        "anchoring": [
+          2,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "drawer": [
+          12,
+          48,
+          49,
+          50,
+          51
+        ],
+        "sliding_doors": [
+          13,
+          14,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "hooks": [
+          52
+        ]
+      },
+      "additional_gaps": [
+        "Maximum drawer travel plus standing space; no numeric travel established.",
+        "Configured exterior hook/contents envelope and required access sides."
+      ]
+    },
+    {
+      "product_id": "ikea_80609904",
+      "title": "GULLABERG Kleiderschrank - weiß 128x64x201 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_80609904.json",
+      "candidate_sha256": "sha256:75088a56077cb9d64a9118be02d73039e6f19f357deb7c5464be44d9f80ad66e",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+        "observed_at": "2026-11-28T17:42:38.886174+00:00",
+        "source_sha256": "sha256:e01bd6cc9cbee6b7e6a92eaab3583c4f9db00090c49d3a7be78cc12fff5604e8",
+        "cache_key": "7ae3998177f8d19e83ff6ba5e92bfd4f7a51209b692bcfe007df3b5557ae3d2e"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "three_doors_and_two_drawers",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Dieser Einzelschrank mit drei Türen und einem Ganzkörperspiegel hat ein traditionelles Design mit dekorativen Details und praktischer Funktionalität."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Der Schrank hat unten 2 Schubladen, in denen Unterwäsche und Accessoires Platz finden."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+            "observed_at": "2026-11-28T17:42:38.886174Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+          "label": "GULLABERG Kleiderschrank - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_80627149",
+      "title": "ANKARUDDEN Kommode mit 4 Schubladen - Eichenachbildung 80x48x107 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_80627149.json",
+      "candidate_sha256": "sha256:f801039a18319dd4ebf8c427ae6fd9eaf7298bd1340f2714c5f6cdce7cbb6a9a",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+        "observed_at": "2026-11-28T17:42:40.628845+00:00",
+        "source_sha256": "sha256:2b3033872977ec45e40ba043a3ac31cc78a5d8e3f53ffbaabed7458da6954de4",
+        "cache_key": "011aa17c2dfa9db640d95192186e5bbf2ad43852bd417e8542e0734fdad1f700"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Die ANKARUDDEN Aufbewahrungsserie vereint stilvolles skandinavisches Design mit praktischer Aufbewahrung. Diese Kommode hat 4 große Schubladen mit integrierten Griffen. Mehrere nebeneinander sorgen für noch mehr Stauraum."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Eine elegante Kommode mit integrierten Griffen, die viel praktischen Stauraum für gefaltete Kleidung bietet."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Die integrierten Griffe sorgen für eine nahtlose Optik. Mehrere Kommoden nebeneinander schaffen also nicht nur mehr Stauraum, sondern sehen auch toll aus."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+            "observed_at": "2026-11-28T17:42:40.628845Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kommode-mit-4-schubladen-eichenachbildung__AA-2616084-2-2.pdf",
+          "label": "ANKARUDDEN Kommode mit 4 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_80630477",
+      "title": "LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm",
+      "category": "storage",
+      "candidate_path": "data/catalogue/candidates/ikea_80630477.json",
+      "candidate_sha256": "sha256:b2a1021bbdf8ce35109303c96242fc43197d27814c930fd0b514f215a4784f9e",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+        "observed_at": "2026-11-28T17:42:54.111563+00:00",
+        "source_sha256": "sha256:78f2e5c34aaf1125af33ee6c510456075422eff388a0e8870f231710cd3d2dd4",
+        "cache_key": "72d8c360dbf395384fb30eee5168a09a2756506b67d34829f5af432d81e555f2"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "drawers_travel_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Eine moderne Kommode mit 3 Schubladen, in der du viele Sachen geordnet verstauen kannst."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Das Design der integrierten Griffe entlang der oberen Kanten erleichtert das Öffnen der Schubladen, auch aus verschiedenen Zugriffswinkeln."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+            "observed_at": "2026-11-28T17:42:54.111563Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Umkippgefahr: Das Produkt muss sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lillberget-kommode-mit-3-schubladen-weiss__AA-2629174-4-2.pdf",
+          "label": "LILLBERGET Kommode mit 3 Schubladen - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    },
+    {
+      "product_id": "ikea_90493446",
+      "title": "VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_90493446.json",
+      "candidate_sha256": "sha256:60baafae8a712a9dad383bedac26cfbe7dff093a939eb7a574f80efba9d2ab3b",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+        "observed_at": "2026-11-28T17:42:35.331488+00:00",
+        "source_sha256": "sha256:02547168b414c735ff075052f6b1c1ea03270768ab8e3ca551f2480f6267c022",
+        "cache_key": "664b80b653417d59df5c33075247e5622693c83823a44834967e1a2a5a55a587"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "doors_and_drawers_lower_drawers_on_wheels",
+      "mechanism_evidence": [
+        {
+          "locator": "p.pipf-overview-summary__description",
+          "excerpt": "Die unteren Schubladen sind durch Rollen leicht beweglich."
+        },
+        {
+          "locator": "p.pipf-product-details-tab__paragraph",
+          "excerpt": "Leichtgängige Schubladen mit Ausziehsperre."
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+            "observed_at": "2026-11-28T17:42:35.331488Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Dieses Möbelstück unbedingt mit dem beigepackten Beschlag an der Wand befestigen."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+          "label": "VISTHUS Kleiderschrank - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf",
+          "label": "VISTHUS Kleiderschrank - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence.",
+        "Wheeled lower drawers cannot inherit a stop-bounded rail assumption without reviewing their actual stop/retention mechanism."
+      ]
+    },
+    {
+      "product_id": "ikea_90602803",
+      "title": "BRIMNES Kleiderschrank 2-türig - grau 78x50x190 cm",
+      "category": "wardrobe",
+      "candidate_path": "data/catalogue/candidates/ikea_90602803.json",
+      "candidate_sha256": "sha256:1dd15746d6e7bb55e74c592caf28d873eac5d165645d4f24b8324afcc18a4f0e",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+        "observed_at": "2026-11-28T17:42:22.905422+00:00",
+        "source_sha256": "sha256:f560172e34200b8ba2dfa1b461b7eb97b13955e5679c8606ebbb373952a7fa42",
+        "cache_key": "f8c765b4a75f018eb34a5c7683348dff0d44b38b717bdc465995f857aad12d15"
+      },
+      "review_level": "product_page_triage_only",
+      "mechanism_observation": "doors_exact_mechanism_unreviewed",
+      "mechanism_evidence": [
+        {
+          "locator": "product title",
+          "excerpt": "BRIMNES Kleiderschrank 2-türig - grau 78x50x190 cm"
+        }
+      ],
+      "anchoring": {
+        "required": true,
+        "basis": "product safety note",
+        "source_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+            "observed_at": "2026-11-28T17:42:22.905422Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "Sturzgefahr – um das Risiko zu verringern, dass dieses Produkt herunterfällt, muss es sicher verankert werden."
+          }
+        ],
+        "min_gap_cm": null,
+        "max_gap_cm": null,
+        "overhead_cm": null
+      },
+      "assembly_links_discovered": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf",
+          "label": "BRIMNES Kleiderschrank 2-türig - Montageanleitung (wird in einem neuen Tab geöffnet)"
+        }
+      ],
+      "link_scope_warning": "Exact configuration/component applicability must be checked; merely being linked is not proof of inclusion. Recommendation/disassembly links are excluded.",
+      "canonical_front": "Door/drawer/retrieval face; source width across front and depth front-to-back still need full configuration review.",
+      "clearance_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Complete exact sold configuration and movement envelope, including handles/protrusions.",
+        "Reviewed numeric anchoring/overhead and installation policy.",
+        "Human-use clearance policy and physical validation; unknown travel is not zero.",
+        "Catalogue style/policy/product approval and applicable destination/delivery evidence."
+      ]
+    }
+  ]
+}

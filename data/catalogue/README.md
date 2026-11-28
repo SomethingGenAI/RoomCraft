@@ -37,11 +37,18 @@ approval, destination stock, tariff, style tag or production policy was supplied
 | Drawer/storage units | 12 |
 | Bed frames | 12 |
 
-These counts do not fulfil the commitment to 80–120 **validated** products yet. Nine fixed
-desks and eight fixed chairs have construction/access facts prepared for review; the other 89 still need
-clearance/access, front orientation, complete-product/component and installation classification.
-All still need product review, style tags, destination-specific availability, delivery terms
-and an approved policy. Bed-frame prices
+These counts do not fulfil the commitment to 80–120 **validated** products yet. In addition to
+the nine fixed desks and eight fixed chairs, the [remaining-desk review](desk-use-review-2026-11-28.md)
+covers 16 variants, with five supported drawer-only travel bounds and explicit unresolved
+door, cable-lid, installation and configuration requirements. The [shelf review](storage-use-review-2026-11-28.md)
+now documents all 19 shelves: 17 fixed-open configurations and two with drawers, all requiring
+wall anchoring. The [wardrobe/storage review](wardrobe-use-review-2026-11-28.md) covers 24
+product pages and three visually inspected manuals; the other 21 are page-level triage.
+These research records preserve unresolved numeric installation and movement requirements.
+The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
+attributes for all 106 variants; it assigns no subjective styles or production tags.
+All still need product/policy review, accepted tags, applicable destination availability and
+delivery terms. Source review alone does not make a product eligible. Bed-frame prices
 must not become the price of a usable bed without its required mattress/slats. Generic InStock
 and country-level shipping do not establish Munich fulfilment. No candidate is automatically
 loaded into the application or solver.
