@@ -822,9 +822,9 @@ export interface AssemblyPart {
   use_evidence: [Evidence, ...Evidence[]];
   fulfilment?: FulfilmentEvidence | null;
   /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   * Unknown delivery may be retained in research; it blocks assembly eligibility.
    */
-  delivery_rule_id: string;
+  delivery_rule_id?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

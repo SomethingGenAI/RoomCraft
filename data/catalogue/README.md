@@ -119,6 +119,9 @@ NEIDEN/LURÖY/ÅGOTNES recipe: €135 before delivery and a conservative 94 × 2
 The source importer now supports explicitly classified mattress thickness and cylindrical
 packages as labelled enclosing boxes. The [component records](components/README.md) remain
 separate from the 106 standalone candidate count; no complete bed is approved yet.
+The subsequent [recipe integration](neiden-assembly-integration-2026-11-29.md) now binds
+both components and the conservative envelope into the NEIDEN candidate. Missing delivery
+references remain explicit and block eligibility; access, tags and approval are still pending.
 
 ## Schema and validation
 
@@ -141,6 +144,9 @@ complete usable dimensions.
 
 Every component must meet the current price/availability/destination policy. In this curated
 recipe format all purchases share the base's retailer and validated delivery service/group.
+Research AssemblyPart records may retain a missing/null delivery_rule_id. The compiler
+reports each missing component reference and releases no trusted snapshot; it never borrows
+the base tariff to fill the gap. Supplying the reference changes the content requiring review.
 Mixed-service or mixed-retailer component recipes are explicitly ineligible; the room can
 still combine separate furniture selections from different retailers. User-owned components
 inside a new purchased assembly are not represented as free purchases; owned furniture remains

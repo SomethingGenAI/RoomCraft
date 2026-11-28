@@ -6,7 +6,7 @@ import pytest
 from catalogue_fixtures import NOW, OBSERVED, approve_record, source_length
 from pydantic import ValidationError
 
-from roomcraft_api.catalogue import validate_catalogue
+from roomcraft_api.catalogue import catalogue_snapshot_id, review_hash, validate_catalogue
 from roomcraft_api.embeddings import content_hash
 from roomcraft_schema import Plan, ProductSnapshot, VerificationContext
 from roomcraft_schema.catalogue import (
@@ -516,3 +516,131 @@ def test_original_assembly_identity_requires_an_actual_pin(catalogue: CatalogueF
     }
     with pytest.raises(ValidationError, match="original placement pin"):
         VerificationContext.model_validate(payload)
+
+
+@pytest.mark.parametrize("representation", ["null", "omitted"])
+@pytest.mark.parametrize("missing_parts", [(0,), (1,), (0, 1)])
+@pytest.mark.parametrize("base_missing", [False, True])
+@pytest.mark.parametrize("reapproved", [False, True])
+def test_partial_component_tariffs_are_stored_but_never_trusted(
+    catalogue: CatalogueFile,
+    representation: str,
+    missing_parts: tuple[int, ...],
+    base_missing: bool,
+    reapproved: bool,
+) -> None:
+    make_assembly(catalogue)
+    base = catalogue.products[0]
+    other = base.assembly.parts[0].model_copy(
+        deep=True, update={"product_id": "slats", "variant_id": "slats-variant"}
+    )
+    base.assembly.parts.append(other)
+    base.required_component_ids.append("slats")
+    approve_record(base)
+    raw = catalogue.model_dump(mode="json")
+    product = raw["products"][0]
+    if base_missing:
+        product["delivery_rule_id"] = None
+    for index in missing_parts:
+        component = product["assembly"]["parts"][index]
+        if representation == "null":
+            component["delivery_rule_id"] = None
+        else:
+            component.pop("delivery_rule_id")
+    partial = CatalogueFile.model_validate(raw)
+    base = partial.products[0]
+    assert all(base.assembly.parts[i].delivery_rule_id is None for i in missing_parts)
+    assert review_hash(base) != base.approval.content_hash
+    if reapproved:
+        # Explicitly authored test approvals cannot override a missing required fact.
+        approve_record(base)
+    checked = validate_catalogue(partial, postal_code="80331", as_of=NOW)
+    assessed = checked.assessments[0]
+    assert not assessed.eligible and assessed.snapshot is None
+    required = {
+        (f"assembly.{base.assembly.parts[i].product_id}.delivery_rule_id", "MISSING")
+        for i in missing_parts
+    }
+    assert required <= {(issue.field, issue.code) for issue in assessed.issues}
+    if base_missing:
+        assert ("delivery_rule_id", "MISSING") in {(i.field, i.code) for i in assessed.issues}
+    assert not checked.delivery.rules
+    assert not checked.delivery.product_rule_ids
+    assert not checked.delivery.product_terms
+    assert CatalogueFile.model_validate_json(partial.model_dump_json()) == partial
+
+
+def test_known_part_cannot_supply_missing_base_tariff(catalogue: CatalogueFile) -> None:
+    make_assembly(catalogue)
+    base = catalogue.products[0]
+    base.delivery_rule_id = None
+    approve_record(base)
+    checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assert checked.assessments[0].snapshot is None
+    assert ("delivery_rule_id", "MISSING") in {
+        (i.field, i.code) for i in checked.assessments[0].issues
+    }
+    assert not checked.delivery.product_rule_ids and not checked.delivery.rules
+
+
+def test_distinct_known_component_tariff_cannot_share_base_group(catalogue: CatalogueFile) -> None:
+    make_assembly(catalogue)
+    tariff = catalogue.delivery_rules[0].model_copy(deep=True)
+    tariff.id = tariff.rule.id = "other_service"
+    approve_record(tariff)
+    catalogue.delivery_rules.append(tariff)
+    base = catalogue.products[0]
+    base.assembly.parts[0].delivery_rule_id = tariff.id
+    approve_record(base)
+    checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assert checked.assessments[0].snapshot is None
+    assert ("assembly.mattress.delivery", "UNSUPPORTED") in {
+        (i.field, i.code) for i in checked.assessments[0].issues
+    }
+    assert not checked.delivery.product_rule_ids and not checked.delivery.rules
+
+
+def test_completed_tariff_requires_current_approval_then_compiles(catalogue: CatalogueFile) -> None:
+    make_assembly(catalogue)
+    base = catalogue.products[0]
+    base.assembly.parts[0].delivery_rule_id = None
+    approve_record(base)
+    assert not result(catalogue).eligible
+    base.assembly.parts[0].delivery_rule_id = base.delivery_rule_id
+    assert "REVIEW_OUTDATED" in {i.code for i in result(catalogue).issues}
+    approve_record(base)
+    checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assessed = checked.assessments[0]
+    assert assessed.eligible and assessed.snapshot.price_cents == 8999
+    assert [(p.product_id, p.quantity) for p in assessed.snapshot.purchase_lines] == [
+        (base.id, 1),
+        ("mattress", 2),
+    ]
+    assert checked.delivery.product_rule_ids == {base.id: base.delivery_rule_id}
+    assert set(checked.delivery.rules) == {base.delivery_rule_id}
+
+
+def test_existing_complete_recipe_keeps_prechange_review_and_snapshot_hashes(
+    catalogue: CatalogueFile,
+) -> None:
+    make_assembly(catalogue)
+    # Recorded from this authored fixture BEFORE making the part reference nullable.
+    # Existing explicit non-null serialized content/approval identities must not change.
+    assert review_hash(catalogue.products[0]) == (
+        "sha256:bbc79f0c6d0dde3fd7f20d493f99e58c13a81600263e31491ca2d972f181ba25"
+    )
+    assert catalogue_snapshot_id(catalogue) == (
+        "sha256:8678395da8099add23a1ebdaf54fadd722d92fdeea884de25b27de0c7cf07c20"
+    )
+    assert result(catalogue).eligible
+
+
+@pytest.mark.parametrize("bad", ["", "invented service", 0, False])
+def test_optional_component_reference_does_not_accept_bad_non_null_ids(
+    catalogue: CatalogueFile, bad: object
+) -> None:
+    make_assembly(catalogue)
+    raw = catalogue.products[0].assembly.parts[0].model_dump()
+    raw["delivery_rule_id"] = bad
+    with pytest.raises(ValidationError):
+        AssemblyPart.model_validate(raw)

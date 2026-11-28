@@ -178,7 +178,10 @@ class AssemblyPart(StrictModel):
     availability: AvailabilityEvidence
     use_evidence: list[Evidence] = Field(min_length=1, max_length=32)
     fulfilment: FulfilmentEvidence | None = None
-    delivery_rule_id: Id
+    delivery_rule_id: Id | None = Field(
+        default=None,
+        description="Unknown delivery may be retained in research; it blocks assembly eligibility.",
+    )
 
 
 class AssemblyEvidence(StrictModel):

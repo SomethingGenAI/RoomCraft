@@ -244,9 +244,18 @@
           "default": null
         },
         "delivery_rule_id": {
-          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
-          "type": "string"
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unknown delivery may be retained in research; it blocks assembly eligibility."
         }
       },
       "required": [
@@ -260,8 +269,7 @@
         "dimensions",
         "price",
         "availability",
-        "use_evidence",
-        "delivery_rule_id"
+        "use_evidence"
       ],
       "title": "AssemblyPart",
       "type": "object"

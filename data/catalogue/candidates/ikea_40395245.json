@@ -59,12 +59,28 @@
       "excerpt": "{\"response_sha256\":\"sha256:bf9be6c52a091f3d7aee0c00b36b2aff927ff08ed03d99c108b4dd5a981874e6\",\"acquired_at\":\"2026-11-28T22:51:04+00:00\",\"response_timestamp\":\"2026-11-28T22:50:51.721000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"40395245\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":false,\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"},\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
     }
   },
-  "clearance": null,
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+      "observed_at": "2026-11-28T21:19:58.163443+00:00",
+      "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+      "excerpt": "For the centred NEIDEN/LURÖY/ÅGOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12–13). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+    },
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    }
+  },
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
-  "required_component_ids": [],
-  "installation": null,
+  "complete_for_use": true,
+  "required_component_ids": [
+    "ikea_90160211",
+    "ikea_00480858"
+  ],
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
@@ -77,6 +93,18 @@
       "observed_at": "2026-11-28T17:43:10.024904Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+      "observed_at": "2026-11-28T21:19:58.163443+00:00",
+      "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+      "excerpt": "For the centred NEIDEN/LURÖY/ÅGOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12–13). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+      "observed_at": "2026-11-28T21:20:17.581836+00:00",
+      "locator": "Reviewed recipe scope; expanded specified mattress dimensions",
+      "excerpt": "Structurally complete sleeping furniture: one frame, one base and one 10 cm expanded mattress. Excludes bedding/pillows, topper/protector, risers, storage boxes, tools and assembly service. Exact personal comfort, source tolerances and physical usability have not been tested. Delivery remains unknown."
     }
   ],
   "fulfilment": {
@@ -121,5 +149,311 @@
     "packages_complete": true
   },
   "delivery_rule_id": null,
-  "approval": null
+  "approval": null,
+  "assembly": {
+    "configuration": "NEIDEN 90x200 + one LURÖY 90x200 + one ÅGOTNES firm light-blue 90x200 mattress",
+    "dimensions": {
+      "width": {
+        "value": "94",
+        "unit": "cm"
+      },
+      "depth": {
+        "value": "205",
+        "unit": "cm"
+      },
+      "height": {
+        "value": "79",
+        "unit": "cm"
+      },
+      "kind": "assembled",
+      "evidence": {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+        "observed_at": "2026-11-28T21:20:17.581836+00:00",
+        "locator": "Conservative complete-envelope derivation from retained exact frame/base/mattress sources",
+        "excerpt": "{\"kind\":\"conservative_source_derived_upper_bound_not_measured_assembled_height\",\"inputs_cm\":{\"frame_width\":94,\"frame_depth\":205,\"frame_max_height\":65,\"slats_width\":90,\"slats_length\":200,\"slats_height\":4,\"mattress_width\":90,\"mattress_length\":200,\"mattress_thickness\":10},\"formula\":\"W=max(94,90,90)=94; D=max(205,200,200)=205; H=max(65,65+4+10)=79\",\"topology_basis\":\"For the centered manufacturer-compatible installation, supports are part of the65cm-bounded frame, hence their top is no higher than65cm. The4cm base is placed on those supports and the10cm mattress on that base. This permits a conservative stacked upper bound; it does not assert the support plane actually lies at65cm.\",\"not_established\":[\"Exact support/slat-top/sleeping-surface height from the floor\",\"A tighter overall65cm or75cm assembled-height claim\",\"Manufacturer dimensional tolerance or physical measurements\",\"Human sleeping/standing headroom beneath a sloped roof\"],\"recompute_for\":[\"Different mattress or base\",\"Topper, risers or extra stacking\",\"Misaligned/non-standard configuration\"],\"source_hashes\":{\"frame\":\"sha256:fda3e13577c04e58a87120e07a8e2dbe9e73dffbd8afa402e222dd4e07352c18\",\"slats\":\"sha256:c7015d674a13eb32e92f976cc3ca604a52b64e6349c6d1c7599758ee2d795949\",\"mattress\":\"sha256:ca5fa375eed329fbccad270721d10759dda0b31ee7f2daf949e3efd979db5d8b\",\"manufacturer_frame_slats_combination\":\"sha256:317f168b208b6b0689ad7e1ace12082129ce44109c397bffc4f8df1ed4dc0f96\",\"frame_manual\":\"sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e\",\"mattress_care\":\"sha256:b9e73d772312649db8d922bfade017b0004d97ea9d19eb2fc37f196045bf2511\"}}"
+      }
+    },
+    "parts": [
+      {
+        "retailer_id": "ikea_de",
+        "variant_id": "90160211",
+        "title": "LURÖY Federholzrahmen 90x200 cm",
+        "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+        "identity_evidence": {
+          "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+          "observed_at": "2026-11-28T19:05:14.519791Z",
+          "locator": "Product JSON-LD exact variant and dimensions",
+          "excerpt": "{\"mpn\":\"901.602.11\",\"name\":\"LURÖY Federholzrahmen 90x200 cm\",\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"}"
+        },
+        "dimensions": {
+          "width": {
+            "value": "90",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"90 cm\",\"Höhe\":\"4 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+          }
+        },
+        "price": {
+          "amount": "25",
+          "currency": "EUR",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+            "excerpt": "{\"price\":\"25\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+          },
+          "valid_from": null,
+          "valid_until": null
+        },
+        "availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+            "observed_at": "2026-11-28T22:51:05.415000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2\",\"acquired_at\":\"2026-11-28T22:51:17+00:00\",\"response_timestamp\":\"2026-11-28T22:51:05.415000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90160211\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-05-27T12:48:08.309000Z\"},\"updateDateTime\":\"2026-10-30T08:25:17.527000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Passend für ein 90x200 cm großes Bettgestell oder ein 180x200 cm großes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Federholzrahmen ist für Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten.\""
+          }
+        ],
+        "fulfilment": {
+          "reference_price": null,
+          "surcharge": null,
+          "packages": [
+            {
+              "dimensions": {
+                "width": {
+                  "value": "26",
+                  "unit": "cm"
+                },
+                "depth": {
+                  "value": "90",
+                  "unit": "cm"
+                },
+                "height": {
+                  "value": "5",
+                  "unit": "cm"
+                },
+                "kind": "packaging",
+                "evidence": {
+                  "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                  "observed_at": "2026-11-28T19:05:14.519791Z",
+                  "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+                  "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+                }
+              },
+              "weight": {
+                "value": "6.60",
+                "unit": "kg"
+              },
+              "quantity": 1,
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                "observed_at": "2026-11-28T19:05:14.519791Z",
+                "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+                "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+              }
+            }
+          ],
+          "packages_complete": true
+        },
+        "delivery_rule_id": null,
+        "product_id": "ikea_90160211",
+        "quantity": 1
+      },
+      {
+        "retailer_id": "ikea_de",
+        "variant_id": "00480858",
+        "title": "ÅGOTNES Schaummatratze - fest/hellblau 90x200 cm",
+        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+        "identity_evidence": {
+          "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+          "observed_at": "2026-11-28T21:20:17.581836Z",
+          "locator": "Product JSON-LD exact variant and dimensions",
+          "excerpt": "{\"mpn\":\"004.808.58\",\"name\":\"ÅGOTNES Schaummatratze - fest/hellblau 90x200 cm\",\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null}"
+        },
+        "dimensions": {
+          "width": {
+            "value": "90",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+            "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"90 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+          }
+        },
+        "price": {
+          "amount": "40",
+          "currency": "EUR",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+            "excerpt": "{\"price\":\"40\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+          },
+          "valid_from": null,
+          "valid_until": null
+        },
+        "availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+            "observed_at": "2026-11-28T22:51:18.612000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8\",\"acquired_at\":\"2026-11-28T22:51:29+00:00\",\"response_timestamp\":\"2026-11-28T22:51:18.612000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"00480858\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-07-07T03:52:37.514000Z\"},\"updateDateTime\":\"2026-10-30T09:44:48.872000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+          }
+        ],
+        "fulfilment": {
+          "reference_price": null,
+          "surcharge": null,
+          "packages": [
+            {
+              "dimensions": {
+                "width": {
+                  "value": "30",
+                  "unit": "cm"
+                },
+                "depth": {
+                  "value": "104",
+                  "unit": "cm"
+                },
+                "height": {
+                  "value": "30",
+                  "unit": "cm"
+                },
+                "kind": "packaging",
+                "evidence": {
+                  "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                  "observed_at": "2026-11-28T21:20:17.581836Z",
+                  "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                  "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+                }
+              },
+              "weight": {
+                "value": "5.20",
+                "unit": "kg"
+              },
+              "quantity": 1,
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                "observed_at": "2026-11-28T21:20:17.581836Z",
+                "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+              }
+            }
+          ],
+          "packages_complete": true
+        },
+        "delivery_rule_id": null,
+        "product_id": "ikea_00480858",
+        "quantity": 1
+      }
+    ],
+    "compatibility_evidence": [
+      {
+        "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-luroey-s59248612/",
+        "observed_at": "2026-11-28T21:19:58.244091+00:00",
+        "locator": "Exact shop combination 59248612, package groups and included-base note",
+        "excerpt": "Manufacturer combination contains one NEIDEN 40395245 and one LURÖY 90160211. This recipe purchases those two individual articles once each; it does not also purchase combination 59248612."
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+        "observed_at": "2026-11-28T17:43:10.024904Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"94 cm\",\"depth\":\"205 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"205 cm\",\"Breite\":\"94 cm\",\"Fußteilhöhe\":\"30 cm\",\"Kopfteilhöhe\":\"65 cm\",\"freie Höhe unter d. Möbel\":\"20 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+        "observed_at": "2026-11-28T19:05:14.519791Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"90 cm\",\"Höhe\":\"4 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+        "observed_at": "2026-11-28T21:20:17.581836Z",
+        "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+        "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"90 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+        "observed_at": "2026-11-28T17:43:10.024904Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Dieses Bettgestell mit einem Federholzrahmen mit einer maximalen Stärke von 4 cm kombinieren, damit die Federhölzer im Bettgestell verborgen bleiben. Bei einem höheren Federholzrahmen können die Federhölzer an den Seiten sichtbar sein. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+        "observed_at": "2026-11-28T19:05:14.519791Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Passend für ein 90x200 cm großes Bettgestell oder ein 180x200 cm großes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+        "observed_at": "2026-11-28T21:20:17.581836Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+        "observed_at": "2026-11-28T21:19:58.163443+00:00",
+        "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+        "excerpt": "For the centred NEIDEN/LURÖY/ÅGOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12–13). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+      }
+    ]
+  }
 }

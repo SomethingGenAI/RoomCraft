@@ -93,9 +93,16 @@ def compile_assembly(
             local.append(
                 _issue("identity", "INVALID_VALUE", "Base product cannot buy itself again.")
             )
-        if (
-            part.retailer_id != product.retailer_id
-            or part.delivery_rule_id != product.delivery_rule_id
+        if part.delivery_rule_id is None:
+            local.append(
+                _issue(
+                    "delivery_rule_id",
+                    "MISSING",
+                    "A component requires its own known delivery service reference.",
+                )
+            )
+        if part.retailer_id != product.retailer_id or (
+            part.delivery_rule_id is not None and part.delivery_rule_id != product.delivery_rule_id
         ):
             local.append(
                 _issue(

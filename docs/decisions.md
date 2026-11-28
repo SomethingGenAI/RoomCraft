@@ -53,6 +53,21 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Retain incomplete delivery evidence in complete-bed research recipes
+
+Implemented locally on 29 November 2026. AssemblyPart.delivery_rule_id now permits null
+or omission in candidate data, matching the base product. This allows the sourced
+NEIDEN/LURÖY/ÅGOTNES recipe to be retained without inventing a delivery service. Each
+missing component tariff produces an explicit MISSING rejection; even a content-current
+approval cannot override it. No trusted delivery type is relaxed and complete existing
+recipe hashes remain unchanged.
+
+The [integrated recipe](../data/catalogue/neiden-assembly-integration-2026-11-29.md) retains
+the original observations and a labelled conservative envelope. Required human access,
+delivery and tag/policy decisions remain unresolved; it is not approved solver input.
+Schema boundary owners are Nam/Luis (A) and Ishani (B); review/integration pending. The
+schema change needs a schema-labelled PR when publication is authorized.
+
 ### Independent development language labels and scoring
 
 Implemented locally on 28 November 2026 to prepare evaluation without waiting for B. Twenty

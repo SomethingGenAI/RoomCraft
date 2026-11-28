@@ -83,6 +83,10 @@ Curated complete assemblies add optional `CatalogueProduct.assembly` and trusted
 purchase lines retain each required SKU, quantity, source date and conditional delivery terms.
 The base is first, quantity one. A recipe uses one retailer/service group; separate furniture
 selections may use different groups.
+Research AssemblyPart.delivery_rule_id may be omitted or null while a component's
+delivery service remains unknown. The catalogue compiler reports each such missing
+reference and cannot release a trusted snapshot/context, including after reapproval.
+Complete existing recipe hashes and trusted commerce types are unchanged.
 `VerificationContext.pinned_assemblies` preserves original SKU/quantity pairs for pinned
 assemblies, so refreshed component choices cannot silently change while the base ID stays fixed.
 Old hashes omit empty new fields. Checker `independent-0.7.0` independently reconstructs costs

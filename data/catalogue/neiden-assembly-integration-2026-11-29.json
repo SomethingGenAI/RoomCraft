@@ -1,0 +1,189 @@
+{
+  "kind": "unapproved_source_recipe_integration",
+  "applied_at": "2026-11-28T23:33:04.406953+00:00",
+  "operator": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "approval": null,
+  "research_path": "data/catalogue/neiden-assembly-research-2026-11-28.json",
+  "research_sha256": "sha256:f6a512bf61f8dd3c64e3f963feb0cc0830cd22638565d66758eb3a2a1f191402",
+  "verified_sources": [
+    {
+      "source_key": "frame",
+      "path": ".roomcraft-cache/neiden-assembly-2026-11-28/40395245.html",
+      "sha256": "sha256:fda3e13577c04e58a87120e07a8e2dbe9e73dffbd8afa402e222dd4e07352c18",
+      "observed_at": "2026-11-28T21:19:24.449346+00:00",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/40395245.receipt.json",
+      "receipt_sha256": "sha256:2abe372442616223eeffb8a5948b812df823371ead58566a82a160c520853cf3"
+    },
+    {
+      "source_key": "slats",
+      "path": ".roomcraft-cache/neiden-assembly-2026-11-28/90160211.html",
+      "sha256": "sha256:c7015d674a13eb32e92f976cc3ca604a52b64e6349c6d1c7599758ee2d795949",
+      "observed_at": "2026-11-28T21:19:24.291084+00:00",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/90160211.receipt.json",
+      "receipt_sha256": "sha256:5a994200e1c32c80248183240e93df4d273cfbdc500c541b404fcd4bc46d28e5"
+    },
+    {
+      "source_key": "mattress",
+      "path": ".roomcraft-cache/neiden-assembly-2026-11-28/00480858.html",
+      "sha256": "sha256:ca5fa375eed329fbccad270721d10759dda0b31ee7f2daf949e3efd979db5d8b",
+      "observed_at": "2026-11-28T21:20:17.581836+00:00",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/00480858.receipt.json",
+      "receipt_sha256": "sha256:01afaf5d34cfae17f125072a82294e6bae960c411b533558d6553ecc327ebe7d"
+    },
+    {
+      "source_key": "manufacturer_frame_slats_combination",
+      "path": ".roomcraft-cache/neiden-assembly-2026-11-28/neiden_combo.html",
+      "sha256": "sha256:317f168b208b6b0689ad7e1ace12082129ce44109c397bffc4f8df1ed4dc0f96",
+      "observed_at": "2026-11-28T21:19:58.244091+00:00",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/neiden_combo.receipt.json",
+      "receipt_sha256": "sha256:8ea2514e1fa641badb00b049553635b6435aa27d70546f19643b18b0b9c007aa"
+    },
+    {
+      "source_key": "frame_manual",
+      "path": ".roomcraft-cache/neiden-assembly-2026-11-28/neiden_manual.pdf",
+      "sha256": "sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e",
+      "observed_at": "2026-11-28T21:19:58.163443+00:00",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/neiden_manual.receipt.json",
+      "receipt_sha256": "sha256:3c58724055fbf02dcc05e8d8864ae47b3cc3e632cf7e923e39fd9c0a272d1fc4"
+    },
+    {
+      "source_key": "mattress_care",
+      "path": ".roomcraft-cache/neiden-assembly-2026-11-28/agotnes_manual.pdf",
+      "sha256": "sha256:b9e73d772312649db8d922bfade017b0004d97ea9d19eb2fc37f196045bf2511",
+      "observed_at": "2026-11-28T21:21:37.406979+00:00",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/agotnes_manual.receipt.json",
+      "receipt_sha256": "sha256:94ae9874c61605a73d79f578a746e78cc3adda5a2bf517e87fec9c05c57586dd"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "data/catalogue/candidates/ikea_40395245.json",
+      "sha256": "sha256:82f354a9434e8a4b96f8a344baf3cc73e7dd6f0a86cddf259dd06fb8514fc9e7"
+    },
+    {
+      "path": "data/catalogue/components/ikea_90160211.json",
+      "sha256": "sha256:2b1327b5dfb291e4bc011586f57c8b18ec769e490ce8e96db35c5d6bb9ab8db4"
+    },
+    {
+      "path": "data/catalogue/components/ikea_00480858.json",
+      "sha256": "sha256:8c1aba1336335cbd7eeea3957d33a61b2afd9c0ce6e7c762bae7706ee444d7ac"
+    }
+  ],
+  "candidate_path": "data/catalogue/candidates/ikea_40395245.json",
+  "before_sha256": "sha256:82f354a9434e8a4b96f8a344baf3cc73e7dd6f0a86cddf259dd06fb8514fc9e7",
+  "after_sha256": "sha256:bffee1e1d66a49f945fa5f75a802fbc58a2d0d48ba3545f6d9368c4b0636cda4",
+  "changed_fields": [
+    "assembly",
+    "clearance",
+    "complete_for_use",
+    "installation",
+    "required_component_ids",
+    "use_evidence"
+  ],
+  "preserved_fields": [
+    "id",
+    "retailer_id",
+    "variant_id",
+    "product_url",
+    "title",
+    "category",
+    "identity_evidence",
+    "dimensions",
+    "price",
+    "image_url",
+    "image_sha256",
+    "availability",
+    "fulfilment",
+    "delivery_rule_id",
+    "approval",
+    "style_tags",
+    "access_sides",
+    "access_evidence"
+  ],
+  "component_files_modified": false,
+  "historical_evidence_modified": false,
+  "goods_subtotal_cents": 13500,
+  "conservative_envelope_cm": [
+    94,
+    205,
+    79
+  ],
+  "remaining": [
+    "Exact delivery service/fee for base and components",
+    "Chosen single-user bed approach side and accepted human-use policy",
+    "Accepted freshness and sourced attribute vocabulary; selected product tags",
+    "Content-bound catalogue review and actual physical usability checks"
+  ],
+  "limitations": [
+    "79 cm is an upper bound, not measured sleeping height.",
+    "No no-motion conclusion about people or assembly paths.",
+    "Price/dimension/stock observations retain original dates; no network refresh.",
+    "Complete-for-use is a source interpretation for this exact structural recipe only."
+  ],
+  "validation": {
+    "as_of": "2026-11-28T23:34:54.302011+00:00",
+    "postal_code": "80331",
+    "schema_valid": true,
+    "eligible": false,
+    "snapshot": null,
+    "issues": [
+      {
+        "field": "policy",
+        "code": "UNREVIEWED",
+        "detail": "No recorded approval for these facts."
+      },
+      {
+        "field": "product",
+        "code": "UNREVIEWED",
+        "detail": "No recorded approval for these facts."
+      },
+      {
+        "field": "access_evidence",
+        "code": "MISSING",
+        "detail": "Required catalogue evidence is missing."
+      },
+      {
+        "field": "delivery_rule_id",
+        "code": "MISSING",
+        "detail": "Required catalogue evidence is missing."
+      },
+      {
+        "field": "style_tags",
+        "code": "UNSUPPORTED",
+        "detail": "Style tags must use the agreed vocabulary."
+      },
+      {
+        "field": "access_sides",
+        "code": "MISSING",
+        "detail": "Explicit unique access sides are required."
+      },
+      {
+        "field": "delivery",
+        "code": "MISSING",
+        "detail": "A supported, sourced delivery rule is required."
+      },
+      {
+        "field": "assembly.ikea_90160211.delivery_rule_id",
+        "code": "MISSING",
+        "detail": "A component requires its own known delivery service reference."
+      },
+      {
+        "field": "assembly.ikea_00480858.delivery_rule_id",
+        "code": "MISSING",
+        "detail": "A component requires its own known delivery service reference."
+      }
+    ],
+    "policy_review_hash": "sha256:4bc6e626124d4354b21e20ab4973522e85ec5988a220bfdd745fcb513d669c51",
+    "candidate_review_hash": "sha256:bd6d86e766e04da38a83ec9e05f5073d68fa793574db0d9649d310fe772ab988",
+    "component_files_unchanged": true,
+    "historical_research_unchanged": true,
+    "missing_delivery_reported_for_both_parts": true
+  },
+  "independent_ai_source_review": {
+    "reviewer": "Codex engineering_demo agent; exact model ID unknown",
+    "result": "No source contradiction blocks storing the unapproved recipe.",
+    "scope": "Re-extracted exact products and combination; verified all seven research sources and earlier frame/slat observations; visually checked assembly topology. No human approval or physical validation.",
+    "reviewed_before_candidate_sha256": "sha256:82f354a9434e8a4b96f8a344baf3cc73e7dd6f0a86cddf259dd06fb8514fc9e7"
+  }
+}
