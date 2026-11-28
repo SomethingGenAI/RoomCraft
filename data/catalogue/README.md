@@ -2,6 +2,10 @@
 
 The catalogue schema, validation/quotation and snapshot storage are implemented. There are
 **106 real candidates: 99 IKEA Germany and 7 JYSK Germany; 0 approved solver products**.
+The [beta policy review](beta-policy-review.md) now collects the proposed freshness limits,
+sourced attribute vocabulary and fixed-chair use assumption in one typed
+[draft policy](draft-beta-policy.json). It remains unapproved; its dated 106-candidate audit
+released zero snapshots. Policy acceptance and individual product review are separate.
 The [minimal-selection fulfilment review](minimal-selection-fulfilment-2026-11-28.md)
 now supplies timestamp-preserving home-delivery observations for postcode 80331 in TORALD,
 HAUGA and NEIDEN plus the separate LURÖY/ÅGOTNES components. Their goods subtotal is

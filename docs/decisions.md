@@ -22,6 +22,13 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 Awaiting review; move to Accepted when approved.
 
+- Local beta catalogue policy (29 Nov 2026; Nam/Luis for A, Ishani for B vocabulary/contract):
+  proposed maximum ages of 24 hours for prices, 6 hours for destination stock and 24 hours
+  for delivery terms; 24 sourced colour/finish/construction tokens; the existing fixed-chair
+  rear-use assumption max(ceil(depth), 60 cm). The [review packet](../data/catalogue/beta-policy-review.md)
+  records rationale and the absence of physical validation. The typed draft has no approval
+  and approves no products. It supplies no unknown movement/anchoring measurements, delivery
+  fee or separate room geometry policy. Nam's response remains pending.
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
