@@ -71,6 +71,81 @@
       "excerpt": "\"1 Kleiderstange und 1 fester Einlegeboden inkl. Knöpfe und Scharniere sind beigepackt. Eine große Auswahl an Zubehör für perfekte Nutzung des Innenraums ist separat erhältlich. Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 20 Paar gefaltete Hosen oder 40 T-Shirts. In die Schublade passen ca. 12 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "59",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "196",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+            "observed_at": "2026-11-28T17:42:24.374778Z",
+            "locator": "#SEC_measurements-packaging / 805.758.81 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"805.758.81\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"196 cm\",\"Gewicht\":\"25.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+          "observed_at": "2026-11-28T17:42:24.374778Z",
+          "locator": "#SEC_measurements-packaging / 805.758.81 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"805.758.81\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"196 cm\",\"Gewicht\":\"25.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "59",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "196",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+            "observed_at": "2026-11-28T17:42:24.374778Z",
+            "locator": "#SEC_measurements-packaging / 805.758.81 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"805.758.81\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"196 cm\",\"Gewicht\":\"33.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "33.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+          "observed_at": "2026-11-28T17:42:24.374778Z",
+          "locator": "#SEC_measurements-packaging / 805.758.81 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"805.758.81\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"196 cm\",\"Gewicht\":\"33.10 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

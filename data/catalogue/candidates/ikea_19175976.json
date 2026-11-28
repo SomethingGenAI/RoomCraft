@@ -71,6 +71,183 @@
       "excerpt": "\"SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Matratze und Bettzeug separat erhältlich. Mit dem LURÖY Federholzrahmen ergänzen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "78",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "158",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"78 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"158 cm\",\"Gewicht\":\"20.20 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.20",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"78 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"158 cm\",\"Gewicht\":\"20.20 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "25",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"25 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"17.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"25 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"17.10 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "139",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"901.245.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"139 cm\",\"Gewicht\":\"3.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"901.245.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"139 cm\",\"Gewicht\":\"3.54 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "62",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "104",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 402.495.41 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"402.495.41\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"104 cm\",\"Gewicht\":\"20.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 402.495.41 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"402.495.41\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"104 cm\",\"Gewicht\":\"20.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "70",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.29",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

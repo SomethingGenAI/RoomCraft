@@ -71,6 +71,81 @@
       "excerpt": "\"Mit 2 oder 4 FÅGELFJÄLLET Bettkästen entsteht viel zusätzlicher Platz zum Aufbewahren. Zentraler Stützbalken enthalten. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "162",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+            "observed_at": "2026-11-28T17:43:02.375033Z",
+            "locator": "#SEC_measurements-packaging / 206.071.54 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"206.071.54\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"162 cm\",\"Gewicht\":\"24.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "24.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+          "observed_at": "2026-11-28T17:43:02.375033Z",
+          "locator": "#SEC_measurements-packaging / 206.071.54 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"206.071.54\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"162 cm\",\"Gewicht\":\"24.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "206",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+            "observed_at": "2026-11-28T17:43:02.375033Z",
+            "locator": "#SEC_measurements-packaging / 206.071.54 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"206.071.54\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"206 cm\",\"Gewicht\":\"17.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+          "observed_at": "2026-11-28T17:43:02.375033Z",
+          "locator": "#SEC_measurements-packaging / 206.071.54 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"206.071.54\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"206 cm\",\"Gewicht\":\"17.80 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

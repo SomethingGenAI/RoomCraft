@@ -77,6 +77,47 @@
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "50",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "25",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+            "observed_at": "2026-11-28T17:41:31.102644Z",
+            "locator": "#SEC_measurements-packaging / 505.735.91 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.735.91\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"25 cm\",\"Länge\":\"56 cm\",\"Gewicht\":\"12.06 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.06",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+          "observed_at": "2026-11-28T17:41:31.102644Z",
+          "locator": "#SEC_measurements-packaging / 505.735.91 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"505.735.91\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"25 cm\",\"Länge\":\"56 cm\",\"Gewicht\":\"12.06 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

@@ -77,6 +77,115 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "173",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+            "observed_at": "2026-11-28T17:42:28.809627Z",
+            "locator": "#SEC_measurements-packaging / 004.417.58 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"004.417.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"173 cm\",\"Gewicht\":\"31.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "31.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+          "observed_at": "2026-11-28T17:42:28.809627Z",
+          "locator": "#SEC_measurements-packaging / 004.417.58 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"004.417.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"173 cm\",\"Gewicht\":\"31.70 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "174",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+            "observed_at": "2026-11-28T17:42:28.809627Z",
+            "locator": "#SEC_measurements-packaging / 004.417.58 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"004.417.58\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"174 cm\",\"Gewicht\":\"19.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+          "observed_at": "2026-11-28T17:42:28.809627Z",
+          "locator": "#SEC_measurements-packaging / 004.417.58 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"004.417.58\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"174 cm\",\"Gewicht\":\"19.00 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "181",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+            "observed_at": "2026-11-28T17:42:28.809627Z",
+            "locator": "#SEC_measurements-packaging / 004.417.58 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"004.417.58\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"181 cm\",\"Gewicht\":\"27.75 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "27.75",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+          "observed_at": "2026-11-28T17:42:28.809627Z",
+          "locator": "#SEC_measurements-packaging / 004.417.58 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"004.417.58\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"181 cm\",\"Gewicht\":\"27.75 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

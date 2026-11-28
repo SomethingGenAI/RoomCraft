@@ -77,6 +77,47 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "26",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "164",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+            "observed_at": "2026-11-28T17:41:51.823928Z",
+            "locator": "#SEC_measurements-packaging / 204.367.13 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"204.367.13\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"164 cm\",\"Gewicht\":\"16.69 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.69",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+          "observed_at": "2026-11-28T17:41:51.823928Z",
+          "locator": "#SEC_measurements-packaging / 204.367.13 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"204.367.13\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"164 cm\",\"Gewicht\":\"16.69 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

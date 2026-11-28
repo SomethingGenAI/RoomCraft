@@ -77,6 +77,115 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "100",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+            "observed_at": "2026-11-28T17:42:40.628845Z",
+            "locator": "#SEC_measurements-packaging / 806.271.49 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"806.271.49\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"23.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "23.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+          "observed_at": "2026-11-28T17:42:40.628845Z",
+          "locator": "#SEC_measurements-packaging / 806.271.49 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"806.271.49\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"23.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "111",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+            "observed_at": "2026-11-28T17:42:40.628845Z",
+            "locator": "#SEC_measurements-packaging / 806.271.49 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"806.271.49\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"22.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+          "observed_at": "2026-11-28T17:42:40.628845Z",
+          "locator": "#SEC_measurements-packaging / 806.271.49 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"806.271.49\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"22.40 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "111",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+            "observed_at": "2026-11-28T17:42:40.628845Z",
+            "locator": "#SEC_measurements-packaging / 806.271.49 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"806.271.49\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"19.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+          "observed_at": "2026-11-28T17:42:40.628845Z",
+          "locator": "#SEC_measurements-packaging / 806.271.49 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"806.271.49\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"19.30 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

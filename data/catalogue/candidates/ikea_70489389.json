@@ -77,6 +77,47 @@
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "75",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+            "observed_at": "2026-11-28T17:41:39.118964Z",
+            "locator": "#SEC_measurements-packaging / 704.893.89 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"704.893.89\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"23 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"16.82 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.82",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+          "observed_at": "2026-11-28T17:41:39.118964Z",
+          "locator": "#SEC_measurements-packaging / 704.893.89 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"704.893.89\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"23 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"16.82 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

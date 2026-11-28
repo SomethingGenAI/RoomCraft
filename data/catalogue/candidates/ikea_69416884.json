@@ -77,6 +77,81 @@
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Ist für das Arbeiten von zu Hause aus gestaltet und getestet, aber nicht für die Installation eines Bildschirmständers geeignet. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine Fläche konzentrieren.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "60",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "120",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+            "observed_at": "2026-11-28T17:41:11.184996Z",
+            "locator": "#SEC_measurements-packaging / 504.606.69 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"504.606.69\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "8.76",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+          "observed_at": "2026-11-28T17:41:11.184996Z",
+          "locator": "#SEC_measurements-packaging / 504.606.69 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"504.606.69\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "70",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+            "observed_at": "2026-11-28T17:41:11.184996Z",
+            "locator": "#SEC_measurements-packaging / 702.179.73 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"702.179.73\",\"component_quantity\":4,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"12 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"0.86 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "0.86",
+          "unit": "kg"
+        },
+        "quantity": 4,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+          "observed_at": "2026-11-28T17:41:11.184996Z",
+          "locator": "#SEC_measurements-packaging / 702.179.73 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"702.179.73\",\"component_quantity\":4,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"12 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"0.86 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

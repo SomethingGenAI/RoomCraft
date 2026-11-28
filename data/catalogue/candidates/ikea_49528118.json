@@ -77,6 +77,115 @@
       "excerpt": "\"Der Tisch wurde für den Gebrauch im Büro und zu Hause getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gemäß der folgenden Standards: EN 527, ANSI/BIFMA x6.5 und ANSI/BIFMA 5.5.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "150",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "3",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_measurements-packaging / 505.277.59 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.277.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"150 cm\",\"Gewicht\":\"15.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+          "observed_at": "2026-11-28T17:41:16.328217Z",
+          "locator": "#SEC_measurements-packaging / 505.277.59 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"505.277.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"150 cm\",\"Gewicht\":\"15.40 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "31",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "85",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_measurements-packaging / 705.279.23 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"705.279.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"31 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"17.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+          "observed_at": "2026-11-28T17:41:16.328217Z",
+          "locator": "#SEC_measurements-packaging / 705.279.23 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"705.279.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"31 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"17.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "147",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "3",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_measurements-packaging / 305.312.67 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.312.67\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"13 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"2.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+          "observed_at": "2026-11-28T17:41:16.328217Z",
+          "locator": "#SEC_measurements-packaging / 305.312.67 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.312.67\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"13 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"2.70 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

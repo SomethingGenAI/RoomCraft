@@ -77,6 +77,47 @@
       "excerpt": "\"Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "116",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "17",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+            "observed_at": "2026-11-28T17:41:20.769494Z",
+            "locator": "#SEC_measurements-packaging / 005.824.42 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.824.42\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"17 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"17.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+          "observed_at": "2026-11-28T17:41:20.769494Z",
+          "locator": "#SEC_measurements-packaging / 005.824.42 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.824.42\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"17 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"17.50 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

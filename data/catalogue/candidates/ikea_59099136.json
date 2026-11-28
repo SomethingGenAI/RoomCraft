@@ -71,6 +71,183 @@
       "excerpt": "\"SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden (separat erhältlich). Das Kopfteil muss mit dem beigepackten Beschlag an der Wand befestigt werden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "197",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+            "observed_at": "2026-11-28T17:43:00.664144Z",
+            "locator": "#SEC_measurements-packaging / 202.287.09 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"202.287.09\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"57 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"197 cm\",\"Gewicht\":\"34.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "34.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+          "observed_at": "2026-11-28T17:43:00.664144Z",
+          "locator": "#SEC_measurements-packaging / 202.287.09 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"202.287.09\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"57 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"197 cm\",\"Gewicht\":\"34.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "209",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+            "observed_at": "2026-11-28T17:43:00.664144Z",
+            "locator": "#SEC_measurements-packaging / 502.287.17 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"502.287.17\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"209 cm\",\"Gewicht\":\"39.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "39.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+          "observed_at": "2026-11-28T17:43:00.664144Z",
+          "locator": "#SEC_measurements-packaging / 502.287.17 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"502.287.17\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"209 cm\",\"Gewicht\":\"39.00 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "152",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+            "observed_at": "2026-11-28T17:43:00.664144Z",
+            "locator": "#SEC_measurements-packaging / 502.287.17 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"502.287.17\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"152 cm\",\"Gewicht\":\"25.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+          "observed_at": "2026-11-28T17:43:00.664144Z",
+          "locator": "#SEC_measurements-packaging / 502.287.17 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"502.287.17\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"152 cm\",\"Gewicht\":\"25.80 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "107",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+            "observed_at": "2026-11-28T17:43:00.664144Z",
+            "locator": "#SEC_measurements-packaging / 502.287.17 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"502.287.17\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"57 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"107 cm\",\"Gewicht\":\"25.18 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.18",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+          "observed_at": "2026-11-28T17:43:00.664144Z",
+          "locator": "#SEC_measurements-packaging / 502.287.17 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"502.287.17\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"57 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"107 cm\",\"Gewicht\":\"25.18 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "139",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+            "observed_at": "2026-11-28T17:43:00.664144Z",
+            "locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"901.245.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"139 cm\",\"Gewicht\":\"3.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+          "observed_at": "2026-11-28T17:43:00.664144Z",
+          "locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"901.245.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"139 cm\",\"Gewicht\":\"3.54 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "97",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+            "observed_at": "2026-11-28T17:42:57.238748Z",
+            "locator": "#SEC_measurements-packaging / 205.936.04 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.936.04\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"97 cm\",\"Gewicht\":\"25.62 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.62",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+          "observed_at": "2026-11-28T17:42:57.238748Z",
+          "locator": "#SEC_measurements-packaging / 205.936.04 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.936.04\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"97 cm\",\"Gewicht\":\"25.62 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "95",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+            "observed_at": "2026-11-28T17:42:57.238748Z",
+            "locator": "#SEC_measurements-packaging / 205.936.04 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"205.936.04\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"21.98 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "21.98",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+          "observed_at": "2026-11-28T17:42:57.238748Z",
+          "locator": "#SEC_measurements-packaging / 205.936.04 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"205.936.04\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"21.98 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

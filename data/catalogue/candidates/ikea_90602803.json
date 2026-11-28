@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Sturzgefahr – um das Risiko zu verringern, dass dieses Produkt herunterfällt, muss es sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+            "observed_at": "2026-11-28T17:42:22.905422Z",
+            "locator": "#SEC_measurements-packaging / 906.028.03 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"906.028.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"30.48 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.48",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+          "observed_at": "2026-11-28T17:42:22.905422Z",
+          "locator": "#SEC_measurements-packaging / 906.028.03 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"906.028.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"30.48 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+            "observed_at": "2026-11-28T17:42:22.905422Z",
+            "locator": "#SEC_measurements-packaging / 906.028.03 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"906.028.03\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"27.36 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "27.36",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+          "observed_at": "2026-11-28T17:42:22.905422Z",
+          "locator": "#SEC_measurements-packaging / 906.028.03 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"906.028.03\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"27.36 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

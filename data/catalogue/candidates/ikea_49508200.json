@@ -57,6 +57,81 @@
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "46",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+            "observed_at": "2026-11-28T17:41:47.275664Z",
+            "locator": "#SEC_measurements-packaging / 305.537.49 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.537.49\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"46 cm\",\"Länge\":\"61 cm\",\"Gewicht\":\"8.63 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "8.63",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+          "observed_at": "2026-11-28T17:41:47.275664Z",
+          "locator": "#SEC_measurements-packaging / 305.537.49 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.537.49\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"46 cm\",\"Länge\":\"61 cm\",\"Gewicht\":\"8.63 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+            "observed_at": "2026-11-28T17:41:47.275664Z",
+            "locator": "#SEC_measurements-packaging / 704.749.91 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"704.749.91\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"38 cm\",\"Gewicht\":\"5.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+          "observed_at": "2026-11-28T17:41:47.275664Z",
+          "locator": "#SEC_measurements-packaging / 704.749.91 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"704.749.91\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"38 cm\",\"Gewicht\":\"5.54 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

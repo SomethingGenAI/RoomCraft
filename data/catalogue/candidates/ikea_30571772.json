@@ -77,6 +77,115 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Wenn die Kommode nicht an der Wand verankert ist, lassen sich maximal 4 kleine Schubladen oder 2 kleine und 2 große Schubladen gleichzeitig öffnen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "108",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"108 cm\",\"Gewicht\":\"26.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+          "observed_at": "2026-11-28T17:42:58.810181Z",
+          "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"108 cm\",\"Gewicht\":\"26.70 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "175",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"175 cm\",\"Gewicht\":\"24.76 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "24.76",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+          "observed_at": "2026-11-28T17:42:58.810181Z",
+          "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"175 cm\",\"Gewicht\":\"24.76 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "88",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"88 cm\",\"Gewicht\":\"27.88 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "27.88",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+          "observed_at": "2026-11-28T17:42:58.810181Z",
+          "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"88 cm\",\"Gewicht\":\"27.88 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

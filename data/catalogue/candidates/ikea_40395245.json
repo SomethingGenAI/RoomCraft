@@ -77,6 +77,47 @@
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "22",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+            "observed_at": "2026-11-28T17:43:10.024904Z",
+            "locator": "#SEC_measurements-packaging / 403.952.45 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"403.952.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"22 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"12.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "observed_at": "2026-11-28T17:43:10.024904Z",
+          "locator": "#SEC_measurements-packaging / 403.952.45 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"403.952.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"22 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"12.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

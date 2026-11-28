@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Vorsichtig hantieren! Beschädigte Kanten oder Kratzer in der Oberfläche können zum plötzlichen Springen oder Zerbrechen des Glases führen. Seitlichen Aufprall vermeiden; an den Kanten ist das Glas besonders empfindlich.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "97",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+            "observed_at": "2026-11-28T17:42:42.277102Z",
+            "locator": "#SEC_measurements-packaging / 306.028.01 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"306.028.01\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"97 cm\",\"Gewicht\":\"19.96 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.96",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+          "observed_at": "2026-11-28T17:42:42.277102Z",
+          "locator": "#SEC_measurements-packaging / 306.028.01 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"306.028.01\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"97 cm\",\"Gewicht\":\"19.96 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "83",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+            "observed_at": "2026-11-28T17:42:42.277102Z",
+            "locator": "#SEC_measurements-packaging / 306.028.01 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"306.028.01\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"83 cm\",\"Gewicht\":\"19.34 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.34",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+          "observed_at": "2026-11-28T17:42:42.277102Z",
+          "locator": "#SEC_measurements-packaging / 306.028.01 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"306.028.01\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"83 cm\",\"Gewicht\":\"19.34 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

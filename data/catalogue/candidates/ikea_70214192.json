@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "68",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "155",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+            "observed_at": "2026-11-28T17:40:55.659080Z",
+            "locator": "#SEC_measurements-packaging / 702.141.92 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"702.141.92\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"68 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"28.84 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "28.84",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+          "observed_at": "2026-11-28T17:40:55.659080Z",
+          "locator": "#SEC_measurements-packaging / 702.141.92 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"702.141.92\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"68 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"28.84 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

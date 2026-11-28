@@ -47,6 +47,29 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 ## Details
 
 
+### Source packaging intake and count reconciliation (ROO-18/35)
+
+**28 Nov 2026, implementation under Nam's full-A goal; review pending Nam/Luis (A) and
+Ishani (B).** IKEA's observed packaging structure contains component multiplicities and
+numbered cards. Treating cards as one parcel each undercounts combination products such as
+LAGKAPTEN/ADILS (one top plus four legs).
+
+The bounded offline parser now retains each component/card and source units, validates
+ordinary SKU identity and reconciles the product-wide package total. Missing or ambiguous
+cards/counts, unsupported rows, duplicate sections and malformed/oversized source fail rather
+than dropping parcels. A missing section remains unknown. Packaging stays separate from
+assembled furniture dimensions; source mass upper bounds retain their label and are used
+conservatively. The catalogue package-completeness flag means source enumeration, not human
+approval. The existing content-bound product review remains required.
+
+All 91 IKEA candidates now have reconciled source package data, with chained enrichment
+hashes. Partial JYSK unassembled dimensions/weight/count notes are retained without claiming
+gross shipping weight or complete per-package evidence. No reference price, zero surcharge,
+complete-bed cost, shipping option or mounting conclusion is inferred. Full refresh replaces
+source packaging and clears missing terms; failures do not advance old evidence timestamps.
+[Source details and remaining review](../data/catalogue/README.md#source-packaging-observations).
+
+
 ### Conditional delivery and independent budget reconstruction (ROO-18/35, schema boundary)
 
 **28 Nov 2026, implementation under Nam's full-A goal; review pending Nam/Luis (A) and

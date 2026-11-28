@@ -82,6 +82,7 @@ def refresh_product(
         "availability",
         "image_url",
         "use_evidence",
+        "fulfilment",
     ):
         payload[field] = getattr(fresh, field)
     payload["approval"] = None
@@ -90,9 +91,8 @@ def refresh_product(
     # warning or newly excluded component must never inherit an old positive conclusion.
     payload["installation"] = None
     payload["complete_for_use"] = None
-    # Package counts/weights and original-price/surcharge terms are also source-dependent.
-    # Neither adapter currently extracts a complete new fulfilment observation.
-    payload["fulfilment"] = None
+    # Fulfilment above comes only from the fresh adapter result. Missing new package,
+    # reference-price and surcharge observations cannot inherit old conclusions.
     return CatalogueProduct.model_validate(payload)
 
 

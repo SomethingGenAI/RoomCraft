@@ -77,6 +77,47 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "27",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "182",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+            "observed_at": "2026-11-28T17:41:56.621998Z",
+            "locator": "#SEC_measurements-packaging / 702.611.31 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"702.611.31\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"27 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"182 cm\",\"Gewicht\":\"19.12 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.12",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+          "observed_at": "2026-11-28T17:41:56.621998Z",
+          "locator": "#SEC_measurements-packaging / 702.611.31 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"702.611.31\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"27 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"182 cm\",\"Gewicht\":\"19.12 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

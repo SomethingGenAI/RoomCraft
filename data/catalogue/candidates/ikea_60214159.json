@@ -77,6 +77,81 @@
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "67",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "144",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+            "observed_at": "2026-11-28T17:41:12.957686Z",
+            "locator": "#SEC_measurements-packaging / 602.141.59 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"602.141.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"25.76 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.76",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+          "observed_at": "2026-11-28T17:41:12.957686Z",
+          "locator": "#SEC_measurements-packaging / 602.141.59 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"602.141.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"25.76 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "67",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "111",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+            "observed_at": "2026-11-28T17:41:12.957686Z",
+            "locator": "#SEC_measurements-packaging / 602.141.59 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"602.141.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"13.08 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.08",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+          "observed_at": "2026-11-28T17:41:12.957686Z",
+          "locator": "#SEC_measurements-packaging / 602.141.59 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"602.141.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"13.08 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

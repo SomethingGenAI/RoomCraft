@@ -72,8 +72,21 @@
       "observed_at": "2026-11-28T17:41:02.478380Z",
       "locator": "Technical table: Montagestatus",
       "excerpt": "\"Selbstmontage\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Technical table: Größe unmontiert",
+      "excerpt": "\"Breite: 67 cm, Länge: 122 cm, Höhe: 13 cm\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380Z",
+      "locator": "Technical table: Gewicht",
+      "excerpt": "\"20 kg\""
     }
   ],
+  "fulfilment": null,
   "delivery_rule_id": null,
   "approval": null
 }

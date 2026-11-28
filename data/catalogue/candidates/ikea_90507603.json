@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Norm: EN 1335.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "83",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+            "observed_at": "2026-11-28T17:41:27.949802Z",
+            "locator": "#SEC_measurements-packaging / 905.076.03 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"905.076.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"83 cm\",\"Gewicht\":\"13.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+          "observed_at": "2026-11-28T17:41:27.949802Z",
+          "locator": "#SEC_measurements-packaging / 905.076.03 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"905.076.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"83 cm\",\"Gewicht\":\"13.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

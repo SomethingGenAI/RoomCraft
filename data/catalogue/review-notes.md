@@ -60,3 +60,25 @@ fallback. These capabilities do not supply the missing source facts or approve t
 Exact price-band boundaries, weight-priced service choice, complete package evidence, split-order
 conditions and applicable destination quotes remain outstanding. No member status, universal
 €4.99 delivery, or universal free shipping is assumed. See [the delivery contract](README.md#conditional-delivery-quotation).
+
+## Packaging evidence acquired from the saved pages
+
+The next source pass reconciled the explicit package cards and declared counts for every one
+of the 91 IKEA candidates (191 cards, 223 units), with source/candidate hashes preserved in
+[the packaging manifest](packaging-evidence-2026-11-28.json). These are observed source facts,
+not human approval or confirmation of complete usable furniture. Existing facts/observation
+dates and image identities were preserved.
+
+LAGKAPTEN/ADILS 594.172.52 lists one tabletop and four legs: two measurement cards represent
+five package units. BRIMNES 590.991.36 lists five packages across its headboard, three frame
+boxes and middle beam. The parser reconciles counts and numbered cards instead of counting
+only rows or treating every component quantity as one. BILLY's source package (30×206×13 cm,
+36.85 kg) was also inspected visually in Chrome; it exceeds both the advertised kerbside
+per-package length (200 cm) and weight (31.5 kg) ceilings. No delivery option was purchased
+or quoted for a full order.
+
+JYSK partial observations remain source notes. Four products provide an unassembled size,
+generic weight and count of one package; these labels do not establish gross packed mass.
+One product has no package count, and two lack both weight and count. Do not treat missing
+packing weight as product weight plus an invented allowance. Reference-price and surcharge
+terms, destination/service applicability, installation and other catalogue review remain open.

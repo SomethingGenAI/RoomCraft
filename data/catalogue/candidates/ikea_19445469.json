@@ -77,6 +77,81 @@
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "67",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "26",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+            "observed_at": "2026-11-28T17:41:34.568217Z",
+            "locator": "#SEC_measurements-packaging / 103.893.64 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"103.893.64\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"26 cm\",\"Länge\":\"67 cm\",\"Gewicht\":\"1.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "1.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+          "observed_at": "2026-11-28T17:41:34.568217Z",
+          "locator": "#SEC_measurements-packaging / 103.893.64 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"103.893.64\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"26 cm\",\"Länge\":\"67 cm\",\"Gewicht\":\"1.54 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+            "observed_at": "2026-11-28T17:41:34.568217Z",
+            "locator": "#SEC_measurements-packaging / 205.205.04 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.205.04\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"38 cm\",\"Gewicht\":\"5.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+          "observed_at": "2026-11-28T17:41:34.568217Z",
+          "locator": "#SEC_measurements-packaging / 205.205.04 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.205.04\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"38 cm\",\"Gewicht\":\"5.54 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

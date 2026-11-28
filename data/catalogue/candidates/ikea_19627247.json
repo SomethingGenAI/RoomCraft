@@ -77,6 +77,149 @@
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "74",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "177",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"177 cm\",\"Gewicht\":\"16.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"177 cm\",\"Gewicht\":\"16.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"12.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"12.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 706.308.83 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"706.308.83\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.43 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.43",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 706.308.83 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"706.308.83\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.43 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "24",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "80",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 301.602.09 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"301.602.09\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"24 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"80 cm\",\"Gewicht\":\"6.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "6.30",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 301.602.09 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"301.602.09\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"24 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"80 cm\",\"Gewicht\":\"6.30 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

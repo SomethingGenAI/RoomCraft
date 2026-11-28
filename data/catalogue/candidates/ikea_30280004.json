@@ -77,6 +77,47 @@
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "67",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
+            "observed_at": "2026-11-28T17:41:44.189508Z",
+            "locator": "#SEC_measurements-packaging / 302.800.04 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"302.800.04\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"41 cm\",\"Länge\":\"73 cm\",\"Gewicht\":\"8.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "8.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
+          "observed_at": "2026-11-28T17:41:44.189508Z",
+          "locator": "#SEC_measurements-packaging / 302.800.04 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"302.800.04\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"41 cm\",\"Länge\":\"73 cm\",\"Gewicht\":\"8.90 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

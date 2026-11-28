@@ -263,3 +263,26 @@ def test_older_refresh_cannot_replace_newer_fulfilment_evidence(
     with pytest.raises(ValueError, match="newer"):
         refresh_ikea_product(product, _html(source), observed_at=REFRESHED_AT)
     assert product.model_dump() == before
+
+
+def test_refresh_replaces_all_packages_and_does_not_retain_old_shipping_price_terms(
+    ikea_catalogue: CatalogueFile, source: dict[str, object]
+) -> None:
+    from test_catalogue_packaging import _card, _group, _section
+
+    from roomcraft_schema.catalogue import FulfilmentEvidence
+
+    original = ikea_catalogue.products[0]
+    original.fulfilment = FulfilmentEvidence(reference_price=original.price.model_copy(deep=True))
+    before = original.model_dump()
+    page = _html(source) + _section(_group(cards=_card(number=1) + _card(number=2)), total=2)
+    fresh = refresh_ikea_product(original, page, observed_at=REFRESHED_AT)
+    assert fresh.fulfilment.packages_complete and len(fresh.fulfilment.packages) == 2
+    assert all(p.evidence.observed_at == REFRESHED_AT for p in fresh.fulfilment.packages)
+    assert fresh.fulfilment.reference_price is fresh.fulfilment.surcharge is fresh.approval is None
+    assert original.model_dump() == before
+    with pytest.raises(ValueError, match="declared total"):
+        refresh_ikea_product(
+            original, page.replace("aus 2 Paketen", "aus 3 Paketen"), observed_at=REFRESHED_AT
+        )
+    assert original.model_dump() == before

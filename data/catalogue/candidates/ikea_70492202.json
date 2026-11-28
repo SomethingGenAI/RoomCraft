@@ -77,6 +77,47 @@
       "excerpt": "\"Der Stuhl ist für den Bürogebrauch getestet und erfüllt die Anforderungen bezüglich Haltbarkeit und Stabilität gem. EN 1335.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "76",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+            "observed_at": "2026-11-28T17:41:24.614208Z",
+            "locator": "#SEC_measurements-packaging / 704.922.02 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"704.922.02\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"14.21 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.21",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+          "observed_at": "2026-11-28T17:41:24.614208Z",
+          "locator": "#SEC_measurements-packaging / 704.922.02 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"704.922.02\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"14.21 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

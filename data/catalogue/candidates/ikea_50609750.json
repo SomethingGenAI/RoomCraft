@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Den Schreibtisch nicht in Nähe eines Rollos, einer Treppe oder eines anderen Objekts stellen, das für dein Kind eine Gefahr darstellen könnte. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Gebrauch durch Kinder getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gem. EN 16122 und EN 1730. Empfohlen ab 7 Jahren. ACHTUNG: Muss von Erwachsenen montiert werden. Vorsicht beim Auspacken. Enthält Kleinteile, die im unmontierten Zustand eine Gefahr für Kinder darstellen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "116",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+            "observed_at": "2026-11-28T17:40:50.885721Z",
+            "locator": "#SEC_measurements-packaging / 506.097.50 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"506.097.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"22.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+          "observed_at": "2026-11-28T17:40:50.885721Z",
+          "locator": "#SEC_measurements-packaging / 506.097.50 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"506.097.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"22.80 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

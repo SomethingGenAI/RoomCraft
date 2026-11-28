@@ -77,6 +77,47 @@
       "excerpt": "\"Wenn das Produkt mit einem Anbauelement ergänzt wird, muss die Kombination an der Wand stehen, um ein Kipprisiko auszuschließen. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "74",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "111",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+            "observed_at": "2026-11-28T17:41:14.720736Z",
+            "locator": "#SEC_measurements-packaging / 804.847.63 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.847.63\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"26.72 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.72",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+          "observed_at": "2026-11-28T17:41:14.720736Z",
+          "locator": "#SEC_measurements-packaging / 804.847.63 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"804.847.63\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"26.72 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

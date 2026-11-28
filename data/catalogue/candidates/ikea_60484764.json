@@ -77,6 +77,47 @@
       "excerpt": "\"Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "52",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "78",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+            "observed_at": "2026-11-28T17:40:57.605906Z",
+            "locator": "#SEC_measurements-packaging / 604.847.64 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"604.847.64\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"52 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"78 cm\",\"Gewicht\":\"13.64 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.64",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+          "observed_at": "2026-11-28T17:40:57.605906Z",
+          "locator": "#SEC_measurements-packaging / 604.847.64 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"604.847.64\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"52 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"78 cm\",\"Gewicht\":\"13.64 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

@@ -77,6 +77,47 @@
       "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "64",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+            "observed_at": "2026-11-28T17:41:42.263434Z",
+            "locator": "#SEC_measurements-packaging / 604.935.46 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"604.935.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"64 cm\",\"Gewicht\":\"12.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+          "observed_at": "2026-11-28T17:41:42.263434Z",
+          "locator": "#SEC_measurements-packaging / 604.935.46 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"604.935.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"64 cm\",\"Gewicht\":\"12.60 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

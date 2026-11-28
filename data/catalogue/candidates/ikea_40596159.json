@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "94",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+            "observed_at": "2026-11-28T17:41:59.864453Z",
+            "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"94 cm\",\"Gewicht\":\"18.08 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "18.08",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+          "observed_at": "2026-11-28T17:41:59.864453Z",
+          "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"94 cm\",\"Gewicht\":\"18.08 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "44",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+            "observed_at": "2026-11-28T17:41:59.864453Z",
+            "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"13.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+          "observed_at": "2026-11-28T17:41:59.864453Z",
+          "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"13.90 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

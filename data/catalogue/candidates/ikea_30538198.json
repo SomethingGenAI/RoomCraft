@@ -77,6 +77,81 @@
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "147",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"15.81 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.81",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+          "observed_at": "2026-11-28T17:41:17.777575Z",
+          "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"15.81 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "76",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "144",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "3",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"76 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"15.47 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.47",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+          "observed_at": "2026-11-28T17:41:17.777575Z",
+          "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"76 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"15.47 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

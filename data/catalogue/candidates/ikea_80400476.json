@@ -77,6 +77,81 @@
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+            "observed_at": "2026-11-28T17:42:37.327335Z",
+            "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"32.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "32.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+          "observed_at": "2026-11-28T17:42:37.327335Z",
+          "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"32.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+            "observed_at": "2026-11-28T17:42:37.327335Z",
+            "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"28.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "28.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+          "observed_at": "2026-11-28T17:42:37.327335Z",
+          "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"28.10 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

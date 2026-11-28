@@ -77,6 +77,149 @@
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "168",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+            "observed_at": "2026-11-28T17:42:21.427740Z",
+            "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"168 cm\",\"Gewicht\":\"21.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "21.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+          "observed_at": "2026-11-28T17:42:21.427740Z",
+          "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"168 cm\",\"Gewicht\":\"21.30 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "168",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+            "observed_at": "2026-11-28T17:42:21.427740Z",
+            "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"168 cm\",\"Gewicht\":\"22.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+          "observed_at": "2026-11-28T17:42:21.427740Z",
+          "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"168 cm\",\"Gewicht\":\"22.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "59",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "195",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+            "observed_at": "2026-11-28T17:42:21.427740Z",
+            "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"195 cm\",\"Gewicht\":\"25.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+          "observed_at": "2026-11-28T17:42:21.427740Z",
+          "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"195 cm\",\"Gewicht\":\"25.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "195",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+            "observed_at": "2026-11-28T17:42:21.427740Z",
+            "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 4",
+            "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"195 cm\",\"Gewicht\":\"30.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+          "observed_at": "2026-11-28T17:42:21.427740Z",
+          "locator": "#SEC_measurements-packaging / 506.262.50 / Paket 4",
+          "excerpt": "{\"component_article_number\":\"506.262.50\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"195 cm\",\"Gewicht\":\"30.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

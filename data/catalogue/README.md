@@ -8,6 +8,9 @@ earlier [BILLY 002.638.50](candidates/ikea_00263850.json) remains separately tra
 The [use-evidence manifest](use-evidence-2026-11-28.json) records the next candidate revision:
 all 98 now retain source component/installation notes, with before/after hashes. The original
 manifest still describes the original acquisition; it is not overwritten by later enrichment.
+The [packaging manifest](packaging-evidence-2026-11-28.json) chains the next revision: all
+91 IKEA variants now have complete source package observations (191 measurement cards,
+223 package units); the seven JYSK records retain partial technical observations for review.
 All 98 have a sourced price, image hash and actual Gemini image embedding; 97 have assembled
 width/depth/overall height. Full pages and image/vector caches are ignored, not redistributed
 in Git. Committed excerpts contain product facts, not customer reviews or personal data.
@@ -154,6 +157,45 @@ context from these validated records and user state, enforce request-time freshn
 only current accepted results. No production catalogue HTTP route, full agent integration,
 browser acceptance or physical validation is claimed here.
 
+## Source packaging observations
+
+[The packaging extractor](../../api/src/roomcraft_api/catalogue_packaging.py) reads only IKEA's
+explicit packaging section after exact Product/Offer identity validation. Ordinary articles
+must match the package article number. Combination URLs retain each component article, unit
+count, numbered package cards and the product-wide declared package total. The count must equal
+the sum of component quantity × cards; missing, duplicated or inconsistent cards fail extraction.
+A single ordinary article's matching one-unit/one-card section needs no separate total banner.
+
+All **91 IKEA candidates** reconcile: **191 cards representing 223 package units** across those
+sellable variants. Source decimal units, component quantities, count evidence and acquisition
+instants remain attached to each record. “Gewicht bis zu” remains labelled in the source excerpt
+and provides a conservative upper bound, not an exact weighed mass. Missing sections remain
+unknown; unsupported/malformed/oversized sections do not silently omit packages. Source scripts,
+navigation and reviews supply no package facts. No page code is executed.
+
+The packages_complete flag means the source enumeration reconciles; content-bound product
+approval is still separately required. It says nothing about whether a bed includes its mattress/slats,
+whether a combination represents one supported furniture footprint, or whether a service is
+available to the destination. No reference price or zero surcharge is inferred from packaging,
+an ordinary offer or a crossed-out price. All 98 products remain unapproved.
+
+JYSK's unassembled sizes are retained as review notes. Four records also list a weight and one
+package; one lists weight without a package count; two have neither weight nor package count.
+The generic “Gewicht” rows do not establish gross shipping mass. These observations are useful
+for review but have not been promoted to complete per-package delivery facts. Further retailer
+or assembly-document evidence is required. No net-to-gross allowance is invented.
+
+Chrome visual inspection confirmed BILLY's packing: 30×206×13 cm, 36.85 kg. That exceeds the
+published kerbside per-package length and weight limits (200 cm, 31.5 kg). It cannot be assumed
+to qualify for that service merely because the assembled furniture fits a room. Local source
+screenshot: artifacts/catalogue-review/ikea-billy-packaging.png. This is catalogue source evidence,
+not RoomCraft browser acceptance or a completed delivery quote.
+
+Offline refresh now replaces packaging from the fresh adapter result; absent or inconsistent
+new data cannot inherit old packages, reference prices or surcharge conclusions. Failed parsing
+leaves the old record and timestamps untouched. Image identities remain unchanged during the
+one-time cached-page enrichment; ordinary full refresh still clears them as documented below.
+
 ## Conditional delivery quotation
 
 The trusted delivery contract now supports an explicit flat fee **or** ordered, non-overlapping
@@ -187,11 +229,11 @@ is now independent-0.3.0; older checker reports cannot release a current plan.
 
 Missing new fields preserve legacy catalogue snapshot hashes so archived PostgreSQL rows remain
 readable. Current eligibility still enforces any conditions the selected tariff requires. Refresh
-clears fulfilment observations until the retailer adapters can extract a complete new set; an
-older refresh cannot replace newer fulfilment evidence. No new fields approve a real tariff.
+replaces fulfilment observations with freshly extracted facts only; missing new terms are
+cleared, and an older refresh cannot replace newer fulfilment evidence. No new fields approve a real tariff.
 
 The public IKEA terms in [review notes](review-notes.md) still need exact reviewed bands,
-applicable surcharge/reference-price evidence, complete package data and destination/service
+applicable surcharge/reference-price evidence, approved package data and destination/service
 availability. Dynamic choice between services, weight-priced bands, split-delivery negotiation,
 checkout-specific quotations and source acquisition of all these terms remain outstanding.
 No production fee, checkout result or provider availability was invented.
@@ -239,8 +281,9 @@ uv run python -m roomcraft_api.catalogue_refresh /path/to/catalogue.json ikea_00
 It replaces observed title/dimensions/price/availability/image URL. Missing source fields remain
 missing; generic stock does not establish delivery to a postcode. It retains manual access,
 clearance evidence and component IDs for review. It replaces source use notes, resets installation
-and completeness conclusions, clears fulfilment observations and clears approval/image hash
-even if the URL is unchanged.
+and completeness conclusions, replaces fulfilment observations and clears approval/image hash even if the URL is unchanged.
+The IKEA adapter retains reconciled new package observations; both adapters clear unsupported
+reference-price/surcharge conclusions, and JYSK packaging remains unconfirmed.
 Acquire and hash fresh image bytes before reusing/generating embeddings;
 old vectors remain valid only for their original content identity. Every refreshed observation
 requires review under the current content-bound approval model, even if its price is unchanged.

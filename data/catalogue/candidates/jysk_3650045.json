@@ -66,8 +66,15 @@
       "observed_at": "2026-11-28T17:40:55.927403Z",
       "locator": "Technical table: Montagestatus",
       "excerpt": "\"Selbstmontage\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-40x60-schwarz",
+      "observed_at": "2026-11-28T17:40:55.927403Z",
+      "locator": "Technical table: Größe unmontiert",
+      "excerpt": "\"Breite: 45 cm, Länge: 79 cm, Höhe: 6 cm\""
     }
   ],
+  "fulfilment": null,
   "delivery_rule_id": null,
   "approval": null
 }

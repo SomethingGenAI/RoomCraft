@@ -66,8 +66,15 @@
       "observed_at": "2026-11-28T17:40:57.280377Z",
       "locator": "Technical table: Montagestatus",
       "excerpt": "\"Selbstmontage\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+      "observed_at": "2026-11-28T17:40:57.280377Z",
+      "locator": "Technical table: Größe unmontiert",
+      "excerpt": "\"Breite: 65 cm, Länge: 128 cm, Höhe: 8 cm\""
     }
   ],
+  "fulfilment": null,
   "delivery_rule_id": null,
   "approval": null
 }

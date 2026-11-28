@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Normen: EN 1335 und ANSI/BIFMA X5.1.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "67",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "88",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "27",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+            "observed_at": "2026-11-28T17:41:45.612524Z",
+            "locator": "#SEC_measurements-packaging / 205.220.32 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.220.32\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"27 cm\",\"Länge\":\"88 cm\",\"Gewicht\":\"23.07 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "23.07",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+          "observed_at": "2026-11-28T17:41:45.612524Z",
+          "locator": "#SEC_measurements-packaging / 205.220.32 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.220.32\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"27 cm\",\"Länge\":\"88 cm\",\"Gewicht\":\"23.07 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

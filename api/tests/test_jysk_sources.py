@@ -61,3 +61,19 @@ def test_exact_variant_and_offer_are_required(change: str) -> None:
             variant_id="3650045" if change == "sku" else "3650044",
             observed_at=WHEN,
         )
+
+
+def test_unassembled_size_and_unspecified_weight_remain_review_notes() -> None:
+    page = (
+        _page()
+        + """<table>
+    <tr><th>Größe unmontiert</th><td>Breite: 65 cm, Länge: 128 cm, Höhe: 8 cm</td></tr>
+    <tr><th>Gewicht</th><td>18 kg</td></tr>
+    <tr><th>Anzahl der Pakete</th><td>1</td></tr>
+    </table>"""
+    )
+    result = extract_jysk_candidate(page, url=URL, variant_id="3650044", observed_at=WHEN)
+    assert len(result.use_evidence) == 3
+    assert "18 kg" in " ".join(e.excerpt for e in result.use_evidence)
+    assert result.fulfilment is None and result.approval is None
+    assert result.dimensions.height.value == "75"

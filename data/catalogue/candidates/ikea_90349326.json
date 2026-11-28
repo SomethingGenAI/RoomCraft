@@ -71,6 +71,149 @@
       "excerpt": "\"Das Tagesbett muss mit zwei 80x200 cm großen Matratzen ergänzt werden. Sie werden übereinandergelegt, wenn das Produkt als Einzelbett benutzt wird und nebeneinander, wenn man es als Doppelbett benutzt. Alle Produkte der Serie HEMNES passen gut dazu. Matratze und Bettzeug separat erhältlich. Inklusive Lattenrost. Das Tagesbett kann nicht als zwei Einzelbetten genutzt werden, da die Lattenroste verbunden sind; daher bei herausgezogenem Bettboden nur als Doppelbett verwenden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "53",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "206",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+            "observed_at": "2026-11-28T17:43:05.378586Z",
+            "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"53 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"206 cm\",\"Gewicht\":\"26.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+          "observed_at": "2026-11-28T17:43:05.378586Z",
+          "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"53 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"206 cm\",\"Gewicht\":\"26.40 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "29",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+            "observed_at": "2026-11-28T17:43:05.378586Z",
+            "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"29 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"22.01 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.01",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+          "observed_at": "2026-11-28T17:43:05.378586Z",
+          "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"29 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"22.01 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "84",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "100",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+            "observed_at": "2026-11-28T17:43:05.378586Z",
+            "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"84 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"24.82 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "24.82",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+          "observed_at": "2026-11-28T17:43:05.378586Z",
+          "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"84 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"24.82 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "84",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "100",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+            "observed_at": "2026-11-28T17:43:05.378586Z",
+            "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 4",
+            "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"84 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"24.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "24.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+          "observed_at": "2026-11-28T17:43:05.378586Z",
+          "locator": "#SEC_measurements-packaging / 903.493.26 / Paket 4",
+          "excerpt": "{\"component_article_number\":\"903.493.26\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"84 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"24.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

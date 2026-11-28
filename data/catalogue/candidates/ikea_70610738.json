@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "113",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+            "observed_at": "2026-11-28T17:42:47.278172Z",
+            "locator": "#SEC_measurements-packaging / 706.107.38 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"706.107.38\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"113 cm\",\"Gewicht\":\"30.15 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.15",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+          "observed_at": "2026-11-28T17:42:47.278172Z",
+          "locator": "#SEC_measurements-packaging / 706.107.38 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"706.107.38\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"113 cm\",\"Gewicht\":\"30.15 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "105",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+            "observed_at": "2026-11-28T17:42:47.278172Z",
+            "locator": "#SEC_measurements-packaging / 706.107.38 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"706.107.38\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"105 cm\",\"Gewicht\":\"16.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+          "observed_at": "2026-11-28T17:42:47.278172Z",
+          "locator": "#SEC_measurements-packaging / 706.107.38 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"706.107.38\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"105 cm\",\"Gewicht\":\"16.30 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

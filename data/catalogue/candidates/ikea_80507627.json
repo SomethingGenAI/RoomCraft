@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Gamingschreibtisch erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Norm: EN 527-2.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "165",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+            "observed_at": "2026-11-28T17:41:19.222619Z",
+            "locator": "#SEC_measurements-packaging / 805.076.27 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"805.076.27\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"165 cm\",\"Gewicht\":\"30.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+          "observed_at": "2026-11-28T17:41:19.222619Z",
+          "locator": "#SEC_measurements-packaging / 805.076.27 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"805.076.27\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"165 cm\",\"Gewicht\":\"30.50 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

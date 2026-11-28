@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "45",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "75",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+            "observed_at": "2026-11-28T17:42:54.111563Z",
+            "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"45 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"19.58 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.58",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+          "observed_at": "2026-11-28T17:42:54.111563Z",
+          "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"45 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"19.58 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "42",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "75",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+            "observed_at": "2026-11-28T17:42:54.111563Z",
+            "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"12.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+          "observed_at": "2026-11-28T17:42:54.111563Z",
+          "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"12.60 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

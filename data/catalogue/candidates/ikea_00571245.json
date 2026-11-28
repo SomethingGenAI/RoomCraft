@@ -77,6 +77,47 @@
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "155",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "observed_at": "2026-11-28T17:43:14.975232Z",
+            "locator": "#SEC_measurements-packaging / 005.712.45 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.712.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"33.43 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "33.43",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+          "observed_at": "2026-11-28T17:43:14.975232Z",
+          "locator": "#SEC_measurements-packaging / 005.712.45 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.712.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"33.43 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

@@ -883,6 +883,7 @@
         },
         "packages_complete": {
           "default": false,
+          "description": "Source package enumeration is complete; product approval is still required.",
           "type": "boolean"
         }
       },

@@ -26,6 +26,8 @@ from roomcraft_schema.catalogue import (
     SourceLength,
 )
 
+from .catalogue_packaging import extract_ikea_packaging
+
 
 class _JsonLd(HTMLParser):
     def __init__(self) -> None:
@@ -147,6 +149,12 @@ def extract_ikea_candidate(
         dimensions=dimensions,
         price=price,
         availability=availability,
+        fulfilment=extract_ikea_packaging(
+            page,
+            variant_id=expected,
+            combination=bool(re.search(r"-s[0-9]{8}/?$", location.path)),
+            evidence=evidence,
+        ),
         use_evidence=[evidence("#" + section, note) for section, note in notes.notes().items()],
     )
 
@@ -429,6 +437,9 @@ class _JyskMeasurements(HTMLParser):
             "Funktionen",
             "Inklusive",
             "Sicherheit",
+            "Größe unmontiert",
+            "Gewicht",
+            "Anzahl der Pakete",
         }:
             key = self.row["th"].strip()
             value = " ".join(self.row.get("td", "").split())

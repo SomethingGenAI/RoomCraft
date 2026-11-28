@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "79",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "observed_at": "2026-11-28T17:41:03.990959Z",
+            "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.01",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-28T17:41:03.990959Z",
+          "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

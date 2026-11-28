@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "39",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "94",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "14",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+            "observed_at": "2026-11-28T17:42:11.626267Z",
+            "locator": "#SEC_measurements-packaging / 903.717.65 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"903.717.65\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"39 cm\",\"Höhe\":\"14 cm\",\"Länge\":\"94 cm\",\"Gewicht\":\"18.08 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "18.08",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+          "observed_at": "2026-11-28T17:42:11.626267Z",
+          "locator": "#SEC_measurements-packaging / 903.717.65 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"903.717.65\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"39 cm\",\"Höhe\":\"14 cm\",\"Länge\":\"94 cm\",\"Gewicht\":\"18.08 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "46",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "201",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+            "observed_at": "2026-11-28T17:42:11.626267Z",
+            "locator": "#SEC_measurements-packaging / 903.717.65 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"903.717.65\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"46 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"201 cm\",\"Gewicht\":\"15.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+          "observed_at": "2026-11-28T17:42:11.626267Z",
+          "locator": "#SEC_measurements-packaging / 903.717.65 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"903.717.65\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"46 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"201 cm\",\"Gewicht\":\"15.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

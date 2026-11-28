@@ -77,6 +77,115 @@
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "59",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "204",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+            "observed_at": "2026-11-28T17:42:27.360228Z",
+            "locator": "#SEC_measurements-packaging / 604.072.71 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"604.072.71\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"18.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "18.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+          "observed_at": "2026-11-28T17:42:27.360228Z",
+          "locator": "#SEC_measurements-packaging / 604.072.71 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"604.072.71\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"59 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"18.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "62",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "204",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+            "observed_at": "2026-11-28T17:42:27.360228Z",
+            "locator": "#SEC_measurements-packaging / 604.072.71 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"604.072.71\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"29.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "29.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+          "observed_at": "2026-11-28T17:42:27.360228Z",
+          "locator": "#SEC_measurements-packaging / 604.072.71 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"604.072.71\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"29.80 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "62",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "204",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+            "observed_at": "2026-11-28T17:42:27.360228Z",
+            "locator": "#SEC_measurements-packaging / 604.072.71 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"604.072.71\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"29.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "29.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+          "observed_at": "2026-11-28T17:42:27.360228Z",
+          "locator": "#SEC_measurements-packaging / 604.072.71 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"604.072.71\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"29.80 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

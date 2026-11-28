@@ -71,6 +71,47 @@
       "excerpt": "\"Als Ergänzung empfehlen wir KOLON Fußbodenschutz. Verstellbare Sitzhöhe. Neigungsspannung. Wippmechanismus. Synchronisierter Wippmechanismus. Arretierbarer Wippmechanismus. Stütze im Lendenwirbelbereich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "65",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "99",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+            "observed_at": "2026-11-28T17:41:35.982262Z",
+            "locator": "#SEC_measurements-packaging / 105.888.01 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"105.888.01\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"65 cm\",\"Höhe\":\"23 cm\",\"Länge\":\"99 cm\",\"Gewicht\":\"23.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "23.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+          "observed_at": "2026-11-28T17:41:35.982262Z",
+          "locator": "#SEC_measurements-packaging / 105.888.01 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"105.888.01\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"65 cm\",\"Höhe\":\"23 cm\",\"Länge\":\"99 cm\",\"Gewicht\":\"23.40 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

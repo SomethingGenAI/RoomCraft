@@ -77,6 +77,115 @@
       "excerpt": "\"Bezug nicht abnehmen und waschen. Stattdessen zum Reinigen Möbelschaum benutzen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "55",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+            "observed_at": "2026-11-28T17:41:33.015163Z",
+            "locator": "#SEC_measurements-packaging / 203.205.19 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"203.205.19\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"48 cm\",\"Länge\":\"55 cm\",\"Gewicht\":\"6.53 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "6.53",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+          "observed_at": "2026-11-28T17:41:33.015163Z",
+          "locator": "#SEC_measurements-packaging / 203.205.19 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"203.205.19\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"48 cm\",\"Länge\":\"55 cm\",\"Gewicht\":\"6.53 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "36",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "21",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+            "observed_at": "2026-11-28T17:41:33.015163Z",
+            "locator": "#SEC_measurements-packaging / 803.204.94 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"803.204.94\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"36 cm\",\"Höhe\":\"21 cm\",\"Länge\":\"37 cm\",\"Gewicht\":\"4.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "4.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+          "observed_at": "2026-11-28T17:41:33.015163Z",
+          "locator": "#SEC_measurements-packaging / 803.204.94 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"803.204.94\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"36 cm\",\"Höhe\":\"21 cm\",\"Länge\":\"37 cm\",\"Gewicht\":\"4.10 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "62",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "66",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "17",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+            "observed_at": "2026-11-28T17:41:33.015163Z",
+            "locator": "#SEC_measurements-packaging / 803.204.94 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"803.204.94\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"17 cm\",\"Länge\":\"66 cm\",\"Gewicht\":\"1.82 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "1.82",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+          "observed_at": "2026-11-28T17:41:33.015163Z",
+          "locator": "#SEC_measurements-packaging / 803.204.94 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"803.204.94\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"17 cm\",\"Länge\":\"66 cm\",\"Gewicht\":\"1.82 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

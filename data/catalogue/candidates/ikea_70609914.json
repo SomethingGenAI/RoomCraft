@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt enthält eine Lösung, die eine Wandverankerung des Produkts erforderlich macht, um mehr als eine Schublade gleichzeitig öffnen zu können.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "44",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "93",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+            "observed_at": "2026-11-28T17:42:49.034231Z",
+            "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"93 cm\",\"Gewicht\":\"25.35 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.35",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+          "observed_at": "2026-11-28T17:42:49.034231Z",
+          "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"93 cm\",\"Gewicht\":\"25.35 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "82",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+            "observed_at": "2026-11-28T17:42:49.034231Z",
+            "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"82 cm\",\"Gewicht\":\"13.45 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.45",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+          "observed_at": "2026-11-28T17:42:49.034231Z",
+          "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"82 cm\",\"Gewicht\":\"13.45 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

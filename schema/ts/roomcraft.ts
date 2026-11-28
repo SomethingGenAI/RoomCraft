@@ -764,6 +764,9 @@ export interface FulfilmentEvidence {
    * @maxItems 100
    */
   packages?: PackageEvidence[];
+  /**
+   * Source package enumeration is complete; product approval is still required.
+   */
   packages_complete?: boolean;
 }
 /**

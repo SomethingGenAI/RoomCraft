@@ -89,7 +89,10 @@ class FulfilmentEvidence(StrictModel):
     reference_price: PriceEvidence | None = None
     surcharge: PriceEvidence | None = None
     packages: list[PackageEvidence] = Field(default_factory=list, max_length=100)
-    packages_complete: StrictBool = False
+    packages_complete: StrictBool = Field(
+        default=False,
+        description="Source package enumeration is complete; product approval is still required.",
+    )
 
 
 class ClearanceEvidence(StrictModel):

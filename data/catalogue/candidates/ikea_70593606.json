@@ -77,6 +77,115 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "64",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "187",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"187 cm\",\"Gewicht\":\"38.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "38.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+          "observed_at": "2026-11-28T17:42:32.130382Z",
+          "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"187 cm\",\"Gewicht\":\"38.70 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "64",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "192",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"192 cm\",\"Gewicht\":\"35.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "35.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+          "observed_at": "2026-11-28T17:42:32.130382Z",
+          "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"192 cm\",\"Gewicht\":\"35.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "63",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "178",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"63 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"178 cm\",\"Gewicht\":\"32.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "32.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+          "observed_at": "2026-11-28T17:42:32.130382Z",
+          "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"63 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"178 cm\",\"Gewicht\":\"32.40 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

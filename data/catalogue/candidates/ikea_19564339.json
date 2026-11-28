@@ -77,6 +77,115 @@
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+            "observed_at": "2026-11-28T17:43:18.355415Z",
+            "locator": "#SEC_measurements-packaging / 005.846.72 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.846.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.25 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.25",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+          "observed_at": "2026-11-28T17:43:18.355415Z",
+          "locator": "#SEC_measurements-packaging / 005.846.72 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.846.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.25 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+            "observed_at": "2026-11-28T17:43:18.355415Z",
+            "locator": "#SEC_measurements-packaging / 005.876.37 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.876.37\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"33.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "33.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+          "observed_at": "2026-11-28T17:43:18.355415Z",
+          "locator": "#SEC_measurements-packaging / 005.876.37 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.876.37\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"33.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "70",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+            "observed_at": "2026-11-28T17:43:18.355415Z",
+            "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.29",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+          "observed_at": "2026-11-28T17:43:18.355415Z",
+          "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

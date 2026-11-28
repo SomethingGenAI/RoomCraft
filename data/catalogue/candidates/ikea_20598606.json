@@ -77,6 +77,81 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "107",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+            "observed_at": "2026-11-28T17:42:44.165592Z",
+            "locator": "#SEC_measurements-packaging / 205.986.06 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.986.06\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"107 cm\",\"Gewicht\":\"31.20 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "31.20",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+          "observed_at": "2026-11-28T17:42:44.165592Z",
+          "locator": "#SEC_measurements-packaging / 205.986.06 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.986.06\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"107 cm\",\"Gewicht\":\"31.20 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "45",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "81",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+            "observed_at": "2026-11-28T17:42:44.165592Z",
+            "locator": "#SEC_measurements-packaging / 205.986.06 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"205.986.06\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"45 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"81 cm\",\"Gewicht\":\"19.15 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.15",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+          "observed_at": "2026-11-28T17:42:44.165592Z",
+          "locator": "#SEC_measurements-packaging / 205.986.06 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"205.986.06\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"45 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"81 cm\",\"Gewicht\":\"19.15 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

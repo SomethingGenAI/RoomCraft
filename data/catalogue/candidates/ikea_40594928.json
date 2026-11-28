@@ -77,6 +77,47 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "39",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "207",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/billy-buecherregal-blau-40594928/",
+            "observed_at": "2026-11-28T17:41:53.685141Z",
+            "locator": "#SEC_measurements-packaging / 405.949.28 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"405.949.28\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"39 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"207 cm\",\"Gewicht\":\"23.22 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "23.22",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/billy-buecherregal-blau-40594928/",
+          "observed_at": "2026-11-28T17:41:53.685141Z",
+          "locator": "#SEC_measurements-packaging / 405.949.28 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"405.949.28\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"39 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"207 cm\",\"Gewicht\":\"23.22 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

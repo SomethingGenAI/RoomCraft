@@ -77,6 +77,81 @@
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "170",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+            "observed_at": "2026-11-28T17:42:55.786316Z",
+            "locator": "#SEC_measurements-packaging / 203.660.03 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"203.660.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"170 cm\",\"Gewicht\":\"21.13 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "21.13",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+          "observed_at": "2026-11-28T17:42:55.786316Z",
+          "locator": "#SEC_measurements-packaging / 203.660.03 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"203.660.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"170 cm\",\"Gewicht\":\"21.13 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "95",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+            "observed_at": "2026-11-28T17:42:55.786316Z",
+            "locator": "#SEC_measurements-packaging / 603.658.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"603.658.55\",\"component_quantity\":4,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"20.65 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.65",
+          "unit": "kg"
+        },
+        "quantity": 4,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+          "observed_at": "2026-11-28T17:42:55.786316Z",
+          "locator": "#SEC_measurements-packaging / 603.658.55 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"603.658.55\",\"component_quantity\":4,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"20.65 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

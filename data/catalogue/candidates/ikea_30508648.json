@@ -77,6 +77,47 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "31",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "110",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-30508648/",
+            "observed_at": "2026-11-28T17:42:10.051954Z",
+            "locator": "#SEC_measurements-packaging / 305.086.48 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.086.48\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"31 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"110 cm\",\"Gewicht\":\"22.67 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.67",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-30508648/",
+          "observed_at": "2026-11-28T17:42:10.051954Z",
+          "locator": "#SEC_measurements-packaging / 305.086.48 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.086.48\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"31 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"110 cm\",\"Gewicht\":\"22.67 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

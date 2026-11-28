@@ -77,6 +77,47 @@
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "18",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "211",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+            "observed_at": "2026-11-28T17:41:58.269712Z",
+            "locator": "#SEC_measurements-packaging / 402.771.43 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"402.771.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"18 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"211 cm\",\"Gewicht\":\"11.48 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "11.48",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+          "observed_at": "2026-11-28T17:41:58.269712Z",
+          "locator": "#SEC_measurements-packaging / 402.771.43 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"402.771.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"18 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"211 cm\",\"Gewicht\":\"11.48 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

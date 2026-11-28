@@ -77,6 +77,81 @@
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern. Das Möbelstück muss an der Wand befestigt werden.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "42",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "144",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+            "observed_at": "2026-11-28T17:42:50.948610Z",
+            "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"26.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+          "observed_at": "2026-11-28T17:42:50.948610Z",
+          "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"26.10 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "40",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "74",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+            "observed_at": "2026-11-28T17:42:50.948610Z",
+            "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"40 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"74 cm\",\"Gewicht\":\"14.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+          "observed_at": "2026-11-28T17:42:50.948610Z",
+          "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"40 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"74 cm\",\"Gewicht\":\"14.70 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }

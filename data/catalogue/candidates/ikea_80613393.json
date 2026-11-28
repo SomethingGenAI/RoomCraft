@@ -77,6 +77,47 @@
       "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Normen: EN 1335 und ANSI/BIFMA X5.1.\""
     }
   ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "84",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "26",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+            "observed_at": "2026-11-28T17:41:48.722248Z",
+            "locator": "#SEC_measurements-packaging / 806.133.93 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"806.133.93\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"26 cm\",\"Länge\":\"84 cm\",\"Gewicht\":\"18.36 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "18.36",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+          "observed_at": "2026-11-28T17:41:48.722248Z",
+          "locator": "#SEC_measurements-packaging / 806.133.93 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"806.133.93\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"26 cm\",\"Länge\":\"84 cm\",\"Gewicht\":\"18.36 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
   "delivery_rule_id": null,
   "approval": null
 }
