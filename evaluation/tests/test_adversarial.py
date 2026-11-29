@@ -13,10 +13,10 @@ from roomcraft_schema import Room, SolveLimits
 from roomcraft_solver.checker import verify_plan
 
 
-def _cases():
+def _cases(*, time_limit_s: float = 3) -> list[BenchmarkCase]:
     return build_cases(
         SyntheticProfile.model_validate_json(PROFILE.read_bytes()),
-        SolveLimits(time_limit_s=3, max_candidates=40),
+        SolveLimits(time_limit_s=time_limit_s, max_candidates=40),
     )
 
 
@@ -75,10 +75,17 @@ def test_exact_width_route_releases_and_one_cm_reduction_blocks(variant: str) ->
     "variant", ["l_shape", "l_shape_inner_slope", "opposing_slopes", "directional_use"]
 )
 def test_capability_cases_keep_required_items_and_exact_inputs(variant: str) -> None:
-    case = next(c for c in _cases() if c.variant == variant and c.context.budget_cents == 50000)
+    # This checks capability/integrity, not three-second benchmark performance. Give
+    # shared CI runners time to finish the real solve and independent checks; retain
+    # the candidate limit and the benchmark's separate, unchanged default time budget.
+    case = next(
+        c
+        for c in _cases(time_limit_s=15)
+        if c.variant == variant and c.context.budget_cents == 50000
+    )
     before = case.input_hash()
     result = evaluate_case(case)
-    assert result.released and result.recheck_passed, result
+    assert result.released and result.recheck_passed, result.model_dump_json(indent=2)
     solved = result.recovery.attempts[-1].result.plan
     assert set(case.context.required_item_ids) <= {item.id for item in solved.items}
     assert before == case.input_hash()

@@ -46,10 +46,14 @@ passing software tests completes the full catalogue, B integration or human eval
   shared schema, CP-SAT placement/preferences, independent geometry/walkway/budget checking,
   bounded protected recovery, alternatives, source refresh, catalogue persistence, embeddings,
   explanation facts and the optional researched spatial-bedroom feng shui profile.
-- Full integration: **2253 Python tests passed**, including 20 actual PostgreSQL tests.
+- Local integration: **2253 Python tests passed**, including 20 actual PostgreSQL tests.
   Generated schema/TS, Ruff/format, web build/lint/tests and repository checks passed. The temporary
   database was stopped. The production HTTP application and web frontend remain scaffolds.
-- Catalogue: **106 research candidates; three reviewed furniture selections/five purchased SKUs**
+  The first hosted backend run passed 2252 tests and failed one capability assertion. A controlled
+  slower-runner probe reproduced a timeout; those functional tests now allow 15 seconds, while
+  benchmark and product limits remain unchanged. All 354 affected tests passed locally; the
+  draft PR shows the latest hosted check status.
+- Catalogue: **106 research candidates; three reviewed furniture selections/five required SKUs**
   in the separate real beta CatalogueFile. TORALD €20 + HAUGA €29.99 + complete NEIDEN €135
   gives €184.99 goods; an observed €59 kerbside option yields an **indicative €243.99**
   exact-basket total for 80331. Source and independent reviews, real solve/recheck and an actual
