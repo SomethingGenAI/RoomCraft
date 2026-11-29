@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -69,6 +69,24 @@
       "observed_at": "2026-11-28T17:43:16.635680Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "observed_at": "2026-11-28T17:43:16.635680+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"006.155.41\",\"quantity\":1,\"role\":\"STORKLINTA frame with beam\"},{\"article_number\":\"106.183.08\",\"quantity\":1,\"role\":\"STORKLINTA two-box set\"},{\"article_number\":\"501.602.08\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards; a two-box set is one article unit. These are included in the advertised bundle price, not additional purchases. The complete listed package/article bundle has no mattress. A compatible 140×200 cm mattress still needs selection, thickness and price evidence."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "observed_at": "2026-11-28T17:43:16.635680+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The 60 cm internal drawer depth is not extraction travel or the operating outside envelope."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettkasten-2er-set-weiss__AA-2614642-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:45.884188+00:00",
+      "locator": "AA-2614642-3; findings on PDF pages 3, 4, 7, 8; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: Two separate wheeled boxes, four wheels each; pulled out by hand. Do not step on a box. No finite maximum travel established, so a bounded intended position and clearance remain unresolved. Prior visual inspection covered pages [1, 2, 3, 4, 5, 6, 7, 8] of 8. Entire document via contact sheet This integration reuses that review; no new visual inspection or full-document approval."
     }
   ],
   "fulfilment": {

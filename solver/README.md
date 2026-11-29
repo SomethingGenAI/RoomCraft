@@ -3,8 +3,8 @@
 Independent verification, CP-SAT placement, weighted preferences and bounded rule-first
 recovery are implemented as an in-process library. Catalogue evidence validation and exact
 order quotation are implemented too; see [catalogue status](../data/catalogue/README.md).
-Production product/policy review, persistence, the real substitution adapter and application
-integration remain outstanding.
+Catalogue persistence and local refresh are implemented and tested. Production product/policy
+review, the real substitution adapter and application integration remain outstanding.
 This work is based on the unmerged shared-schema PR #2, not a replacement for it.
 
 ## Library interface

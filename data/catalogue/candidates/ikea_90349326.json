@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -69,6 +69,24 @@
       "observed_at": "2026-11-28T17:43:05.378586Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "\"Das Tagesbett muss mit zwei 80x200 cm großen Matratzen ergänzt werden. Sie werden übereinandergelegt, wenn das Produkt als Einzelbett benutzt wird und nebeneinander, wenn man es als Doppelbett benutzt. Alle Produkte der Serie HEMNES passen gut dazu. Matratze und Bettzeug separat erhältlich. Inklusive Lattenrost. Das Tagesbett kann nicht als zwei Einzelbetten genutzt werden, da die Lattenroste verbunden sind; daher bei herausgezogenem Bettboden nur als Doppelbett verwenden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+      "observed_at": "2026-11-28T17:43:05.378586+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"903.493.26\",\"quantity\":1,\"role\":\"HEMNES daybed structure, slats and three drawers\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+      "observed_at": "2026-11-28T17:43:05.378586+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The 160×200 cm sleeping surface is not the extended outer footprint; 70 cm internal drawer depth is not stroke."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-tagesbettgestell-3-schubladen-weiss__AA-1913852-7-2.pdf",
+      "observed_at": "2026-11-28T21:59:56.250566+00:00",
+      "locator": "AA-1913852-7; findings on PDF pages 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: Three drawers and connected extending sleeping platform. Page 34 warns against one-sided pulling; page 35 shows sofa/single/extended-double configurations. The two mattresses are stacked in single/sofa mode and placed side by side in double mode; the connected bases do not become two independent beds. No dimensioned outer extended footprint or drawer stroke established. Prior visual inspection covered pages [1, 2, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] of 36. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
     }
   ],
   "fulfilment": {

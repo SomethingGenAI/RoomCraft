@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:43:06.862137Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Für dieses Bettgestell mit Aufbewahrung eine Matratze mit einem Höchstgewicht von 60 kg verwenden. Ist die Matratze zu schwer, kann der Federholzrahmen plötzlich herunterfallen und Verletzungen verursachen. Die Abriebfestigkeit dieses Bezugs wurde in 50.000 Zyklen getestet. 15.000 Zyklen und mehr sind angemessen für Möbelstücke, die der täglichen Benutzung in Haushalten standhalten sollen. Werte über 30.000 bedeuten gute Abriebfestigkeit. Der Bezug hat einen Lichtechtheitswert (Widerstandskraft gegen Ausbleichen) von 5-6 auf einer Skala von 1 bis 8. Im Branchenstandard gelten Werte ab 4 und höher als angemessen für den Hausgebrauch.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"804.589.76\",\"quantity\":1,\"role\":\"IDANÄS lift-storage frame including platform/beam\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__AA-2281050-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:51.096658+00:00",
+      "locator": "AA-2281050-4; findings on PDF pages 15, 30, 31, 32, 33, 34, 35, 36, 37, 38; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: The mattress platform lifts from the foot end. Page 36 requires the mattress before operation and lists 180 cm / 60 kg for the selected size; the product page separately confirms maximum mattress mass 60 kg. Pages 37–38 show operating/pinch and body-under-platform warnings. Page 15 internal 20 cm assembly positions are not room clearance. Lift angle, swept envelope and maximum operating height remain unknown. Prior visual inspection covered pages [1, 2, 15, 16, 17, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40] of 40. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
     }
   ],
   "fulfilment": {

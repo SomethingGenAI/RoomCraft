@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:43:11.594466Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"905.196.58\",\"quantity\":1,\"role\":\"RAMNEFJÄLL frame with beam\"},{\"article_number\":\"706.308.83\",\"quantity\":1,\"role\":\"Idekulla cover\"},{\"article_number\":\"301.602.09\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The source label freie Höhe unter d. Bett = 22 cm is the vertical underbed gap, not approach or operating clearance."
     }
   ],
   "fulfilment": {

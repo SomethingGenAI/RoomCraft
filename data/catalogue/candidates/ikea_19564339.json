@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:43:18.355415Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "locator": "#SEC_measurements-packaging and included products; role labels corrected against original page",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"005.846.72\",\"quantity\":1,\"role\":\"Tibbleby cover\"},{\"article_number\":\"005.876.37\",\"quantity\":1,\"role\":\"TÄRNKULLEN upholstered frame with beam\"},{\"article_number\":\"501.602.08\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The source label freie Höhe unter d. Bett = 19 cm is the vertical underbed gap, not approach or operating clearance."
     }
   ],
   "fulfilment": {

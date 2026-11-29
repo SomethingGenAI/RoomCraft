@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -69,6 +69,24 @@
       "observed_at": "2026-11-28T17:43:08.518687Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "\"SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Matratze und Bettzeug separat erhältlich. Mit dem LURÖY Federholzrahmen ergänzen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"602.494.70\",\"quantity\":1,\"role\":\"MALM frame\"},{\"article_number\":\"901.245.34\",\"quantity\":1,\"role\":\"SKORVA centre beam\"},{\"article_number\":\"402.495.41\",\"quantity\":1,\"role\":\"MALM two-box set\"},{\"article_number\":\"501.602.08\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards; a two-box set is one article unit. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The 59 cm internal drawer depth is not extraction travel or the operating outside envelope."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-732469-8-2.pdf",
+      "observed_at": "2026-11-28T21:59:38.630965+00:00",
+      "locator": "AA-732469-8; findings on PDF pages 3, 4, 10, 11; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: Two separate boxes, each with four wheels, roll out of the bed side. This is not a fixed telescopic stroke. The intended retrieval side and bounded operating position remain unselected; no numeric clearance adopted. Prior visual inspection covered pages [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] of 12. Entire document via contact sheet This integration reuses that review; no new visual inspection or full-document approval."
     }
   ],
   "fulfilment": {

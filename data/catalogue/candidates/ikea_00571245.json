@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
   "installation": null,
   "use_evidence": [
@@ -75,6 +75,12 @@
       "observed_at": "2026-11-28T17:43:14.975232Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"005.712.45\",\"quantity\":1,\"role\":\"frame, beam and slats sold as one article\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
     }
   ],
   "fulfilment": {

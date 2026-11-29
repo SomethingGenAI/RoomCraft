@@ -60,15 +60,33 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": false,
   "required_component_ids": [],
-  "installation": null,
+  "installation": "wall_anchored",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
       "observed_at": "2026-11-28T17:43:00.664144Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "\"SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden (separat erhältlich). Das Kopfteil muss mit dem beigepackten Beschlag an der Wand befestigt werden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+      "observed_at": "2026-11-28T17:43:00.664144+00:00",
+      "locator": "#SEC_measurements-packaging and included products; role labels corrected against original page",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"202.287.09\",\"quantity\":1,\"role\":\"BRIMNES storage headboard\"},{\"article_number\":\"502.287.17\",\"quantity\":1,\"role\":\"BRIMNES frame with four drawers\"},{\"article_number\":\"901.245.34\",\"quantity\":1,\"role\":\"SKORVA centre beam\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-bettgestell-mit-schubladen-weiss__AA-473492-22-2.pdf",
+      "observed_at": "2026-11-28T21:59:48.058275+00:00",
+      "locator": "AA-473492-22; findings on PDF pages 25, 26, 29, 30, 31, 34, 35, 36; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: Four guided drawers on the two long sides; the final page warns against standing on a pulled-out drawer. Drawer stroke and user retrieval space remain unquantified. Prior visual inspection covered pages [1, 2, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] of 36. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kopfteil-mit-ablage-weiss__AA-472733-16-2.pdf",
+      "observed_at": "2026-11-28T21:59:48.946334+00:00",
+      "locator": "AA-472733-16; findings on PDF pages 2, 19, 20, 21, 22; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: The included storage headboard must be permanently anchored: tip-over warning on page 2 and wall fixing on pages 19–20; side shelves shown. Room wall suitability, fixing fasteners, numeric wall gap, overhead and shelf retrieval space remain unverified. Prior visual inspection covered pages [1, 2, 17, 18, 19, 20, 21, 22, 23, 24] of 24. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
     }
   ],
   "fulfilment": {
