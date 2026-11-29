@@ -24,6 +24,8 @@ unapproved status. The remaining 86 candidates are not released by this beta inp
 reviewed selections for the current independent-A goal on 29 November; expansion and storage
 coverage remain later work. Storage/drawer assumptions remain
 [separate proposals](extended-use-policy-review.md); missing mounting/movement facts are not zero.
+The [furniture support guide](../../docs/furniture-support.md) maps further room categories
+to existing geometry or missing rules; those ideas do not add eligible products.
 
 ## Earlier research and acquisition history
 

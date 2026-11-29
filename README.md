@@ -34,6 +34,7 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 
 | Reference | Purpose |
 | --- | --- |
+| [Furniture support](docs/furniture-support.md) | Current categories, requirements for shelves/lamps/other room items, and deferred A handoff |
 | [Proposal](docs/proposal.md) | Approved scope, architecture, K1–K6 and tutor feedback |
 | **[Course requirements](docs/course-requirements.md)** | Grading checklist, report limits and evidence to collect |
 | [Decisions](docs/decisions.md) | Accepted changes and choices to settle during implementation |

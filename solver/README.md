@@ -7,6 +7,17 @@ Catalogue persistence and local refresh are implemented and tested. Production p
 review, the real substitution adapter and application integration remain outstanding.
 This work is based on the unmerged shared-schema PR #2, not a replacement for it.
 
+## Supported furniture and category limits
+
+See the [furniture support guide](../docs/furniture-support.md) for current catalogue coverage,
+floor-standing category candidates and the missing rules handed off to A. It includes
+shelving/Regale, storage, bedside tables, seating, lamps, mirrors, rugs and other room items.
+The existing rectangular floor model can represent many fixed configurations with complete
+reviewed data; it does not establish category-specific ergonomics, electrical access,
+elevated/support-surface placement or transforming/stacked furniture behavior. Only beds,
+desks and chairs have reviewed real beta selections today. Missing rules are documented
+as deferred work, with no additional solver behavior or product approval in this update.
+
 ## Library interface
 
 Call `roomcraft_solver.placement.solve_layout(room, selection, context, limits)` for one

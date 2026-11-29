@@ -135,6 +135,11 @@ implemented and tested. These remain declared planning assumptions, not physical
 
 ### Independent-A handover
 
+The [furniture support guide](furniture-support.md) now records further categories, including
+Regale, bedside tables, seating and lighting. Nam requested documentation and A handoff only:
+elevated/support-surface placement, rugs, electrical access and transforming/stacked furniture
+rules remain deferred. This does not expand the completed 20-selection independent-A goal.
+
 - **Nam/Ishani:** review the shared schema and backend integration examples in
   [the engine contract](../solver/README.md). B still supplies the production agent, API and UI;
   the separate demo is an engineering test application. New selection/substitution flows must
