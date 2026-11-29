@@ -30,7 +30,7 @@ from roomcraft_api.catalogue_store import (
     CatalogueStoreError,
     ConcurrentCatalogueUpdate,
 )
-from roomcraft_schema.catalogue import CatalogueFile
+from roomcraft_schema.catalogue import CatalogueFile, ClearanceHeuristic
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -303,6 +303,7 @@ def _remove_later_catalogue_fields(payload: dict[str, object]) -> None:
     # Reconstruct the historical JSON, which did not contain these new optional fields.
     for rule in payload["policy"]["heuristics"].values():
         rule.pop("minimum_cm")
+        rule.pop("allowance_cm")
     for product in payload["products"]:
         product.pop("fulfilment")
         product.pop("wall_anchoring")
@@ -313,8 +314,9 @@ def _remove_later_catalogue_fields(payload: dict[str, object]) -> None:
             tariff["rule"].pop(key)
 
 
+@pytest.mark.parametrize("method", ["depth_ratio", "fixed_allowance"])
 def test_directional_use_assumptions_roundtrip_with_policy_identity(
-    database: Database, catalogue: CatalogueFile
+    database: Database, catalogue: CatalogueFile, method: str
 ) -> None:
     from catalogue_fixtures import NOW, approve_record
 
@@ -324,6 +326,15 @@ def test_directional_use_assumptions_roundtrip_with_policy_identity(
     product.clearance.other_sides_cm.pop("back")
     product.clearance.side_heuristic_ids = {"back": "depth"}
     catalogue.policy.heuristics["depth"].minimum_cm = 70
+    if method == "fixed_allowance":
+        catalogue.policy.heuristics["depth"] = ClearanceHeuristic(
+            id="depth",
+            method="fixed_allowance",
+            categories=[product.category],
+            allowance_cm=70,
+            rationale="Authored fixed-side use allowance for persistence testing only.",
+            validation_evidence=["https://example.test/authored-fixed-use"],
+        )
     approve_record(product)
     approve_record(catalogue.policy)
     with database.connect() as connection:
@@ -331,6 +342,9 @@ def test_directional_use_assumptions_roundtrip_with_policy_identity(
         snapshot = store.import_catalogue(catalogue, expected_current=None)
         loaded = store.load(snapshot)
         assert loaded == catalogue
+        assert loaded.policy.heuristics["depth"].method == method
+        if method == "fixed_allowance":
+            assert loaded.policy.heuristics["depth"].allowance_cm == 70
         result = validate_catalogue(loaded, postal_code="80331", as_of=NOW).assessments[0]
         assert result.eligible and result.snapshot.back_clearance_cm == 70
         assert result.clearance.assumed and result.clearance.side_heuristic_ids == {"back": "depth"}

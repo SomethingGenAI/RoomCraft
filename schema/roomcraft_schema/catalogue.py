@@ -96,7 +96,12 @@ class FulfilmentEvidence(StrictModel):
 
 
 class ClearanceEvidence(StrictModel):
-    method: Literal["measured", "no_motion", "door_leaf", "equal_leaves", "depth_ratio"]
+    method: Literal[
+        "measured", "no_motion", "door_leaf", "equal_leaves", "depth_ratio", "fixed_allowance"
+    ] = Field(
+        description="fixed_allowance asserts a source-reviewed mechanically fixed front plus "
+        "assumed human-use space; it does not bound unknown mechanism movement.",
+    )
     extent: SourceLength | None = None
     leaf_count: Annotated[StrictInt, Field(ge=1)] | None = None
     equal_leaves_confirmed: StrictBool = False
@@ -104,9 +109,18 @@ class ClearanceEvidence(StrictModel):
     other_sides_cm: dict[Literal["left", "back", "right"], Cm] = Field(default_factory=dict)
     side_heuristic_ids: dict[Literal["left", "back", "right"], Id] = Field(
         default_factory=dict,
-        description="Policy depth-derived use allowance for a side without a direct measurement.",
+        description="Policy use allowance for a side without a direct measurement. A fixed "
+        "allowance requires source-reviewed no-motion construction on that side.",
     )
     evidence: Evidence
+
+    @model_validator(mode="after")
+    def _fixed_front(self) -> ClearanceEvidence:
+        if self.method == "fixed_allowance" and (
+            self.extent is not None or self.leaf_count is not None or self.equal_leaves_confirmed
+        ):
+            raise ValueError("fixed human-use allowance cannot replace a mechanical derivation")
+        return self
 
 
 class WallAnchoringEvidence(StrictModel):
@@ -121,12 +135,17 @@ class WallAnchoringEvidence(StrictModel):
 
 class ClearanceHeuristic(StrictModel):
     id: Id
-    method: Literal["equal_leaves", "depth_ratio"]
+    method: Literal["equal_leaves", "depth_ratio", "fixed_allowance"]
     categories: list[Id] = Field(min_length=1)
     numerator: Annotated[StrictInt, Field(ge=1)] | None = None
     denominator: Annotated[StrictInt, Field(ge=1)] | None = None
     minimum_cm: Cm = Field(
         default=0, description="Explicit policy minimum for a depth-derived use allowance."
+    )
+    allowance_cm: Cm | None = Field(
+        default=None,
+        description="Explicit assumed human-use space on a source-reviewed mechanically fixed "
+        "side. Only fixed_allowance uses this field; unknown movement remains unknown.",
     )
     rationale: str = Field(min_length=1)
     validation_evidence: list[HttpUrl] = Field(min_length=1)
@@ -134,6 +153,13 @@ class ClearanceHeuristic(StrictModel):
     @model_validator(mode="after")
     def _ratio(self) -> ClearanceHeuristic:
         has_ratio = self.numerator is not None and self.denominator is not None
+        if self.method == "fixed_allowance":
+            if self.allowance_cm is None:
+                raise ValueError("fixed allowance requires explicit whole centimetres")
+            if self.numerator is not None or self.denominator is not None or self.minimum_cm != 0:
+                raise ValueError("fixed allowance does not take a ratio or depth minimum")
+        elif self.allowance_cm is not None:
+            raise ValueError("only fixed allowance takes allowance_cm")
         if self.method == "depth_ratio" and not has_ratio:
             raise ValueError("depth heuristic requires an explicit ratio")
         if self.method == "equal_leaves" and (

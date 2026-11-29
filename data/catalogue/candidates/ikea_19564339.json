@@ -57,14 +57,37 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "locator": "AA-2436028-4, cumulative full assembly review 1-20; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b"
+    },
+    "other_sides_cm": {
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
+    }
+  },
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+    "observed_at": "2026-11-28T21:59:40.689122+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
   "complete_for_use": true,
   "required_component_ids": [
     "ikea_20480843"
   ],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
@@ -89,6 +112,18 @@
       "observed_at": "2026-11-28T17:43:18.355415+00:00",
       "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
       "excerpt": "Source-review interpretation, not a verbatim quotation: The source label freie Höhe unter d. Bett = 19 cm is the vertical underbed gap, not approach or operating clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "locator": "AA-2436028-4, cumulative full assembly review 1-20; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
     }
   ],
   "fulfilment": {

@@ -6,6 +6,10 @@ The [beta policy review](beta-policy-review.md) now collects the proposed freshn
 sourced attribute vocabulary and fixed-chair use assumption in one typed
 [draft policy](draft-beta-policy.json). It remains unapproved; its dated 106-candidate audit
 released zero snapshots. Policy acceptance and individual product review are separate.
+The separate [extended use proposal](extended-use-policy-review.md) adds typed fixed
+allowances and a concrete both-long-side80cm profile for the six complete fixed beds.
+Their source-backed mechanical facts and assumed use space remain distinct. All six
+still fail eligibility; neither the v1 nor v2 policy is approved.
 The [minimal-selection fulfilment review](minimal-selection-fulfilment-2026-11-28.md)
 now supplies timestamp-preserving home-delivery observations for postcode 80331 in TORALD,
 HAUGA and NEIDEN plus the separate LURÖY/ÅGOTNES components. Their goods subtotal is
@@ -84,6 +88,9 @@ SLATTUM, TÄRNKULLEN, RAMNEFJÄLL, FÅGELFJÄLLET and GULLABERG. Alongside NEIDE
 now include complete frame/base/mattress cost and conservative height evidence. The five new
 component observations do not increase the 106 standalone-product count. All six still lack
 required policy/commerce/use approvals or facts and remain ineligible.
+The later [fixed-bed use integration](fixed-bed-use-integration-2026-11-29.json) completes
+the five new frames' construction review and supplies a proposed access profile for all six.
+It preserves the earlier recipe/source manifests and their exact dimensions and costs.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
 All still need product/policy review, accepted tags, applicable destination availability and

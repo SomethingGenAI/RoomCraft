@@ -1,0 +1,975 @@
+{
+  "kind": "unapproved_fixed_bed_use_integration",
+  "prepared_at": "2026-11-29T06:55:24.208637+00:00",
+  "operator": "Nam Tran; Codex, exact model ID unknown",
+  "human_review": "pending",
+  "product_approvals_created": 0,
+  "policy_approval": null,
+  "based_on_commit": "0f08c683ed623e8ce66484366749725f158db104",
+  "prior_review": {
+    "path": "data/catalogue/bed-use-review-2026-11-28.json",
+    "sha256": "sha256:e163b909bd0dbb8cb8ccc7d38da50f66abdb82ccbd9764a74d72f1633572dcac"
+  },
+  "policy": {
+    "path": "data/catalogue/draft-extended-use-policy.json",
+    "sha256": "sha256:a7fb227054cc3d00c83a2178ba4dbeff984fa4520787051ab2347b6d1c603688",
+    "id": "beta_catalogue_policy_proposal_v2"
+  },
+  "new_source_requests": 0,
+  "source_documents": [
+    {
+      "revision": "AA-2141869-4",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/5da57543885500899d7c57a1f54125294a12f139ad6c340ee837bba5ba8ce693.pdf",
+      "sha256": "sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14",
+      "bytes": 2182686,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/5da57543885500899d7c57a1f54125294a12f139ad6c340ee837bba5ba8ce693.receipt.json",
+      "receipt_sha256": "sha256:45e6cc5ff3301a45167c44cb312605345b91524b89f93961a6ba394ff9cefbb7",
+      "prior_visual_pages": [
+        1,
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "new_visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "page_count": 16,
+      "new_contact_sheets": [
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2141869-4/missing-contact-1.jpg",
+          "sha256": "sha256:a3028ca90d35531534157a30318bdd1d19fcae7b8949af7ff641586c85175318"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2141869-4/missing-contact-2.jpg",
+          "sha256": "sha256:86be1b86a1cfd047ea8aa3bf5dbb58ffa84f54700b7b787052f0179f2b802ef8"
+        }
+      ],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    },
+    {
+      "revision": "AA-2436028-4",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/add489cece00f6e08b07095e408b9700db03e5da82f5f6c50b5ba5e8553744ea.pdf",
+      "sha256": "sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b",
+      "bytes": 2846834,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/add489cece00f6e08b07095e408b9700db03e5da82f5f6c50b5ba5e8553744ea.receipt.json",
+      "receipt_sha256": "sha256:571d92b91c4a2ca5ee656b4b4b836edd43f93c4a7db97edb8afb769f2b257a40",
+      "prior_visual_pages": [
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "new_visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "page_count": 20,
+      "new_contact_sheets": [
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2436028-4/missing-contact-1.jpg",
+          "sha256": "sha256:2e73aefc9a563e1ef9e80aba6d2d40d83ea2056533492041d9659a2fc3bd67f2"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2436028-4/missing-contact-2.jpg",
+          "sha256": "sha256:0394132fc6d8ef1dbbe09b3d9d4b37a9c3dd26c685129a6d7142d383f2223595"
+        }
+      ],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    },
+    {
+      "revision": "AA-2474818-1",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bezug-bettgestell-tibbleby-beige-grau__AA-2474818-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:41.517751+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/9a77298f0d38a9ff0cc85f8ca4ef22795336833ce7308a355bc0169a684a088f.pdf",
+      "sha256": "sha256:d7432606c228d5594c29a8555c4103eee09123da6759f6d3474200d181eabf8c",
+      "bytes": 1023252,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/9a77298f0d38a9ff0cc85f8ca4ef22795336833ce7308a355bc0169a684a088f.receipt.json",
+      "receipt_sha256": "sha256:d992e8d0a6d27255574e0dd2ec307d0fd0534c788ec76d791435e26436a998eb",
+      "prior_visual_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "new_visual_pages": [],
+      "page_count": 8,
+      "new_contact_sheets": [],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    },
+    {
+      "revision": "AA-2351199-3",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:42.230378+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/852cbc1c7aa31c9f76ab7b1b0f401e99f3889b42ff446acdd2e8b7210c3c3f23.pdf",
+      "sha256": "sha256:41fad2c0726a59e4309cf48d6ade9303257362e1e44bfbcf8d04d114cdbb1f1b",
+      "bytes": 3321615,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/852cbc1c7aa31c9f76ab7b1b0f401e99f3889b42ff446acdd2e8b7210c3c3f23.receipt.json",
+      "receipt_sha256": "sha256:0587d7e97c9bd741a93f7defe182a11a3df0443c0037e6f890dff0ba43372dab",
+      "prior_visual_pages": [
+        1,
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "new_visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "page_count": 16,
+      "new_contact_sheets": [
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2351199-3/missing-contact-1.jpg",
+          "sha256": "sha256:d561e0c54eeaf78d9e89ab9a3665c9be57ca97d6093ff87b22af79d0b66f3486"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2351199-3/missing-contact-2.jpg",
+          "sha256": "sha256:82317a14c466bd24b461e2b173f1568b3873350af85bbcd0ba6731b364d6aa78"
+        }
+      ],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    },
+    {
+      "revision": "AA-2661968-6",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2661968-6-2.pdf",
+      "observed_at": "2026-11-28T21:59:43.307643+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/a64385777fb8b9000dc2a3b814b50a93b9f134aea13dd92a4892f782bc8dab3c.pdf",
+      "sha256": "sha256:646d3ce76b6abb8c3e92c0ab9c7fb5942fbfb1238ca46364b9530c9953294885",
+      "bytes": 6610880,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/a64385777fb8b9000dc2a3b814b50a93b9f134aea13dd92a4892f782bc8dab3c.receipt.json",
+      "receipt_sha256": "sha256:ac99a30e4f303273472d275b05064f9710e0523bd8aefa8260944518eb7f1040",
+      "prior_visual_pages": [
+        1,
+        2,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "new_visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "page_count": 32,
+      "new_contact_sheets": [
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2661968-6/missing-contact-1.jpg",
+          "sha256": "sha256:59a4b7c124f2b177c8b6ee0a73ac16372b58230448d802455e63f7a3dc5126eb"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2661968-6/missing-contact-2.jpg",
+          "sha256": "sha256:42abccc6bf6d62bb5c0130d1c41d78203be31aefbb127d0b587b0fe034e5af75"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2661968-6/missing-contact-3.jpg",
+          "sha256": "sha256:5bbecebdc0e4596871e857e6817558afd6e52277f9671d3534594e04196ef055"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2661968-6/missing-contact-4.jpg",
+          "sha256": "sha256:d7527b01a25d72113312d6fc9729db7ebd507c029d48924771e309a6ad4224de"
+        }
+      ],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    },
+    {
+      "revision": "AA-2551000-2",
+      "url": "https://www.ikea.com/de/de/manuals/malm-bettgestell-hoch-weiss__AA-2551000-2-2.pdf",
+      "observed_at": "2026-11-28T21:59:39.316185+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/d738c7419fb8ae3e0ec9c6436b5877a76ad10dc932b3a10eb19d5dbf72fc98e2.pdf",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/d738c7419fb8ae3e0ec9c6436b5877a76ad10dc932b3a10eb19d5dbf72fc98e2.receipt.json",
+      "receipt_sha256": "sha256:89a78c32e4a49cb2e586f7c9f0ed500c17c3bbd9517a5f9b1da09dd874e6ac64",
+      "prior_visual_pages": [],
+      "new_visual_pages": [
+        1
+      ],
+      "page_count": 1,
+      "new_contact_sheets": [
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2551000-2/missing-contact-1.jpg",
+          "sha256": "sha256:f3fb137b310571b538b1ca734062b5370fcd4e135ecc99cbb4fd377fd3a2f20d"
+        }
+      ],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    },
+    {
+      "revision": "AA-2610597-3",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:52.118252+00:00",
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/220d878bd29fc06797dfe17a8fb80fa6185938b6a9ef09ea2fc60ad70a923089.pdf",
+      "sha256": "sha256:a04be192fbb79ad858e73ab1c897861f5ae4939a43b8250e99af708c0843edc9",
+      "bytes": 2572255,
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/220d878bd29fc06797dfe17a8fb80fa6185938b6a9ef09ea2fc60ad70a923089.receipt.json",
+      "receipt_sha256": "sha256:5b76b2bcec602a9136662aad50204ae70b6aa4600bb0abaa095bd7ac85827694",
+      "prior_visual_pages": [
+        1,
+        2,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "new_visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "page_count": 32,
+      "new_contact_sheets": [
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2610597-3/missing-contact-1.jpg",
+          "sha256": "sha256:8714b868eac082527829a7171adcaf81299990e18b1de63fa7ca04a4264ebb3f"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2610597-3/missing-contact-2.jpg",
+          "sha256": "sha256:5939c0e692823b670ecb7f194effb731ef8338275d1492c29dd046b44912bac3"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2610597-3/missing-contact-3.jpg",
+          "sha256": "sha256:f266d0ef4000dbcd7fcbfdca68f9b2a192006adf922f5531ded951e04051ee58"
+        },
+        {
+          "path": ".roomcraft-cache/fixed-bed-use-2026-11-29/AA-2610597-3/missing-contact-4.jpg",
+          "sha256": "sha256:36db1a35dc18f98a66b3773c0be66d139fef829ddf76bd156ad1bc44c292121a"
+        }
+      ],
+      "scope": "Construction diagrams; care leaflet English/German only. No scaled-pixel measurements."
+    }
+  ],
+  "products": [
+    {
+      "product_id": "ikea_00571245",
+      "path": "data/catalogue/candidates/ikea_00571245.json",
+      "original_sha256": "sha256:9ab84f9b5677c295c89e656f834b650b92f635a6398b680c29c881dd684525e3",
+      "applied_sha256": "sha256:fc0894ded8e354f961ac0f545a590533761a4ab6ea63f1cc815d9b96b475936f",
+      "original_cache": ".roomcraft-cache/fixed-bed-use-2026-11-29/original-00571245.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance",
+        "installation",
+        "use_evidence"
+      ],
+      "mechanism_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+        "observed_at": "2026-11-28T21:59:37.195089+00:00",
+        "locator": "AA-2141869-4, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+        "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14"
+      },
+      "configuration_kind": "unapproved_roomcraft_both_long_sides",
+      "policy_id": "beta_catalogue_policy_proposal_v2",
+      "derived_clearance": {
+        "front_cm": 0,
+        "other_sides_cm": {
+          "back": 0,
+          "left": 80,
+          "right": 80
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "method": "no_motion",
+        "assumed": true,
+        "heuristic_id": null,
+        "policy_id": "beta_catalogue_policy_proposal_v2",
+        "source_url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf"
+      },
+      "eligible": false,
+      "snapshot": null,
+      "issues": [
+        {
+          "field": "policy",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "product",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "delivery_rule_id",
+          "code": "MISSING",
+          "detail": "Required catalogue evidence is missing."
+        },
+        {
+          "field": "style_tags",
+          "code": "UNSUPPORTED",
+          "detail": "Style tags must use the agreed vocabulary."
+        },
+        {
+          "field": "availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "delivery",
+          "code": "MISSING",
+          "detail": "A supported, sourced delivery rule is required."
+        },
+        {
+          "field": "assembly.ikea_20480843.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        }
+      ]
+    },
+    {
+      "product_id": "ikea_19564339",
+      "path": "data/catalogue/candidates/ikea_19564339.json",
+      "original_sha256": "sha256:2dba3e606d5710d9904f455a1813c05e6db3b99abaa7c3009d0217a64fb11d71",
+      "applied_sha256": "sha256:b7ded57ba152f11dc55fc866182c3e4861482cfeeda28f2732d6e7a55ecf4440",
+      "original_cache": ".roomcraft-cache/fixed-bed-use-2026-11-29/original-19564339.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance",
+        "installation",
+        "use_evidence"
+      ],
+      "mechanism_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+        "observed_at": "2026-11-28T21:59:40.689122+00:00",
+        "locator": "AA-2436028-4, cumulative full assembly review 1-20; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+        "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b"
+      },
+      "configuration_kind": "unapproved_roomcraft_both_long_sides",
+      "policy_id": "beta_catalogue_policy_proposal_v2",
+      "derived_clearance": {
+        "front_cm": 0,
+        "other_sides_cm": {
+          "back": 0,
+          "left": 80,
+          "right": 80
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "method": "no_motion",
+        "assumed": true,
+        "heuristic_id": null,
+        "policy_id": "beta_catalogue_policy_proposal_v2",
+        "source_url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf"
+      },
+      "eligible": false,
+      "snapshot": null,
+      "issues": [
+        {
+          "field": "policy",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "product",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "delivery_rule_id",
+          "code": "MISSING",
+          "detail": "Required catalogue evidence is missing."
+        },
+        {
+          "field": "style_tags",
+          "code": "UNSUPPORTED",
+          "detail": "Style tags must use the agreed vocabulary."
+        },
+        {
+          "field": "availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "delivery",
+          "code": "MISSING",
+          "detail": "A supported, sourced delivery rule is required."
+        },
+        {
+          "field": "assembly.ikea_20480843.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        }
+      ]
+    },
+    {
+      "product_id": "ikea_19627247",
+      "path": "data/catalogue/candidates/ikea_19627247.json",
+      "original_sha256": "sha256:6f4881d262f81a785407f2b7ba904657838e39f07dc609e5a59c26979651c413",
+      "applied_sha256": "sha256:4a63761c9ba45265b83067b26f9149fb0a33f9bc8a8c510c057773e19794b45e",
+      "original_cache": ".roomcraft-cache/fixed-bed-use-2026-11-29/original-19627247.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance",
+        "installation",
+        "use_evidence"
+      ],
+      "mechanism_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+        "observed_at": "2026-11-28T21:59:42.230378+00:00",
+        "locator": "AA-2351199-3, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+        "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:41fad2c0726a59e4309cf48d6ade9303257362e1e44bfbcf8d04d114cdbb1f1b"
+      },
+      "configuration_kind": "unapproved_roomcraft_both_long_sides",
+      "policy_id": "beta_catalogue_policy_proposal_v2",
+      "derived_clearance": {
+        "front_cm": 0,
+        "other_sides_cm": {
+          "back": 0,
+          "left": 80,
+          "right": 80
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "method": "no_motion",
+        "assumed": true,
+        "heuristic_id": null,
+        "policy_id": "beta_catalogue_policy_proposal_v2",
+        "source_url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf"
+      },
+      "eligible": false,
+      "snapshot": null,
+      "issues": [
+        {
+          "field": "policy",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "product",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "delivery_rule_id",
+          "code": "MISSING",
+          "detail": "Required catalogue evidence is missing."
+        },
+        {
+          "field": "style_tags",
+          "code": "UNSUPPORTED",
+          "detail": "Style tags must use the agreed vocabulary."
+        },
+        {
+          "field": "availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "delivery",
+          "code": "MISSING",
+          "detail": "A supported, sourced delivery rule is required."
+        },
+        {
+          "field": "assembly.ikea_10480848.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_10480848.availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "assembly.ikea_10480848.availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "assembly.ikea_10480848.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        }
+      ]
+    },
+    {
+      "product_id": "ikea_20607154",
+      "path": "data/catalogue/candidates/ikea_20607154.json",
+      "original_sha256": "sha256:6394b10fd0b6ea5d9020c978c6fcab8ea8df2931334cf72972bd5eccbfff53cb",
+      "applied_sha256": "sha256:888de607a62bcec3ddd0f5796034872984cb4933d42cd1d1d27ccaf9e1fd3482",
+      "original_cache": ".roomcraft-cache/fixed-bed-use-2026-11-29/original-20607154.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance",
+        "installation",
+        "use_evidence"
+      ],
+      "mechanism_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2661968-6-2.pdf",
+        "observed_at": "2026-11-28T21:59:43.307643+00:00",
+        "locator": "AA-2661968-6, cumulative full assembly review 1-32; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+        "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:646d3ce76b6abb8c3e92c0ab9c7fb5942fbfb1238ca46364b9530c9953294885"
+      },
+      "configuration_kind": "unapproved_roomcraft_both_long_sides",
+      "policy_id": "beta_catalogue_policy_proposal_v2",
+      "derived_clearance": {
+        "front_cm": 0,
+        "other_sides_cm": {
+          "back": 0,
+          "left": 80,
+          "right": 80
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "method": "no_motion",
+        "assumed": true,
+        "heuristic_id": null,
+        "policy_id": "beta_catalogue_policy_proposal_v2",
+        "source_url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2661968-6-2.pdf"
+      },
+      "eligible": false,
+      "snapshot": null,
+      "issues": [
+        {
+          "field": "policy",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "product",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "delivery_rule_id",
+          "code": "MISSING",
+          "detail": "Required catalogue evidence is missing."
+        },
+        {
+          "field": "style_tags",
+          "code": "UNSUPPORTED",
+          "detail": "Style tags must use the agreed vocabulary."
+        },
+        {
+          "field": "availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "delivery",
+          "code": "MISSING",
+          "detail": "A supported, sourced delivery rule is required."
+        },
+        {
+          "field": "assembly.ikea_50160208.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_50160208.availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "assembly.ikea_50160208.availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "assembly.ikea_50160208.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "assembly.ikea_20480843.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "assembly.ikea_20480843.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        }
+      ]
+    },
+    {
+      "product_id": "ikea_40395245",
+      "path": "data/catalogue/candidates/ikea_40395245.json",
+      "original_sha256": "sha256:bffee1e1d66a49f945fa5f75a802fbc58a2d0d48ba3545f6d9368c4b0636cda4",
+      "applied_sha256": "sha256:5cde48edd9f2219f8030cf157ec15156ac9c726d78945874835df49d29d9c0b2",
+      "original_cache": ".roomcraft-cache/fixed-bed-use-2026-11-29/original-40395245.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance",
+        "use_evidence"
+      ],
+      "mechanism_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+        "observed_at": "2026-11-28T21:19:58.163443+00:00",
+        "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+        "excerpt": "For the centred NEIDEN/LURÖY/ÅGOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12–13). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+      },
+      "configuration_kind": "unapproved_roomcraft_both_long_sides",
+      "policy_id": "beta_catalogue_policy_proposal_v2",
+      "derived_clearance": {
+        "front_cm": 0,
+        "other_sides_cm": {
+          "back": 0,
+          "left": 80,
+          "right": 80
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "method": "no_motion",
+        "assumed": true,
+        "heuristic_id": null,
+        "policy_id": "beta_catalogue_policy_proposal_v2",
+        "source_url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf"
+      },
+      "eligible": false,
+      "snapshot": null,
+      "issues": [
+        {
+          "field": "policy",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "product",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "delivery_rule_id",
+          "code": "MISSING",
+          "detail": "Required catalogue evidence is missing."
+        },
+        {
+          "field": "style_tags",
+          "code": "UNSUPPORTED",
+          "detail": "Style tags must use the agreed vocabulary."
+        },
+        {
+          "field": "availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "delivery",
+          "code": "MISSING",
+          "detail": "A supported, sourced delivery rule is required."
+        },
+        {
+          "field": "assembly.ikea_90160211.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_90160211.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "assembly.ikea_00480858.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_00480858.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        }
+      ]
+    },
+    {
+      "product_id": "ikea_80608122",
+      "path": "data/catalogue/candidates/ikea_80608122.json",
+      "original_sha256": "sha256:c49213559fcd708838a0ee7f99e4fcab3be26c7a47fb9dfad3017d91bf777beb",
+      "applied_sha256": "sha256:cd9cf67c35196bf1f113a616c308092717b1a7c3daa69feb5061812df9e12583",
+      "original_cache": ".roomcraft-cache/fixed-bed-use-2026-11-29/original-80608122.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance",
+        "installation",
+        "use_evidence"
+      ],
+      "mechanism_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+        "observed_at": "2026-11-28T21:59:52.118252+00:00",
+        "locator": "AA-2610597-3, cumulative full assembly review 1-32; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+        "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:a04be192fbb79ad858e73ab1c897861f5ae4939a43b8250e99af708c0843edc9"
+      },
+      "configuration_kind": "unapproved_roomcraft_both_long_sides",
+      "policy_id": "beta_catalogue_policy_proposal_v2",
+      "derived_clearance": {
+        "front_cm": 0,
+        "other_sides_cm": {
+          "back": 0,
+          "left": 80,
+          "right": 80
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "method": "no_motion",
+        "assumed": true,
+        "heuristic_id": null,
+        "policy_id": "beta_catalogue_policy_proposal_v2",
+        "source_url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf"
+      },
+      "eligible": false,
+      "snapshot": null,
+      "issues": [
+        {
+          "field": "policy",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "product",
+          "code": "UNREVIEWED",
+          "detail": "No recorded approval for these facts."
+        },
+        {
+          "field": "delivery_rule_id",
+          "code": "MISSING",
+          "detail": "Required catalogue evidence is missing."
+        },
+        {
+          "field": "style_tags",
+          "code": "UNSUPPORTED",
+          "detail": "Style tags must use the agreed vocabulary."
+        },
+        {
+          "field": "availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "delivery",
+          "code": "MISSING",
+          "detail": "A supported, sourced delivery rule is required."
+        },
+        {
+          "field": "assembly.ikea_90160211.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_90160211.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        },
+        {
+          "field": "assembly.ikea_60481478.delivery_rule_id",
+          "code": "MISSING",
+          "detail": "A component requires its own known delivery service reference."
+        },
+        {
+          "field": "assembly.ikea_60481478.availability",
+          "code": "UNAVAILABLE",
+          "detail": "Availability is unknown or unavailable."
+        },
+        {
+          "field": "assembly.ikea_60481478.availability",
+          "code": "DESTINATION",
+          "detail": "Availability is not confirmed for the destination."
+        },
+        {
+          "field": "assembly.ikea_60481478.availability",
+          "code": "STALE",
+          "detail": "Observation exceeds the configured freshness limit."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Use allowance and both-long-side access are unapproved configuration assumptions, not manufacturer measurements.",
+    "All six exact stored complete recipes remain ineligible; no snapshots, product/policy approvals or delivery facts created.",
+    "No change to original dimensions, assembly recipes, prices, stock dates, packaging, images, tags or existing source records.",
+    "No physical, ergonomic, human-headroom or accessibility validation. Optional storage and transformations are excluded.",
+    "Earlier NEIDEN construction evidence is reused, not newly re-reviewed in this batch."
+  ]
+}

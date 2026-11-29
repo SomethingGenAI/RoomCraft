@@ -68,13 +68,23 @@
       "excerpt": "For the centred NEIDEN/LURÖY/ÅGOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12–13). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
     },
     "other_sides_cm": {
-      "left": 0,
-      "back": 0,
-      "right": 0
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
     }
   },
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+    "observed_at": "2026-11-28T21:19:58.163443+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
   "complete_for_use": true,
   "required_component_ids": [
     "ikea_90160211",
@@ -105,6 +115,12 @@
       "observed_at": "2026-11-28T21:20:17.581836+00:00",
       "locator": "Reviewed recipe scope; expanded specified mattress dimensions",
       "excerpt": "Structurally complete sleeping furniture: one frame, one base and one 10 cm expanded mattress. Excludes bedding/pillows, topper/protector, risers, storage boxes, tools and assembly service. Exact personal comfort, source tolerances and physical usability have not been tested. Delivery remains unknown."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+      "observed_at": "2026-11-28T21:19:58.163443+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
     }
   ],
   "fulfilment": {

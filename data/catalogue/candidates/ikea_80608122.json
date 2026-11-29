@@ -57,15 +57,38 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:52.118252+00:00",
+      "locator": "AA-2610597-3, cumulative full assembly review 1-32; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:a04be192fbb79ad858e73ab1c897861f5ae4939a43b8250e99af708c0843edc9"
+    },
+    "other_sides_cm": {
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
+    }
+  },
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+    "observed_at": "2026-11-28T21:59:52.118252+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
   "complete_for_use": true,
   "required_component_ids": [
     "ikea_90160211",
     "ikea_60481478"
   ],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
@@ -84,6 +107,18 @@
       "observed_at": "2026-11-28T17:43:03.901669+00:00",
       "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
       "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"806.081.22\",\"quantity\":1,\"role\":\"GULLABERG frame with beam\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:52.118252+00:00",
+      "locator": "AA-2610597-3, cumulative full assembly review 1-32; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:a04be192fbb79ad858e73ab1c897861f5ae4939a43b8250e99af708c0843edc9"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:52.118252+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
     }
   ],
   "fulfilment": {

@@ -939,7 +939,7 @@ export interface ClearanceHeuristic {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   id: string;
-  method: "equal_leaves" | "depth_ratio";
+  method: "equal_leaves" | "depth_ratio" | "fixed_allowance";
   /**
    * @minItems 1
    */
@@ -950,6 +950,10 @@ export interface ClearanceHeuristic {
    * Explicit policy minimum for a depth-derived use allowance.
    */
   minimum_cm?: number;
+  /**
+   * Explicit assumed human-use space on a source-reviewed mechanically fixed side. Only fixed_allowance uses this field; unknown movement remains unknown.
+   */
+  allowance_cm?: number | null;
   rationale: string;
   /**
    * @minItems 1
@@ -1002,7 +1006,10 @@ export interface CatalogueProduct {
  * via the `definition` "ClearanceEvidence".
  */
 export interface ClearanceEvidence {
-  method: "measured" | "no_motion" | "door_leaf" | "equal_leaves" | "depth_ratio";
+  /**
+   * fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; it does not bound unknown mechanism movement.
+   */
+  method: "measured" | "no_motion" | "door_leaf" | "equal_leaves" | "depth_ratio" | "fixed_allowance";
   extent?: SourceLength | null;
   leaf_count?: number | null;
   equal_leaves_confirmed?: boolean;
@@ -1014,7 +1021,7 @@ export interface ClearanceEvidence {
     [k: string]: number;
   };
   /**
-   * Policy depth-derived use allowance for a side without a direct measurement.
+   * Policy use allowance for a side without a direct measurement. A fixed allowance requires source-reviewed no-motion construction on that side.
    */
   side_heuristic_ids?: {
     /**

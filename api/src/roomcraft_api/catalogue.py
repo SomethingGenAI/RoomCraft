@@ -67,6 +67,8 @@ def _omit_unspecified_policy_fields(policy: dict[str, object]) -> None:
     for rule in policy.get("heuristics", {}).values():
         if rule.get("minimum_cm") == 0:
             rule.pop("minimum_cm", None)
+        if rule.get("allowance_cm") is None:
+            rule.pop("allowance_cm", None)
 
 
 def _omit_unspecified_additions(product: dict[str, object]) -> None:
@@ -497,11 +499,15 @@ def _derive_clearance(
                 _issue("clearance", "INVALID_VALUE", "A side cannot be measured and assumed.")
             )
         elif (
-            rule is None or rule.method != "depth_ratio" or product.category not in rule.categories
+            rule is None
+            or rule.method not in ("depth_ratio", "fixed_allowance")
+            or product.category not in rule.categories
         ):
             issues.append(
                 _issue("clearance", "UNREVIEWED", "No matching directional use policy exists.")
             )
+        elif rule.method == "fixed_allowance":
+            side_values[side] = rule.allowance_cm
         elif dimensions is not None:
             side_values[side] = _ceil(
                 max(
@@ -514,7 +520,9 @@ def _derive_clearance(
             _issue("clearance", "MISSING", "Other operational clearance sides are unknown.")
         )
     method = data.method
-    assumed = method in ("equal_leaves", "depth_ratio") or bool(data.side_heuristic_ids)
+    assumed = method in ("equal_leaves", "depth_ratio", "fixed_allowance") or bool(
+        data.side_heuristic_ids
+    )
     extent = None
     if method in ("measured", "door_leaf"):
         if data.extent is not None:
@@ -541,6 +549,8 @@ def _derive_clearance(
                     "No matching category heuristic is approved in the policy.",
                 )
             )
+        elif method == "fixed_allowance":
+            extent = Fraction(rule.allowance_cm)
         elif dimensions is not None:
             if method == "equal_leaves" and data.equal_leaves_confirmed and data.leaf_count:
                 extent = centimetres(dimensions.width) / data.leaf_count

@@ -68,6 +68,10 @@ catalogue products require their trusted delivery context; a missing quote canno
 shipping. Order summaries are part of verification identity. Legacy per-item plan hashes remain
 stable when no order fields are used. See [catalogue intake](../data/catalogue/README.md) for
 source preservation, exact normalization, unapproved candidates and current integration limits.
+Catalogue policy also supports `fixed_allowance` with explicit `allowance_cm` for source-reviewed
+mechanically fixed front/sides. It is marked assumed, category/review-bound and cannot replace
+unknown moving geometry. Exact constants feed existing trusted directional snapshot fields;
+absent new fields preserve historical hashes. See the [unapproved use proposal](../data/catalogue/extended-use-policy-review.md).
 
 Floor-standing restraint requirements travel as `ProductSnapshot.wall_anchoring` or
 `OwnedItem.wall_anchoring`. `Room.wall_anchor_permissions` identifies explicit confirmed wall

@@ -126,6 +126,7 @@ def test_absent_new_policy_fields_preserve_historical_review_hash(catalogue: Cat
     raw = catalogue.policy.model_dump(mode="json", exclude={"approval"})
     for rule in raw["heuristics"].values():
         del rule["minimum_cm"]
+        del rule["allowance_cm"]
     assert review_hash(catalogue.policy) == _hash(raw)
     original = catalogue_snapshot_id(catalogue)
     catalogue.policy.heuristics["depth"].minimum_cm = 1

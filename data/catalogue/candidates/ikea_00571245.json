@@ -57,14 +57,37 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "locator": "AA-2141869-4, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14"
+    },
+    "other_sides_cm": {
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
+    }
+  },
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+    "observed_at": "2026-11-28T21:59:37.195089+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
   "complete_for_use": true,
   "required_component_ids": [
     "ikea_20480843"
   ],
-  "installation": null,
+  "installation": "freestanding",
   "use_evidence": [
     {
       "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
@@ -83,6 +106,18 @@
       "observed_at": "2026-11-28T17:43:14.975232+00:00",
       "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
       "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"005.712.45\",\"quantity\":1,\"role\":\"frame, beam and slats sold as one article\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "locator": "AA-2141869-4, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
     }
   ],
   "fulfilment": {

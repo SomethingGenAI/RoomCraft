@@ -556,12 +556,14 @@
       "additionalProperties": false,
       "properties": {
         "method": {
+          "description": "fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; it does not bound unknown mechanism movement.",
           "enum": [
             "measured",
             "no_motion",
             "door_leaf",
             "equal_leaves",
-            "depth_ratio"
+            "depth_ratio",
+            "fixed_allowance"
           ],
           "type": "string"
         },
@@ -626,7 +628,7 @@
             "pattern": "^[a-z][a-z0-9_-]{0,63}$",
             "type": "string"
           },
-          "description": "Policy depth-derived use allowance for a side without a direct measurement.",
+          "description": "Policy use allowance for a side without a direct measurement. A fixed allowance requires source-reviewed no-motion construction on that side.",
           "propertyNames": {
             "enum": [
               "left",
@@ -658,7 +660,8 @@
         "method": {
           "enum": [
             "equal_leaves",
-            "depth_ratio"
+            "depth_ratio",
+            "fixed_allowance"
           ],
           "type": "string"
         },
@@ -700,6 +703,20 @@
           "description": "Explicit policy minimum for a depth-derived use allowance.",
           "minimum": 0,
           "type": "integer"
+        },
+        "allowance_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit assumed human-use space on a source-reviewed mechanically fixed side. Only fixed_allowance uses this field; unknown movement remains unknown."
         },
         "rationale": {
           "minLength": 1,

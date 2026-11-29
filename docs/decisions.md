@@ -53,6 +53,27 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Fixed use allowances and proposed bed access (schema)
+
+**29 Nov 2026, software implemented under Nam's clearance/independent-A request; policy
+acceptance and human review pending.** Catalogue heuristics can now express a constant
+`fixed_allowance` with strict whole-centimetre `allowance_cm`, for the front or named sides.
+This records assumed human-use space on source-reviewed mechanically fixed sides, not an
+unknown mechanism bound or a fabricated measurement. Conflicting formula/mechanism fields
+are rejected. Current product/policy reviews, source evidence, categories and complete sides
+remain mandatory; changed constants invalidate approval and verification identity. Old
+review/snapshot hashes omit the unused nullable field and remain stable. Trusted solver
+snapshot geometry, hard constraints and agent tools are unchanged. Boundary reviewers:
+Nam/Luis (A), Ishani (B); coordination/review remains outstanding.
+
+A separate unapproved v2 policy proposes fixed60cm storage approach, fixed80cm bed-side
+approach and the already researched stopped-drawer formula; v1 is unchanged. Six complete
+fixed-bed candidates now use an explicit proposed both-long-side profile, preserving their
+recipes and all dated commerce facts. Five gain source-reviewed freestanding/fixed metadata
+after completing previously partial manual inspection. All six remain ineligible; this does
+not establish physical usability, sitting/standing headroom or actual buyability. See the
+[concrete proposal and limits](../data/catalogue/extended-use-policy-review.md).
+
 ### Saved ratings for registered final alternatives
 
 **29 Nov 2026, implemented under Nam's independent-A goal; methodology review pending.**
