@@ -10,6 +10,9 @@ The separate [extended use proposal](extended-use-policy-review.md) adds typed f
 allowances and a concrete both-long-side80cm profile for the six complete fixed beds.
 Their source-backed mechanical facts and assumed use space remain distinct. All six
 still fail eligibility; neither the v1 nor v2 policy is approved.
+The same unapproved proposal now reserves 60 cm in front of the 17 source-reviewed fixed
+open shelves; the two drawer shelves are excluded. [The integration](fixed-shelf-use-integration-2026-11-29.json)
+retains unknown mounting geometry and missing fixing costs, so none becomes eligible.
 The [minimal-selection fulfilment review](minimal-selection-fulfilment-2026-11-28.md)
 now supplies timestamp-preserving home-delivery observations for postcode 80331 in TORALD,
 HAUGA and NEIDEN plus the separate LURÖY/ÅGOTNES components. Their goods subtotal is

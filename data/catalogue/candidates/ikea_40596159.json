@@ -62,11 +62,11 @@
     }
   },
   "clearance": {
-    "method": "no_motion",
+    "method": "fixed_allowance",
     "extent": null,
     "leaf_count": null,
     "equal_leaves_confirmed": false,
-    "heuristic_id": null,
+    "heuristic_id": "fixed_storage_front_approach_v1",
     "other_sides_cm": {
       "left": 0,
       "back": 0,
@@ -75,8 +75,8 @@
     "evidence": {
       "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
       "observed_at": "2026-11-28T21:42:33.153734+00:00",
-      "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; normal-use body mechanisms only",
-      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\"}"
+      "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; normal-use body mechanisms only; proposed fixed front approach under unapproved policy",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\", \"proposed_human_approach\": {\"prepared_at\": \"2026-11-29T10:37:09.827770+00:00\", \"policy_id\": \"beta_catalogue_policy_proposal_v2\", \"heuristic_id\": \"fixed_storage_front_approach_v1\", \"side\": \"front\", \"allowance_cm\": 60, \"status\": \"Unapproved engineering assumption; not an IKEA measurement or human test.\", \"scope\": \"Single-user retrieval strip in front of the fixed open configuration only. No extra mechanism bound, mounting clearance, body width, standing headroom, accessibility or physical usability is established.\"}}"
     }
   },
   "access_sides": [

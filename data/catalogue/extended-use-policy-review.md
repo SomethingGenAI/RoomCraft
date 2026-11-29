@@ -62,3 +62,18 @@ dimensions, assembly recipes, components, prices, availability dates, packaging,
 tags, approvals and historical source records are preserved. Delivery facts, accepted
 policy, content-bound review and physical checks remain outstanding. No real buyable
 plan, test-room result or human approval is supplied by this proposal.
+
+## Seventeen fixed open shelves
+
+The later [shelf integration](fixed-shelf-use-integration-2026-11-29.json) binds the draft
+60 cm front-approach rule to the 17 exact fixed open configurations from the existing
+[shelf construction review](storage-use-review-2026-11-28.md). The front mechanical
+extension remains zero; the added 60 cm is explicitly assumed space for retrieval.
+Original source interpretation, dates and zero-mechanism scope remain in the evidence.
+The two BRIMNES shelves with drawers are unchanged and cannot inherit this fixed-use rule.
+
+All 17 derive `front_cm = 60`, unchanged zero mechanical extension on the other sides,
+and `assumed = true` under the actual compiler. All remain ineligible. No wall gap, mounting
+overhead, missing fixing purchase, standing headroom or physical retrieval result is supplied.
+Completeness, access sides, dimensions, prices, source attributes and approvals are unchanged.
+This reuses prior manual review; it is not a new visual inspection or retailer observation.
