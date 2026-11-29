@@ -237,7 +237,26 @@ def score_explanations(
     study: ExplanationStudy, packets: ExplanationPackets, *, study_sha256: str
 ) -> dict[str, object]:
     """Compare complete bound packets to independently resolved fresh checker facts."""
-    study = ExplanationStudy.model_validate(study.model_dump())
+    return score_captured_explanations(
+        study, packets, study_sha256=study_sha256, study_type=ExplanationStudy
+    )
+
+
+def score_captured_explanations(
+    study: ExplanationStudy,
+    packets: ExplanationPackets,
+    *,
+    study_sha256: str,
+    study_type: type[ExplanationStudy],
+) -> dict[str, object]:
+    """Trusted adapter reuse; the development reader and grader remain development-only.
+
+    The caller must capture/authorize final inputs before supplying its explicit inherited
+    study type. JSON cannot choose this type or bypass a final adapter's freeze gate.
+    """
+    if not issubclass(study_type, ExplanationStudy):
+        raise TypeError("an inherited explanation study type is required")
+    study = study_type.model_validate(study.model_dump())
     packets = ExplanationPackets.model_validate(packets.model_dump())
     if packets.study_sha256 != study_sha256:
         raise ValueError("packet batch refers to different study bytes")
@@ -304,7 +323,12 @@ def score_explanations(
     unchanged = identity == _reference_identity()
     exact_matches = sum(row["state"] == "matched" for row in rows)
     return {
-        "scope": "development_code_owned_explanation_packets",
+        "scope": (
+            "held_out_code_owned_explanation_packets"
+            if study.partition == "held_out"
+            else "development_code_owned_explanation_packets"
+        ),
+        "partition": study.partition,
         "purpose": study.purpose,
         "study_sha256": study_sha256,
         "registered_cases": len(rows),
@@ -336,7 +360,8 @@ def score_explanations(
             "Missing and mismatched packets remain in the registered denominator.",
             "No numeric rate with zero facts, audit errors or failed "
             "zero-number-reference packets.",
-            "No application integration, held-out result or human evaluation is established.",
+            "The adapter owns partition/access provenance; no application integration "
+            "or human evaluation is established by this arithmetic.",
         ],
     }
 

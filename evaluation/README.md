@@ -22,6 +22,13 @@ and [scorer](human-scores.md) prepare K3/K4/K5 arithmetic without supplying huma
 20 edits, initial contexts and a strict saved-response scorer. Labels are provisional and
 human-review-pending; no actual B/model predictions or extraction accuracy have been measured.
 This contract belongs to evaluation, not the production API. Missing outputs remain explicit.
+The [gated final language scorer](final-language.md) reuses these graders for saved responses
+bound to exact frozen inputs and labels. It preserves invalid/missing case denominators and
+does not generate predictions or execute edits. Only authored temporary seals have tested it.
+The [gated final internal checks](final-internal.md) similarly consume sealed engine requests
+and settings, then exercise the actual numeric renderer and cheaper-alternative service.
+Failed sources and invalid target registrations remain explicit. These library checks do
+not evaluate arbitrary B prose or supply human ratings.
 The [cheaper-alternatives evaluator](alternatives.md) runs the actual service and independently
 checks every offered replacement, retaining failed targets and missing human ratings. Only
 authored synthetic cases have run; the real 20-product study is pending. The

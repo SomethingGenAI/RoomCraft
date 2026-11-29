@@ -105,6 +105,9 @@ Use a reviewed external adapter if B's future response shape differs. Retain ori
 responses and document/hash the adapter with the referenced run record. Never fill missing
 model outputs from expected labels, silently discard unauthorized fields or present label
 self-comparison as a prediction run. No adapter or model runner is supplied here.
+The separate [final saved-response adapter](final-language.md) now supplies the gated frozen
+scoring path. It uses the same grading rules with truthful held-out labels; no final inputs,
+predictions or model runner are supplied.
 
 The command prints JSON and changes no files. Preserve the supplied file and printed report
 together in ignored/private storage. Raw response contents are not echoed; exact response and

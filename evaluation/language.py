@@ -248,21 +248,8 @@ def _normalized(value: object) -> object:
     return value
 
 
-def score_predictions(suite: DevelopmentSuite, predictions: Predictions) -> dict[str, object]:
-    """Grade saved interpretations, preserving every registered case and missing output."""
-    predictions = Predictions.model_validate(predictions.model_dump())
-    cases = [LanguageCase.model_validate(case.model_dump()) for case in suite.cases]
-    if (
-        sha256(_canonical([case.model_dump(mode="json") for case in cases]))
-        != suite.case_records_sha256
-        or sha256(_canonical(dict(suite.files_sha256))) != suite.suite_sha256
-    ):
-        raise ValueError("development suite changed after capture")
-    if predictions.suite_sha256 != suite.suite_sha256:
-        raise ValueError("prediction suite digest differs from current development files")
-    supplied = {entry.case_id: entry for entry in predictions.predictions}
-    if not set(supplied) <= {case.id for case in cases}:
-        raise ValueError("unknown prediction case identity")
+def _score_cases(cases: list[LanguageCase], supplied: dict[str, Prediction]) -> list[dict]:
+    """Shared arithmetic for separately validated dev/final adapters; no input file access."""
     results = []
     forbidden = {
         "placements",
@@ -330,6 +317,11 @@ def score_predictions(suite: DevelopmentSuite, predictions: Predictions) -> dict
                 "caller_reported_cost_eur": record.cost_eur if record else None,
             }
         )
+    return results
+
+
+def _summarize_rows(results: list[dict]) -> dict[str, object]:
+    """Every registered row remains in its kind denominator; empty kinds stay undefined."""
     summaries = {}
     for kind in ("wish", "edit"):
         rows = [row for row in results if row["kind"] == kind]
@@ -350,12 +342,16 @@ def score_predictions(suite: DevelopmentSuite, predictions: Predictions) -> dict
             },
             "fields_correct": correct,
             "fields_total": total,
-            "micro_field_accuracy_all_cases": correct / total,
+            "micro_field_accuracy_all_cases": correct / total if total else None,
             "macro_case_field_accuracy_all_cases": sum(row["case_field_accuracy"] for row in rows)
-            / len(rows),
+            / len(rows)
+            if rows
+            else None,
             "whole_answer_matches": sum(row["whole_answer_match"] for row in rows),
             "whole_answer_match_rate_all_cases": sum(row["whole_answer_match"] for row in rows)
-            / len(rows),
+            / len(rows)
+            if rows
+            else None,
             "nonempty_expected_fields": nonempty,
             "nonempty_expected_field_accuracy": sum(
                 row["nonempty_expected_fields_correct"] for row in rows
@@ -365,11 +361,31 @@ def score_predictions(suite: DevelopmentSuite, predictions: Predictions) -> dict
             else None,
             "per_field": {
                 key: {"correct": sum(row["field_matches"][key] for row in rows), "total": len(rows)}
-                for key in rows[0]["field_matches"]
+                for key in (rows[0]["field_matches"] if rows else {})
             },
             "timing_supplied": sum(row["caller_reported_elapsed_s"] is not None for row in rows),
             "cost_supplied": sum(row["caller_reported_cost_eur"] is not None for row in rows),
         }
+    return summaries
+
+
+def score_predictions(suite: DevelopmentSuite, predictions: Predictions) -> dict[str, object]:
+    """Grade saved interpretations, preserving every registered case and missing output."""
+    predictions = Predictions.model_validate(predictions.model_dump())
+    cases = [LanguageCase.model_validate(case.model_dump()) for case in suite.cases]
+    if (
+        sha256(_canonical([case.model_dump(mode="json") for case in cases]))
+        != suite.case_records_sha256
+        or sha256(_canonical(dict(suite.files_sha256))) != suite.suite_sha256
+    ):
+        raise ValueError("development suite changed after capture")
+    if predictions.suite_sha256 != suite.suite_sha256:
+        raise ValueError("prediction suite digest differs from current development files")
+    supplied = {entry.case_id: entry for entry in predictions.predictions}
+    if not set(supplied) <= {case.id for case in cases}:
+        raise ValueError("unknown prediction case identity")
+    results = _score_cases(cases, supplied)
+    summaries = _summarize_rows(results)
     return {
         "version": "language-development-scores-1",
         "partition": "dev",

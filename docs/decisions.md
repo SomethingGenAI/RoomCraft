@@ -53,6 +53,25 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Gated final internal and saved-language evaluation
+
+**29 Nov 2026, implemented under Nam's independent-A goal; methodology and B mapping review
+remain pending.** Frozen room provenance can register explicit source/search limits and
+alternative targets for the actual engine, numeric renderer and cheaper-alternative service.
+The adapter preserves all room-budget/target slots, unavailable sources and numeric audit
+failures. It shares the existing seal and engine expectation contract; it adds no production
+tool or shared room/plan schema.
+
+A separate saved-language scorer consumes the same gated freeze format and typed wish/edit
+labels, reusing the dev grader without weakening its reader. Final case IDs/source groups
+use the freeze contract, including its broader identifier forms. Missing/invalid/stale
+outputs remain denominators; code/captured-input changes invalidate aggregate credit.
+Provider metadata and label review remain assertions, and no generation or edit execution
+is performed. Both adapters require the actual final-evaluation request before frozen
+access and were tested only with authored temporary seals. No final KPI, physical result,
+human review or B integration is established. See [internal checks](../evaluation/final-internal.md)
+and [saved language](../evaluation/final-language.md).
+
 ### Retain incomplete delivery evidence in complete-bed research recipes
 
 Implemented locally on 29 November 2026. AssemblyPart.delivery_rule_id now permits null
