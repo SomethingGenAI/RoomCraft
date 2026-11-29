@@ -59,7 +59,25 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
+  "clearance": {
+    "method": "depth_ratio",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "stopped_drawer_front_use_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.953311Z",
+      "locator": "AA-476626-10 pp1,3-16 and mirrored pp17-24; roller topology pp4,8,10,15 (mirror pp18,23); closed front pp1,16,24",
+      "excerpt": "{\"origin\":\"AI source-derived proposal, not source quotation or approval\",\"manual_sha256\":\"sha256:d2c560375a424e55c192f47366bd0985506f000cb05dc66b9bca8efde60b835e\",\"mechanical_derivation\":\"The drawer has one moving rear roller per side retained on a single fixed rail. The complete fixed rails are screwed within the side panels (pp10/18); pp15/23 show tilt-over-stop insertion. In normal level operation with stops engaged, rear-roller translation T cannot exceed the fixed rail length, itself within complete assembled depth D=50 cm. Thus T<=50 cm; this is a conservative geometric derivation, not a measured stroke.\",\"closed_front_and_handles\":\"The supplied plain drawer front is part of the closed bare desk shown pp1,16,24; pp3-8 list/assemble no protruding handle. The product page labels complete assembled depth 50 cm. Drawer-front thickness is included in that closed envelope, rather than added as an unknown handle. The top cable fitting (pp4,16,24) is an open fixed grommet, not a hinged lid.\",\"other_sides_zero_proof\":\"Rigid bolted/dowelled top, rear panel, side panel and metal leg; single drawer follows parallel front-to-back rails within the 73 cm front width. No door, leaf, castor, telescoping worktop or independently moving side/rear part appears in the complete assembly. During retained straight drawer operation the closed x interval is unchanged and the rear boundary does not move outward, supporting left/back/right mechanical extension 0 cm.\",\"configuration\":\"Bare 73x50 MICKE only, with supplied drawer and correctly assembled rails/stops. Side panel/metal leg can mirror without changing axes. Excludes high add-on and accessories.\",\"human_use_assumption\":\"Unapproved beta_catalogue_policy_proposal_v2/stopped_drawer_front_use_v1 reserves max(ceil(2D),120) cm. Since max(2D,120)>=D+60>=T+60, this leaves at least60 cm beyond the bounded front motion. The60 cm is an engineering assumption, not manufacturer data; physical/human review pending.\",\"limits\":\"Ordinary retained level operation only; not removal, misuse, wall-gap certification, standing headroom, body width, accessibility or chair coexistence.\"}"
+    }
+  },
   "access_sides": [
     "front"
   ],

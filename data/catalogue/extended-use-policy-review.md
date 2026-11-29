@@ -77,3 +77,28 @@ and `assumed = true` under the actual compiler. All remain ineligible. No wall g
 overhead, missing fixing purchase, standing headroom or physical retrieval result is supplied.
 Completeness, access sides, dimensions, prices, source attributes and approvals are unchanged.
 This reuses prior manual review; it is not a new visual inspection or retailer observation.
+
+## Six stopped drawer configurations
+
+The [drawer integration](stopped-drawer-integration-2026-11-29.json) now binds the existing
+draft drawer rule to six exact configurations. Source review supports ordinary retained
+forward movement and the complete closed front, including plain/integral grip details:
+
+| Configuration | Conditional translation bound | Draft front reservation |
+| --- | --- | --- |
+| MICKE 60484764 | At most 50 cm, from the single fixed rail within the desk | 120 cm |
+| TRAPPEDAL 3601094 and 3601264 | At most 48 cm, with fitted stops retained | 120 cm |
+| KNABSTRUP 3630134 and 3630135 | At most 30 cm, from labelled 300 mm single-stage rails | 120 cm |
+| KULLEN 00309235 | At most 40 cm, from the fixed-slot/retained-screw arrangement | 120 cm |
+
+These are conservative conditional bounds, not measured strokes. No extra side/back
+mechanical extension occurs in the reviewed fixed assemblies during ordinary straight
+opening. The 60 cm human-space component remains a policy assumption. Stops must be
+correctly assembled; removal, extra handles/accessories, standing headroom and simultaneous
+chair use are outside this interpretation. Products with other unknown mechanisms are excluded.
+
+KULLEN also gains explicit source-backed front access; its previously empty access list
+was not silently treated as front. Other fields, including all completeness, installation,
+height-discrepancy, price and approval facts, are preserved. All six derive assumed 120 cm
+front clearance under the real compiler and **all six remain ineligible**. The JYSK desks
+and KULLEN still lack numeric wall-anchoring evidence.

@@ -13,6 +13,9 @@ still fail eligibility; neither the v1 nor v2 policy is approved.
 The same unapproved proposal now reserves 60 cm in front of the 17 source-reviewed fixed
 open shelves; the two drawer shelves are excluded. [The integration](fixed-shelf-use-integration-2026-11-29.json)
 retains unknown mounting geometry and missing fixing costs, so none becomes eligible.
+Six source-reviewed stopped-drawer configurations now use the draft 120 cm front rule:
+small MICKE, four JYSK desks and KULLEN. [Their integration](stopped-drawer-integration-2026-11-29.json)
+keeps conditional mechanical bounds separate from assumed standing space; all remain ineligible.
 The [minimal-selection fulfilment review](minimal-selection-fulfilment-2026-11-28.md)
 now supplies timestamp-preserving home-delivery observations for postcode 80331 in TORALD,
 HAUGA and NEIDEN plus the separate LURÖY/ÅGOTNES components. Their goods subtotal is

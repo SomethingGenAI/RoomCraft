@@ -50,7 +50,25 @@
     "valid_until": null
   },
   "availability": null,
-  "clearance": null,
+  "clearance": {
+    "method": "depth_ratio",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "stopped_drawer_front_use_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+      "observed_at": "2026-11-28T21:42:38.007420Z",
+      "locator": "7315254 Rev.1 pp1-2 assembled envelope/front, p9 labelled 300 mm CL/CR/DL/DR rails, pp10-16 rigid assembly, pp18-21 plain drawer/front, fixed rails pp12/14, moving rails p20 and stop insertion p21",
+      "excerpt": "{\"origin\":\"AI source-derived proposal, not source quotation or approval\",\"manual_sha256\":\"sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1\",\"mechanical_derivation\":\"Each CL/CR/DL/DR single-stage roller rail is explicitly labelled 300 mm on p9. Fixed rails screw to the side/divider (pp12,14); moving rails screw to the drawer (p20), with tilt-over-stop insertion p21. During ordinary retained level operation, rear-roller translation is bounded by fixed rail length: T<=300 mm=30 cm<=complete depth40 cm. This is an upper bound, not a manufacturer-stated actual stroke.\",\"closed_front_and_handles\":\"The p2 side elevation labels full assembled depth400 mm=40 cm; p1 shows the complete closed desk, consistent with the exact page assembled dimension. The drawer front is a plain panel without projecting handles (parts pp9-11, assembly pp18-21); it is contained within the complete closed footprint. No separately purchased front fitting is used.\",\"other_sides_zero_proof\":\"Side panels, fixed top and rear panel/divider are rigidly dowelled/cam/screw fastened (pp10-16). One drawer slides straight forwards on parallel fixed rails between the left side/divider. No door, folding leaf, lid, castor or moving rear component occurs in the parts/assembly. Retained opening preserves its closed lateral interval and cannot increase rear extent, supporting left/back/right mechanical extension0 cm. Unknown rear mounting gap remains separate.\",\"configuration\":\"Bare supplied single-drawer desk, rail/stops assembled as shown, no accessories. Wall attachment remains mandatory and quantitative mounting requirements remain unresolved.\",\"human_use_assumption\":\"Unapproved beta_catalogue_policy_proposal_v2/stopped_drawer_front_use_v1 reserves max(ceil(2D),120) cm. Since max(2D,120)>=D+60>=T+60, this leaves at least60 cm beyond the bounded front motion. The60 cm is an engineering assumption, not manufacturer data; physical/human review pending.\",\"limits\":\"Ordinary retained level operation only; not removal, misuse, wall-gap certification, standing headroom, body width, accessibility or chair coexistence.\"}"
+    }
+  },
   "access_sides": [
     "front"
   ],

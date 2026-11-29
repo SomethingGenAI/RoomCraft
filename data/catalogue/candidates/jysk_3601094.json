@@ -51,7 +51,25 @@
     "valid_until": null
   },
   "availability": null,
-  "clearance": null,
+  "clearance": {
+    "method": "depth_ratio",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "stopped_drawer_front_use_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.205927Z",
+      "locator": "7071432 Rev.5 pp1-2 assembled envelope/front, pp9-11 parts, pp12-18 rigid assembly, pp19-22 drawer/retaining K stops; p21 both positions",
+      "excerpt": "{\"origin\":\"AI source-derived proposal, not source quotation or approval\",\"manual_sha256\":\"sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1\",\"mechanical_derivation\":\"The simple wooden drawer has no nested or extending rails. Two K stops are installed and turned after insertion (p21); the rear of the drawer is retained within the fixed housing. In ordinary level translation with both stops engaged, travel cannot exceed the containing closed housing depth, which is within the complete assembled depth 480 mm=48 cm. Thus T<=48 cm; actual stroke is not measured. The 416 mm drawer interior dimension is not used as travel.\",\"closed_front_and_handles\":\"The p2 side elevation dimensions the full closed desk depth as 480 mm. Its plain drawer front has an integral finger cut-out (pp2,11,19-22); no projecting knob/handle is listed or fitted. Top, housing and closed drawer front are inside that assembled envelope. Exact page assembled dimensions corroborate 48 cm depth; retained 76/76.3 cm height conflict is unrelated and remains unresolved.\",\"other_sides_zero_proof\":\"The fixed top/cubby housing and steel frame/braces are screwed/cam-locked (pp10-18). Drawer choice left or right on p21 changes its front location, not its forward translation direction. It stays between the housing side walls; no doors, lids, folding leaves or wheels occur in the parts/assembly. Ordinary straight opening adds no left/right extent or outward rear movement, supporting mechanical left/back/right 0 cm. Rear restraint installation gap is separate and still unknown.\",\"configuration\":\"Bare desk with drawer in either documented left/right compartment and both K stops fitted/turned. Mandatory wall attachment remains unresolved quantitatively; no mounting gap is inferred.\",\"human_use_assumption\":\"Unapproved beta_catalogue_policy_proposal_v2/stopped_drawer_front_use_v1 reserves max(ceil(2D),120) cm. Since max(2D,120)>=D+60>=T+60, this leaves at least60 cm beyond the bounded front motion. The60 cm is an engineering assumption, not manufacturer data; physical/human review pending.\",\"limits\":\"Ordinary retained level operation only; not removal, misuse, wall-gap certification, standing headroom, body width, accessibility or chair coexistence.\"}"
+    }
+  },
   "access_sides": [
     "front"
   ],

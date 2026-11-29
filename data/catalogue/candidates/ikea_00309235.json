@@ -59,9 +59,34 @@
       "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
     }
   },
-  "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "clearance": {
+    "method": "depth_ratio",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "stopped_drawer_front_use_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:49.569156Z",
+      "locator": "AA-2239075-3 p8 fixed slotted guides149842, p10 fastening within side panels; fixed carcass pp9-23, two shallow/four deep plain drawers pp27-35, stop screw102323 pp36-37; exact product assembled Tiefe40 cm",
+      "excerpt": "{\"origin\":\"AI source-derived proposal, not source quotation or approval\",\"manual_sha256\":\"sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4\",\"mechanical_derivation\":\"Supplied guide149842 has a closed slot (p8) and is fixed wholly within the cabinet side (p10). Each ordinary moving drawer retains screw102323 inside the fixed slot (pp36-37). Thus screw/drawer translation T<=fixed slot length<=complete cabinet depthD=40 cm. The same guide and retained-stop topology applies to the two shallow and four deeper drawer boxes shown p27. No scaled drawing or34 cm internal drawer-depth inference; not a manufacturer stroke.\",\"closed_front_and_handles\":\"The exact product page labels assembled cabinet Tiefe40 cm. Complete closed views pp1,36-37 include the plain drawer fronts within the cabinet/top envelope; pp27-33 assemble integral plain fronts without a separate projecting handle. The supplied six-drawer configuration therefore has no unknown knob/handle projection to add. Drawer fronts translate rigidly from that closed envelope.\",\"other_sides_zero_proof\":\"The carcass sides/top/rails/back panels are fixed by cams, dowels and screws (pp9-23). All six drawer grooves run on parallel fixed guides within the cabinet width. There is no operating side/rear leaf, wheel, hinged lid or extendable top in the parts/assembly. Straight retained opening preserves drawer lateral coordinates and only moves forwards: left/back/right mechanical extension0 cm. Rear anchoring bracket adjustment/required wall gap is separate and remains unknown.\",\"configuration\":\"Exact supplied 140x40x72 six-drawer KULLEN with all drawer stops correctly engaged and mandatory wall anchoring. No added handles/accessories; no drawer removal or loosened stop operation.\",\"human_use_assumption\":\"Unapproved beta_catalogue_policy_proposal_v2/stopped_drawer_front_use_v1 reserves max(ceil(2D),120) cm. Since max(2D,120)>=D+60>=T+60, this leaves at least60 cm beyond the bounded front motion. The60 cm is an engineering assumption, not manufacturer data; physical/human review pending.\",\"limits\":\"Ordinary retained level operation only; not removal, misuse, wall-gap certification, standing headroom, body width, accessibility or chair coexistence.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+    "observed_at": "2026-11-29T06:51:49.569156Z",
+    "locator": "AA-2239075-3 pp1,27,34-37: six plain drawer fronts and forward opening arrows; exact product assembled width140/depth40 cm",
+    "excerpt": "{\"origin\": \"AI source interpretation; human review pending\", \"manual_sha256\": \"sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4\", \"canonical_front\": \"The140 cm face carrying all six drawer fronts is canonical front, facing outward in opening arrows pp34-37;40 cm is the perpendicular front-to-back dimension. This is source-derived, not inferred from an empty access list.\", \"scope\": \"Required drawer approach direction only; no numeric access/installation approval.\"}"
+  },
   "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
