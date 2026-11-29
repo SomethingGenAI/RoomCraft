@@ -79,6 +79,11 @@ bed configurations as incomplete and BRIMNES as requiring wall anchoring. Includ
 and use warnings retain their original source scope; no missing moving geometry is inferred.
 Three transposed component-role summaries (TÄRNKULLEN, BRIMNES and SLÄKT) are explicitly
 corrected against the original pages, preserving the historical review. These eleven remain ineligible.
+Five fixed frames subsequently gained [exact component recipes](fixed-bed-integration-2026-11-29.md):
+SLATTUM, TÄRNKULLEN, RAMNEFJÄLL, FÅGELFJÄLLET and GULLABERG. Alongside NEIDEN, six candidates
+now include complete frame/base/mattress cost and conservative height evidence. The five new
+component observations do not increase the 106 standalone-product count. All six still lack
+required policy/commerce/use approvals or facts and remain ineligible.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
 All still need product/policy review, accepted tags, applicable destination availability and
