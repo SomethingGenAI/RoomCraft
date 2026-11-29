@@ -648,6 +648,10 @@ export interface DeliveryRule {
   subtotal_basis?: "purchase" | "reference";
   product_surcharges?: boolean;
   limits?: DeliveryLimits | null;
+  /**
+   * Exact purchased SKU quantities and unit prices for this retailer's entire selected basket, after expanding assemblies. None means a general sourced tariff. An exact quote cannot cover subsets, supersets, changed prices or split service groups.
+   */
+  exact_basket?: [DeliveryBasketLine, ...DeliveryBasketLine[]] | null;
 }
 /**
  * An explicit half-open price interval; a gap means no supported quote.
@@ -679,6 +683,23 @@ export interface DeliveryLimits {
   max_package_volume_cm3?: number | null;
   max_package_length_cm?: number | null;
   max_package_dimensions_cm?: [unknown, unknown, unknown] | null;
+}
+/**
+ * One purchased SKU in an exact retailer basket quote; money is EUR cents.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryBasketLine".
+ */
+export interface DeliveryBasketLine {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  quantity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
 }
 /**
  * Original SKU and quantity bound to a user-pinned assembly, independent of prices.

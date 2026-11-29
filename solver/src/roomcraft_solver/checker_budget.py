@@ -36,6 +36,8 @@ def check_budget_inputs(
     weights: dict[str, int] = {}
     volumes: dict[str, int] = {}
     item_ids: dict[str, set[str]] = {}
+    sku_units: dict[str, dict[str, int]] = {}
+    sku_prices: dict[str, dict[str, set[int]]] = {}
     for item in catalogue:
         rule_id = delivery.product_rule_ids.get(item.product_id)
         if rule_id is None:
@@ -49,12 +51,18 @@ def check_budget_inputs(
         item_ids.setdefault(rule_id, set()).add(item.id)
         rule = delivery.rules[rule_id]
         facts = context.products[item.product_id]
-        lines = [(facts.price_cents, 1, delivery.product_terms.get(item.product_id))]
+        lines = [
+            (item.product_id, facts.price_cents, 1, delivery.product_terms.get(item.product_id))
+        ]
         if facts.purchase_lines:
             lines = [
-                (p.unit_price_cents, p.quantity, p.delivery_terms) for p in facts.purchase_lines
+                (p.product_id, p.unit_price_cents, p.quantity, p.delivery_terms)
+                for p in facts.purchase_lines
             ]
-        for unit_price, quantity, terms in lines:
+        for product_id, unit_price, quantity, terms in lines:
+            quantities = sku_units.setdefault(rule_id, {})
+            quantities[product_id] = quantities.get(product_id, 0) + quantity
+            sku_prices.setdefault(rule_id, {}).setdefault(product_id, set()).add(unit_price)
             amounts[rule_id] = amounts.get(rule_id, 0) + quantity * unit_price
             purchase_units[rule_id] = purchase_units.get(rule_id, 0) + quantity
             if rule.subtotal_basis == "reference":
@@ -119,6 +127,21 @@ def check_budget_inputs(
     total = 0
     for rule_id, subtotal in amounts.items():
         rule = delivery.rules[rule_id]
+        if rule.exact_basket is not None:
+            expected_ids = {entry.product_id for entry in rule.exact_basket}
+            exact = set(sku_units[rule_id]) == expected_ids
+            for entry in rule.exact_basket:
+                exact = (
+                    exact
+                    and sku_units[rule_id].get(entry.product_id) == entry.quantity
+                    and sku_prices[rule_id].get(entry.product_id) == {entry.unit_price_cents}
+                )
+            retailer_groups = [
+                key for key in amounts if delivery.rules[key].retailer_id == rule.retailer_id
+            ]
+            if not exact or len(retailer_groups) != 1:
+                mismatch("The purchased retailer basket differs from the exact delivery quote.")
+                return None, issues
         if delivery.postal_code not in rule.postal_codes:
             mismatch("Delivery has not been validated for the destination.")
         limits = rule.limits

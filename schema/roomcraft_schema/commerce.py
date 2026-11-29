@@ -80,6 +80,12 @@ class PurchaseLine(PurchaseIdentity):
     delivery_terms: DeliveryProductTerms | None = None
 
 
+class DeliveryBasketLine(PurchaseIdentity):
+    """One purchased SKU in an exact retailer basket quote; money is EUR cents."""
+
+    unit_price_cents: Cents
+
+
 class DeliveryRule(StrictModel):
     """One validated fulfilment group; unsupported conditional tariffs remain ineligible."""
 
@@ -94,9 +100,30 @@ class DeliveryRule(StrictModel):
     subtotal_basis: Literal["purchase", "reference"] = "purchase"
     product_surcharges: StrictBool = False
     limits: DeliveryLimits | None = None
+    exact_basket: list[DeliveryBasketLine] | None = Field(
+        default=None,
+        min_length=1,
+        max_length=100,
+        description="Exact purchased SKU quantities and unit prices for this retailer's entire "
+        "selected basket, after expanding assemblies. None means a general sourced tariff. "
+        "An exact quote cannot cover subsets, supersets, changed prices or split service groups.",
+    )
 
     @model_validator(mode="after")
     def _tariff(self) -> DeliveryRule:
+        if self.exact_basket is not None:
+            ids = [line.product_id for line in self.exact_basket]
+            if len(ids) != len(set(ids)):
+                raise ValueError("exact delivery basket must aggregate each SKU once")
+            if (
+                self.mode != "per_order"
+                or self.fee_cents is None
+                or self.free_at_subtotal_cents is not None
+                or self.subtotal_bands
+                or self.subtotal_basis != "purchase"
+                or self.product_surcharges
+            ):
+                raise ValueError("exact basket requires one complete flat per-order charge")
         if (self.fee_cents is None) != bool(self.subtotal_bands):
             raise ValueError("specify exactly one flat fee or band schedule")
         if self.subtotal_bands:

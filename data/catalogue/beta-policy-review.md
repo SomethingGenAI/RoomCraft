@@ -1,5 +1,9 @@
 # Catalogue policy review for the local beta
 
+**Historical proposal:** Nam accepted the minimal chair/bed policy on 29 November; see
+[the acceptance record](beta-policy-acceptance.md). The original draft remains unchanged.
+
+
 **Proposed, 29 November 2026; not approved.** The typed
 [draft policy](draft-beta-policy.json) makes the remaining policy choices explicit. It
 does not alter candidates, supply delivery terms or approve any product. Review owners:

@@ -3,7 +3,13 @@
 from .alternatives import AlternativeSearchLimits, AlternativeSearchResult, CheaperAlternative
 from .catalogue import CatalogueFile, CatalogueValidation
 from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
-from .commerce import DeliveryContext, DeliveryOrder, DeliveryRule, DeliverySummary
+from .commerce import (
+    DeliveryBasketLine,
+    DeliveryContext,
+    DeliveryOrder,
+    DeliveryRule,
+    DeliverySummary,
+)
 from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
 from .feng_shui import (
@@ -50,6 +56,7 @@ __all__ = [
     "CheckPolicy",
     "CheckReport",
     "DoorOpening",
+    "DeliveryBasketLine",
     "DeliveryContext",
     "DeliveryOrder",
     "DeliveryRule",

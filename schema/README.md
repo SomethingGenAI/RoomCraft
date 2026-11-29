@@ -97,6 +97,13 @@ Old hashes omit empty new fields. Checker `independent-0.7.0` independently reco
 and requires a fresh report.
 See [complete-assembly rules](../data/catalogue/README.md#complete-furniture-assemblies).
 
+Exact delivery quotes may specify DeliveryRule.exact_basket: unique purchased SKU quantities
+and EUR unit prices for the retailer's entire selected basket, after complete-assembly expansion.
+Quotation and the independent checker separately reject subsets, additions, price/quantity changes
+or splitting the same retailer across service groups. Generic tariffs omit this field and retain
+historical hashes. Only complete flat per-order quotes support this scope. Boundary owners:
+Nam Tran (A), Ishani Budhwar (B; review pending). See [the real beta quote](../data/catalogue/minimal-beta.md).
+
 ## Commands
 
 ```bash

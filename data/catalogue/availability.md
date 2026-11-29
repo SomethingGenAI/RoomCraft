@@ -1,5 +1,9 @@
 # Postcode availability observations
 
+**Current beta:** the [29 November reviewed selection](minimal-beta.md) has newer stock
+observations and an indicative exact-basket cart quote. The dated research history below
+retains its original scope; it does not describe current beta eligibility.
+
 The offline IKEA adapter consumes a response captured from the ordinary product page's
 public availability request. It requires an exact article ID, German postcode, RU/DE record
 and explicit home-delivery result. Store inventory and country-wide InStock are insufficient.

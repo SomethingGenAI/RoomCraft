@@ -14,10 +14,13 @@ catalogue validation/storage, embeddings, verified cheaper alternatives, optiona
 feng shui preferences and code-owned explanation facts. The frontend and
 HTTP application remain scaffolds; the libraries are not yet a complete user-facing flow.
 There are 106 sourced product candidates with Gemini and independent CLIP image vectors,
-but no approved buyable catalogue. See
+with three furniture selections now available in a separately reviewed, freshness-gated
+[real beta catalogue](data/catalogue/minimal-beta.md). Its delivery quote is indicative and
+limited to one exact basket; the full validated catalogue remains incomplete. See
 [catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
 [development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
-Nam's separate local engineering demo calls these libraries with explicitly synthetic furniture;
+Nam's separate local engineering demo calls these libraries with isolated synthetic fixtures
+or the opt-in reviewed real beta selection;
 its browser checks do not establish production integration, physical fit or user acceptance.
 
 Build one room → selection → solve → verify → display flow with a small validated development

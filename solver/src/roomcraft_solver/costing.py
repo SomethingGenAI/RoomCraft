@@ -50,17 +50,26 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
         if rule.subtotal_basis == "reference":
             tariff_subtotal = 0
         purchase_units = 0
+        basket: dict[tuple[str, int], int] = defaultdict(int)
         for item in items:
             snapshot = context.products[item.product_id]
             purchases = (
                 [
-                    (line.unit_price_cents, line.quantity, line.delivery_terms)
+                    (line.product_id, line.unit_price_cents, line.quantity, line.delivery_terms)
                     for line in snapshot.purchase_lines
                 ]
                 if snapshot.purchase_lines
-                else [(snapshot.price_cents, 1, delivery.product_terms.get(item.product_id))]
+                else [
+                    (
+                        item.product_id,
+                        snapshot.price_cents,
+                        1,
+                        delivery.product_terms.get(item.product_id),
+                    )
+                ]
             )
-            for unit_price, quantity, terms in purchases:
+            for product_id, unit_price, quantity, terms in purchases:
+                basket[(product_id, unit_price)] += quantity
                 purchase_units += quantity
                 if rule.subtotal_basis == "reference":
                     if terms is None or terms.reference_price_cents is None:
@@ -79,6 +88,17 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
                         package.model_copy(update={"quantity": quantity * package.quantity})
                         for package in terms.packages
                     )
+        if rule.exact_basket is not None:
+            expected = {
+                (line.product_id, line.unit_price_cents): line.quantity
+                for line in rule.exact_basket
+            }
+            split_retailer = any(
+                other != rule_id and delivery.rules[other].retailer_id == rule.retailer_id
+                for other in groups
+            )
+            if basket != expected or split_retailer:
+                raise ValueError("Selection differs from the exact quoted retailer basket.")
         _check_package_limits(rule, packages)
         if rule.subtotal_bands:
             band = next(

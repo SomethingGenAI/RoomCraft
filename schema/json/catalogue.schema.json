@@ -778,6 +778,34 @@
       "title": "DeliveryBand",
       "type": "object"
     },
+    "DeliveryBasketLine": {
+      "additionalProperties": false,
+      "description": "One purchased SKU in an exact retailer basket quote; money is EUR cents.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "unit_price_cents"
+      ],
+      "title": "DeliveryBasketLine",
+      "type": "object"
+    },
     "DeliveryLimits": {
       "additionalProperties": false,
       "description": "Inclusive ceilings, all enforced simultaneously against packed goods.",
@@ -962,6 +990,23 @@
             }
           ],
           "default": null
+        },
+        "exact_basket": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DeliveryBasketLine"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact purchased SKU quantities and unit prices for this retailer's entire selected basket, after expanding assemblies. None means a general sourced tariff. An exact quote cannot cover subsets, supersets, changed prices or split service groups."
         }
       },
       "required": [

@@ -105,6 +105,7 @@ def _omit_unspecified_tariff_fields(tariff: dict[str, object]) -> None:
         ("subtotal_basis", "purchase"),
         ("product_surcharges", False),
         ("limits", None),
+        ("exact_basket", None),
     ):
         if rule.get(key) == default:
             rule.pop(key, None)

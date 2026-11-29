@@ -310,7 +310,13 @@ def _remove_later_catalogue_fields(payload: dict[str, object]) -> None:
         product.pop("assembly")
         product["clearance"].pop("side_heuristic_ids")
     for tariff in payload["delivery_rules"]:
-        for key in ("subtotal_bands", "subtotal_basis", "product_surcharges", "limits"):
+        for key in (
+            "subtotal_bands",
+            "subtotal_basis",
+            "product_surcharges",
+            "limits",
+            "exact_basket",
+        ):
             tariff["rule"].pop(key)
 
 

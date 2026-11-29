@@ -57,3 +57,44 @@ def test_price_band_gap_is_explicit_unknown_coverage_not_an_implied_zero_fee() -
         }
     )
     assert rule.fee_cents is None and rule.subtotal_bands[0].max_subtotal_cents == 1000
+
+
+@pytest.mark.parametrize(
+    "basket",
+    [
+        [],
+        [{"product_id": "sku", "quantity": 0, "unit_price_cents": 20}],
+        [{"product_id": "sku", "quantity": True, "unit_price_cents": 20}],
+        [{"product_id": "sku", "quantity": 1, "unit_price_cents": 20.0}],
+        [{"product_id": "sku", "quantity": 1, "unit_price_cents": -1}],
+        [
+            {"product_id": "sku", "quantity": 1, "unit_price_cents": 20},
+            {"product_id": "sku", "quantity": 1, "unit_price_cents": 30},
+        ],
+    ],
+)
+def test_exact_quote_requires_unique_skus_and_strict_units(basket: list[dict]) -> None:
+    with pytest.raises(ValidationError):
+        DeliveryRule.model_validate({**BASE, "fee_cents": 59, "exact_basket": basket})
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"mode": "per_item"},
+        {"free_at_subtotal_cents": 0},
+        {"subtotal_basis": "reference"},
+        {"product_surcharges": True},
+        {"fee_cents": None, "subtotal_bands": [{"min_subtotal_cents": 0, "fee_cents": 59}]},
+    ],
+)
+def test_exact_quote_cannot_transform_its_complete_charge(change: dict[str, object]) -> None:
+    with pytest.raises(ValidationError, match="complete flat per-order"):
+        DeliveryRule.model_validate(
+            {
+                **BASE,
+                "fee_cents": 59,
+                "exact_basket": [{"product_id": "sku", "quantity": 1, "unit_price_cents": 20}],
+                **change,
+            }
+        )

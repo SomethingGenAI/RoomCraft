@@ -7,6 +7,8 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 | Date / source | Decision |
 | --- | --- |
+| 29 Nov 2026, Nam Tran, explicit session acceptance | Accept the minimal local beta catalogue policy: price freshness 24 h, destination-stock freshness 6 h, delivery freshness 24 h; the existing 24 literal source-attribute tokens; fixed-chair rear max(ceil(depth), 60 cm); and 80 cm on both long approach sides of complete fixed beds. These remain provisional, physically unvalidated use assumptions. Only the chair and bed rules are accepted; storage/drawer proposals and individual product/delivery review remain separate. The exact typed policy and content-bound assertion are in [the acceptance record](../data/catalogue/beta-policy-acceptance.md). |
+| 29 Nov 2026, Nam Tran, session delegation | Nam answered both approval questions affirmatively and stated “for this session I authorise you for everything in AGENTS.md”. Codex may carry out the delegated subgroup A session work, including the separately requested anonymous-cart quotation investigation, without repeating these approvals. This is session authorization; it does not alter AGENTS.md or supply missing retailer facts, physical observations or blanket product approval. |
 | 5 Nov 2026, approved proposal | One-room MVP and mandatory code verification; React/TS + canvas, FastAPI, CP-SAT, PostgreSQL, in-memory similarity. Concrete versions and model access still need verification. |
 | 22 Nov 2026, team sync | Two subgroups with Luis/Ishani as architects; Linear tasks, Notion docs; feature PRs to main; prototypes in separate repos. |
 | 22 Nov 2026, source reconciliation | Proposal KPI targets prevail over the old template. SVG was a suggestion, not an approved replacement for canvas. |
@@ -18,17 +20,32 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 26 Nov 2026, Luis (ROO-29, previews) | Automatic Vercel preview deployments are off; production still deploys from `main`. A team member (owner, member or collaborator) triggers a preview by commenting `/preview` on a PR. The GitHub Action `preview-on-comment.yml` deploys it with the Vercel CLI and comments the URL. Fork PRs are refused because the job holds the Vercel token. This is the repo's first CI workflow; general CI (tests, lint) remains open. |
 | 24 Nov 2026, user-requested repo overhaul | One canonical skill library and one Claude directory link. Keep scope, grading, decisions and AI evidence in docs; fold team/development context into README/AGENTS. Remove setup audits and unused authoring workflows. |
 
+## Implemented boundary awaiting B review
+
+### Exact basket delivery quote (schema, 29 November 2026)
+
+The anonymous IKEA cart offers dated services for an exact selection at postcode 80331.
+Its ordinary €59 option is retained as an indicative beta quote, not a final checkout
+charge or a general retailer tariff. It cannot price another basket. The optional
+DeliveryRule.exact_basket binds purchased SKU quantities and unit prices after assembly
+expansion. Quotation and the independent checker enforce it separately; changed baskets
+and splits across services for the same retailer require a fresh quote. Generic sourced
+tariffs keep their existing behavior and historical hashes.
+
+Boundary owners: Nam Tran (A), Ishani Budhwar (B; review pending). No new agent tool or
+model authority is introduced. This implements the authorized quote investigation;
+physical usability and final retailer fulfilment remain unverified.
+
 ## Proposed
 
 Awaiting review; move to Accepted when approved.
 
-- Local beta catalogue policy (29 Nov 2026; Nam/Luis for A, Ishani for B vocabulary/contract):
-  proposed maximum ages of 24 hours for prices, 6 hours for destination stock and 24 hours
-  for delivery terms; 24 sourced colour/finish/construction tokens; the existing fixed-chair
-  rear-use assumption max(ceil(depth), 60 cm). The [review packet](../data/catalogue/beta-policy-review.md)
-  records rationale and the absence of physical validation. The typed draft has no approval
-  and approves no products. It supplies no unknown movement/anchoring measurements, delivery
-  fee or separate room geometry policy. Nam's response remains pending.
+- Extended catalogue use rules (29 Nov 2026): fixed/open-storage 60 cm approach and the
+  stopped-drawer front formula remain proposals in the unchanged
+  [extended draft](../data/catalogue/extended-use-policy-review.md). The minimal chair/bed
+  policy is now accepted above. Neither policy acceptance nor the session delegation
+  establishes physical validation, unknown movement/anchoring measurements, delivery fees,
+  individual product approval or the separate room geometry policy.
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
@@ -55,8 +72,10 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ### Fixed use allowances and proposed bed access (schema)
 
-**29 Nov 2026, software implemented under Nam's clearance/independent-A request; policy
-acceptance and human review pending.** Catalogue heuristics can now express a constant
+**29 Nov 2026, software implemented under Nam's clearance/independent-A request.** Policy
+acceptance and human review were pending at implementation. Nam subsequently accepted the
+minimal chair/bed policy [above](#accepted); physical validation and separate product review
+remain outstanding. Catalogue heuristics can now express a constant
 `fixed_allowance` with strict whole-centimetre `allowance_cm`, for the front or named sides.
 This records assumed human-use space on source-reviewed mechanically fixed sides, not an
 unknown mechanism bound or a fabricated measurement. Conflicting formula/mechanism fields

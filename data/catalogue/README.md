@@ -1,26 +1,25 @@
 # Catalogue evidence and eligibility
 
-The catalogue schema, validation/quotation and snapshot storage are implemented. There are
-**106 real candidates: 99 IKEA Germany and 7 JYSK Germany; 0 approved solver products**.
-The [beta policy review](beta-policy-review.md) now collects the proposed freshness limits,
-sourced attribute vocabulary and fixed-chair use assumption in one typed
-[draft policy](draft-beta-policy.json). It remains unapproved; its dated 106-candidate audit
-released zero snapshots. Policy acceptance and individual product review are separate.
-The separate [extended use proposal](extended-use-policy-review.md) adds typed fixed
-allowances and a concrete both-long-side80cm profile for the six complete fixed beds.
-Their source-backed mechanical facts and assumed use space remain distinct. All six
-still fail eligibility; neither the v1 nor v2 policy is approved.
-The same unapproved proposal now reserves 60 cm in front of the 17 source-reviewed fixed
-open shelves; the two drawer shelves are excluded. [The integration](fixed-shelf-use-integration-2026-11-29.json)
-retains unknown mounting geometry and missing fixing costs, so none becomes eligible.
-Six source-reviewed stopped-drawer configurations now use the draft 120 cm front rule:
-small MICKE, four JYSK desks and KULLEN. [Their integration](stopped-drawer-integration-2026-11-29.json)
-keeps conditional mechanical bounds separate from assumed standing space; all remain ineligible.
-The [minimal-selection fulfilment review](minimal-selection-fulfilment-2026-11-28.md)
-now supplies timestamp-preserving home-delivery observations for postcode 80331 in TORALD,
-HAUGA and NEIDEN plus the separate LURÖY/ÅGOTNES components. Their goods subtotal is
-EUR 184.99; published kerbside numeric limits pass, but the actual order service/fee remains
-unknown. Availability-only enrichment does not approve the products or renew other facts.
+The catalogue schema, validation, exact-order quotation and immutable storage are implemented.
+There are **106 research candidates** (99 IKEA, 7 JYSK). The separate
+[reviewed beta catalogue](minimal-beta.md) now provides **three furniture selections / five
+purchase articles**: TORALD, HAUGA and a complete NEIDEN/LURÖY/ÅGOTNES bed. At the recorded
+29 November check, all three passed eligibility and an actual solver/independent-checker run.
+Goods cost €184.99; an observed €59 delivery option gives an **indicative €243.99** exact-basket
+total for postcode 80331. Final checkout and physical usability remain unverified.
+
+Nam accepted the [minimal beta policy](beta-policy-acceptance.md); product/delivery assertions
+are explicitly automated Codex source reviews under his delegation. Fresh source observations
+expire, and changed baskets need a new quote. Original research records retain their dates and
+unapproved status. The remaining 103 candidates are not released by this beta input, so the
+80–120 validated-product commitment remains incomplete. Storage/drawer assumptions remain
+[separate proposals](extended-use-policy-review.md); missing mounting/movement facts are not zero.
+
+## Earlier research and acquisition history
+
+The following records describe earlier source/review stages. Later beta acceptance and source
+reviews above supersede their pending-policy/zero-release status only for the exact beta file.
+
 The [eight fixed-chair reviews](fixed-chair-review-2026-11-28.md) supplement the original
 98-product batch described below. Current coverage: 105 complete assembled dimension sets,
 106 image hashes and 106 actual Gemini and independent CLIP image vectors. The nine fixed
