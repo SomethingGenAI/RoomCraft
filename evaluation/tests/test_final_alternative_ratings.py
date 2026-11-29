@@ -540,3 +540,18 @@ def test_cli_missing_ratings_reports_nonzero(
     )
     assert ratings.main() == 1
     assert json.loads(capsys.readouterr().out)["missing_rating_slots"] == 18
+
+
+def test_authored_quote_options_survive_final_audit_and_rating_replay(tmp_path: Path) -> None:
+    from evaluation.tests.test_alternatives_evaluation import _multi_quote_catalogue
+    from evaluation.tests.test_final_internal import _prepare
+
+    prepared = _prepare(tmp_path, _multi_quote_catalogue())
+    result, output = run_internal(prepared, tmp_path)
+    assert result["summary"]["alternatives"]["independently_valid_cheaper_offers"] == 9
+    batch = _batch(output, tmp_path / "authored-ratings.json")
+    report = _score(output, batch)
+    assert report["verified_offers"] == 9 and report["fully_rated_offers"] == 9
+    assert report["mean_style_fully_rated_offers"] == 4.5
+    assert report["registered_top_three_coverage_complete"]
+    assert not report["kpi_completion_certified"]

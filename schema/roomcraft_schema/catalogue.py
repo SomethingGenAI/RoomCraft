@@ -208,6 +208,12 @@ class AssemblyPart(StrictModel):
         default=None,
         description="Unknown delivery may be retained in research; it blocks assembly eligibility.",
     )
+    delivery_rule_ids: list[Id] = Field(default_factory=list, max_length=100)
+
+    @model_validator(mode="after")
+    def _delivery_references(self) -> AssemblyPart:
+        _check_delivery_references(self.delivery_rule_id, self.delivery_rule_ids)
+        return self
 
 
 class AssemblyEvidence(StrictModel):
@@ -261,7 +267,25 @@ class CatalogueProduct(StrictModel):
     )
     fulfilment: FulfilmentEvidence | None = None
     delivery_rule_id: Id | None = None
+    delivery_rule_ids: list[Id] = Field(
+        default_factory=list,
+        max_length=100,
+        description="Explicit alternative exact-basket quote references. Use this list or the "
+        "legacy single reference, never both. Selection must resolve a complete current quote.",
+    )
     approval: Approval | None = None
+
+    @model_validator(mode="after")
+    def _delivery_references(self) -> CatalogueProduct:
+        _check_delivery_references(self.delivery_rule_id, self.delivery_rule_ids)
+        return self
+
+
+def _check_delivery_references(single: str | None, options: list[str]) -> None:
+    if single is not None and options:
+        raise ValueError("use a single delivery reference or quote options, not both")
+    if len(options) != len(set(options)):
+        raise ValueError("delivery quote references must be unique")
 
 
 class CatalogueDelivery(StrictModel):
@@ -342,8 +366,32 @@ class ProductAssessment(StrictModel):
         return self
 
 
+class CatalogueQuoteOptions(StrictModel):
+    """Current approved quote choices, deliberately not a resolved DeliveryContext."""
+
+    rules: dict[Id, DeliveryRule]
+    product_rule_ids: dict[Id, list[Id]]
+    rejected: dict[Id, dict[Id, list[EligibilityIssue]]] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _references(self) -> CatalogueQuoteOptions:
+        if any(key != rule.id for key, rule in self.rules.items()):
+            raise ValueError("quote option keys must match their rule IDs")
+        if any(
+            rule.exact_basket is None or rule.limits is not None for rule in self.rules.values()
+        ):
+            raise ValueError(
+                "quote options require complete exact flat quotes without package terms"
+            )
+        for ids in self.product_rule_ids.values():
+            if not ids or len(ids) != len(set(ids)) or not set(ids).issubset(self.rules):
+                raise ValueError("product quote options must name unique validated rules")
+        return self
+
+
 class CatalogueValidation(StrictModel):
     snapshot_id: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
     validated_at: AwareDatetime
     assessments: list[ProductAssessment]
     delivery: DeliveryContext
+    quote_options: CatalogueQuoteOptions | None = None

@@ -11,6 +11,7 @@ from catalogue_fixtures import NOW, approve_record, source_length
 from roomcraft_api import alternatives
 from roomcraft_api.alternatives import find_similar_for_less
 from roomcraft_api.catalogue import validate_catalogue
+from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.embeddings import content_hash
 from roomcraft_schema import (
     CatalogueItem,
@@ -130,6 +131,7 @@ def _setup(catalogue: CatalogueFile, *, keep_other: bool = True) -> Scenario:
         max_products=10,
         solve=SolveLimits(time_limit_s=5, max_candidates=20),
     )
+    context.delivery = resolve_delivery(selection, checked)
     solved = solve_layout(room, selection, context, limits.solve)
     assert solved.status == "verified", solved
     space = EmbeddingSpace(

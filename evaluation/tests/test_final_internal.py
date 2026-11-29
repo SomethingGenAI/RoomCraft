@@ -15,6 +15,7 @@ from evaluation.alternatives import DevelopmentRegistry
 from evaluation.dataset import allocate_sources, sha256
 from evaluation.final import EngineRequest, RoomEngineExpectations
 from evaluation.tests.test_alternatives_evaluation import _catalogue, _target
+from roomcraft_schema.catalogue import CatalogueFile
 
 
 def _json(path: Path, value: object) -> None:
@@ -24,6 +25,10 @@ def _json(path: Path, value: object) -> None:
 
 @pytest.fixture
 def prepared(tmp_path: Path) -> tuple[Path, freeze.FreezeIndex, dict]:
+    return _prepare(tmp_path, _catalogue())
+
+
+def _prepare(tmp_path: Path, catalogue: CatalogueFile) -> tuple[Path, freeze.FreezeIndex, dict]:
     root = tmp_path / "private"
     split = allocate_sources("authored-internal-tests-only")
     inventory = freeze.EvaluationCase(
@@ -57,7 +62,6 @@ def prepared(tmp_path: Path) -> tuple[Path, freeze.FreezeIndex, dict]:
         _json(root / case.input_path, {"text": "Authored wish " + case.id})
         _json(root / case.expected_path, {"ungraded": True})
         _json(root / case.provenance_path, {"source": "Authored temporary fixture"})
-    catalogue = _catalogue()
     target, vectors = _target(catalogue)
     requests = []
     for budget in inventory.budgets_cents:

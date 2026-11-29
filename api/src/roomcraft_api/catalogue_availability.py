@@ -12,7 +12,7 @@ import json
 import re
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import parse_qs, urlsplit
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictBool, StrictStr
@@ -112,6 +112,7 @@ def enrich_ikea_availability(
     source_url: str,
     postal_code: str,
     observed_at: datetime,
+    item_type: Literal["ART", "SPR"] = "ART",
 ) -> CatalogueProduct:
     """Return a new unapproved observation, preserving other product facts and image identity.
 
@@ -119,10 +120,14 @@ def enrich_ikea_availability(
     The provider's response timestamp is retained as the observation age, so replaying older
     bytes cannot make them fresh. Internal update times are retained too. Full source bytes
     should be kept with the SHA-256 receipt outside Git; headers/cookies are not evidence.
+    Combination stock requires an explicit SPR source interpretation by the importer; it
+    never supplies missing components or stock for a separately bought mattress/base.
     """
     original = CatalogueProduct.model_validate(original.model_dump())
     if original.retailer_id != "ikea_de" or not re.fullmatch(r"[0-9]{8}", original.variant_id):
         raise ValueError("requires an exact IKEA Germany article")
+    if item_type not in ("ART", "SPR"):
+        raise ValueError("requires an explicit ART or SPR source item type")
     if not re.fullmatch(r"[0-9]{5}", postal_code):
         raise ValueError("requires an explicit German postcode")
     if observed_at.tzinfo is None or observed_at.utcoffset() is None:
@@ -139,7 +144,7 @@ def enrich_ikea_availability(
         record
         for record in response.availabilities
         if record.itemKey.itemNo == original.variant_id
-        and record.itemKey.itemType == "ART"
+        and record.itemKey.itemType == item_type
         and record.classUnitKey.classUnitType == "RU"
         and record.classUnitKey.classUnitCode == "DE"
         and record.zipCode == postal_code
@@ -180,7 +185,9 @@ def enrich_ikea_availability(
         evidence=Evidence(
             url=source_url,
             observed_at=response.timestamp,
-            locator="Public product-page availability response: exact ART item, RU DE, zipCode",
+            locator=(
+                f"Public product-page availability response: exact {item_type} item, RU DE, zipCode"
+            ),
             excerpt=json.dumps(excerpt, ensure_ascii=False, separators=(",", ":")),
         ),
     )
@@ -194,6 +201,7 @@ def main() -> int:
     parser.add_argument("response", type=Path)
     parser.add_argument("--source-url", required=True)
     parser.add_argument("--postal-code", required=True)
+    parser.add_argument("--item-type", choices=("ART", "SPR"), default="ART")
     parser.add_argument("--observed-at", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -210,6 +218,7 @@ def main() -> int:
             source_url=args.source_url,
             postal_code=args.postal_code,
             observed_at=datetime.fromisoformat(args.observed_at),
+            item_type=args.item_type,
         )
         with args.output.open("x") as handle:
             handle.write(result.model_dump_json(indent=2) + chr(10))

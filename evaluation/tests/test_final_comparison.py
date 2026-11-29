@@ -932,3 +932,114 @@ def test_code_identity_covers_frozen_engine_contract() -> None:
     assert identity["source_hashes"]["evaluation/final.py"] == sha256(
         (k4.ROOT / "evaluation/final.py").read_bytes()
     )
+
+
+def test_historical_complete_settings_bind_read_only_pairing_without_new_defaults(
+    fixture: Fixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    legacy = fixture.expected.configuration.baseline_settings.model_dump(mode="json")
+    legacy.pop("api_version")
+    legacy.pop("thinking_level")
+    legacy.update(thinking_budget=1024, temperature=0)
+    fixture.expected.configuration.baseline_settings = BaselineSettings.from_record(legacy)
+    fixture.save_expected()
+    original = (fixture.root / "room/provenance.json").read_bytes()
+    monkeypatch.setenv("BASELINE_API_VERSION", "v1beta")
+    monkeypatch.setenv("BASELINE_THINKING_LEVEL", "high")
+    study = fixture.capture()
+    assert study.registry.baseline_settings.model_dump(mode="json") == legacy
+    assert study.registry.baseline_settings.api_version is None
+    # The fixture provider is a synthetic double; this creates authored historical bytes,
+    # never a live execution of the obsolete controls. Pairing itself is read-only.
+    run, generated = fixture.generate()
+    assert _read(run / "run.json")["provider"]["settings"] == legacy
+    join = fixture.join(run, generated["run_sha256"])
+    source_bytes = {str(p): p.read_bytes() for p in run.rglob("*") if p.is_file()}
+    _, result = fixture.pair(join)
+    assert result["summary"]["registered_trials"] == 3
+    assert result["summary"]["baseline_states"] == {"invalid": 3}
+    assert source_bytes == {str(p): p.read_bytes() for p in run.rglob("*") if p.is_file()}
+    assert (fixture.root / "room/provenance.json").read_bytes() == original
+
+
+def test_historical_controls_cannot_execute_and_explain_required_migration(
+    fixture: Fixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from evaluation import baseline_provider
+
+    fixture.expected.configuration.baseline_settings.thinking_budget = 0
+    fixture.save_expected()
+    monkeypatch.setattr(final, "GeminiBaseline", baseline_provider.GeminiBaseline)
+    monkeypatch.setattr(
+        baseline_provider.genai, "Client", lambda **kwargs: pytest.fail("live client")
+    )
+    output, evidence = fixture.generate()
+    assert evidence["summary"]["registered_outcomes"] == {"not_attempted": 3}
+    assert (
+        _read(output / "run.json")["provider"]["setup_error"]
+        == "LEGACY_GENERATION_SETTINGS_REQUIRE_MIGRATION"
+    )
+    assert not fixture.calls
+
+
+@pytest.mark.parametrize("tamper", [None, "quote_fee", "quote_membership"])
+def test_authored_final_capture_reconstructs_each_basket_from_sealed_catalogue(
+    fixture: Fixture, tamper: str | None
+) -> None:
+    from evaluation.tests.test_alternatives_evaluation import _multi_quote_catalogue
+    from roomcraft_api.catalogue import validate_catalogue
+
+    catalogue = _multi_quote_catalogue()
+    target, vectors = _target(catalogue)
+    target.context.required_item_ids.append("kept")
+    checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    fixture.expected.configuration.catalogue = catalogue
+    fixture.expected.configuration.ranking_space = vectors.space
+    for request in fixture.expected.requests:
+        budget = request.case.context.budget_cents
+        request.case.context = target.context.model_copy(deep=True)
+        request.case.context.budget_cents = budget
+        request.case.initial_selection = target.source.model_copy(deep=True)
+        request.case.initial_selection.budget_cents = budget
+        request.case.initial_selection.placements = []
+        request.case.initial_selection.verification = None
+        request.case.initial_selection.delivery = None
+        request.case.catalogue_validation = checked.model_copy(deep=True)
+        if tamper == "quote_fee":
+            request.case.catalogue_validation.quote_options.rules["quote_cheap_0"].fee_cents = 0
+        elif tamper == "quote_membership":
+            request.case.catalogue_validation.quote_options.product_rule_ids["test_product"].remove(
+                "quote_cheap_0"
+            )
+    engine = RoomEngineExpectations(
+        requests=[
+            EngineRequest(
+                budget_cents=r.case.context.budget_cents,
+                selection=r.case.initial_selection,
+                context=r.case.context,
+            )
+            for r in fixture.expected.requests
+        ]
+    )
+    (fixture.root / "room/expected.json").write_text(engine.model_dump_json())
+    fixture.save_expected()
+    for product in catalogue.products:
+        (fixture.base / f"{product.id}.image").write_bytes(product.id.encode())
+    run, generated = fixture.generate()
+    assert generated["summary"]["registered_trials"] == 3
+    if tamper is not None:
+        assert generated["summary"]["registered_outcomes"] == {"invalid_frozen_input": 3}
+        assert not fixture.calls
+        return
+    original = {str(p): p.read_bytes() for p in run.rglob("*") if p.is_file()}
+    assert generated["summary"]["registered_outcomes"] == {"invalid": 3}
+    join = fixture.join(run, generated["run_sha256"])
+    output, result = fixture.pair(join)
+    assert result["summary"]["presentation_ready_pairs"] == 3
+    assert result["summary"]["baseline_states"] == {"invalid": 3}
+    for path in (output / "presentations").glob("*.json"):
+        export = _read(path)
+        assert set(export["contexts"]) == {"A", "B"} and "context" not in export
+        assert {r["total_cents"] for r in export["reports"].values()} == {10998, 10198}
+    assert original == {str(p): p.read_bytes() for p in run.rglob("*") if p.is_file()}
+    assert len(fixture.calls) == 3

@@ -26,6 +26,7 @@ from roomcraft_solver.costing import quote_delivery
 from roomcraft_solver.placement import solve_layout
 
 from .catalogue import validate_catalogue
+from .catalogue_quotes import resolve_delivery
 from .embeddings import CatalogueVectorIndex, content_hash
 
 
@@ -90,11 +91,15 @@ def find_similar_for_less(
         if isinstance(item, CatalogueItem) and item.product_id in eligible:
             access[item.id] = list(products[item.product_id].access_sides)
     # Always load current facts from catalogue validation, never from a ranked/model item.
+    try:
+        source_delivery = resolve_delivery(source, validation)
+    except ValueError:
+        return finish("invalid_input", "Source plan has no current supported delivery quotation.")
     context = VerificationContext.model_validate(
         {
             **context.model_dump(),
             "products": eligible,
-            "delivery": validation.delivery,
+            "delivery": source_delivery,
             "access_sides": access,
         }
     )
@@ -141,6 +146,7 @@ def find_similar_for_less(
         candidate_context = context.model_copy(deep=True)
         candidate_context.access_sides[target.id] = list(products[hit.product_id].access_sides)
         try:
+            candidate_context.delivery = resolve_delivery(candidate, validation)
             candidate.delivery = quote_delivery(candidate, candidate_context)
         except ValueError:
             attempts.append(

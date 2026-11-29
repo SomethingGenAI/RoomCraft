@@ -9,8 +9,8 @@ Priorities, in order: the verified planning flow, a working live demo, evaluatio
 
 Current engineering branch: shared schema, placement/checker/recovery libraries, catalogue
 storage/retrieval and evaluation tooling are implemented. The production HTTP application and
-`web/` remain scaffolds; a three-selection real beta catalogue is reviewed; broader catalogue completion and B integration
-remain pending. See
+`web/` remain scaffolds; a 20-selection real beta catalogue has dated source reviews and
+exact-basket quotes. Broader catalogue completion and B integration remain pending. See
 [catalogue status](data/catalogue/README.md) and [evaluation evidence](evaluation/README.md).
 Setup and run commands are in the [README](README.md#local-setup).
 

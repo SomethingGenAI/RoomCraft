@@ -89,7 +89,7 @@ def summarize(results: list[BaselineResult]) -> dict:
             "Authored fixture wishes/facts; candidate pools contain the initial products only.",
             "Real B agent integration, same-model paired runs and style selection remain pending.",
             "One uncorrected generation per trial; failed and missing outputs count.",
-            "Settings/revision/output recorded; temperature zero is not necessarily repeatable.",
+            "Settings/revision/output recorded; model responses need not be repeatable.",
             "Engine references contain no model calls; these are not full-system K6 measurements.",
             "Costs are configured USD estimates/reservations, not billing or EUR K6 evidence.",
             "No held-out, K4 human preference, CLIP, physical or UAT result.",

@@ -17,6 +17,7 @@ from roomcraft_schema.catalogue import (
     CatalogueFile,
     CataloguePolicy,
     CatalogueProduct,
+    CatalogueQuoteOptions,
     CatalogueValidation,
     DerivedClearance,
     EligibilityIssue,
@@ -74,6 +75,13 @@ def _omit_unspecified_policy_fields(policy: dict[str, object]) -> None:
 def _omit_unspecified_additions(product: dict[str, object]) -> None:
     # Bounds were added after immutable catalogue storage. An absent bound and explicit null
     # have the same meaning; preserve old review/snapshot hashes when neither was supplied.
+    if not product.get("delivery_rule_ids"):
+        product.pop("delivery_rule_ids", None)
+    assembly = product.get("assembly")
+    if isinstance(assembly, dict):
+        for part in assembly["parts"]:
+            if not part.get("delivery_rule_ids"):
+                part.pop("delivery_rule_ids", None)
     price = product.get("price")
     if isinstance(price, dict):
         for key in ("valid_from", "valid_until"):
@@ -127,193 +135,265 @@ def validate_catalogue(
     policy_issues = _review(policy, "policy", as_of)
     rules = {r.id: r for r in catalogue.delivery_rules}
     assessments = []
+    options = CatalogueQuoteOptions(rules={}, product_rule_ids={})
     for product in catalogue.products:
-        issues = policy_issues + _review(product, "product", as_of)
-        sources = [
-            s
-            for s in (
-                product.identity_evidence,
-                product.access_evidence,
-                product.dimensions.evidence if product.dimensions else None,
-                product.price.evidence if product.price else None,
-                product.availability.evidence if product.availability else None,
-                product.clearance.evidence if product.clearance else None,
-            )
-            if s is not None
-        ]
-        sources.extend(product.use_evidence)
-        if product.assembly is not None:
-            from .catalogue_assembly import assembly_sources
-
-            sources.extend(assembly_sources(product.assembly))
-        if product.wall_anchoring is not None:
-            sources.append(product.wall_anchoring.evidence)
-        if product.fulfilment is not None:
-            fulfilment = product.fulfilment
-            sources.extend(
-                p.evidence
-                for p in (fulfilment.reference_price, fulfilment.surcharge)
-                if p is not None
-            )
-            for package in fulfilment.packages:
-                sources.extend((package.evidence, package.dimensions.evidence))
-        for source in sources:
-            issues.extend(_source(source, "evidence", as_of))
-            if product.approval is not None and product.approval.reviewed_at < source.observed_at:
-                issues.append(
-                    _issue("product", "REVIEW_OUTDATED", "Review predates source observation.")
-                )
-        for field in (
-            "identity_evidence",
-            "category",
-            "image_url",
-            "dimensions",
-            "price",
-            "availability",
-            "clearance",
-            "access_evidence",
-            "delivery_rule_id",
-        ):
-            if getattr(product, field) is None:
-                issues.append(_issue(field, "MISSING", "Required catalogue evidence is missing."))
-        if not product.style_tags or not set(product.style_tags).issubset(policy.style_tags):
-            issues.append(
-                _issue("style_tags", "UNSUPPORTED", "Style tags must use the agreed vocabulary.")
-            )
-        if not product.access_sides or len(set(product.access_sides)) != len(product.access_sides):
-            issues.append(
-                _issue("access_sides", "MISSING", "Explicit unique access sides are required.")
-            )
-        if product.complete_for_use is not True or (
-            product.required_component_ids and product.assembly is None
-        ):
-            issues.append(
-                _issue(
-                    "components",
-                    "INCOMPLETE_PRODUCT",
-                    "Required components must be included and costed.",
-                )
-            )
-        if not product.use_evidence:
-            issues.append(
-                _issue(
-                    "use_evidence", "MISSING", "Component and installation evidence is required."
-                )
-            )
-        if product.installation is None:
-            issues.append(_issue("installation", "MISSING", "Installation review is required."))
-        elif product.installation not in ("freestanding", "wall_anchored"):
-            issues.append(
-                _issue(
-                    "installation",
-                    "UNSUPPORTED",
-                    "Elevated wall mounting and other installation types are unsupported.",
-                )
-            )
-        anchoring = _derive_anchoring(product, issues)
-        dimensions = None
-        if product.dimensions is not None:
-            dims = product.dimensions
-            if dims.kind != "assembled":
-                issues.append(
-                    _issue(
-                        "dimensions", "UNSUPPORTED", "Packaging dimensions cannot establish fit."
-                    )
-                )
-            dimensions = tuple(_ceil(centimetres(v)) for v in (dims.width, dims.depth, dims.height))
-            if min(dimensions) <= 0:
-                issues.append(
-                    _issue("dimensions", "INVALID_VALUE", "Assembled dimensions must be positive.")
-                )
-        price_cents = _commercial_facts(product, policy, postal_code, as_of, issues)
-        clearance = _derive_clearance(product, policy, issues)
-        tariff = rules.get(product.delivery_rule_id)
-        terms = None
-        if tariff is None or tariff.rule is None:
-            issues.append(
-                _issue("delivery", "MISSING", "A supported, sourced delivery rule is required.")
-            )
-        else:
-            issues.extend(_review(tariff, "delivery", as_of))
-            issues.extend(
-                _source(tariff.evidence, "delivery", as_of, policy.max_delivery_age_hours)
-            )
-            if (
-                tariff.approval is not None
-                and tariff.approval.reviewed_at < tariff.evidence.observed_at
-            ):
-                issues.append(
-                    _issue(
-                        "delivery", "REVIEW_OUTDATED", "Delivery review predates the observation."
-                    )
-                )
-            if tariff.rule.retailer_id != product.retailer_id:
-                issues.append(
-                    _issue("delivery", "INVALID_VALUE", "Tariff belongs to a different retailer.")
-                )
-            if postal_code not in tariff.rule.postal_codes:
-                issues.append(
-                    _issue("delivery", "DESTINATION", "Tariff does not cover the destination.")
-                )
-            terms = _delivery_terms(product, tariff.rule, policy, issues, as_of)
-        purchase_lines = []
-        if product.assembly is not None and dimensions is not None and price_cents is not None:
-            from .catalogue_assembly import compile_assembly
-
-            dimensions, purchase_lines = compile_assembly(
+        if not product.delivery_rule_ids:
+            assessment, terms = _assess_product(
                 product,
                 policy,
+                policy_issues,
+                rules,
+                product.delivery_rule_id,
                 postal_code,
                 as_of,
-                dimensions,
-                price_cents,
-                tariff.rule if tariff is not None else None,
-                terms,
-                issues,
+                option_mode=False,
             )
-            if purchase_lines:
-                price_cents = sum(line.quantity * line.unit_price_cents for line in purchase_lines)
-        snapshot = None
-        if not issues:
-            assert dimensions is not None and price_cents is not None and clearance is not None
-            assert tariff is not None and tariff.rule is not None and product.price is not None
-            snapshot = ProductSnapshot(
-                w_cm=dimensions[0],
-                d_cm=dimensions[1],
-                height_cm=dimensions[2],
-                wall_anchoring=anchoring,
-                front_clearance_cm=clearance.front_cm,
-                left_clearance_cm=clearance.other_sides_cm["left"],
-                back_clearance_cm=clearance.other_sides_cm["back"],
-                right_clearance_cm=clearance.other_sides_cm["right"],
-                price_cents=price_cents,
-                delivery_fee_cents=0,
-                delivery_mode="order",
-                price_checked_at=min(line.price_checked_at for line in purchase_lines)
-                if purchase_lines
-                else product.price.evidence.observed_at.date(),
-                purchase_lines=purchase_lines,
+            assessments.append(assessment)
+            if assessment.eligible:
+                tariff = rules[product.delivery_rule_id]
+                delivery.rules[tariff.id] = tariff.rule
+                delivery.product_rule_ids[product.id] = tariff.id
+                if terms is not None and not assessment.snapshot.purchase_lines:
+                    delivery.product_terms[product.id] = terms
+            continue
+        accepted = None
+        rejected = {}
+        for rule_id in product.delivery_rule_ids:
+            assessment, _ = _assess_product(
+                product,
+                policy,
+                policy_issues,
+                rules,
+                rule_id,
+                postal_code,
+                as_of,
+                option_mode=True,
             )
-            delivery.rules[tariff.id] = tariff.rule
-            delivery.product_rule_ids[product.id] = tariff.id
-            if terms is not None and not purchase_lines:
-                delivery.product_terms[product.id] = terms
-        assessments.append(
-            ProductAssessment(
-                product_id=product.id,
-                eligible=not issues,
-                issues=issues,
-                clearance=clearance,
-                snapshot=snapshot,
-                access_sides=product.access_sides,
-            )
-        )
+            if not assessment.eligible:
+                rejected[rule_id] = assessment.issues
+                continue
+            accepted = assessment
+            options.rules[rule_id] = rules[rule_id].rule
+            options.product_rule_ids.setdefault(product.id, []).append(rule_id)
+        if rejected:
+            options.rejected[product.id] = rejected
+        # Failed alternatives remain diagnostic data, not blockers for a usable option.
+        assessments.append(accepted if accepted is not None else assessment)
     return CatalogueValidation(
         snapshot_id=catalogue_snapshot_id(catalogue),
         validated_at=as_of,
         assessments=assessments,
         delivery=delivery,
+        quote_options=options if any(p.delivery_rule_ids for p in catalogue.products) else None,
     )
+
+
+def _assess_product(
+    product: CatalogueProduct,
+    policy: CataloguePolicy,
+    policy_issues: list[EligibilityIssue],
+    rules: dict[str, CatalogueDelivery],
+    delivery_rule_id: str | None,
+    postal_code: str,
+    as_of: datetime,
+    *,
+    option_mode: bool,
+) -> tuple[ProductAssessment, DeliveryProductTerms | None]:
+    """Assess the original approved record against one explicitly declared quote."""
+    issues = policy_issues + _review(product, "product", as_of)
+    sources = [
+        s
+        for s in (
+            product.identity_evidence,
+            product.access_evidence,
+            product.dimensions.evidence if product.dimensions else None,
+            product.price.evidence if product.price else None,
+            product.availability.evidence if product.availability else None,
+            product.clearance.evidence if product.clearance else None,
+        )
+        if s is not None
+    ]
+    sources.extend(product.use_evidence)
+    if product.assembly is not None:
+        from .catalogue_assembly import assembly_sources
+
+        sources.extend(assembly_sources(product.assembly))
+    if product.wall_anchoring is not None:
+        sources.append(product.wall_anchoring.evidence)
+    if product.fulfilment is not None:
+        fulfilment = product.fulfilment
+        sources.extend(
+            p.evidence for p in (fulfilment.reference_price, fulfilment.surcharge) if p is not None
+        )
+        for package in fulfilment.packages:
+            sources.extend((package.evidence, package.dimensions.evidence))
+    for source in sources:
+        issues.extend(_source(source, "evidence", as_of))
+        if product.approval is not None and product.approval.reviewed_at < source.observed_at:
+            issues.append(
+                _issue("product", "REVIEW_OUTDATED", "Review predates source observation.")
+            )
+    for field in (
+        "identity_evidence",
+        "category",
+        "image_url",
+        "dimensions",
+        "price",
+        "availability",
+        "clearance",
+        "access_evidence",
+    ):
+        if getattr(product, field) is None:
+            issues.append(_issue(field, "MISSING", "Required catalogue evidence is missing."))
+    if not product.style_tags or not set(product.style_tags).issubset(policy.style_tags):
+        issues.append(
+            _issue("style_tags", "UNSUPPORTED", "Style tags must use the agreed vocabulary.")
+        )
+    if not product.access_sides or len(set(product.access_sides)) != len(product.access_sides):
+        issues.append(
+            _issue("access_sides", "MISSING", "Explicit unique access sides are required.")
+        )
+    if product.complete_for_use is not True or (
+        product.required_component_ids and product.assembly is None
+    ):
+        issues.append(
+            _issue(
+                "components",
+                "INCOMPLETE_PRODUCT",
+                "Required components must be included and costed.",
+            )
+        )
+    if not product.use_evidence:
+        issues.append(
+            _issue("use_evidence", "MISSING", "Component and installation evidence is required.")
+        )
+    if product.installation is None:
+        issues.append(_issue("installation", "MISSING", "Installation review is required."))
+    elif product.installation not in ("freestanding", "wall_anchored"):
+        issues.append(
+            _issue(
+                "installation",
+                "UNSUPPORTED",
+                "Elevated wall mounting and other installation types are unsupported.",
+            )
+        )
+    anchoring = _derive_anchoring(product, issues)
+    dimensions = None
+    if product.dimensions is not None:
+        dims = product.dimensions
+        if dims.kind != "assembled":
+            issues.append(
+                _issue("dimensions", "UNSUPPORTED", "Packaging dimensions cannot establish fit.")
+            )
+        dimensions = tuple(_ceil(centimetres(v)) for v in (dims.width, dims.depth, dims.height))
+        if min(dimensions) <= 0:
+            issues.append(
+                _issue("dimensions", "INVALID_VALUE", "Assembled dimensions must be positive.")
+            )
+    price_cents = _commercial_facts(product, policy, postal_code, as_of, issues)
+    clearance = _derive_clearance(product, policy, issues)
+    tariff = rules.get(delivery_rule_id)
+    terms = None
+    if delivery_rule_id is None:
+        issues.append(
+            _issue("delivery_rule_id", "MISSING", "Required catalogue evidence is missing.")
+        )
+    if tariff is None or tariff.rule is None:
+        issues.append(
+            _issue("delivery", "MISSING", "A supported, sourced delivery rule is required.")
+        )
+    else:
+        issues.extend(_review(tariff, "delivery", as_of))
+        issues.extend(_source(tariff.evidence, "delivery", as_of, policy.max_delivery_age_hours))
+        if (
+            tariff.approval is not None
+            and tariff.approval.reviewed_at < tariff.evidence.observed_at
+        ):
+            issues.append(
+                _issue("delivery", "REVIEW_OUTDATED", "Delivery review predates the observation.")
+            )
+        if tariff.rule.retailer_id != product.retailer_id:
+            issues.append(
+                _issue("delivery", "INVALID_VALUE", "Tariff belongs to a different retailer.")
+            )
+        if postal_code not in tariff.rule.postal_codes:
+            issues.append(
+                _issue("delivery", "DESTINATION", "Tariff does not cover the destination.")
+            )
+        if option_mode and (tariff.rule.exact_basket is None or tariff.rule.limits is not None):
+            issues.append(
+                _issue(
+                    "delivery",
+                    "UNSUPPORTED",
+                    "Quote options require exact flat quotes without package terms.",
+                )
+            )
+        terms = _delivery_terms(product, tariff.rule, policy, issues, as_of)
+    purchase_lines = []
+    if product.assembly is not None and dimensions is not None and price_cents is not None:
+        from .catalogue_assembly import compile_assembly
+
+        dimensions, purchase_lines = compile_assembly(
+            product,
+            policy,
+            postal_code,
+            as_of,
+            dimensions,
+            price_cents,
+            tariff.rule if tariff is not None else None,
+            terms,
+            issues,
+            delivery_rule_id=delivery_rule_id,
+        )
+        if purchase_lines:
+            price_cents = sum(line.quantity * line.unit_price_cents for line in purchase_lines)
+    if option_mode and tariff is not None and tariff.rule is not None and price_cents is not None:
+        expected = {
+            (line.product_id, line.unit_price_cents): line.quantity
+            for line in tariff.rule.exact_basket or []
+        }
+        purchases = (
+            [(line.product_id, line.unit_price_cents, line.quantity) for line in purchase_lines]
+            if purchase_lines
+            else [(product.id, price_cents, 1)]
+        )
+        if any(expected.get((sku, price), 0) < quantity for sku, price, quantity in purchases):
+            issues.append(
+                _issue(
+                    "delivery",
+                    "INVALID_VALUE",
+                    "Quote omits current purchased SKU quantities or unit prices.",
+                )
+            )
+    snapshot = None
+    if not issues:
+        assert dimensions is not None and price_cents is not None and clearance is not None
+        assert tariff is not None and tariff.rule is not None and product.price is not None
+        snapshot = ProductSnapshot(
+            w_cm=dimensions[0],
+            d_cm=dimensions[1],
+            height_cm=dimensions[2],
+            wall_anchoring=anchoring,
+            front_clearance_cm=clearance.front_cm,
+            left_clearance_cm=clearance.other_sides_cm["left"],
+            back_clearance_cm=clearance.other_sides_cm["back"],
+            right_clearance_cm=clearance.other_sides_cm["right"],
+            price_cents=price_cents,
+            delivery_fee_cents=0,
+            delivery_mode="order",
+            price_checked_at=min(line.price_checked_at for line in purchase_lines)
+            if purchase_lines
+            else product.price.evidence.observed_at.date(),
+            purchase_lines=purchase_lines,
+        )
+    return ProductAssessment(
+        product_id=product.id,
+        eligible=not issues,
+        issues=issues,
+        clearance=clearance,
+        snapshot=snapshot,
+        access_sides=product.access_sides,
+    ), terms
 
 
 def _commercial_facts(

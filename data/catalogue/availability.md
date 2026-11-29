@@ -15,9 +15,12 @@ After capturing the response body and its acquisition time, create a separate re
 uv run python -m roomcraft_api.catalogue_availability candidate.json response.json --source-url 'https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=12345678&zip=80331' --postal-code 80331 --observed-at ACTUAL_ISO_ACQUISITION_TIME --output new-candidate.json
 ~~~
 
-The example article number is a placeholder, not a real observation. Combination (SPR) stock
-and JYSK are not supported by this first adapter. No public API credentials or header replay
-are installed. Use the website normally or an authorized source capture; a direct unauthenticated
+The example article number is a placeholder, not a real observation. Individual articles
+default to `ART`; a source-confirmed combination requires explicit `--item-type SPR`. The
+response must match that exact type as well as the variant, country and postcode. Bundle
+availability cannot supply stock for a separately purchased mattress/base or complete an
+unfinished recipe. JYSK is not supported by this adapter. It installs no API credentials or
+header replay. Use the website normally or an authorized source capture; a direct unauthenticated
 browser fetch failed during this research, while the site's ordinary request succeeded.
 
 A successful transformation replaces only availability evidence and clears product approval.

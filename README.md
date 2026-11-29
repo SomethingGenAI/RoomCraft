@@ -14,9 +14,10 @@ catalogue validation/storage, embeddings, verified cheaper alternatives, optiona
 feng shui preferences and code-owned explanation facts. The frontend and
 HTTP application remain scaffolds; the libraries are not yet a complete user-facing flow.
 There are 106 sourced product candidates with Gemini and independent CLIP image vectors,
-with three furniture selections now available in a separately reviewed, freshness-gated
-[real beta catalogue](data/catalogue/minimal-beta.md). Its delivery quote is indicative and
-limited to one exact basket; the full validated catalogue remains incomplete. See
+with 20 furniture selections in a separately reviewed, freshness-gated
+[real beta catalogue](data/catalogue/alternatives-beta.md): six desks, eight chairs and six
+complete beds. Indicative delivery quotes cover 18 exact three-item baskets and one residual
+basket; unquoted combinations are blocked. The full validated catalogue remains incomplete. See
 [catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
 [development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
 Nam's separate local engineering demo calls these libraries with isolated synthetic fixtures

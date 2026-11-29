@@ -2,16 +2,18 @@
 
 The catalogue schema, validation, exact-order quotation and immutable storage are implemented.
 There are **106 research candidates** (99 IKEA, 7 JYSK). The separate
-[reviewed beta catalogue](minimal-beta.md) now provides **three furniture selections / five
-purchase articles**: TORALD, HAUGA and a complete NEIDEN/LURÖY/ÅGOTNES bed. At the recorded
-29 November check, all three passed eligibility and an actual solver/independent-checker run.
-Goods cost €184.99; an observed €59 delivery option gives an **indicative €243.99** exact-basket
-total for postcode 80331. Final checkout and physical usability remain unverified.
+[expanded reviewed beta catalogue](alternatives-beta.md) provides **20 furniture selections**:
+six desks, eight chairs and six complete beds. At the recorded 29 November check, all 20
+passed eligibility. Its 19 exact quotes cover 18 of 288 possible three-item combinations
+plus one residual basket; every supported basket passed an actual solve and independent check.
+The initial TORALD/HAUGA/complete NEIDEN basket remains **indicative €243.99** delivered to
+80331; SANDSBERG substitutions cost €226.00. Unquoted combinations are blocked.
+Final checkout and physical usability remain unverified.
 
 Nam accepted the [minimal beta policy](beta-policy-acceptance.md); product/delivery assertions
 are explicitly automated Codex source reviews under his delegation. Fresh source observations
 expire, and changed baskets need a new quote. Original research records retain their dates and
-unapproved status. The remaining 103 candidates are not released by this beta input, so the
+unapproved status. The remaining 86 candidates are not released by this beta input, so the
 80–120 validated-product commitment remains incomplete. Storage/drawer assumptions remain
 [separate proposals](extended-use-policy-review.md); missing mounting/movement facts are not zero.
 
@@ -325,6 +327,38 @@ The independent checker separately reconstructs groups, prices and charges from 
 rules and compares the stored summary. Quote changes invalidate verification. Legacy schema
 fixtures retain per-item mode; newly validated catalogue products cannot fall back to it.
 
+### Several observed basket quotes
+
+One immutable catalogue can retain multiple individually evidenced and approved
+`CatalogueDelivery` records. A product or purchased assembly part declares either its legacy
+`delivery_rule_id` or unique `delivery_rule_ids`, never both. Every purchased component must
+explicitly support the chosen quote. Multiple options currently support only complete flat
+per-order `exact_basket` quotes without package limits or conditional charges. Existing single
+tariffs retain their conditional-term support; empty new reference fields preserve old hashes.
+
+`validate_catalogue()` checks each declared option independently. Invalid, stale or unapproved
+options remain in `CatalogueValidation.quote_options.rejected`; another valid option can keep
+the product eligible. Plural references remain **unresolved**: they are not copied into
+`validation.delivery.product_rule_ids`, and direct quotation/solving fails closed.
+
+After validating current sources, call
+`roomcraft_api.catalogue_quotes.resolve_delivery(selection, validation)` for the complete
+selection and put the returned ordinary `DeliveryContext` into the trusted verification context.
+It intersects all selected products' options per retailer, expands complete assemblies, and
+matches the entire SKU/quantity/unit-price basket at the validated postcode. If several approved
+quotes match, it chooses the lowest complete fee, then stable quote ID. No matching option raises
+`ValueError`; it never infers a fee for an unquoted combination. Normal quotation and the
+independent checker still run afterwards. This backend function is not an agent tool.
+
+Revalidate sources and resolve again on selection changes and before offer acceptance/release.
+An archived validation object does not establish current freshness. Dropping an optional item
+invalidates its former basket quote; replacing an IKEA desk with a JYSK desk also needs a quote
+for the residual IKEA basket. Individually observed substitutions do not establish coverage of
+all product combinations. Product/component memberships and every quote participate in immutable
+catalogue identity and content-bound review. Tests in `api/tests/test_catalogue_quotes.py` use
+explicitly synthetic facts and exercise the existing solver/checker. Boundary owners: Nam Tran
+(A), Ishani Budhwar (B; review pending).
+
 Integration test: api/tests/test_catalogue.py exercises catalogue validation → real CP-SAT
 placement → independent geometry/access/budget verification, including stale-data rejection.
 It uses explicitly synthetic data and approvals in tests only. The API/UI must build trusted
@@ -409,9 +443,10 @@ cleared, and an older refresh cannot replace newer fulfilment evidence. No new f
 
 The public IKEA terms in [review notes](review-notes.md) still need exact reviewed bands,
 applicable surcharge/reference-price evidence, approved package data and destination/service
-availability. Dynamic choice between services, weight-priced bands, split-delivery negotiation,
-checkout-specific quotations and source acquisition of all these terms remain outstanding.
-No production fee, checkout result or provider availability was invented.
+availability. Separately observed flat exact-basket services now support selection-specific
+resolution as described above. General dynamic/conditional service choice, weight-priced bands,
+split-delivery negotiation and automatic acquisition of destination quotes remain outstanding.
+The reviewed beta records indicative anonymous quotes, not completed checkout or reserved stock.
 
 ## PostgreSQL snapshots and local refresh
 
@@ -582,7 +617,8 @@ same-category images in the exact embedding space. Each candidate replaces only 
 item: must-have role, every other selection and original pins/owned items remain intact.
 A pinned target must first be explicitly unpinned. The source plan is not mutated.
 
-Each candidate gets a new order quote, real CP-SAT placement and independent verification.
+The source and each candidate resolve current whole-basket quote options independently. Each
+candidate gets a new order quote, real CP-SAT placement and independent verification.
 Only a strictly lower **delivered total** counts as cheaper: losing free shipping can defeat
 a lower unit price; lower shipping can make a higher unit price worthwhile. The response
 reports measured savings, signed unit-price/size differences and cosine similarity. It does

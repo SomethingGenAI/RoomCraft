@@ -24,7 +24,7 @@ from roomcraft_solver.placement import solve_layout
 
 from .alternatives import MAX_CAPTURE_BYTES, ROOT, _bytes, _encoded, _identity, _write
 from .baseline import BaselineResult, grade_call
-from .baseline_contract import PROMPT_PATH, BaselineCase, render_prompt
+from .baseline_contract import PROMPT_PATH, BaselineCase, render_prompt, selection_context
 from .dataset import Digest, SourceSplit, sha256
 from .freeze import EvaluationCase, _json_object
 from .style import PairScore, StylePair, image_path, score_pair
@@ -181,10 +181,19 @@ def _case_authority(case: BaselineCase, catalogue: CatalogueFile, as_of: datetim
         catalogue, postal_code=case.context.delivery.postal_code, as_of=as_of
     )
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+    if case.catalogue_validation is not None and case.catalogue_validation != validation:
+        raise CaseRejected("CATALOGUE_QUOTE_AUTHORITY_MISMATCH")
+    if validation.quote_options is not None and case.catalogue_validation is None:
+        raise CaseRejected("EXPLICIT_COMPILED_QUOTE_AUTHORITY_REQUIRED")
+    expected_delivery = (
+        selection_context(case, case.initial_selection).delivery
+        if case.catalogue_validation is not None
+        else validation.delivery
+    )
     if (
         case.context.catalogue_snapshot != validation.snapshot_id
         or case.context.products != eligible
-        or case.context.delivery != validation.delivery
+        or case.context.delivery != expected_delivery
     ):
         raise CaseRejected("CATALOGUE_AUTHORITY_MISMATCH")
     products = {p.id: p for p in catalogue.products}
@@ -461,20 +470,23 @@ def selection_for_presentation(case: BaselineCase, selected: Plan) -> Plan:
 
 
 def _present(case: BaselineCase, selection: Plan, limits: SolveLimits) -> dict:
+    trusted = selection_context(case, selection)
     room, plan, context, settings = (
         case.room.model_copy(deep=True),
         selection.model_copy(deep=True),
-        case.context.model_copy(deep=True),
+        trusted.model_copy(deep=True),
         limits.model_copy(deep=True),
     )
     result = solve_layout(room, plan, context, settings)
     row = {"state": result.status, "result": result.model_dump(mode="json")}
-    if (room, plan, context, settings) != (case.room, selection, case.context, limits):
+    if case.catalogue_validation is not None:
+        row["context"] = trusted.model_dump(mode="json")
+    if (room, plan, context, settings) != (case.room, selection, trusted, limits):
         row["state"] = "audit_failed"
         row["error_code"] = "SOLVER_MUTATED_INPUT"
         return row
     if result.status == "verified":
-        fresh = verify_plan(case.room, result.plan, case.context)
+        fresh = verify_plan(case.room, result.plan, trusted)
         row["independent_report"] = fresh.model_dump(mode="json")
         try:
             exact = selection_for_presentation(case, result.plan) == selection
@@ -482,7 +494,7 @@ def _present(case: BaselineCase, selection: Plan, limits: SolveLimits) -> dict:
             exact = False
         if (
             not fresh.passed
-            or not report_is_current(result.report, case.room, result.plan, case.context)
+            or not report_is_current(result.report, case.room, result.plan, trusted)
             or fresh.model_dump(exclude={"checked_at"})
             != result.report.model_dump(exclude={"checked_at"})
             or not exact
@@ -498,16 +510,17 @@ def _roomcraft(
 ) -> tuple[RoomcraftEvidence, Plan, CheckReport]:
     evidence = RoomcraftEvidence.model_validate(_json_object(raw))
     case = study.cases[entry.id]
+    selection = selection_for_presentation(case, evidence.plan)
+    context = selection_context(case, selection)
     if (
         evidence.input_sha256 != study.input_hash(entry.id)
         or evidence.purpose != study.registry.purpose
-        or evidence.context != case.context
+        or evidence.context != context
     ):
         raise ValueError("RoomCraft evidence uses different common authority")
-    selection = selection_for_presentation(case, evidence.plan)
-    recheck = verify_plan(case.room, evidence.plan, case.context)
+    recheck = verify_plan(case.room, evidence.plan, context)
     if evidence.report is not None and (
-        not report_is_current(evidence.report, case.room, evidence.plan, case.context)
+        not report_is_current(evidence.report, case.room, evidence.plan, context)
         or evidence.report.model_dump(exclude={"checked_at"})
         != recheck.model_dump(exclude={"checked_at"})
     ):
@@ -647,6 +660,7 @@ def run_captured_pairing(
             != case
         ):
             raise ValueError("captured case or partition differs from validated study")
+        _case_authority(case, study.catalogue, study.registry.as_of)
     if any(captured.get(path) != raw for path, raw in study.files.items()):
         raise ValueError("output capture differs from validated study bytes")
     final = partition == "held_out"
@@ -749,6 +763,9 @@ def run_captured_pairing(
                         provenance=evidence.provenance,
                     )
                     binding = {"source_sha256": sha256(raw)}
+                # Unsupported baskets cannot contribute a positive style/fit result.
+                # Fee resolution does not repair the raw model's coordinates.
+                selection_context(case, selection)
                 selections[arm] = selection
                 binding.update(
                     input_sha256=row["input_sha256"],
@@ -817,6 +834,12 @@ def run_captured_pairing(
                     for label, arm in zip(("A", "B"), order, strict=True)
                 },
             }
+            if case.catalogue_validation is not None:
+                exports[entry.id].pop("context")
+                exports[entry.id]["contexts"] = {
+                    label: row["arms"][arm]["presentation"]["context"]
+                    for label, arm in zip(("A", "B"), order, strict=True)
+                }
             _write(
                 output / f"private-mapping/{entry.id}.json",
                 _encoded(dict(zip(("A", "B"), order, strict=True))),

@@ -11,6 +11,7 @@ import pytest
 from api.tests.catalogue_fixtures import NOW, approve_record, make_catalogue, source_length
 from evaluation import alternatives as ev
 from roomcraft_api.catalogue import validate_catalogue
+from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_schema import (
     CatalogueItem,
     CheckPolicy,
@@ -23,6 +24,7 @@ from roomcraft_schema import (
 )
 from roomcraft_schema.alternatives import AlternativeSearchLimits
 from roomcraft_schema.catalogue import CatalogueFile
+from roomcraft_schema.commerce import DeliveryBasketLine
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_solver.checker import verify_plan
 from roomcraft_solver.placement import solve_layout
@@ -114,6 +116,7 @@ def _target(cat: CatalogueFile) -> tuple[ev.TargetInput, ev.VectorBundle]:
     limits = AlternativeSearchLimits(
         max_results=3, max_products=10, solve=SolveLimits(time_limit_s=5, max_candidates=40)
     )
+    context.delivery = resolve_delivery(source, checked)
     solved = solve_layout(room, source, context, limits.solve)
     assert solved.status == "verified", solved
     space = EmbeddingSpace(
@@ -612,3 +615,119 @@ def test_symlink_target_is_error_and_symlink_shared_input_is_setup_failure(
     with pytest.raises(ValueError, match="symlink"):
         ev.run_development(path, path.parent / "not_created")
     assert not (path.parent / "not_created").exists()
+
+
+def _multi_quote_catalogue() -> CatalogueFile:
+    """Authored complete baskets; every replacement needs another approved quote."""
+    cat = _catalogue()
+    checked = validate_catalogue(cat, postal_code="80331", as_of=NOW)
+    prices = {
+        assessment.product_id: assessment.snapshot.price_cents for assessment in checked.assessments
+    }
+    base = cat.products[0]
+    template = cat.delivery_rules[0]
+    quotes = []
+    base.delivery_rule_id = None
+    base.delivery_rule_ids = []
+    for product in cat.products:
+        name = f"quote_{product.id}"
+        quote = template.model_copy(deep=True)
+        quote.id = quote.rule.id = name
+        quote.rule.fee_cents = 1000 if product == base else 1200
+        quote.rule.exact_basket = [
+            DeliveryBasketLine(
+                product_id=base.id,
+                quantity=2 if product == base else 1,
+                unit_price_cents=prices[base.id],
+            )
+        ]
+        if product != base:
+            quote.rule.exact_basket.append(
+                DeliveryBasketLine(
+                    product_id=product.id, quantity=1, unit_price_cents=prices[product.id]
+                )
+            )
+            product.delivery_rule_id = None
+            product.delivery_rule_ids = [name]
+        base.delivery_rule_ids.append(name)
+        approve_record(quote)
+        quotes.append(quote)
+    cat.delivery_rules = quotes
+    for product in cat.products:
+        approve_record(product)
+    return cat
+
+
+def test_quoted_baskets_run_and_score_through_captured_development_audit(prepared: tuple) -> None:
+    path, *_ = prepared
+    cat = _multi_quote_catalogue()
+    target, vectors = _target(cat)
+    (path.parent / "catalogue.json").write_text(cat.model_dump_json())
+    (path.parent / "target.json").write_text(target.model_dump_json())
+    (path.parent / "vectors.json").write_text(vectors.model_dump_json())
+    originals = {
+        name: (path.parent / name).read_bytes()
+        for name in ["catalogue.json", "target.json", "vectors.json"]
+    }
+    output, result, row = _run(prepared)
+    assert row["state"] == "evaluated" and row["source_current"] and row["audit_passed"]
+    assert result["summary"]["independently_valid_cheaper_offers"] == 3
+    assert [offer["delivered_savings_cents"] for offer in row["offers"]] == [800, 1300, 1800]
+    raw = json.loads((output / "raw/first.json").read_text())
+    assert set(target.context.delivery.product_rule_ids.values()) == {"quote_test_product"}
+    for offer in raw["alternatives"]:
+        assert set(offer["context"]["delivery"]["product_rule_ids"].values()) == {
+            f"quote_{offer['product_id']}"
+        }
+    ratings = _ratings(output, result["run_sha256"], row)
+    scored = ev.score_ratings(output, result["run_sha256"], ratings)
+    assert scored["verified_offers"] == 3 and scored["fully_rated_offers"] == 3
+    assert originals == {name: (path.parent / name).read_bytes() for name in originals}
+
+
+@pytest.mark.parametrize(
+    "mutation", ["source_quote", "candidate_quote", "context_hash", "removed_kept"]
+)
+def test_quote_option_audit_rejects_untrusted_context_and_selection(mutation: str) -> None:
+    cat = _multi_quote_catalogue()
+    target, vectors = _target(cat)
+    raw = _search(cat, target, vectors)
+    assert _audit(cat, target, vectors, raw)["audit_passed"]
+    option = raw["alternatives"][0]
+    if mutation == "source_quote":
+        raw["source_report"]["context_hash"] = option["result"]["report"]["context_hash"]
+    elif mutation == "candidate_quote":
+        option["context"]["delivery"] = target.context.delivery.model_dump(mode="json")
+    elif mutation == "context_hash":
+        option["result"]["report"]["context_hash"] = raw["source_report"]["context_hash"]
+    else:
+        # Remove a protected purchase without re-solving or dropping the raw offer row.
+        plan = option["result"]["plan"]
+        plan["verification"] = None
+        plan["delivery"] = None
+        plan["items"] = plan["items"][:1]
+        plan["placements"] = [p for p in plan["placements"] if p["item"] == "target"]
+    row = _audit(cat, target, vectors, raw)
+    assert not row["audit_passed"] and len(row["offers"]) == 3
+    assert not row["offers"][0]["valid_cheaper_offer"]
+
+
+def test_unavailable_current_quotes_do_not_disappear_from_evaluation_denominator(
+    prepared: tuple,
+) -> None:
+    path, *_ = prepared
+    cat = _multi_quote_catalogue()
+    cat.policy.max_delivery_age_hours = 1
+    approve_record(cat.policy)
+    target, vectors = _target(cat)
+    registry = json.loads(path.read_text())
+    registry["as_of"] = (NOW + timedelta(hours=1)).isoformat()
+    path.write_text(json.dumps(registry))
+    (path.parent / "catalogue.json").write_text(cat.model_dump_json())
+    (path.parent / "target.json").write_text(target.model_dump_json())
+    (path.parent / "vectors.json").write_text(vectors.model_dump_json())
+    _, result, row = _run(prepared)
+    assert row["state"] == "evaluated" and row["service_status"] == "invalid_input"
+    assert not row["source_current"] and not row["offers"]
+    assert result["summary"]["registered_targets"] == 1
+    assert result["summary"]["independently_valid_cheaper_offers"] == 0

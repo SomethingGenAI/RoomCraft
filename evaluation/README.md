@@ -60,10 +60,12 @@ The [gated final comparison adapter](final-comparison.md) now reuses these gradi
 presentation paths with honest held-out labels and exact captured frozen inputs. Baseline
 generation settings must be fully sealed; missing/invalid source evidence retains every
 registered budget row. Only authored temporary freezes have exercised it. The latest full
-integration run on 29 November passed **2,128 Python tests**, including 19 actual local
-PostgreSQL tests, in 61.07 seconds. The temporary database was stopped afterward. Web
-build/lint/two tests and repository Ruff/format (175 files), settings and whitespace checks
-also passed. These checks cover authored fixtures and development behavior; they do not
+integration run on 29 November passed **2,352 Python tests**, including 20 actual local
+PostgreSQL tests, in 70.75 seconds, after selection-specific quote and Gemini configuration
+integration. Registered baseline/K4 now reconstructs each arm's exact quote from captured
+catalogue authority while preserving raw geometry failures. Web build/lint/two tests and
+schema regeneration passed for the shared-schema changes; final repository Ruff/format
+(188 files), settings and whitespace checks also passed. These checks cover authored fixtures and development behavior; they do not
 establish real catalogue eligibility, final KPIs or successful live generation. Historical
 test results, including the previously corrected flaky assertion, remain in the AI usage log.
 

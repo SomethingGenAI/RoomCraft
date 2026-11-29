@@ -454,13 +454,17 @@ def test_provider_counts_thinking_and_preserves_malformed_raw_text(provider_setu
         assert call.accounted_usd == Decimal("0.00013875") == provider.accounted_usd
         request = client.requests[0]["config"]
         assert request.automatic_function_calling.disable and not request.tools
-        assert request.candidate_count == 1 and not request.thinking_config.include_thoughts
+        assert request.candidate_count is None and not request.thinking_config.include_thoughts
+        assert request.temperature is None and request.thinking_config.thinking_budget is None
+        assert request.thinking_config.thinking_level == types.ThinkingLevel.LOW
+        assert call.request_settings.api_version == "v1"
+        assert call.request_settings.sdk_config() == request
     assert client.closed
 
 
 def test_spend_cap_blocks_before_a_second_paid_call(provider_setup: tuple) -> None:
     app, config, client = provider_setup
-    config.spend_cap_usd = Decimal("0.0342")
+    config.spend_cap_usd = Decimal("0.03036")
     with GeminiBaseline(app, config) as provider:
         assert provider.generate("test").generation_attempted
         call = provider.generate("test")
@@ -475,7 +479,7 @@ def test_sdk_failure_is_sanitized_reserved_and_not_retried(provider_setup: tuple
         call = provider.generate("test")
         assert call.outcome == "provider_error" and "synthetic-secret" not in call.model_dump_json()
         assert call.cost_basis == "conservative_reservation" and call.accounted_usd == Decimal(
-            "0.0342"
+            "0.03036"
         )
         assert not provider.generate("test").generation_attempted
         assert len(client.requests) == 1
@@ -507,7 +511,7 @@ def test_missing_usage_reserves_full_amount_and_stops(provider_setup: tuple) -> 
     with GeminiBaseline(app, config) as provider:
         call = provider.generate("test")
         assert call.error_code == "USAGE_UNCONFIRMED" and call.raw_text == "{bad JSON}"
-        assert call.accounted_usd == Decimal("0.0342")
+        assert call.accounted_usd == Decimal("0.03036")
         assert not provider.generate("test").generation_attempted
 
 
@@ -574,7 +578,7 @@ def test_missing_or_inconsistent_thinking_usage_is_not_undercharged(provider_set
     with GeminiBaseline(app, config) as provider:
         call = provider.generate("test")
         assert call.error_code == "USAGE_UNCONFIRMED"
-        assert call.accounted_usd == Decimal("0.0342")
+        assert call.accounted_usd == Decimal("0.03036")
 
 
 def test_thought_content_is_excluded_but_its_tokens_are_counted(provider_setup: tuple) -> None:
@@ -650,3 +654,183 @@ def test_invalid_experiment_inputs_do_not_become_model_failures(
         case.context.entrance_id = "missing"
     with pytest.raises(ValueError):
         render_prompt(case)
+
+
+@pytest.mark.parametrize("level", ["low", "medium", "high"])
+@pytest.mark.parametrize("api_version", ["v1", "v1beta"])
+def test_supported_request_controls_are_explicit_and_truthfully_recorded(
+    provider_setup: tuple, monkeypatch: pytest.MonkeyPatch, level: str, api_version: str
+) -> None:
+    app, config, client = provider_setup
+    config.thinking_level, config.api_version = level, api_version
+    captured = []
+
+    def construct(**kwargs: object) -> FakeClient:
+        captured.append(kwargs)
+        return client
+
+    monkeypatch.setattr(baseline_provider.genai, "Client", construct)
+    with GeminiBaseline(app, config) as provider:
+        call = provider.generate("authored prompt")
+    http = captured[0]["http_options"]
+    assert http.api_version == api_version and http.timeout == 60000
+    assert http.retry_options.attempts == 1
+    payload = client.requests[0]["config"].model_dump(mode="json", exclude_none=True)
+    assert not {"temperature", "top_p", "top_k", "candidate_count", "tools"} & payload.keys()
+    assert payload["thinking_config"] == {
+        "thinking_level": level.upper(),
+        "include_thoughts": False,
+    }
+    assert payload["max_output_tokens"] == config.max_output_tokens
+    assert call.request_settings.thinking_level == level
+    assert call.request_settings.api_version == api_version
+    assert call.request_settings.timeout_ms == http.timeout
+    assert call.request_settings.sdk_attempts == 1
+    assert GenerationCall.model_validate_json(call.model_dump_json()) == call
+
+
+@pytest.mark.parametrize(
+    "field,value", [("thinking_budget", 0), ("thinking_budget", 1024), ("temperature", 0)]
+)
+def test_legacy_controls_block_new_execution_before_client_construction(
+    provider_setup: tuple, monkeypatch: pytest.MonkeyPatch, field: str, value: int
+) -> None:
+    app, config, _ = provider_setup
+    setattr(config, field, value)
+    monkeypatch.setattr(
+        baseline_provider.genai, "Client", lambda **kwargs: pytest.fail("client constructed")
+    )
+    with pytest.raises(GenerationFailure, match="LEGACY_GENERATION_SETTINGS_REQUIRE_MIGRATION"):
+        GeminiBaseline(app, config)
+
+
+def test_legacy_environment_is_not_silently_ignored(
+    provider_setup: tuple, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    app, _, client = provider_setup
+    monkeypatch.setenv("BASELINE_THINKING_BUDGET", "0")
+    config = BaselineSettings(_env_file=None)
+    with pytest.raises(GenerationFailure, match="LEGACY_GENERATION_SETTINGS_REQUIRE_MIGRATION"):
+        GeminiBaseline(app, config)
+    assert not client.requests and not client.count_calls
+
+
+@pytest.mark.parametrize(
+    "field,value", [("thinking_level", "minimal"), ("thinking_level", "off"), ("api_version", "v2")]
+)
+def test_unsupported_thinking_and_api_version_rejected(field: str, value: str) -> None:
+    with pytest.raises(ValueError):
+        BaselineSettings(_env_file=None, **{field: value})
+
+
+def test_unknown_generation_model_cannot_inherit_38_controls(provider_setup: tuple) -> None:
+    app, config, client = provider_setup
+    app.llm_model = config.pricing_model = "gemini-2.5-flash-lite"
+    with pytest.raises(GenerationFailure, match="UNSUPPORTED_GENERATION_MODEL"):
+        GeminiBaseline(app, config)
+    assert not client.requests and not client.count_calls
+
+
+@pytest.mark.parametrize("field", ["api_version", "thinking_level"])
+def test_unknown_required_control_blocks_before_client_construction(
+    provider_setup: tuple, monkeypatch: pytest.MonkeyPatch, field: str
+) -> None:
+    app, config, _ = provider_setup
+    setattr(config, field, None)
+    restored = BaselineSettings.from_record(config.model_dump(mode="json"))
+    assert restored == config
+    monkeypatch.setattr(
+        baseline_provider.genai, "Client", lambda **kwargs: pytest.fail("client constructed")
+    )
+    with pytest.raises(GenerationFailure, match="GENERATION_SETTINGS_UNCONFIRMED"):
+        GeminiBaseline(app, restored)
+
+
+def test_legacy_record_settings_remain_exact_and_never_take_current_environment(
+    provider_setup: tuple, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    app, config, _ = provider_setup
+    legacy = config.model_dump(mode="json")
+    legacy.pop("api_version")
+    legacy.pop("thinking_level")
+    legacy.update(thinking_budget=1024, temperature=0)
+    monkeypatch.setenv("BASELINE_THINKING_LEVEL", "high")
+    monkeypatch.setenv("BASELINE_API_VERSION", "v1beta")
+    monkeypatch.setenv("BASELINE_TEMPERATURE", "1")
+    restored = BaselineSettings.from_record(legacy)
+    assert restored.model_dump(mode="json") == legacy
+    assert restored.api_version is None and restored.thinking_level is None
+    with pytest.raises(GenerationFailure, match="LEGACY_GENERATION_SETTINGS_REQUIRE_MIGRATION"):
+        GeminiBaseline(app, restored)
+
+
+def test_old_failed_call_and_original_settings_survive_offline_replay(
+    case: BaselineCase, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        baseline_provider.genai, "Client", lambda **kwargs: pytest.fail("live client")
+    )
+    record = BaselineResult(
+        case=case,
+        trial=1,
+        call=GenerationCall(
+            outcome="provider_error",
+            prompt_sha256=sha256(render_prompt(case).encode()),
+            elapsed_s=58.64,
+            generation_attempted=True,
+            accounted_usd=Decimal("0.0342"),
+            cost_basis="conservative_reservation",
+            error_code="PROVIDER_TIMEOUT",
+            http_status=504,
+        ),
+    )
+    raw = record.model_dump(mode="json")
+    assert "request_settings" not in raw["call"]
+    source = tmp_path / "historical.jsonl"
+    source.write_text(json.dumps(raw) + "\n")
+    settings = tmp_path / "historical-settings.json"
+    settings.write_text('{"thinking_budget":1024,"temperature":0}')
+    originals = source.read_bytes(), settings.read_bytes()
+    output = replay(source, tmp_path / "replay")
+    after = json.loads((output / "results.jsonl").read_text())
+    assert after["call"] == raw["call"]
+    assert originals == (source.read_bytes(), settings.read_bytes())
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["new_generation_attempts"] == 0 and summary["accounted_usd"] == "0.0342"
+
+
+@pytest.mark.parametrize("output_total,valid", [(17, True), (18, False)])
+def test_total_output_ceiling_includes_thoughts_and_preserves_conservative_charge(
+    provider_setup: tuple, output_total: int, valid: bool
+) -> None:
+    app, config, client = provider_setup
+    config.max_output_tokens = 17
+    client.response.usage_metadata.thoughts_token_count = output_total - 10
+    client.response.usage_metadata.total_token_count = 100 + output_total
+    with GeminiBaseline(app, config) as provider:
+        call = provider.generate("test")
+        assert (call.error_code is None) == valid
+        if valid:
+            assert call.accounted_usd == Decimal("0.00013875")
+        else:
+            assert call.error_code == "USAGE_UNCONFIRMED"
+            assert call.cost_basis == "conservative_reservation"
+            assert call.accounted_usd == Decimal("0.01506375")
+            assert not provider.generate("test").generation_attempted
+
+
+@pytest.mark.parametrize("status,code", [(402, "CREDITS_EXHAUSTED"), (504, "PROVIDER_TIMEOUT")])
+def test_payment_and_deadline_errors_keep_status_without_secrets_or_retry(
+    provider_setup: tuple, status: int, code: str
+) -> None:
+    app, config, client = provider_setup
+    error = RuntimeError("https://example.test/?key=synthetic-secret")
+    error.code = status
+    client.response = error
+    with GeminiBaseline(app, config) as provider:
+        call = provider.generate("test")
+        assert call.http_status == status and call.error_code == code
+        assert call.accounted_usd == Decimal("0.03036")
+        assert "synthetic-secret" not in call.model_dump_json()
+        assert not provider.generate("test").generation_attempted
+        assert len(client.requests) == 1

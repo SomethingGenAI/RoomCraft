@@ -35,6 +35,16 @@ an explicitly unquoted failed candidate and still receives the raw-coordinate ch
 attaches commercial facts, without solving or repairing the model's layout. Nine synthetic
 regressions cover omission, threshold/budget boundaries and missing tariff evidence. Historical
 raw outputs and their saved grades remain unchanged.
+
+For catalogues with multiple exact-basket quotes, an optional `catalogue_validation` carries
+the typed compiled product/quote authority. Registered development and final adapters must
+reproduce it exactly from their captured catalogue at the declared `as_of`; fee, membership,
+snapshot or timestamp differences reject the input. The initial context must resolve from
+that authority, and every subsequent selection resolves independently through the same
+backend quote resolver. An unquoted combination retains its raw geometry and failed grade.
+Absent optional authority is omitted from serialization, preserving historical static case
+and rendered-prompt bytes. No model-supplied fee is accepted and no raw layout is repaired.
+
 Missing must-haves/owned items, moved pins and invalid fit/budget remain failures. Unknown IDs,
 extra fields, duplicate keys, nonfinite numbers, Markdown-wrapped JSON and invalid coordinates
 are not silently repaired. No-plan, malformed, truncated, blocked and unattempted requests stay
@@ -56,11 +66,12 @@ generation access is not established by metadata alone. Future paired runs must 
 agent's exact model/configuration and inputs; using the same setting does not prove that pairing.
 
 All baseline limits are configured with `BASELINE_*` settings in .env.example. Defaults:
-three attempts, 60-second HTTP timeout, 20,000 input-token ceiling, 4,096 output tokens,
-1,024 thinking budget, temperature/seed zero and a US$0.05 estimate cap per run. SDK retries and
-automatic function calling are disabled. Count/input failures consume an attempt without a paid
-generation. Each paid attempt reserves the full input/output/thinking ceilings first. Verified
-usage counts replace that reservation; missing/inconsistent usage or a provider exception retains
+three attempts, 60-second HTTP timeout, 20,000 input-token ceiling, 4,096 total output tokens
+(including thoughts), low thinking level, API v1, seed zero and a US$0.05 estimate cap per run.
+SDK retries and automatic function calling are disabled. Count/input failures consume an attempt
+without a paid generation. Each paid attempt reserves the input and total-output ceilings first
+(US$0.03036 at defaults). Verified usage counts replace that reservation; missing/inconsistent
+usage or a provider exception retains
 it and stops further calls in that run. Exceptions expose sanitized codes/status, not SDK messages
 or credentials. Visible candidate output is retained; hidden thinking/signatures are excluded,
 while reported thinking tokens count toward cost.
@@ -70,8 +81,32 @@ tokens, including thinking, through 31 Dec 2026. Source:
 [Google pricing](https://ai.google.dev/gemini-api/docs/pricing), retrieved 28 Nov; cached bytes
 SHA-256 `25c38f04bee177640f35fa4dc8b88bdd5c140574bd500fd91110d18b476160db`.
 Pricing/model mismatches and expired rates fail preflight. These are USD estimates/reservations,
-not billing statements or the full product's EUR/K6 ledger. Temperature zero is not a guarantee
-of repeatability; multiple trials can be requested and remain separate observations.
+not billing statements or the full product's EUR/K6 ledger. Model output is not guaranteed
+to repeat; multiple trials can be requested and remain separate observations.
+
+New execution currently supports the documented `gemini-3.8-flash` configuration: `low`,
+`medium` or `high` thinking, no numeric thinking budget, no ignored temperature and no unsupported
+candidate-count argument. The API's default is one candidate. Remove `BASELINE_THINKING_BUDGET`
+and `BASELINE_TEMPERATURE` from local environment files before a new run; supplying either fails
+before client construction, including zero. Other generation models require a separately reviewed
+configuration; changing a model string alone cannot reuse this profile. `BASELINE_API_VERSION`
+accepts `v1` or `v1beta` and is explicitly supplied, independent of SDK/environment defaults.
+Each attempted call records its actual model, API version, timeout, retry count, thinking level,
+output cap, seed and JSON response mode. A 402 is recorded as `CREDITS_EXHAUSTED` with its HTTP
+status; no SDK message or credential-bearing URL is logged.
+
+Historical settings remain readable with their original numeric-budget/temperature fields and
+unknown API version/thinking level; no current defaults are filled into captured settings. They
+cannot authorize new execution without explicit migration. Existing call records omit the new
+request-settings field when none was originally recorded. All original bytes, charges, failures
+and settings stay unchanged in offline replay. Current source identities still apply to new runs.
+
+Sources checked 29 Nov 2026: [3.8 migration](https://aistudio.google.com/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash),
+[thinking and total output](https://aistudio.google.com/docs/thinking?generate-content=true#token-limits),
+[November API-version change](https://aistudio.google.com/api-reference/api-versions).
+The old SDK overview still says beta is the default; the installed locked SDK 3.6.1 and current
+version guide establish v1. These corrections do not establish the cause of historical 503/504
+responses or prove generation access or billing.
 
 ## Commands and evidence
 
@@ -105,13 +140,16 @@ An additional replay at `baseline-replay-20261128T200535747328Z` records the com
 grader/checker/schema code hashes after the final provenance audit; outcomes remain unchanged.
 
 On Nam's request to diagnose access, a separate one-request diagnostic sent only “Reply exactly
-OK.” to the same configured model, with a 32-token ceiling, thinking disabled, no schema/tools,
-no retry and a 60-second timeout. It returned HTTP 503 after 9.23 s. The sanitized record is
+OK.” to the same configured model, with a 32-token ceiling, `thinking_budget=0` requested,
+no schema/tools, no retry and a 60-second timeout. It returned HTTP 503 after 9.23 s. The sanitized record is
 `artifacts/provider-check/minimal-20261128T220143207985Z.json`; it is not a baseline case or
 model-quality result. This makes the large baseline prompt an unlikely sole cause. Metadata
 and token counting succeed, and embeddings have succeeded, while generation remains unavailable.
 No authentication/quota error was observed; the exact upstream cause and billing remain unknown.
 No key replacement, additional credit, automatic fallback or successful generation is claimed.
+The 29 Nov documentation audit corrects the earlier interpretation of that request: budget zero
+was not evidence of disabled thinking on 3.8. A tiny total-output cap can instead truncate visible
+output; neither observation proves the cause of the recorded transport failure.
 
 A later single minimal probe at 22:44 UTC used the same 32-token/no-retry configuration
 and returned HTTP 504 after 58.42 s, with a deadline signal and no response/usage. Its
@@ -129,6 +167,15 @@ hours,504 at10:45UTC (58.81s, deadline signal). Each was one bounded request, wi
 response/usage and unknown billing. Latest artifact:
 `artifacts/provider-check/minimal-20261129T104528204530Z.json`. Generation remains unavailable;
 these observations do not establish a key/billing cause or a model-quality result.
+
+After the official-documentation correction, one request at 13:30 UTC used explicit API v1,
+LOW thinking and a 512-token total-output ceiling, with no sampling controls, schema, tools
+or retry. It still returned HTTP 504 after 59.970 s, without response or usage. The sanitized
+artifact is `artifacts/provider-check/corrected-20261129T133025327680Z.json`; the US$0.01692
+conservative reservation remains, while the actual charge is unknown. A metadata request
+had succeeded at 13:05 UTC. These outcomes establish neither successful generation nor a
+particular key, billing or server-side cause. Local ignored generation controls now explicitly
+set v1/low; credentials and original failure records are unchanged.
 
 Checks: 43 authored baseline tests and the full 815-test Python suite pass, including 18 actual
 local PostgreSQL tests. Coverage includes invalid coordinates/facts, protected items, injection

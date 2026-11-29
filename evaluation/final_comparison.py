@@ -63,14 +63,10 @@ class ComparisonConfiguration(StrictModel):
 
     @field_validator("baseline_settings", mode="before")
     @classmethod
-    def _explicit_settings(cls, value: object) -> dict:
+    def _explicit_settings(cls, value: object) -> BaselineSettings:
         # BaseSettings consults environment/.env for missing fields. A sealed study
         # must provide every setting, so current operator defaults cannot change it.
-        if isinstance(value, BaselineSettings):
-            value = value.model_dump(mode="json")
-        if not isinstance(value, dict) or set(value) != set(BaselineSettings.model_fields):
-            raise ValueError("frozen baseline settings must supply every field and no extras")
-        return value
+        return BaselineSettings.from_record(value)
 
 
 class FrozenRequest(StrictModel):
@@ -102,6 +98,11 @@ class FrozenRegistry(k4.K4DevelopmentRegistry):
     baseline_settings: BaselineSettings
     prompt_template_sha256: Digest
     entries: list[k4.RegisteredPair] = Field(min_length=1, max_length=300)
+
+    @field_validator("baseline_settings", mode="before")
+    @classmethod
+    def _explicit_settings(cls, value: object) -> BaselineSettings:
+        return BaselineSettings.from_record(value)
 
 
 def _retain(files: dict[str, bytes], path: str, raw: bytes) -> None:
@@ -316,7 +317,9 @@ def generate_final(
                 if provider.model != identity["model"]:
                     raise GenerationFailure("PROVIDER_MODEL_DIFFERS")
             except Exception as exc:
-                identity["setup_error"] = type(exc).__name__
+                identity["setup_error"] = (
+                    str(exc) if isinstance(exc, GenerationFailure) else type(exc).__name__
+                )
                 provider = None
         _write(
             output / "run.json",

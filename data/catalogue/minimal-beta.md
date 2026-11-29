@@ -1,4 +1,8 @@
-# Reviewed real beta selection
+# Initial reviewed real beta selection
+
+This records the first three-product input. The current expanded input is the
+[20-selection alternatives catalogue](alternatives-beta.md); this file and its evidence
+remain unchanged historical inputs with their original expiry times.
 
 On **29 November 2026**, three furniture selections passed catalogue validation and an
 actual solver/independent-checker run in an **authored 400 × 500 cm room**. This is a
@@ -17,7 +21,7 @@ standard kerbside delivery in the cart's service information. It is not delivery
 the room. Final checkout price, address access and booking remain unconfirmed; no order,
 account, checkout or purchase was made. The member price was not used.
 
-[The reviewed CatalogueFile](minimal-beta-catalogue.json) is the current beta input.
+[The reviewed CatalogueFile](minimal-beta-catalogue.json) is the initial beta input.
 [The evidence record](minimal-beta-evidence-2026-11-29.json) binds source pages, stock,
 fresh image hashes, source reviews, the cart response and the actual engine smoke.
 The original 106 research candidates and separate component records remain dated archives;

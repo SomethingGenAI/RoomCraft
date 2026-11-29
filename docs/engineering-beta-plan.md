@@ -37,50 +37,63 @@ mock application or disposable prototype accumulating in the repository.
 
 ## What exists and what is assigned
 
-**Independent-A readiness estimate shared with Nam: about 93%.** This is a planning estimate,
+**Independent-A readiness estimate shared with Nam: about 95%.** This is a planning estimate,
 not a measured acceptance rate. The full goal remains active; neither a small real beta nor
 passing software tests completes the full catalogue, B integration or human evaluation.
 
 - Engineering branch: ROO-19/verified-engine; [draft PR #7](https://github.com/LuisL02/RoomCraft/pull/7).
-  Commit 85b64f7 adds the reviewed real beta and exact-basket quote contract. The branch includes
+  The expanded real beta resolves delivery per selected basket. The branch includes
   shared schema, CP-SAT placement/preferences, independent geometry/walkway/budget checking,
   bounded protected recovery, alternatives, source refresh, catalogue persistence, embeddings,
   explanation facts and the optional researched spatial-bedroom feng shui profile.
-- Local integration: **2253 Python tests passed**, including 20 actual PostgreSQL tests.
-  Generated schema/TS, Ruff/format, web build/lint/tests and repository checks passed. The temporary
-  database was stopped. The production HTTP application and web frontend remain scaffolds.
-  The first hosted backend run passed 2252 tests and failed one capability assertion. A controlled
-  slower-runner probe reproduced a timeout; those functional tests now allow 15 seconds, while
-  benchmark and product limits remain unchanged. All 354 affected tests passed locally; the
-  draft PR shows the latest hosted check status.
-- Catalogue: **106 research candidates; three reviewed furniture selections/five required SKUs**
-  in the separate real beta CatalogueFile. TORALD €20 + HAUGA €29.99 + complete NEIDEN €135
-  gives €184.99 goods; an observed €59 kerbside option yields an **indicative €243.99**
-  exact-basket total for 80331. Source and independent reviews, real solve/recheck and an actual
-  isolated database import/load passed. Original research archives retain their dates.
+- Local integration: **2352 Python tests passed in 70.75 s**, including 20 actual PostgreSQL
+  tests, after delivery-option, Gemini and K4 integration. Whole-repository Ruff/format
+  (188 files), settings JSON and whitespace passed. Generated schema/TS and web build/lint/two
+  tests passed for the shared-schema changes. The production HTTP application and web frontend
+  remain scaffolds. Hosted
+  CI passed all 2253 tests on the prior published commit; draft PR checks track later publication.
+- Catalogue: **106 research candidates; 20 reviewed furniture selections**: six desks, eight
+  chairs and six complete beds. Nineteen observed delivery quotes cover 18 of 288 possible
+  three-item combinations plus one residual basket; 270 unquoted combinations are rejected.
+  The original baseline remains indicative €243.99 for 80331, with SANDSBERG substitutions at
+  €226.00. All supported baskets solved and independently passed in an authored room at their
+  exact delivered budget; one cent less failed. Source audit and isolated PostgreSQL roundtrip
+  passed. Original research archives retain their dates. See the [expanded beta](../data/catalogue/alternatives-beta.md).
 - Nam accepted 24 h price / 6 h stock / 24 h delivery freshness, literal attributes, chair rear
   max(depth, 60 cm), bed both-long-side 80 cm assumptions and session workflow actions. These use
   allowances remain physically unvalidated. Product/delivery approvals identify automated
   Codex review under his delegation, not human inspection. Exact quote scope blocks changed
   products/quantities/prices; earliest required stock expires 29 Nov 17:59:02 UTC.
-- The separate local demo branch feature/local-engineering-demo, commit fbd83af, supports real
-  catalogue mode through ROOMCRAFT_CATALOGUE_FILE and keeps synthetic fixtures isolated.
-  **77 API tests, 19 real-catalogue Chrome assertions and 13 polling regressions passed**.
-  Root tested a delayed actual poll after an accepted move, trusted rejected pointer dragging,
-  accepted keyboard movement, and 1440 px / 390 px visuals. No physical or B acceptance is claimed.
+- The separate local demo branch feature/local-engineering-demo, commit 9e58588, supports real catalogue mode
+  through ROOMCRAFT_CATALOGUE_FILE and keeps synthetic fixtures isolated. The expanded product
+  choices preserve server-owned pins/requirements and resolve each exact basket before solve.
+  **92 API tests, 20 Node boundary/race tests and 22 live Chrome assertions passed**. Desktop
+  1440 px and mobile 390 px visuals passed, as did trusted selector/keyboard changes and rejected
+  overlap dragging. Ordinary network/console checks were clean; the expected unquoted-basket
+  HTTP 409 remained explicit. The local demo is committed in its separate repository, not published.
+  No physical or B acceptance is claimed.
 - Development evidence: standard 58/60 released, all 58 independent passes; spatial feng shui
   enabled 60/60 released, all independently passing. 106 actual Gemini and independent CLIP
   vectors were acquired previously. These are dev measurements, not final KPI results.
-- Gemini generation remains unsuccessful: the latest bounded tiny probe at 10:45 UTC returned
-  HTTP 504 after 58.81 s. Cause/billing are unknown. Embeddings worked; no generated baseline
-  quality or same-model paired result is claimed.
+- Gemini metadata succeeded, but generation remains unconfirmed. Google's model-specific docs
+  exposed unsupported/ignored request controls; the adapter now uses explicit API version and
+  thinking level with total-output accounting. 215 focused offline tests passed. The corrected
+  v1/LOW/512-token probe at 13:30 UTC still returned HTTP 504 after 59.970 s. Historical failures
+  remain unchanged; cause and actual billing are unknown. Embeddings worked; no generated
+  baseline quality or same-model paired result is claimed.
 - Evaluation software covers dev benchmarks, isolated raw baseline, independent CLIP/K4,
   freeze guards, final adapters, physical/human/language scoring and evidence reports.
-  Actual measured rooms, held-out preparation/freeze/run, physical checks and UAT are incomplete.
+  Baseline/K4 now resolves each selected basket from captured catalogue authority and preserves
+  raw geometry failures; 232 focused regressions passed. Actual measured rooms, held-out
+  preparation/freeze/run, physical checks and UAT are incomplete.
 
 Next: expand reviewed catalogue coverage to wardrobes/shelves and useful alternatives; identify
 source-complete configurations rather than treating unknown installation/motion as zero.
-ROO-18 requires those categories; the current three-selection beta does not satisfy that gate.
+Integrate selection-specific quotes into bounded recovery: the current core loop retains one
+delivery context and safely stops if a removal/substitution needs a different exact quote.
+An already reviewed residual/replacement quote should be resolved by the trusted backend
+before that attempt, preserving all hard constraints, time limits and original protections.
+ROO-18 requires those categories; the current 20-selection beta does not satisfy that gate.
 Continue independent acquisition/review while B work and human studies remain separate.
 The 80–120 validated-product target is unchanged. Missing field evidence, new assumption approval,
 provider access and actual measurements must be reported at their real boundaries.

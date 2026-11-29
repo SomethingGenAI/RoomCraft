@@ -63,6 +63,14 @@ must have the same access-side set as the common context**. Differing access req
 are rejected; the evaluator does not assume every item has front access. Approvals in the
 unit tests are invented fixture evidence and must never be copied to real catalogue records.
 
+A catalogue with multiple exact-basket quotes additionally requires the case's optional
+`catalogue_validation`, produced by `validate_catalogue` at the registered `as_of` and postal
+code. Capture checks the entire compiled validation against the captured catalogue, including
+quote fees, memberships and rejected options. `selection_context(case, selection)` retains
+the common hard constraints and resolves delivery for each exact basket. The initial context
+must match its original basket; it is never reused for a different selection. Existing static
+records omit the optional field and retain their original serialized/prompt shape.
+
 Repeated trials require unchanged exact case bytes and style text/provenance. Trial numbers
 are 1–10, with at most 100 registered slots. Relative JSON paths cannot contain traversal or
 symlinks. Duplicate JSON keys, oversized files and capture totals above 128 MB are rejected.
@@ -102,7 +110,7 @@ converted into this registered experiment.
 | `version` | `k4-roomcraft-evidence-1` |
 | `input_sha256` | `capture_study(registry_path).input_hash(registered_slot_id)` |
 | `purpose`, `provenance` | Same registry purpose and honest source description |
-| `plan`, `context` | Shared selection/layout and the exact common authoritative context |
+| `plan`, `context` | Shared selection/layout and `selection_context(case, plan)` |
 | `report` | Optional saved shared check report; fresh checking always occurs |
 | `model`, `model_revision` | Optional source assertions, not proof of model execution |
 | `source_artifact_hashes` | Optional named digests of independently retained source records |
@@ -154,7 +162,9 @@ the original raw geometry remains a failure. Delivery is quoted for the exact se
 A fresh independent check, full report comparison, unchanged inputs, exact selected items,
 common preferences and the time limit gate each presentation. No recovery loop runs. CLIP
 scoring uses the bound selection and catalogue image identities, independent of whether
-presentation solving succeeded. Missing images can block style scoring while leaving valid
+presentation solving succeeded. A basket with unavailable delivery cannot bind a positive
+style selection; its failed raw record and registered denominator remain. Missing images
+can block style scoring while leaving valid
 presentations available; solver timeouts can block presentation while retaining style scores.
 
 ## Read outputs without mixing claims
@@ -165,7 +175,9 @@ change during the run invalidates aggregate positive claims and removes presenta
 created by that invocation. Originals are never edited.
 
 `presentations/<id>.json` exists only when **both** presentation arms pass. It contains one
-common room/context, generic A/B plans and fresh reports for a shared viewer. Registry order
+common room, generic A/B plans and fresh reports for a shared viewer. Legacy static cases use
+one `context`; cases with compiled quote authority use `contexts.A` and `contexts.B`, each
+matching that arm's selection and independently checked report. Registry order
 alternates RoomCraft=A, then RoomCraft=B. `private-mapping/<id>.json` retains the arm mapping
 separately. These are presentation inputs, not a completed blind study: do not show the private
 mapping, source provenance, other evidence directories or model labels to raters. The consumer

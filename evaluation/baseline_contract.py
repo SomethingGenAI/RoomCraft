@@ -7,8 +7,15 @@ from pathlib import Path
 from string import Template
 from typing import Literal
 
-from pydantic import Field, ValidationError, model_validator
+from pydantic import (
+    Field,
+    SerializerFunctionWrapHandler,
+    ValidationError,
+    model_serializer,
+    model_validator,
+)
 
+from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_schema import (
     CatalogueItem,
     CheckReport,
@@ -19,6 +26,7 @@ from roomcraft_schema import (
     Room,
     VerificationContext,
 )
+from roomcraft_schema.catalogue import CatalogueValidation
 from roomcraft_schema.common import Id, StrictModel
 from roomcraft_solver.checker import verify_plan
 from roomcraft_solver.costing import quote_delivery
@@ -38,6 +46,16 @@ class BaselineCase(StrictModel):
     allowed_products: dict[Id, list[Id]]
     wish_text: str = Field(min_length=1, max_length=20000)
     catalogue_text: dict[Id, str] = Field(default_factory=dict)
+    # Captured compiled authority for selection-dependent exact-basket quotes.
+    # Registered studies must match this to their catalogue at their declared as_of.
+    catalogue_validation: CatalogueValidation | None = None
+
+    @model_serializer(mode="wrap")
+    def _preserve_static_records(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("catalogue_validation") is None:
+            value.pop("catalogue_validation", None)
+        return value
 
     @model_validator(mode="after")
     def _trusted_case(self) -> BaselineCase:
@@ -80,6 +98,15 @@ class BaselineCase(StrictModel):
             raise ValueError("baseline input requires its declared entrance")
         if not self.catalogue_text.keys() <= context.products.keys():
             raise ValueError("catalogue text cannot introduce untrusted product IDs")
+        if self.catalogue_validation is not None:
+            validation = self.catalogue_validation
+            eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+            if (
+                validation.snapshot_id != context.catalogue_snapshot
+                or eligible != context.products
+                or resolve_delivery(initial, validation) != context.delivery
+            ):
+                raise ValueError("compiled catalogue authority differs from baseline input")
         return self
 
 
@@ -112,6 +139,18 @@ class BaselineGrade(StrictModel):
     candidate: Plan | None = None
     report: CheckReport | None = None
     error_code: str | None = None
+
+
+def selection_context(case: BaselineCase, selection: Plan) -> VerificationContext:
+    """Retain all hard constraints and resolve only trusted fees for this exact selection."""
+    case = type(case).model_validate(case.model_dump())
+    context = case.context.model_copy(deep=True)
+    if case.catalogue_validation is not None:
+        context.delivery = resolve_delivery(selection, case.catalogue_validation)
+    # Validate legacy conditional/exact tariffs too; a context with unknown fees
+    # must not become a positively bound style selection. No layout is changed.
+    quote_delivery(selection, context)
+    return context
 
 
 def render_prompt(case: BaselineCase) -> str:
@@ -196,16 +235,22 @@ def grade_raw(case: BaselineCase, raw: str) -> BaselineGrade:
             outcome="invalid_selection", raw_sha256=digest, error_code="SELECTION_SCHEMA"
         )
     quote_error = None
+    context = case.context.model_copy(deep=True)
+    if case.catalogue_validation is not None:
+        # An unsupported basket is checked against unresolved trusted delivery,
+        # never the initial basket's fee. Geometry and raw failures remain visible.
+        context.delivery = case.catalogue_validation.delivery.model_copy(deep=True)
     try:
         try:
             # The reply contains no fee claim. Attach code-owned charges for its exact
             # selection, never the initial selection's possibly stale quotation.
-            candidate.delivery = quote_delivery(candidate, case.context)
+            context = selection_context(case, candidate)
+            candidate.delivery = quote_delivery(candidate, context)
         except ValueError:
             # Retain the unquoted candidate and raw coordinates. The independent checker
             # still records delivery/input and geometry failures; unknown is not free.
             quote_error = "DELIVERY_QUOTE_UNAVAILABLE"
-        report = verify_plan(case.room, candidate, case.context)
+        report = verify_plan(case.room, candidate, context)
     except Exception as exc:
         return BaselineGrade(
             outcome="checker_error",

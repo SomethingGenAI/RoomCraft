@@ -51,6 +51,8 @@ def compile_assembly(
     rule: DeliveryRule | None,
     base_terms: DeliveryProductTerms | None,
     issues: list[EligibilityIssue],
+    *,
+    delivery_rule_id: str | None,
 ) -> tuple[tuple[int, int, int], list[PurchaseLine]]:
     """Normalize all purchases and the complete envelope, retaining every rejection."""
     assembly = product.assembly
@@ -93,7 +95,10 @@ def compile_assembly(
             local.append(
                 _issue("identity", "INVALID_VALUE", "Base product cannot buy itself again.")
             )
-        if part.delivery_rule_id is None:
+        part_rules = part.delivery_rule_ids or (
+            [part.delivery_rule_id] if part.delivery_rule_id is not None else []
+        )
+        if not part_rules:
             local.append(
                 _issue(
                     "delivery_rule_id",
@@ -102,7 +107,7 @@ def compile_assembly(
                 )
             )
         if part.retailer_id != product.retailer_id or (
-            part.delivery_rule_id is not None and part.delivery_rule_id != product.delivery_rule_id
+            part_rules and delivery_rule_id not in part_rules
         ):
             local.append(
                 _issue(

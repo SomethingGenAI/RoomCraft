@@ -87,6 +87,74 @@ def test_exact_home_observation_preserves_facts_and_invalidates_approval(
     )
 
 
+def test_combination_stock_requires_explicit_type_and_preserves_assembly_scope(
+    product: CatalogueProduct, response: dict, catalogue: CatalogueFile
+) -> None:
+    from test_catalogue_assembly import make_assembly
+
+    make_assembly(catalogue)
+    product.assembly.parts[0].availability.state = "unavailable"
+    response["availabilities"][1]["itemKey"]["itemType"] = "SPR"
+    before = product.model_dump()
+    with pytest.raises(ValueError, match="matching"):
+        _enrich(product, response)
+    fresh = _enrich(product, response, item_type="SPR")
+    assert fresh.availability.state == "available"
+    assert fresh.availability.evidence.observed_at == STAMP
+    evidence = json.loads(fresh.availability.evidence.excerpt)
+    assert evidence["record"]["itemKey"]["itemType"] == "SPR"
+    assert "exact SPR" in fresh.availability.evidence.locator
+    assert fresh.approval is None
+    assert fresh.assembly.parts[0].availability.state == "unavailable"
+    # A bundle stock result cannot complete or price separately purchased components.
+    for field in before.keys() - {"availability", "approval"}:
+        assert getattr(fresh, field) == getattr(product, field)
+    assert product.model_dump() == before
+
+
+@pytest.mark.parametrize("state,expected", [(False, "unavailable"), (None, "unknown")])
+def test_combination_unavailable_or_unknown_does_not_inherit_availability(
+    product: CatalogueProduct, response: dict, state: bool | None, expected: str
+) -> None:
+    row = response["availabilities"][1]
+    row["itemKey"]["itemType"] = "SPR"
+    row["availableForHomeDelivery"] = state
+    assert _enrich(product, response, item_type="SPR").availability.state == expected
+
+
+@pytest.mark.parametrize("item_type", ["SPR", "spr", "UNKNOWN", None, True])
+def test_stock_item_type_cannot_be_guessed_or_coerced(
+    product: CatalogueProduct, response: dict, item_type: object
+) -> None:
+    with pytest.raises(ValueError):
+        _enrich(product, response, item_type=item_type)
+
+
+def test_combination_stock_must_be_unique_and_cannot_use_child_article_stock(
+    product: CatalogueProduct, response: dict
+) -> None:
+    row = response["availabilities"][1]
+    row["itemKey"]["itemType"] = "SPR"
+    row["itemKey"]["itemNo"] = "87654321"
+    with pytest.raises(ValueError, match="matching"):
+        _enrich(product, response, item_type="SPR")
+    row["itemKey"]["itemNo"] = product.variant_id
+    response["availabilities"].append(copy.deepcopy(row))
+    with pytest.raises(ValueError, match="matching"):
+        _enrich(product, response, item_type="SPR")
+
+
+def test_article_stock_cannot_override_unavailable_combination_stock(
+    product: CatalogueProduct, response: dict
+) -> None:
+    combination = copy.deepcopy(response["availabilities"][1])
+    combination["itemKey"]["itemType"] = "SPR"
+    combination["availableForHomeDelivery"] = False
+    response["availabilities"].append(combination)
+    assert _enrich(product, response).availability.state == "available"
+    assert _enrich(product, response, item_type="SPR").availability.state == "unavailable"
+
+
 @pytest.mark.parametrize(
     "state,expected", [(True, "available"), (False, "unavailable"), (None, "unknown")]
 )
@@ -167,16 +235,20 @@ def test_source_identity_must_match_before_any_enrichment(
         _enrich(product, response, source_url=url)
 
 
+@pytest.mark.parametrize("item_type", ["ART", "SPR"])
 def test_replaying_older_body_cannot_advance_dates(
-    product: CatalogueProduct, response: dict
+    product: CatalogueProduct, response: dict, item_type: str
 ) -> None:
-    fresh = _enrich(product, response, observed_at=ACQUIRED + timedelta(hours=1))
+    response["availabilities"][1]["itemKey"]["itemType"] = item_type
+    fresh = _enrich(
+        product, response, observed_at=ACQUIRED + timedelta(hours=1), item_type=item_type
+    )
     assert fresh.availability.evidence.observed_at == STAMP
     response["timestamp"] = (
         product.availability.evidence.observed_at - timedelta(seconds=1)
     ).isoformat()
     with pytest.raises(ValueError):
-        _enrich(product, response)
+        _enrich(product, response, item_type=item_type)
 
 
 @pytest.mark.parametrize(
@@ -210,18 +282,21 @@ def test_malformed_duplicate_nonfinite_and_oversize_sources_fail(
         )
 
 
+@pytest.mark.parametrize("item_type", ["ART", "SPR"])
 def test_cli_writes_separate_review_candidate_and_sanitizes_errors(
     product: CatalogueProduct,
     response: dict,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
+    item_type: str,
 ) -> None:
     original = tmp_path / "original.json"
     source = tmp_path / "source.json"
     output = tmp_path / "new.json"
     before = product.model_dump_json()
     original.write_text(before)
+    response["availabilities"][1]["itemKey"]["itemType"] = item_type
     source.write_text(json.dumps(response))
     monkeypatch.setattr(
         sys,
@@ -238,7 +313,8 @@ def test_cli_writes_separate_review_candidate_and_sanitizes_errors(
             ACQUIRED.isoformat(),
             "--output",
             str(output),
-        ],
+        ]
+        + (["--item-type", "SPR"] if item_type == "SPR" else []),
     )
     assert main() == 0
     assert original.read_text() == before

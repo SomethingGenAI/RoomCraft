@@ -9,7 +9,7 @@ from typing import Literal
 
 from google import genai
 from google.genai import types
-from pydantic import Field
+from pydantic import Field, SerializerFunctionWrapHandler, model_serializer
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from roomcraft_api.config import REPO_ROOT, Settings
@@ -35,13 +35,62 @@ class BaselineSettings(BaseSettings):
     max_prompt_bytes: int = Field(default=100000, gt=0, le=500000)
     max_input_tokens: int = Field(default=20000, gt=0, le=100000)
     max_output_tokens: int = Field(default=4096, gt=0, le=32768)
-    thinking_budget: int = Field(default=1024, ge=0, le=32768)
-    temperature: float = Field(default=0, ge=0, le=2, allow_inf_nan=False)
+    api_version: Literal["v1", "v1beta"] | None = "v1"
+    thinking_level: Literal["low", "medium", "high"] | None = "low"
+    # Retained only to read historical records or detect an unmigrated environment.
+    # Supplying either for a new 3.8 execution fails before client construction.
+    thinking_budget: int | None = Field(default=None, ge=0, le=32768)
+    temperature: float | None = Field(default=None, ge=0, le=2, allow_inf_nan=False)
     seed: int = Field(default=0, ge=0, le=2147483647)
+
+    @classmethod
+    def from_record(cls, value: object) -> BaselineSettings:
+        """Read complete recorded settings without applying today's environment/defaults."""
+        if isinstance(value, cls):
+            value = value.model_dump(mode="json")
+        current = set(cls.model_fields)
+        additions = {"api_version", "thinking_level"}
+        if not isinstance(value, dict) or set(value) not in (current, current - additions):
+            raise ValueError("recorded baseline settings must supply every field and no extras")
+        return cls(_env_file=None, **{**dict.fromkeys(additions), **value})
+
+    @model_serializer(mode="wrap")
+    def _recorded_settings(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        # Historical settings did not record these controls. Null means unknown, not v1/LOW.
+        if value.get("api_version") is None and value.get("thinking_level") is None:
+            value.pop("api_version", None)
+            value.pop("thinking_level", None)
+        return value
 
 
 class GenerationFailure(Exception):
     """Only a fixed sanitized code, never an SDK message or credential-bearing URL."""
+
+
+class GenerationRequest(StrictModel):
+    """Non-secret settings actually supplied for a generation attempt."""
+
+    model: str
+    api_version: Literal["v1", "v1beta"]
+    timeout_ms: int = Field(gt=0)
+    sdk_attempts: Literal[1] = 1
+    max_output_tokens: int = Field(gt=0)
+    thinking_level: Literal["low", "medium", "high"]
+    seed: int
+    response_mime_type: Literal["application/json"] = "application/json"
+
+    def sdk_config(self) -> types.GenerateContentConfig:
+        """Only documented 3.8 parameters; one candidate is the provider default."""
+        return types.GenerateContentConfig(
+            seed=self.seed,
+            max_output_tokens=self.max_output_tokens,
+            response_mime_type=self.response_mime_type,
+            thinking_config=types.ThinkingConfig(
+                thinking_level=self.thinking_level, include_thoughts=False
+            ),
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        )
 
 
 class GenerationCall(StrictModel):
@@ -64,12 +113,21 @@ class GenerationCall(StrictModel):
     )
     error_code: str | None = None
     http_status: int | None = None
+    request_settings: GenerationRequest | None = None
+
+    @model_serializer(mode="wrap")
+    def _preserve_historical_call(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("request_settings") is None:
+            value.pop("request_settings", None)
+        return value
 
 
 def _failure_code(exc: Exception) -> str:
     return {
         400: "INVALID_REQUEST",
         401: "AUTHENTICATION",
+        402: "CREDITS_EXHAUSTED",
         403: "AUTHENTICATION",
         404: "MODEL_UNAVAILABLE",
         429: "RATE_LIMIT",
@@ -83,11 +141,18 @@ class GeminiBaseline:
     """One instance owns the complete sequential run budget; all SDK retries are disabled."""
 
     def __init__(self, application: Settings, config: BaselineSettings) -> None:
+        config = BaselineSettings.from_record(config)
         self.config = config
         self.model = application.llm_model.removeprefix("models/")
         self.accounted_usd = Decimal(0)
         self.attempts = 0
         self.terminal_error: str | None = None
+        if config.thinking_budget is not None or config.temperature is not None:
+            raise GenerationFailure("LEGACY_GENERATION_SETTINGS_REQUIRE_MIGRATION")
+        if config.api_version is None or config.thinking_level is None:
+            raise GenerationFailure("GENERATION_SETTINGS_UNCONFIRMED")
+        if self.model != "gemini-3.8-flash":
+            raise GenerationFailure("UNSUPPORTED_GENERATION_MODEL")
         if application.gemini_api_key is None or not application.gemini_api_key.get_secret_value():
             raise GenerationFailure("MISSING_CREDENTIAL")
         if (
@@ -98,7 +163,8 @@ class GeminiBaseline:
         self.client = genai.Client(
             api_key=application.gemini_api_key.get_secret_value(),
             http_options=types.HttpOptions(
-                timeout=int(config.timeout_s * 1000),
+                api_version=config.api_version,
+                timeout=max(1, int(config.timeout_s * 1000)),
                 retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )
@@ -142,8 +208,7 @@ class GeminiBaseline:
             return call
         reservation = (
             Decimal(settings.max_input_tokens) * settings.input_usd_per_million_tokens
-            + Decimal(settings.max_output_tokens + settings.thinking_budget)
-            * settings.output_usd_per_million_tokens
+            + Decimal(settings.max_output_tokens) * settings.output_usd_per_million_tokens
         ) / 1000000
         if self.accounted_usd + reservation > settings.spend_cap_usd:
             call.error_code = "SPEND_LIMIT"
@@ -157,26 +222,26 @@ class GeminiBaseline:
         except Exception as exc:
             call.outcome = "count_failed"
             call.error_code = str(exc) if isinstance(exc, GenerationFailure) else _failure_code(exc)
+            status = getattr(exc, "code", None)
+            call.http_status = status if type(status) is int else None
             call.elapsed_s = monotonic() - start
             return call
         self.accounted_usd += reservation
         call.accounted_usd, call.cost_basis = reservation, "conservative_reservation"
         call.generation_attempted = True
+        call.request_settings = GenerationRequest(
+            model=self.model,
+            api_version=settings.api_version,
+            timeout_ms=max(1, int(settings.timeout_s * 1000)),
+            max_output_tokens=settings.max_output_tokens,
+            thinking_level=settings.thinking_level,
+            seed=settings.seed,
+        )
         try:
             response = self.client.models.generate_content(
                 model=self.model,
                 contents=prompt,
-                config=types.GenerateContentConfig(
-                    temperature=settings.temperature,
-                    seed=settings.seed,
-                    candidate_count=1,
-                    max_output_tokens=settings.max_output_tokens,
-                    response_mime_type="application/json",
-                    thinking_config=types.ThinkingConfig(
-                        thinking_budget=settings.thinking_budget, include_thoughts=False
-                    ),
-                    automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-                ),
+                config=call.request_settings.sdk_config(),
             )
         except Exception as exc:
             call.outcome, call.error_code = "provider_error", _failure_code(exc)
@@ -234,7 +299,7 @@ class GeminiBaseline:
         if (
             all(type(value) is int and value >= 0 for value in tokens)
             and tokens[0] <= settings.max_input_tokens
-            and tokens[1] + tokens[2] <= settings.max_output_tokens + settings.thinking_budget
+            and tokens[1] + tokens[2] <= settings.max_output_tokens
             and type(usage.total_token_count) is int
             and usage.total_token_count == sum(tokens)
             and not (usage.tool_use_prompt_token_count or 0)

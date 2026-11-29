@@ -621,6 +621,9 @@ export interface DeliveryContext {
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
  *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "DeliveryRule".
  */
@@ -846,6 +849,10 @@ export interface AssemblyPart {
    * Unknown delivery may be retained in research; it blocks assembly eligibility.
    */
   delivery_rule_id?: string | null;
+  /**
+   * @maxItems 100
+   */
+  delivery_rule_ids?: string[];
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -1020,6 +1027,12 @@ export interface CatalogueProduct {
   use_evidence?: Evidence[];
   fulfilment?: FulfilmentEvidence | null;
   delivery_rule_id?: string | null;
+  /**
+   * Explicit alternative exact-basket quote references. Use this list or the legacy single reference, never both. Selection must resolve a complete current quote.
+   *
+   * @maxItems 100
+   */
+  delivery_rule_ids?: string[];
   approval?: Approval | null;
 }
 /**
@@ -1066,29 +1079,35 @@ export interface WallAnchoringEvidence {
   evidence: Evidence;
 }
 /**
+ * Current approved quote choices, deliberately not a resolved DeliveryContext.
+ *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "CatalogueValidation".
+ * via the `definition` "CatalogueQuoteOptions".
  */
-export interface CatalogueValidation {
-  snapshot_id: string;
-  validated_at: string;
-  assessments: ProductAssessment[];
-  delivery: DeliveryContext;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "ProductAssessment".
- */
-export interface ProductAssessment {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  product_id: string;
-  eligible: boolean;
-  issues: EligibilityIssue[];
-  clearance?: DerivedClearance | null;
-  snapshot?: ProductSnapshot | null;
-  access_sides?: ("front" | "left" | "back" | "right")[];
+export interface CatalogueQuoteOptions {
+  rules: {
+    [k: string]: DeliveryRule;
+  };
+  product_rule_ids: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string[];
+  };
+  rejected?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: {
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+       */
+      [k: string]: EligibilityIssue[];
+    };
+  };
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -1108,6 +1127,32 @@ export interface EligibilityIssue {
     | "INCOMPLETE_PRODUCT"
     | "INVALID_VALUE";
   detail: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueValidation".
+ */
+export interface CatalogueValidation {
+  snapshot_id: string;
+  validated_at: string;
+  assessments: ProductAssessment[];
+  delivery: DeliveryContext;
+  quote_options?: CatalogueQuoteOptions | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductAssessment".
+ */
+export interface ProductAssessment {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  eligible: boolean;
+  issues: EligibilityIssue[];
+  clearance?: DerivedClearance | null;
+  snapshot?: ProductSnapshot | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

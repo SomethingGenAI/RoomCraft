@@ -22,6 +22,33 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Implemented boundary awaiting B review
 
+### Selection-specific delivery options (schema, 29 November 2026)
+
+One product or assembly part may reference several separately observed complete-basket
+quotes through `delivery_rule_ids`, mutually exclusive with the original singular field.
+The compiler retains individually current options without assigning a fee before selection.
+The backend calls `resolve_delivery(selection, validation)` before costing, solving or
+verification; it matches every retailer SKU, quantity and unit price after assembly expansion.
+Every component must support that same quote. Unsupported baskets fail closed; no blanket
+retailer tariff is inferred. Options currently support flat, unconditional exact quotes only.
+Legacy contexts and hashes are preserved. Source and replacement alternatives each resolve
+their own trusted delivery context before claiming savings or fit.
+
+Boundary owners: Nam Tran (A), Ishani Budhwar (B; review pending). The solver and independent
+budget checker remain unchanged and consume the resolved context. Current real input includes
+20 reviewed selections and 19 dated quotes; automated source review is not physical/human
+acceptance. Isolated baseline/K4 cases now capture the compiled quote authority and resolve
+each selection separately; registered studies reproduce that authority from the captured
+catalogue and observation time. Raw baseline geometry/failures stay unchanged. Dynamic K4
+exports bind a separate context to each blinded arm; old static records retain their shape.
+See [the expanded beta](../data/catalogue/alternatives-beta.md) and
+[comparison contract](../evaluation/k4-pairing.md).
+
+The stock importer also accepts explicitly requested IKEA `SPR` bundle observations.
+Exact type, SKU, DE retail unit and destination must match; the default remains `ART`.
+A bundle observation cannot fill the separate stock facts of a purchased base or mattress.
+Existing freshness, immutable evidence and approval invalidation rules are unchanged.
+
 ### Exact basket delivery quote (schema, 29 November 2026)
 
 The anonymous IKEA cart offers dated services for an exact selection at postcode 80331.
@@ -69,6 +96,23 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Gemini generation controls and historical evidence
+
+**29 Nov 2026, implemented after Nam requested an official-documentation audit.**
+The isolated evaluation provider uses the documented Gemini 3.8 profile: configurable
+API `v1`/`v1beta`, `low`/`medium`/`high` thinking, no numeric thinking budget, no ignored
+temperature and no unsupported candidate-count argument. The total output ceiling includes
+thought tokens; spend reservations and reported cost include them. Each attempted generation
+records its effective request controls. Other model profiles fail before execution until
+their controls/prices are reviewed. SDK retries remain disabled and prompts are unchanged.
+
+Archived numeric-budget/temperature settings and failed calls keep their original shape;
+read-only replay cannot fill in current environment defaults or revise the original evidence.
+New execution with legacy controls requires explicit migration. HTTP 402 now has a distinct
+sanitized exhausted-credit code; this does not establish that any observed 503/504 was a
+billing failure. Embedding code and existing vectors are unchanged. See the
+[baseline configuration and official sources](../evaluation/baseline.md#provider-limits-and-costs).
 
 ### Fixed use allowances and proposed bed access (schema)
 

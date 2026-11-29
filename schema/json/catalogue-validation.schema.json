@@ -2,6 +2,67 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "roomcraft/catalogue-validation.schema.json",
   "$defs": {
+    "CatalogueQuoteOptions": {
+      "additionalProperties": false,
+      "description": "Current approved quote choices, deliberately not a resolved DeliveryContext.",
+      "properties": {
+        "rules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryRule"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_rule_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "rejected": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "patternProperties": {
+                "^[a-z][a-z0-9_-]{0,63}$": {
+                  "items": {
+                    "$ref": "#/$defs/EligibilityIssue"
+                  },
+                  "type": "array"
+                }
+              },
+              "propertyNames": {
+                "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+              },
+              "type": "object"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "rules",
+        "product_rule_ids"
+      ],
+      "title": "CatalogueQuoteOptions",
+      "type": "object"
+    },
     "DeliveryBand": {
       "additionalProperties": false,
       "description": "An explicit half-open price interval; a gap means no supported quote.",
@@ -780,6 +841,17 @@
     },
     "delivery": {
       "$ref": "#/$defs/DeliveryContext"
+    },
+    "quote_options": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CatalogueQuoteOptions"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [

@@ -256,6 +256,15 @@
           ],
           "default": null,
           "description": "Unknown delivery may be retained in research; it blocks assembly eligibility."
+        },
+        "delivery_rule_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
         }
       },
       "required": [
@@ -723,6 +732,16 @@
           ],
           "default": null
         },
+        "delivery_rule_ids": {
+          "description": "Explicit alternative exact-basket quote references. Use this list or the legacy single reference, never both. Selection must resolve a complete current quote.",
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
         "approval": {
           "anyOf": [
             {
@@ -745,6 +764,67 @@
       "title": "CatalogueProduct",
       "type": "object"
     },
+    "CatalogueQuoteOptions": {
+      "additionalProperties": false,
+      "description": "Current approved quote choices, deliberately not a resolved DeliveryContext.",
+      "properties": {
+        "rules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryRule"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_rule_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "rejected": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "patternProperties": {
+                "^[a-z][a-z0-9_-]{0,63}$": {
+                  "items": {
+                    "$ref": "#/$defs/EligibilityIssue"
+                  },
+                  "type": "array"
+                }
+              },
+              "propertyNames": {
+                "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+              },
+              "type": "object"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "rules",
+        "product_rule_ids"
+      ],
+      "title": "CatalogueQuoteOptions",
+      "type": "object"
+    },
     "CatalogueValidation": {
       "additionalProperties": false,
       "properties": {
@@ -764,6 +844,17 @@
         },
         "delivery": {
           "$ref": "#/$defs/DeliveryContext"
+        },
+        "quote_options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CatalogueQuoteOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [

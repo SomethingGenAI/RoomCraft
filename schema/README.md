@@ -104,6 +104,13 @@ or splitting the same retailer across service groups. Generic tariffs omit this 
 historical hashes. Only complete flat per-order quotes support this scope. Boundary owners:
 Nam Tran (A), Ishani Budhwar (B; review pending). See [the real beta quote](../data/catalogue/minimal-beta.md).
 
+Products and assembly parts can declare unique `delivery_rule_ids` as alternatives to the legacy
+singular reference. Catalogue validation retains individually valid exact flat quotes in
+`CatalogueQuoteOptions`, separate from unresolved `DeliveryContext` mappings. The backend resolves
+one complete retailer basket before the unchanged solver/checker gate; components must explicitly
+support the chosen option. Conditional/package options are unsupported. Empty new fields preserve
+historical catalogue/review hashes. See [selection resolution](../data/catalogue/README.md#several-observed-basket-quotes).
+
 ## Commands
 
 ```bash

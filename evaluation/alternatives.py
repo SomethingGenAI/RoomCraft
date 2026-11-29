@@ -20,6 +20,7 @@ from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from roomcraft_api.alternatives import find_similar_for_less
 from roomcraft_api.catalogue import validate_catalogue
+from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.embeddings import CatalogueVectorIndex
 from roomcraft_schema import CatalogueItem, Plan, Room, VerificationContext
 from roomcraft_schema.alternatives import AlternativeSearchLimits, AlternativeSearchResult
@@ -187,17 +188,24 @@ def audit_result(
     for existing in target.source.items:
         if isinstance(existing, CatalogueItem) and existing.product_id in eligible:
             access[existing.id] = list(products[existing.product_id].access_sides)
+    source_delivery_available = True
+    try:
+        source_delivery = resolve_delivery(target.source, validation)
+    except ValueError:
+        source_delivery_available = False
+        source_delivery = validation.delivery
     trusted = VerificationContext.model_validate(
         {
             **target.context.model_dump(),
             "products": eligible,
-            "delivery": validation.delivery,
+            "delivery": source_delivery,
             "access_sides": access,
         }
     )
     source_report = verify_plan(target.room, target.source, trusted)
     source_current = bool(
-        source_report.passed
+        source_delivery_available
+        and source_report.passed
         and target.source.catalogue_snapshot == validation.snapshot_id
         and trusted.catalogue_snapshot == validation.snapshot_id
         and not item.pinned
@@ -245,7 +253,26 @@ def audit_result(
     offers = []
     for rank, option in enumerate(result.alternatives, 1):
         problems = []
+        expected_items = []
+        for original in target.source.items:
+            data = original.model_dump()
+            if original.id == item.id and option.product_id in eligible:
+                data.update(
+                    product_id=option.product_id,
+                    snapshot=eligible[option.product_id].model_dump(),
+                )
+            expected_items.append(data)
+        expected_selection = Plan.model_validate(
+            {
+                **target.source.model_dump(exclude={"verification", "placements", "delivery"}),
+                "items": expected_items,
+            }
+        )
         expected = trusted.model_copy(deep=True)
+        try:
+            expected.delivery = resolve_delivery(expected_selection, validation)
+        except ValueError:
+            problems.append("replacement_delivery_unavailable")
         product = products.get(option.product_id)
         if product is not None:
             expected.access_sides[item.id] = list(product.access_sides)
@@ -263,15 +290,6 @@ def audit_result(
         ):
             problems.append("replacement_verification_failed")
         if plan is not None:
-            expected_items = []
-            for original in target.source.items:
-                data = original.model_dump()
-                if original.id == item.id and option.product_id in eligible:
-                    data.update(
-                        product_id=option.product_id,
-                        snapshot=eligible[option.product_id].model_dump(),
-                    )
-                expected_items.append(data)
             if [i.model_dump() for i in plan.items] != expected_items or any(
                 getattr(plan, key) != getattr(target.source, key)
                 for key in (
