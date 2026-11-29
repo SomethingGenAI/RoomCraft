@@ -34,6 +34,9 @@ research, a three-rule spatial bedroom profile, on/off development evaluation an
 are now implemented. Confirmed headboard support/window/door relations need no north bearing.
 Compass traditions, occupant/desk visibility and LLM chat/explanations remain outside this first
 profile. This does not complete the original A scope or replace physical/human evidence.
+Nam's 29 November demo feedback identifies insufficient rule depth and confusing UX.
+The feng shui baseline remains provisional; refinement is explicitly deferred in
+[ROO-100](https://linear.app/roomcraft/issue/ROO-100), assigned to Nam and kept in Backlog.
 
 Nam prefers a local engineering demo initially, reports that Akshat and Thanh have not started
 their implementation, and does not yet have a source for measured real rooms. The official
@@ -73,13 +76,18 @@ were approximate engineering estimates, not measured acceptance or course-comple
   allowances remain physically unvalidated. Product/delivery approvals identify automated
   Codex review under his delegation, not human inspection. Exact quote scope blocks changed
   products/quantities/prices; earliest required stock expires 29 Nov 17:59:02 UTC.
-- The separate local demo branch feature/local-engineering-demo, commit 41d4e6a, supports real catalogue mode
+- The separate [engineering demo](https://github.com/namtran3103/roomcraft-engineering-demo),
+  branch feature/local-engineering-demo, commit df357c3, supports real catalogue mode
   through ROOMCRAFT_CATALOGUE_FILE and keeps synthetic fixtures isolated. The expanded product
   choices preserve server-owned pins/requirements and resolve each exact basket before solve.
   **107 API tests, 21 Node checks and 85 live Chrome assertions passed**. Desktop
   1440 px and mobile 390 px visuals passed, as did profile changes, trusted keyboard furniture
   movement and rejected overlap dragging. Ordinary network/console checks were clean; the expected unquoted-basket
-  HTTP 409 remained explicit. The local demo is committed in its separate repository, not published.
+  HTTP 409 remained explicit. The private demo repo is published and all six other team members
+  were invited. Its README and sh run.sh prepare a local Python environment using uv;
+  optional evaluation packages already installed are preserved. The later feng shui
+  activation-status change passed 11 additional Chrome assertions and repeated desktop/mobile
+  inspection; it does not settle the deferred rule-depth/usability feedback.
   No physical or B acceptance is claimed.
 - Development evidence before standing-height policy: standard 58/60 released, all 58 independent
   passes; spatial feng shui enabled 60/60 released, all independently passing. With standing200,
@@ -147,28 +155,30 @@ implemented and tested. These remain declared planning assumptions, not physical
 | A with humans | Review assumptions/implementation and contributions; supply measured rooms and wall permissions; perform five physical checks and real participant studies/ratings; review labels, curate/freeze the real test set and authorize its final run. |
 | A+B integration | B connects room/taste intake, approved catalogue search and model proposals to A's solve/recovery/check APIs, then renders only current accepted results and rechecks edits. Nam/Luis and Ishani review the shared boundary together. |
 
-The detailed earlier progress snapshots are preserved in Git and docs/ai-usage.md. The original
-assignment/date snapshot below is retained; ROO-18 and ROO-19 were re-read on 29 November and
-still show Todo with Nam/Akshat respectively. This draft implementation has not changed assignees
-or claimed their contributions. Other rows need a fresh Linear read before status updates.
+The detailed earlier progress snapshots are preserved in Git and docs/ai-usage.md. Linear
+was synchronized on 29 November at Nam's request; see the [project update](https://linear.app/roomcraft/project/subgroup-a-planning-engine-and-data-6ab54034306b/activity#project-update-bfb59cc2).
+Nam now owns the implementation/follow-up tickets below. Akshat's prior ROO-19/30–33
+assignments are retained in handover comments; previously unassigned evaluation tickets
+are identified as such. This records Nam's AI-assisted implementation and follow-up ownership,
+not another member's contribution or human approval. The project is In Progress, with
+schedule risk from missing measured-room/freeze inputs and pending integration/review.
 
 | Work | Recorded Linear owner/status | Existing target | Implication |
 | --- | --- | --- | --- |
 | [ROO-16](https://linear.app/roomcraft/issue/ROO-16): schema | Luis; In Review | 28 Nov | Finish the shared contract first; coordinate with Ishani. |
-| [ROO-18](https://linear.app/roomcraft/issue/ROO-18): catalogue and clearance policy | Nam; Todo | 2 Dec | Immediate personal priority; enough products for one complete room plus alternatives. |
-| [ROO-19](https://linear.app/roomcraft/issue/ROO-19): solver and independent verification | Akshat; Todo | Placement 2 Dec; verification 7 Dec | Core beta implementation. |
-| [ROO-30](https://linear.app/roomcraft/issue/ROO-30), [ROO-31](https://linear.app/roomcraft/issue/ROO-31): preferences and structured failures | Akshat; Todo | 5 Dec | Needed for the agent integration. |
-| [ROO-22](https://linear.app/roomcraft/issue/ROO-22): dev data and test freeze | Unassigned; Todo | Dev 2 Dec; freeze 8 Dec | Needs an accountable owner now. |
-| [ROO-32](https://linear.app/roomcraft/issue/ROO-32), [ROO-33](https://linear.app/roomcraft/issue/ROO-33): walkway and deterministic recovery | Akshat; Todo | 16 Dec | Move minimum working versions before verified beta integration. |
-| [ROO-34](https://linear.app/roomcraft/issue/ROO-34), [ROO-35](https://linear.app/roomcraft/issue/ROO-35): full catalogue/embeddings and refresh | Nam; Todo | 23 Dec | Extend after the first verified flow; do not make these the first milestone. |
+| [ROO-18](https://linear.app/roomcraft/issue/ROO-18): catalogue and clearance policy | Nam; In Progress | 2 Dec | 20-selection beta exists; original wardrobe/shelf coverage remains open. |
+| [ROO-19](https://linear.app/roomcraft/issue/ROO-19): solver and independent verification | Nam; In Review | Placement 2 Dec; verification 7 Dec | Implemented and tested; human review pending. |
+| [ROO-30](https://linear.app/roomcraft/issue/ROO-30), [ROO-31](https://linear.app/roomcraft/issue/ROO-31): preferences and structured failures | Nam; In Review | 5 Dec | Implemented; A+B boundary review and production integration pending. |
+| [ROO-22](https://linear.app/roomcraft/issue/ROO-22): dev data and test freeze | Nam; In Progress | Dev 2 Dec; freeze 8 Dec | Dev data/tooling exists; measured rooms, reviewed labels and actual freeze remain open. |
+| [ROO-32](https://linear.app/roomcraft/issue/ROO-32), [ROO-33](https://linear.app/roomcraft/issue/ROO-33): walkway and deterministic recovery | Nam; In Review | 16 Dec | Implemented and tested; review/integration pending. |
+| [ROO-34](https://linear.app/roomcraft/issue/ROO-34), [ROO-35](https://linear.app/roomcraft/issue/ROO-35): full catalogue/embeddings and refresh | Nam; In Progress | 23 Dec | Broader catalogue and production refresh requirements remain open. |
 | [ROO-38](https://linear.app/roomcraft/issue/ROO-38): five physical room checks | Nam; Todo | 13 Jan | Recruit and measure rooms early; physical work cannot be automated here. |
 
-Solver benchmarks (ROO-36), LLM-only baseline (ROO-37) and final evaluation (ROO-40) are also
-unassigned. No A-project issue returned was assigned to Thanh. A sensible proposed division is
-Nam on catalogue, Akshat on placement, Thanh on independent verification/data, and Luis on
-architecture and integration support. This is a recommendation, not a reassignment. Ishani
-coordinates the application contract; ROO-23 and ROO-25 need accountable owners even though
-related UI and agent tickets already have assignees.
+Solver benchmarks (ROO-36), LLM-only baseline (ROO-37) and final evaluation (ROO-40) are
+In Progress and assigned to Nam: tooling/dev evidence exists, with final/human acceptance
+still pending. ROO-16 retains Luis for shared-schema coordination with Ishani. ROO-39 retains
+Akshat for the other optional ideas; its feng shui refinement child ROO-100 is Nam's backlog
+item. B issue assignments were not changed. Notion's deprecated task tracker was not revived.
 
 ## Resolve the contract without creating another schema
 

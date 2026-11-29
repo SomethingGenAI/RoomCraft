@@ -444,6 +444,13 @@ headboard controls and actual rule results; 31 API tests, 29 Chrome assertions a
 mobile review passed. Source-backed product orientation, human/physical testing and B
 integration remain separate work.
 
+**Nam's demo feedback, 29 Nov:** the three-rule baseline is not sufficiently sophisticated
+or easy to understand. It remains provisional, with no human acceptance claim. Further
+implementation is deferred at Nam's request; rule-depth, scope and usability refinement
+are tracked in [ROO-100](https://linear.app/roomcraft/issue/ROO-100), assigned to Nam and
+kept in Backlog. Existing software evidence describes the narrow implementation only.
+No solver rule or UI behaviour changes as part of this tracking decision.
+
 ### Sloped-roof headroom for opening furniture
 
 **28 Nov 2026, fixed during independent boundary review under Nam's authorized solver work.**
