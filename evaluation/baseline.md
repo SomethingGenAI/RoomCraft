@@ -124,6 +124,12 @@ After about 52 minutes, one further minimal probe at 23:36 UTC returned HTTP 503
 recorded in `artifacts/provider-check/minimal-20261128T233648057111Z.json`. Generation
 is still unconfirmed; this is provider-access evidence, not an additional baseline case.
 
+On 29 Nov, the same minimal request returned503 at06:40UTC (2.49s) and, after four further
+hours,504 at10:45UTC (58.81s, deadline signal). Each was one bounded request, with no
+response/usage and unknown billing. Latest artifact:
+`artifacts/provider-check/minimal-20261129T104528204530Z.json`. Generation remains unavailable;
+these observations do not establish a key/billing cause or a model-quality result.
+
 Checks: 43 authored baseline tests and the full 815-test Python suite pass, including 18 actual
 local PostgreSQL tests. Coverage includes invalid coordinates/facts, protected items, injection
 delimiters, error/limit accounting, thinking usage, unexpected tool output and offline replay.
