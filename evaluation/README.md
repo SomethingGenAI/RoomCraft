@@ -29,6 +29,11 @@ The [gated final internal checks](final-internal.md) similarly consume sealed en
 and settings, then exercise the actual numeric renderer and cheaper-alternative service.
 Failed sources and invalid target registrations remain explicit. These library checks do
 not evaluate arbitrary B prose or supply human ratings.
+The [offline report exporter](report.md) turns captured engine-dev, paired feng-shui-dev
+and gated final-engine runs into reproducible Markdown/HTML tables and rate charts. It
+checks saved registrations and summaries, retains failed and missing slots, and suppresses
+positive rates when recorded evidence changed. Final export reads only captured sealed
+copies after its explicit authorization/digest gate. It does not rerun geometry or certify KPIs.
 The [cheaper-alternatives evaluator](alternatives.md) runs the actual service and independently
 checks every offered replacement, retaining failed targets and missing human ratings. Only
 authored synthetic cases have run; the real 20-product study is pending. The

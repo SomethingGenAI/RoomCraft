@@ -53,6 +53,22 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Reproducible captured evaluation reports
+
+**29 Nov 2026, implemented under Nam's independent-A goal; human methodology review pending.**
+An offline exporter supports the existing engine-development, paired feng shui and final-engine
+artifact contracts. It regenerates summaries from registered rows, retains failures and undefined
+rates, and writes immutable Markdown, standalone HTML and byte provenance. It does not run the
+solver, checker, provider or network. Final mode requires the explicit final-evaluation request
+and independently supplied freeze digest before reads, then binds captured sealed inputs and
+results without opening original source paths. Recorded runtime changes suppress positive rates.
+
+Root/AI peer review checked artifact consistency and desktop/mobile rendering with authored
+temporary final evidence only. Hashes identify bytes, not authentic participants or physical
+measurements; legacy development artifacts lack the final format's reconstructable input
+bundles. Baseline, K4 and stress export formats remain unsupported. No real held-out evaluation,
+full KPI or human review is claimed. See the [export contract](../evaluation/report.md).
+
 ### Gated final internal and saved-language evaluation
 
 **29 Nov 2026, implemented under Nam's independent-A goal; methodology and B mapping review
