@@ -7,6 +7,7 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 | Date / source | Decision |
 | --- | --- |
+| 29 Nov 2026, Nam Tran, current goal scope | Nam explicitly accepted “for now 20 is fine for this goal.” Complete the independent-A implementation and local demonstration with the existing 20 reviewed selections, through review/publication and human/team handover. Expansion to 80–120 and storage category coverage remain future proposal work, not current-goal blockers. B integration and real human/physical/final-evaluation evidence remain separate dependencies; this is not a claim that the submitted proposal or team-wide requirements were fulfilled or waived. |
 | 29 Nov 2026, Nam Tran, explicit session acceptance | Accept the minimal local beta catalogue policy: price freshness 24 h, destination-stock freshness 6 h, delivery freshness 24 h; the existing 24 literal source-attribute tokens; fixed-chair rear max(ceil(depth), 60 cm); and 80 cm on both long approach sides of complete fixed beds. These remain provisional, physically unvalidated use assumptions. Only the chair and bed rules are accepted; storage/drawer proposals and individual product/delivery review remain separate. The exact typed policy and content-bound assertion are in [the acceptance record](../data/catalogue/beta-policy-acceptance.md). |
 | 29 Nov 2026, Nam Tran, session delegation | Nam answered both approval questions affirmatively and stated “for this session I authorise you for everything in AGENTS.md”. Codex may carry out the delegated subgroup A session work, including the separately requested anonymous-cart quotation investigation, without repeating these approvals. This is session authorization; it does not alter AGENTS.md or supply missing retailer facts, physical observations or blanket product approval. |
 | 5 Nov 2026, approved proposal | One-room MVP and mandatory code verification; React/TS + canvas, FastAPI, CP-SAT, PostgreSQL, in-memory similarity. Concrete versions and model access still need verification. |
@@ -96,6 +97,21 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Delivery resolution during bounded recovery
+
+**29 Nov 2026, implemented under Nam's independent-A goal.** `solve_with_recovery` accepts an
+optional trusted backend callback returning only `DeliveryContext` for a cloned candidate and
+the remaining global time. Code invokes it before each attempt, including deterministic optional
+removal and agent substitution. Geometry, budget, required/owned/pinned items and other context
+fields stay fixed. An existing destination cannot change. Invalid/mutated/error/late results stop
+safely; unknown delivery is neither free nor proof of infeasibility. The original behavior stays
+available without a callback. No solver-to-API import, shared schema or new agent tool was added.
+
+The backend supplies current catalogue validation plus the existing exact-basket resolver, then
+reconstructs current final authority and independently checks before release. It cannot reuse
+the initial basket's context. The synchronous callback must bound its own I/O; rejecting a late
+result is not cancellation. Interface owners: Nam Tran (A), Ishani Budhwar (B; review pending).
 
 ### Gemini generation controls and historical evidence
 

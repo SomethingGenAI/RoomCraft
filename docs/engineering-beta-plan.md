@@ -1,6 +1,6 @@
 # Subgroup A: full implementation plan, starting with the midterm beta
 
-**Living plan, updated 29 November 2026.** The approved scope remains unchanged. Linear owns
+**Living plan, updated 29 November 2026.** The submitted proposal remains the final-project baseline. Linear owns
 assignments and dates. This document separates implemented software, measured development
 checks and the remaining product/KPI work; detailed historical evidence stays in Git and the AI log.
 
@@ -20,8 +20,14 @@ application. Nam also authorized sub-agents for suitable independent tasks.
 Report independent-A readiness separately from full integrated-A completion. The earlier 62%
 estimate referred to the full software scope, not a measured acceptance rate or a revised denominator.
 
-This includes the core software, full catalogue, refresh, benchmarks, baseline and evaluation
-tooling below. Optional ROO-39 remains conditional on completing the MVP and the team selecting
+**Current goal clarification from Nam, 29 Nov:** “for now 20 is fine for this goal.” Finish the
+independent A software, reviewed 20-selection catalogue, refresh, benchmarks, baseline, evaluation
+tooling and separate local demo through the human/team handover. Catalogue expansion to 80–120
+and storage category coverage are later proposal work, not blockers for this goal. Production B
+integration, real measurements/ratings and final held-out execution remain explicit dependencies.
+This does not claim those final-project commitments have been delivered or waived by the team.
+
+Optional ROO-39 remains conditional on completing the MVP and the team selecting
 an optional feature; photo manipulation and 3D are not added by this goal.
 Nam additionally prioritized the proposal's optional feng shui mode on 28 Nov. Ten-source
 research, a three-rule spatial bedroom profile, on/off development evaluation and local UI
@@ -37,21 +43,22 @@ mock application or disposable prototype accumulating in the repository.
 
 ## What exists and what is assigned
 
-**Independent-A readiness estimate shared with Nam: about 95%.** This is a planning estimate,
-not a measured acceptance rate. The full goal remains active; neither a small real beta nor
-passing software tests completes the full catalogue, B integration or human evaluation.
+**Latest engineering implementation estimate shared with Nam: about 97%.** This was a rough
+planning estimate, not a measured acceptance rate or a percentage of the full proposal. Nam's
+current 20-selection goal is stated above; completion requires the remaining review/publication
+and a clear human/team handover. Passing tests does not complete B integration or human evaluation.
 
 - Engineering branch: ROO-19/verified-engine; [draft PR #7](https://github.com/LuisL02/RoomCraft/pull/7).
   The expanded real beta resolves delivery per selected basket. The branch includes
   shared schema, CP-SAT placement/preferences, independent geometry/walkway/budget checking,
   bounded protected recovery, alternatives, source refresh, catalogue persistence, embeddings,
   explanation facts and the optional researched spatial-bedroom feng shui profile.
-- Local integration: **2352 Python tests passed in 70.75 s**, including 20 actual PostgreSQL
-  tests, after delivery-option, Gemini and K4 integration. Whole-repository Ruff/format
-  (188 files), settings JSON and whitespace passed. Generated schema/TS and web build/lint/two
+- Local integration: **2370 Python tests passed in 70.33 s**, including 20 actual PostgreSQL
+  tests, after delivery recovery and baseline provenance integration. Whole-repository Ruff/format
+  (189 files), settings JSON and whitespace passed. Generated schema/TS and web build/lint/two
   tests passed for the shared-schema changes. The production HTTP application and web frontend
-  remain scaffolds. Hosted
-  CI passed all 2253 tests on the prior published commit; draft PR checks track later publication.
+  remain scaffolds. Hosted CI passed all 2352 tests on published commit 4f7ac55; draft PR checks
+  track the recovery follow-up publication.
 - Catalogue: **106 research candidates; 20 reviewed furniture selections**: six desks, eight
   chairs and six complete beds. Nineteen observed delivery quotes cover 18 of 288 possible
   three-item combinations plus one residual basket; 270 unquoted combinations are rejected.
@@ -75,28 +82,51 @@ passing software tests completes the full catalogue, B integration or human eval
 - Development evidence: standard 58/60 released, all 58 independent passes; spatial feng shui
   enabled 60/60 released, all independently passing. 106 actual Gemini and independent CLIP
   vectors were acquired previously. These are dev measurements, not final KPI results.
-- Gemini metadata succeeded, but generation remains unconfirmed. Google's model-specific docs
-  exposed unsupported/ignored request controls; the adapter now uses explicit API version and
-  thinking level with total-output accounting. 215 focused offline tests passed. The corrected
-  v1/LOW/512-token probe at 13:30 UTC still returned HTTP 504 after 59.970 s. Historical failures
-  remain unchanged; cause and actual billing are unknown. Embeddings worked; no generated
-  baseline quality or same-model paired result is claimed.
+- Gemini 3.8 generation now works. After Nam reported changing billing, the requested single
+  retry returned OK in 2.25 s at 13:48 UTC. The documented v1/LOW configuration remains selected.
+  Three live baseline responses for one development room at three budgets completed in
+  2.89–3.62 s; all raw layouts failed independent fit/access checks, while three engine references
+  passed. Estimated reported-token cost was US$0.00961050 total. Raw failures and offline replay
+  remain; no held-out KPI, general quality or same-model B comparison is claimed.
 - Evaluation software covers dev benchmarks, isolated raw baseline, independent CLIP/K4,
   freeze guards, final adapters, physical/human/language scoring and evidence reports.
   Baseline/K4 now resolves each selected basket from captured catalogue authority and preserves
   raw geometry failures; 232 focused regressions passed. Actual measured rooms, held-out
   preparation/freeze/run, physical checks and UAT are incomplete.
 
-Next: expand reviewed catalogue coverage to wardrobes/shelves and useful alternatives; identify
-source-complete configurations rather than treating unknown installation/motion as zero.
-Integrate selection-specific quotes into bounded recovery: the current core loop retains one
-delivery context and safely stops if a removal/substitution needs a different exact quote.
-An already reviewed residual/replacement quote should be resolved by the trusted backend
-before that attempt, preserving all hard constraints, time limits and original protections.
-ROO-18 requires those categories; the current 20-selection beta does not satisfy that gate.
-Continue independent acquisition/review while B work and human studies remain separate.
-The 80–120 validated-product target is unchanged. Missing field evidence, new assumption approval,
-provider access and actual measurements must be reported at their real boundaries.
+Selection-specific quotes are now supported by a delivery-only trusted backend callback in
+bounded recovery. The independent review passed 29 additional adversarial probes and an actual
+quoted residual-basket smoke: only the optional desk was removed, reducing EUR243.99 to
+EUR223.99; fresh final-context verification passed and the original basket context was rejected.
+All hard constraints, time limits and original protections stay fixed. The backend must reconstruct
+current final delivery authority before release. No human or physical claim follows from this smoke.
+
+Independent completion review found no confirmed remaining software blocker within the accepted
+20-selection scope; publication is the final delivery step. A fresh development regression at
+`artifacts/evaluation/dev-20261129T140357982215Z` retained 58/60 plans, all 58 independently valid,
+with the same two search limits. Median/p95 engine times were 0.0413/0.1390 s; no model calls.
+No further catalogue acquisition is required for this goal. ROO-18 storage category coverage and the final
+80–120 validated-product target remain incomplete later work. Nam additionally requested a review
+of whether storage eligibility unnecessarily conflates permanent installed geometry, wall-fixing
+requirements and temporary assembly workspace; that review must not invent missing dimensions.
+
+### Independent-A handover
+
+- **Nam/Ishani:** review the shared schema and backend integration examples in
+  [the engine contract](../solver/README.md). B still supplies the production agent, API and UI;
+  the separate demo is an engineering test application. New selection/substitution flows must
+  resolve the final basket and independently verify current room/catalogue authority before release.
+- **Nam/catalogue owner:** refresh the dated 20-product stock, prices and quotes before later
+  demos using [the operator workflow](../data/catalogue/refresh.md). Expiry blocks eligibility;
+  saved successful results do not renew sources. Wardrobe/shelf policies and 80–120 products are later work.
+- **Team evaluation owners:** supply measured rooms, physical observations and real participant
+  ratings using [the collection kit](../evaluation/human-evaluation.md); review provisional language
+  labels, prepare/freeze the actual held-out set and explicitly request its final run. No automated
+  result replaces these observations. B's real model selections are still needed for paired K4.
+- **Review evidence:** 2,370 passing Python tests; all 19 supported real baskets checked; separate
+  demo at commit 9e58588 with 92 API/20 Node tests and 22 Chrome assertions, desktop/mobile
+  captures and network/console inspection. A read-only completion audit checked all 11 saved
+  browser-manifest hashes. Automated review is separate from human sign-off and physical validation.
 
 The detailed earlier progress snapshots are preserved in Git and docs/ai-usage.md. The original
 assignment/date snapshot below is retained; ROO-18 and ROO-19 were re-read on 29 November and

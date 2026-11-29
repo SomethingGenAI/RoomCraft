@@ -1,9 +1,10 @@
 # LLM-only development baseline
 
 Implemented: a versioned prompt, bounded Gemini calls, trusted-fact proposal compilation,
-independent grading, raw output retention and offline replay. **No usable live model layout has
-been returned yet.** Four baseline generation attempts failed at the provider; their records
-are preserved below. This is not a measured geometry/style comparison against the real B agent.
+independent grading, raw output retention and offline replay. **Gemini 3.8 generation now works.**
+The first live development run returned three layouts for one room at three budgets; all three
+failed independent fit/access checks, while all three code-generated references passed. This
+small fixture run is not a held-out KPI or a comparison against the real B agent.
 
 The baseline lives entirely in evaluation code. Product API/solver/UI code imports none of it.
 The permitted LLM-only exception lets the model choose coordinates here; no proposal is sent
@@ -52,8 +53,8 @@ in the request denominator. The checked-candidate rate is undefined when no cand
 
 The current CLI supplies authored wishes and four synthetic products, with one product option
 per slot. This exercises placement/optional omission; it does not test real product/style choice.
-The contract supports multiple trusted options, but real catalogue approval, B's paired input
-adapter and held-out runner are still outstanding. Frozen inputs remain untouched.
+Registered studies also support the reviewed real multi-option catalogue. B's paired input
+adapter and actual frozen-data evaluation remain outstanding; frozen inputs remain untouched.
 Multi-option studies must also bind every candidate's access sides: the current case context
 declares access by item slot. Heterogeneous candidate access requirements need an explicit
 adapter/contract extension; the current singleton smoke does not test that capability.
@@ -139,48 +140,36 @@ failed/unattempted observations and explicitly reports no checked candidates (ra
 An additional replay at `baseline-replay-20261128T200535747328Z` records the complete current
 grader/checker/schema code hashes after the final provenance audit; outcomes remain unchanged.
 
-On Nam's request to diagnose access, a separate one-request diagnostic sent only “Reply exactly
-OK.” to the same configured model, with a 32-token ceiling, `thinking_budget=0` requested,
-no schema/tools, no retry and a 60-second timeout. It returned HTTP 503 after 9.23 s. The sanitized record is
-`artifacts/provider-check/minimal-20261128T220143207985Z.json`; it is not a baseline case or
-model-quality result. This makes the large baseline prompt an unlikely sole cause. Metadata
-and token counting succeed, and embeddings have succeeded, while generation remains unavailable.
-No authentication/quota error was observed; the exact upstream cause and billing remain unknown.
-No key replacement, additional credit, automatic fallback or successful generation is claimed.
-The 29 Nov documentation audit corrects the earlier interpretation of that request: budget zero
-was not evidence of disabled thinking on 3.8. A tiny total-output cap can instead truncate visible
-output; neither observation proves the cause of the recorded transport failure.
+### Current live evidence
 
-A later single minimal probe at 22:44 UTC used the same 32-token/no-retry configuration
-and returned HTTP 504 after 58.42 s, with a deadline signal and no response/usage. Its
-sanitized artifact is `artifacts/provider-check/minimal-20261128T224444237599Z.json`.
-Generation remains unconfirmed. This extra connectivity check is separate from the four
-baseline attempts and their reservations; its actual billing is unknown.
+Run `baseline-dev-20261129T135139462870Z`: one existing development room, three budgets
+(EUR 250/500/900), one uncorrected Gemini 3.8 Flash response each, prompt `llm_only_v1.txt`,
+API v1 and LOW thinking. All three calls completed with STOP in 2.89–3.62 seconds. All three
+raw layouts failed independent checks: door swing and walking access in every case, plus one
+overlap and one operational-clearance violation. All three separate engine references passed.
+Reported-token cost estimate: **US$0.00961050** total; this is not a billing statement.
 
-After about 52 minutes, one further minimal probe at 23:36 UTC returned HTTP 503 in
-2.07 s, again without a response or usage. The unchanged 32-token/no-retry request is
-recorded in `artifacts/provider-check/minimal-20261128T233648057111Z.json`. Generation
-is still unconfirmed; this is provider-access evidence, not an additional baseline case.
+Inputs, prompts, raw calls, grades and engine references are retained in the ignored run
+directory. Offline replay `baseline-replay-20261129T135331825693Z` retains the three failures
+without new API calls or coordinate repair. The sample uses authored wishes and synthetic
+products with singleton pools. It establishes working baseline execution, not general model
+quality, real-product style preference, final KPIs or a same-model B comparison. No prompt
+was tuned or promoted from this run.
 
-On 29 Nov, the same minimal request returned503 at06:40UTC (2.49s) and, after four further
-hours,504 at10:45UTC (58.81s, deadline signal). Each was one bounded request, with no
-response/usage and unknown billing. Latest artifact:
-`artifacts/provider-check/minimal-20261129T104528204530Z.json`. Generation remains unavailable;
-these observations do not establish a key/billing cause or a model-quality result.
+### Provider diagnosis
 
-After the official-documentation correction, one request at 13:30 UTC used explicit API v1,
-LOW thinking and a 512-token total-output ceiling, with no sampling controls, schema, tools
-or retry. It still returned HTTP 504 after 59.970 s, without response or usage. The sanitized
-artifact is `artifacts/provider-check/corrected-20261129T133025327680Z.json`; the US$0.01692
-conservative reservation remains, while the actual charge is unknown. A metadata request
-had succeeded at 13:05 UTC. These outcomes establish neither successful generation nor a
-particular key, billing or server-side cause. Local ignored generation controls now explicitly
-set v1/low; credentials and original failure records are unchanged.
+Earlier diagnostics returned 503/504; the corrected v1/LOW/512-token request still timed out
+at 13:30 UTC on 29 November. A separate 3.5 Flash-Lite comparison returned OK in 0.99 seconds
+at 13:46 UTC. After Nam reported changing billing, the requested single 3.8 retry returned OK
+in 2.25 seconds at 13:48 UTC. The configured model remains **gemini-3.8-flash**, with no automatic
+fallback. The billing change is consistent with recovery; the exact earlier server cause was
+not independently isolated.
 
-Checks: 43 authored baseline tests and the full 815-test Python suite pass, including 18 actual
-local PostgreSQL tests. Coverage includes invalid coordinates/facts, protected items, injection
-delimiters, error/limit accounting, thinking usage, unexpected tool output and offline replay.
-No held-out, real-catalogue/agent, K4/CLIP, physical or application-browser result is claimed.
+Sanitized diagnostic records remain ignored in `artifacts/provider-check/`; historical baseline
+failures above retain their original bytes, settings and reservations. The repeated diagnostic
+narrative and abandoned temporary probe scripts were removed at Nam's cleanup request. The
+actual provider adapter and regression tests remain. Historical `thinking_budget=0` requests
+do not establish that thinking was disabled; current requests use documented thinking levels.
 
 ## Registered comparisons
 
@@ -189,5 +178,6 @@ registry, bounded baseline generation and a separate exact-evidence join. The
 [final comparison adapter](final-comparison.md) consumes sealed room-budget inputs only
 after the explicit final-evaluation gate, preserving their held-out labels. Both retain
 the original raw-coordinate grade even when the exact selection later gets a separately
-verified presentation for K4. All currently tested provider replies in these workflows
-are authored fixtures; no successful live generation or final KPI result is claimed.
+verified presentation for K4. Registered-pairing tests still use authored provider fixtures;
+the live singleton-pool development run above is separate. No live paired K4 or final KPI
+result is claimed.

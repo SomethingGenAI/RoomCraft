@@ -3,8 +3,11 @@
 Implemented: a pinned dataset adapter, 20 imported development rooms, source-level
 development/held-out allocation, a three-budget engine benchmark, independent rechecks and
 [test-set sealing/integrity tooling](freeze.md), and the original-layout comparison below.
-An [isolated LLM-only dev baseline and replay tool](baseline.md) is also implemented;
-live generation has so far returned provider errors, not candidate plans.
+An [isolated LLM-only dev baseline and replay tool](baseline.md) is also implemented.
+Gemini 3.8 generation now works: a first live run returned three layouts for one development
+room at three budgets. All three failed independent geometry/access checks; all three code
+references passed. Raw failures and a matching offline replay are retained. This small sample
+does not establish general model quality or a final KPI.
 An [independent local CLIP evaluator](style.md) now scores comparable development selections;
 all 106 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
 smoke checks have run, so no style superiority or human-rating claim is made.
@@ -60,16 +63,23 @@ The [gated final comparison adapter](final-comparison.md) now reuses these gradi
 presentation paths with honest held-out labels and exact captured frozen inputs. Baseline
 generation settings must be fully sealed; missing/invalid source evidence retains every
 registered budget row. Only authored temporary freezes have exercised it. The latest full
-integration run on 29 November passed **2,352 Python tests**, including 20 actual local
-PostgreSQL tests, in 70.75 seconds, after selection-specific quote and Gemini configuration
-integration. Registered baseline/K4 now reconstructs each arm's exact quote from captured
+integration run on 29 November passed **2,370 Python tests**, including 20 actual local
+PostgreSQL tests, in 70.33 seconds, after delivery recovery and baseline provenance
+integration. Registered baseline/K4 reconstructs each arm's exact quote from captured
 catalogue authority while preserving raw geometry failures. Web build/lint/two tests and
 schema regeneration passed for the shared-schema changes; final repository Ruff/format
-(188 files), settings and whitespace checks also passed. These checks cover authored fixtures and development behavior; they do not
-establish real catalogue eligibility, final KPIs or successful live generation. Historical
+(189 files), settings and whitespace checks also passed. These checks cover authored fixtures
+and development behavior; they do not establish real catalogue eligibility or final KPIs. Live
+generation has separate evidence above. Historical
 test results, including the previously corrected flaky assertion, remain in the AI usage log.
 
-Current directional-clearance regression:
+The recovery follow-up regression `artifacts/evaluation/dev-20261129T140357982215Z` retained
+58/60 released and 58/58 independent passes, with the same two search limits below. Median
+engine time was 0.0413 s and p95 0.1390 s; 18 requests used grid fallback and 269 NO_WALKWAY
+candidate violations were retained. This uses the same synthetic development facts, with zero
+model calls; the actual exact-basket recovery path has separate real-catalogue integration checks.
+
+Earlier directional-clearance regression:
 `artifacts/evaluation/dev-20261128T211503614697Z`: 58/60 released, 58/58 independent passes,
 median 0.0405 s, p95 0.1350 s; 18 requests used grid fallback and 269 NO_WALKWAY violation
 occurrences were retained. Current search limits are hf_gen003715_radiator_50000 and

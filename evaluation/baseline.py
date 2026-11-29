@@ -107,7 +107,7 @@ def _directory(path: Path | None, prefix: str) -> Path:
 def _code_hashes() -> dict[str, str]:
     return {
         str(path.relative_to(ROOT)): sha256(path.read_bytes())
-        for folder in ("evaluation", "solver/src", "schema/roomcraft_schema")
+        for folder in ("api/src", "evaluation", "solver/src", "schema/roomcraft_schema")
         for path in sorted((ROOT / folder).rglob("*.py"))
     }
 

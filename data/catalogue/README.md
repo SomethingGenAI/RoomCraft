@@ -14,7 +14,9 @@ Nam accepted the [minimal beta policy](beta-policy-acceptance.md); product/deliv
 are explicitly automated Codex source reviews under his delegation. Fresh source observations
 expire, and changed baskets need a new quote. Original research records retain their dates and
 unapproved status. The remaining 86 candidates are not released by this beta input, so the
-80–120 validated-product commitment remains incomplete. Storage/drawer assumptions remain
+80–120 validated-product commitment remains incomplete. Nam explicitly accepted these 20
+reviewed selections for the current independent-A goal on 29 November; expansion and storage
+coverage remain later work. Storage/drawer assumptions remain
 [separate proposals](extended-use-policy-review.md); missing mounting/movement facts are not zero.
 
 ## Earlier research and acquisition history
@@ -349,6 +351,13 @@ matches the entire SKU/quantity/unit-price basket at the validated postcode. If 
 quotes match, it chooses the lowest complete fee, then stable quote ID. No matching option raises
 `ValueError`; it never infers a fee for an unquoted combination. Normal quotation and the
 independent checker still run afterwards. This backend function is not an agent tool.
+
+For bounded recovery, pass a trusted `delivery_resolver(candidate, remaining_time_s)` callback
+to `solve_with_recovery`. Bind the actual current compiler/resolver above; a model must never
+supply fees. Code invokes it before each initial/removal/substitution attempt while preserving
+every non-delivery hard constraint. Reconstruct current delivery for the final selection and
+independently verify before release; the initial basket context is stale after a quote change.
+See [the recovery integration example](../../solver/README.md).
 
 Revalidate sources and resolve again on selection changes and before offer acceptance/release.
 An archived validation object does not establish current freshness. Dropping an optional item

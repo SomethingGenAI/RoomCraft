@@ -8,6 +8,7 @@ from time import monotonic
 from pydantic import ValidationError
 
 from roomcraft_schema import CatalogueItem, OwnedRef, Plan, Room, SolveLimits, VerificationContext
+from roomcraft_schema.commerce import DeliveryContext
 from roomcraft_schema.solving import (
     RecoveryFeedback,
     RecoveryResult,
@@ -16,6 +17,7 @@ from roomcraft_schema.solving import (
 )
 
 Substitute = Callable[[Plan, RecoveryFeedback], Plan | None]
+DeliveryResolver = Callable[[Plan, float], DeliveryContext]
 
 
 def solve_with_recovery(
@@ -25,6 +27,7 @@ def solve_with_recovery(
     limits: SolveLimits,
     *,
     substitute: Substitute | None = None,
+    delivery_resolver: DeliveryResolver | None = None,
 ) -> RecoveryResult:
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
@@ -36,6 +39,12 @@ def solve_with_recovery(
     The adapter must enforce its own network timeout/cancellation and API spend cap
     using feedback.remaining_time_s and backend configuration. It is synchronous;
     an over-deadline response is discarded. This library never calls an LLM itself.
+
+    The optional delivery resolver is trusted backend code, never an agent tool. It
+    receives a cloned selection and remaining seconds, and may return only delivery
+    authority for that basket. Every other context field remains fixed. The backend
+    must reconstruct current catalogue delivery for the final selection before its
+    independent release check; the initial context may describe a different basket.
     """
     from .placement import solve_layout
 
@@ -97,10 +106,34 @@ def solve_with_recovery(
                 elapsed_s=0,
             )
         else:
-            per_attempt = SolveLimits.model_validate(
-                {**limits.model_dump(), "time_limit_s": remaining, "max_candidates": candidates}
-            )
-            result = solve_layout(room, selection, context, per_attempt)
+            attempt_context = context
+            failure = None
+            if delivery_resolver is not None:
+                delivery, failure = _resolve_delivery(
+                    selection,
+                    delivery_resolver,
+                    remaining,
+                    started + limits.time_limit_s,
+                    context.delivery.postal_code if context.delivery is not None else None,
+                )
+                if failure is None:
+                    attempt_context = context.model_copy(deep=True)
+                    attempt_context.delivery = delivery
+                    remaining = limits.time_limit_s - (monotonic() - started)
+            if failure is not None:
+                result = failure
+            elif remaining <= 0:
+                result = SolveResult(
+                    status="timeout",
+                    reason="Delivery resolution exceeded the time budget.",
+                    attempts=0,
+                    elapsed_s=0,
+                )
+            else:
+                per_attempt = SolveLimits.model_validate(
+                    {**limits.model_dump(), "time_limit_s": remaining, "max_candidates": candidates}
+                )
+                result = solve_layout(room, selection, attempt_context, per_attempt)
         used_candidates += result.attempts
         attempts.append(
             RevisionAttempt(
@@ -157,6 +190,41 @@ def solve_with_recovery(
                 return finish("stopped")
             rule_due, source, removed = True, "agent", None
     raise AssertionError("bounded revision loop did not return")
+
+
+def _resolve_delivery(
+    selection: Plan,
+    resolver: DeliveryResolver,
+    remaining: float,
+    deadline: float,
+    postal_code: str | None,
+) -> tuple[DeliveryContext | None, SolveResult | None]:
+    started = monotonic()
+    proposal = selection.model_copy(deep=True)
+    delivery, status, reason = None, None, None
+    try:
+        returned = resolver(proposal, remaining)
+        if not isinstance(returned, DeliveryContext):
+            raise ValueError("delivery context required")
+        delivery = DeliveryContext.model_validate(returned.model_dump())
+        if postal_code is not None and delivery.postal_code != postal_code:
+            raise ValueError("delivery destination changed")
+    except ValueError:
+        status, reason = (
+            "invalid_input",
+            "Delivery resolver has no valid quotation for this selection.",
+        )
+    except Exception:
+        status, reason = "error", "Delivery resolver failed."
+    if proposal != selection:
+        status, reason = "error", "Delivery resolver mutated its selection input."
+    if monotonic() >= deadline:
+        status, reason = "timeout", "Delivery resolution exceeded the time budget."
+    if status is not None:
+        return None, SolveResult(
+            status=status, reason=reason, attempts=0, elapsed_s=monotonic() - started
+        )
+    return delivery, None
 
 
 def _optional(selection: Plan, protected: set[str]) -> list[CatalogueItem]:

@@ -65,6 +65,55 @@ interrupt a synchronous network call. Each attempt records resolver, revision, a
 actual solver timing and rejection evidence for K2/K6; persistent request logging remains
 an API responsibility. No model/provider or production policy is assumed by the library.
 
+For selection-dependent exact-basket quotations, recovery accepts a separate trusted backend
+callback `delivery_resolver(candidate: Plan, remaining_time_s: float) -> DeliveryContext`.
+It runs before every solve, including round zero and deterministic removals. The callback gets
+a clone; changing it stops the attempt. Only a validated delivery context can be returned,
+and an existing postal-code destination cannot change. All geometry, products, budget, owned
+items, required items, pins and access requirements stay in the original verification context.
+Invalid/missing quotations, callback errors or late responses become recorded stopped attempts,
+with no plan and no substitution retry. Resolver exceptions expose fixed reasons, not their
+raw text. Without this callback, the legacy static-context behavior is unchanged.
+
+The callback is code-owned catalogue plumbing, not an agent tool. Its authority must come from
+current catalogue validation; the solver cannot authenticate a returned retailer fee. Callback
+time consumes the same total deadline; each solve receives only the remaining time/candidates.
+The overall recovery elapsed time includes resolution, while each successful solve's elapsed
+time retains its existing solver meaning. A synchronous callback must enforce any own I/O
+deadline; recovery can reject a late response but cannot interrupt a blocking call. Interface
+owners: Nam Tran (A) and Ishani Budhwar (B); their integration review remains pending.
+
+The backend can bind the existing `roomcraft_api.catalogue_quotes.resolve_delivery` to a
+validated catalogue snapshot without adding a service or importing API code into the solver:
+
+```python
+validation = validate_catalogue(catalogue, postal_code=postal_code, as_of=request_time)
+
+
+def delivery_for_attempt(candidate: Plan, remaining_time_s: float) -> DeliveryContext:
+    return resolve_delivery(candidate, validation)  # Local catalogue arithmetic, no I/O.
+
+
+result = solve_with_recovery(
+    room,
+    selection,
+    context,
+    limits,
+    substitute=backend_substitution,
+    delivery_resolver=delivery_for_attempt,
+)
+```
+
+The backend must first ensure the original context's snapshot/products and each slot's access
+requirements match its validated catalogue pool. On a verified recovery result, reconstruct
+the **final selection's** delivery from the latest catalogue validation and current user/room
+state, then run independent `verify_plan` and `report_is_current` against that final context
+before release. Reusing the original basket context gives an outdated report identity. A
+catalogue change, expired/missing quote or any context mismatch blocks release; a callback or
+returned context field is not independent acceptance evidence. The authored integration in
+`api/tests/test_recovery_quotes.py` demonstrates reconstruction and stale-context rejection;
+production HTTP/B integration remains pending.
+
 `roomcraft_solver.checker.verify_plan(room, plan, context)` reconstructs the geometry from
 the shared models and returns a `CheckReport`. It revalidates structures, ignores any
 candidate-supplied verification and does not mutate the plan. A report passes only when

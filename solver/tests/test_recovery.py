@@ -11,8 +11,10 @@ from roomcraft_schema import (
     RecoveryFeedback,
     Room,
     SolveLimits,
+    SolveResult,
     VerificationContext,
 )
+from roomcraft_schema.commerce import DeliveryContext
 from roomcraft_solver.checker import verify_plan
 from roomcraft_solver.recovery import solve_with_recovery
 
@@ -197,3 +199,140 @@ def test_late_substitution_cannot_reset_time_budget(
     assert result.status == "stopped"
     assert result.attempts[-1].result.status == "timeout"
     assert result.attempts[-1].result.plan is None
+
+
+@pytest.mark.parametrize(
+    "mode,status",
+    [
+        ("unavailable", "invalid_input"),
+        ("missing", "invalid_input"),
+        ("whole_context", "invalid_input"),
+        ("invalid_context", "invalid_input"),
+        ("destination", "invalid_input"),
+        ("exception", "error"),
+        ("mutate", "error"),
+    ],
+)
+def test_delivery_callback_failure_stops_safely_before_solver(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    mode: str,
+    status: str,
+) -> None:
+    if mode == "destination":
+        context.delivery = DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+    original = room.model_dump_json(), plan.model_dump_json(), context.model_dump_json()
+    calls = []
+
+    def resolve(proposal: Plan, remaining: float) -> object:
+        calls.append(remaining)
+        if mode == "unavailable":
+            raise ValueError("untrusted quotation text 999")
+        if mode == "exception":
+            raise RuntimeError("untrusted provider text 999")
+        if mode == "whole_context":
+            return context.model_copy(update={"budget_cents": 999999})
+        if mode == "missing":
+            return None
+        returned = DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+        if mode == "invalid_context":
+            returned.product_rule_ids["test_product"] = "unknown_rule"
+        elif mode == "destination":
+            returned.postal_code = "99999"
+        else:
+            proposal.budget_cents += 10000
+        return returned
+
+    def forbidden(*_: object) -> SolveResult:
+        pytest.fail("invalid delivery callback must stop before solving or substitution")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", forbidden)
+    result = solve_with_recovery(
+        room, plan, context, limits, substitute=forbidden, delivery_resolver=resolve
+    )
+    assert result.status == "stopped" and len(result.attempts) == len(calls) == 1
+    assert result.attempts[0].resolved_by == "initial"
+    assert result.attempts[0].result.status == status
+    assert result.attempts[0].result.plan is None and result.attempts[0].result.attempts == 0
+    assert "untrusted" not in result.model_dump_json()
+    assert original == (room.model_dump_json(), plan.model_dump_json(), context.model_dump_json())
+
+
+@pytest.mark.parametrize("raises", [False, True])
+def test_late_delivery_cannot_release_plan_or_reset_deadline(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    raises: bool,
+) -> None:
+    clock = [0.0]
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def resolve(proposal: Plan, remaining: float) -> DeliveryContext:
+        assert remaining == limits.time_limit_s
+        clock[0] = limits.time_limit_s
+        if raises:
+            raise ValueError("expired quotation")
+        return DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+
+    def forbidden(*_: object) -> SolveResult:
+        pytest.fail("late callback must stop before solver")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", forbidden)
+    result = solve_with_recovery(room, plan, context, limits, delivery_resolver=resolve)
+    assert result.status == "stopped" and len(result.attempts) == 1
+    assert result.attempts[0].result.status == "timeout"
+    assert result.attempts[0].result.elapsed_s == limits.time_limit_s
+    assert result.feedback.remaining_time_s == 0
+
+
+def test_delivery_time_and_candidate_budget_are_shared_across_attempts(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clock, callbacks, solves = [0.0], [], []
+    limits.max_candidates = 3
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def resolve(proposal: Plan, remaining: float) -> DeliveryContext:
+        callbacks.append(remaining)
+        clock[0] += 0.5
+        return DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+
+    def solve(
+        room: Room, selection: Plan, trusted: VerificationContext, current_limits: SolveLimits
+    ) -> SolveResult:
+        solves.append(current_limits)
+        assert trusted.model_dump(exclude={"delivery"}) == context.model_dump(exclude={"delivery"})
+        clock[0] += 0.1
+        return SolveResult(
+            status="infeasible",
+            reason="Authored resource test",
+            elapsed_s=0.1,
+            attempts=min(2, current_limits.max_candidates),
+        )
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", solve)
+    result = solve_with_recovery(
+        room,
+        plan,
+        context,
+        limits,
+        delivery_resolver=resolve,
+        substitute=lambda proposal, _: proposal,
+    )
+    assert result.status == "stopped"
+    assert result.feedback.reason == "Request resource budget exhausted before substitution."
+    assert len(callbacks) == len(solves) == 2
+    assert [s.time_limit_s for s in solves] == pytest.approx([4.5, 3.9])
+    assert [s.max_candidates for s in solves] == [3, 1]
+    assert sum(a.result.attempts for a in result.attempts) == 3
+    assert [a.revision_round for a in result.attempts] == [0, 1]
