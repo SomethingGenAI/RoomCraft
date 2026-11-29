@@ -157,6 +157,20 @@
           "exclusiveMinimum": 0,
           "type": "integer"
         },
+        "standing_headroom_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres, > 0.",
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom."
+        },
         "grid_cm": {
           "const": 5,
           "default": 5,
@@ -1869,7 +1883,7 @@
     },
     "WallAnchoring": {
       "additionalProperties": false,
-      "description": "Floor-standing furniture with one wall restraint side. No numeric defaults.\n\nThe entire side and the gap to the wall are reserved, conservatively. Overhead is\nadditional vertical space above the assembled height across that envelope; it does\nnot establish an assembly/tilting path or certify fixings and wall strength.",
+      "description": "Floor-standing furniture with one wall restraint side and explicit wall gaps.\n\nThe entire side and the gap to the wall are reserved, conservatively. An explicit\nclearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling\nrequirement across that envelope. None records no additional installed constraint,\nnot a sourced zero. Temporary assembly/tool space and the assembly/tilting path\nare outside final-layout verification; geometry does not certify fixing strength.",
       "properties": {
         "side": {
           "enum": [
@@ -1891,16 +1905,23 @@
           "type": "integer"
         },
         "clearance_above_cm": {
-          "description": "Length in whole centimetres.",
-          "minimum": 0,
-          "type": "integer"
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
         "side",
         "min_gap_cm",
-        "max_gap_cm",
-        "clearance_above_cm"
+        "max_gap_cm"
       ],
       "title": "WallAnchoring",
       "type": "object"

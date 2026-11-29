@@ -7,6 +7,10 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 | Date / source | Decision |
 | --- | --- |
+| 29 Nov 2026, Nam Tran, bed-use policy review | For explicitly single-person use, allow one long bed side against a wall and require 80 cm access on the other. Preserve both-side access for the existing default/two-person configuration. Left/right are local furniture sides and rotate with the bed. Occupancy is declared by the user, not inferred from width. Reduction applies only to newly review-bound fixed-bed human-use profiles; mechanical space and complete product/commerce facts remain unchanged. |
+| 29 Nov 2026, Nam Tran, standing-headroom policy review | Require 200 cm headroom over the full walkway/entrance/approach envelope and standing-use rectangles on required access sides. Low-roof areas may contain furniture when its own body/operating geometry fits. Retain separate mechanical-height checks on non-access moving space; this is a geometric standing envelope, not a complete ergonomic or physical-use certification. Older absent-policy evidence is not retroactively standing-checked. |
+| 29 Nov 2026, Nam Tran, solver policy review | Use a 60 cm minimum continuous walkway from the entrance to each required furniture access side for the compact-room beta. This is an explicit product assumption, not a physical-use or accessibility certification. The existing 5 cm grid remains conservative; the 60/59 cm development boundary cases already test this rule. |
+| 29 Nov 2026, Nam Tran, final-layout scope correction | Temporary assembly/tool workspace is not a permanent reservation in the finished furniture plan and need not be quantified for catalogue eligibility. Preserve complete installed dimensions, operating/use clearances, mandatory wall fixing, evidenced wall gaps, permission/suitability and explicit manufacturer minimum ceiling requirements. An omitted additional installed-headroom constraint is distinct from a sourced zero; do not claim an assembly path or installation safety was verified. No additional products or generic mounting assumptions are approved. |
 | 29 Nov 2026, Nam Tran, current goal scope | Nam explicitly accepted “for now 20 is fine for this goal.” Complete the independent-A implementation and local demonstration with the existing 20 reviewed selections, through review/publication and human/team handover. Expansion to 80–120 and storage category coverage remain future proposal work, not current-goal blockers. B integration and real human/physical/final-evaluation evidence remain separate dependencies; this is not a claim that the submitted proposal or team-wide requirements were fulfilled or waived. |
 | 29 Nov 2026, Nam Tran, explicit session acceptance | Accept the minimal local beta catalogue policy: price freshness 24 h, destination-stock freshness 6 h, delivery freshness 24 h; the existing 24 literal source-attribute tokens; fixed-chair rear max(ceil(depth), 60 cm); and 80 cm on both long approach sides of complete fixed beds. These remain provisional, physically unvalidated use assumptions. Only the chair and bed rules are accepted; storage/drawer proposals and individual product/delivery review remain separate. The exact typed policy and content-bound assertion are in [the acceptance record](../data/catalogue/beta-policy-acceptance.md). |
 | 29 Nov 2026, Nam Tran, session delegation | Nam answered both approval questions affirmatively and stated “for this session I authorise you for everything in AGENTS.md”. Codex may carry out the delegated subgroup A session work, including the separately requested anonymous-cart quotation investigation, without repeating these approvals. This is session authorization; it does not alter AGENTS.md or supply missing retailer facts, physical observations or blanket product approval. |
@@ -65,6 +69,34 @@ model authority is introduced. This implements the authorized quote investigatio
 physical usability and final retailer fulfilment remain unverified.
 
 ## Proposed
+
+### Separate final storage fit from temporary installation workspace
+
+**29 Nov 2026, researched at Nam's request.** Nam subsequently accepted removal of mandatory
+temporary-workspace reservation, recorded above. The earlier anchored-furniture gate required
+sourced minimum/maximum rear gaps plus overhead and reserved that overhead permanently,
+without proving an assembly/raising sequence. The narrow headroom correction is implemented;
+the broader evidence/status recommendations below remain proposals.
+
+For later storage support, separate complete final body/hardware geometry and normal-use space
+from temporary assembly/tool requirements. Preserve mandatory wall restraint, suitable/permitted
+wall confirmation, required hardware costs and every applicable manufacturer minimum. One
+source-supported or documented measured mounting configuration can suffice; a full adjustment
+range is unnecessary. Unknown final protrusions or incompatible fixings remain real gaps.
+Unassessed setup is not numeric zero or a passed check; any conditional preview needs explicit
+shared status/wording and cannot count as verified under today's contract.
+
+Source example: the archived exact BILLY 80508641 page specifies 202 cm height and a 205 cm
+minimum ceiling, plus a separate unquantified anchoring-access requirement. The 3 cm difference
+is a valid calculation, not proof of sufficient tool/raising space. SKRUVBY's interior fixing
+access similarly does not establish a zero rear gap. Never scale diagrams to invent dimensions.
+
+Boundary owners: Nam/Luis (A), Ishani (B). The correction must keep schema, provenance, compiler,
+independent checks and UI claims consistent. The accepted 20-selection catalogue is unchanged.
+The preceding read-only audit rechecked cached sources and passed 80 focused existing installation
+tests; that audit itself changed no policy or code. Physical installation remains unvalidated.
+
+### Other pending decisions
 
 Awaiting review; move to Accepted when approved.
 

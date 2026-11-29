@@ -8,17 +8,19 @@ from .common import Cm, Id, PositiveCm, StrictModel
 
 
 class WallAnchoring(StrictModel):
-    """Floor-standing furniture with one wall restraint side. No numeric defaults.
+    """Floor-standing furniture with one wall restraint side and explicit wall gaps.
 
-    The entire side and the gap to the wall are reserved, conservatively. Overhead is
-    additional vertical space above the assembled height across that envelope; it does
-    not establish an assembly/tilting path or certify fixings and wall strength.
+    The entire side and the gap to the wall are reserved, conservatively. An explicit
+    clearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling
+    requirement across that envelope. None records no additional installed constraint,
+    not a sourced zero. Temporary assembly/tool space and the assembly/tilting path
+    are outside final-layout verification; geometry does not certify fixing strength.
     """
 
     side: Literal["front", "left", "back", "right"]
     min_gap_cm: Cm
     max_gap_cm: Cm
-    clearance_above_cm: Cm
+    clearance_above_cm: Cm | None = None
 
     @model_validator(mode="after")
     def _gap(self) -> "WallAnchoring":

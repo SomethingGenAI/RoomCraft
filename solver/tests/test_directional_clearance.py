@@ -381,6 +381,7 @@ def test_zero_directional_fields_preserve_legacy_context_identity(
     context: VerificationContext,
 ) -> None:
     raw = context.model_dump(mode="json", exclude={"feng_shui"})
+    del raw["policy"]["standing_headroom_cm"]  # Absent from historical policy payloads.
     for product in raw["products"].values():
         for side in ("left", "back", "right"):
             del product[side + "_clearance_cm"]

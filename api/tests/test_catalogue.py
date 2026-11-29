@@ -53,6 +53,83 @@ def test_anchor_evidence_rounds_inward_and_requires_review(catalogue: CatalogueF
     assert any(i.code == "REVIEW_OUTDATED" for i in _result(catalogue).issues)
 
 
+@pytest.mark.parametrize("explicit_null", [False, True])
+def test_anchor_without_extra_installed_headroom_is_eligible(
+    catalogue: CatalogueFile, explicit_null: bool
+) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    raw = _anchor_evidence(catalogue).model_dump(exclude={"clearance_above"})
+    if explicit_null:
+        raw["clearance_above"] = None
+    product.wall_anchoring = WallAnchoringEvidence.model_validate(raw)
+    approve_record(product)
+    result = _result(catalogue)
+    assert result.eligible, result.issues
+    assert result.snapshot.wall_anchoring.clearance_above_cm is None
+    assert result.snapshot.wall_anchoring.min_gap_cm == 6
+    assert result.snapshot.wall_anchoring.max_gap_cm == 10
+
+
+def test_removing_installed_headroom_requires_new_review(catalogue: CatalogueFile) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    approve_record(product)
+    original = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    product.wall_anchoring.clearance_above = None
+    result = _result(catalogue)
+    assert not result.eligible and result.snapshot is None
+    assert any(i.code == "REVIEW_OUTDATED" for i in result.issues)
+    approve_record(product)
+    updated = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assert updated.assessments[0].eligible
+    assert updated.snapshot_id != original.snapshot_id
+
+
+def test_explicit_headroom_keeps_historical_catalogue_hashes(catalogue: CatalogueFile) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    approve_record(product)
+    checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assert checked.snapshot_id == (
+        "sha256:e56b5d61d3d2cc209500a39ca779f0956da195f3cf1f2c82f04950862bd1650c"
+    )
+    assert product.approval.content_hash == (
+        "sha256:f5f4d24e97145db843b24e35680ff909db7b99f0add796fbd21e601b3fbda42d"
+    )
+
+
+@pytest.mark.parametrize("missing", ["side", "min_gap", "max_gap", "evidence"])
+def test_optional_headroom_does_not_make_wall_attachment_evidence_optional(
+    catalogue: CatalogueFile, missing: str
+) -> None:
+    raw = _anchor_evidence(catalogue).model_dump(exclude={"clearance_above", missing})
+    with pytest.raises(ValidationError):
+        WallAnchoringEvidence.model_validate(raw)
+
+
+def test_no_recorded_headroom_and_sourced_zero_have_distinct_catalogue_identity(
+    catalogue: CatalogueFile,
+) -> None:
+    product = catalogue.products[0]
+    product.installation = "wall_anchored"
+    product.wall_anchoring = _anchor_evidence(catalogue)
+    product.wall_anchoring.clearance_above = None
+    approve_record(product)
+    absent = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    previous_review_hash = product.approval.content_hash
+    product.wall_anchoring.clearance_above = source_length("0")
+    assert not _result(catalogue).eligible
+    approve_record(product)
+    zero = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assert absent.assessments[0].eligible and zero.assessments[0].eligible
+    assert zero.assessments[0].snapshot.wall_anchoring.clearance_above_cm == 0
+    assert product.approval.content_hash != previous_review_hash
+    assert zero.snapshot_id != absent.snapshot_id
+
+
 @pytest.mark.parametrize("minimum,maximum", [("5.1", "5.9"), ("10", "5")])
 def test_anchor_without_representable_gap_is_ineligible(
     catalogue: CatalogueFile,

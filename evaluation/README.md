@@ -13,9 +13,9 @@ all 106 acquired catalogue images have actual CLIP vectors. Only connectivity/id
 smoke checks have run, so no style superiority or human-rating claim is made.
 A [paired optional feng shui comparison](../docs/feng-shui.md#measured-development-comparison-and-local-demo)
 also runs on the existing dev cases via `uv run python -m evaluation.feng_shui`. Both modes
-under checker independent-0.7.0 released 58/60 standard and 60/60 enabled plans, all independently
-passed; among 58 fully assessed pairs the enabled weighted penalty improved in 22, tied in 30
-and worsened in six grid-fallback cases. Two pairs remain incomparable. Raw failures/missing
+with the current standing200 policy released 49/60 standard and 51/60 enabled plans, all
+independently passed; among 49 fully assessed pairs the enabled weighted penalty improved in
+19, tied in 28 and worsened in two. Eleven pairs remain incomparable. Raw failures/missing
 scores remain; this does not establish universal improvement or a final KPI.
 The [final engine runner](final.md) now executes exact sealed room requests after the explicit
 final-evaluation gate, preserving failures and all three budget slots. Only authored temporary
@@ -49,8 +49,11 @@ uncertainty/tolerance and preserves missing checks. No real measurements have be
 The [numeric explanation renderer and auditor](explanations.md) now bind code-owned fact
 packets to fresh exact-input checker results. Unsupported/stale amounts stay unavailable;
 arbitrary model prose and B application integration are outside this component's coverage.
-The latest local development run found **58/60 plans**, all independently valid. Two
-requests remain search-limited. This is not a held-out KPI result or a real buyable-plan test.
+The latest local development run, with explicit **200 cm standing headroom**, found
+**49/60 plans**, all independently valid. Eleven requests remain recorded as search-limited.
+Independent doorway calculations show nine have no possible 60 cm-wide, 200 cm-high entrance
+under their authored slope; the other two radiator search limits existed under the prior policy.
+All requests remain in the denominator. This is not held-out KPI or real buyable-plan evidence.
 The separate [authored geometry stress suite](adversarial.md) now covers eight further
 development scenarios: L-shaped rooms, inner/opposing slopes, directional use space and
 60/59 cm entrance/divider routes. All 18 intended capability requests independently passed;
@@ -63,17 +66,28 @@ The [gated final comparison adapter](final-comparison.md) now reuses these gradi
 presentation paths with honest held-out labels and exact captured frozen inputs. Baseline
 generation settings must be fully sealed; missing/invalid source evidence retains every
 registered budget row. Only authored temporary freezes have exercised it. The latest full
-integration run on 29 November passed **2,370 Python tests**, including 20 actual local
-PostgreSQL tests, in 70.33 seconds, after delivery recovery and baseline provenance
+integration run on 29 November passed **2,486 Python tests**, including 20 actual local
+PostgreSQL tests, in 73.47 seconds, after installed/standing headroom and bed-use
 integration. Registered baseline/K4 reconstructs each arm's exact quote from captured
 catalogue authority while preserving raw geometry failures. Web build/lint/two tests and
 schema regeneration passed for the shared-schema changes; final repository Ruff/format
-(189 files), settings and whitespace checks also passed. These checks cover authored fixtures
+(193 files), settings and whitespace checks also passed. These checks cover authored fixtures
 and development behavior; they do not establish real catalogue eligibility or final KPIs. Live
 generation has separate evidence above. Historical
 test results, including the previously corrected flaky assertion, remain in the AI usage log.
 
-The recovery follow-up regression `artifacts/evaluation/dev-20261129T140357982215Z` retained
+Current standing-policy run: `artifacts/evaluation/dev-20261129T142620227051Z`, with
+`synthetic_benchmark_v2`, 60 cm walkway and 200 cm standing height. It retained 49/60 released
+and 49/49 independent passes; median engine time 0.0472 s, p95 1.3931 s, zero model calls.
+The nine newly blocked requests are the three budgets for gen003203, gen001172 and gen001282.
+Their best possible 60 cm doorway envelopes have minimum heights of 100 cm, 191.45 cm and
+194.3583 cm respectively, calculated independently of placement. Empty-room diagnostic targets
+were reachable without the new rule and unreachable with it. The two gen003715 radiator
+search limits are unchanged. This explains a changed-policy result; it does not relabel the
+recorded search-limit outcomes or repair the authored rooms. Earlier results below did not
+include standing headroom and cannot establish compliance with the new rule.
+
+The earlier recovery regression `artifacts/evaluation/dev-20261129T140357982215Z` retained
 58/60 released and 58/58 independent passes, with the same two search limits below. Median
 engine time was 0.0413 s and p95 0.1390 s; 18 requests used grid fallback and 269 NO_WALKWAY
 candidate violations were retained. This uses the same synthetic development facts, with zero

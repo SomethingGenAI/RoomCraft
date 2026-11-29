@@ -200,3 +200,15 @@ boundary and rotation tests exercise the new directional geometry; this paired r
 substitute for those tests or physical validation. The new local demo commit f8956ff passed
 35 actual-engine API tests, 46 Chrome assertions, real accepted/rejected pointer drags and
 true 390 px mobile inspection. Hiding use-space hatching leaves verification enforced.
+
+### Standing-height policy regression, 29 November
+
+`artifacts/evaluation/feng-shui-dev-20261129T143903123192Z` retains all 60 pairs with the new
+explicit 200 cm standing-height policy. Standard released 49/60 plans, enabled 51/60; every
+released plan independently passed. Nine room/budget requests have intrinsically low entrances
+under this rule and fail in both modes; enabled again resolves the two standard radiator
+search limits. Among 49 comparable pairs, enabled penalty improved in 19, tied in 28 and
+worsened in two. Eleven pairs are incomparable and remain in the record. Median engine times
+were 0.0453 s standard and 0.0537 s enabled; timings are local observations, not K6 evidence.
+Code and inputs stayed unchanged during the run. No model calls or held-out reads occurred.
+This changed-policy dev result does not establish universal preference improvement or usability.

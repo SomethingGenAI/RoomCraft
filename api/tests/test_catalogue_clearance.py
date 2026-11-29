@@ -124,6 +124,7 @@ def _hash(raw: dict) -> str:
 
 def test_absent_new_policy_fields_preserve_historical_review_hash(catalogue: CatalogueFile) -> None:
     raw = catalogue.policy.model_dump(mode="json", exclude={"approval"})
+    del raw["allowed_bed_access_profiles"]
     for rule in raw["heuristics"].values():
         del rule["minimum_cm"]
         del rule["allowance_cm"]

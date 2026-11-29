@@ -12,7 +12,7 @@ from collections import deque
 
 from roomcraft_schema import DoorOpening, InputIssue, Room, VerificationContext
 
-from .checker import Rect, _inside, _Item, _overlap, _wall_basis, _wall_strip
+from .checker import Rect, _headroom_deficits, _inside, _Item, _overlap, _wall_basis, _wall_strip
 
 Point = tuple[float, float]
 
@@ -33,7 +33,14 @@ def check_access(
     ]
 
     def free(rect: Rect) -> bool:
-        return _inside(room, rect) and not any(_overlap(rect, b) for b in blockers)
+        return (
+            _inside(room, rect)
+            and not any(_overlap(rect, b) for b in blockers)
+            and (
+                context.policy.standing_headroom_cm is None
+                or not _headroom_deficits(room, rect, context.policy.standing_headroom_cm)
+            )
+        )
 
     def swept(a: Point, b: Point) -> bool:
         return free(

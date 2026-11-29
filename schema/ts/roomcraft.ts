@@ -315,11 +315,13 @@ export interface ProductSnapshot {
   purchase_lines?: PurchaseLine[];
 }
 /**
- * Floor-standing furniture with one wall restraint side. No numeric defaults.
+ * Floor-standing furniture with one wall restraint side and explicit wall gaps.
  *
- * The entire side and the gap to the wall are reserved, conservatively. Overhead is
- * additional vertical space above the assembled height across that envelope; it does
- * not establish an assembly/tilting path or certify fixings and wall strength.
+ * The entire side and the gap to the wall are reserved, conservatively. An explicit
+ * clearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling
+ * requirement across that envelope. None records no additional installed constraint,
+ * not a sourced zero. Temporary assembly/tool space and the assembly/tilting path
+ * are outside final-layout verification; geometry does not certify fixing strength.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "WallAnchoring".
@@ -334,10 +336,7 @@ export interface WallAnchoring {
    * Length in whole centimetres.
    */
   max_gap_cm: number;
-  /**
-   * Length in whole centimetres.
-   */
-  clearance_above_cm: number;
+  clearance_above_cm?: number | null;
 }
 /**
  * One exact SKU in an indivisible, reviewed furniture assembly.
@@ -576,6 +575,10 @@ export interface CheckPolicy {
    * Length in whole centimetres, > 0.
    */
   walkway_width_cm: number;
+  /**
+   * Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom.
+   */
+  standing_headroom_cm?: number | null;
   grid_cm?: 5;
   /**
    * Length in whole centimetres, > 0.
@@ -953,6 +956,7 @@ export interface CataloguePolicy {
   heuristics?: {
     [k: string]: ClearanceHeuristic;
   };
+  allowed_bed_access_profiles?: ("single_left" | "single_right")[];
   approval?: Approval | null;
 }
 /**
@@ -1013,6 +1017,10 @@ export interface CatalogueProduct {
   availability?: AvailabilityEvidence | null;
   clearance?: ClearanceEvidence | null;
   access_sides?: ("front" | "left" | "back" | "right")[];
+  /**
+   * Reviewed one-person access choices for this exact complete fixed bed. Only the unused human-use allowance may be removed; source mechanics stay enforced.
+   */
+  allowed_bed_access_profiles?: ("single_left" | "single_right")[];
   access_evidence?: Evidence | null;
   complete_for_use?: boolean | null;
   required_component_ids?: string[];
@@ -1066,7 +1074,11 @@ export interface ClearanceEvidence {
   evidence: Evidence;
 }
 /**
- * Sourced quantitative restraint requirements; no inferred mounting defaults.
+ * Sourced final wall gaps and any additional permanent installed headroom.
+ *
+ * clearance_above preserves a known manufacturer minimum-ceiling requirement as
+ * its excess above assembled height. None records no additional installed limit;
+ * temporary assembly/tool workspace is outside the final-layout contract.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "WallAnchoringEvidence".
@@ -1075,7 +1087,7 @@ export interface WallAnchoringEvidence {
   side: "front" | "left" | "back" | "right";
   min_gap: SourceLength;
   max_gap: SourceLength;
-  clearance_above: SourceLength;
+  clearance_above?: SourceLength | null;
   evidence: Evidence;
 }
 /**
@@ -1138,6 +1150,7 @@ export interface CatalogueValidation {
   assessments: ProductAssessment[];
   delivery: DeliveryContext;
   quote_options?: CatalogueQuoteOptions | null;
+  bed_access_profile?: "catalogue_default" | "single_left" | "single_right";
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

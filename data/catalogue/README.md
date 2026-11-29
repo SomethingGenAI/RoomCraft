@@ -9,6 +9,10 @@ plus one residual basket; every supported basket passed an actual solve and inde
 The initial TORALD/HAUGA/complete NEIDEN basket remains **indicative €243.99** delivered to
 80331; SANDSBERG substitutions cost €226.00. Unquoted combinations are blocked.
 Final checkout and physical usability remain unverified.
+The six complete beds also support [reviewed single-person access profiles](bed-access-profiles-2026-11-29.md):
+80 cm on the explicitly chosen local left or right side; both sides remain the default.
+This changes reviewed configuration capability and effective geometry, while preserving original
+source observation times, quantities, prices, image hashes and exact delivery quote records.
 
 Nam accepted the [minimal beta policy](beta-policy-acceptance.md); product/delivery assertions
 are explicitly automated Codex source reviews under his delegation. Fresh source observations
@@ -134,22 +138,32 @@ data and failed requests remain visible in the manifest. This is not recurring-s
 The [postcode availability adapter](availability.md) now preserves an exact public
 home-delivery observation for HAUGA 305.767.17 at 80331. It retains the source response's
 older timestamp even after a later capture. This supplies one destination observation,
-not a quantity reservation, tariff or approval; the catalogue still has zero eligible products.
+not a quantity reservation, tariff or product approval.
 
 [Source review notes](review-notes.md) retain the confirmed examples and remaining work.
-BILLY requires secure anchoring and overhead installation space. Quantified floor-standing
-anchoring is now supported, but BILLY's actual permitted gaps and numeric overhead allowance
-remain unsourced, so this candidate remains ineligible. NEIDEN excludes its slatted base and mattress;
-a frame's height/price cannot stand in for a complete bed. These facts are preserved as source
+BILLY requires secure anchoring. Quantified floor-standing anchoring is supported, but the
+retained BILLY candidate still lacks reviewed permitted wall gaps and remains ineligible. A
+known manufacturer minimum ceiling is a permanent installed requirement; temporary tool or
+raising space is outside final-layout verification. A minimum ceiling must apply to the exact
+SKU and is recorded as its excess above assembled height, never transferred between variants.
+NEIDEN excludes its slatted base and mattress; a frame's height/price cannot stand in for a
+complete bed. These facts are preserved as source
 text, not inferred by a model or converted into fabricated measurements. The installation gate
 does not remove wardrobes/shelves from scope. No real installation record has been approved.
 
 Floor-standing anchored products require `WallAnchoringEvidence`: attachment side, minimum
-and maximum wall gaps, additional overhead space and source evidence for these quantities.
-Every numeric field is required, including an evidenced zero. Minimum gap/overhead round up
-to centimetres; maximum gap rounds down. An interval with no representable whole-centimetre
-gap is ineligible. Contradictory freestanding/anchoring facts also block eligibility. Facts
+and maximum final wall gaps and source evidence for these quantities. Optional `clearance_above`
+records a sourced additional permanent installed-headroom/manufacturer minimum-ceiling
+requirement. Omission or `null` means no additional installed constraint recorded, not an
+inferred zero or evidence that assembly needs no workspace. Known numeric limits must not be
+waived. Minimum gap and explicit extra headroom round up to centimetres; maximum gap rounds
+down. An interval with no representable whole-centimetre gap is ineligible. Contradictory
+freestanding/anchoring facts also block eligibility. Facts
 participate in review/snapshot hashes and refresh clears them pending a new review.
+Removing or changing an explicit headroom value invalidates its review; historical explicit
+values keep their hashes and enforcement. Unknown final outer extents, wall-gap compatibility,
+ordinary-use clearances, required components or costs still block eligibility. This contract
+correction approves no additional products; the accepted beta remains 20 selections.
 
 The trusted snapshot carries these requirements to both geometry implementations. Separately,
 the room intake must collect user-confirmed suitable/permitted wall spans for the exact product

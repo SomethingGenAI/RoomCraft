@@ -279,6 +279,16 @@
           },
           "type": "object"
         },
+        "allowed_bed_access_profiles": {
+          "items": {
+            "enum": [
+              "single_left",
+              "single_right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
         "approval": {
           "anyOf": [
             {
@@ -433,6 +443,17 @@
               "left",
               "back",
               "right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "allowed_bed_access_profiles": {
+          "description": "Reviewed one-person access choices for this exact complete fixed bed. Only the unused human-use allowance may be removed; source mechanics stay enforced.",
+          "items": {
+            "enum": [
+              "single_left",
+              "single_right"
             ],
             "type": "string"
           },
@@ -1265,7 +1286,7 @@
     },
     "WallAnchoringEvidence": {
       "additionalProperties": false,
-      "description": "Sourced quantitative restraint requirements; no inferred mounting defaults.",
+      "description": "Sourced final wall gaps and any additional permanent installed headroom.\n\nclearance_above preserves a known manufacturer minimum-ceiling requirement as\nits excess above assembled height. None records no additional installed limit;\ntemporary assembly/tool workspace is outside the final-layout contract.",
       "properties": {
         "side": {
           "enum": [
@@ -1283,7 +1304,15 @@
           "$ref": "#/$defs/SourceLength"
         },
         "clearance_above": {
-          "$ref": "#/$defs/SourceLength"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLength"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "evidence": {
           "$ref": "#/$defs/Evidence"
@@ -1293,7 +1322,6 @@
         "side",
         "min_gap",
         "max_gap",
-        "clearance_above",
         "evidence"
       ],
       "title": "WallAnchoringEvidence",

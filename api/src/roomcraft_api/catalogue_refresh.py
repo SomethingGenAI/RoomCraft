@@ -100,6 +100,7 @@ def refresh_product(
     # A base-page refresh does not re-observe its separately purchased components.
     payload["assembly"] = None
     payload["complete_for_use"] = None
+    payload["allowed_bed_access_profiles"] = []
     # Fulfilment above comes only from the fresh adapter result. Missing new package,
     # reference-price and surcharge observations cannot inherit old conclusions.
     return CatalogueProduct.model_validate(payload)

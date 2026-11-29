@@ -178,7 +178,12 @@ def _case_authority(case: BaselineCase, catalogue: CatalogueFile, as_of: datetim
     if case.context.delivery is None or not case.allowed_products:
         raise CaseRejected("EXPLICIT_CATALOGUE_DELIVERY_AND_PRODUCT_POOLS_REQUIRED")
     validation = validate_catalogue(
-        catalogue, postal_code=case.context.delivery.postal_code, as_of=as_of
+        catalogue,
+        postal_code=case.context.delivery.postal_code,
+        as_of=as_of,
+        bed_access_profile=case.catalogue_validation.bed_access_profile
+        if case.catalogue_validation is not None
+        else "catalogue_default",
     )
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
     if case.catalogue_validation is not None and case.catalogue_validation != validation:
@@ -197,14 +202,13 @@ def _case_authority(case: BaselineCase, catalogue: CatalogueFile, as_of: datetim
     ):
         raise CaseRejected("CATALOGUE_AUTHORITY_MISMATCH")
     products = {p.id: p for p in catalogue.products}
+    access = {a.product_id: a.access_sides for a in validation.assessments}
     for slot, pool in case.allowed_products.items():
         if not set(pool) <= eligible.keys():
             raise CaseRejected("INELIGIBLE_POOL_PRODUCT")
         if any(products[pid].image_sha256 is None for pid in pool):
             raise CaseRejected("MISSING_POOL_IMAGE_IDENTITY")
-        if any(
-            set(products[pid].access_sides) != set(case.context.access_sides[slot]) for pid in pool
-        ):
+        if any(set(access[pid]) != set(case.context.access_sides[slot]) for pid in pool):
             raise CaseRejected("UNSUPPORTED_DIFFERING_PRODUCT_ACCESS_SIDES")
 
 

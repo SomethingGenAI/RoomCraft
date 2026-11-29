@@ -24,6 +24,13 @@ class CheckPolicy(StrictModel):
 
     id: Id
     walkway_width_cm: PositiveCm
+    standing_headroom_cm: PositiveCm | None = Field(
+        default=None,
+        description=(
+            "Minimum upright height across walking envelopes and reserved use rectangles on "
+            "required access sides. None preserves legacy checks without standing headroom."
+        ),
+    )
     grid_cm: Literal[5] = 5
     window_clearance_cm: PositiveCm
     radiator_clearance_cm: Cm

@@ -16,7 +16,14 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, StrictInt, model_validator
+from pydantic import (
+    AwareDatetime,
+    Field,
+    SerializerFunctionWrapHandler,
+    StrictInt,
+    model_serializer,
+    model_validator,
+)
 
 from roomcraft_api.alternatives import find_similar_for_less
 from roomcraft_api.catalogue import validate_catalogue
@@ -24,7 +31,7 @@ from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.embeddings import CatalogueVectorIndex
 from roomcraft_schema import CatalogueItem, Plan, Room, VerificationContext
 from roomcraft_schema.alternatives import AlternativeSearchLimits, AlternativeSearchResult
-from roomcraft_schema.catalogue import CatalogueFile
+from roomcraft_schema.catalogue import BedAccessProfile, CatalogueFile
 from roomcraft_schema.common import Id, StrictModel
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_solver.checker import CHECKER_VERSION, report_is_current, verify_plan
@@ -85,6 +92,14 @@ class TargetInput(StrictModel):
     context: VerificationContext
     target_item_id: Id
     limits: AlternativeSearchLimits
+    bed_access_profile: BedAccessProfile = "catalogue_default"
+
+    @model_serializer(mode="wrap")
+    def _preserve_default_records(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("bed_access_profile") == "catalogue_default":
+            value.pop("bed_access_profile", None)
+        return value
 
     @model_validator(mode="after")
     def _three(self) -> TargetInput:
@@ -180,14 +195,18 @@ def audit_result(
     if not isinstance(item, CatalogueItem) or target.context.delivery is None:
         raise ValueError("a catalogue target and explicit delivery context are required")
     validation = validate_catalogue(
-        catalogue, postal_code=target.context.delivery.postal_code, as_of=as_of
+        catalogue,
+        postal_code=target.context.delivery.postal_code,
+        as_of=as_of,
+        bed_access_profile=target.bed_access_profile,
     )
     products = {p.id: p for p in catalogue.products}
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+    assessed_access = {a.product_id: a.access_sides for a in validation.assessments}
     access = dict(target.context.access_sides)
     for existing in target.source.items:
         if isinstance(existing, CatalogueItem) and existing.product_id in eligible:
-            access[existing.id] = list(products[existing.product_id].access_sides)
+            access[existing.id] = list(assessed_access[existing.product_id])
     source_delivery_available = True
     try:
         source_delivery = resolve_delivery(target.source, validation)
@@ -275,7 +294,7 @@ def audit_result(
             problems.append("replacement_delivery_unavailable")
         product = products.get(option.product_id)
         if product is not None:
-            expected.access_sides[item.id] = list(product.access_sides)
+            expected.access_sides[item.id] = list(assessed_access[product.id])
         if option.context != expected:
             problems.append("replacement_context_changed")
         plan, report = option.result.plan, option.result.report
@@ -527,6 +546,7 @@ def run_development(registry_path: Path, output: Path) -> dict[str, object]:
                             target_copy.limits,
                             target_item_id=target_copy.target_item_id,
                             as_of=registry.as_of,
+                            bed_access_profile=target_copy.bed_access_profile,
                         )
                         raw_result = result.model_dump(mode="json")
                         _write(output / f"raw/{registered.id}.json", _encoded(raw_result))

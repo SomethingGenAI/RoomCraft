@@ -53,3 +53,13 @@ The historical drafts retain these byte hashes:
 
 No runtime, schema or candidate changes were needed for this acceptance. No provider call,
 cart action, physical study or held-out evaluation was performed by this policy task.
+
+## Later one-person access extension — 29 November 2026
+
+Nam subsequently accepted an explicit one-person choice of either long side with 80 cm
+access, permitting the unused long side against a wall. Two-person/default use retains
+both sides. The [profile implementation and dated review](bed-access-profiles-2026-11-29.md)
+add `single_left` and `single_right` as reviewed policy/product capabilities. The current
+policy therefore has a new content hash; the original assertion above remains historical.
+Source dates and the 80 cm allowance were not renewed or changed. This extension does
+not approve storage/drawer assumptions or physical usability.

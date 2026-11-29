@@ -200,7 +200,7 @@ Current geometric semantics, to review with A+B before application integration:
   This can reject some low-drawer movements that would physically fit; it prevents a tall
   door from opening into a roof that clears only the closed cabinet. A violation is
   `CLEARANCE_BLOCKED`, with the slope as target and the rounded-up height deficit in cm.
-  Installation overhead remains confined to the furniture/anchoring envelope. This is a
+  Additional installed headroom remains confined to the furniture/anchoring envelope. This is a
   conservative volume check, not a simulation of moving parts or human headroom.
 - Access uses a square of the specified walkway width on a 5 cm centre grid. Four-way
   movement checks the swept footprint for every edge and the approach from the door
@@ -209,6 +209,29 @@ Current geometric semantics, to review with A+B before application integration:
   conservative: some continuously feasible off-grid paths can be rejected.
 - Missing placements or trusted-input mismatches make checks incomplete. An excessive
   grid returns `GRID_LIMIT`, never success or a claim of geometric infeasibility.
+
+Current beta integrations explicitly select a 60 cm walkway and
+`CheckPolicy.standing_headroom_cm=200`. Every entrance sweep, continuous grid edge and
+final approach needs that height across its complete walking envelope. Each intersecting
+roof band applies; the minimum is calculated over the full band/rectangle intersection,
+including internal-wall bands that contain none of the rectangle's corners. The checker
+uses exact doubled-centimetre rise/run comparisons; the placement model independently
+excludes low roof bands for local approaches and standing-use rectangles. Global route
+failures remain `NO_WALKWAY` and use the existing bounded candidate-rejection loop.
+
+Nonzero directional use rectangles on the item's required `context.access_sides` also need
+200 cm over their whole area (reported as `CLEARANCE_BLOCKED` when too low). A zero-depth
+use rectangle still needs an actually reachable standing approach. Furniture bodies can
+occupy lower roof areas when their assembled/installed height fits. Non-access mechanical
+rectangles retain their existing assembled-height requirements; for example, the current
+chair rear pullback is not classified as a standing area when only front access is required.
+This simplified rule does not certify sitting/standing ergonomics or actual physical use.
+
+Omitted or `null` standing headroom preserves historical policy behavior and context hashes;
+it does not claim a 200 cm check took place. Explicit values change context identity, so old
+success reports cannot authorize the new policy. The authored development profile is now
+`synthetic_benchmark_v2` with 200 cm; archived evidence remains tied to its original profile.
+Boundary owners: Nam/Luis (A), Ishani (B); intake/integration review remains pending.
 
 Source dimensions and validated heuristics are upstream responsibilities. For example,
 a door-leaf width or measured drawer travel can define operational clearance; unknown
@@ -229,15 +252,20 @@ nonzero values bind the exact plan, owned input and trusted catalogue context. C
 independent-0.7.0 requires fresh verification even for preserved historical input hashes.
 Body/anchor and all operating-side volumes are checked independently in solver and checker;
 operating volumes may overlap each other or keep-free zones, and remain walkable. They
-cannot enter an item's own reserved anchoring gap. Installation overhead applies only to
-the body/anchoring envelope; operating rectangles use assembled item height.
+cannot enter an item's own reserved anchoring gap. Additional installed headroom applies only to
+the body/anchoring envelope; operating rectangles use assembled item height and required
+access-side rectangles also apply any configured standing height.
 
 ## Wall anchoring and installation
 
 Floor-standing anchored furniture has a hard `wall_anchoring` requirement. It is distinct
 from the agent's soft `against_wall` preference. Catalogue data supplies the local attachment
-side, inclusive minimum/maximum gap and additional overhead space. Owned furniture can carry
-the same measured requirements. There are no implicit gap/headroom defaults.
+side and inclusive minimum/maximum final wall gap. Owned furniture can carry the same
+measured requirements. There are no implicit wall-gap defaults. Optional `clearance_above_cm`
+records additional permanent installed headroom, including a sourced manufacturer's minimum
+ceiling as the excess above assembled height. `None` means no additional installed constraint
+recorded, distinct from an evidenced zero; it does not assert that assembly needs no space.
+Known numeric limits must remain explicit and enforced.
 
 The room carries `wall_anchor_permissions`: user-confirmed permitted and suitable spans for
 one exact product or owned item. Both confirmations are required. A missing confirmation is
@@ -254,16 +282,20 @@ openings are not represented. Four facings and concave/internal walls are suppor
 The full rectangle from that side to the wall is reserved together with the footprint. It
 must stay inside the room and cannot overlap furniture, obstacles, operating clearances or
 keep-free zones; walkway search cannot pass through it. Across this full envelope, ceiling
-height must cover assembled height plus the specified overhead. Every intersecting roof slope
-applies, using the lowest height across the envelope rather than its centre.
+height must cover assembled height plus any explicit installed-headroom requirement. Without
+an extra requirement, assembled height still applies across the entire body-to-wall envelope.
+Every intersecting roof slope applies, using the lowest height across the envelope rather
+than its centre.
 `ANCHOR_WALL_UNAVAILABLE` and `INSTALLATION_CLEARANCE_BLOCKED` identify measured failures.
 Dragging uses the same mandatory checker and cannot reuse acceptance after confirmations,
 requirements or positions change. `independent-0.7.0` invalidates older backend reports,
 including reports that predate directional operation or opening-reservation checks.
 
 Geometry does not certify structural wall capacity, anchors/fasteners, hidden services,
-drilling permission, or the moving/tilting sequence for assembly. Suitability is a user
-confirmation, not a result the solver claims to measure. Elevated wall-mounted objects and
+drilling permission, temporary assembly/tool workspace, or the moving/tilting/raising sequence
+for assembly. Those temporary activities do not reserve permanent floor or ceiling volume.
+Suitability is a user confirmation, not a result the solver claims to measure. Elevated
+wall-mounted objects and
 multiple attachment sides are not modelled. No numeric requirement or real product approval
 was inferred from a vague retailer warning. A+B boundary review (Nam/Luis and Ishani), real
 source completion, physical checks and the real intake/drag UI integration remain pending.

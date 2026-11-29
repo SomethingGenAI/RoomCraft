@@ -30,6 +30,7 @@ class ItemVariables:
     rotation: cp_model.IntVar
     box: Box
     clearances: list[Box]
+    standing_clearances: list[Box]
     occupied: Box
 
 
@@ -75,6 +76,7 @@ class PlacementModel:
                     data.right_clearance_cm,
                 ),
                 context.policy.allowed_rotations,
+                context.access_sides[item.id],
             )
             self.items[item.id] = variables
             height = data.height_cm
@@ -89,7 +91,8 @@ class PlacementModel:
                     )
                 ]
                 variables.occupied = self._anchor(room, variables, data.wall_anchoring, permissions)
-                height += data.wall_anchoring.clearance_above_cm
+                if data.wall_anchoring.clearance_above_cm is not None:
+                    height += data.wall_anchoring.clearance_above_cm
             self._contain(variables.occupied, outside)
             for clearance in variables.clearances:
                 self._contain(clearance, outside)
@@ -121,25 +124,14 @@ class PlacementModel:
                 self.model.add_bool_or([])
             roof_envelopes = [(variables.occupied, height)]
             for clearance in variables.clearances:
-                # Every side reserves the full assembled height; installation overhead
+                # Every side reserves the full assembled height; installed headroom
                 # still belongs only to the body/anchoring envelope.
                 roof_envelopes.append((clearance, data.height_cm))
             for envelope, required_height in roof_envelopes:
-                for slope in room.sloped_zones:
-                    if required_height <= slope.low_height_cm:
-                        continue
-                    rise = room.ceiling_height_cm - slope.low_height_cm
-                    required = (required_height - slope.low_height_cm) * slope.full_height_at_cm
-                    # Whole-cm positions must be at least the exact rational threshold.
-                    depth = min(
-                        slope.full_height_at_cm,
-                        (required + rise - 1) // rise,
-                        max(self.width, self.depth),
-                    )
-                    a = room.outline[slope.wall]
-                    b = room.outline[(slope.wall + 1) % len(room.outline)]
-                    length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
-                    self._separate(envelope, _strip(room, slope.wall, 0, length, depth))
+                self._roof_clearance(room, envelope, required_height)
+            if context.policy.standing_headroom_cm is not None:
+                for envelope in variables.standing_clearances:
+                    self._roof_clearance(room, envelope, context.policy.standing_headroom_cm)
             if item.id in fixed:
                 pin = fixed[item.id]
                 self.model.add(variables.x == pin.x_cm)
@@ -184,6 +176,7 @@ class PlacementModel:
         depth: int,
         clearances: tuple[int, int, int, int],
         rotations: list[int],
+        access_sides: list[str],
     ) -> ItemVariables:
         m = self.model
         x, y = m.new_int_var(0, self.width, f"{name}_x"), m.new_int_var(0, self.depth, f"{name}_y")
@@ -219,7 +212,34 @@ class PlacementModel:
                     m.add(v == origin + delta).only_enforce_if(active)
         m.add_exactly_one(choices)
         box = (x, y, x + w, y + d)
-        return ItemVariables(x, y, rotation, box, list(reserved.values()), box)
+        standing = [
+            rectangle
+            for local, rectangle in reserved.items()
+            if ("front", "left", "back", "right")[local] in access_sides
+        ]
+        return ItemVariables(x, y, rotation, box, list(reserved.values()), standing, box)
+
+    def _roof_clearance(self, room: Room, envelope: Box, height: int, scale: int = 1) -> None:
+        """Exclude low roof bands; scale=2 preserves half-cm access-square positions."""
+        if height > room.ceiling_height_cm:
+            self.model.add_bool_or([])
+        for slope in room.sloped_zones:
+            if height <= slope.low_height_cm:
+                continue
+            rise = room.ceiling_height_cm - slope.low_height_cm
+            required = scale * (height - slope.low_height_cm) * slope.full_height_at_cm
+            depth = min(
+                scale * slope.full_height_at_cm,
+                (required + rise - 1) // rise,
+                scale * max(self.width, self.depth),
+            )
+            a = room.outline[slope.wall]
+            b = room.outline[(slope.wall + 1) % len(room.outline)]
+            ex = (b.x_cm > a.x_cm) - (b.x_cm < a.x_cm)
+            ey = (b.y_cm > a.y_cm) - (b.y_cm < a.y_cm)
+            ax, ay = scale * a.x_cm, scale * a.y_cm
+            bx, by = scale * b.x_cm - depth * ey, scale * b.y_cm + depth * ex
+            self._separate(envelope, (min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)))
 
     def _anchor(
         self,
@@ -475,6 +495,8 @@ class PlacementModel:
                     self.model.add(constraint)
                 for blocker in blockers:
                     self._separate(square, tuple(2 * edge for edge in blocker))
+                if context.policy.standing_headroom_cm is not None:
+                    self._roof_clearance(room, square, context.policy.standing_headroom_cm, scale=2)
                 for angle in context.policy.allowed_rotations:
                     active = self.model.new_bool_var(self._name("access_direction"))
                     self.model.add(item.rotation == angle).only_enforce_if(active)

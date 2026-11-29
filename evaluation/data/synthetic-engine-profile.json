@@ -3,8 +3,9 @@
   "description": "Authored software stress-test dimensions, prices, fees and policy. Not retailer facts, production defaults or evidence of buyability.",
   "budgets_cents": [25000, 50000, 90000],
   "policy": {
-    "id": "synthetic_benchmark_v1",
+    "id": "synthetic_benchmark_v2",
     "walkway_width_cm": 60,
+    "standing_headroom_cm": 200,
     "grid_cm": 5,
     "window_clearance_cm": 60,
     "radiator_clearance_cm": 10,

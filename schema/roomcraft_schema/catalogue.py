@@ -4,7 +4,16 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, HttpUrl, StrictBool, StrictInt, model_validator
+from pydantic import (
+    AwareDatetime,
+    Field,
+    HttpUrl,
+    SerializerFunctionWrapHandler,
+    StrictBool,
+    StrictInt,
+    model_serializer,
+    model_validator,
+)
 
 from .checking import AccessSide
 from .commerce import DeliveryContext, DeliveryRule
@@ -124,12 +133,17 @@ class ClearanceEvidence(StrictModel):
 
 
 class WallAnchoringEvidence(StrictModel):
-    """Sourced quantitative restraint requirements; no inferred mounting defaults."""
+    """Sourced final wall gaps and any additional permanent installed headroom.
+
+    clearance_above preserves a known manufacturer minimum-ceiling requirement as
+    its excess above assembled height. None records no additional installed limit;
+    temporary assembly/tool workspace is outside the final-layout contract.
+    """
 
     side: AccessSide
     min_gap: SourceLength
     max_gap: SourceLength
-    clearance_above: SourceLength
+    clearance_above: SourceLength | None = None
     evidence: Evidence
 
 
@@ -169,6 +183,10 @@ class ClearanceHeuristic(StrictModel):
         return self
 
 
+BedAccessProfile = Literal["catalogue_default", "single_left", "single_right"]
+SingleBedAccessProfile = Literal["single_left", "single_right"]
+
+
 class CataloguePolicy(StrictModel):
     id: Id
     max_price_age_hours: Annotated[StrictInt, Field(ge=1)]
@@ -176,12 +194,15 @@ class CataloguePolicy(StrictModel):
     max_delivery_age_hours: Annotated[StrictInt, Field(ge=1)]
     style_tags: list[Id] = Field(min_length=1)
     heuristics: dict[Id, ClearanceHeuristic] = Field(default_factory=dict)
+    allowed_bed_access_profiles: list[SingleBedAccessProfile] = Field(default_factory=list)
     approval: Approval | None = None
 
     @model_validator(mode="after")
     def _keys(self) -> CataloguePolicy:
         if any(key != value.id for key, value in self.heuristics.items()):
             raise ValueError("heuristic keys must match their ids")
+        if len(set(self.allowed_bed_access_profiles)) != len(self.allowed_bed_access_profiles):
+            raise ValueError("bed access profiles must be unique")
         return self
 
 
@@ -254,6 +275,11 @@ class CatalogueProduct(StrictModel):
     availability: AvailabilityEvidence | None = None
     clearance: ClearanceEvidence | None = None
     access_sides: list[AccessSide] = Field(default_factory=list)
+    allowed_bed_access_profiles: list[SingleBedAccessProfile] = Field(
+        default_factory=list,
+        description="Reviewed one-person access choices for this exact complete fixed bed. "
+        "Only the unused human-use allowance may be removed; source mechanics stay enforced.",
+    )
     access_evidence: Evidence | None = None
     complete_for_use: StrictBool | None = None
     required_component_ids: list[Id] = Field(default_factory=list)
@@ -278,6 +304,10 @@ class CatalogueProduct(StrictModel):
     @model_validator(mode="after")
     def _delivery_references(self) -> CatalogueProduct:
         _check_delivery_references(self.delivery_rule_id, self.delivery_rule_ids)
+        if len(set(self.allowed_bed_access_profiles)) != len(self.allowed_bed_access_profiles):
+            raise ValueError("bed access profiles must be unique")
+        if self.allowed_bed_access_profiles and self.category != "bed":
+            raise ValueError("bed access profiles apply only to beds")
         return self
 
 
@@ -395,3 +425,11 @@ class CatalogueValidation(StrictModel):
     assessments: list[ProductAssessment]
     delivery: DeliveryContext
     quote_options: CatalogueQuoteOptions | None = None
+    bed_access_profile: BedAccessProfile = "catalogue_default"
+
+    @model_serializer(mode="wrap")
+    def _preserve_default_records(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("bed_access_profile") == "catalogue_default":
+            value.pop("bed_access_profile", None)
+        return value

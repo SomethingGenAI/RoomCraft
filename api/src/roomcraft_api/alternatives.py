@@ -19,7 +19,7 @@ from roomcraft_schema.alternatives import (
     CheaperAlternative,
     SizeDifference,
 )
-from roomcraft_schema.catalogue import CatalogueFile
+from roomcraft_schema.catalogue import BedAccessProfile, CatalogueFile
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_solver.checker import verify_plan
 from roomcraft_solver.costing import quote_delivery
@@ -41,6 +41,7 @@ def find_similar_for_less(
     *,
     target_item_id: str,
     as_of: datetime,
+    bed_access_profile: BedAccessProfile = "catalogue_default",
 ) -> AlternativeSearchResult:
     """Return verified same-category alternatives with strictly lower delivered totals.
 
@@ -78,7 +79,10 @@ def find_similar_for_less(
     if context.delivery is None:
         return finish("invalid_input", "Current catalogue delivery context is required.")
     validation = validate_catalogue(
-        catalogue, postal_code=context.delivery.postal_code, as_of=as_of
+        catalogue,
+        postal_code=context.delivery.postal_code,
+        as_of=as_of,
+        bed_access_profile=bed_access_profile,
     )
     if source.catalogue_snapshot != validation.snapshot_id or (
         context.catalogue_snapshot != validation.snapshot_id
@@ -86,10 +90,11 @@ def find_similar_for_less(
         return finish("invalid_input", "Catalogue changed; refresh the original plan first.")
     products = {product.id: product for product in catalogue.products}
     eligible = {item.product_id: item.snapshot for item in validation.assessments if item.eligible}
+    assessed_access = {item.product_id: item.access_sides for item in validation.assessments}
     access = dict(context.access_sides)
     for item in source.items:
         if isinstance(item, CatalogueItem) and item.product_id in eligible:
-            access[item.id] = list(products[item.product_id].access_sides)
+            access[item.id] = list(assessed_access[item.product_id])
     # Always load current facts from catalogue validation, never from a ranked/model item.
     try:
         source_delivery = resolve_delivery(source, validation)
@@ -144,7 +149,7 @@ def find_similar_for_less(
                 item.update(product_id=hit.product_id, snapshot=snapshot.model_dump())
         candidate = Plan.model_validate(candidate_data)
         candidate_context = context.model_copy(deep=True)
-        candidate_context.access_sides[target.id] = list(products[hit.product_id].access_sides)
+        candidate_context.access_sides[target.id] = list(assessed_access[hit.product_id])
         try:
             candidate_context.delivery = resolve_delivery(candidate, validation)
             candidate.delivery = quote_delivery(candidate, candidate_context)

@@ -63,6 +63,15 @@ JSON Schema and TypeScript are generated with the room/plan types. A candidate's
 checker and ensure its report is complete, passed and current for the trusted context.
 See [the verifier interface and limitations](../solver/README.md).
 
+Current beta integrations explicitly set `CheckPolicy.walkway_width_cm=60` and
+`CheckPolicy.standing_headroom_cm=200`. The latter is a strict positive whole-centimetre
+value or `None`; omission/`null` preserves legacy checks without standing headroom, including
+their context hashes. An explicit value binds verification identity and invalidates reports
+made without that policy. Standing headroom applies to the entire entrance/route/approach
+envelope and nonzero use rectangles on `VerificationContext.access_sides`, never the
+furniture footprint. Other mechanical movement rectangles retain assembled-height checks.
+This is a product assumption, not a physical-use or accessibility certification.
+
 ROO-18 extends this with catalogue evidence/eligibility and explicit order delivery. New
 catalogue products require their trusted delivery context; a missing quote cannot mean free
 shipping. Order summaries are part of verification identity. Legacy per-item plan hashes remain
@@ -80,6 +89,13 @@ Source quantities, confirmations and any edits participate in verification ident
 catalogue/plan hashes remain readable when new optional fields are absent; checker version
 `independent-0.7.0` requires current backend verification, including operational roof clearance. See
 [installation semantics and limits](../solver/README.md#wall-anchoring-and-installation).
+Attachment side and minimum/maximum final wall gaps remain required.
+`WallAnchoringEvidence.clearance_above` and `WallAnchoring.clearance_above_cm` are optional:
+`null` or omission means no additional installed-headroom constraint recorded, distinct from
+a sourced zero. A numeric value adds a permanent/manufacturer minimum-ceiling requirement
+above assembled height; known numeric limits must not be discarded. Explicit historical
+values retain their review, catalogue, input and context hashes. Temporary assembly/tool/raising
+workspace is outside final-layout verification.
 Boundary owners for review: Nam/Luis (A), Ishani (B); reviews and B intake integration are pending.
 
 Curated complete assemblies add optional `CatalogueProduct.assembly` and trusted

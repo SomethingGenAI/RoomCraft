@@ -55,6 +55,21 @@ def _html(source: dict[str, object]) -> str:
     return '<script type="application/ld+json">' + json.dumps(source) + "</script>"
 
 
+def test_refresh_clears_reviewed_bed_profile_capabilities(
+    ikea_catalogue: CatalogueFile, source: dict[str, object]
+) -> None:
+    original = ikea_catalogue.products[0]
+    original.category = "bed"
+    original.allowed_bed_access_profiles = ["single_left", "single_right"]
+    approve_record(original)
+    refreshed = refresh_catalogue_product(
+        ikea_catalogue, original.id, _html(source), observed_at=REFRESHED_AT
+    )
+    assert refreshed.products[0].allowed_bed_access_profiles == []
+    assert refreshed.products[0].approval is None
+    assert original.allowed_bed_access_profiles == ["single_left", "single_right"]
+
+
 def test_refresh_preserves_history_but_invalidates_approval_and_vectors(
     ikea_catalogue: CatalogueFile, source: dict[str, object]
 ) -> None:

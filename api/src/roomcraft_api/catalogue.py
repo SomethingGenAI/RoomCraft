@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from roomcraft_schema.catalogue import (
     AssemblyPart,
+    BedAccessProfile,
     CatalogueDelivery,
     CatalogueFile,
     CataloguePolicy,
@@ -65,6 +66,8 @@ def catalogue_snapshot_id(catalogue: CatalogueFile) -> str:
 
 
 def _omit_unspecified_policy_fields(policy: dict[str, object]) -> None:
+    if not policy.get("allowed_bed_access_profiles"):
+        policy.pop("allowed_bed_access_profiles", None)
     for rule in policy.get("heuristics", {}).values():
         if rule.get("minimum_cm") == 0:
             rule.pop("minimum_cm", None)
@@ -75,6 +78,8 @@ def _omit_unspecified_policy_fields(policy: dict[str, object]) -> None:
 def _omit_unspecified_additions(product: dict[str, object]) -> None:
     # Bounds were added after immutable catalogue storage. An absent bound and explicit null
     # have the same meaning; preserve old review/snapshot hashes when neither was supplied.
+    if not product.get("allowed_bed_access_profiles"):
+        product.pop("allowed_bed_access_profiles", None)
     if not product.get("delivery_rule_ids"):
         product.pop("delivery_rule_ids", None)
     assembly = product.get("assembly")
@@ -120,7 +125,11 @@ def _omit_unspecified_tariff_fields(tariff: dict[str, object]) -> None:
 
 
 def validate_catalogue(
-    catalogue: CatalogueFile, *, postal_code: str, as_of: datetime
+    catalogue: CatalogueFile,
+    *,
+    postal_code: str,
+    as_of: datetime,
+    bed_access_profile: BedAccessProfile = "catalogue_default",
 ) -> CatalogueValidation:
     """Release only eligible snapshots at an explicit instant and delivery destination.
 
@@ -129,6 +138,8 @@ def validate_catalogue(
     """
     if as_of.tzinfo is None or as_of.utcoffset() is None:
         raise ValueError("catalogue validation requires an aware timestamp")
+    if bed_access_profile not in ("catalogue_default", "single_left", "single_right"):
+        raise ValueError("unknown bed access profile")
     catalogue = CatalogueFile.model_validate(catalogue.model_dump())
     delivery = DeliveryContext(postal_code=postal_code, rules={}, product_rule_ids={})
     policy = catalogue.policy
@@ -147,6 +158,7 @@ def validate_catalogue(
                 postal_code,
                 as_of,
                 option_mode=False,
+                bed_access_profile=bed_access_profile,
             )
             assessments.append(assessment)
             if assessment.eligible:
@@ -168,6 +180,7 @@ def validate_catalogue(
                 postal_code,
                 as_of,
                 option_mode=True,
+                bed_access_profile=bed_access_profile,
             )
             if not assessment.eligible:
                 rejected[rule_id] = assessment.issues
@@ -185,6 +198,7 @@ def validate_catalogue(
         assessments=assessments,
         delivery=delivery,
         quote_options=options if any(p.delivery_rule_ids for p in catalogue.products) else None,
+        bed_access_profile=bed_access_profile,
     )
 
 
@@ -198,6 +212,7 @@ def _assess_product(
     as_of: datetime,
     *,
     option_mode: bool,
+    bed_access_profile: BedAccessProfile = "catalogue_default",
 ) -> tuple[ProductAssessment, DeliveryProductTerms | None]:
     """Assess the original approved record against one explicitly declared quote."""
     issues = policy_issues + _review(product, "product", as_of)
@@ -365,6 +380,16 @@ def _assess_product(
                     "Quote omits current purchased SKU quantities or unit prices.",
                 )
             )
+    access_sides = product.access_sides
+    if not issues and product.category == "bed" and bed_access_profile != "catalogue_default":
+        from .catalogue_profiles import apply_bed_access_profile
+
+        assert clearance is not None
+        clearance, access_sides, profile_issue = apply_bed_access_profile(
+            product, policy, clearance, bed_access_profile
+        )
+        if profile_issue is not None:
+            issues.append(profile_issue)
     snapshot = None
     if not issues:
         assert dimensions is not None and price_cents is not None and clearance is not None
@@ -392,7 +417,7 @@ def _assess_product(
         issues=issues,
         clearance=clearance,
         snapshot=snapshot,
-        access_sides=product.access_sides,
+        access_sides=access_sides,
     ), terms
 
 
@@ -451,7 +476,7 @@ def _derive_anchoring(
         return None
     if data is None:
         issues.append(
-            _issue("installation", "MISSING", "Sourced wall gaps and overhead are required.")
+            _issue("installation", "MISSING", "Sourced attachment side and wall gaps are required.")
         )
         return None
     minimum = _ceil(centimetres(data.min_gap))
@@ -467,7 +492,9 @@ def _derive_anchoring(
         side=data.side,
         min_gap_cm=minimum,
         max_gap_cm=maximum,
-        clearance_above_cm=_ceil(centimetres(data.clearance_above)),
+        clearance_above_cm=(
+            _ceil(centimetres(data.clearance_above)) if data.clearance_above is not None else None
+        ),
     )
 
 

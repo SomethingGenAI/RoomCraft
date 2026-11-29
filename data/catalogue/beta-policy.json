@@ -59,9 +59,13 @@
     }
   },
   "approval": {
-    "content_hash": "sha256:45c5240e73bfc7b0e1584667babb630a5cdea4ad02b368415314e91d4f415afd",
-    "reviewed_by": "Nam Tran (explicit session decision; recorded by Codex)",
-    "reviewed_at": "2026-11-29T11:51:01.865370Z",
-    "rationale": "Nam Tran explicitly accepted the proposed minimal beta policy in this session: maximum ages of 24 hours for prices, 6 hours for destination availability and 24 hours for delivery terms; the 24 literal source-backed attribute tokens; fixed-chair rear max(ceil(depth), 60 cm); and 80 cm on both configured long sides of complete fixed beds. Accepted as provisional engineering assumptions, not physically tested or an ergonomic/accessibility certification. This assertion approves this policy content only; it does not approve individual products, assembly facts, delivery charges, the room CheckPolicy, fixed-storage or stopped-drawer rules. Recorded by Codex under Nam’s explicit session delegation; see beta-policy-acceptance.md."
-  }
+    "content_hash": "sha256:1165a8c84f5fd7622deac59449a02457e2bd8c3164c9df932415a24f85aba7b3",
+    "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+    "reviewed_at": "2026-11-29T14:27:43.193738Z",
+    "rationale": "Nam explicitly accepted one-person use with either one long side against a wall and 80 cm at the other required accessible long side; two-person/default use retains both 80 cm sides. This review adds the two named human-use profile capabilities only. Existing freshness, literal style vocabulary and fixed-chair/bed allowance values are unchanged. No manufacturer geometry, mechanical safety, source observation, storage rule or physical validation is supplied by this decision."
+  },
+  "allowed_bed_access_profiles": [
+    "single_left",
+    "single_right"
+  ]
 }

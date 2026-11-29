@@ -107,6 +107,12 @@ class BaselineCase(StrictModel):
                 or resolve_delivery(initial, validation) != context.delivery
             ):
                 raise ValueError("compiled catalogue authority differs from baseline input")
+            access = {a.product_id: a.access_sides for a in validation.assessments if a.eligible}
+            if any(
+                context.access_sides[item.id] != access[item.product_id]
+                for item in catalogue.values()
+            ):
+                raise ValueError("compiled access profiles differ from baseline input")
         return self
 
 
@@ -147,6 +153,14 @@ def selection_context(case: BaselineCase, selection: Plan) -> VerificationContex
     context = case.context.model_copy(deep=True)
     if case.catalogue_validation is not None:
         context.delivery = resolve_delivery(selection, case.catalogue_validation)
+        access = {
+            a.product_id: a.access_sides
+            for a in case.catalogue_validation.assessments
+            if a.eligible
+        }
+        for item in selection.items:
+            if isinstance(item, CatalogueItem):
+                context.access_sides[item.id] = list(access[item.product_id])
     # Validate legacy conditional/exact tariffs too; a context with unknown fees
     # must not become a positively bound style selection. No layout is changed.
     quote_delivery(selection, context)

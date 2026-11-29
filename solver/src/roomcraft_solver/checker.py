@@ -48,6 +48,8 @@ class _Item:
 def context_hash(context: VerificationContext) -> str:
     """Bind a result to trusted requirements and the complete constraint policy."""
     data = context.model_dump(mode="json")
+    if data["policy"]["standing_headroom_cm"] is None:
+        del data["policy"]["standing_headroom_cm"]
     if data["feng_shui"] is None:
         del data["feng_shui"]  # Preserve historical identities when this mode is off.
     if data["delivery"] is not None:
@@ -151,7 +153,8 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
                 violations.append(Violation(code="ANCHOR_WALL_UNAVAILABLE", items=[selection.id]))
             else:
                 occupied = envelope
-            height += data.wall_anchoring.clearance_above_cm
+            if data.wall_anchoring.clearance_above_cm is not None:
+                height += data.wall_anchoring.clearance_above_cm
         items.append(
             _Item(
                 selection.id,
@@ -371,12 +374,12 @@ def _wall_strip(room: Room, wall: int, offset: int, width: int, depth: int) -> R
     return min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)
 
 
-def _operating_clearances(item: _Item) -> list[Rect]:
+def _operating_clearances(item: _Item, sides: set[int] | None = None) -> list[Rect]:
     """Reconstruct every local side independently; the canonical front does not change."""
     x0, y0, x1, y1 = item.rect
     rectangles = []
     for local, distance in enumerate(item.clearances):
-        if distance == 0:
+        if distance == 0 or (sides is not None and local not in sides):
             continue
         direction = (item.rotation + local * 90) % 360
         rectangles.append(
@@ -388,6 +391,41 @@ def _operating_clearances(item: _Item) -> list[Rect]:
             }[direction]
         )
     return rectangles
+
+
+def _headroom_deficits(room: Room, rect: Rect, height: int) -> list[tuple[str | None, int]]:
+    """Exact worst height across each intersecting roof band, in doubled centimetres.
+
+    Roof height is linear along the wall normal, so its minimum is at the nearest
+    edge of the rectangle/band intersection, including bands wholly inside a sweep.
+    This checker-only calculation is independent of CP-SAT roof exclusion bands.
+    """
+    deficits: list[tuple[str | None, int]] = []
+    if height > room.ceiling_height_cm:
+        deficits.append((None, height - room.ceiling_height_cm))
+    for slope in room.sloped_zones:
+        a, b = room.outline[slope.wall], room.outline[(slope.wall + 1) % len(room.outline)]
+        length = abs(a.x_cm - b.x_cm) + abs(a.y_cm - b.y_cm)
+        band = _wall_strip(room, slope.wall, 0, length, slope.full_height_at_cm)
+        if not _overlap(rect, band):
+            continue
+        x, y, ex, ey = _wall_basis(room, slope.wall)
+        distance_twice = max(
+            0,
+            min(
+                -(int(2 * px) - 2 * x) * ey + (int(2 * py) - 2 * y) * ex
+                for px in (rect[0], rect[2])
+                for py in (rect[1], rect[3])
+            ),
+        )
+        deficit = (
+            2 * (height - slope.low_height_cm) * slope.full_height_at_cm
+            - (room.ceiling_height_cm - slope.low_height_cm) * distance_twice
+        )
+        if deficit > 0:
+            divisor = 2 * slope.full_height_at_cm
+            deficits.append((slope.id, (deficit + divisor - 1) // divisor))
+    return deficits
 
 
 def _check_geometry(
@@ -462,6 +500,22 @@ def _check_geometry(
                     )
                 )
         operating = _operating_clearances(item)
+        standing_height = context.policy.standing_headroom_cm
+        if standing_height is not None:
+            standing_sides = {
+                {"front": 0, "left": 1, "back": 2, "right": 3}[side]
+                for side in context.access_sides.get(item.id, [])
+            }
+            for reserved in _operating_clearances(item, standing_sides):
+                for target, amount in _headroom_deficits(room, reserved, standing_height):
+                    violations.append(
+                        Violation(
+                            code="CLEARANCE_BLOCKED",
+                            items=[item.id],
+                            target=target,
+                            amount_cm=amount,
+                        )
+                    )
         roof_envelopes = [
             (
                 item.occupied,

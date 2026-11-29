@@ -35,6 +35,7 @@ def setup_anchor(
     angle: int = 0,
     side: str = "back",
     gap: int = 5,
+    extra_headroom: int | None = 20,
 ) -> None:
     product = context.products["test_product"]
     product.w_cm, product.d_cm, product.height_cm = 60, 40, 100
@@ -43,7 +44,7 @@ def setup_anchor(
         side=side,
         min_gap_cm=5,
         max_gap_cm=10,
-        clearance_above_cm=20,
+        clearance_above_cm=extra_headroom,
     )
     plan.items[0].snapshot = product.model_copy(deep=True)
     context.access_sides["cabinet"] = [
@@ -113,14 +114,16 @@ def test_all_facing_and_attachment_sides(
 
 
 @pytest.mark.parametrize("gap,valid", [(4, False), (5, True), (10, True), (11, False)])
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_wall_gap_boundaries(
     room: Room,
     plan: Plan,
     context: VerificationContext,
     gap: int,
     valid: bool,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context, gap=gap)
+    setup_anchor(room, plan, context, gap=gap, extra_headroom=extra_headroom)
     assert_agreement(
         room, plan, context, valid=valid, code=None if valid else "ANCHOR_WALL_UNAVAILABLE"
     )
@@ -167,16 +170,20 @@ def test_opening_projection_cannot_support_an_anchor(
 
 
 @pytest.mark.parametrize("sloped", [False, True])
-@pytest.mark.parametrize("height,valid", [(120, True), (119, False)])
-def test_installation_headroom_at_wall_is_hard(
+@pytest.mark.parametrize(
+    "extra_headroom,height,valid",
+    [(20, 120, True), (20, 119, False), (None, 100, True), (None, 99, False)],
+)
+def test_installed_headroom_at_wall_is_hard(
     room: Room,
     plan: Plan,
     context: VerificationContext,
     sloped: bool,
+    extra_headroom: int | None,
     height: int,
     valid: bool,
 ) -> None:
-    setup_anchor(room, plan, context)
+    setup_anchor(room, plan, context, extra_headroom=extra_headroom)
     if sloped:
         room.sloped_zones = [
             SlopedZone(
@@ -191,6 +198,10 @@ def test_installation_headroom_at_wall_is_hard(
     assert_agreement(
         room, plan, context, valid=valid, code=None if valid else "INSTALLATION_CLEARANCE_BLOCKED"
     )
+    before = [source.model_dump() for source in (room, plan, context)]
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=20))
+    assert result.status == ("verified" if valid else "infeasible"), result
+    assert [source.model_dump() for source in (room, plan, context)] == before
 
 
 def test_roof_checked_across_full_width_not_just_centre(
@@ -207,10 +218,16 @@ def test_roof_checked_across_full_width_not_just_centre(
 
 
 @pytest.mark.parametrize("height,valid", [(100, True), (101, False)])
-def test_operation_height_excludes_installation_overhead(
-    room: Room, plan: Plan, context: VerificationContext, height: int, valid: bool
+@pytest.mark.parametrize("extra_headroom", [20, None])
+def test_operation_height_excludes_extra_installed_headroom(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    height: int,
+    valid: bool,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context)
+    setup_anchor(room, plan, context, extra_headroom=extra_headroom)
     product = context.products["test_product"]
     product.height_cm = height
     product.front_clearance_cm = 80
@@ -219,7 +236,7 @@ def test_operation_height_excludes_installation_overhead(
     room.sloped_zones = [
         SlopedZone(id="opposite_roof", wall=2, low_height_cm=30, full_height_at_cm=250)
     ]
-    # Body/anchor envelope y=0..45 has 130 cm headroom, enough for 20 cm overhead.
+    # Body/anchor envelope y=0..45 has 130 cm headroom, enough for either extra limit.
     # Operating rectangle y=45..125 reaches 100 cm roof height: it needs assembled
     # height only, so the exact 100 cm boundary passes and a 101 cm item fails.
     assert_agreement(room, plan, context, valid=valid, code=None if valid else "CLEARANCE_BLOCKED")
@@ -228,13 +245,15 @@ def test_operation_height_excludes_installation_overhead(
 
 
 @pytest.mark.parametrize("blocker", ["obstacle", "keep_free", "owned"])
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_wall_gap_is_reserved(
     room: Room,
     plan: Plan,
     context: VerificationContext,
     blocker: str,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context, gap=10)
+    setup_anchor(room, plan, context, gap=10, extra_headroom=extra_headroom)
     if blocker == "obstacle":
         room.obstacles = [
             Obstacle(id="blocker", kind="other", x_cm=100, y_cm=0, w_cm=20, d_cm=5, height_cm=10)
@@ -262,12 +281,14 @@ def test_wall_gap_is_reserved(
     assert_agreement(room, plan, context, valid=False, code=code)
 
 
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_owned_furniture_uses_its_own_confirmations(
     room: Room,
     plan: Plan,
     context: VerificationContext,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context)
+    setup_anchor(room, plan, context, extra_headroom=extra_headroom)
     data = plan.items[0].snapshot
     room.owned_items = [
         OwnedItem(
@@ -295,12 +316,14 @@ def test_owned_furniture_uses_its_own_confirmations(
     )
 
 
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_missing_confirmation_is_unknown_input_not_proven_impossible(
     room: Room,
     plan: Plan,
     context: VerificationContext,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context)
+    setup_anchor(room, plan, context, extra_headroom=extra_headroom)
     room.wall_anchor_permissions[0].product_id = "some_other_product"
     result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=20))
     assert result.status == "invalid_input"
@@ -360,12 +383,14 @@ def test_altered_anchor_facts_are_rejected_as_changed_product(
     assert "PRODUCT_CHANGED" in {i.code for i in verify_plan(room, plan, context).input_issues}
 
 
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_walkway_cannot_use_the_reserved_wall_gap(
     room: Room,
     plan: Plan,
     context: VerificationContext,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context, gap=80)
+    setup_anchor(room, plan, context, gap=80, extra_headroom=extra_headroom)
     product = context.products["test_product"]
     anchor = product.wall_anchoring
     anchor.min_gap_cm = anchor.max_gap_cm = 80
@@ -379,15 +404,58 @@ def test_walkway_cannot_use_the_reserved_wall_gap(
     assert result.status == "infeasible" and result.plan is None
 
 
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_own_operating_clearance_cannot_enter_reserved_anchor_gap(
     room: Room,
     plan: Plan,
     context: VerificationContext,
+    extra_headroom: int | None,
 ) -> None:
-    setup_anchor(room, plan, context, angle=180, side="front")
+    setup_anchor(room, plan, context, angle=180, side="front", extra_headroom=extra_headroom)
     context.products["test_product"].front_clearance_cm = 1
     plan.items[0].snapshot.front_clearance_cm = 1
     assert_agreement(room, plan, context, valid=False, code="CLEARANCE_BLOCKED")
+
+
+def test_explicit_headroom_keeps_historical_verification(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    setup_anchor(room, plan, context)
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed
+    assert not report.input_issues and not report.violations
+    assert report.total_cents == 11000
+    assert report.checker_version == "independent-0.7.0"
+    assert report.input_hash == (
+        "sha256:1d5f3d649a5e37cba06c3bf1b9a727005963607c76c76376fede08d637c92e43"
+    )
+    assert report.context_hash == (
+        "sha256:57cf681facc2c7d012f76255e56c6f0e6c1ac9723de46e1e6dd8c967c7ec81e1"
+    )
+
+
+@pytest.mark.parametrize("changed_headroom", [None, 0, 19])
+def test_changed_installed_headroom_cannot_reuse_verification(
+    room: Room, plan: Plan, context: VerificationContext, changed_headroom: int | None
+) -> None:
+    setup_anchor(room, plan, context)
+    previous = verify_plan(room, plan, context)
+    assert previous.passed
+    plan.items[0].snapshot.wall_anchoring.clearance_above_cm = changed_headroom
+    assert "PRODUCT_CHANGED" in {i.code for i in verify_plan(room, plan, context).input_issues}
+    assert not report_is_current(previous, room, plan, context)
+    context.products["test_product"].wall_anchoring.clearance_above_cm = changed_headroom
+    current = verify_plan(room, plan, context)
+    assert current.passed
+    assert current.input_hash != previous.input_hash
+    assert current.context_hash != previous.context_hash
+    assert not report_is_current(previous, room, plan, context)
+    if changed_headroom is None:
+        context.products["test_product"].wall_anchoring.clearance_above_cm = 0
+        plan.items[0].snapshot.wall_anchoring.clearance_above_cm = 0
+        sourced_zero = verify_plan(room, plan, context)
+        assert sourced_zero.input_hash != current.input_hash
+        assert sourced_zero.context_hash != current.context_hash
 
 
 def test_new_checker_version_invalidates_older_success_report(
