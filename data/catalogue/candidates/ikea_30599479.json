@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:42:45.702281Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 23.4 cm. Schubladentiefe (innen): 35 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/havsta-kommode-mit-6-schubladen-graubeige__AA-2578724-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:55.153580+00:00",
+      "locator": "ikea_30599479-1 / PDF pages 8, 28, 32, 36, 37, 40 / AI source interpretation, human review pending",
+      "excerpt": "Six pairs of extending under-drawer guides and six knobs are supplied (p8). The included base has adjustable feet (p28); rear wall brackets are tightened in p32. Knobs fit in p36, drawers click onto the extending guides in p37, and p40 shows drawer-front height adjustment. The additional upper HAVSTA cabinet pictured in p40 is an optional separate configuration, not part of this selected six-drawer chest. Base, fronts, knobs and guides are included; no numeric foot or rear mounting range is established."
     }
   ],
   "fulfilment": {

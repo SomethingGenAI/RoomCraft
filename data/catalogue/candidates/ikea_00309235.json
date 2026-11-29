@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:42:50.948610Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern. Das Möbelstück muss an der Wand befestigt werden.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:49.569156+00:00",
+      "locator": "ikea_00309235-1 / PDF pages 8, 10, 12, 26, 27, 34, 35, 36, 37 / AI source interpretation, human review pending",
+      "excerpt": "Fixed slotted guides 149842 are supplied (p8) and screwed to the cabinet sides (p10); drawer side grooves engage them (pp27,34-35). Stop screws 102323 must retain their shanks inside those fixed guide slots (pp36-37). This is a fixed sliding guide, not a telescopic rail or floor-wheeled drawer. Six drawer boxes/fronts are assembled; no separate handle purchase is shown. Two adjustable rear L-brackets with supplied screw/plug hardware are shown (pp8,26); wall-specific suitability remains required. Neither the slot nor the bracket adjustment is dimensioned."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:49.569156+00:00",
+      "locator": "AA-2239075-3 pp8,10,36-37 plus exact product-page cabinet Tiefe 40 cm / derived bound, unapproved",
+      "excerpt": "Correctly installed stop screw 102323 remains in fixed guide 149842 (pp36-37). The moving screw can translate no farther than that fixed slot; p10 mounts the complete guide inside the cabinet side. Therefore T <= slot length <= cabinet depth D = 40 cm, from the exact product page. No drawing length is measured. This bounds ordinary retained-drawer translation only, not full extension after dismantling/removing stops, user space, or an independently verified clearance."
     }
   ],
   "fulfilment": {

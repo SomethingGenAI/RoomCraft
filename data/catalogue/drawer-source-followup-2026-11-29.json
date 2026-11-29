@@ -1,0 +1,1261 @@
+{
+  "kind": "drawer_source_completion_followup",
+  "prepared_at": "2026-11-29T06:57:53.963089+00:00",
+  "prepared_by": "Codex / model identity unknown",
+  "human_review": "pending",
+  "approval": null,
+  "supersedes": {
+    "path": "data/catalogue/wardrobe-use-review-2026-11-28.json",
+    "sha256": "sha256:182d1d104514ebd6794cd84b4f1b9277773c7b88d4283303335785a7d5dfcb2d",
+    "scope": "Only the twelve listed storage records: supersedes product_page_triage_only construction/motion/completeness observations. Historical manifest is unchanged; earlier hashes are retained, not rewritten."
+  },
+  "counts": {
+    "candidates": 12,
+    "manuals": 14,
+    "manual_pages_acquired": 484,
+    "sourced_extension_values": 10,
+    "topology_bound_pending_review": 1,
+    "bare_furniture_complete": 11,
+    "incomplete_handles_separate": 1,
+    "released_snapshots": 0
+  },
+  "limits": [
+    "AI source interpretation, not human approval or physical testing.",
+    "All PDFs were indexed as thumbnails; readable visual coverage is explicitly listed per manual. Acquisition/rendering is not complete-page review.",
+    "No pixel scaling or internal drawer-depth substitution supplied a measurement.",
+    "Supplied wall fasteners do not establish suitability for every room.",
+    "Original product-page, commerce and availability timestamps are unchanged; new dates apply only to newly fetched manuals.",
+    "Clearance, numeric anchoring geometry and every approval remain null."
+  ],
+  "validation_policy": {
+    "path": "data/catalogue/draft-beta-policy.json",
+    "captured_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/validation-policy.json",
+    "sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017",
+    "approval": null
+  },
+  "records": [
+    {
+      "product_id": "ikea_00309235",
+      "title": "KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_00309235.json",
+      "historical_candidate_sha256": "sha256:589e473ad72670ee68272f653d03a86bc3d90ef51b9e2eaab226c5680747dca4",
+      "before_sha256": "sha256:d4c06ab27d1a152ab54fb5347664cdb714bf136226af8d7b849996735cb0edc5",
+      "after_sha256": "sha256:5f09c38987fd5d1c6d65fdae20eadaead2ba8b06e0d39663f40b5bb1670549b8",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+        "observed_at": "2026-11-28T17:42:50.948610+00:00",
+        "source_sha256": "sha256:0211505627471873d942de53d1e85a8ba4820ffe290de2e90bd34967adc1b309",
+        "cache_key": "78db6af66f42f63f303eae280d9e930672b78aeab425663edd3eb10b44f29b1c"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+          "observed_at": "2026-11-29T06:51:49.569156+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+          "sha256": "sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4",
+          "bytes": 6087194,
+          "pages": 40,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_00309235-1.pdf",
+          "readable_visual_pages": [
+            8,
+            10,
+            12,
+            26,
+            27,
+            34,
+            35,
+            36,
+            37
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 40
+          }
+        }
+      ],
+      "source_drawer_extension": null,
+      "derived_motion_bound": {
+        "maximum_translation_cm": "40",
+        "method": "topology_upper_bound_pending_review",
+        "proof": "Correctly installed stop screw 102323 remains in fixed guide 149842 (pp36-37). The moving screw can translate no farther than that fixed slot; p10 mounts the complete guide inside the cabinet side. Therefore T <= slot length <= cabinet depth D = 40 cm, from the exact product page. No drawing length is measured. This bounds ordinary retained-drawer translation only, not full extension after dismantling/removing stops, user space, or an independently verified clearance.",
+        "conditions": [
+          "Correct stop installation on every drawer",
+          "Ordinary horizontal use with stops engaged",
+          "Exact guide and drawer variant shown in AA-2239075-3",
+          "Human review and physical verification pending"
+        ]
+      },
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Confirm the derived retained-drawer bound against the actual stop/slot assembly; no exact manufacturer stroke was found.",
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_20593604",
+      "title": "RÅDMANSÖ Kommode mit 3 Schubladen - braun Nussbaumnachbildung 90x48x81 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_20593604.json",
+      "historical_candidate_sha256": "sha256:6dd81d373897e2243d367ff8a612333650660f6b38c7e5db5d7fa8a94a6458af",
+      "before_sha256": "sha256:937e60b26e72f86b8bcd26ca33e099b17d8ee3f0a4173582e338007ea864de11",
+      "after_sha256": "sha256:00d48407208ed3b3c3303b47b2b6e735821565716f9bf3b232c1934c643d9dc5",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+        "observed_at": "2026-11-28T17:42:57.238748+00:00",
+        "source_sha256": "sha256:c1fd522b638cfc1a9598ccb63af264af62d299a49c96ca4068dc7e2dc8f05fa1",
+        "cache_key": "96364873fd3a028b5e085547c7e87365501a0e216d5eade1a8290c0044444e35"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung__AA-2555066-7-2.pdf",
+          "observed_at": "2026-11-29T06:51:50.356389+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung__AA-2555066-7-2.pdf",
+          "sha256": "sha256:c15c9b7f193e4f294e8fc4270126a0d495ce3bb164be0190e9ec5ae91d1c5828",
+          "bytes": 6000894,
+          "pages": 32,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_20593604-1.pdf",
+          "readable_visual_pages": [
+            8,
+            18,
+            21,
+            31,
+            32
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 32
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "22.9",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:57.238748Z",
+        "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_20598606",
+      "title": "FÅGELFJÄLLET Kommode mit 4 Schubladen - dunkel graublau 82x51x101 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_20598606.json",
+      "historical_candidate_sha256": "sha256:5fe686debbb50f7cd428e7859eefeeeffac630784d8aee433cbb7d719b66b69f",
+      "before_sha256": "sha256:f60c581355e635c8ad3d0827808afc87782faad8e0edb9bdccf17011d1b19806",
+      "after_sha256": "sha256:997898dec27e8caf7293caf5100318f1d603a164e1a5f98b382be8b1f6707efa",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+        "observed_at": "2026-11-28T17:42:44.165592+00:00",
+        "source_sha256": "sha256:1b008ec0ac79076a882d7b4917d11fb1b190013d1776a24d4fc25de4218d79f5",
+        "cache_key": "48d3893a693465a1a62bb39cb8565b84014038976fac43c80cb3e415a35240b1"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau__AA-2622614-2-2.pdf",
+          "observed_at": "2026-11-29T06:51:50.904320+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau__AA-2622614-2-2.pdf",
+          "sha256": "sha256:19e5ab0594e3e7786c28d3c7fbed121504609410031d9cd2ff9b5af128c4b2cc",
+          "bytes": 9334633,
+          "pages": 36,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_20598606-1.pdf",
+          "readable_visual_pages": [
+            8,
+            10,
+            23,
+            35,
+            36
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 36
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "24.7",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:44.165592Z",
+        "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_20599352",
+      "title": "LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_20599352.json",
+      "historical_candidate_sha256": "sha256:02e56e3a6696b10918b50355465e11fe60ab8f6d44384bc6dbf221fcdfda855e",
+      "before_sha256": "sha256:9d65c8bab561f6c688c658f76685528a9ea7679c934e0dd1631dfdd57a883ca3",
+      "after_sha256": "sha256:7e1c18f86eb0e091bdd48155bc491236656c5a17b192d956d07e0cc4350254fe",
+      "changed_fields": [
+        "dimensions",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+        "observed_at": "2026-11-28T17:42:52.635439+00:00",
+        "source_sha256": "sha256:d35f6e828470069df699c9ed69d27a299675e905dab6f9fe406ebba629e05a7a",
+        "cache_key": "36f7c925f6d7a407c44b877b237c1550565056db2f172beea8b6165856414153"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lastare-kommode-mit-4-schubladen-weiss__AA-2590407-8-2.pdf",
+          "observed_at": "2026-11-29T06:51:52.556952+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/lastare-kommode-mit-4-schubladen-weiss__AA-2590407-8-2.pdf",
+          "sha256": "sha256:ae75d0bd5468560e2e975072ff168f6c65b7e9fd1e4f591347526702cfb14586",
+          "bytes": 12065779,
+          "pages": 44,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_20599352-1.pdf",
+          "readable_visual_pages": [
+            11,
+            12,
+            23,
+            28,
+            41,
+            44
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 44
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "20.5",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:52.635439Z",
+        "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": false,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Select and price exact separately sold handles; establish complete handle envelope and adjustable-foot installed height before approval.",
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_30571772",
+      "title": "STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_30571772.json",
+      "historical_candidate_sha256": "sha256:4121d29ea036eec5f9c5986fea1330e4633ae104f23d6dd02dfd76b1888ec4f1",
+      "before_sha256": "sha256:43903d3a49e27066cbf47eaa73c2ec1de262d7a601bff17dd18c26bcaa3565c6",
+      "after_sha256": "sha256:9d0790c7c2c8f494b38315e2514ec448cfff8ce5dfed59fa54b5ad5998d5c6fc",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+        "observed_at": "2026-11-28T17:42:58.810181+00:00",
+        "source_sha256": "sha256:ec1dc32cd5d306ecd326c4bca1d9020bfaa7b84e98c648af48d5831923c8776b",
+        "cache_key": "0d17d8de621a304fbcabe109c2cb5ff22f6543adb1043a88d4e59a1cd306be10"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__AA-2484089-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:54.339175+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__AA-2484089-4-2.pdf",
+          "sha256": "sha256:be98edecb97940fc99e0dd3ffe1bdc880277e93ab1d6253689f149bfa66609b6",
+          "bytes": 7432788,
+          "pages": 44,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_30571772-1.pdf",
+          "readable_visual_pages": [
+            9,
+            24,
+            25,
+            30,
+            41,
+            44
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 44
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "26",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:58.810181Z",
+        "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_30599479",
+      "title": "HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_30599479.json",
+      "historical_candidate_sha256": "sha256:bef7054aafc33de562812e82eaa0d32b9b0159b8d3e67ba4c14a3f224cded3b7",
+      "before_sha256": "sha256:7e1b68469fc88218c365253073a03c606fd92d8e0db93b42b797c12e7a7272b1",
+      "after_sha256": "sha256:eeac3c37c03aed1a89908e281eb1cc7412c3a9022434ebaba197e91aa49a31f2",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+        "observed_at": "2026-11-28T17:42:45.702281+00:00",
+        "source_sha256": "sha256:3569fff6f87745ebeef5990e715c1d803e284055f97401626cf62c727d02d2a7",
+        "cache_key": "35d9dac85b8ec02c5b2587bacdb39d8c3db7852f184dbe54922d23752eeb74b0"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/havsta-kommode-mit-6-schubladen-graubeige__AA-2578724-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:55.153580+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/havsta-kommode-mit-6-schubladen-graubeige__AA-2578724-4-2.pdf",
+          "sha256": "sha256:e9bb758fc1714fbfab2ee8a3fc71d924c84448b90e2b04ef4f6fb1e6f1fb8abf",
+          "bytes": 6266455,
+          "pages": 40,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_30599479-1.pdf",
+          "readable_visual_pages": [
+            8,
+            28,
+            32,
+            36,
+            37,
+            40
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 40
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "23.4",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:45.702281Z",
+        "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_30602801",
+      "title": "BRIMNES Kommode mit 3 Schubladen - grau/Frostglas 78x46x95 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_30602801.json",
+      "historical_candidate_sha256": "sha256:c19ad819dc2007644e7c54d6ee101eca5df7487cef87967370ad8032f2cc6f4a",
+      "before_sha256": "sha256:613bcbb65235d4cb2e853ce0cee6b94e5e553246745e53cd562f1e74b496d524",
+      "after_sha256": "sha256:3356a05c42f572589b883717f811e61eb8ad95c6821f4592a29459627729dcec",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+        "observed_at": "2026-11-28T17:42:42.277102+00:00",
+        "source_sha256": "sha256:52cc9db99a321e9b1069b62b10d258cd145298c32e12097aec9307d249752e97",
+        "cache_key": "6cb23d220bb2fa02f6506f00df046294fa266bf0755efdf6c7dc4bacadd19620"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kommode-mit-3-schubladen-grau-frostglas__AA-2019978-10-2.pdf",
+          "observed_at": "2026-11-29T06:51:55.735402+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kommode-mit-3-schubladen-grau-frostglas__AA-2019978-10-2.pdf",
+          "sha256": "sha256:7ff7197fc3cac113adfef04e54eb21b6ac828dc9f1f2981d5f0890ddb60272fd",
+          "bytes": 4199761,
+          "pages": 28,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_30602801-1.pdf",
+          "readable_visual_pages": [
+            8,
+            10,
+            21,
+            23,
+            27,
+            28
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 28
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "21.2",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:42.277102Z",
+        "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_70609914",
+      "title": "KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_70609914.json",
+      "historical_candidate_sha256": "sha256:23ea171bb610ecf53d8a00ab974139d5412981705451e435839f42c6365f273a",
+      "before_sha256": "sha256:a2c43850d48106ccfb5a69327a6f97e6e722118f35c8ba64bd025593b74f809f",
+      "after_sha256": "sha256:a9e008e83605fc53f41dfd3fbfc8953203f6064cd242873e5c69fe68499794fe",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+        "observed_at": "2026-11-28T17:42:49.034231+00:00",
+        "source_sha256": "sha256:a6dbe1952009a74540afcfd82e60023c0482fe2e17ed7181fdc31d0049f96cde",
+        "cache_key": "433d4686092d12749039426d9a57684c6465dc3cf1401f42e9103561bb6a930a"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kilberget-kommode-mit-3-schubladen-weiss__AA-2622577-3-2.pdf",
+          "observed_at": "2026-11-29T06:51:56.100875+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/kilberget-kommode-mit-3-schubladen-weiss__AA-2622577-3-2.pdf",
+          "sha256": "sha256:26ecdf6a08a013d9122e226b8243ab69725ff9757f89a732c0b2f598ba886aa6",
+          "bytes": 3519840,
+          "pages": 40,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_70609914-1.pdf",
+          "readable_visual_pages": [
+            8,
+            12,
+            30,
+            31,
+            36,
+            38
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 40
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "21.9",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:49.034231Z",
+        "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_70610738",
+      "title": "HEMNES Kommode mit 3 Schubladen - graugrün/hellbraun lasiert 108x96 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_70610738.json",
+      "historical_candidate_sha256": "sha256:c5d912c107db5588879c6c9bfa8b5cae6787451f6fba17edc5ce1e4b997357bb",
+      "before_sha256": "sha256:0df161bcb2e560f3084923117c4389fd9593d5ecc41f2f4561d1607459bda73b",
+      "after_sha256": "sha256:195998350c8f8129785e01c234f3123a9b9d73f1aba3a46ed9222885170d3585",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+        "observed_at": "2026-11-28T17:42:47.278172+00:00",
+        "source_sha256": "sha256:fdd1e5786e189687b84bd98c1b08c2eeafb8f9e3dec836db938033cdb2e266a6",
+        "cache_key": "32618c23f7568a18847fd18ce682065e46123bfd4e71f30eb3bbfa64fee4f2be"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2129457-9-2.pdf",
+          "observed_at": "2026-11-29T06:51:56.512811+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2129457-9-2.pdf",
+          "sha256": "sha256:0de205dbdfd1c6a2ed3f839993fdb0304820324396d70963a0f6ee85530e0ac2",
+          "bytes": 3484568,
+          "pages": 28,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_70610738-1.pdf",
+          "readable_visual_pages": [
+            9,
+            14,
+            26,
+            27,
+            28
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 28
+          }
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2542325-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:56.867522+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2542325-1-2.pdf",
+          "sha256": "sha256:205ab797f8c1fe0e346365dc5aa4294a41e36a0dfc4dd8a6083a4d7f028705e6",
+          "bytes": 1582310,
+          "pages": 12,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_70610738-2.pdf",
+          "readable_visual_pages": [
+            3,
+            9,
+            10
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 12
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "29.4",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:47.278172Z",
+        "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_79211702",
+      "title": "NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_79211702.json",
+      "historical_candidate_sha256": "sha256:997efc796b1052bad3c0f0b57ea03e7435682ac1d3e97d0d1c663a295a89f657",
+      "before_sha256": "sha256:3065345173ddf98aa7b6e508b0af1be40db5d0193487effe8327364dcb6795fa",
+      "after_sha256": "sha256:5dbad47d1dc7c2ad71e85d1886988a5aae8e6092f5172464021c412a136c1503",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+        "observed_at": "2026-11-28T17:42:55.786316+00:00",
+        "source_sha256": "sha256:8578030c72fbd8a31239e5bab3dafbfa89e03336fd4110f70ce6b7f2ccfd6964",
+        "cache_key": "2f8b2da9d2e2dcf48255b399ad84d489c4ddd073a9822509de9269495650a305"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/nordli-deckplatte-und-sockel-anthrazit__AA-2026086-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:57.054886+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/nordli-deckplatte-und-sockel-anthrazit__AA-2026086-4-2.pdf",
+          "sha256": "sha256:8785afa93eae6e0424c3af6db7a609f8ad41df3b6618e76ec3a7b20efe751e8d",
+          "bytes": 6058297,
+          "pages": 40,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_79211702-1.pdf",
+          "readable_visual_pages": [
+            8,
+            9,
+            10,
+            11,
+            20,
+            23
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 40
+          }
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/nordli-schubladenelement-2-schubl-anthrazit__AA-2015956-5-2.pdf",
+          "observed_at": "2026-11-29T06:51:57.849747+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/nordli-schubladenelement-2-schubl-anthrazit__AA-2015956-5-2.pdf",
+          "sha256": "sha256:3381bc48ac89bafc7cff7c04fe968d4a7901d99772041a15170a58d1a5ecc032",
+          "bytes": 2421223,
+          "pages": 20,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_79211702-2.pdf",
+          "readable_visual_pages": [
+            3,
+            5,
+            15,
+            16,
+            17,
+            18
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 20
+          }
+        }
+      ],
+      "source_drawer_extension": null,
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "No sourced stroke or defensible depth-only bound established for the extending under-drawer guide. Obtain maximum front extension for this exact module/rail variant.",
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_80627149",
+      "title": "ANKARUDDEN Kommode mit 4 Schubladen - Eichenachbildung 80x48x107 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_80627149.json",
+      "historical_candidate_sha256": "sha256:f801039a18319dd4ebf8c427ae6fd9eaf7298bd1340f2714c5f6cdce7cbb6a9a",
+      "before_sha256": "sha256:c3ed01ebde53dc73e75d338ab89cdd21f18adb8735292b6107a05b8a47fc318c",
+      "after_sha256": "sha256:1eb9e71983679662a3414079a28eef6e57e8eee3bd34990ec4f60fba9f31d858",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+        "observed_at": "2026-11-28T17:42:40.628845+00:00",
+        "source_sha256": "sha256:2b3033872977ec45e40ba043a3ac31cc78a5d8e3f53ffbaabed7458da6954de4",
+        "cache_key": "011aa17c2dfa9db640d95192186e5bbf2ad43852bd417e8542e0734fdad1f700"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kommode-mit-4-schubladen-eichenachbildung__AA-2616084-2-2.pdf",
+          "observed_at": "2026-11-29T06:51:58.125053+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kommode-mit-4-schubladen-eichenachbildung__AA-2616084-2-2.pdf",
+          "sha256": "sha256:efae7ba1b83ef1fad29f10cad34778cc69192be70a0d50ab0ab33d2ee6f373b3",
+          "bytes": 7938094,
+          "pages": 40,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_80627149-1.pdf",
+          "readable_visual_pages": [
+            9,
+            11,
+            25,
+            31,
+            35,
+            37
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 40
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "21",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:40.628845Z",
+        "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    },
+    {
+      "product_id": "ikea_80630477",
+      "title": "LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm",
+      "candidate_path": "data/catalogue/candidates/ikea_80630477.json",
+      "historical_candidate_sha256": "sha256:b2a1021bbdf8ce35109303c96242fc43197d27814c930fd0b514f215a4784f9e",
+      "before_sha256": "sha256:b64c18335ca969ea753c261082028f9a8afb84aee5d3eee2b4c82a91df81f85f",
+      "after_sha256": "sha256:0ae81c4922b508b4ede5a710c47959630a9877b2efaba9d4c6ede9553cbe50e6",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+        "observed_at": "2026-11-28T17:42:54.111563+00:00",
+        "source_sha256": "sha256:78f2e5c34aaf1125af33ee6c510456075422eff388a0e8870f231710cd3d2dd4",
+        "cache_key": "72d8c360dbf395384fb30eee5168a09a2756506b67d34829f5af432d81e555f2"
+      },
+      "manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lillberget-kommode-mit-3-schubladen-weiss__AA-2629174-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:59.058253+00:00",
+          "status": 200,
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/lillberget-kommode-mit-3-schubladen-weiss__AA-2629174-4-2.pdf",
+          "sha256": "sha256:da240c3b28b1517269239f61605287130b32260494f5801c73e9cb5cbb8eee9f",
+          "bytes": 9455171,
+          "pages": 40,
+          "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_80630477-1.pdf",
+          "readable_visual_pages": [
+            8,
+            10,
+            21,
+            26,
+            38,
+            40
+          ],
+          "thumbnail_scope": "Navigation and overall sequence only; not a claim to read every page at full detail.",
+          "thumbnail_index_page_range": {
+            "first": 1,
+            "last": 40
+          }
+        }
+      ],
+      "source_drawer_extension": {
+        "value": "20.0",
+        "unit": "cm",
+        "label": "Schubladenauszug",
+        "observed_at": "2026-11-28T17:42:54.111563Z",
+        "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/"
+      },
+      "derived_motion_bound": null,
+      "complete_for_use": true,
+      "completeness_scope": "Furniture components supplied by the selected article/bundle; not a claim of suitable wall substrate, safe installation, geometric approval or physically checked usability. LASTARE is false because handles are separate.",
+      "clearance_for_import": null,
+      "anchoring_for_import": null,
+      "approval": null,
+      "outstanding": [
+        "Review the full movement/user-space envelope, source extension datum and all applicable drawer sizes. No standing allowance is approved.",
+        "Establish numeric allowed rear gap, installation/maintenance overhead, wall suitability and fixing configuration. Unknowns remain null.",
+        "Human/team product, style and clearance-policy review; applicable destination availability, delivery and freshness."
+      ]
+    }
+  ],
+  "validation": {
+    "as_of": "2026-11-29T06:58:51.328662+00:00",
+    "postal_code": "80331",
+    "policy_sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017",
+    "schema_records_valid": 12,
+    "source_and_candidate_hashes_checked": true,
+    "unchanged_fields_checked": true,
+    "before_and_after": {
+      "before": {
+        "eligible": 0,
+        "snapshots": 0,
+        "assessments": [
+          {
+            "product_id": "ikea_00309235",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_20593604",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_20598606",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_20599352",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_30571772",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_30599479",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_30602801",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_70609914",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_70610738",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_79211702",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_80627149",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_80630477",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "eligible": 0,
+        "snapshots": 0,
+        "assessments": [
+          {
+            "product_id": "ikea_00309235",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_20593604",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_20598606",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_20599352",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "components/INCOMPLETE_PRODUCT",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_30571772",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_30599479",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_30602801",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_70609914",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_70610738",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_79211702",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_80627149",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          },
+          {
+            "product_id": "ikea_80630477",
+            "issues": [
+              "policy/UNREVIEWED",
+              "product/UNREVIEWED",
+              "clearance/MISSING",
+              "access_evidence/MISSING",
+              "delivery_rule_id/MISSING",
+              "style_tags/UNSUPPORTED",
+              "access_sides/MISSING",
+              "installation/MISSING",
+              "availability/UNAVAILABLE",
+              "availability/DESTINATION",
+              "availability/STALE",
+              "delivery/MISSING"
+            ]
+          }
+        ]
+      }
+    },
+    "focused_tests": {
+      "command": "uv run pytest api/tests/test_catalogue.py api/tests/test_catalogue_sources.py api/tests/test_catalogue_clearance.py -q",
+      "passed": 145
+    }
+  }
+}

@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:42:40.628845Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "observed_at": "2026-11-28T17:42:40.628845Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 21 cm. Schubladentiefe (innen): 38 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kommode-mit-4-schubladen-eichenachbildung__AA-2616084-2-2.pdf",
+      "observed_at": "2026-11-29T06:51:58.125053+00:00",
+      "locator": "ikea_80627149-1 / PDF pages 9, 11, 25, 31, 35, 37 / AI source interpretation, human review pending",
+      "excerpt": "Four sets of separate cabinet/drawer roller rails and two slotted wall brackets are supplied (p9). Cabinet rails attach in p11 and drawer rails in p35. The full-width top grip strip is installed on the drawer front in p37; it is supplied rather than an unspecified add-on handle. Page25 describes supplied wall screws/plugs by substrate, and p31 tightens the slotted wall attachment. The exact page includes four protective plastic caps. This identifies the complete four-drawer chest; no numeric wall-gap or full grip projection is established by the manual drawings."
     }
   ],
   "fulfilment": {

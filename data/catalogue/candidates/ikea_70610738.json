@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -81,6 +81,24 @@
       "observed_at": "2026-11-28T17:42:47.278172+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Leichtgängige Schubladen mit Ausziehsperre.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+      "observed_at": "2026-11-28T17:42:47.278172Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 29.4 cm. Schubladentiefe (innen): 43 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2129457-9-2.pdf",
+      "observed_at": "2026-11-29T06:51:56.512811+00:00",
+      "locator": "ikea_70610738-1 / PDF pages 9, 14, 26, 27, 28 / AI source interpretation, human review pending",
+      "excerpt": "The carcass manual supplies a rear anti-tip strap, screw/plug/washer kit (p9), fixed cabinet roller rails (p14), and strap attachment to wall and underside of top (pp26-27). The 4 cm mark in p26 is a wall-hole locating instruction relative to a marked reference, not a permitted rear gap or overhead clearance. Page28 explicitly delegates the drawers to the separate HEMNES drawer manual; both documents are needed for this exact three-drawer configuration."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__AA-2542325-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:56.867522+00:00",
+      "locator": "ikea_70610738-2 / PDF pages 3, 9, 10 / AI source interpretation, human review pending",
+      "excerpt": "The companion drawer manual supplies three pairs of drawer rails and six knobs (p3), attaches rails and knobs (p9), and shows tip-in installation (p10). Together with the carcass manual this identifies the complete three-drawer furniture assembly. The source page travel applies to the selected article; neither document supplies a numeric anti-tip strap gap interval or installation overhead."
     }
   ],
   "fulfilment": {

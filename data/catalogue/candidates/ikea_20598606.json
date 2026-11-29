@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:42:44.165592Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+      "observed_at": "2026-11-28T17:42:44.165592Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 24.7 cm. Schubladentiefe (innen): 38 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau__AA-2622614-2-2.pdf",
+      "observed_at": "2026-11-29T06:51:50.904320+00:00",
+      "locator": "ikea_20598606-1 / PDF pages 8, 10, 23, 35, 36 / AI source interpretation, human review pending",
+      "excerpt": "Four pairs of separate cabinet/drawer roller rails, the linked drawer-control assembly and four cup pulls appear in p8. Cabinet rails attach in p10; matching drawer rails and supplied pulls attach in p35. Page36 specifies drawer insertion order and depicts the control-release arrangement. Page23 describes supplied wall screws/plugs and substrate-specific use; wall restraint is still required. The drawer-control mechanism does not establish stroke, human clearance, or permission to omit anchoring."
     }
   ],
   "fulfilment": {

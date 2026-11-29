@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:42:54.111563Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 20.0 cm. Schubladentiefe (innen): 33 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/lillberget-kommode-mit-3-schubladen-weiss__AA-2629174-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:59.058253+00:00",
+      "locator": "ikea_80630477-1 / PDF pages 8, 10, 21, 26, 38, 40 / AI source interpretation, human review pending",
+      "excerpt": "Three sets of separate cabinet/drawer roller rails and a linked drawer-control assembly are supplied (p8). Cabinet rails attach in p10, the internal controller in p21, and drawer rails in p38. Page40 depicts the controller release. Page26 describes supplied screws/plugs and substrate-specific use. The supplied plain drawer fronts form the grip configuration; no separately purchased handles are specified. The source-page statement that opening a second drawer closes the first does not eliminate mandatory wall restraint or establish numeric operating clearance."
     }
   ],
   "fulfilment": {

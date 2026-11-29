@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -81,6 +81,18 @@
       "observed_at": "2026-11-28T17:42:42.277102+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Leichtgängige Schubladen mit Ausziehsperre.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "observed_at": "2026-11-28T17:42:42.277102Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 21.2 cm. Schubladentiefe (innen): 36 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kommode-mit-3-schubladen-grau-frostglas__AA-2019978-10-2.pdf",
+      "observed_at": "2026-11-29T06:51:55.735402+00:00",
+      "locator": "ikea_30602801-1 / PDF pages 8, 10, 21, 23, 27, 28 / AI source interpretation, human review pending",
+      "excerpt": "The three drawer handles and separate cabinet/drawer roller rails are supplied (p8); cabinet rails attach in p10 and drawer rails in p27. Page28 fits the included handle on the glass-front drawer and shows tip-in drawer insertion. Rear slotted brackets are fitted/tightened in p23. Page21 describes supplied wall screws/plugs and cautions against concealed services. This complete three-drawer chest includes its handles and glass front; retain the exact product-page glass-edge impact warning. The bracket slots and normal stroke are not dimensioned in these manual pages."
     }
   ],
   "fulfilment": {

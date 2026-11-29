@@ -24,14 +24,14 @@
       "unit": "cm"
     },
     "height": {
-      "value": "100",
+      "value": "100.7",
       "unit": "cm"
     },
     "kind": "assembled",
     "evidence": {
       "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
       "observed_at": "2026-11-28T17:42:52.635439Z",
-      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "locator": "Product JSON-LD plus assembled Maße; selected source height with supplied feet (Höhe mit Füßen 100.7 cm); source axes retained; maximum foot adjustment not established",
       "excerpt": "{\"json_ld\":{\"width\":\"40 cm\",\"depth\":\"42 cm\",\"height\":\"100 cm\"},\"assembled_measurements\":{\"Breite\":\"40 cm\",\"Tiefe\":\"42 cm\",\"Höhe\":\"100 cm\",\"Höhe mit Füßen\":\"100.7 cm\",\"Schubladenauszug\":\"20.5 cm\",\"Schubladentiefe (innen)\":\"33 cm\",\"Fassungsvermögen\":\"67 l\"}}"
     }
   },
@@ -81,6 +81,18 @@
       "observed_at": "2026-11-28T17:42:52.635439+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die Kommode hat 3 tiefe und 1 flache Schublade, sodass du flexibel planen und deine Sachen bestens organisieren kannst.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 20.5 cm. Schubladentiefe (innen): 33 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/lastare-kommode-mit-4-schubladen-weiss__AA-2590407-8-2.pdf",
+      "observed_at": "2026-11-29T06:51:52.556952+00:00",
+      "locator": "ikea_20599352-1 / PDF pages 11, 12, 23, 28, 41, 44 / AI source interpretation, human review pending",
+      "excerpt": "Four pairs of separate cabinet/drawer roller rails attach in pp11-12 and p41. The drawer-control mechanism mounts internally in p23; p44 shows its release and exterior hole caps. Page28 requires levelling with four adjustable feet. Use the exact page measurement Hoehe mit Fuessen 100.7 cm instead of the 100 cm body height; the manual does not dimension the maximum foot adjustment. The exact product page says knobs/handles are sold separately, so this remains an incomplete intended configuration. Added handle geometry/price and full installed height still require review."
     }
   ],
   "fulfilment": {

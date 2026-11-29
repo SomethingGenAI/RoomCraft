@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -75,6 +75,18 @@
       "observed_at": "2026-11-28T17:42:49.034231Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt enthält eine Lösung, die eine Wandverankerung des Produkts erforderlich macht, um mehr als eine Schublade gleichzeitig öffnen zu können.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 21.9 cm. Schubladentiefe (innen): 33 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kilberget-kommode-mit-3-schubladen-weiss__AA-2622577-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:56.100875+00:00",
+      "locator": "ikea_70609914-1 / PDF pages 8, 12, 30, 31, 36, 38 / AI source interpretation, human review pending",
+      "excerpt": "Three sets of separate cabinet/drawer roller rails with control features are supplied (p8). Fixed legs receive four floor caps in p12. Page36 attaches matching drawer rails and included knobs. Pages30-31 show different wall-fixing arrangements with/without a baseboard spacer; neither drawing supplies numeric gap limits. Page38 depicts the anchoring-linked drawer-control release. The complete chest includes legs/caps, fronts, knobs and rails. The interlock still does not remove mandatory anchoring, and the unanchored one-drawer restriction is not a substitute for a travel measurement."
     }
   ],
   "fulfilment": {

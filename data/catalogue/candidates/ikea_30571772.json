@@ -60,7 +60,7 @@
   "clearance": null,
   "access_sides": [],
   "access_evidence": null,
-  "complete_for_use": null,
+  "complete_for_use": true,
   "required_component_ids": [],
   "installation": "wall_anchored",
   "use_evidence": [
@@ -81,6 +81,18 @@
       "observed_at": "2026-11-28T17:42:58.810181+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die STOREMOLLA Kommode ist für intensive Nutzung entwickelt und besonders langlebig. Die Schubladen sind aus robustem, massivem Kiefernholz gefertigt und laufen sanft schließend auf verdeckten Führungen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die Kommode besitzt die Funktion „Verankern und entriegeln“ – eine Stabilisierungslösung, die in Kombination mit der Wandbefestigung das Kipprisiko reduziert. Ist das Möbelstück an der Wand befestigt, kannst du alle Schubladen auf einmal öffnen.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 26 cm. Schubladentiefe (innen): 40 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__AA-2484089-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:54.339175+00:00",
+      "locator": "ikea_30571772-1 / PDF pages 9, 24, 25, 30, 41, 44 / AI source interpretation, human review pending",
+      "excerpt": "Eight pairs of extending under-drawer guides and wall hardware are supplied (p9); drawer boxes are retained on the guides with click-in attachments (p41). Page24 shows five adjustable foot caps and requires two-person lifting rather than dragging. Pages25,30 depict wall-fixing-linked drawer unlocking and a baseboard spacer arrangement; no spacer thickness or permitted wall-gap interval is dimensioned. Page44 shows front adjustment and the control-release procedure. Included knobs, drawer boxes, guides and legs form the chest; its solid-wood front adjustment and mandatory anchoring remain applicable."
     }
   ],
   "fulfilment": {

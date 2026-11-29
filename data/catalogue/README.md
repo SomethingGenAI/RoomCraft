@@ -84,6 +84,12 @@ It adds front retrieval and construction evidence while keeping door/wheeled-uni
 and numeric installation requirements unknown. VISTHUS has both guided and floor-wheeled
 drawers; its assembly STOP diagram is not a drawer travel stop. Source disagreements about
 included wall fixings remain explicit. No numerical clearance or approval was supplied.
+The [drawer source follow-up](drawer-source-followup-2026-11-29.md) documents twelve
+storage candidates using 81 explicitly listed detail pages from fourteen manuals. Ten
+products publish drawer-extension values; KULLEN supports a conditional retained-drawer
+bound, while NORDLI travel stays unknown. Eleven supplied furniture assemblies are complete;
+LASTARE still needs handles and now retains its sourced 100.7cm height with feet. These
+facts do not establish full operating/installation clearances; all twelve remain ineligible.
 The [bed metadata integration](bed-use-integration-2026-11-29.md) records the other eleven
 bed configurations as incomplete and BRIMNES as requiring wall anchoring. Included quantities
 and use warnings retain their original source scope; no missing moving geometry is inferred.
