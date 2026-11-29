@@ -53,6 +53,21 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Saved ratings for registered final alternatives
+
+**29 Nov 2026, implemented under Nam's independent-A goal; methodology review pending.**
+The final alternative-rating adapter consumes the captured internal-check run and separately
+provided ratings after the explicit final-evaluation gate. Frozen purpose, target registration,
+configuration and source-engine inputs/results bind the saved offers. A coherently rewritten
+output manifest cannot override contradictory archived frozen settings. The development reader
+remains strict; only the pure offer/rater binding and score arithmetic are shared.
+
+Failures, unknown target registrations and missing registered raters retain their denominators.
+Coverage flags do not establish twenty distinct eligible products, real participation or KPI
+completion. No solver replay, provider call or dataset read occurs in the scorer. Tests use
+authored temporary seals and invented ratings; actual observations and independent frozen
+evaluation remain outstanding. See the [rating contract](../evaluation/final-alternative-ratings.md).
+
 ### Reproducible captured evaluation reports
 
 **29 Nov 2026, implemented under Nam's independent-A goal; human methodology review pending.**

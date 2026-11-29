@@ -624,6 +624,39 @@ def score_ratings(
         raise ValueError("ratings refer to a different run")
     if run["purpose"] == "authored_smoke" and batch.purpose != "authored_smoke":
         raise ValueError("synthetic study cannot be presented as provided human ratings")
+    return {
+        "version": "alternative-style-scores-1",
+        "run_sha256": expected_sha256,
+        "rating_file_sha256": sha256(rating_raw),
+        "scorer_sha256": sha256(Path(__file__).read_bytes()),
+        "purpose": batch.purpose,
+        "eligible_source_targets": summary["eligible_source_targets"],
+        **_score_rating_rows(rows, batch),
+        "kpi_completion_certified": False,
+        "human_review": "pending",
+        "limitations": LIMITATIONS
+        + ["Rater IDs, observations and purpose are assertions, not verified human fieldwork."],
+    }
+
+
+def _score_rating_rows(rows: list[dict], batch: RatingBatch) -> dict[str, object]:
+    """Shared exact offer/rater binding and arithmetic; no file access or scope relabelling."""
+    batch = RatingBatch.model_validate(batch.model_dump())
+    if len({row["target_id"] for row in rows}) != len(rows):
+        raise ValueError("duplicate target identity")
+    for row in rows:
+        offers = row["offers"]
+        if not isinstance(offers, list) or len(offers) > 3:
+            raise ValueError("invalid offer inventory")
+        ranks = [offer["rank"] for offer in offers]
+        if any(type(rank) is not int for rank in ranks) or ranks != list(range(1, len(offers) + 1)):
+            raise ValueError("duplicate or nonsequential offer rank")
+        if len({offer["product_id"] for offer in offers}) != len(offers):
+            raise ValueError("duplicate offered product identity")
+        if len({offer["offer_sha256"] for offer in offers}) != len(offers):
+            raise ValueError("duplicate offer digest")
+        if any(type(offer["valid_cheaper_offer"]) is not bool for offer in offers):
+            raise ValueError("offer verification must be explicit")
     offers = {
         (row["target_id"], offer["rank"]): offer
         for row in rows
@@ -653,13 +686,7 @@ def score_ratings(
         for row in full_targets
     ]
     return {
-        "version": "alternative-style-scores-1",
-        "run_sha256": expected_sha256,
-        "rating_file_sha256": sha256(rating_raw),
-        "scorer_sha256": sha256(Path(__file__).read_bytes()),
-        "purpose": batch.purpose,
         "registered_targets": len(rows),
-        "eligible_source_targets": summary["eligible_source_targets"],
         "verified_offers": len(offers),
         "registered_raters": len(batch.rater_ids),
         "rating_slots": len(offers) * len(batch.rater_ids),
@@ -687,10 +714,6 @@ def score_ratings(
             }
             for key, values in by_offer.items()
         ],
-        "kpi_completion_certified": False,
-        "human_review": "pending",
-        "limitations": LIMITATIONS
-        + ["Rater IDs, observations and purpose are assertions, not verified human fieldwork."],
     }
 
 

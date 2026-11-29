@@ -37,6 +37,10 @@ copies after its explicit authorization/digest gate. It does not rerun geometry 
 The [cheaper-alternatives evaluator](alternatives.md) runs the actual service and independently
 checks every offered replacement, retaining failed targets and missing human ratings. Only
 authored synthetic cases have run; the real 20-product study is pending. The
+[gated final alternative-rating scorer](final-alternative-ratings.md) binds saved ratings
+to exact offers, frozen purposes and registered targets without rerunning the service.
+Missing raters, failed targets and unknown registrations remain explicit; invented tests
+cannot be relabelled as provided observations by changing only the captured output. The
 [physical measurement scorer](physical.md) compares registered observations with explicit
 uncertainty/tolerance and preserves missing checks. No real measurements have been supplied.
 The [numeric explanation renderer and auditor](explanations.md) now bind code-owned fact
@@ -55,12 +59,13 @@ smoke uses authored source/model evidence; live B/baseline comparisons remain pe
 The [gated final comparison adapter](final-comparison.md) now reuses these grading and
 presentation paths with honest held-out labels and exact captured frozen inputs. Baseline
 generation settings must be fully sealed; missing/invalid source evidence retains every
-registered budget row. Only authored temporary freezes have exercised it. The expanded
-Python suite has 1,923 cases: the final full run passed 1,922, including 19 actual local
-PostgreSQL tests, and exposed one flaky exception-sanitization test that matched digits
-inside a random hash. Its assertion now checks the actual exception text; all 64 affected
-adapter tests then passed. Web build/lint/two tests and repository lint/format/settings/
-whitespace checks passed. No runtime code changed to address that test failure.
+registered budget row. Only authored temporary freezes have exercised it. The latest full
+integration run on 29 November passed **2,128 Python tests**, including 19 actual local
+PostgreSQL tests, in 61.07 seconds. The temporary database was stopped afterward. Web
+build/lint/two tests and repository Ruff/format (175 files), settings and whitespace checks
+also passed. These checks cover authored fixtures and development behavior; they do not
+establish real catalogue eligibility, final KPIs or successful live generation. Historical
+test results, including the previously corrected flaky assertion, remain in the AI usage log.
 
 Current directional-clearance regression:
 `artifacts/evaluation/dev-20261128T211503614697Z`: 58/60 released, 58/58 independent passes,
