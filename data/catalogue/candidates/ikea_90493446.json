@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+    "observed_at": "2026-11-29T06:51:30.644483+00:00",
+    "locator": "AA-2314782-1-2; PDF pages 12, 31-36, 60-67; AI visual source interpretation",
+    "excerpt": "Visual interpretation: hinged leaves and all six drawer fronts share one retrieval face, recorded as canonical front. The manual shows mirrored internal arrangements; both use the same front face. Source width runs across that face and depth front to back. Floor-wheeled drawers do not inherit a fixed-rail travel bound."
+  },
   "complete_for_use": false,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -81,6 +88,24 @@
       "observed_at": "2026-11-28T17:42:35.331488+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-overview-summary__description\", \"text\": \"Die unteren Schubladen sind durch Rollen leicht beweglich.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Leichtgängige Schubladen mit Ausziehsperre.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:30.644483+00:00",
+      "locator": "AA-2314782-1-2; PDF pages 2, 7-12, 24-36, 47-59, 60-68; AI visual source interpretation",
+      "excerpt": "Visual interpretation of AA-2314782-1: three hinged leaves (one tall and two shorter), four drawers on fixed roller runners, and two separate bottom drawers with four floor wheels each. Hardware includes nine handles, rod and shelves. Pages 62-63 show floor-wheel installation and small rear-side fittings; pages 66-67 show rail assembly/tilted insertion separately from rolling the bottom drawers straight in. No numeric stop/travel bound or positive retention mechanism for the floor-wheeled drawers is established. The STOP pictogram on page 65 concerns seating the drawer-back panel during assembly, not drawer pull-out travel."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:30.644483+00:00",
+      "locator": "AA-2314782-1-2; PDF pages 2, 24-28, 47-51; AI visual source interpretation",
+      "excerpt": "Visual interpretation of AA-2314782-1: rear wall attachment, optional rear spacers and through-cabinet fasteners are shown. The hardware list depicts wall screws/plugs, whereas the exact product page calls wall screws/plugs separately available. Retain incomplete status and the source conflict. Neither the spacer diagrams nor the drill-size labels establish a numeric rear gap interval or overhead allowance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:31.715404+00:00",
+      "locator": "AA-2731432-1-2; PDF pages 2, 6-11, 23-35, 46-58, 59-67; AI visual source interpretation",
+      "excerpt": "Visual interpretation of AA-2731432-1: the same reviewed arrangement classes appear: three hinged leaves, four fixed-roller drawers and two floor-wheeled bottom drawers, with mirrored construction options. Floor wheels and rear-side fittings are on pages 61-62; fixed drawer rails and tilted insertion on pages 65-66. The STOP pictogram on page 64 is a drawer-back assembly instruction, not an operating travel stop. Pages 23-27/46-50 show rear spacer/fastener installation without a numeric gap interval. This separately linked version does not resolve sold-pack applicability, wall-fastener inclusion, drawer travel or overhead quantities."
     }
   ],
   "fulfilment": {

@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+    "observed_at": "2026-11-29T06:51:29.638644+00:00",
+    "locator": "AA-2114674-4-2; PDF pages 29-34; AI visual source interpretation",
+    "excerpt": "Visual interpretation: rod and shelf retrieval is through the two hinged-door/long-handle face, recorded as canonical front. Source width runs across that face and depth front to back. Handle projection and door sweep remain unresolved."
+  },
   "complete_for_use": false,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:42:37.327335Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.638644+00:00",
+      "locator": "AA-2114674-4-2; PDF pages 8-9, 29-34; AI visual source interpretation",
+      "excerpt": "Visual interpretation: two hinged doors with six hinges, two supplied long handles, rod and shelf. Handles are installed on page 32. No drawer or sliding-door mechanism appears in the reviewed construction."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.638644+00:00",
+      "locator": "AA-2114674-4-2; PDF pages 2, 8, 23-28; AI visual source interpretation",
+      "excerpt": "Source conflict retained: the exact product page says wall screws/plugs are separately available; manual page 2 says supplied screws/plugs can be used with most solid/hollow walls, and page 8 depicts them in the hardware list. Pages 23-28 show upright lifting, rear top brackets and above-cabinet tool access. Completeness remains false pending sold-pack/manual applicability and appropriate wall-fixing review; no numeric gap/overhead allowance is established."
     }
   ],
   "fulfilment": {

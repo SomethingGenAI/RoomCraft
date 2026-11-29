@@ -78,6 +78,12 @@ definite findings to another 42 records: explicit wall restraint for 24 wardrobe
 items, five confirmed incomplete configurations, nine supported fronts and additional
 movement evidence. Page-only reviews remain page-only; every unresolved mechanism,
 mounting dimension and completeness conclusion stays unknown. All 42 remain ineligible.
+The later [wardrobe source completion](wardrobe-source-completion-2026-11-29T0651Z.md)
+reviews all pages of the exact manuals for nine wardrobe candidates (388 unique pages).
+It adds front retrieval and construction evidence while keeping door/wheeled-unit travel
+and numeric installation requirements unknown. VISTHUS has both guided and floor-wheeled
+drawers; its assembly STOP diagram is not a drawer travel stop. Source disagreements about
+included wall fixings remain explicit. No numerical clearance or approval was supplied.
 The [bed metadata integration](bed-use-integration-2026-11-29.md) records the other eleven
 bed configurations as incomplete and BRIMNES as requiring wall anchoring. Included quantities
 and use warnings retain their original source scope; no missing moving geometry is inferred.

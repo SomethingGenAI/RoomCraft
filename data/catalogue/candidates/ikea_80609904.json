@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+    "observed_at": "2026-11-29T06:51:30.576921+00:00",
+    "locator": "AA-2667074-1-2; PDF pages 40-47; AI visual source interpretation",
+    "excerpt": "Visual interpretation: retrieval uses the three hinged-door and two external lower-drawer face, recorded as canonical front. Source width is across this face and depth front to back. Both mechanisms contribute to the unresolved operating envelope."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -81,6 +88,18 @@
       "observed_at": "2026-11-28T17:42:38.886174+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Dieser Einzelschrank mit drei Türen und einem Ganzkörperspiegel hat ein traditionelles Design mit dekorativen Details und praktischer Funktionalität.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Der Schrank hat unten 2 Schubladen, in denen Unterwäsche und Accessoires Platz finden.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:30.576921+00:00",
+      "locator": "AA-2667074-1-2; PDF pages 8-13, 40-47; AI visual source interpretation",
+      "excerpt": "Visual interpretation: three hinged leaves, two external lower drawers on fixed roller runners, rod, shelves and supplied knobs. Drawer rail screws appear on page 46 and tilted insertion on page 47. The two additional knobs/hooks on page 41 are inside the upper cabinet, not exterior side hooks."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:30.576921+00:00",
+      "locator": "AA-2667074-1-2; PDF pages 2, 28-39; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: required rear wall attachment; optional rear spacers accommodate wall/skirting conditions. The spacer is adjusted against the wall on page 30 without a numeric gap interval; page 32 describes supplied screws/plugs and wall-dependent suitability. No numeric overhead allowance is supplied."
     }
   ],
   "fulfilment": {

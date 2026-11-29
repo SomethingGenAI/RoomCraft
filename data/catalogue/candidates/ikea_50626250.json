@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+    "observed_at": "2026-11-29T06:51:28.284560+00:00",
+    "locator": "AA-2615997-6-2; PDF pages 35-52; AI visual source interpretation",
+    "excerpt": "Visual interpretation: sliding-door retrieval and both lower external drawers are on one face, recorded as canonical front. Source width runs across the two door tracks; depth is front to back. Zero front clearance is not supported for the combined configuration."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -81,6 +88,18 @@
       "observed_at": "2026-11-28T17:42:21.427740+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-overview-summary__description\", \"text\": \"Die ANKARUDDEN Aufbewahrungsserie vereint stilvolles skandinavisches Design mit praktischer Aufbewahrung. Dieser Kleiderschrank hat Schiebetüren, separate Fächer mit versetzbaren Böden und zwei von außen zugängliche Schubladen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Zwei Schiebetüren mit Türstopper sparen Platz und sehen modern aus.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+      "observed_at": "2026-11-29T06:51:28.284560+00:00",
+      "locator": "AA-2615997-6-2; PDF pages 8-10, 13, 17, 35-52; AI visual source interpretation",
+      "excerpt": "Visual interpretation: two sliding leaves on parallel full-width tracks, track stops and retaining tabs; handles installed on page 45; rods and adjustable shelves on pages 37-39. Two separate externally accessed lower drawers run on fixed roller runners; drawer rails on page 49 and tilted insertion on page 52. Sliding doors do not remove the projecting drawer mechanism."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+      "observed_at": "2026-11-29T06:51:28.284560+00:00",
+      "locator": "AA-2615997-6-2; PDF pages 2, 25-34; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: wall restraint is required. Rear top brackets and above-cabinet screwdriver access appear on page 26; page 28 describes supplied screws/plugs and wall-dependent suitability. No numeric bracket/overhead envelope or rear gap interval is stated."
     }
   ],
   "fulfilment": {

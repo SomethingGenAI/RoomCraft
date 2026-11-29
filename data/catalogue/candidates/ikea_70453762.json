@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+    "observed_at": "2026-11-29T06:51:28.650018+00:00",
+    "locator": "AA-2213860-4-2; PDF pages 31-35; AI visual source interpretation",
+    "excerpt": "Visual interpretation: clothing and shelf retrieval is through the three hinged-door/knob face, recorded as canonical front. Source width runs across that face; depth runs front to back. Similarity to another wardrobe is not used to infer leaf dimensions."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:42:33.797961Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:28.650018+00:00",
+      "locator": "AA-2213860-4-2; PDF pages 7-8, 31-35; AI visual source interpretation",
+      "excerpt": "Visual interpretation: three separately hinged doors, nine hinges, three supplied knobs, clothing rod and shelf compartments. Knobs are installed on page 33. No drawer or sliding-door mechanism appears in the reviewed construction."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:28.650018+00:00",
+      "locator": "AA-2213860-4-2; PDF pages 2, 24-30; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: wall restraint is required. Page 24 lifts the assembled carcass upright; pages 25-30 show rear top attachment and above-cabinet tool access. Page 27 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is given."
     }
   ],
   "fulfilment": {

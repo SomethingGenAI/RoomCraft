@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+    "observed_at": "2026-11-29T06:51:29.525302+00:00",
+    "locator": "AA-2556564-5-2; PDF pages 31-44; AI visual source interpretation",
+    "excerpt": "Visual interpretation: the sliding-door opening and four drawer fronts share one retrieval face, recorded as canonical front. Source width runs across that face and depth front to back. The sliding leaf does not justify zero clearance for the drawers."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -81,6 +88,18 @@
       "observed_at": "2026-11-28T17:42:32.130382+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Mit 4 Schubladen, 1 Kleiderstange, 1 Regal und 1 praktischen, platzsparenden Schiebetür, die im geöffneten Zustand den Weg nicht versperren. Ideal für ein kleines Schlafzimmer oder einen engen Flur.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.525302+00:00",
+      "locator": "AA-2556564-5-2; PDF pages 7, 9-10, 29-44; AI visual source interpretation",
+      "excerpt": "Visual interpretation: four drawers on fixed roller runners assembled on pages 35-38; one sliding door with retainers and an included knob on pages 39-44. Stops on pages 29-30 belong to the sliding-door track, not a quantified drawer travel limit. Rod and shelf configuration appears on pages 31-34. No exterior side hook is shown."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.525302+00:00",
+      "locator": "AA-2556564-5-2; PDF pages 2, 23-28; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: wall restraint is required; upright carcass, rear spacers and through-cabinet wall fastening are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap interval or overhead allowance is given."
     }
   ],
   "fulfilment": {

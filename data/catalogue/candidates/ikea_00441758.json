@@ -58,8 +58,15 @@
     }
   },
   "clearance": null,
-  "access_sides": [],
-  "access_evidence": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+    "observed_at": "2026-11-29T06:51:27.207715+00:00",
+    "locator": "AA-2165937-4-2; PDF pages 30-35; AI visual source interpretation",
+    "excerpt": "Visual interpretation: clothing and shelf retrieval is through the three hinged-door/knob face, recorded as canonical front. Source width runs across that face; depth runs front to back. This classifies retrieval only and supplies no door-sweep or human-use distance."
+  },
   "complete_for_use": null,
   "required_component_ids": [],
   "installation": "wall_anchored",
@@ -75,6 +82,18 @@
       "observed_at": "2026-11-28T17:42:28.809627Z",
       "locator": "#SEC_product-details-safety-and-compliance",
       "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:27.207715+00:00",
+      "locator": "AA-2165937-4-2; PDF pages 7-10, 30-35; AI visual source interpretation",
+      "excerpt": "Visual interpretation: three separately hinged doors and three supplied knobs; clothing rod and shelf compartments are assembled inside the carcass. No drawer or sliding-door mechanism appears in this manual."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:27.207715+00:00",
+      "locator": "AA-2165937-4-2; PDF pages 2, 24-29; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: required rear wall attachment; carcass assembled horizontally and lifted upright; rear top brackets and above-cabinet screwdriver access are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is stated in these inspected details."
     }
   ],
   "fulfilment": {
