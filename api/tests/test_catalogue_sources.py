@@ -159,9 +159,72 @@ def test_bed_frame_uses_both_sourced_end_heights_but_is_not_complete(
     assert result.dimensions.height.value == "65" and result.complete_for_use is None
 
 
+@pytest.mark.parametrize("body_height", [None, "100 cm"])
+def test_installed_height_with_feet_keeps_exact_source_without_claiming_adjustment_bound(
+    product: dict[str, object], body_height: str | None
+) -> None:
+    product["height"] = body_height
+    measures = {"Höhe mit Füßen": "1007 mm", "Sitzhöhe": "120 cm"}
+    if body_height is not None:
+        measures["Höhe"] = body_height
+    result = extract_ikea_candidate(
+        _html(product) + _measurements(measures),
+        url=URL,
+        variant_id="12345678",
+        observed_at=WHEN,
+    )
+    assert result.dimensions.height.value == "1007"
+    assert result.dimensions.height.unit == "mm"
+    assert json.loads(result.dimensions.evidence.excerpt)["assembled_measurements"] == measures
+    assert "adjustment range requires review" in result.dimensions.evidence.locator
+    assert result.approval is result.complete_for_use is None
+
+
+def test_installed_height_does_not_override_larger_sourced_maximum(
+    product: dict[str, object],
+) -> None:
+    product["height"] = "100 cm"
+    page = _html(product) + _measurements({"Höhe mit Füßen": "100.7 cm", "Max. Höhe": "105 cm"})
+    result = extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
+    assert result.dimensions.height.value == "105"
+
+
+@pytest.mark.parametrize("label", ["Höhe mit Füßen", "Höhe max."])
+@pytest.mark.parametrize("value", ["", "unknown", "0 cm", "-1 cm", "100 inches"])
+def test_invalid_installed_or_maximum_height_cannot_fall_back_to_body_height(
+    product: dict[str, object], label: str, value: str
+) -> None:
+    product["height"] = "100 cm"
+    with pytest.raises(ValueError):
+        extract_ikea_candidate(
+            _html(product) + _measurements({label: value}),
+            url=URL,
+            variant_id="12345678",
+            observed_at=WHEN,
+        )
+
+
+@pytest.mark.parametrize("label", ["Höhe mit Füßen", "Höhe max."])
+def test_named_overall_height_without_value_span_cannot_fall_back(
+    product: dict[str, object], label: str
+) -> None:
+    page = _html(product) + (
+        '<ul class="pipf-measurements-tab__measurement-list"><li>'
+        f'<span class="pipf-measurements-tab__measurement-name">{label}</span>'
+        "</li></ul>"
+    )
+    with pytest.raises(ValueError, match="overall height"):
+        extract_ikea_candidate(page, url=URL, variant_id="12345678", observed_at=WHEN)
+
+
 @pytest.mark.parametrize(
     "values,packaging",
-    [({"Höhe": "202 cm"}, True), ({"Sitzhöhe": "57 cm"}, False), ({"Höhe mind.": "129 cm"}, False)],
+    [
+        ({"Höhe": "202 cm"}, True),
+        ({"Höhe mit Füßen": "100.7 cm"}, True),
+        ({"Sitzhöhe": "57 cm"}, False),
+        ({"Höhe mind.": "129 cm"}, False),
+    ],
 )
 def test_packaging_seat_and_minimum_height_cannot_fill_missing_overall_height(
     product: dict[str, object], values: dict[str, str], packaging: bool

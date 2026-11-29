@@ -85,6 +85,29 @@ def test_refresh_preserves_history_but_invalidates_approval_and_vectors(
     assert not assessment.assessments[0].eligible and assessment.assessments[0].snapshot is None
 
 
+@pytest.mark.parametrize("installed_height", ["100.7 cm", "unknown", ""])
+def test_refresh_uses_installed_height_or_rejects_without_changing_history(
+    ikea_catalogue: CatalogueFile, source: dict[str, object], installed_height: str
+) -> None:
+    source["height"] = "100 cm"
+    original = ikea_catalogue.products[0]
+    before = original.model_dump_json()
+    page = _html(source) + (
+        '<ul class="pipf-measurements-tab__measurement-list"><li>'
+        '<span class="pipf-measurements-tab__measurement-name">Höhe mit Füßen</span>'
+        f'<span class="pipf-measurements-tab__measurement-value">{installed_height}</span>'
+        "</li></ul>"
+    )
+    if installed_height != "100.7 cm":
+        with pytest.raises(ValueError, match="overall height"):
+            refresh_ikea_product(original, page, observed_at=REFRESHED_AT)
+    else:
+        refreshed = refresh_ikea_product(original, page, observed_at=REFRESHED_AT)
+        assert refreshed.dimensions.height.value == "100.7"
+        assert refreshed.approval is refreshed.installation is refreshed.complete_for_use is None
+    assert original.model_dump_json() == before
+
+
 @pytest.mark.parametrize("missing", ["offers", "width", "image"])
 def test_missing_source_fields_do_not_inherit_previous_facts(
     ikea_catalogue: CatalogueFile, source: dict[str, object], missing: str

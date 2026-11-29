@@ -144,6 +144,11 @@ rows, excluding navigation and reviews. Notes do not replace reading assembly in
 reviewing exact variants. Missing, duplicate, malformed or oversized IKEA sections cannot become
 an automatic approval. The source enrichment leaves prices, dimensions and image hashes untouched;
 it does not advance their observation dates or invalidate matching image vectors.
+IKEA height extraction includes the explicit assembled `Höhe mit Füßen` observation and
+retains the largest supplied overall height. Empty, missing or invalid values in named
+overall-height rows reject parsing instead of falling back to a smaller body height.
+The listed installed height does not establish an adjustable product's maximum height;
+that range still needs review. Packaging, seat and minimum heights remain excluded.
 
 The [complete-bed research](neiden-assembly-research-2026-11-28.md) now identifies an exact
 NEIDEN/LURÖY/ÅGOTNES recipe: €135 before delivery and a conservative 94 × 205 × 79 cm envelope.
