@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
   "title": "VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white",
+    "colour_grey"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/visthus-kleiderschrank-grau-weiss__0592302_pe674454_s5.jpg",
   "image_sha256": "sha256:cd1f4cd2e09f1cdd737f2f631db4bbd03bf7951f6e9a1f8aeb1cfbee16d1665b",
   "identity_evidence": {
@@ -106,6 +109,12 @@
       "observed_at": "2026-11-29T06:51:31.715404+00:00",
       "locator": "AA-2731432-1-2; PDF pages 2, 6-11, 23-35, 46-58, 59-67; AI visual source interpretation",
       "excerpt": "Visual interpretation of AA-2731432-1: the same reviewed arrangement classes appear: three hinged leaves, four fixed-roller drawers and two floor-wheeled bottom drawers, with mirrored construction options. Floor wheels and rear-side fittings are on pages 61-62; fixed drawer rails and tilted insertion on pages 65-66. The STOP pictogram on page 64 is a drawer-back assembly instruction, not an operating travel stop. Pages 23-27/46-50 show rear spacer/fastener installation without a numeric gap interval. This separately linked version does not resolve sold-pack applicability, wall-fastener inclusion, drawer travel or overhead quantities."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90493446 / style-review-2026-11-28.json records[94] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493446, field name\",\"value\":\"VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493446, field color\",\"value\":\"grau, weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493446, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

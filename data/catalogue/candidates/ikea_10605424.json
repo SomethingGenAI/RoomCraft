@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-weiss-10605424/",
   "title": "SANDSBERG Stuhl - weiß",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/sandsberg-stuhl-weiss__1390727_pe965548_s5.jpg",
   "image_sha256": "sha256:63a3d60b55add26733c56546ce529cc59c346d1a276700f650996504a882500c",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T20:53:50.229216Z",
       "locator": "Official assembly manual AA-2549283-1; pages 1–12; AI visual source transcription, not a retailer quotation",
       "excerpt": "{\"construction_diagram_observation\":\"Pages 1–10 show a four-leg frame joined with bolts/nuts, a screwed backrest and a seat snapped onto the frame after locating the front clips. Page 10 shows retightening loose joints. No folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"Page 2 depicts separate cross-head screwdriver, hammer and adjustable wrench.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-weiss-10605424/",
+      "observed_at": "2026-11-28T20:53:29.762263+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10605424 / style-review-2026-11-28.json records[14] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10605424, field name\",\"value\":\"SANDSBERG Stuhl - weiß\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10605424, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10605424, field material\",\"value\":\"Metall, Kunststoff\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

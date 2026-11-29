@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-80508641/",
   "title": "BILLY Bücherregal - braun Nussbaumnachbildung 40x28x202 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_brown",
+    "appearance_walnut_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-braun-nussbaumnachbildung__1590293_pe1038932_s5.jpg",
   "image_sha256": "sha256:162c006fd5463d2d88af881a52dc01cf7bead2541b0f3ec1f8cdeeddd773824c",
   "identity_evidence": {
@@ -111,6 +114,12 @@
       "observed_at": "2026-11-28T17:42:16.447577Z",
       "locator": "#SEC_product-details-good-to-know",
       "excerpt": "Erfordert eine Deckenhöhe von mind. 205 cm."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-80508641/",
+      "observed_at": "2026-11-28T17:42:16.447577+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80508641 / style-review-2026-11-28.json records[80] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80508641, field name\",\"value\":\"BILLY Bücherregal - braun Nussbaumnachbildung 40x28x202 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80508641, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80508641, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_walnut_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"nussbaumnachbildung\",\"normalization\":\"Literal walnut-imitation wording.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

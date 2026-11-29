@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
   "title": "MARKUS Drehstuhl - Vissle dunkelgrau Mittelgroß",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_dark_grey"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/markus-drehstuhl-vissle-dunkelgrau__0724714_pe734597_s5.jpg",
   "image_sha256": "sha256:ad40df0b6bc60084ca41eb07a8e50796c2d9f6e29b3682fa01ebcde6f450d144",
   "identity_evidence": {
@@ -88,6 +90,12 @@
       "observed_at": "2026-11-28T21:59:00.324340+00:00",
       "locator": "Selected assembly review AA-251870-22; cited finding pages only",
       "excerpt": "{\"findings\": [{\"pages\": [4, 5, 6], \"finding\": \"Caster base, lift and tilt mechanism.\"}, {\"pages\": [10, 11, 12, 13, 14, 15], \"finding\": \"Back and attached arm assembly; exact medium variant differs from large MARKUS.\"}, {\"pages\": [16], \"finding\": \"Height, tilt lock/unlock and tension controls; no numeric angle bound.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "observed_at": "2026-11-28T17:41:40.691870+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70261150 / style-review-2026-11-28.json records[67] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261150, field name\",\"value\":\"MARKUS Drehstuhl - Vissle dunkelgrau Mittelgroß\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

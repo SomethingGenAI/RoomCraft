@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
   "title": "KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black_brown"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/kullen-kommode-mit-6-schubladen-schwarzbraun__0651638_pe706983_s5.jpg",
   "image_sha256": "sha256:5207f6d047c055dab83b587eb3ffd28393774fa87024e80ab50dcd2c7a572259",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-29T06:51:49.569156+00:00",
       "locator": "AA-2239075-3 pp8,10,36-37 plus exact product-page cabinet Tiefe 40 cm / derived bound, unapproved",
       "excerpt": "Correctly installed stop screw 102323 remains in fixed guide 149842 (pp36-37). The moving screw can translate no farther than that fixed slot; p10 mounts the complete guide inside the cabinet side. Therefore T <= slot length <= cabinet depth D = 40 cm, from the exact product page. No drawing length is measured. This bounds ordinary retained-drawer translation only, not full extension after dismantling/removing stops, user space, or an independently verified clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00309235 / style-review-2026-11-28.json records[1] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00309235, field name\",\"value\":\"KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00309235, field color\",\"value\":\"braun, schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00309235, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarzbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_black\",\"colour_brown\"],\"title_tags_used\":[\"colour_black_brown\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

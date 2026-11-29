@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
   "title": "HEMNES Tagesbettgestell/3 Schubladen - weiß 80x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/hemnes-tagesbettgestell-3-schubladen-weiss__1180454_pe896328_s5.jpg",
   "image_sha256": "sha256:50f19281995199c3fc7103abc88c1e7d48f51bbdb086029ba6b9266720db25fd",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-28T21:59:56.250566+00:00",
       "locator": "AA-1913852-7; findings on PDF pages 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35; reused bed-use-review-2026-11-28",
       "excerpt": "Source-review summary, not a verbatim quotation: Three drawers and connected extending sleeping platform. Page 34 warns against one-sided pulling; page 35 shows sofa/single/extended-double configurations. The two mattresses are stacked in single/sofa mode and placed side by side in double mode; the connected bases do not become two independent beds. No dimensioned outer extended footprint or drawer stroke established. Prior visual inspection covered pages [1, 2, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] of 36. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+      "observed_at": "2026-11-28T17:43:05.378586+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90349326 / style-review-2026-11-28.json records[92] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90349326, field name\",\"value\":\"HEMNES Tagesbettgestell/3 Schubladen - weiß 80x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90349326, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90349326, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

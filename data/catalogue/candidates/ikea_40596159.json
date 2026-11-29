@@ -5,7 +5,11 @@
   "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
   "title": "HEMNES Bücherregal - graugrün/hellbraun lasiert 90x197 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey_green",
+    "colour_light_brown",
+    "finish_lasiert"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-graugruen-hellbraun-lasiert__1590305_pe1038944_s5.jpg",
   "image_sha256": "sha256:09ea08a2572871a4b9746ee51279757593c0fe029cc8151f8990094fc03e7ef8",
   "identity_evidence": {
@@ -105,6 +109,12 @@
       "observed_at": "2026-11-28T21:42:33.153734+00:00",
       "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40596159 / style-review-2026-11-28.json records[46] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40596159, field name\",\"value\":\"HEMNES Bücherregal - graugrün/hellbraun lasiert 90x197 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey_green\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"graugrün\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_light_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"hellbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_lasiert\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"lasiert\",\"normalization\":\"Retain the German retailer finish term without assuming a coating recipe.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

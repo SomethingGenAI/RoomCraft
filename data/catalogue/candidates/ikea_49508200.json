@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
   "title": "TOSSBERG / MALSKÄR Drehstuhl - Grann hellbraun/schwarz",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_light_brown",
+    "colour_black"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1199989_pe904797_s5.jpg",
   "image_sha256": "sha256:a6947a442f7f63de81689ab33ac51d25f5aeb7d9dcbef54f20452ea98363c475",
   "identity_evidence": {
@@ -79,6 +82,12 @@
       "observed_at": "2026-11-28T21:59:36.165394+00:00",
       "locator": "Previously inspected exact dimension image; printed labels, no pixel estimate",
       "excerpt": "{\"printed_labels_cm\": {\"upper_shell_outer_width\": 61, \"upper_shell_interior_span\": 50, \"side_view_span\": 61, \"base_caster_span\": 68, \"seat_height_min\": 45, \"seat_height_max\": 57}, \"overall_height_cm\": null, \"interpretation\": \"No overall-height label. 68 cm base span conflicts with page width/depth 67 cm; 50 cm interior-span and 44 cm page seat-width labels may describe different cross-sections and are not equated.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+      "observed_at": "2026-11-28T17:41:47.275664+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 49508200 / style-review-2026-11-28.json records[47] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 49508200, field name\",\"value\":\"TOSSBERG / MALSKÄR Drehstuhl - Grann hellbraun/schwarz\"}],\"attribute_mapping\":[{\"tag\":\"colour_light_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"hellbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

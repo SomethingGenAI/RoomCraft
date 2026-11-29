@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
   "title": "STORKLINTA Bettgestell +2 -kästn/Mitba/Fedhzra - weiß/Luröy 140x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey__1542238_pe1018344_s5.jpg",
   "image_sha256": "sha256:8f915f7f3b04574aabd8e3de6134681d93d4f2f590111cb7a8101318608daed0",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-28T21:59:45.884188+00:00",
       "locator": "AA-2614642-3; findings on PDF pages 3, 4, 7, 8; reused bed-use-review-2026-11-28",
       "excerpt": "Source-review summary, not a verbatim quotation: Two separate wheeled boxes, four wheels each; pulled out by hand. Do not step on a box. No finite maximum travel established, so a bounded intended position and clearance remain unresolved. Prior visual inspection covered pages [1, 2, 3, 4, 5, 6, 7, 8] of 8. Entire document via contact sheet This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "observed_at": "2026-11-28T17:43:16.635680+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 39626765 / style-review-2026-11-28.json records[40] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 39626765, field name\",\"value\":\"STORKLINTA Bettgestell +2 -kästn/Mitba/Fedhzra - weiß/Luröy 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 39626765, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 39626765, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

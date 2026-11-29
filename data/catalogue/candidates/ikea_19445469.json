@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
   "title": "LOBERGET / MALSKÄR Drehstuhl - weiß",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/loberget-malskaer-drehstuhl-weiss__1078458_pe857202_s5.jpg",
   "image_sha256": "sha256:b0e52099aeeb1b47b5b936498d49e9abef21e45d9166d09235c33e16472fee7b",
   "identity_evidence": {
@@ -93,6 +95,12 @@
       "observed_at": "2026-11-28T17:41:34.568217+00:00",
       "locator": "Reviewed assembled table: Höhe versus Höhe max.",
       "excerpt": "The source labels 90 cm as Höhe, not Höhe max. The existing generic maximum-height locator is stronger than this label. Maximum overall height across adjustment is unconfirmed; source dimensions remain unchanged."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+      "observed_at": "2026-11-28T17:41:34.568217+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19445469 / style-review-2026-11-28.json records[16] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19445469, field name\",\"value\":\"LOBERGET / MALSKÄR Drehstuhl - weiß\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

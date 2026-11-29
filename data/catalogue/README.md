@@ -105,6 +105,9 @@ the five new frames' construction review and supplies a proposed access profile 
 It preserves the earlier recipe/source manifests and their exact dimensions and costs.
 The [attribute vocabulary draft](style-review-2026-11-28.md) proposes source-backed colour/finish
 attributes for all 106 variants; it assigns no subjective styles or production tags.
+The later [source-attribute integration](source-attribute-integration-2026-11-29.md) places
+these literal tokens and exact provenance into the unapproved research candidates. It retains
+source differences and withheld colours, changes no policy, and releases zero snapshots.
 All still need product/policy review, accepted tags, applicable destination availability and
 delivery terms. Source review alone does not make a product eligible. Bed-frame prices
 must not become the price of a usable bed without its required mattress/slats. Generic InStock

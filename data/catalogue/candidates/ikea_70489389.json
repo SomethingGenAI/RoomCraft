@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
   "title": "MILLBERGET Drehstuhl - Murum beige",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_beige"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/millberget-drehstuhl-murum-beige__1020141_pe831795_s5.jpg",
   "image_sha256": "sha256:1b6578caf8cfb3ff5a4c9d984dda473def8e78e50296211fd30d040ffb11b076",
   "identity_evidence": {
@@ -81,6 +83,12 @@
       "observed_at": "2026-11-28T17:41:39.118964+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Um die Neigungsspannung einzustellen und den Widerstand zu erhöhen oder zu verringern, drehe den Knopf unter dem Sitz.\"}, {\"locator\": \"Exact product details paragraph 9 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+      "observed_at": "2026-11-28T17:41:39.118964+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70489389 / style-review-2026-11-28.json records[70] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70489389, field name\",\"value\":\"MILLBERGET Drehstuhl - Murum beige\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

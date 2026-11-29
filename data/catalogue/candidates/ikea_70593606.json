@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
   "title": "RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_brown",
+    "appearance_walnut_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/radmansoe-kleiderschrank-braun-nussbaumnachbildung__1384140_pe962861_s5.jpg",
   "image_sha256": "sha256:1093afec3297c1950a4a31b14a8bebbcabab98606da5de11ba5bdf9b85699c85",
   "identity_evidence": {
@@ -100,6 +103,12 @@
       "observed_at": "2026-11-29T06:51:29.525302+00:00",
       "locator": "AA-2556564-5-2; PDF pages 2, 23-28; AI visual source interpretation",
       "excerpt": "Visual/text interpretation: wall restraint is required; upright carcass, rear spacers and through-cabinet wall fastening are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap interval or overhead allowance is given."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70593606 / style-review-2026-11-28.json records[72] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70593606, field name\",\"value\":\"RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70593606, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70593606, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_walnut_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"nussbaumnachbildung\",\"normalization\":\"Literal walnut-imitation wording.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

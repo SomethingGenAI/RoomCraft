@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
   "title": "HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey_beige"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/havsta-kommode-mit-6-schubladen-graubeige__1426886_pe980054_s5.jpg",
   "image_sha256": "sha256:c56ebffccf456c1fafac9470149f93e285dcd4e2ce6c5e2c314a1f3a8309c9e2",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-29T06:51:55.153580+00:00",
       "locator": "ikea_30599479-1 / PDF pages 8, 28, 32, 36, 37, 40 / AI source interpretation, human review pending",
       "excerpt": "Six pairs of extending under-drawer guides and six knobs are supplied (p8). The included base has adjustable feet (p28); rear wall brackets are tightened in p32. Knobs fit in p36, drawers click onto the extending guides in p37, and p40 shows drawer-front height adjustment. The additional upper HAVSTA cabinet pictured in p40 is an optional separate configuration, not part of this selected six-drawer chest. Base, fronts, knobs and guides are included; no numeric foot or rear mounting range is established."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30599479 / style-review-2026-11-28.json records[35] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30599479, field name\",\"value\":\"HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30599479, field color\",\"value\":\"beige, grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30599479, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"graubeige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\",\"colour_beige\"],\"title_tags_used\":[\"colour_grey_beige\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

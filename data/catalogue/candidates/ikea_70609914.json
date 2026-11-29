@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
   "title": "KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/kilberget-kommode-mit-3-schubladen-weiss__1590150_pe1038790_s5.jpg",
   "image_sha256": "sha256:53f7eacc9b00395bfb8815ff186d62d5c4cc09994f6e8157de2d10b098d8948c",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-29T06:51:56.100875+00:00",
       "locator": "ikea_70609914-1 / PDF pages 8, 12, 30, 31, 36, 38 / AI source interpretation, human review pending",
       "excerpt": "Three sets of separate cabinet/drawer roller rails with control features are supplied (p8). Fixed legs receive four floor caps in p12. Page36 attaches matching drawer rails and included knobs. Pages30-31 show different wall-fixing arrangements with/without a baseboard spacer; neither drawing supplies numeric gap limits. Page38 depicts the anchoring-linked drawer-control release. The complete chest includes legs/caps, fronts, knobs and rails. The interlock still does not remove mandatory anchoring, and the unanchored one-drawer restriction is not a substitute for a travel measurement."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70609914 / style-review-2026-11-28.json records[73] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70609914, field name\",\"value\":\"KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70609914, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70609914, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

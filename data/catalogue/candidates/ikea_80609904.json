@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
   "title": "GULLABERG Kleiderschrank - weiß 128x64x201 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/gullaberg-kleiderschrank-weiss__1384133_pe962851_s5.jpg",
   "image_sha256": "sha256:8b409aae9673091f2ed2e9826b18c9b462bd921471016129e35d16b19463a60c",
   "identity_evidence": {
@@ -100,6 +102,12 @@
       "observed_at": "2026-11-29T06:51:30.576921+00:00",
       "locator": "AA-2667074-1-2; PDF pages 2, 28-39; AI visual source interpretation",
       "excerpt": "Visual/text interpretation: required rear wall attachment; optional rear spacers accommodate wall/skirting conditions. The spacer is adjusted against the wall on page 30 without a numeric gap interval; page 32 describes supplied screws/plugs and wall-dependent suitability. No numeric overhead allowance is supplied."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+      "observed_at": "2026-11-28T17:42:38.886174+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80609904 / style-review-2026-11-28.json records[85] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80609904, field name\",\"value\":\"GULLABERG Kleiderschrank - weiß 128x64x201 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80609904, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80609904, field material\",\"value\":\"Holz (inkl. Verbundmaterial), Glas\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

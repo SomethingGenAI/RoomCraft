@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
   "title": "SKRUVBY Bücherregal - schwarzblau 60x140 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_blue"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/skruvby-buecherregal-schwarzblau__1590303_pe1038942_s5.jpg",
   "image_sha256": "sha256:da8f857ea77a2fc6c7c52e4430b0ee487f5bd8b4b14cb64f038221e9ad8c904e",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T21:42:40.644470+00:00",
       "locator": "Official manual AA-2313530-5-2; completed review of all 24 pages; parts pp. [7, 8], anchoring pp. [16, 17, 18, 19, 20, 21, 22, 23, 24], configuration pp. [15, 24]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two rear fixing points use supplied screws and optional spacers, reached through the upper interior. Distinct spacer/no-spacer and long/short screw paths account for skirting. Levelling precedes anchoring; this is not the top-mounted L-bracket method.\", \"fixing_selection\": \"Supplied wall fixings cover described wall classes conditionally; confirm exact substrate/suitability and any alternatives.\", \"supplied_wall_screws_and_plugs\": true, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+      "observed_at": "2026-11-28T17:42:01.758398+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20520354 / style-review-2026-11-28.json records[22] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20520354, field name\",\"value\":\"SKRUVBY Bücherregal - schwarzblau 60x140 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20520354, field color\",\"value\":\"blau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20520354, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_blue\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"blau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

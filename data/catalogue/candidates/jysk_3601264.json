@@ -5,7 +5,10 @@
   "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
   "title": "Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white",
+    "appearance_oak_named_decor_foil"
+  ],
   "image_url": "https://cdn1.jysk.com/getimage/wd3.medium/268348",
   "image_sha256": "sha256:81fb77982a26f9b9a92551a97b9c42a74db6d5ec37fbd74427eb6fded97331dc",
   "identity_evidence": {
@@ -115,6 +118,12 @@
       "observed_at": "2026-11-28T21:40:49.104839+00:00",
       "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
       "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss\", \"observed_at\": \"2026-11-28T17:40:59.899800+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn1.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.104839+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 3601264 / style-review-2026-11-28.json records[100] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3601264, field name\",\"value\":\"Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3601264, field color\",\"value\":\"Warme Eiche+Weiß\"},{\"id\":\"jsonld_description\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3601264, field description\",\"value\":\"Dekorfolie und Stahl. B48 x L95 x H76 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_oak_named_decor_foil\",\"kind\":\"sourced_named_surface\",\"source_refs\":[\"jsonld_name\",\"jsonld_color\",\"jsonld_description\"],\"matched_text\":\"Eiche / Dekorfolie\",\"normalization\":\"Retailer oak variant name plus explicit decor-foil description; no oak-wood claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": null,

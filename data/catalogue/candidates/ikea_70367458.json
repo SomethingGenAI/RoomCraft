@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
   "title": "ALEFJÄLL Drehstuhl - Glose schwarz",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/alefjaell-drehstuhl-glose-schwarz__0724715_pe734598_s5.jpg",
   "image_sha256": "sha256:6f6cb330532727f2ddf2cbf1f5f732671b762488a8c249d75ecf26ad93ac2f40",
   "identity_evidence": {
@@ -75,6 +77,12 @@
       "observed_at": "2026-11-28T17:41:22.418374+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Rückenlehne mit verstellbarer Höhe: Passt sich deinem Rücken an und verbessert deine Sitzhaltung.\"}, {\"locator\": \"Exact product details paragraph 11 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70367458 / style-review-2026-11-28.json records[68] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70367458, field name\",\"value\":\"ALEFJÄLL Drehstuhl - Glose schwarz\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

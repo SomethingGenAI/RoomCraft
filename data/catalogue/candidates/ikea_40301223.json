@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
   "title": "BRIMNES Bücherregal - schwarz 60x190 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/brimnes-buecherregal-schwarz__1590307_pe1038946_s5.jpg",
   "image_sha256": "sha256:ccadc443c8ded29fde39b0f9d4afae2b8cf0e78990e8d00329c47068857d2b59",
   "identity_evidence": {
@@ -88,6 +90,12 @@
       "observed_at": "2026-11-28T21:42:49.960983+00:00",
       "locator": "Official manual AA-1357641-10-2; completed review of all 28 pages; parts pp. [6, 7], anchoring pp. [19], configuration pp. [17, 18, 20, 21, 22, 23, 24, 25, 26]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone shelf body and shelves, with two supplied drawers.\", \"mechanism\": \"straight_forward_drawers_on_roller_runners\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.\", \"hardware_method\": \"Two top L-brackets anchor to the rear wall. Upper open shelves and two lower drawers are part of the supplied configuration; the drawer boxes travel forwards on paired roller runners.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40301223 / style-review-2026-11-28.json records[42] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40301223, field name\",\"value\":\"BRIMNES Bücherregal - schwarz 60x190 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40301223, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40301223, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

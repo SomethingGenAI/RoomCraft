@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
   "title": "LISABO Stuhl - Esche",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_beige"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg",
   "image_sha256": "sha256:37dab6c098415ad30791e41428b174ba8dc2037cfc2d0f5668ccbb13e29de898",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T20:53:49.551569Z",
       "locator": "Official assembly manual AA-2174482-10; pages 1–8; AI visual source transcription, not a retailer quotation",
       "excerpt": "{\"construction_diagram_observation\":\"Pages 1–8 show four floor-standing legs, a fixed curved back panel, seat and frame. Screws secure the frame, back and seat; no folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"The page 2 hardware list includes the hex key used throughout the assembly sequence.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+      "observed_at": "2026-11-28T20:53:28.374393+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00457235 / style-review-2026-11-28.json records[3] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00457235, field name\",\"value\":\"LISABO Stuhl - Esche\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00457235, field color\",\"value\":\"beige\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00457235, field material\",\"value\":\"Massivholz, Holzfurnier\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

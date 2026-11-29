@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
   "title": "LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/lastare-kommode-mit-4-schubladen-weiss__1473016_pe997658_s5.jpg",
   "image_sha256": "sha256:1eca55b11a08283326758af58d0bfa0dcfd563e828e4d3a671f1039b87b5c5eb",
   "identity_evidence": {
@@ -93,6 +95,12 @@
       "observed_at": "2026-11-29T06:51:52.556952+00:00",
       "locator": "ikea_20599352-1 / PDF pages 11, 12, 23, 28, 41, 44 / AI source interpretation, human review pending",
       "excerpt": "Four pairs of separate cabinet/drawer roller rails attach in pp11-12 and p41. The drawer-control mechanism mounts internally in p23; p44 shows its release and exterior hole caps. Page28 requires levelling with four adjustable feet. Use the exact page measurement Hoehe mit Fuessen 100.7 cm instead of the 100 cm body height; the manual does not dimension the maximum foot adjustment. The exact product page says knobs/handles are sold separately, so this remains an incomplete intended configuration. Added handle geometry/price and full installed height still require review."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20599352 / style-review-2026-11-28.json records[27] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20599352, field name\",\"value\":\"LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

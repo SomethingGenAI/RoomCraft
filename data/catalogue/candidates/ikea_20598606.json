@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
   "title": "FÅGELFJÄLLET Kommode mit 4 Schubladen - dunkel graublau 82x51x101 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_blue"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau__1509902_pe1009903_s5.jpg",
   "image_sha256": "sha256:256ead02ff7d6e294fc0616d64a36aae4f233643b67caba4ad9afa1b4bbc95ce",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-29T06:51:50.904320+00:00",
       "locator": "ikea_20598606-1 / PDF pages 8, 10, 23, 35, 36 / AI source interpretation, human review pending",
       "excerpt": "Four pairs of separate cabinet/drawer roller rails, the linked drawer-control assembly and four cup pulls appear in p8. Cabinet rails attach in p10; matching drawer rails and supplied pulls attach in p35. Page36 specifies drawer insertion order and depicts the control-release arrangement. Page23 describes supplied wall screws/plugs and substrate-specific use; wall restraint is still required. The drawer-control mechanism does not establish stroke, human clearance, or permission to omit anchoring."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+      "observed_at": "2026-11-28T17:42:44.165592+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20598606 / style-review-2026-11-28.json records[26] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20598606, field name\",\"value\":\"FÅGELFJÄLLET Kommode mit 4 Schubladen - dunkel graublau 82x51x101 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20598606, field color\",\"value\":\"blau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20598606, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_blue\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"blau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

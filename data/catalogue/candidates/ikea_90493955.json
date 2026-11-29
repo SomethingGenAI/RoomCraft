@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
   "title": "TORALD Schreibtisch - weiß 65x40 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/torald-schreibtisch-weiss__1055403_pe847976_s5.jpg",
   "image_sha256": "sha256:fd557c4708d6d4de23560598897598e6a35513fb444f92d9f2992e0d40d7780f",
   "identity_evidence": {
@@ -107,6 +109,12 @@
       "observed_at": "2026-11-28T20:13:53.701593+00:00",
       "locator": "Official assembly manual AA-2292844-5; pages 1–8; AI visual source transcription, not a retailer quotation",
       "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3–8 show the supplied top, fixed open shelf, two side panels, rear cross braces and fasteners assembled into a floor-standing desk. No doors, drawers, hinges, sliders or wall attachment are shown in the complete assembly sequence.\",\"configured_use\":\"Bare TORALD desk with its supplied open shelf; no optional storage accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "observed_at": "2026-11-28T17:41:03.990959+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90493955 / style-review-2026-11-28.json records[95] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493955, field name\",\"value\":\"TORALD Schreibtisch - weiß 65x40 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

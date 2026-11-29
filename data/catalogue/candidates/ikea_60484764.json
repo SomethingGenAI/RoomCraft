@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
   "title": "MICKE Schreibtisch - Eicheneff wlas 73x50 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "appearance_oak_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/micke-schreibtisch-eicheneff-wlas__0921229_pe787728_s5.jpg",
   "image_sha256": "sha256:c01e9665ed5867aeed781c49ae9a2fa6e4776daed600868b6ac5721d2e4a48fc",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-28T21:40:54.953311+00:00",
       "locator": "pp. 4, 8, 10, 15; mirror pp. 18, 23; complete manual pp. 1-24; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed top/side-panel/metal-leg desk with one wide drawer on stopped single-stage roller rails.\", \"configuration\": \"Bare MICKE 73x50 with supplied drawer; side-panel/metal-leg arrangement may be mirrored without changing front/depth or drawer bound. No add-on.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Manual and page support a complete bare desk; page expressly permits standing freely because the back is finished.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"73\", \"depth_cm\": \"50\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on 73 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"best immediate research candidate for ordinary-drawer policy after review; source-backed bound plus unapproved use allowance\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+      "observed_at": "2026-11-28T17:40:57.605906+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 60484764 / style-review-2026-11-28.json records[61] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 60484764, field name\",\"value\":\"MICKE Schreibtisch - Eicheneff wlas 73x50 cm\"}],\"attribute_mapping\":[{\"tag\":\"appearance_oak_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eicheneff\",\"normalization\":\"Literal oak-imitation/effect wording; no solid oak claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"no_explicit_normalized_colour\",\"structured_material_missing\",\"source_abbreviation_wlas_retained_unexpanded\"]}"
     }
   ],
   "fulfilment": {

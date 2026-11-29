@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
   "title": "MALM Schreibtisch - weiß 140x65 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/malm-schreibtisch-weiss__0735975_pe740309_s5.jpg",
   "image_sha256": "sha256:7c859c890fea98c1b0cda3d66fa8ba1fed2f6928c1aba3c888dce3aefa3bb271",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-28T21:40:54.577003+00:00",
       "locator": "pp. 4, 7-8, 21-23, 28-31; complete manual pp. 1-32; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed desk with one drawer above a hinged lower cabinet door; cabinet may be fitted left or right.\", \"configuration\": \"Bare desk with supplied drawer, cabinet door and shelves; storage side must be selected. Optional SUMMERA insert excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk/cabinet supplied as complete structural product; side choice changes configuration, not purchased parts.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"140\", \"depth_cm\": \"65\", \"height_cm\": \"73\", \"front\": \"Drawer/cabinet front and knee opening on 140 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer-only conservative bound supported; complete clearance remains unknown because of hinged door\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+      "observed_at": "2026-11-28T17:41:12.957686+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 60214159 / style-review-2026-11-28.json records[57] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 60214159, field name\",\"value\":\"MALM Schreibtisch - weiß 140x65 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

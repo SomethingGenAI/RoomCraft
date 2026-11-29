@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
   "title": "BRYTNING Schreibtisch - grün 110x53x75 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_green"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/brytning-schreibtisch-gruen__1515768_pe1011581_s5.jpg",
   "image_sha256": "sha256:5e896b5361fac91c3235aff0a300d1cb92dab83e6b391f97e7bdcf46aedddf02",
   "identity_evidence": {
@@ -100,6 +102,12 @@
       "observed_at": "2026-11-28T21:40:51.925456+00:00",
       "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed side frames, top and cable shelf with one drawer on telescopic ball-bearing runners.\", \"configuration\": \"Bare desk including supplied drawer; separately sold upper add-on and rolling storage excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk assembly is structurally complete. Optional add-ons alter the configuration and are not silently included.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"110\", \"depth_cm\": \"53\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on the 110 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"unknown; telescopic construction does not justify generic T <= D\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 50609750 / style-review-2026-11-28.json records[52] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 50609750, field name\",\"value\":\"BRYTNING Schreibtisch - grün 110x53x75 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_green\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grün\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

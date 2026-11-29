@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
   "title": "ANKARUDDEN Kommode mit 4 Schubladen - Eichenachbildung 80x48x107 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_brown",
+    "appearance_oak_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/ankarudden-kommode-mit-4-schubladen-eichenachbildung__1486782_pe1002586_s5.jpg",
   "image_sha256": "sha256:b3aeba5428584b77dd2ffa933f2c694168ae183b6ccdeb39ba46980f5dda964e",
   "identity_evidence": {
@@ -87,6 +90,12 @@
       "observed_at": "2026-11-29T06:51:58.125053+00:00",
       "locator": "ikea_80627149-1 / PDF pages 9, 11, 25, 31, 35, 37 / AI source interpretation, human review pending",
       "excerpt": "Four sets of separate cabinet/drawer roller rails and two slotted wall brackets are supplied (p9). Cabinet rails attach in p11 and drawer rails in p35. The full-width top grip strip is installed on the drawer front in p37; it is supplied rather than an unspecified add-on handle. Page25 describes supplied wall screws/plugs by substrate, and p31 tightens the slotted wall attachment. The exact page includes four protective plastic caps. This identifies the complete four-drawer chest; no numeric wall-gap or full grip projection is established by the manual drawings."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "observed_at": "2026-11-28T17:42:40.628845+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80627149 / style-review-2026-11-28.json records[87] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80627149, field name\",\"value\":\"ANKARUDDEN Kommode mit 4 Schubladen - Eichenachbildung 80x48x107 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80627149, field color\",\"value\":\"braun\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_oak_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eichenachbildung\",\"normalization\":\"Literal oak-imitation/effect wording; no solid oak claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

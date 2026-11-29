@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
   "title": "STYRSPEL Gamingstuhl - dunkelgrau/grau",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_dark_grey",
+    "colour_grey"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/styrspel-gamingstuhl-dunkelgrau-grau__1115362_pe872046_s5.jpg",
   "image_sha256": "sha256:45f2cc7f8000f680b1bceb5d82c695107dd48589ddba9bbf8d37f61a8afbe399",
   "identity_evidence": {
@@ -94,6 +97,12 @@
       "observed_at": "2026-11-28T21:59:01.239651+00:00",
       "locator": "Selected assembly review AA-2314576-8; cited finding pages only",
       "excerpt": "{\"findings\": [{\"pages\": [4, 5], \"finding\": \"Caster base and lift.\"}, {\"pages\": [8, 9, 10, 11, 12, 13], \"finding\": \"Seat mechanism/back, arms on back-linked support and headrest.\"}, {\"pages\": [14], \"finding\": \"Seat-height and seat-depth adjustment.\"}, {\"pages\": [15], \"finding\": \"Tilt lock, lumbar height and headrest height.\"}, {\"pages\": [16], \"finding\": \"Arm-height, fore/aft pad movement and pad rotation; no numeric travel or angle bounds.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+      "observed_at": "2026-11-28T17:41:45.612524+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20522032 / style-review-2026-11-28.json records[23] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20522032, field name\",\"value\":\"STYRSPEL Gamingstuhl - dunkelgrau/grau\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

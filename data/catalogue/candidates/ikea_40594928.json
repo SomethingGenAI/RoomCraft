@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-blau-40594928/",
   "title": "BILLY Bücherregal - blau 40x28x202 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_blue"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-blau__1590294_pe1038933_s5.jpg",
   "image_sha256": "sha256:3b796dbc0a74e44739d838ebd7148dd635c95f7e26e84f27f2a43a76acf78d4e",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T21:42:54.689799+00:00",
       "locator": "Official manual AA-2287624-3-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [14], configuration pp. [15, 16]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two slotted L-brackets fasten through the top panel to the rear wall; fixed open body with back panel, one fixed and four adjustable shelves.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-blau-40594928/",
+      "observed_at": "2026-11-28T17:41:53.685141+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40594928 / style-review-2026-11-28.json records[45] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40594928, field name\",\"value\":\"BILLY Bücherregal - blau 40x28x202 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40594928, field color\",\"value\":\"blau\"}],\"attribute_mapping\":[{\"tag\":\"colour_blue\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"blau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

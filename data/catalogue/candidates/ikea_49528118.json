@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
   "title": "MITTZON Schreibtisch - Birkenfurnier/weiß 140x80 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white",
+    "surface_birch_veneer"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-birkenfurnier-weiss__1206045_pe907365_s5.jpg",
   "image_sha256": "sha256:9ebe7fa51d3056854297756f052d5dc34f3ca8d646c9bbab3e7892c1084c7189",
   "identity_evidence": {
@@ -94,6 +97,12 @@
       "observed_at": "2026-11-28T21:40:55.112975+00:00",
       "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Bolted main tabletop on a T-leg frame with rear add-on cable module, accessible compartment/lid and detachable/flexible cable tray.\", \"configuration\": \"Exact sold tabletop + matching frame + rear module combination, at a bolted height selected within 65-85 cm. No KOPPLA powerbar, screen, monitor or other separately sold accessory.\", \"installation\": \"freestanding\", \"completeness_scope\": \"The sold combination contains the tabletop, frame and rear module shown in the assembly manual. No required additional structural component identified; optional powered accessories excluded.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"front\": \"Long main-tabletop seating edge opposite rear cable module.\", \"normalization_applied\": false, \"height_note\": \"Candidate maximum closed height 85 cm conservatively covers all bolted working heights 65-85; it does not establish open-lid/service height.\", \"width_cm\": \"140\", \"depth_cm\": \"80\", \"height_cm\": \"85\"}, \"remaining_mechanism_limit\": \"fixed main table only; retain whole-product clearance null until cable-access scope is resolved\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+      "observed_at": "2026-11-28T17:41:16.328217+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 49528118 / style-review-2026-11-28.json records[48] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 49528118, field name\",\"value\":\"MITTZON Schreibtisch - Birkenfurnier/weiß 140x80 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"surface_birch_veneer\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"birkenfurnier\",\"normalization\":\"Explicit birch veneer; no solid birch or whole-product composition claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

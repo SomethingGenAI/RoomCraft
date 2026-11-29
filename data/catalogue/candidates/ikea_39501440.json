@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
   "title": "PAX / BERGSBO Kleiderschrank - dunkelgrau/dunkelgrau 150x60x236 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_dark_grey"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau__1197835_pe903778_s5.jpg",
   "image_sha256": "sha256:66ba091d1176c1b19321aa1922029f7f1fd17743c3055bc777263958dca4805f",
   "identity_evidence": {
@@ -88,6 +90,12 @@
       "observed_at": "2026-11-28T21:42:04.360782+00:00",
       "locator": "Completed source review; exact manual scope and cited pages retained",
       "excerpt": "{\"scope\": \"Frame only; the BERGSBO doors, hardware and exact interior combination still need component-specific review.\", \"locations\": {\"anchoring\": [2, 17, 18, 19, 20, 21, 22], \"numeric_maximum_gap\": [20]}, \"observations\": [\"Frame manual p20 specifies maximum 22 mm rear adjustment/baseboard accommodation; minimum is not established.\", \"Maximum 22 mm can conservatively round down to 2 cm in the integer schema, but does not supply an approved gap interval.\", \"Product notes require ceiling at least 237 cm for upright frame assembly; current overall height is 236 cm. The difference of 1 cm is not a reviewed whole-combination installation or operational roof allowance.\", \"Knobs/handles are separately sold. Hinges are included in price but separately packed.\"], \"interpretation\": \"AI source interpretation; not a numeric operating/anchoring allowance or human approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+      "observed_at": "2026-11-28T17:42:30.697478+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 39501440 / style-review-2026-11-28.json records[38] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 39501440, field name\",\"value\":\"PAX / BERGSBO Kleiderschrank - dunkelgrau/dunkelgrau 150x60x236 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 39501440, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 39501440, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\"],\"title_tags_used\":[\"colour_dark_grey\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

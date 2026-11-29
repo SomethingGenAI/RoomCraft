@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
   "title": "KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/kleppstad-kleiderschrank-mit-3-tueren-weiss__0753594_pe748782_s5.jpg",
   "image_sha256": "sha256:d303e341a867b142cdcddbb68e862da3b2a35408791e05d4dd858466dbfa620f",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-29T06:51:27.207715+00:00",
       "locator": "AA-2165937-4-2; PDF pages 2, 24-29; AI visual source interpretation",
       "excerpt": "Visual/text interpretation: required rear wall attachment; carcass assembled horizontally and lifted upright; rear top brackets and above-cabinet screwdriver access are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is stated in these inspected details."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00441758 / style-review-2026-11-28.json records[2] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00441758, field name\",\"value\":\"KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00441758, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00441758, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

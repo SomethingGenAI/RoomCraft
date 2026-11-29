@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
   "title": "SLÄKT Bettgestell, Unterbett+Aufbewahrung - weiß 90x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/slaekt-bettgestell-unterbett-aufbewahrung-weiss__0637775_pe698535_s5.jpg",
   "image_sha256": "sha256:e3c1759c2d6b9951ceed59928292756dcd33464871f6901ba392538035389b4a",
   "identity_evidence": {
@@ -99,6 +101,12 @@
       "observed_at": "2026-11-28T21:59:55.380129+00:00",
       "locator": "AA-2097936-3; findings on PDF pages 1; reused bed-use-review-2026-11-28",
       "excerpt": "Source-review summary, not a verbatim quotation: English/German bed-to-wall warning on page 1 requires gap <65 mm OR gap >230 mm, exactly gap <6.5 cm OR gap >23 cm; both endpoints are excluded. Retained as a source warning only: not encoded as generic 23 cm clearance and not currently enforced by the solver. Prior visual inspection covered pages [1] of 2. Page 1, English/German warning; other language sections/pages not individually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 89227731 / style-review-2026-11-28.json records[90] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89227731, field name\",\"value\":\"SLÄKT Bettgestell, Unterbett+Aufbewahrung - weiß 90x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89227731, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89227731, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

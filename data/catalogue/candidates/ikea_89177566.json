@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
   "title": "LÅNGFJÄLL Konferenzstuhl - Gunnared beige/schwarz",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black",
+    "colour_beige"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/langfjaell-konferenzstuhl-gunnared-beige-schwarz__0725426_pe734858_s5.jpg",
   "image_sha256": "sha256:5a1f1702420f467a126fa2f968f096fe4fa0f2cc663fb2143f432b40152e0510",
   "identity_evidence": {
@@ -81,6 +84,12 @@
       "observed_at": "2026-11-28T17:41:33.015163+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 9 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+      "observed_at": "2026-11-28T17:41:33.015163+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 89177566 / style-review-2026-11-28.json records[89] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89177566, field name\",\"value\":\"LÅNGFJÄLL Konferenzstuhl - Gunnared beige/schwarz\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

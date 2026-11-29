@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
   "title": "LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/lillberget-kommode-mit-3-schubladen-weiss__1590147_pe1038787_s5.jpg",
   "image_sha256": "sha256:196f718b0a740f36cea0a716add4b102fb57b77a7321952773c011d569f9df7c",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-29T06:51:59.058253+00:00",
       "locator": "ikea_80630477-1 / PDF pages 8, 10, 21, 26, 38, 40 / AI source interpretation, human review pending",
       "excerpt": "Three sets of separate cabinet/drawer roller rails and a linked drawer-control assembly are supplied (p8). Cabinet rails attach in p10, the internal controller in p21, and drawer rails in p38. Page40 depicts the controller release. Page26 describes supplied screws/plugs and substrate-specific use. The supplied plain drawer fronts form the grip configuration; no separately purchased handles are specified. The source-page statement that opening a second drawer closes the first does not eliminate mandatory wall restraint or establish numeric operating clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80630477 / style-review-2026-11-28.json records[88] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80630477, field name\",\"value\":\"LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80630477, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80630477, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

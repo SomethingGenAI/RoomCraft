@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
   "title": "BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/brimnes-kleiderschrank-2-tuerig-schwarz__0417153_pe574714_s5.jpg",
   "image_sha256": "sha256:36b1eb2f474898d4d8b52d3c3754d0e3a873dfe37896bdfbcbf40f5036980405",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-29T06:51:29.638644+00:00",
       "locator": "AA-2114674-4-2; PDF pages 2, 8, 23-28; AI visual source interpretation",
       "excerpt": "Source conflict retained: the exact product page says wall screws/plugs are separately available; manual page 2 says supplied screws/plugs can be used with most solid/hollow walls, and page 8 depicts them in the hardware list. Pages 23-28 show upright lifting, rear top brackets and above-cabinet tool access. Completeness remains false pending sold-pack/manual applicability and appropriate wall-fixing review; no numeric gap/overhead allowance is established."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80400476 / style-review-2026-11-28.json records[76] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80400476, field name\",\"value\":\"BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80400476, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80400476, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
   "title": "UTESPELARE Gamingschreibtisch - schwarz 160x80 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/utespelare-gamingschreibtisch-schwarz__0985179_pe816538_s5.jpg",
   "image_sha256": "sha256:36a026fac4f483fee967247d8f6f876ddc54e049d6c3f531ddfeea82af17e2f4",
   "identity_evidence": {
@@ -111,6 +113,12 @@
       "observed_at": "2026-11-28T20:20:03.089567+00:00",
       "locator": "Official use/care document AA-2179340-4; page 1, Deutsch",
       "excerpt": "Für ein Maximum an Qualität die Schrauben bei Bedarf erneut anziehen. Mit einem leicht feuchten Tuch und mildem Reinigungsmittel abwischen. Mit einem sauberen Tuch nachtrocknen."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80507627 / style-review-2026-11-28.json records[79] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80507627, field name\",\"value\":\"UTESPELARE Gamingschreibtisch - schwarz 160x80 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
   "title": "GERSBY Bücherregal - weiß 60x180 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/gersby-buecherregal-weiss__1590290_pe1038929_s5.jpg",
   "image_sha256": "sha256:dfd0c3b236ab0c5a32911b3a483a13a395fb3e13db0e2b33d5c4c94e495a2bac",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T21:42:59.399771+00:00",
       "locator": "Official manual AA-987869-12-2; completed review of all 12 pages; parts pp. [7], anchoring pp. [11], configuration pp. [12]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two top L-brackets anchor to the rear wall; fixed frame/back, open shelves. No doors, drawers or hinged extensions appear in the reviewed bare configuration.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70261131 / style-review-2026-11-28.json records[66] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261131, field name\",\"value\":\"GERSBY Bücherregal - weiß 60x180 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261131, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261131, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

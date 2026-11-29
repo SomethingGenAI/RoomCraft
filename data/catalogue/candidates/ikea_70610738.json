@@ -5,7 +5,11 @@
   "product_url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
   "title": "HEMNES Kommode mit 3 Schubladen - graugrün/hellbraun lasiert 108x96 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey_green",
+    "colour_light_brown",
+    "finish_lasiert"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__1421231_pe977594_s5.jpg",
   "image_sha256": "sha256:620d44c78f65bf1b53798863fec7a207bf9e0c08a7289da8b233c5e01b54949d",
   "identity_evidence": {
@@ -99,6 +103,12 @@
       "observed_at": "2026-11-29T06:51:56.867522+00:00",
       "locator": "ikea_70610738-2 / PDF pages 3, 9, 10 / AI source interpretation, human review pending",
       "excerpt": "The companion drawer manual supplies three pairs of drawer rails and six knobs (p3), attaches rails and knobs (p9), and shows tip-in installation (p10). Together with the carcass manual this identifies the complete three-drawer furniture assembly. The source page travel applies to the selected article; neither document supplies a numeric anti-tip strap gap interval or installation overhead."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+      "observed_at": "2026-11-28T17:42:47.278172+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70610738 / style-review-2026-11-28.json records[74] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70610738, field name\",\"value\":\"HEMNES Kommode mit 3 Schubladen - graugrün/hellbraun lasiert 108x96 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70610738, field color\",\"value\":\"grün\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70610738, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey_green\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"graugrün\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_light_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"hellbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_lasiert\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"lasiert\",\"normalization\":\"Retain the German retailer finish term without assuming a coating recipe.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_green\"],\"title_tags_used\":[\"colour_grey_green\",\"colour_light_brown\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
   "title": "BRIMNES Bettgestell, Kopfteil und Schublade - weiß 140x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/brimnes-bettgestell-kopfteil-und-schublade-weiss__1151032_pe884763_s5.jpg",
   "image_sha256": "sha256:0ae073ebaf7b854804996fbd2e8278ad7704642adcb93e5d00d8d7cf8440d1ca",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-28T21:59:48.946334+00:00",
       "locator": "AA-472733-16; findings on PDF pages 2, 19, 20, 21, 22; reused bed-use-review-2026-11-28",
       "excerpt": "Source-review summary, not a verbatim quotation: The included storage headboard must be permanently anchored: tip-over warning on page 2 and wall fixing on pages 19–20; side shelves shown. Room wall suitability, fixing fasteners, numeric wall gap, overhead and shelf retrieval space remain unverified. Prior visual inspection covered pages [1, 2, 17, 18, 19, 20, 21, 22, 23, 24] of 24. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+      "observed_at": "2026-11-28T17:43:00.664144+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 59099136 / style-review-2026-11-28.json records[54] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 59099136, field name\",\"value\":\"BRIMNES Bettgestell, Kopfteil und Schublade - weiß 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 59099136, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 59099136, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
   "title": "RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black_brown"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__0823987_pe776018_s5.jpg",
   "image_sha256": "sha256:7e9e838e58b264673d0249f17e68e9ab9bcfb69d169feb87a278f19606b561d7",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-29T06:51:28.650018+00:00",
       "locator": "AA-2213860-4-2; PDF pages 2, 24-30; AI visual source interpretation",
       "excerpt": "Visual/text interpretation: wall restraint is required. Page 24 lifts the assembled carcass upright; pages 25-30 show rear top attachment and above-cabinet tool access. Page 27 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is given."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70453762 / style-review-2026-11-28.json records[69] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70453762, field name\",\"value\":\"RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70453762, field color\",\"value\":\"braun, schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70453762, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarzbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_black\",\"colour_brown\"],\"title_tags_used\":[\"colour_black_brown\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

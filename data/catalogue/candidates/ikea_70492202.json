@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
   "title": "FLINTAN Drehstuhl - beige",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_beige"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/flintan-drehstuhl-beige__1007198_pe825954_s5.jpg",
   "image_sha256": "sha256:c310ed1ed21949ec50be42e5ba11725c381579b24706439f4447f0807512e02b",
   "identity_evidence": {
@@ -81,6 +83,12 @@
       "observed_at": "2026-11-28T17:41:24.614208+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}, {\"locator\": \"Exact product details paragraph 11 (1-based scoped paragraph order)\", \"text\": \"Zur Entlastung von Armen und Schultern sind Armlehnen separat erhältlich.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70492202 / style-review-2026-11-28.json records[71] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70492202, field name\",\"value\":\"FLINTAN Drehstuhl - beige\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

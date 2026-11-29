@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
   "title": "GULLABERG Bettgestell + Mittelbalken - weiß 180x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/gullaberg-bettgestell-mittelbalken-weiss__1488529_pe1003369_s5.jpg",
   "image_sha256": "sha256:9ae57211a1feed4069deacd6a8c1dcc7fe6c9c5cdb126c16601a5d4abe7007d4",
   "identity_evidence": {
@@ -119,6 +121,12 @@
       "observed_at": "2026-11-28T21:59:52.118252+00:00",
       "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
       "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
+      "observed_at": "2026-11-28T17:43:03.901669+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80608122 / style-review-2026-11-28.json records[83] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80608122, field name\",\"value\":\"GULLABERG Bettgestell + Mittelbalken - weiß 180x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80608122, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80608122, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

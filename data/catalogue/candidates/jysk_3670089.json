@@ -5,7 +5,9 @@
   "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
   "title": "Schreibtisch STAUNING 60x120 schwarz",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://cdn4.jysk.com/getimage/wd3.medium/268321",
   "image_sha256": "sha256:70998aaaae13f4cebfd88138d32c13810a61d502f6a847549a4292cfc2f203ff",
   "identity_evidence": {
@@ -114,6 +116,12 @@
       "observed_at": "2026-11-28T20:13:55.119484+00:00",
       "locator": "Official assembly manual 8150358; 04.11.2025 Rev.5; pages 1–15; AI visual source transcription, not a retailer quotation",
       "excerpt": "{\"construction_diagram_observation\":\"Page 1 identifies STAUNING 3670089/3670090. Pages 7–15 enumerate and assemble one fixed top, two floor-standing supports and fixed connecting rails with bolts; the last step shows the complete desk and a 40 kg distributed-load limit. Page 14 shows initial foot levelling. Pages 3–6 give assembly, screw-retightening and care advice. No doors, drawers, hinges, sliders or wall attachment are shown.\",\"configured_use\":\"Bare STAUNING 3670089 desk with the complete top/frame assembly, levelled at its declared 75 cm height; no optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "observed_at": "2026-11-28T17:41:02.478380+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 3670089 / style-review-2026-11-28.json records[105] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3670089, field name\",\"value\":\"Schreibtisch STAUNING 60x120 schwarz\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3670089, field color\",\"value\":\"Schwarz\"},{\"id\":\"jsonld_description\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3670089, field description\",\"value\":\"Dekorfolie und Stahl. B60 x L120 x H75 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": null,

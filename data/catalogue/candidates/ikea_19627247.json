@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
   "title": "RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_beige",
+    "construction_upholstered"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey__1540717_pe1017855_s5.jpg",
   "image_sha256": "sha256:99cb1f0141b0641dd9591610ecab7300dd73d82664391f5765138eb43e6b720d",
   "identity_evidence": {
@@ -124,6 +127,12 @@
       "observed_at": "2026-11-28T21:59:42.230378+00:00",
       "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
       "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19627247 / style-review-2026-11-28.json records[18] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19627247, field name\",\"value\":\"RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19627247, field color\",\"value\":\"beige\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19627247, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

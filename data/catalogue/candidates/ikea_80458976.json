@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
   "title": "IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_dark_grey",
+    "construction_upholstered"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__1012432_pe829085_s5.jpg",
   "image_sha256": "sha256:6b8e32c171f604da568f6527f043b84c95e0b42f7cd3a71f3b4ae28c5b7c07d5",
   "identity_evidence": {
@@ -87,6 +90,12 @@
       "observed_at": "2026-11-28T21:59:51.096658+00:00",
       "locator": "AA-2281050-4; findings on PDF pages 15, 30, 31, 32, 33, 34, 35, 36, 37, 38; reused bed-use-review-2026-11-28",
       "excerpt": "Source-review summary, not a verbatim quotation: The mattress platform lifts from the foot end. Page 36 requires the mattress before operation and lists 180 cm / 60 kg for the selected size; the product page separately confirms maximum mattress mass 60 kg. Pages 37–38 show operating/pinch and body-under-platform warnings. Page 15 internal 20 cm assembly positions are not room clearance. Lift angle, swept envelope and maximum operating height remain unknown. Prior visual inspection covered pages [1, 2, 15, 16, 17, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40] of 40. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80458976 / style-review-2026-11-28.json records[77] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80458976, field name\",\"value\":\"IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80458976, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80458976, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\"],\"title_tags_used\":[\"colour_dark_grey\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

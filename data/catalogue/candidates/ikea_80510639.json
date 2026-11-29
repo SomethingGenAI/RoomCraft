@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
   "title": "JÄRVFJÄLLET Drehstuhl mit Armlehnen - Glose schwarz",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz__1009906_pe827773_s5.jpg",
   "image_sha256": "sha256:a993e8c0c688a9673b87a824813d5b744ea18cd687832dd26e354a82a873d601",
   "identity_evidence": {
@@ -75,6 +77,12 @@
       "observed_at": "2026-11-28T17:41:29.470593+00:00",
       "locator": "Previously reviewed exact product-page construction/use excerpts",
       "excerpt": "[{\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Kopfstütze – entspannt Nacken und Schultern.\"}, {\"locator\": \"Exact product details paragraph 8 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar.\"}, {\"locator\": \"Exact product details paragraph 11 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung.\"}, {\"locator\": \"Exact product details paragraph 14 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "observed_at": "2026-11-28T17:41:29.470593+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80510639 / style-review-2026-11-28.json records[81] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80510639, field name\",\"value\":\"JÄRVFJÄLLET Drehstuhl mit Armlehnen - Glose schwarz\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

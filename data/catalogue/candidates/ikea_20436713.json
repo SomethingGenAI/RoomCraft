@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
   "title": "BAGGEBO Bücherregal - weiß 50x25x160 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/baggebo-buecherregal-weiss__1590284_pe1038923_s5.jpg",
   "image_sha256": "sha256:5ed02c88e62c7a6904cde8818f0c5f4f7e7fc5952c2e2b6f6b20a4f578198681",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T21:42:28.475494+00:00",
       "locator": "Official manual AA-2235394-5-2; completed review of all 20 pages; parts pp. [10], anchoring pp. [18, 19], configuration pp. [13, 19]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two slotted brackets attach at the upper rear sides beneath the top shelf; the wall-side slot is adjusted before tightening. All horizontal shelves are fixed to side panels in this configuration.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+      "observed_at": "2026-11-28T17:41:51.823928+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20436713 / style-review-2026-11-28.json records[19] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20436713, field name\",\"value\":\"BAGGEBO Bücherregal - weiß 50x25x160 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20436713, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20436713, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

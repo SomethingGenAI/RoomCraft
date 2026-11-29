@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
   "title": "MALM Schreibtisch mit Ausziehplatte - weiß 151x65 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/malm-schreibtisch-mit-ausziehplatte-weiss__0735980_pe740314_s5.jpg",
   "image_sha256": "sha256:6b5a63e19daec1fddcb3f040998869010d7e48447f926ea40acd975c00e04d5a",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-28T21:40:54.071504+00:00",
       "locator": "pp. 3, 9, 12-14; complete manual pp. 1-16; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed desk with a pull-out extra work surface supported by a rolling floor end-panel and captured guide-rod/bracket assembly.\", \"configuration\": \"Bare pull-out desk; choose left or right pull-out location as source permits. Pull-out surface is a work surface, not an ordinary drawer.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Supplied frame, extra top, guides and casters form the bare assembled product; no extra required structural component identified.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"151\", \"depth_cm\": \"65\", \"height_cm\": \"73\", \"front\": \"Open knee/pull-out side along 151 cm front; extension projects forwards, with left/right location selected.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"unknown; exclude from ordinary drawer fallback\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+      "observed_at": "2026-11-28T17:40:55.659080+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70214192 / style-review-2026-11-28.json records[65] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70214192, field name\",\"value\":\"MALM Schreibtisch mit Ausziehplatte - weiß 151x65 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

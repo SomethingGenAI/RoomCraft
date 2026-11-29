@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-weiss-10576718/",
   "title": "HAUGA Stuhl - weiß",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-weiss__1336852_pe947477_s5.jpg",
   "image_sha256": "sha256:7e8165cfd89bc31523e276029fb2c1a4488a0c36dcb258bc822c126ba3dc75b4",
   "identity_evidence": {
@@ -105,6 +107,12 @@
       "observed_at": "2026-11-28T20:53:50.080350Z",
       "locator": "Official assembly manual AA-2407758-1; pages 1–12; AI visual source transcription, not a retailer quotation",
       "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3–10 show four floor-standing legs, fixed back rails, side/front/rear stretchers, a seat and screw/dowel joints. The seat is screwed to four brackets. No folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"Page 2 requires a separate cross-head screwdriver; the listed hex key is supplied.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hauga-stuhl-weiss-10576718/",
+      "observed_at": "2026-11-28T20:53:28.015996+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10576718 / style-review-2026-11-28.json records[12] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10576718, field name\",\"value\":\"HAUGA Stuhl - weiß\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10576718, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10576718, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-eschenachbildung-grau-10571532/",
   "title": "UTESPELARE Gamingschreibtisch - Eschenachbildung/grau 160x80 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey",
+    "appearance_ash_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/utespelare-gamingschreibtisch-eschenachbildung-grau__1238416_pe918475_s5.jpg",
   "image_sha256": "sha256:5a5033c961393f2fadf118aacba21f043f7e3ed8dca9f8081592b931184e0e04",
   "identity_evidence": {
@@ -111,6 +114,12 @@
       "observed_at": "2026-11-28T20:20:03.105685+00:00",
       "locator": "Official use/care document AA-2179340-4; page 1, Deutsch",
       "excerpt": "Für ein Maximum an Qualität die Schrauben bei Bedarf erneut anziehen. Mit einem leicht feuchten Tuch und mildem Reinigungsmittel abwischen. Mit einem sauberen Tuch nachtrocknen."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-eschenachbildung-grau-10571532/",
+      "observed_at": "2026-11-28T17:41:05.872808+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10571532 / style-review-2026-11-28.json records[11] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10571532, field name\",\"value\":\"UTESPELARE Gamingschreibtisch - Eschenachbildung/grau 160x80 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_ash_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eschenachbildung\",\"normalization\":\"Literal ash-imitation wording; no ash material claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

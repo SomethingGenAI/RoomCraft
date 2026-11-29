@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
   "title": "SKRUVSTA Drehstuhl - Vissle grau",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/skruvsta-drehstuhl-vissle-grau__0724705_pe734587_s5.jpg",
   "image_sha256": "sha256:7a8b97c49d9f71374bbe8678eda69c412810f789f9cbf40763dd7f0b8376e6c9",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-28T21:59:00.910513+00:00",
       "locator": "Selected assembly review AA-119994-14; cited finding pages only",
       "excerpt": "{\"findings\": [{\"pages\": [3, 4, 5], \"finding\": \"Parts include fixed glides 139273 and casters; p4 glide alternative, p5 caster configuration.\"}, {\"pages\": [6, 7, 8, 9, 10, 11], \"finding\": \"Column, shell mounting and height lever; no tilt operation shown.\"}, {\"pages\": [12], \"finding\": \"Caster automatic brake applies when unoccupied.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
+      "observed_at": "2026-11-28T17:41:44.189508+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30280004 / style-review-2026-11-28.json records[30] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30280004, field name\",\"value\":\"SKRUVSTA Drehstuhl - Vissle grau\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30280004, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30280004, field material\",\"value\":\"Stoff, Metall\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

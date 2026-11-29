@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
   "title": "MALM Bettgestell hoch mit 2 Schubkästen - weiß/Luröy 140x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey__1154393_pe886042_s5.jpg",
   "image_sha256": "sha256:0fce7a52d85360c40ff16dfe8b0d921e8eac15fd7a57f91d2c264bc9c78e5c08",
   "identity_evidence": {
@@ -87,6 +89,12 @@
       "observed_at": "2026-11-28T21:59:38.630965+00:00",
       "locator": "AA-732469-8; findings on PDF pages 3, 4, 10, 11; reused bed-use-review-2026-11-28",
       "excerpt": "Source-review summary, not a verbatim quotation: Two separate boxes, each with four wheels, roll out of the bed side. This is not a fixed telescopic stroke. The intended retrieval side and bounded operating position remain unselected; no numeric clearance adopted. Prior visual inspection covered pages [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] of 12. Entire document via contact sheet This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19175976 / style-review-2026-11-28.json records[15] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19175976, field name\",\"value\":\"MALM Bettgestell hoch mit 2 Schubkästen - weiß/Luröy 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19175976, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19175976, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

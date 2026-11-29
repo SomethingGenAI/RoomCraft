@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
   "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_beige"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg",
   "image_sha256": "sha256:c357bc68a67c599f80f858d5171805a3b3d29f86ca2fc01f38e3e3317bdcb2c7",
   "identity_evidence": {
@@ -121,6 +123,12 @@
       "observed_at": "2026-11-28T21:19:58.163443+00:00",
       "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
       "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+      "observed_at": "2026-11-28T17:43:10.024904+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40395245 / style-review-2026-11-28.json records[43] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40395245, field name\",\"value\":\"NEIDEN Bettgestell - Kiefer 90x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40395245, field color\",\"value\":\"beige\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40395245, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

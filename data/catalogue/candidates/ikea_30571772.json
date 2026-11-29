@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
   "title": "STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_brown",
+    "finish_lasiert"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__1602298_pe1043388_s5.jpg",
   "image_sha256": "sha256:d0de2c5134a472b6ccac2d5887382f799e13756eed5b2e1bf6332fe7aa2a1d5c",
   "identity_evidence": {
@@ -93,6 +96,12 @@
       "observed_at": "2026-11-29T06:51:54.339175+00:00",
       "locator": "ikea_30571772-1 / PDF pages 9, 24, 25, 30, 41, 44 / AI source interpretation, human review pending",
       "excerpt": "Eight pairs of extending under-drawer guides and wall hardware are supplied (p9); drawer boxes are retained on the guides with click-in attachments (p41). Page24 shows five adjustable foot caps and requires two-person lifting rather than dragging. Pages25,30 depict wall-fixing-linked drawer unlocking and a baseboard spacer arrangement; no spacer thickness or permitted wall-gap interval is dimensioned. Page44 shows front adjustment and the control-release procedure. Included knobs, drawer boxes, guides and legs form the chest; its solid-wood front adjustment and mandatory anchoring remain applicable."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30571772 / style-review-2026-11-28.json records[33] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30571772, field name\",\"value\":\"STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30571772, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30571772, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_lasiert\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"lasiert\",\"normalization\":\"Retain the German retailer finish term without assuming a coating recipe.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

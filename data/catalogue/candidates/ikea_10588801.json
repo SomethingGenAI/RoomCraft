@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
   "title": "MARKUS Drehstuhl - Vissle dunkelgrau Groß",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_dark_grey"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/markus-drehstuhl-vissle-dunkelgrau__1415299_pe975233_s5.jpg",
   "image_sha256": "sha256:2e69389d1cc9dc28bd88d3159df24b73cc7f35af3ca01c92abaf052c9faeb099",
   "identity_evidence": {
@@ -88,6 +90,12 @@
       "observed_at": "2026-11-28T21:58:59.782227+00:00",
       "locator": "Selected assembly review AA-2491290-4; cited finding pages only",
       "excerpt": "{\"findings\": [{\"pages\": [4, 5, 6, 7], \"finding\": \"Caster base, lift and seat mechanism.\"}, {\"pages\": [11, 12, 13, 14], \"finding\": \"Back and attached arm assembly.\"}, {\"pages\": [15], \"finding\": \"Height lever, tilt lock/unlock and tension dial; no numeric tilt angles.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10588801 / style-review-2026-11-28.json records[13] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10588801, field name\",\"value\":\"MARKUS Drehstuhl - Vissle dunkelgrau Groß\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

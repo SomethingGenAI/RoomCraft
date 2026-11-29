@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
   "title": "BRUKSVARA Kleiderschrank mit Schiebetüren - weiß 80x191 cm",
   "category": "wardrobe",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/bruksvara-kleiderschrank-mit-schiebetueren-weiss__1264932_pe927466_s5.jpg",
   "image_sha256": "sha256:4efc17f50335f95e7bdf3efda3e1351a11cc0ee82699c304746ce30b961c06ff",
   "identity_evidence": {
@@ -75,6 +77,12 @@
       "observed_at": "2026-11-28T21:42:03.715655+00:00",
       "locator": "Completed source review; exact manual scope and cited pages retained",
       "excerpt": "{\"scope\": \"Complete main wardrobe assembly inspected; optional contents excluded, exterior hook configuration and full envelope unresolved.\", \"locations\": {\"anchoring\": [2, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], \"drawer\": [12, 48, 49, 50, 51], \"sliding_doors\": [13, 14, 36, 37, 38, 39, 40, 41, 42, 43, 44], \"hooks\": [52]}, \"observations\": [\"Manual p2 requires wall restraint even though the captured product safety-note section was absent.\", \"Drawer rails/installation are shown on p12 and pp48-51; sliding-door tracks on pp13-14 and doors on pp36-44 do not eliminate front drawer clearance.\", \"Manual p52 shows two exterior hooks and alternative mounting positions. Verify the selected position and whether advertised width/depth includes the hook projection; do not estimate it from image scale.\"], \"interpretation\": \"AI source interpretation; not a numeric operating/anchoring allowance or human approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+      "observed_at": "2026-11-28T17:42:24.374778+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80575881 / style-review-2026-11-28.json records[82] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80575881, field name\",\"value\":\"BRUKSVARA Kleiderschrank mit Schiebetüren - weiß 80x191 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80575881, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80575881, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

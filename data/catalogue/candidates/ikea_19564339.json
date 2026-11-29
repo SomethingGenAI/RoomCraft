@@ -5,7 +5,11 @@
   "product_url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
   "title": "TÄRNKULLEN Bettgestell, gepolstert - Tibbleby beige/grau/Luröy 140x200 cm",
   "category": "bed",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey",
+    "colour_beige",
+    "construction_upholstered"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey__1323491_pe942718_s5.jpg",
   "image_sha256": "sha256:d1aa30d53f76a7b11b64e25389f5a8add87424913e83c8e23953e2ebb9a1e8ff",
   "identity_evidence": {
@@ -124,6 +128,12 @@
       "observed_at": "2026-11-28T21:59:40.689122+00:00",
       "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
       "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19564339 / style-review-2026-11-28.json records[17] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19564339, field name\",\"value\":\"TÄRNKULLEN Bettgestell, gepolstert - Tibbleby beige/grau/Luröy 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19564339, field color\",\"value\":\"beige, grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19564339, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

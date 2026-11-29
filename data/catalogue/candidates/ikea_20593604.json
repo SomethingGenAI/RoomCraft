@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
   "title": "RÅDMANSÖ Kommode mit 3 Schubladen - braun Nussbaumnachbildung 90x48x81 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_brown",
+    "appearance_walnut_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung__1384138_pe962857_s5.jpg",
   "image_sha256": "sha256:ff4de7d7a20683bcfabce502faf7dfe0739abf133f25955a1274ab5d5efe357c",
   "identity_evidence": {
@@ -87,6 +90,12 @@
       "observed_at": "2026-11-29T06:51:50.356389+00:00",
       "locator": "ikea_20593604-1 / PDF pages 8, 18, 21, 31, 32 / AI source interpretation, human review pending",
       "excerpt": "Three pairs of separate cabinet and drawer roller rails are supplied (p8); drawer members and included knobs attach in p31, with tip-in installation in p32. Four adjustable foot caps are installed in p18. Page21 explicitly describes supplied screws/plugs for most solid/hollow walls and screws without plugs for solid wood; ask a professional if uncertain. Normal motion is front translation. Knobs, rails, legs and foot caps are part of the sold chest; optional floor-protection pads are separate. No numeric wall-gap or foot-adjustment range is supplied on these pages."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+      "observed_at": "2026-11-28T17:42:57.238748+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20593604 / style-review-2026-11-28.json records[25] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20593604, field name\",\"value\":\"RÅDMANSÖ Kommode mit 3 Schubladen - braun Nussbaumnachbildung 90x48x81 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20593604, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20593604, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_walnut_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"nussbaumnachbildung\",\"normalization\":\"Literal walnut-imitation wording.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

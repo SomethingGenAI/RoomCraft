@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
   "title": "NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_anthracite"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/nordli-kommode-mit-8-schubladen-anthrazit__0555376_pe660454_s5.jpg",
   "image_sha256": "sha256:cbc3bf52d19c5aaf60ba2d24683b76d1b1f781f6d6e8110ae5bc78a926da9d28",
   "identity_evidence": {
@@ -99,6 +101,12 @@
       "observed_at": "2026-11-28T17:42:55.786316+00:00",
       "locator": "Exact selected bundle / saved product-data subProducts quantities, corroborated by #SEC_measurements-packaging",
       "excerpt": "{\"bundle_article\": \"792.117.02\", \"included_components\": [{\"article_number\": \"203.660.03\", \"quantity\": 1, \"type\": \"Deckplatte und Sockel\"}, {\"article_number\": \"603.658.55\", \"quantity\": 4, \"type\": \"Schubladenelement/2 Schubl.\"}], \"scope\": \"Included in the selected combination; not additional purchases. Component quantity is not the number of displayed package cards.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 79211702 / style-review-2026-11-28.json records[75] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 79211702, field name\",\"value\":\"NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 79211702, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 79211702, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_anthracite\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"anthrazit\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\"],\"title_tags_used\":[\"colour_anthracite\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

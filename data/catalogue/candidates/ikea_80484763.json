@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
   "title": "MICKE Schreibtisch - Eicheneff wlas 105x50 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "appearance_oak_effect"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/micke-schreibtisch-eicheneff-wlas__0921206_pe787707_s5.jpg",
   "image_sha256": "sha256:1c3b9e7fb515da2305f9dcfadba4b55c3315040009c5f55ff0512773ea329c63",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-28T21:40:54.626644+00:00",
       "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed desk with two stopped-roller drawers, lower hinged cabinet door and adjustable shelves; cabinet may be fitted left or right.\", \"configuration\": \"Bare MICKE 105x50 with supplied drawers, lower door and shelves; choose cabinet side. Optional high add-on excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk is structurally complete. The optional high add-on changes stability requirements: product page says that combination must stand against a wall; no add-on is included here.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"105\", \"depth_cm\": \"50\", \"height_cm\": \"75\", \"front\": \"Drawer/cabinet fronts and knee opening on the 105 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer-only conservative bounds supported; complete clearance remains unknown because of hinged door\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80484763 / style-review-2026-11-28.json records[78] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80484763, field name\",\"value\":\"MICKE Schreibtisch - Eicheneff wlas 105x50 cm\"}],\"attribute_mapping\":[{\"tag\":\"appearance_oak_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eicheneff\",\"normalization\":\"Literal oak-imitation/effect wording; no solid oak claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"no_explicit_normalized_colour\",\"structured_material_missing\",\"source_abbreviation_wlas_retained_unexpanded\"]}"
     }
   ],
   "fulfilment": {

@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
   "title": "KRYLBO Drehstuhl - Tonerud blau",
   "category": "chair",
-  "style_tags": [],
+  "style_tags": [
+    "colour_blue"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/krylbo-drehstuhl-tonerud-blau__1429046_pe981760_s5.jpg",
   "image_sha256": "sha256:b94204de18a2714b823f515870ff85e0723d58a25d19f7a854d3ab7b304ca94b",
   "identity_evidence": {
@@ -94,6 +96,12 @@
       "observed_at": "2026-11-28T21:58:58.822229+00:00",
       "locator": "Selected assembly review AA-2391489-5; cited finding pages only",
       "excerpt": "{\"findings\": [{\"pages\": [4, 5], \"finding\": \"Four separate fixed-glide feet bolted to hub; gas column.\"}, {\"pages\": [6, 7, 8], \"finding\": \"Seat/back connection, seat on column and height lever; no rocking operation shown.\"}, {\"pages\": [9, 10, 11], \"finding\": \"Gas-lift repair warning: trained personnel only.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 50573591 / style-review-2026-11-28.json records[51] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 50573591, field name\",\"value\":\"KRYLBO Drehstuhl - Tonerud blau\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 50573591, field color\",\"value\":\"blau\"}],\"attribute_mapping\":[{\"tag\":\"colour_blue\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"blau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

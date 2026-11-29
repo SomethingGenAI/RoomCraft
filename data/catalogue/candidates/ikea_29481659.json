@@ -5,7 +5,9 @@
   "product_url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
   "title": "KALLAX / LAGKAPTEN Schreibtischkombination - weiß 77x159x147 cm",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss__1090539_pe862076_s5.jpg",
   "image_sha256": "sha256:5c8ee168ce9442acb5c9f55e6cc57ce6f5472d97e0a2a2a4029a16dfc746897f",
   "identity_evidence": {
@@ -99,6 +101,12 @@
       "observed_at": "2026-11-28T21:40:53.991114+00:00",
       "locator": "pp. 2, 13-30; complete manual pp. 1-36; configuration and component scope",
       "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Rigid open eight-cubby KALLAX shelf joined to LAGKAPTEN top by INLAGG bars/brackets, with two height-locking OLOV legs.\", \"configuration\": \"Upright 146.5 cm shelf configuration with open cubbies, listed tabletop/connector kit and two OLOV legs; tabletop height set and legs locked at assembly. Horizontal shelf orientation and optional KALLAX inserts excluded.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Sold combination includes shelf, top, connector kit and two legs. Wall-specific screws/plugs are additional and unresolved; parts completeness does not establish installed usability.\", \"front_and_axes_status\": {\"status\": \"configuration decision pending\", \"source_width_cm\": \"76.5\", \"source_depth_cm\": \"159\", \"source_height_cm\": \"146.5\", \"front\": null, \"normalization_applied\": false, \"interpretation\": \"Source rectangle is shelf-width by projecting-table length. With chair at the free narrow table end, retain 76.5 x 159 and place shelf anchoring behind it. Seating along a long tabletop edge would instead use a 159 x 76.5 rectangle and rotate shelf-anchor/retrieval sides. The product photo establishes this arrangement but does not choose user seating or demonstrate reachability of cubbies obstructed by the tabletop.\"}, \"remaining_mechanism_limit\": \"fixed mechanism evidence supports zero normal mechanism motion; whole usable/anchored configuration remains unresolved\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 29481659 / style-review-2026-11-28.json records[29] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 29481659, field name\",\"value\":\"KALLAX / LAGKAPTEN Schreibtischkombination - weiß 77x159x147 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 29481659, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 29481659, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {

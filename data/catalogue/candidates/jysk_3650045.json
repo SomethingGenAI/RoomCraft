@@ -5,7 +5,9 @@
   "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-40x60-schwarz",
   "title": "Schreibtisch ASTRUP 40x60 schwarz",
   "category": "desk",
-  "style_tags": [],
+  "style_tags": [
+    "colour_black"
+  ],
   "image_url": "https://cdn2.jysk.com/getimage/wd3.medium/237619",
   "image_sha256": "sha256:98cbedcf589898c6aa0a251594e6871fe5d6c7d431fdefc4c7abcb3bd6655d8e",
   "identity_evidence": {
@@ -102,6 +104,12 @@
       "observed_at": "2026-11-28T20:13:55.561603+00:00",
       "locator": "Official assembly manual 5246702; 29-01-2024 Rev.1; pages 1–11; AI visual source transcription, not a retailer quotation",
       "excerpt": "{\"construction_diagram_observation\":\"Page 1 identifies ASTRUP 3650045. Pages 7–11 enumerate and assemble one fixed top, two side frames, two fixed rails and rear cross braces with bolts; page 11 shows the complete floor-standing desk. Pages 3–6 give assembly, screw-retightening and care advice. No door, drawer, hinge, slider or wall attachment is shown.\",\"configured_use\":\"Bare ASTRUP 3650045 desk with all components shown in its one-box assembly inventory; no optional accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-40x60-schwarz",
+      "observed_at": "2026-11-28T17:40:55.927403+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 3650045 / style-review-2026-11-28.json records[104] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3650045, field name\",\"value\":\"Schreibtisch ASTRUP 40x60 schwarz\"},{\"id\":\"jsonld_description\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3650045, field description\",\"value\":\"Dekorfolie und Stahl. B40 x L60 x H75 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": null,

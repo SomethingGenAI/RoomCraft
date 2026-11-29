@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
   "title": "BRIMNES Kommode mit 3 Schubladen - grau/Frostglas 78x46x95 cm",
   "category": "storage",
-  "style_tags": [],
+  "style_tags": [
+    "colour_grey",
+    "surface_frosted_glass"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/brimnes-kommode-mit-3-schubladen-grau-frostglas__1590156_pe1038796_s5.jpg",
   "image_sha256": "sha256:9b6fa09d2471d88bfa8b481072513388e826f0bfce1e7d132f44ff4d2dbedd3c",
   "identity_evidence": {
@@ -93,6 +96,12 @@
       "observed_at": "2026-11-29T06:51:55.735402+00:00",
       "locator": "ikea_30602801-1 / PDF pages 8, 10, 21, 23, 27, 28 / AI source interpretation, human review pending",
       "excerpt": "The three drawer handles and separate cabinet/drawer roller rails are supplied (p8); cabinet rails attach in p10 and drawer rails in p27. Page28 fits the included handle on the glass-front drawer and shows tip-in drawer insertion. Rear slotted brackets are fitted/tightened in p23. Page21 describes supplied wall screws/plugs and cautions against concealed services. This complete three-drawer chest includes its handles and glass front; retain the exact product-page glass-edge impact warning. The bracket slots and normal stroke are not dimensioned in these manual pages."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "observed_at": "2026-11-28T17:42:42.277102+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30602801 / style-review-2026-11-28.json records[36] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30602801, field name\",\"value\":\"BRIMNES Kommode mit 3 Schubladen - grau/Frostglas 78x46x95 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"surface_frosted_glass\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"frostglas\",\"normalization\":\"A frosted-glass surface is explicitly named; extent is unspecified.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
     }
   ],
   "fulfilment": {

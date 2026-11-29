@@ -5,7 +5,10 @@
   "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
   "title": "HEMNES Bücherregal - weiß gebeizt 90x197 cm",
   "category": "shelf",
-  "style_tags": [],
+  "style_tags": [
+    "colour_white",
+    "finish_stained"
+  ],
   "image_url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-weiss-gebeizt__1602136_pe1043228_s5.jpg",
   "image_sha256": "sha256:5acff012210dec87277bcf8c2e9cf554cab6d8302eeb4010fa514bb7c0052712",
   "identity_evidence": {
@@ -105,6 +108,12 @@
       "observed_at": "2026-11-28T21:42:38.200210+00:00",
       "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; construction and installation scope",
       "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+      "observed_at": "2026-11-28T17:42:11.626267+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90371765 / style-review-2026-11-28.json records[93] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90371765, field name\",\"value\":\"HEMNES Bücherregal - weiß gebeizt 90x197 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90371765, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90371765, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_stained\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"gebeizt\",\"normalization\":\"Literal stained finish; no colour or wood species inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
     }
   ],
   "fulfilment": {
