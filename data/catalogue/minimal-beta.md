@@ -39,9 +39,10 @@ the sleeping height. These choices do not certify ergonomics, desk/chair pairing
 or human headroom beneath a slope. The software smoke uses an explicit 60 cm walkway test
 policy, separate from catalogue acceptance.
 
-Stock expires six hours after the provider response; price and delivery evidence expire
-after 24 hours. The first required stock observation expires at **17:59:02 UTC on 29 November**.
-A later demo must refresh and review sources. Replaying a saved result cannot renew stock.
+The temporary [demo policy](beta-policy-acceptance.md) accepts price, stock and delivery
+observations for **30 days (720 hours)**, with any earlier explicit price expiry still binding.
+The earliest required deadline is **29 December 2026 at 11:54:49.928512 UTC**. Original source
+dates are unchanged; replaying a saved result cannot renew them.
 The exact-basket contract blocks product, quantity and unit-price changes, including optional
 removal and splitting an IKEA order across service groups. Different postcodes are blocked.
 

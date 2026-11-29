@@ -70,12 +70,14 @@ were approximate engineering estimates, not measured acceptance or course-comple
   €226.00. All supported baskets solved and independently passed in an authored room at their
   exact delivered budget; one cent less failed. Source audit and isolated PostgreSQL roundtrip
   passed. Original research archives retain their dates. See the [expanded beta](../data/catalogue/alternatives-beta.md).
-- Nam accepted 24 h price / 6 h stock / 24 h delivery freshness, literal attributes, chair rear
+- Nam accepted temporary local-demo 30-day price / stock / delivery freshness, literal attributes, chair rear
   max(depth, 60 cm), bed 80 cm on both sides or the explicitly selected single-person side,
   and session workflow actions. These use
   allowances remain physically unvalidated. Product/delivery approvals identify automated
   Codex review under his delegation, not human inspection. Exact quote scope blocks changed
-  products/quantities/prices; earliest required stock expires 29 Nov 17:59:02 UTC.
+  products/quantities/prices; the earliest required evidence deadline is now 29 Dec 11:54:49 UTC.
+  Observation dates are unchanged, and earlier explicit price expiry still applies. This
+  supersedes the initial 24 h / 6 h / 24 h policy for the demo, not for production use.
 - The separate [engineering demo](https://github.com/namtran3103/roomcraft-engineering-demo),
   branch feature/local-engineering-demo, commit df357c3, supports real catalogue mode
   through ROOMCRAFT_CATALOGUE_FILE and keeps synthetic fixtures isolated. The expanded product

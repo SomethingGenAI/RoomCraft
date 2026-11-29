@@ -15,8 +15,10 @@ This changes reviewed configuration capability and effective geometry, while pre
 source observation times, quantities, prices, image hashes and exact delivery quote records.
 
 Nam accepted the [minimal beta policy](beta-policy-acceptance.md); product/delivery assertions
-are explicitly automated Codex source reviews under his delegation. Fresh source observations
-expire, and changed baskets need a new quote. Original research records retain their dates and
+are explicitly automated Codex source reviews under his delegation. The temporary local-demo
+freshness window is **30 days (720 hours)** for price, stock and delivery, including required
+bed components. Actual source dates and any earlier explicit price expiry remain binding;
+this is not a new retailer check. Changed baskets need a new quote. Original research records retain their dates and
 unapproved status. The remaining 86 candidates are not released by this beta input, so the
 80–120 validated-product commitment remains incomplete. Nam explicitly accepted these 20
 reviewed selections for the current independent-A goal on 29 November; expansion and storage

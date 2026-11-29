@@ -20,7 +20,9 @@ complete beds. Indicative delivery quotes cover 18 exact three-item baskets and 
 basket; unquoted combinations are blocked. The full validated catalogue remains incomplete. See
 [catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
 [development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
-Nam's separate local engineering demo calls these libraries with isolated synthetic fixtures
+Nam's separate [local engineering demo](https://github.com/namtran3103/roomcraft-engineering-demo#readme)
+has one-command setup and a [supported-furniture guide](https://github.com/namtran3103/roomcraft-engineering-demo#supported-furniture).
+It calls these libraries with isolated synthetic fixtures
 or the opt-in reviewed real beta selection;
 its browser checks do not establish production integration, physical fit or user acceptance.
 

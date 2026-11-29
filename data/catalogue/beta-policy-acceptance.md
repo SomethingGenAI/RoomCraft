@@ -7,7 +7,9 @@ decision here; the repository instructions are unchanged. This delegation suppor
 ongoing subgroup A task, including the separate anonymous-cart quotation investigation.
 It supplies no retailer facts, product review or physical test results.
 
-The accepted [typed policy](beta-policy.json), `beta_catalogue_policy_v1`, includes exactly:
+The initially accepted choices below are historical. The later access and freshness
+extensions at the end of this record describe the current [typed policy](beta-policy.json),
+`beta_catalogue_policy_v1`.
 
 | Choice | Accepted value and scope |
 | --- | --- |
@@ -63,3 +65,34 @@ add `single_left` and `single_right` as reviewed policy/product capabilities. Th
 policy therefore has a new content hash; the original assertion above remains historical.
 Source dates and the 80 cm allowance were not renewed or changed. This extension does
 not approve storage/drawer assumptions or physical usability.
+
+## Temporary 30-day demo freshness — 29 November 2026
+
+Nam requested a one-month freshness limit for all items for the local demo. One month is
+recorded as **30 days (720 hours)** for price, destination-stock and delivery observations,
+including all required bed components. This supersedes the original 24 h / 6 h / 24 h
+windows in both the minimal and expanded reviewed beta catalogues. It tolerates older
+observations for demonstration; it does not claim that stock or prices were checked again.
+Explicit earlier price expiry, missing evidence, product reviews, postcode and exact-basket
+restrictions remain enforced. Revisit this temporary tolerance before production use.
+
+Codex recorded this configuration decision under Nam's session delegation at
+**2026-11-29 15:40:56.973355 UTC**, with policy content hash
+`sha256:9c7060dedfe1e8d0a3aaaa1059b7a5da05a56e182d082325d4c80b7d7907230b`.
+Product records, component records, delivery quotes and their original source/review dates
+are unchanged. The current snapshots are:
+
+- Minimal: `sha256:18e62f632fa5f8ce458eba789ac7793fb4d34c56ac3b91fd3f40cd08e08d3dbd`.
+- Expanded: `sha256:9090734c90a68d565f6c7b18e9c286233b5c2f36be336d67f98ed0de7a933917`.
+
+All 3 minimal and all 20 expanded selections passed current-time eligibility. The earliest
+required deadline is now **29 December 2026 at 11:54:49.928512 UTC** in both files. Historical
+source-review and solve evidence remains bound to its original snapshots and policy.
+
+Follow-up checks: 261 existing catalogue regressions passed. Nine targeted price/stock/delivery
+probes accepted the exact 30-day boundary and rejected one microsecond beyond it. Both real
+catalogues passed their earliest-deadline checks and released no items after all evidence
+expired. Exact quote resolution still accepted 18 full baskets and rejected 270 unsupported
+combinations. The separate demo passed 107 API tests, 24 Node checks and 19 live Chrome
+assertions, including a verified €243.99 real basket under the new policy. These remain
+software checks with authored room inputs, not a fresh retailer observation or human UAT.

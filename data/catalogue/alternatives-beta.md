@@ -25,13 +25,16 @@ Final checkout price, service details, access conditions, booking and stock rese
 remain unconfirmed. Source collection made read-only fulfilment calculations; the original
 anonymous five-item cart stayed unchanged. No account, checkout or purchase was made.
 
-The [accepted beta policy](beta-policy-acceptance.md) still applies: 24 h price, 6 h stock
-and 24 h delivery freshness, the fixed-chair rear-use assumption and 80 cm on both long
-bed sides. These are provisional use assumptions, not physical/ergonomic validation.
+The [accepted beta policy](beta-policy-acceptance.md) now uses a temporary **30-day (720-hour)**
+local-demo freshness window for price, stock and delivery. Earlier explicit price expiry
+still applies. The fixed-chair rear-use assumption and 80 cm bed access remain provisional:
+both long sides by default, or the explicitly chosen single-person side under the reviewed
+access profile. These are not physical/ergonomic validation.
 Bed heights are conservative complete furniture envelopes, not sleeping height or human
 headroom. Stock is checked at the exact article/bundle and postcode; separately purchased
 components have their own observations. The earliest required observation expires at
-**17:59:02.340 UTC on 29 November 2026**. Loading saved data cannot renew it.
+**11:54:49.928512 UTC on 29 December 2026** under the temporary policy. The observation dates
+are unchanged; loading saved data cannot renew them.
 
 Product and quote approvals name **Codex automated source review under Nam's delegation**.
 An independent AI audit checked source/receipt hashes, current prices, bundle child quantities,

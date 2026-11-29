@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "policy": {
     "id": "beta_catalogue_policy_v1",
-    "max_price_age_hours": 24,
-    "max_availability_age_hours": 6,
-    "max_delivery_age_hours": 24,
+    "max_price_age_hours": 720,
+    "max_availability_age_hours": 720,
+    "max_delivery_age_hours": 720,
     "style_tags": [
       "appearance_ash_effect",
       "appearance_oak_effect",
@@ -65,10 +65,10 @@
       }
     },
     "approval": {
-      "content_hash": "sha256:1165a8c84f5fd7622deac59449a02457e2bd8c3164c9df932415a24f85aba7b3",
+      "content_hash": "sha256:9c7060dedfe1e8d0a3aaaa1059b7a5da05a56e182d082325d4c80b7d7907230b",
       "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
-      "reviewed_at": "2026-11-29T14:27:43.193738Z",
-      "rationale": "Nam explicitly accepted one-person use with either one long side against a wall and 80 cm at the other required accessible long side; two-person/default use retains both 80 cm sides. This review adds the two named human-use profile capabilities only. Existing freshness, literal style vocabulary and fixed-chair/bed allowance values are unchanged. No manufacturer geometry, mechanical safety, source observation, storage rule or physical validation is supplied by this decision."
+      "reviewed_at": "2026-11-29T15:40:56.973355Z",
+      "rationale": "Nam explicitly requested a one-month freshness limit for all items for the local demo. Record one month as 30 days (720 hours) for price, destination availability and delivery evidence, including required assembly components. Source observation dates, product and quote reviews, explicit price validity dates, clearance heuristics and eligibility requirements remain unchanged. This temporary demo tolerance is not a new retailer check or assurance of current stock or prices."
     },
     "allowed_bed_access_profiles": [
       "single_left",
