@@ -19,16 +19,29 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Settle with implementation
 
-PR 2 editor draft (30 Nov 2026, Dennis's requested UI migration): reuse the unchanged
-ROO-16 TypeScript contract from `fbd6b805aee8361ee5f5e76f2cf4576f37097c2a`.
+PR 2 editor draft (30 Nov 2026, Dennis's requested UI migration): reuse the room types
+from ROO-16 `fbd6b805aee8361ee5f5e76f2cf4576f37097c2a`, with unchanged shapes;
+unused declarations and generated comments are omitted.
 Lengths are whole centimetres; origin is the bounding box's top-left, x right/y down,
 and wall offsets follow the clockwise outline. Canvas pixels are view coordinates only.
-The editor currently creates rectangular rooms and does not implement rotation or money
-editing (the shared contract uses integer euro cents). Schema/API integration review
+The editor currently creates rectangular rooms and does not edit money
+(the shared contract uses integer euro cents). Schema/API integration review
 contacts remain Luis (A) and Ishani (B); no approval of the unmerged contract is claimed.
 Sample geometry comes from prototype `1b3010d`. Its 250 cm ceiling, 60 cm radiator
 height and 30 cm window reserve are labelled demo assumptions, not measured facts or clearance policy.
 Backend validation and solver enforcement remain pending; this UI never marks a plan verified.
+At Dennis's request, pointer moves, furniture resizing and wall resizing now preview locally;
+Only Add saves a new element; Update saves an existing edit. Cancelling or changing selection
+discards that preview. Furniture and room elements support native drag-and-drop; clicks remain
+available for keyboard users. Dennis requested quarter-turn rotation in both directions:
+the editor stores facing angles 0/90/180/270 from the existing TS contract, while footprint
+checks still use the two orthogonal orientations. Backend reconciliation remains pending.
+The measurement toggle shows code-computed gaps to walls, furniture and radiators, not verified walkways.
+The preview camera stays fixed during wall resizing, so the other furniture does not shift.
+Radiators snap to the nearest wall. Room resizing preserves measured opening positions and
+keeps radiators attached to their walls. Window-access strips block furniture above the sill;
+pieces at or below sill height are allowed underneath. Radiator footprints and explicit
+reserved zones remain clear. These are frontend draft rules awaiting backend reconciliation.
 
 | When / owners | Open choice |
 | --- | --- |
@@ -41,3 +54,5 @@ Backend validation and solver enforcement remain pending; this UI never marks a 
 
 Close rows with the chosen implementation and real commands. These choices do not block unrelated
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
+
+UI refinement (2026-11-30, Dennis request): all four walls can resize independently. Left/top drags normalise domain coordinates to the new top-left origin; the preview camera compensates so existing contents stay visually stationary. Wall-bound elements stay attached to their wall. Offset inputs are removed; dragging sets wall position. Distance labels now cover every editable element kind and remain draft geometry, not solver verification.

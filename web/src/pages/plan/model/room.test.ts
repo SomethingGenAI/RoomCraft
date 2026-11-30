@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest'
-import { blockedAreas, createRoom, roomIssue, wallRect } from './room'
+import { blockedAreas, moveItem, resizeItem, resizeRoom, wallRect } from './room'
+import { createRoom } from './sample'
+import { roomIssue } from './validation'
 
 test('the prototype sample is a structurally valid draft', () => {
   expect(roomIssue(createRoom(true))).toBe('')
@@ -84,4 +86,46 @@ test('owned furniture may touch a blocked area but cannot overlap it', () => {
   expect(roomIssue(room)).toBe('')
   room.owned_items[1].placement!.x_cm = 119
   expect(roomIssue(room)).toContain('another piece')
+})
+
+test('a desk may sit below the sill; taller furniture and radiator overlaps still fail', () => {
+  const room = createRoom(false)
+  room.openings = [{ id: 'window', kind: 'window', wall: 0, offset_cm: 0, width_cm: 150, sill_height_cm: 88 }]
+  room.keep_free_zones = [{ id: 'window_clearance', label: 'Window access', x_cm: 0, y_cm: 0, w_cm: 150, d_cm: 30 }]
+  room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 100, d_cm: 55, height_cm: 88, mode: 'fixed', placement: { x_cm: 0, y_cm: 0, rotation: 0 } }]
+  expect(roomIssue(room)).toBe('')
+  room.owned_items[0].height_cm = 89
+  expect(roomIssue(room)).toContain('Window access')
+  room.owned_items[0].height_cm = 75
+  room.obstacles = [{ id: 'radiator', label: 'Radiator', kind: 'radiator', x_cm: 0, y_cm: 0, w_cm: 80, d_cm: 17, height_cm: 60 }]
+  expect(roomIssue(room)).toContain('Radiator')
+})
+
+test('radiator pointer edits snap to each wall without mutating saved geometry', () => {
+  const room = createRoom(true)
+  for (const [x, y, expected] of [[100, -5, { y_cm: 0, w_cm: 133, d_cm: 17 }], [330, 200, { x_cm: 323, w_cm: 17, d_cm: 133 }], [100, 490, { y_cm: 483, w_cm: 133, d_cm: 17 }], [-60, 200, { x_cm: 0, w_cm: 17, d_cm: 133 }]] as const) {
+    expect(moveItem(room, 'sample_radiator', x, y).obstacles[0]).toMatchObject(expected)
+  }
+  expect(room.obstacles[0]).toMatchObject({ x_cm: 186, y_cm: 0, w_cm: 133, d_cm: 17 })
+})
+
+test('resizing preserves rotation and rejects a room that cuts through existing furniture', () => {
+  const room = createRoom(true)
+  const bed = room.owned_items[0]
+  bed.placement!.rotation = 90
+  const next = resizeItem(room, bed.id, { id: bed.id, x_cm: 20, y_cm: 100, w_cm: 200, d_cm: 140 })
+  expect(next.owned_items[0]).toMatchObject({ w_cm: 140, d_cm: 200, placement: { x_cm: 20, y_cm: 100, rotation: 90 } })
+  expect(bed.w_cm).toBe(144)
+  expect(roomIssue(resizeRoom(createRoom(true), 330, 500))).toContain('inside the room')
+})
+
+test('wall resizing preserves opening positions and keeps mounted heaters attached', () => {
+  const room = createRoom(true)
+  const next = resizeRoom(room, 390, 550)
+  const door = next.openings.find(opening => opening.kind === 'door')!
+  expect(wallRect(next, door.wall, door.offset_cm, door.width_cm, 0).x_cm).toBe(66)
+  expect(roomIssue(next)).toBe('')
+  const mounted = moveItem(room, 'sample_radiator', 330, 200)
+  expect(resizeRoom(mounted, 390, 550).obstacles[0].x_cm).toBe(373)
+  expect(room.outline[2]).toEqual({ x_cm: 340, y_cm: 500 })
 })

@@ -13,7 +13,6 @@ export default function Welcome({ headingRef, onStart }: WelcomeProps) {
         <p>Try the furniture you love in the room you have. See what fits before you buy.</p>
         <div className="welcome-actions">
           <button type="button" className="primary" onClick={() => onStart(false)}>Create my room</button>
-          <button type="button" className="text-button" onClick={() => onStart(true)}>Try the 17 m² example</button>
         </div>
       </div>
       <img src="/make-room.webp" alt="Sunlit living room with a linen sofa and warm walnut furniture" />
