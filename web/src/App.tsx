@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Welcome from './Welcome.tsx'
+import RoomEditor from './RoomEditor.tsx'
 
 const steps = [
   { label: 'Plan', title: 'Create your room', description: 'Add your photos and set the room dimensions.', next: 'Continue to photos' },
@@ -81,6 +82,7 @@ export default function App() {
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
               <p>No furnishing plan has been verified.</p>
             </section>
+            {step === 0 && <RoomEditor />}
           </>
         )}
       </main>
