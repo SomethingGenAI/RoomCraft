@@ -1,0 +1,1556 @@
+{
+  "generated_at": "2026-11-30T15:20:29.599580+00:00",
+  "scope": "22 additional source-reviewed fixed freestanding configurations; research records only, no commerce, human-use policy or eligibility approval inferred",
+  "operator": "Nam Tran",
+  "reviewer": "Codex automated source review under session delegation",
+  "model": "unknown",
+  "proposed_tags": [
+    "appearance_oak_effect",
+    "appearance_walnut_effect",
+    "colour_beige",
+    "colour_black",
+    "colour_dark_grey",
+    "colour_grey",
+    "colour_ivory",
+    "colour_light_beige",
+    "colour_red",
+    "colour_white",
+    "colour_yellow",
+    "construction_upholstered",
+    "material_acacia",
+    "material_bamboo",
+    "material_oak"
+  ],
+  "products": [
+    {
+      "product_id": "ikea_30152638",
+      "category": "shoe_rack",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_30152638.json",
+      "raw_candidate_sha256": "sha256:501e67d404ea8e13f835da13cf81860ff68357e4e2c202f5e0fe2d214e2283c5",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+        "sku": "30152638",
+        "category": "shoe_rack",
+        "started_at": "2026-11-30T15:12:57.436040+00:00",
+        "observed_at": "2026-11-30T15:12:58.593210+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:aeda42b2a4a4c549858474364981b76a9b4233a5588a457ccf6f43b4b9bf070e",
+        "bytes": 1148744
+      },
+      "manuals": [
+        {
+          "sku": "30152638",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-schuhaufbewahrung-weiss__AA-1144848-2-2.pdf",
+          "started_at": "2026-11-30T15:13:17.703212+00:00",
+          "observed_at": "2026-11-30T15:13:17.976200+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:17 GMT",
+          "content_type": "application/pdf",
+          "bytes": 1110706,
+          "sha256": "sha256:79a08ddc8fbfb4183a4b5d63ceb6c8f591c3b25c057b364da6d76646ce9a63bb",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/30152638-AA-1144848-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One standalone unstacked rack; local front is the long open shoe-access side. Fit claim covers the complete furniture frame only. Optional shoes/objects projecting beyond it are outside the verified envelope; do not invent a universal shoe size.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_30152638",
+        "url": "https://www.ikea.com/de/de/images/products/tjusig-schuhaufbewahrung-weiss__0710717_pe727738_s5.jpg",
+        "started_at": "2026-11-30T15:20:27.708038+00:00",
+        "observed_at": "2026-11-30T15:20:27.860411+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:27 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 121848,
+        "sha256": "sha256:f59b7bf3b70d324da15685d079232dbc8c903bc24fef91893ff8764be62c8e5f"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_30152638.json",
+      "candidate_sha256": "sha256:51169c69680415ebee01b625256ce07cc7e8275b27f81106dcd30d2e9b7c1eff",
+      "additional_documents": [
+        {
+          "product_id": "ikea_30152638",
+          "url": "https://www.ikea.com/de/de/manuals/tjusig-schuhaufbewahrung-weiss__AA-2180177-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:23.586277+00:00",
+          "started_at": "2026-11-30T15:22:23.270599+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_30152638-care-AA-2180177-2-2.pdf",
+          "pages": 1
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_50152703",
+      "category": "shoe_storage_bench",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50152703.json",
+      "raw_candidate_sha256": "sha256:31941a7ba737aae79860a397333b8c891d8e08d40083e16822128fc2f7f609bf",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+        "sku": "50152703",
+        "category": "shoe_storage_bench",
+        "started_at": "2026-11-30T15:12:57.436469+00:00",
+        "observed_at": "2026-11-30T15:12:58.342122+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:7c0c9b14f38227afed18b44e49ffef9dc32b83e32128b3560fd37177ad05b695",
+        "bytes": 1151868
+      },
+      "manuals": [
+        {
+          "sku": "50152703",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-bank-mit-schuhablage-schwarz__AA-354147-1-2.pdf",
+          "started_at": "2026-11-30T15:13:17.703617+00:00",
+          "observed_at": "2026-11-30T15:13:17.943487+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:17 GMT",
+          "content_type": "application/pdf",
+          "bytes": 427592,
+          "sha256": "sha256:d8f8114dbf56dd85f6edcdd3a9ae96deb7708af5a5e161c251c0a1071b80c4e6",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/50152703-AA-354147-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary bench; local front is the108cm open seating/storage side. Furniture body only; optional projecting shoes/contents are outside claim. Human sitting/approach allowance must be separately accepted.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_50152703",
+        "url": "https://www.ikea.com/de/de/images/products/tjusig-bank-mit-schuhablage-schwarz__0710719_pe727740_s5.jpg",
+        "started_at": "2026-11-30T15:20:27.707322+00:00",
+        "observed_at": "2026-11-30T15:20:27.863380+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:27 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 104682,
+        "sha256": "sha256:7ce11d4befdd006beca54615a2a30560f4ac74770e5757ddefc80de71be86372"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_50152703.json",
+      "candidate_sha256": "sha256:5c9299806fb64f7e9380da58578fb471f5abc308a1bee1730a13e70d26c43636",
+      "additional_documents": [
+        {
+          "product_id": "ikea_50152703",
+          "url": "https://www.ikea.com/de/de/manuals/tjusig-bank-mit-schuhablage-schwarz__AA-2180177-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:23.464201+00:00",
+          "started_at": "2026-11-30T15:22:23.270248+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50152703-care-AA-2180177-2-2.pdf",
+          "pages": 1
+        },
+        {
+          "product_id": "ikea_50152703",
+          "url": "https://www.ikea.com/de/de/manuals/tjusig-bank-mit-schuhablage-schwarz__AA-2626364-1-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:23.741081+00:00",
+          "started_at": "2026-11-30T15:22:23.542512+00:00",
+          "sha256": "sha256:b094a997d765e834f8a52833999d9fd2626908a3981477de42dc299401462888",
+          "bytes": 667468,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50152703-care-AA-2626364-1-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_70152702",
+      "category": "shoe_storage_bench",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_70152702.json",
+      "raw_candidate_sha256": "sha256:200edd8ac0ac5979017605bd31f3160f309c177962dbf0a1463b391a59855a4e",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-weiss-70152702/",
+        "sku": "70152702",
+        "category": "shoe_storage_bench",
+        "started_at": "2026-11-30T15:12:58.381252+00:00",
+        "observed_at": "2026-11-30T15:12:59.192560+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:23b2fd1be85ab62c2743b6e0d3bcde4e7f342f570040fe3b31ee9b0b8e1122f3",
+        "bytes": 1194995
+      },
+      "manuals": [
+        {
+          "sku": "70152702",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-bank-mit-schuhablage-weiss__AA-354147-1-2.pdf",
+          "started_at": "2026-11-30T15:13:18.591857+00:00",
+          "observed_at": "2026-11-30T15:13:18.732604+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:18 GMT",
+          "content_type": "application/pdf",
+          "bytes": 427592,
+          "sha256": "sha256:d8f8114dbf56dd85f6edcdd3a9ae96deb7708af5a5e161c251c0a1071b80c4e6",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/70152702-AA-354147-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary bench; local front is the108cm open seating/storage side. Furniture body only; optional projecting shoes/contents are outside claim. Human sitting/approach allowance must be separately accepted.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_70152702",
+        "url": "https://www.ikea.com/de/de/images/products/tjusig-bank-mit-schuhablage-weiss__0710725_pe727746_s5.jpg",
+        "started_at": "2026-11-30T15:20:27.877039+00:00",
+        "observed_at": "2026-11-30T15:20:27.998783+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:27 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 103033,
+        "sha256": "sha256:e51a0c7283663cb90ea3c5a0bffbbd2694ca2f5eadc2d9f337f0d75521435110"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_70152702.json",
+      "candidate_sha256": "sha256:35c0ae7c137f16fd72663d3a99b7dd9ed4ca45d30bb78452bf6fee77843e77b5",
+      "additional_documents": [
+        {
+          "product_id": "ikea_70152702",
+          "url": "https://www.ikea.com/de/de/manuals/tjusig-bank-mit-schuhablage-weiss__AA-2180177-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:23.809419+00:00",
+          "started_at": "2026-11-30T15:22:23.643401+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_70152702-care-AA-2180177-2-2.pdf",
+          "pages": 1
+        },
+        {
+          "product_id": "ikea_70152702",
+          "url": "https://www.ikea.com/de/de/manuals/tjusig-bank-mit-schuhablage-weiss__AA-2626364-1-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:23.960937+00:00",
+          "started_at": "2026-11-30T15:22:23.790403+00:00",
+          "sha256": "sha256:b094a997d765e834f8a52833999d9fd2626908a3981477de42dc299401462888",
+          "bytes": 667468,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_70152702-care-AA-2626364-1-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_40177233",
+      "category": "clothes_rail",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_40177233.json",
+      "raw_candidate_sha256": "sha256:37bc2a48271a1f10cbec854fe847f7dcd047979ac25531c34ef1d1beab76874b",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+        "sku": "40177233",
+        "category": "clothes_rail",
+        "started_at": "2026-11-30T15:12:58.623904+00:00",
+        "observed_at": "2026-11-30T15:12:59.863253+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:3833e8f1a3d1bc89f22195ad2c4ce513c9a8235909e7252bdd65d11fa2d4f47a",
+        "bytes": 1129830
+      },
+      "manuals": [
+        {
+          "sku": "40177233",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/turbo-kleiderstaender-innen-aussen-schwarz__AA-479166-3-2.pdf",
+          "started_at": "2026-11-30T15:13:18.607746+00:00",
+          "observed_at": "2026-11-30T15:13:18.757500+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:18 GMT",
+          "content_type": "application/pdf",
+          "bytes": 249050,
+          "sha256": "sha256:c5b4a5cc1b801089de3f44b7bf17e5d5c493a054cc08e2b74763b203715250ec",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/40177233-AA-479166-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One fixed clothes rail; local front is the117cm rail face. Complete furniture frame only; user hangers/garments protruding beyond it are outside fit claim, not a universal mandatory invented garment envelope.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_40177233",
+        "url": "https://www.ikea.com/de/de/images/products/turbo-kleiderstaender-innen-aussen-schwarz__0710718_pe727739_s5.jpg",
+        "started_at": "2026-11-30T15:20:27.877112+00:00",
+        "observed_at": "2026-11-30T15:20:27.975541+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:27 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 63859,
+        "sha256": "sha256:46b76407aefe780f5c6338c147b598165ac4694887e1da74fcdfd7511cdae55e"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_40177233.json",
+      "candidate_sha256": "sha256:8f93b5f9aa5dd2463e8f3b71b3ca4397ee16fb7ec8b75a5934a53d9af8feb75e",
+      "additional_documents": [
+        {
+          "product_id": "ikea_40177233",
+          "url": "https://www.ikea.com/de/de/manuals/turbo-kleiderstaender-innen-aussen-schwarz__AA-2180177-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.114724+00:00",
+          "started_at": "2026-11-30T15:22:23.859044+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_40177233-care-AA-2180177-2-2.pdf",
+          "pages": 1
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_10415594",
+      "category": "coat_rack",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_10415594.json",
+      "raw_candidate_sha256": "sha256:d482283081cbbc1eaf141b28cec5d76ab3e663d28686865fad0806c8ecd8cc44",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+        "sku": "10415594",
+        "category": "coat_rack",
+        "started_at": "2026-11-30T15:12:59.229366+00:00",
+        "observed_at": "2026-11-30T15:12:59.923211+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:732024770d3b21ae14a649da9b8f3f5dbe09ae98994fee2c7c5cc517e9c51983",
+        "bytes": 1171559
+      },
+      "manuals": [
+        {
+          "sku": "10415594",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ekrar-garderobenstaender-weiss__AA-2060193-4-2.pdf",
+          "started_at": "2026-11-30T15:13:18.984711+00:00",
+          "observed_at": "2026-11-30T15:13:19.194446+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:19 GMT",
+          "content_type": "application/pdf",
+          "bytes": 963473,
+          "sha256": "sha256:25bd341c5dbdd7d47761bdc3382c9b253d963b1b3e4a7d41e059a53f13953ef0",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/10415594-AA-2060193-4-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary coat rack in conservative63x63cm square from published unqualified overall diameter63. Dimension drawing also labels51cm between leg endpoints, not a smaller overall diameter. Fit claim covers complete frame; optional clothing projecting beyond it is outside claim. Approach from a chosen open sector.",
+      "human_review": "pending",
+      "approval": "none",
+      "dimension_image": {
+        "url": "https://www.ikea.com/de/de/images/products/ekrar-garderobenstaender-weiss__1591594_pe1039576_s5.jpg",
+        "status": 200,
+        "observed_at": "2026-11-30T15:18:46.036624+00:00",
+        "sha256": "sha256:acaa33a4f36c56535535dbfaa114b403fcaba272eb8cab48a65670ea07ada0cf",
+        "bytes": 113489
+      },
+      "image": {
+        "product_id": "ikea_10415594",
+        "url": "https://www.ikea.com/de/de/images/products/ekrar-garderobenstaender-weiss__0710637_pe727670_s5.jpg",
+        "started_at": "2026-11-30T15:20:27.981138+00:00",
+        "observed_at": "2026-11-30T15:20:28.082151+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 29126,
+        "sha256": "sha256:c15d31d791f74a6bc26bfda4314e18f67144b83bb6c3432d4729df44f202569f"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_10415594.json",
+      "candidate_sha256": "sha256:53fea8a8ac111a46e5abab879fb083d0de289f403748bdd4b6eabb11cb624e5a",
+      "additional_documents": [],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_20585883",
+      "category": "shoe_rack",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20585883.json",
+      "raw_candidate_sha256": "sha256:f2601686d7009b6606b4aa3aac9e9e786b787ca109e6a86168113d2ca8660a7a",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+        "sku": "20585883",
+        "category": "shoe_rack",
+        "started_at": "2026-11-30T15:13:00.880954+00:00",
+        "observed_at": "2026-11-30T15:13:01.607801+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:e185a1d2b7b3d621c1302325b4176ceff69c70dacc77c619f0a18e0de0a120a6",
+        "bytes": 1142721
+      },
+      "manuals": [
+        {
+          "sku": "20585883",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/aelganaes-schuhaufbewahrung-schwarz__AA-2479208-2-2.pdf",
+          "started_at": "2026-11-30T15:13:20.039728+00:00",
+          "observed_at": "2026-11-30T15:13:20.325775+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:20 GMT",
+          "content_type": "application/pdf",
+          "bytes": 2148200,
+          "sha256": "sha256:a1e5b841a67df556f625318bca048e581b902685b63c717a0e374ef708ba7da2",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/20585883-AA-2479208-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "Horizontal trays only, bolts tightened before use; source dimension drawing explicitly shows76x24x59cm in this configuration. Local front is the long76cm open side. Contents projecting beyond the furniture body are outside claim.",
+      "human_review": "pending",
+      "approval": "none",
+      "dimension_image": {
+        "url": "https://www.ikea.com/de/de/images/products/aelganaes-schuhaufbewahrung-schwarz__1328246_pe944760_s5.jpg",
+        "status": 200,
+        "observed_at": "2026-11-30T15:18:46.156003+00:00",
+        "sha256": "sha256:dc1b21237e8671dbcd826c22a76032e29b43b3d2f75f02be2c0670981614ef3c",
+        "bytes": 174624
+      },
+      "image": {
+        "product_id": "ikea_20585883",
+        "url": "https://www.ikea.com/de/de/images/products/aelganaes-schuhaufbewahrung-schwarz__1358334_pe953840_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.010802+00:00",
+        "observed_at": "2026-11-30T15:20:28.148218+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 304115,
+        "sha256": "sha256:6ad23a3b11a51420a27d42de5692111e858e9326fc6ba839668468f0ac58a5d6"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20585883.json",
+      "candidate_sha256": "sha256:269f0e86a3bb9d1238b5fbf0000237b95914ad4174dd9920cf9ee39be013a2d0",
+      "additional_documents": [
+        {
+          "product_id": "ikea_20585883",
+          "url": "https://www.ikea.com/de/de/manuals/aelganaes-schuhaufbewahrung-schwarz__AA-2180177-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.325308+00:00",
+          "started_at": "2026-11-30T15:22:24.006724+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20585883-care-AA-2180177-2-2.pdf",
+          "pages": 1
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_60549416",
+      "category": "bench",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_60549416.json",
+      "raw_candidate_sha256": "sha256:bb34ff98080d5ca1d4e631b9d45a3afb2942e3be5d4917df317d21f2cf375dae",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ragrund-bank-bambus-60549416/",
+        "sku": "60549416",
+        "category": "bench",
+        "started_at": "2026-11-30T15:13:02.233201+00:00",
+        "observed_at": "2026-11-30T15:13:02.918938+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:6a2a0544730927a4da7988aaf723f3d97be3e50fe5787e8a9a2aa845a15f24e2",
+        "bytes": 1107832
+      },
+      "manuals": [
+        {
+          "sku": "60549416",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ragrund-bank-bambus__AA-2341993-1-2.pdf",
+          "started_at": "2026-11-30T15:13:21.265717+00:00",
+          "observed_at": "2026-11-30T15:13:21.587891+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:21 GMT",
+          "content_type": "application/pdf",
+          "bytes": 821231,
+          "sha256": "sha256:3329a9602544a6f8576ea0a268b4e44aad0fd1e743d340057c7f5dc73e5a3b60",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/60549416-AA-2341993-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary bench; local front is the78cm seat/shelf side. Source complete78x37x47cm frame. Optional projecting objects outside claim; no storage capacity or ergonomic certification.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_60549416",
+        "url": "https://www.ikea.com/de/de/images/products/ragrund-bank-bambus__1195964_pe902668_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.096040+00:00",
+        "observed_at": "2026-11-30T15:20:28.308419+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 193929,
+        "sha256": "sha256:33ad3a954b657e29d7ac81fd1ae00d23d75230a613ce93ee4accc28b15ae90af"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_60549416.json",
+      "candidate_sha256": "sha256:4d3abf4e8f13458e97430c1c78347f51b8e05abfaf8167caa4cd8a931785752d",
+      "additional_documents": [
+        {
+          "product_id": "ikea_60549416",
+          "url": "https://www.ikea.com/de/de/manuals/ragrund-bank-bambus__AA-2134801-1-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.320125+00:00",
+          "started_at": "2026-11-30T15:22:24.166983+00:00",
+          "sha256": "sha256:c9ee9cdb6c29afb004e41a6d15c94ce9f1b3750e48cc7320417968e376eab36c",
+          "bytes": 507652,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_60549416-care-AA-2134801-1-2.pdf",
+          "pages": 1
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_20576162",
+      "category": "bench",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20576162.json",
+      "raw_candidate_sha256": "sha256:9531c6287b56a19821ce03465dc0f47b22a84b5af249e1636fe7b8e0cbd3f17e",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/storedamm-bank-akazie-20576162/",
+        "sku": "20576162",
+        "category": "bench",
+        "started_at": "2026-11-30T15:13:02.896429+00:00",
+        "observed_at": "2026-11-30T15:13:04.019446+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:eec64e2f868b76c7e8269c5c4a0d868dd1ce98eac8b346eebd16473ad95496be",
+        "bytes": 1250206
+      },
+      "manuals": [
+        {
+          "sku": "20576162",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/storedamm-bank-akazie__AA-2478250-1-2.pdf",
+          "started_at": "2026-11-30T15:13:21.774084+00:00",
+          "observed_at": "2026-11-30T15:13:22.081402+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:21 GMT",
+          "content_type": "application/pdf",
+          "bytes": 465278,
+          "sha256": "sha256:9e311574b27032d8b97ca6b4c50817f5c94716739b96284bccc49956d4d6adb0",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/20576162-AA-2478250-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary bench; long63cm side is canonical front, mapping source length63/width31 to width63/depth31. Human sitting/approach is a policy assumption, not a sourced clearance.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_20576162",
+        "url": "https://www.ikea.com/de/de/images/products/storedamm-bank-akazie__1377199_pe960795_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.164484+00:00",
+        "observed_at": "2026-11-30T15:20:28.346037+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 161823,
+        "sha256": "sha256:c83cac87e43be1418eac79d0a40c147665ddcfebaee8b4819b0f6d19376ad3c7"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20576162.json",
+      "candidate_sha256": "sha256:ed9a63da9f58e89d9f23995217b59f0865f4878acfc8506dcbb702f6280a941d",
+      "additional_documents": [],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_50345957",
+      "category": "bench",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50345957.json",
+      "raw_candidate_sha256": "sha256:d1c1d13e46088dd1be73280ddd20fd5c07027f3041c3777b6fd361227bc6fc6a",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+        "sku": "50345957",
+        "category": "bench",
+        "started_at": "2026-11-30T15:13:03.992925+00:00",
+        "observed_at": "2026-11-30T15:13:05.375248+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:93ffcf7060386395072c5cf87afec49c19f97be1cf92d3d41b517f8473ff5b2c",
+        "bytes": 1134042
+      },
+      "manuals": [
+        {
+          "sku": "50345957",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/muskan-bank-weiss__AA-2009545-2-1.pdf",
+          "started_at": "2026-11-30T15:13:22.528179+00:00",
+          "observed_at": "2026-11-30T15:13:22.743072+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:22 GMT",
+          "content_type": "application/pdf",
+          "bytes": 331631,
+          "sha256": "sha256:9ea00f8113f0a8d062657d1a4c67c36b3cb25f2f72b24f0d1b80ff20ef190706",
+          "complete": true,
+          "pages": 2,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/50345957-AA-2009545-2-1.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary bench; long58cm side is canonical front, mapping source length58/width38 to width58/depth38. Optional stored objects stay outside claim if they project beyond frame.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_50345957",
+        "url": "https://www.ikea.com/de/de/images/products/muskan-bank-weiss__0464211_pe609302_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.316943+00:00",
+        "observed_at": "2026-11-30T15:20:28.421355+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 86224,
+        "sha256": "sha256:661fad3d2b2668af52e5b61db64b6c1d26c0f39878db6d1b136b998731721b3e"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_50345957.json",
+      "candidate_sha256": "sha256:cd2a9771867d99c8fac09cb4d44c5dc02b82a7921b1ca73c8edeed3ff6144db7",
+      "additional_documents": [
+        {
+          "product_id": "ikea_50345957",
+          "url": "https://www.ikea.com/de/de/manuals/muskan-bank-weiss__AA-2120737-5-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.652031+00:00",
+          "started_at": "2026-11-30T15:22:24.368281+00:00",
+          "sha256": "sha256:35a403093f46b70e3e7fe3790aafd5050fb3ebed3f68a1cac2dbdb31a5144df0",
+          "bytes": 1857241,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50345957-care-AA-2120737-5-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_90570246",
+      "category": "pouf",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_90570246.json",
+      "raw_candidate_sha256": "sha256:8ec094985a5f1f8e5bc857616ab21a157b6f131618ea80510a1d416e2331a36a",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+        "sku": "90570246",
+        "category": "pouf",
+        "started_at": "2026-11-30T15:13:04.931102+00:00",
+        "observed_at": "2026-11-30T15:13:05.978898+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:c236b12f667760f853ec5a07e26fa13b29a73da3cec73ede5a5a54bde61a92b3",
+        "bytes": 1156203
+      },
+      "manuals": [
+        {
+          "sku": "90570246",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/emmisloev-pouf-skiftebo-gelb__AA-2412614-3-2.pdf",
+          "started_at": "2026-11-30T15:13:22.665228+00:00",
+          "observed_at": "2026-11-30T15:13:22.827866+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:22 GMT",
+          "content_type": "application/pdf",
+          "bytes": 158062,
+          "sha256": "sha256:97c3206fc28e6bc06477ec07d45964d2062a9cf9c738057cbeba3c80c5d28271",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/90570246-AA-2412614-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One complete stationary pouf with seat fully inserted. Conservative42x42 square encloses the published overall diameter42; height43. Choose one approach sector; not a rolling desk chair or desk/table pairing.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_90570246",
+        "url": "https://www.ikea.com/de/de/images/products/emmisloev-pouf-skiftebo-gelb__1331163_pe945910_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.349819+00:00",
+        "observed_at": "2026-11-30T15:20:28.525646+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 656145,
+        "sha256": "sha256:6dfc74732decf4a1c111c1b9c3f4380f5b0e00ff1f59308ec242c53ea46bdd36"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_90570246.json",
+      "candidate_sha256": "sha256:3d86c6f21c3ca428aa6444af4e769ca968612d066ad177e540a2bfdec0edf109",
+      "additional_documents": [],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_90525961",
+      "category": "pouf",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_90525961.json",
+      "raw_candidate_sha256": "sha256:b5187cdf6f42ff2c1df9c9f468a76a7d3e108dbb88a0e96479f6ba01f04bd34c",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-vissle-dunkelgrau-90525961/",
+        "sku": "90525961",
+        "category": "pouf",
+        "started_at": "2026-11-30T15:13:05.411038+00:00",
+        "observed_at": "2026-11-30T15:13:06.297166+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:e3af2843add495445462a0ed056fbeb57c7888f7baf8ba5ac9b95366ec800936",
+        "bytes": 1195593
+      },
+      "manuals": [
+        {
+          "sku": "90525961",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/emmisloev-pouf-vissle-dunkelgrau__AA-2412614-3-2.pdf",
+          "started_at": "2026-11-30T15:13:22.947085+00:00",
+          "observed_at": "2026-11-30T15:13:23.170775+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:23 GMT",
+          "content_type": "application/pdf",
+          "bytes": 158062,
+          "sha256": "sha256:97c3206fc28e6bc06477ec07d45964d2062a9cf9c738057cbeba3c80c5d28271",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/90525961-AA-2412614-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One complete stationary pouf with seat fully inserted. Conservative42x42 square encloses the published overall diameter42; height43. Choose one approach sector; not a rolling desk chair or desk/table pairing.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_90525961",
+        "url": "https://www.ikea.com/de/de/images/products/emmisloev-pouf-vissle-dunkelgrau__1331178_pe945916_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.426755+00:00",
+        "observed_at": "2026-11-30T15:20:28.582089+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 372765,
+        "sha256": "sha256:5049d5a358bb2367f1bd2e018f62518c4d1c474b6ad3f69414188945d7dbb25a"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_90525961.json",
+      "candidate_sha256": "sha256:06a8503cc67fa47e4aab802cd08b5e32d47b00ac836c7285dffdea79d3872fd4",
+      "additional_documents": [],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_20573286",
+      "category": "footstool",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20573286.json",
+      "raw_candidate_sha256": "sha256:ab10f648cf977783bafd5db497b773ef48a203325f265ec6dd68d4aa7111fd1b",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+        "sku": "20573286",
+        "category": "footstool",
+        "started_at": "2026-11-30T15:13:06.014198+00:00",
+        "observed_at": "2026-11-30T15:13:07.345881+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:f5a8d69e74ae50a48075c48ca79b1c8e0d78f4d4d273caf501a45edde2fac16f",
+        "bytes": 1138216
+      },
+      "manuals": [
+        {
+          "sku": "20573286",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/glostad-hocker-knisa-dunkelgrau__AA-2506395-2-2.pdf",
+          "started_at": "2026-11-30T15:13:23.005119+00:00",
+          "observed_at": "2026-11-30T15:13:23.221024+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:23 GMT",
+          "content_type": "application/pdf",
+          "bytes": 304603,
+          "sha256": "sha256:2b4edfca040ea59b0758e9414ebc6dd89ccd121f69a37b4e71ae2921d2cdfa0b",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/20573286-AA-2506395-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "Standalone footstool58x68x41 with optional sofa brackets removed/stored separately. No connected-sofa configuration, translation under furniture or combined-seat legroom claim. Choose one58cm edge as local front.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_20573286",
+        "url": "https://www.ikea.com/de/de/images/products/glostad-hocker-knisa-dunkelgrau__1577731_pe1033478_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.541314+00:00",
+        "observed_at": "2026-11-30T15:20:28.662338+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 180076,
+        "sha256": "sha256:2aa5905e060c85ba33d2d4c5a12407a1e9c70214c785a626807b90e795a9e7d4"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20573286.json",
+      "candidate_sha256": "sha256:56c5f7750df636ee58dd1d287d8c51fee00c414854ece8547f2a88ae3618f23a",
+      "additional_documents": [
+        {
+          "product_id": "ikea_20573286",
+          "url": "https://www.ikea.com/de/de/manuals/glostad-hocker-knisa-dunkelgrau__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.507311+00:00",
+          "started_at": "2026-11-30T15:22:24.369010+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20573286-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_10624413",
+      "category": "footstool",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_10624413.json",
+      "raw_candidate_sha256": "sha256:3b51ee65d2bbbf2a322148ab366552f5f94ac2e2035feff89fb5172af85105b0",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ekenaeset-hocker-eichenachbildung-axvall-elfenbeinweiss-10624413/",
+        "sku": "10624413",
+        "category": "footstool",
+        "started_at": "2026-11-30T15:13:06.327721+00:00",
+        "observed_at": "2026-11-30T15:13:07.234992+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:13c0a757fe27bf96900349be751acb51340989167a41c914af736902cd1368e4",
+        "bytes": 1111096
+      },
+      "manuals": [
+        {
+          "sku": "10624413",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-hocker-eichenachbildung-axvall-elfenbeinweiss__AA-2620960-2-2.pdf",
+          "started_at": "2026-11-30T15:13:23.360083+00:00",
+          "observed_at": "2026-11-30T15:13:23.478806+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:23 GMT",
+          "content_type": "application/pdf",
+          "bytes": 158284,
+          "sha256": "sha256:b11862d315bcc8f06cc8cd86e6ea9e63efed33b30d82e259f4b3e48b5b2e6311",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/10624413-AA-2620960-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary footstool; local front is the59cm seat edge. Whole furniture59x43x40cm. No desk-chair pullback, combined-chair/footstool legroom or under-table placement claim.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_10624413",
+        "url": "https://www.ikea.com/de/de/images/products/ekenaeset-hocker-eichenachbildung-axvall-elfenbeinweiss__1489635_pe1003905_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.591726+00:00",
+        "observed_at": "2026-11-30T15:20:28.810696+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 156785,
+        "sha256": "sha256:39930bfd160e93bdf39aa4913a6c9af5d4496485b6390debbc07b986f6e66610"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_10624413.json",
+      "candidate_sha256": "sha256:9b57788b80786ea0b110bcd8fc0e95cded613170b1763a43d5cf5c7dc07982b8",
+      "additional_documents": [
+        {
+          "product_id": "ikea_10624413",
+          "url": "https://www.ikea.com/de/de/manuals/ekenaeset-hocker-eichenachbildung-axvall-elfenbeinweiss__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.813849+00:00",
+          "started_at": "2026-11-30T15:22:24.550598+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_10624413-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_90624428",
+      "category": "footstool",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_90624428.json",
+      "raw_candidate_sha256": "sha256:f833619452508b84819ad33c1d9a548a3eb49def293a596d7408475a7fc488bd",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ekenaeset-hocker-nussbaumnachbildung-kilanda-hellbeige-90624428/",
+        "sku": "90624428",
+        "category": "footstool",
+        "started_at": "2026-11-30T15:13:07.267607+00:00",
+        "observed_at": "2026-11-30T15:13:08.139362+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:9575638dde7837edf3a392c953c69f1ced2c4be0f62c82ba2e326a0fc0951f9a",
+        "bytes": 1110909
+      },
+      "manuals": [
+        {
+          "sku": "90624428",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-hocker-nussbaumnachbildung-kilanda-hellbeige__AA-2620960-2-2.pdf",
+          "started_at": "2026-11-30T15:13:23.551740+00:00",
+          "observed_at": "2026-11-30T15:13:23.693514+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:23 GMT",
+          "content_type": "application/pdf",
+          "bytes": 158284,
+          "sha256": "sha256:b11862d315bcc8f06cc8cd86e6ea9e63efed33b30d82e259f4b3e48b5b2e6311",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/90624428-AA-2620960-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary footstool; local front is the59cm seat edge. Whole furniture59x43x40cm. No desk-chair pullback, combined-chair/footstool legroom or under-table placement claim.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_90624428",
+        "url": "https://www.ikea.com/de/de/images/products/ekenaeset-hocker-nussbaumnachbildung-kilanda-hellbeige__1489670_pe1003912_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.681360+00:00",
+        "observed_at": "2026-11-30T15:20:28.878539+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 215637,
+        "sha256": "sha256:fc09e4ab543324550bb055e618bc04f08853a59aec8ed08581b42f002cd10aa1"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_90624428.json",
+      "candidate_sha256": "sha256:895b8e5c373821f0c200195d00208b1bd106c56cfc855fd2662ef9600025cdf6",
+      "additional_documents": [
+        {
+          "product_id": "ikea_90624428",
+          "url": "https://www.ikea.com/de/de/manuals/ekenaeset-hocker-nussbaumnachbildung-kilanda-hellbeige__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:24.857559+00:00",
+          "started_at": "2026-11-30T15:22:24.720984+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_90624428-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_60506898",
+      "category": "armchair",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_60506898.json",
+      "raw_candidate_sha256": "sha256:3bc1f0df01ac5a77449750130ee0e9352df76c8707a1b5df4ea7c523f75936b7",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+        "sku": "60506898",
+        "category": "armchair",
+        "started_at": "2026-11-30T15:13:07.377245+00:00",
+        "observed_at": "2026-11-30T15:13:08.141429+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:6b9aa1e77db9304bc9c51f8301b8a1854b0b4f3c1f5ea9813140b41c438b13ff",
+        "bytes": 1160007
+      },
+      "manuals": [
+        {
+          "sku": "60506898",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-sessel-eiche-gunnared-beige__AA-2332891-1-2.pdf",
+          "started_at": "2026-11-30T15:13:23.705326+00:00",
+          "observed_at": "2026-11-30T15:13:23.871293+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:23 GMT",
+          "content_type": "application/pdf",
+          "bytes": 506416,
+          "sha256": "sha256:7012968c5a724cf2e31b387d34ffd2f0ca00ef613597d4a45063ed5b3f1a67fe",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/60506898-AA-2332891-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary armchair with all back/arm bolts tightened and covers zipped. Local front is the64cm seat edge opposite backrest. Fixed furniture body64x78x76; not a translating desk chair.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_60506898",
+        "url": "https://www.ikea.com/de/de/images/products/ekenaeset-sessel-eiche-gunnared-beige__1046621_pe843077_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.832076+00:00",
+        "observed_at": "2026-11-30T15:20:28.962084+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 298722,
+        "sha256": "sha256:b8875c8054146c449d9d96cd119d83eba548f2a179dc61b78895ae226a3139d4"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_60506898.json",
+      "candidate_sha256": "sha256:afd19299f63bd9c04b906b8c8f528090e9852406ba5705114026c586ee3f7aaa",
+      "additional_documents": [
+        {
+          "product_id": "ikea_60506898",
+          "url": "https://www.ikea.com/de/de/manuals/ekenaeset-sessel-eiche-gunnared-beige__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.002300+00:00",
+          "started_at": "2026-11-30T15:22:24.860487+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_60506898-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_40517906",
+      "category": "armchair",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_40517906.json",
+      "raw_candidate_sha256": "sha256:36d8ae4a65a87c56c120a0452d0e6a064b1423abf5cf36d1c13e6b5f0708cebc",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-dunkelgrau-40517906/",
+        "sku": "40517906",
+        "category": "armchair",
+        "started_at": "2026-11-30T15:13:08.199259+00:00",
+        "observed_at": "2026-11-30T15:13:09.455231+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:5f7d7610314ff954896b48c233a4148716703caefa96fc2a32e4736848b9d793",
+        "bytes": 1160061
+      },
+      "manuals": [
+        {
+          "sku": "40517906",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-sessel-eiche-gunnared-dunkelgrau__AA-2332891-1-2.pdf",
+          "started_at": "2026-11-30T15:13:23.931173+00:00",
+          "observed_at": "2026-11-30T15:13:24.164661+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:24 GMT",
+          "content_type": "application/pdf",
+          "bytes": 506416,
+          "sha256": "sha256:7012968c5a724cf2e31b387d34ffd2f0ca00ef613597d4a45063ed5b3f1a67fe",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/40517906-AA-2332891-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary armchair with all back/arm bolts tightened and covers zipped. Local front is the64cm seat edge opposite backrest. Fixed furniture body64x78x76; not a translating desk chair.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_40517906",
+        "url": "https://www.ikea.com/de/de/images/products/ekenaeset-sessel-eiche-gunnared-dunkelgrau__1046617_pe843073_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.891099+00:00",
+        "observed_at": "2026-11-30T15:20:29.042026+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:28 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 353982,
+        "sha256": "sha256:d89e4006901f4710ee637e77b6e9a51883c1e68100a0b65ed2ffedc120e180d5"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_40517906.json",
+      "candidate_sha256": "sha256:4cf6d0818851e560d00bf544f1946cdd8f1ba9c75fb59b9c1300544daa6b036f",
+      "additional_documents": [
+        {
+          "product_id": "ikea_40517906",
+          "url": "https://www.ikea.com/de/de/manuals/ekenaeset-sessel-eiche-gunnared-dunkelgrau__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.042708+00:00",
+          "started_at": "2026-11-30T15:22:24.895774+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_40517906-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_20343224",
+      "category": "armchair",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20343224.json",
+      "raw_candidate_sha256": "sha256:14c9be6da2391a425e66ab6abfe17d27efa9a5fb9d7d65d2f94f9d715b5dfe95",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/strandmon-ohrensessel-nordvalla-dunkelgrau-20343224/",
+        "sku": "20343224",
+        "category": "armchair",
+        "started_at": "2026-11-30T15:13:08.201985+00:00",
+        "observed_at": "2026-11-30T15:13:08.955262+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:ec9e6f99a589b8a6e5945688edd8532c67fb54ad89727712948572c0c3a54577",
+        "bytes": 1194160
+      },
+      "manuals": [
+        {
+          "sku": "20343224",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/strandmon-ohrensessel-nordvalla-dunkelgrau__AA-2019535-9-2.pdf",
+          "started_at": "2026-11-30T15:13:24.442734+00:00",
+          "observed_at": "2026-11-30T15:13:24.717927+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:24 GMT",
+          "content_type": "application/pdf",
+          "bytes": 826447,
+          "sha256": "sha256:8789314a7b60bbdbc9a75c2a79e9ead7ed4687c3ec9a1db54898c603e8a831f4",
+          "complete": true,
+          "pages": 24,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/20343224-AA-2019535-9-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary wing armchair with all fasteners tightened and cushion fitted. Local front is the82cm seat edge opposite the backrest. Complete82x96x101cm frame; no matching footstool included.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_20343224",
+        "url": "https://www.ikea.com/de/de/images/products/strandmon-ohrensessel-nordvalla-dunkelgrau__0325432_pe517964_s5.jpg",
+        "started_at": "2026-11-30T15:20:28.976773+00:00",
+        "observed_at": "2026-11-30T15:20:29.104474+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:29 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 344754,
+        "sha256": "sha256:2f6b048bda6ec4b4a6945ec25d8ddfc04807345efa3f0dabf7f6910665860d9d"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20343224.json",
+      "candidate_sha256": "sha256:62ab1ecd2a343100d635440af35eed77451b5cc65312eeccdaeb9e94ea95241d",
+      "additional_documents": [
+        {
+          "product_id": "ikea_20343224",
+          "url": "https://www.ikea.com/de/de/manuals/strandmon-ohrensessel-nordvalla-dunkelgrau__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.312207+00:00",
+          "started_at": "2026-11-30T15:22:25.048616+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20343224-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_00613165",
+      "category": "armchair",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_00613165.json",
+      "raw_candidate_sha256": "sha256:13dec5699cd193ce416f678d1890f16162fe18a3df6d5669c5b6f8ca66a478bc",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/strandmon-ohrensessel-tibbleby-gelb-00613165/",
+        "sku": "00613165",
+        "category": "armchair",
+        "started_at": "2026-11-30T15:13:08.991502+00:00",
+        "observed_at": "2026-11-30T15:13:09.777020+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:779cee30254bae63b19448a2b797a27d09e78d77f9e3387cfb9ff7a07c697b09",
+        "bytes": 1163562
+      },
+      "manuals": [
+        {
+          "sku": "00613165",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/strandmon-ohrensessel-tibbleby-gelb__AA-2019535-9-2.pdf",
+          "started_at": "2026-11-30T15:13:24.733003+00:00",
+          "observed_at": "2026-11-30T15:13:24.896978+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:24 GMT",
+          "content_type": "application/pdf",
+          "bytes": 826447,
+          "sha256": "sha256:8789314a7b60bbdbc9a75c2a79e9ead7ed4687c3ec9a1db54898c603e8a831f4",
+          "complete": true,
+          "pages": 24,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/00613165-AA-2019535-9-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary wing armchair with all fasteners tightened and cushion fitted. Local front is the82cm seat edge opposite the backrest. Complete82x96x101cm frame; no matching footstool included.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_00613165",
+        "url": "https://www.ikea.com/de/de/images/products/strandmon-ohrensessel-tibbleby-gelb__1478945_pe999898_s5.jpg",
+        "started_at": "2026-11-30T15:20:29.052207+00:00",
+        "observed_at": "2026-11-30T15:20:29.324487+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:29 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 389424,
+        "sha256": "sha256:1804329faa3a2422a4c22d329820198f32d74b6eb1a7bed0581f9d9552c83a3b"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_00613165.json",
+      "candidate_sha256": "sha256:9f6e464075d8ec90e3734158f0a7ba79b71097065ea344ad2d15cb434b7141d1",
+      "additional_documents": [
+        {
+          "product_id": "ikea_00613165",
+          "url": "https://www.ikea.com/de/de/manuals/strandmon-ohrensessel-tibbleby-gelb__AA-2666808-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.354242+00:00",
+          "started_at": "2026-11-30T15:22:25.081704+00:00",
+          "sha256": "sha256:f9b239e3fa867c6e94157098e5e69711c36b8e46f9023ced822eb2a7392f01f3",
+          "bytes": 365065,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_00613165-care-AA-2666808-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_20523611",
+      "category": "armchair",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20523611.json",
+      "raw_candidate_sha256": "sha256:6681090cd935bb7c3bfc00f78d62875707ee20e951bc0d06485d33919ccb7ceb",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/oskarshamn-ohrensessel-tibbleby-beige-grau-20523611/",
+        "sku": "20523611",
+        "category": "armchair",
+        "started_at": "2026-11-30T15:13:09.492030+00:00",
+        "observed_at": "2026-11-30T15:13:10.245731+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:be5419903a911aec03a8b38b2cc9b7acda6c33f05c1175f99e920970222513ab",
+        "bytes": 1164393
+      },
+      "manuals": [
+        {
+          "sku": "20523611",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/oskarshamn-ohrensessel-tibbleby-beige-grau__AA-2522784-1-2.pdf",
+          "started_at": "2026-11-30T15:13:25.802158+00:00",
+          "observed_at": "2026-11-30T15:13:25.954414+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:25 GMT",
+          "content_type": "application/pdf",
+          "bytes": 498068,
+          "sha256": "sha256:abd1d38719a899522ccccc8e7e1ec5c118eb8614eaa7cff94b82f2002da5574c",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/20523611-AA-2522784-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary armchair with headrest fully inserted in correct direction per p10. Published complete82x86x99cm includes headrest. Local front is82cm seat edge. Removable-headrest maintenance is not a moving-use or lower-height plan configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_20523611",
+        "url": "https://www.ikea.com/de/de/images/products/oskarshamn-ohrensessel-tibbleby-beige-grau__1118157_pe872954_s5.jpg",
+        "started_at": "2026-11-30T15:20:29.116926+00:00",
+        "observed_at": "2026-11-30T15:20:29.392669+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:29 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 487482,
+        "sha256": "sha256:475a16e1c9de726a9a4e863876ec888e8ad9a11bb5013bbbc86f96fb77a619a3"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20523611.json",
+      "candidate_sha256": "sha256:2f45c2810ba777879cafd88266e580137660b0784dffe16b226bb052919c933b",
+      "additional_documents": [
+        {
+          "product_id": "ikea_20523611",
+          "url": "https://www.ikea.com/de/de/manuals/oskarshamn-ohrensessel-tibbleby-beige-grau__AA-2666805-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.503077+00:00",
+          "started_at": "2026-11-30T15:22:25.362673+00:00",
+          "sha256": "sha256:d24be9a5270f8ef1d3c14bcea38d5544234cdb8f07a99aa81523d9f9a06a5c44",
+          "bytes": 363991,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_20523611-care-AA-2666805-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_50521682",
+      "category": "armchair",
+      "raw_candidate_path": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50521682.json",
+      "raw_candidate_sha256": "sha256:28298cd47ab5de880d43e2d7daf6188e62d4631534b63b4960879b076047d487",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/oskarshamn-ohrensessel-tonerud-rot-50521682/",
+        "sku": "50521682",
+        "category": "armchair",
+        "started_at": "2026-11-30T15:13:09.808176+00:00",
+        "observed_at": "2026-11-30T15:13:11.037785+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:9d4c38da4ad91fe9e251de93c670cc2129f423045dc040c3f495fbd2fa75d525",
+        "bytes": 1163692
+      },
+      "manuals": [
+        {
+          "sku": "50521682",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/oskarshamn-ohrensessel-tonerud-rot__AA-2522784-1-2.pdf",
+          "started_at": "2026-11-30T15:13:25.980902+00:00",
+          "observed_at": "2026-11-30T15:13:26.211328+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:13:26 GMT",
+          "content_type": "application/pdf",
+          "bytes": 498068,
+          "sha256": "sha256:abd1d38719a899522ccccc8e7e1ec5c118eb8614eaa7cff94b82f2002da5574c",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/50521682-AA-2522784-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One stationary armchair with headrest fully inserted in correct direction per p10. Published complete82x86x99cm includes headrest. Local front is82cm seat edge. Removable-headrest maintenance is not a moving-use or lower-height plan configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_50521682",
+        "url": "https://www.ikea.com/de/de/images/products/oskarshamn-ohrensessel-tonerud-rot__1118158_pe872952_s5.jpg",
+        "started_at": "2026-11-30T15:20:29.342708+00:00",
+        "observed_at": "2026-11-30T15:20:29.483769+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:29 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 296209,
+        "sha256": "sha256:9cde9bb162b7441019cea864fe3966ffba5204d6374793439da371bb337d7dad"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_50521682.json",
+      "candidate_sha256": "sha256:173f64a6ab95f55d802c7b5a1eb8a54bf4f1bf4426c48b8fd01e68467f28649f",
+      "additional_documents": [
+        {
+          "product_id": "ikea_50521682",
+          "url": "https://www.ikea.com/de/de/manuals/oskarshamn-ohrensessel-tonerud-rot__AA-2666805-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.529469+00:00",
+          "started_at": "2026-11-30T15:22:25.393608+00:00",
+          "sha256": "sha256:d24be9a5270f8ef1d3c14bcea38d5544234cdb8f07a99aa81523d9f9a06a5c44",
+          "bytes": 363991,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_50521682-care-AA-2666805-2-2.pdf",
+          "pages": 2
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_10152639",
+      "category": "shoe_rack",
+      "raw_candidate_path": ".roomcraft-cache/freestanding-coverage-2026-11-29/ikea_10152639.json",
+      "raw_candidate_sha256": "sha256:a762db66a3111fe0301064e80c22fe9ef7c04d17677f7100df6a790a35c08aad",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-schwarz-10152639/",
+        "variant_id": "10152639",
+        "started_at": "2026-11-29T13:48:52.180379+00:00",
+        "observed_at": "2026-11-29T13:48:53.223364+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:f54330bc886c5df73cafb533253f230fe46eb7c81ad7131b8e951fe9aa14c91b",
+        "bytes": 1138089
+      },
+      "manuals": [
+        {
+          "sku": "10152639",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-schuhaufbewahrung-schwarz__AA-1144848-2-2.pdf",
+          "started_at": "2026-11-29T13:49:24.255635+00:00",
+          "observed_at": "2026-11-29T13:49:26.168548+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 13:49:24 GMT",
+          "content_type": "application/pdf",
+          "complete": true,
+          "bytes": 1110706,
+          "sha256": "sha256:79a08ddc8fbfb4183a4b5d63ceb6c8f591c3b25c057b364da6d76646ce9a63bb",
+          "pages": 8,
+          "file": ".roomcraft-cache/freestanding-coverage-2026-11-29/10152639.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One standalone unstacked rack; local front is the long open shoe-access side. Fit claim covers the complete furniture frame only. Optional shoes/objects projecting beyond it are outside the verified envelope; do not invent a universal shoe size.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_10152639",
+        "url": "https://www.ikea.com/de/de/images/products/tjusig-schuhaufbewahrung-schwarz__0710715_pe727750_s5.jpg",
+        "started_at": "2026-11-30T15:20:29.409246+00:00",
+        "observed_at": "2026-11-30T15:20:29.514035+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:29 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 108838,
+        "sha256": "sha256:73309dcc5e10006df210cac97ec767ae24f1ab0d8e2c01b0c4df4e54ebd2f1e6"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_10152639.json",
+      "candidate_sha256": "sha256:fe48775010517de349b59b340c013ba424309a5d673163d620d370c7481b995a",
+      "additional_documents": [
+        {
+          "product_id": "ikea_10152639",
+          "url": "https://www.ikea.com/de/de/manuals/tjusig-schuhaufbewahrung-schwarz__AA-2180177-2-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:22:25.814740+00:00",
+          "started_at": "2026-11-30T15:22:25.552422+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "file": ".roomcraft-cache/expansion60-intake-2026-11-30/ikea_10152639-care-AA-2180177-2-2.pdf",
+          "pages": 1
+        }
+      ],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    },
+    {
+      "product_id": "ikea_60179434",
+      "category": "clothes_rail",
+      "raw_candidate_path": ".roomcraft-cache/freestanding-storage-research-2026-11-29/ikea_60179434.json",
+      "raw_candidate_sha256": "sha256:c7bbeeb5a8844fcb1e9851fd809658408b3206222a87eab841ffe588d9375f5e",
+      "raw_replay_changed_fields": [],
+      "product_page": {
+        "sku": "60179434",
+        "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+        "started_at": "2026-11-29T12:29:27.996754+00:00",
+        "observed_at": "2026-11-29T12:29:28.691765+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "body_bytes": 1133876,
+        "body_sha256": "sha256:42ebbe51ca3436e392ffa6a2c886096a29433056d72b8af0693de9e7497daac6",
+        "manual_links": [
+          "https://www.ikea.com/de/de/assembly_instructions/mulig-garderobenstaender-weiss__AA-479081-4-2.pdf"
+        ],
+        "candidate": "ikea_60179434.json",
+        "title": "MULIG Garderobenständer - weiß 99x152 cm",
+        "sha256": "sha256:42ebbe51ca3436e392ffa6a2c886096a29433056d72b8af0693de9e7497daac6"
+      },
+      "manuals": [
+        {
+          "sku": "60179434",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/mulig-garderobenstaender-weiss__AA-479081-4-2.pdf",
+          "started_at": "2026-11-29T12:29:59.086983+00:00",
+          "observed_at": "2026-11-29T12:29:59.377373+00:00",
+          "status": 200,
+          "headers": {
+            "content-type": "application/pdf",
+            "content-length": "360625",
+            "date": "Sun, 29 Nov 2026 12:29:59 GMT",
+            "last-modified": null,
+            "location": null
+          },
+          "body_bytes": 360625,
+          "body_sha256": "sha256:3e80b29652eac24698dfdd29267d38ecd089d1e68811f7201155d1711dde0436",
+          "complete": true,
+          "sha256": "sha256:3e80b29652eac24698dfdd29267d38ecd089d1e68811f7201155d1711dde0436",
+          "pages": 4,
+          "file": ".roomcraft-cache/freestanding-storage-research-2026-11-29/60179434.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical PDF with full review in this batch",
+      "configuration": "One fixed clothes rail; local front is the99cm rail face. Frame dimensions only; optional hangers/garments outside it are outside claim. Not a wall-mounted or stacked installation.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_60179434",
+        "url": "https://www.ikea.com/de/de/images/products/mulig-garderobenstaender-weiss__0710723_pe727744_s5.jpg",
+        "started_at": "2026-11-30T15:20:29.494837+00:00",
+        "observed_at": "2026-11-30T15:20:29.575033+00:00",
+        "status": 200,
+        "http_date": "Mon, 30 Nov 2026 15:20:29 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 25576,
+        "sha256": "sha256:49e931d2496774d27f851596ed9ed773440ed554018bdb3a2130d0179ddea6ff"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_60179434.json",
+      "candidate_sha256": "sha256:5051b062fdd04fadaa7b378376503d514d4621ffd9d52c46fc4d009768d2fb8d",
+      "additional_documents": [],
+      "photo_review": "Acquired exact-product image decoded and visually inspected; configured-tray difference explicitly recorded where applicable."
+    }
+  ],
+  "excluded_research": {
+    "30483073": "OMAR: mandatory wall fixing shown on manual p10 even for one low unit; final compatible installed wall gap not established.",
+    "50530993": "MACKAPAR: page makes anchoring conditional on stacking, manual p2 has generic unconditional wall warning; single-unit applicability unresolved.",
+    "40554381": "BONDSKARET: manual p15 shows rotating hooks; complete numeric swept envelope not established. Not no_motion.",
+    "20033919": "ALSEDA: source gives seat diameter only; complete body envelope not established; no exact linked construction manual.",
+    "50223625": "HEMNES: adjustable screw feet shown p8; source nominal53cm does not explicitly bound installed adjustment range/configuration.",
+    "90585894": "AELGANAS coat rack: dimension drawing labels33cm base diameter, does not dimension full hook envelope. Loose straps also need a declared configuration."
+  },
+  "remaining": [
+    "Root category-specific human-use policy and reachable approach",
+    "Explicit accepted fulfilment mode and unconfirmed stock scope",
+    "Content-bound final product review",
+    "Human/physical use review remains pending"
+  ],
+  "new_vocabulary": [
+    "colour_ivory",
+    "colour_light_beige",
+    "colour_red",
+    "colour_yellow",
+    "material_acacia",
+    "material_bamboo",
+    "material_oak"
+  ],
+  "source_review_completed_at": "2026-11-30T15:23:44.538977+00:00",
+  "image_vectors": "data/catalogue/expansion60-image-vectors-2026-11-30.json",
+  "additional_document_scope": "19 exact linked supplementary PDFs;6 unique byte sequences/10pages, all pages visually inspected with English/German content reviewed. No inferred independent certification."
+}

@@ -1,10 +1,47 @@
 # Subgroup A: full implementation plan, starting with the midterm beta
 
-**Living plan, updated 29 November 2026.** The submitted proposal remains the final-project baseline. Linear owns
+**Living plan, updated 30 November 2026.** The submitted proposal remains the final-project baseline. Linear owns
 assignments and dates. This document separates implemented software, measured development
 checks and the remaining product/KPI work; detailed historical evidence stays in Git and the AI log.
 
-**Active goal:** Nam requested completion of the whole approved Subgroup A task on 28 Nov,
+## Active Goal 2: expanded independent engineering flow
+
+Nam requested this second goal on 30 November and subsequently raised the catalogue target
+from 40 to 60, then **80 reviewed products total**. The additional 20 prioritise **storage
+and floor lamps**. Necessary category-specific solver/schema/checker changes are explicitly
+part of the goal; adding a category label alone does not establish support. Exact product
+requirements determine the implementation, and missing evidence is retained as a gap.
+
+Other accepted work: simple polygon rooms including diagonal walls, triangles, trapezoids,
+T/U shapes and measured custom outlines; clear optional keep-free areas and continuous
+walkways; holistic, source-bound optional Feng Shui; sourced order-level delivery; and
+in-store shopping with self-transport. True circular walls are outside this goal.
+
+Self-transport may show checked geometry/product budget with store stock explicitly
+unconfirmed. Personal travel/van costs are outside that budget. Fixed coffee/side tables
+need a reachable 60 cm approach on one declared side. Existing four facings, 60 cm walkway,
+200 cm standing headroom, one-sided 80 cm single-bed access and 30-day demo freshness stay.
+
+The engineering implementation includes diagonal geometry and whole-room Feng Shui v2,
+country-scoped delivery rules and surcharges, self-transport, optional categories and
+polygon/roof demo controls. The [reviewed catalogue](../data/catalogue/expanded-beta.md)
+contains 80 products across 18 categories, including 10 complete floor lamps and two
+stationary storage carts. All 80 pass self-transport planning; 78 pass delivery at 80331.
+Every eligible product produced an independently verified plan in an authored spacious
+room, with checked totals and readback. Portable Gemini/CLIP vectors cover all 80 images.
+The full engine run passed 2,870 tests; the demo passed 175 API tests, 51 Node checks and
+126 desktop/mobile Chrome assertions. ALEX motion remains source-unresolved and excluded;
+the compound-clearance extension is tested with synthetic explicit bounds.
+These software checks are not human UAT, physical measurements or final KPI evaluation.
+
+Final deliverables include current support documentation, a concise PR description with
+one end-to-end flow and explicit agent/human/B handoffs, Linear progress, published feature
+branches and the separate local demo. Do not merge, deploy or contact teammates. Production
+B integration and human evaluation are documented dependencies; work does not wait for B.
+
+## Original independent-A goal (completed)
+
+Nam requested completion of the whole approved Subgroup A task on 28 Nov,
 through everything that can be implemented and verified automatically, up to the points that
 require people. The beta is the first delivery milestone. Continue independent work when a
 specific part awaits a human decision or fieldwork; finish with an explicit handover for each
@@ -20,7 +57,7 @@ application. Nam also authorized sub-agents for suitable independent tasks.
 Report independent-A readiness separately from full integrated-A completion. The earlier 62%
 estimate referred to the full software scope, not a measured acceptance rate or a revised denominator.
 
-**Current goal clarification from Nam, 29 Nov:** “for now 20 is fine for this goal.” Finish the
+**Original goal clarification from Nam, 29 Nov:** “for now 20 is fine for this goal.” Finish the
 independent A software, reviewed 20-selection catalogue, refresh, benchmarks, baseline, evaluation
 tooling and separate local demo through the human/team handover. Catalogue expansion to 80–120
 and storage category coverage are later proposal work, not blockers for this goal. Production B

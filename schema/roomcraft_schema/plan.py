@@ -243,13 +243,19 @@ class Plan(StrictModel):
         if self.delivery is not None:
             catalogue_ids = {i.id for i in self.items if isinstance(i, CatalogueItem)}
             delivered = {item for order in self.delivery.orders for item in order.item_ids}
-            if delivered != catalogue_ids:
+            if self.delivery.fulfilment_mode == "self_transport":
+                subtotal = sum(
+                    i.snapshot.price_cents for i in self.items if isinstance(i, CatalogueItem)
+                )
+                if self.delivery.product_subtotal_cents != subtotal:
+                    raise ValueError("self-transport subtotal must match the complete selection")
+            elif delivered != catalogue_ids:
                 raise ValueError("delivery must cover every selected catalogue item exactly once")
-            if any(
+            if self.delivery.fulfilment_mode == "delivery" and any(
                 i.snapshot.delivery_fee_cents for i in self.items if isinstance(i, CatalogueItem)
             ):
                 raise ValueError("order delivery cannot also charge legacy per-item delivery fees")
-            if any(
+            if self.delivery.fulfilment_mode == "delivery" and any(
                 i.snapshot.delivery_mode != "order"
                 for i in self.items
                 if isinstance(i, CatalogueItem)

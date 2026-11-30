@@ -9,6 +9,8 @@ from roomcraft_schema import (
     FengShuiBed,
     FengShuiFacts,
     FengShuiReport,
+    FengShuiRoomConfig,
+    FengShuiRoomReport,
     FengShuiRuleResult,
     Plan,
     Room,
@@ -35,6 +37,8 @@ def target_issue(
     bed: FengShuiBed, room: Room, plan: Plan, context: VerificationContext
 ) -> str | None:
     """Validate explicit semantics and source identity; never infer furniture function."""
+    if any(a.x_cm != b.x_cm and a.y_cm != b.y_cm for a, b in room.walls()):
+        return "This spatial advisory currently supports horizontal and vertical walls only."
     item = next((item for item in plan.items if item.id == bed.item_id), None)
     if item is None:
         return "Target item is absent from the final selection."
@@ -75,7 +79,7 @@ def score_feng_shui(
     report: CheckReport,
     *,
     objective_mode: FengShuiObjectiveMode = "recheck_only",
-) -> FengShuiReport | None:
+) -> FengShuiReport | FengShuiRoomReport | None:
     """Assess a current backend-verified layout (also after accepted drag rechecks).
 
     Raises for a failed/stale hard report; callers must not reuse an old soft
@@ -90,6 +94,10 @@ def score_feng_shui(
         or not report_is_current(report, room, plan, context)
     ):
         raise ValueError("spatial scoring requires current successful independent verification")
+    if isinstance(context.feng_shui, FengShuiRoomConfig):
+        from .feng_shui_room import score_room_feng_shui
+
+        return score_room_feng_shui(room, plan, context, report, objective_mode=objective_mode)
     results = []
     positions = {p.item: p for p in plan.placements}
     items = {i.id: i for i in plan.items}

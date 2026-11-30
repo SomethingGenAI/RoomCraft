@@ -1,0 +1,172 @@
+{
+  "id": "ikea_40177233",
+  "retailer_id": "ikea_de",
+  "variant_id": "40177233",
+  "product_url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+  "title": "TURBO Kleiderständer, innen/außen - schwarz 117x59 cm",
+  "category": "clothes_rail",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/turbo-kleiderstaender-innen-aussen-schwarz__0710718_pe727739_s5.jpg",
+  "image_sha256": "sha256:46b76407aefe780f5c6338c147b598165ac4694887e1da74fcdfd7511cdae55e",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+    "observed_at": "2026-11-30T15:12:59.863253Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"401.772.33\",\"name\":\"TURBO Kleiderständer, innen/außen - schwarz 117x59 cm\",\"width\":\"117 cm\",\"depth\":\"59 cm\",\"height\":\"148 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "117",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "59",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "148",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+      "observed_at": "2026-11-30T15:12:59.863253Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"117 cm\",\"depth\":\"59 cm\",\"height\":\"148 cm\"},\"assembled_measurements\":{\"Breite\":\"117 cm\",\"Tiefe\":\"59 cm\",\"Höhe\":\"148 cm\",\"Max Belastung\":\"15 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "49.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+      "observed_at": "2026-11-30T15:12:59.863253Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"49.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+      "observed_at": "2026-11-30T15:12:59.863253Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/turbo-kleiderstaender-innen-aussen-schwarz__AA-479166-3-2.pdf",
+      "observed_at": "2026-11-30T15:13:18.757500Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Two fixed triangular sidefeet with screwed crossbar and clicked-in top rail; complete four-page construction has no folding joint, wheels, adjustable rail or wall attachment. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/turbo-kleiderstaender-innen-aussen-schwarz__AA-479166-3-2.pdf",
+    "observed_at": "2026-11-30T15:13:18.757500Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One fixed clothes rail; local front is the117cm rail face. Complete furniture frame only; user hangers/garments protruding beyond it are outside fit claim, not a universal mandatory invented garment envelope."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+      "observed_at": "2026-11-30T15:12:59.863253Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/turbo-kleiderstaender-innen-aussen-schwarz__AA-479166-3-2.pdf",
+      "observed_at": "2026-11-30T15:13:18.757500Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Two fixed triangular sidefeet with screwed crossbar and clicked-in top rail; complete four-page construction has no folding joint, wheels, adjustable rail or wall attachment."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+      "observed_at": "2026-11-30T15:12:59.863253Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One fixed clothes rail; local front is the117cm rail face. Complete furniture frame only; user hangers/garments protruding beyond it are outside fit claim, not a universal mandatory invented garment envelope."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+      "observed_at": "2026-11-30T15:12:59.863253Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"TURBO Kleiderständer, innen/außen - schwarz 117x59 cm\", \"tokens\": [\"colour_black\"]}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/turbo-kleiderstaender-innen-aussen-schwarz__AA-2180177-2-2.pdf",
+      "observed_at": "2026-11-30T15:22:24.114724Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "One-page multilingual care instructions: wipe with mild cleaner, wipe dry. No installation, moving-use or numeric geometry requirement."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "69",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "120",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+            "observed_at": "2026-11-30T15:12:59.863253Z",
+            "locator": "#SEC_measurements-packaging / 401.772.33 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"401.772.33\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"69 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"7.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "7.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/turbo-kleiderstaender-innen-aussen-schwarz-40177233/",
+          "observed_at": "2026-11-30T15:12:59.863253Z",
+          "locator": "#SEC_measurements-packaging / 401.772.33 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"401.772.33\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"69 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"7.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

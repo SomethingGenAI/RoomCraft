@@ -29,6 +29,29 @@ def check_budget_inputs(
             for i in catalogue
         ), issues
     delivery = context.delivery
+    if delivery.fulfilment_mode == "self_transport":
+        total = 0
+        for item in catalogue:
+            facts = context.products[item.product_id]
+            total += (
+                sum(line.quantity * line.unit_price_cents for line in facts.purchase_lines)
+                if facts.purchase_lines
+                else facts.price_cents
+            )
+        summary = plan.delivery
+        if summary is None or (
+            summary.fulfilment_mode != "self_transport"
+            or summary.postal_code != delivery.postal_code
+            or summary.pickup_store_id != delivery.pickup_store_id
+            or summary.product_subtotal_cents != total
+            or summary.orders
+        ):
+            mismatch(
+                "Self-transport details differ from the trusted selection or user transport mode."
+            )
+        return total, issues
+    if plan.delivery is not None and plan.delivery.fulfilment_mode != "delivery":
+        mismatch("Stored fulfilment mode differs from the selected delivery service.")
     amounts: dict[str, int] = {}
     reference_values: dict[str, int] = {}
     purchase_units: dict[str, int] = {}
@@ -76,6 +99,9 @@ def check_budget_inputs(
                 reference_values[rule_id] = (
                     reference_values.get(rule_id, 0) + quantity * terms.reference_price_cents
                 )
+                if rule.regular_price_only and unit_price != terms.reference_price_cents:
+                    mismatch("The selected delivery tariff excludes discounted purchases.")
+                    return None, issues
             if rule.product_surcharges:
                 if terms is None or terms.surcharge_cents is None:
                     mismatch("A selected product's delivery surcharge is unknown.")
@@ -142,7 +168,7 @@ def check_budget_inputs(
             if not exact or len(retailer_groups) != 1:
                 mismatch("The purchased retailer basket differs from the exact delivery quote.")
                 return None, issues
-        if delivery.postal_code not in rule.postal_codes:
+        if rule.country_scope != "DE" and delivery.postal_code not in rule.postal_codes:
             mismatch("Delivery has not been validated for the destination.")
         limits = rule.limits
         if limits is not None and (
@@ -173,7 +199,9 @@ def check_budget_inputs(
                 fee *= purchase_units[rule_id]
         if rule.free_at_subtotal_cents is not None and basis >= rule.free_at_subtotal_cents:
             fee = 0
-        extra = surcharges.get(rule_id, 0)
+        extra = surcharges.get(rule_id, 0) + rule.postal_code_surcharges.get(
+            delivery.postal_code, 0
+        )
         fee += extra
         total += subtotal + fee
         order = stored.get(rule_id)

@@ -83,6 +83,8 @@ def find_similar_for_less(
         postal_code=context.delivery.postal_code,
         as_of=as_of,
         bed_access_profile=bed_access_profile,
+        fulfilment_mode=context.delivery.fulfilment_mode,
+        pickup_store_id=context.delivery.pickup_store_id,
     )
     if source.catalogue_snapshot != validation.snapshot_id or (
         context.catalogue_snapshot != validation.snapshot_id

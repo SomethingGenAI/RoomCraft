@@ -5,12 +5,22 @@ from __future__ import annotations
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import Field, HttpUrl, StrictBool, StrictInt, model_validator
+from pydantic import (
+    Field,
+    HttpUrl,
+    SerializerFunctionWrapHandler,
+    StrictBool,
+    StrictInt,
+    model_serializer,
+    model_validator,
+)
 
 from .common import Cents, Id, StrictModel
 
 PostalCode = Annotated[str, Field(pattern=r"^[0-9]{5}$")]
 PositiveInt = Annotated[StrictInt, Field(ge=1)]
+FulfilmentMode = Literal["delivery", "self_transport"]
+StoreId = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,80}$")]
 
 
 class DeliveryBand(StrictModel):
@@ -92,12 +102,27 @@ class DeliveryRule(StrictModel):
     id: Id
     retailer_id: Id
     country: Literal["DE"] = "DE"
-    postal_codes: list[PostalCode] = Field(min_length=1)
+    postal_codes: list[PostalCode] = Field(
+        default_factory=list, description="Listed destinations; empty only with country_scope."
+    )
+    country_scope: Literal["DE"] | None = Field(
+        default=None, description="Explicit Germany-wide tariff scope instead of listed postcodes."
+    )
+    postal_code_surcharges: dict[PostalCode, Cents] = Field(
+        default_factory=dict,
+        description="Additional EUR cents charged once per order at a listed postcode, "
+        "on top of the base tariff and any per-unit product surcharges.",
+    )
     mode: Literal["per_order", "per_item"]
     fee_cents: Cents | None = None
     free_at_subtotal_cents: Cents | None = None
     subtotal_bands: list[DeliveryBand] = Field(default_factory=list, max_length=100)
     subtotal_basis: Literal["purchase", "reference"] = "purchase"
+    regular_price_only: StrictBool = Field(
+        default=False,
+        description="Require each purchase price to equal its sourced regular/reference price; "
+        "discounted or second-chance purchases cannot inherit this tariff.",
+    )
     product_surcharges: StrictBool = False
     limits: DeliveryLimits | None = None
     exact_basket: list[DeliveryBasketLine] | None = Field(
@@ -111,6 +136,20 @@ class DeliveryRule(StrictModel):
 
     @model_validator(mode="after")
     def _tariff(self) -> DeliveryRule:
+        if self.regular_price_only and self.subtotal_basis != "reference":
+            raise ValueError("regular-price-only delivery requires sourced reference prices")
+        if self.country_scope is None and not self.postal_codes:
+            raise ValueError("delivery requires listed postal codes or explicit country scope")
+        if self.country_scope is not None and self.postal_codes:
+            raise ValueError(
+                "country scope and a restricted postal-code list are mutually exclusive"
+            )
+        if len(self.postal_codes) != len(set(self.postal_codes)):
+            raise ValueError("delivery postal codes must be unique")
+        if self.country_scope is None and not set(self.postal_code_surcharges).issubset(
+            self.postal_codes
+        ):
+            raise ValueError("postal-code surcharges must lie within the delivery scope")
         if self.exact_basket is not None:
             ids = [line.product_id for line in self.exact_basket]
             if len(ids) != len(set(ids)):
@@ -122,6 +161,7 @@ class DeliveryRule(StrictModel):
                 or self.subtotal_bands
                 or self.subtotal_basis != "purchase"
                 or self.product_surcharges
+                or self.postal_code_surcharges
             ):
                 raise ValueError("exact basket requires one complete flat per-order charge")
         if (self.fee_cents is None) != bool(self.subtotal_bands):
@@ -139,6 +179,17 @@ class DeliveryRule(StrictModel):
                     raise ValueError("delivery bands must be ordered and non-overlapping")
         return self
 
+    @model_serializer(mode="wrap")
+    def _preserve_listed_postcode_records(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("country_scope") is None:
+            value.pop("country_scope", None)
+        if not value.get("postal_code_surcharges"):
+            value.pop("postal_code_surcharges", None)
+        if not value.get("regular_price_only"):
+            value.pop("regular_price_only", None)
+        return value
+
 
 class DeliveryContext(StrictModel):
     """Backend-owned tariffs and product grouping, never supplied by an agent."""
@@ -147,9 +198,16 @@ class DeliveryContext(StrictModel):
     rules: dict[Id, DeliveryRule]
     product_rule_ids: dict[Id, Id]
     product_terms: dict[Id, DeliveryProductTerms] = Field(default_factory=dict)
+    fulfilment_mode: FulfilmentMode = "delivery"
+    pickup_store_id: StoreId | None = None
 
     @model_validator(mode="after")
     def _references(self) -> DeliveryContext:
+        if self.fulfilment_mode == "self_transport":
+            if self.rules or self.product_rule_ids or self.product_terms:
+                raise ValueError("self-transport planning cannot include retailer delivery tariffs")
+        elif self.pickup_store_id is not None:
+            raise ValueError("a pickup store belongs to self-transport planning")
         if any(key != rule.id for key, rule in self.rules.items()):
             raise ValueError("delivery rule keys must match their ids")
         if not set(self.product_rule_ids.values()).issubset(self.rules):
@@ -157,6 +215,15 @@ class DeliveryContext(StrictModel):
         if not set(self.product_terms).issubset(self.product_rule_ids):
             raise ValueError("delivery product terms require a mapped product")
         return self
+
+    @model_serializer(mode="wrap")
+    def _preserve_delivery_records(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("fulfilment_mode") == "delivery":
+            value.pop("fulfilment_mode", None)
+        if value.get("pickup_store_id") is None:
+            value.pop("pickup_store_id", None)
+        return value
 
 
 class DeliveryOrder(StrictModel):
@@ -178,11 +245,31 @@ class DeliveryOrder(StrictModel):
 class DeliverySummary(StrictModel):
     postal_code: PostalCode
     orders: list[DeliveryOrder]
+    fulfilment_mode: FulfilmentMode = "delivery"
+    product_subtotal_cents: Cents | None = None
+    pickup_store_id: StoreId | None = None
 
     @model_validator(mode="after")
     def _unique_orders(self) -> DeliverySummary:
+        if self.fulfilment_mode == "self_transport":
+            if self.orders or self.product_subtotal_cents is None:
+                raise ValueError(
+                    "self-transport requires a product subtotal and no delivery orders"
+                )
+        elif self.product_subtotal_cents is not None or self.pickup_store_id is not None:
+            raise ValueError("self-transport details cannot appear in a delivery quotation")
         ids = [order.rule_id for order in self.orders]
         items = [item for order in self.orders for item in order.item_ids]
         if len(ids) != len(set(ids)) or len(items) != len(set(items)):
             raise ValueError("delivery groups and items must be unique")
         return self
+
+    @model_serializer(mode="wrap")
+    def _preserve_delivery_records(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("fulfilment_mode") == "delivery":
+            value.pop("fulfilment_mode", None)
+        for field in ("product_subtotal_cents", "pickup_store_id"):
+            if value.get(field) is None:
+                value.pop(field, None)
+        return value

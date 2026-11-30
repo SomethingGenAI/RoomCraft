@@ -31,6 +31,7 @@ from roomcraft_schema.commerce import (
     DeliveryPackage,
     DeliveryProductTerms,
     DeliveryRule,
+    FulfilmentMode,
 )
 from roomcraft_schema.installation import WallAnchoring
 from roomcraft_schema.plan import ProductSnapshot
@@ -76,6 +77,8 @@ def _omit_unspecified_policy_fields(policy: dict[str, object]) -> None:
 
 
 def _omit_unspecified_additions(product: dict[str, object]) -> None:
+    if product.get("configuration_note") is None:
+        product.pop("configuration_note", None)
     # Bounds were added after immutable catalogue storage. An absent bound and explicit null
     # have the same meaning; preserve old review/snapshot hashes when neither was supplied.
     if not product.get("allowed_bed_access_profiles"):
@@ -119,6 +122,8 @@ def _omit_unspecified_tariff_fields(tariff: dict[str, object]) -> None:
         ("product_surcharges", False),
         ("limits", None),
         ("exact_basket", None),
+        ("country_scope", None),
+        ("postal_code_surcharges", {}),
     ):
         if rule.get(key) == default:
             rule.pop(key, None)
@@ -130,6 +135,8 @@ def validate_catalogue(
     postal_code: str,
     as_of: datetime,
     bed_access_profile: BedAccessProfile = "catalogue_default",
+    fulfilment_mode: FulfilmentMode = "delivery",
+    pickup_store_id: str | None = None,
 ) -> CatalogueValidation:
     """Release only eligible snapshots at an explicit instant and delivery destination.
 
@@ -141,13 +148,34 @@ def validate_catalogue(
     if bed_access_profile not in ("catalogue_default", "single_left", "single_right"):
         raise ValueError("unknown bed access profile")
     catalogue = CatalogueFile.model_validate(catalogue.model_dump())
-    delivery = DeliveryContext(postal_code=postal_code, rules={}, product_rule_ids={})
+    delivery = DeliveryContext(
+        postal_code=postal_code,
+        rules={},
+        product_rule_ids={},
+        fulfilment_mode=fulfilment_mode,
+        pickup_store_id=pickup_store_id,
+    )
     policy = catalogue.policy
     policy_issues = _review(policy, "policy", as_of)
     rules = {r.id: r for r in catalogue.delivery_rules}
     assessments = []
     options = CatalogueQuoteOptions(rules={}, product_rule_ids={})
     for product in catalogue.products:
+        if fulfilment_mode == "self_transport":
+            assessment, _ = _assess_product(
+                product,
+                policy,
+                policy_issues,
+                rules,
+                None,
+                postal_code,
+                as_of,
+                option_mode=False,
+                bed_access_profile=bed_access_profile,
+                fulfilment_mode=fulfilment_mode,
+            )
+            assessments.append(assessment)
+            continue
         if not product.delivery_rule_ids:
             assessment, terms = _assess_product(
                 product,
@@ -197,7 +225,9 @@ def validate_catalogue(
         validated_at=as_of,
         assessments=assessments,
         delivery=delivery,
-        quote_options=options if any(p.delivery_rule_ids for p in catalogue.products) else None,
+        quote_options=options
+        if fulfilment_mode == "delivery" and any(p.delivery_rule_ids for p in catalogue.products)
+        else None,
         bed_access_profile=bed_access_profile,
     )
 
@@ -213,6 +243,7 @@ def _assess_product(
     *,
     option_mode: bool,
     bed_access_profile: BedAccessProfile = "catalogue_default",
+    fulfilment_mode: FulfilmentMode = "delivery",
 ) -> tuple[ProductAssessment, DeliveryProductTerms | None]:
     """Assess the original approved record against one explicitly declared quote."""
     issues = policy_issues + _review(product, "product", as_of)
@@ -258,7 +289,9 @@ def _assess_product(
         "clearance",
         "access_evidence",
     ):
-        if getattr(product, field) is None:
+        if getattr(product, field) is None and (
+            field != "availability" or fulfilment_mode == "delivery"
+        ):
             issues.append(_issue(field, "MISSING", "Required catalogue evidence is missing."))
     if not product.style_tags or not set(product.style_tags).issubset(policy.style_tags):
         issues.append(
@@ -305,19 +338,22 @@ def _assess_product(
             issues.append(
                 _issue("dimensions", "INVALID_VALUE", "Assembled dimensions must be positive.")
             )
-    price_cents = _commercial_facts(product, policy, postal_code, as_of, issues)
+    price_cents = _commercial_facts(
+        product, policy, postal_code, as_of, issues, fulfilment_mode=fulfilment_mode
+    )
     clearance = _derive_clearance(product, policy, issues)
     tariff = rules.get(delivery_rule_id)
     terms = None
-    if delivery_rule_id is None:
+    if delivery_rule_id is None and fulfilment_mode == "delivery":
         issues.append(
             _issue("delivery_rule_id", "MISSING", "Required catalogue evidence is missing.")
         )
-    if tariff is None or tariff.rule is None:
+    if fulfilment_mode == "delivery" and (tariff is None or tariff.rule is None):
         issues.append(
             _issue("delivery", "MISSING", "A supported, sourced delivery rule is required.")
         )
-    else:
+    elif fulfilment_mode == "delivery":
+        assert tariff is not None and tariff.rule is not None
         issues.extend(_review(tariff, "delivery", as_of))
         issues.extend(_source(tariff.evidence, "delivery", as_of, policy.max_delivery_age_hours))
         if (
@@ -331,7 +367,7 @@ def _assess_product(
             issues.append(
                 _issue("delivery", "INVALID_VALUE", "Tariff belongs to a different retailer.")
             )
-        if postal_code not in tariff.rule.postal_codes:
+        if tariff.rule.country_scope != "DE" and postal_code not in tariff.rule.postal_codes:
             issues.append(
                 _issue("delivery", "DESTINATION", "Tariff does not cover the destination.")
             )
@@ -359,6 +395,7 @@ def _assess_product(
             terms,
             issues,
             delivery_rule_id=delivery_rule_id,
+            fulfilment_mode=fulfilment_mode,
         )
         if purchase_lines:
             price_cents = sum(line.quantity * line.unit_price_cents for line in purchase_lines)
@@ -393,7 +430,7 @@ def _assess_product(
     snapshot = None
     if not issues:
         assert dimensions is not None and price_cents is not None and clearance is not None
-        assert tariff is not None and tariff.rule is not None and product.price is not None
+        assert product.price is not None
         snapshot = ProductSnapshot(
             w_cm=dimensions[0],
             d_cm=dimensions[1],
@@ -427,6 +464,8 @@ def _commercial_facts(
     postal_code: str,
     as_of: datetime,
     issues: list[EligibilityIssue],
+    *,
+    fulfilment_mode: FulfilmentMode = "delivery",
 ) -> int | None:
     """Validate purchase facts for a furniture SKU or one required assembly part."""
     price_cents = None
@@ -442,7 +481,7 @@ def _commercial_facts(
             issues.append(_issue("price", "FUTURE_EVIDENCE", "Sourced price is not valid yet."))
         if price.valid_until is not None and as_of >= price.valid_until:
             issues.append(_issue("price", "STALE", "Sourced price validity has ended."))
-    if product.availability is not None:
+    if fulfilment_mode == "delivery" and product.availability is not None:
         availability = product.availability
         if availability.state != "available":
             issues.append(
@@ -536,6 +575,14 @@ def _delivery_terms(
             issues.append(_issue(name, "STALE", "Delivery amount validity has ended."))
         if field == "reference_price":
             terms.reference_price_cents = int(amount)
+            if (
+                rule.regular_price_only
+                and product.price is not None
+                and Fraction(price.amount) != Fraction(product.price.amount)
+            ):
+                issues.append(
+                    _issue(name, "UNSUPPORTED", "This tariff excludes discounted purchases.")
+                )
             if product.price is not None and Fraction(price.amount) < Fraction(
                 product.price.amount
             ):
@@ -628,15 +675,42 @@ def _derive_clearance(
             _issue("clearance", "MISSING", "Other operational clearance sides are unknown.")
         )
     method = data.method
-    assumed = method in ("equal_leaves", "depth_ratio", "fixed_allowance") or bool(
-        data.side_heuristic_ids
-    )
+    assumed = method in (
+        "equal_leaves",
+        "depth_ratio",
+        "fixed_allowance",
+        "motion_with_allowance",
+    ) or bool(data.side_heuristic_ids)
     extent = None
     if method in ("measured", "door_leaf"):
         if data.extent is not None:
             extent = centimetres(data.extent)
             if method == "door_leaf" and extent <= 0:
                 extent = None
+    elif method == "motion_with_allowance":
+        rule = policy.heuristics.get(data.heuristic_id)
+        if (
+            rule is None
+            or rule.method != "fixed_allowance"
+            or product.category not in rule.categories
+        ):
+            issues.append(
+                _issue("clearance", "UNREVIEWED", "No matching fixed human-use policy exists.")
+            )
+        elif type(rule.allowance_cm) is not int or rule.allowance_cm < 0:
+            issues.append(
+                _issue("clearance", "INVALID_VALUE", "Human-use allowance must be nonnegative.")
+            )
+        elif data.extent is not None:
+            try:
+                mechanical = centimetres(data.extent)
+            except (TypeError, ValueError):
+                issues.append(
+                    _issue("clearance", "INVALID_VALUE", "Unsupported mechanical upper bound.")
+                )
+            else:
+                # The source review establishes this bound; prose supplies no numeric fallback.
+                extent = mechanical + rule.allowance_cm
     elif method == "no_motion":
         extent = Fraction(0)
         if data.extent is not None or data.heuristic_id is not None or data.leaf_count is not None:

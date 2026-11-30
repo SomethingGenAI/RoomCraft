@@ -13,11 +13,13 @@ the shared schema, CP-SAT placement, independent verification, protected-item re
 catalogue validation/storage, embeddings, verified cheaper alternatives, optional spatial
 feng shui preferences and code-owned explanation facts. The frontend and
 HTTP application remain scaffolds; the libraries are not yet a complete user-facing flow.
-There are 106 sourced product candidates with Gemini and independent CLIP image vectors,
-with 20 furniture selections in a separately reviewed, freshness-gated
-[real beta catalogue](data/catalogue/alternatives-beta.md): six desks, eight chairs and six
-complete beds. Indicative delivery quotes cover 18 exact three-item baskets and one residual
-basket; unquoted combinations are blocked. The full validated catalogue remains incomplete. See
+The [reviewed 80-product catalogue](data/catalogue/expanded-beta.md) covers 18 categories,
+including complete beds, desks, seating, tables, stationary storage carts and complete floor
+lamps. All 80 support explicit self-transport planning; 78 have checked home-delivery availability
+at 80331. Store stock remains unconfirmed. Standard order delivery and self-transport are
+separate verified modes; the earlier 20-product exact-quote snapshot remains historical evidence.
+Polygon rooms and role-aware optional Feng Shui are implemented. Physical/human validation,
+further storage requirements and B production integration remain pending. See
 [catalogue status](data/catalogue/README.md), [engine interface](solver/README.md) and
 [development evaluation](evaluation/README.md) for implemented behaviour and measured limits.
 Nam's separate [local engineering demo](https://github.com/namtran3103/roomcraft-engineering-demo#readme)

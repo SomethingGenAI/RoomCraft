@@ -212,3 +212,92 @@ worsened in two. Eleven pairs are incomparable and remain in the record. Median 
 were 0.0453 s standard and 0.0537 s enabled; timings are local observations, not K6 evidence.
 Code and inputs stayed unchanged during the run. No model calls or held-out reads occurred.
 This changed-policy dev result does not establish universal preference improvement or usability.
+
+## Role-aware spatial-room-v2, 30 November 2026
+
+Nam expanded this optional feature to all applicable floor furniture. V2 has a separate
+typed configuration/report; v1 defaults, serialized input, rule enum and evaluation runner
+remain unchanged. This section expands v2's scope without changing historical measurements.
+Boundary owners: Nam/Luis (A), Ishani (B); human and physical validation remain pending.
+
+### Additional source review
+
+These practitioner/editorial pages were read in Chrome on 30 November. They do not provide
+causal evidence or the coded numerical thresholds. Their health, energy and fortune claims
+are not outputs of this implementation.
+
+| Source ID | Inspected evidence and limits |
+| --- | --- |
+| `ifsg-office-command-2025` | [Bischoff / IFSG, Harmonizing Feng Shui and Ergonomics](https://www.ifsguild.org/harmonizing-feng-shui-and-ergonomics-in-the-workplace-and-home-office/), full text. Desk orientation, entrance alignment, support, clutter and lighting. Page references the May 2025 summit; the ID is not a publication-date claim. |
+| `cho-living-room-2019` | [Cho, Feng Shui Must-Haves for Your Living Room](https://www.anjiecho.com/holistic-spaces-blog/2019/10/feng-shui-must-haves), 2 October 2019 excerpt read on the author's archive. Seating facing others, fewer backs to doors and useful chair/table groupings. Exact gaps and relationship tests are RoomCraft interpretations. |
+| `gh-living-room-2025` | [Garrity & Valeris, How to Feng Shui Your Living Room](https://www.goodhousekeeping.com/home/decorating-ideas/g69687131/feng-shui-living-room-tips-balance/), full text, dated 10 December 2025; the older author link redirected here. Entrance-facing seating, circulation, lighting and constrained-layout alternatives. Extending nearby full-edge support to a sofa back is this profile's design choice. |
+| `cho-misconceptions-2021` | [Cho, 3 Common Feng Shui Misconceptions](https://www.anjiecho.com/holistic-spaces-blog/common-feng-shui-misconceptions), full text read on the author's mirrors archive, dated 22 December 2021. Explicit BTB disagreement with universal bedroom-mirror bans; v2 imposes no such taboo. |
+| `cho-bed-position-2021` | The existing [bed-position source](https://www.anjiecho.com/holistic-spaces-blog/best-feng-shui-bed-position) was reread in full; its original limits remain. |
+
+### Contract and rules
+
+`FengShuiRoomConfig` has explicit profile `spatial-room-v2`, targets, relationships and
+policy. Targets bind confirmed roles to item/product/catalogue or owned-item/room identities.
+Roles may be prefilled from validated category metadata; orientation and intended pairings
+need confirmation. No names, dimensions, images or nearest neighbours infer those facts.
+Changed sources, removed targets and missing confirmations remain **not assessed**.
+
+Every actual furniture footprint receives the geometry-only Clear entrance rule. Missing
+roles additionally get an unassessed confirmation row. Bed/sofa support_side identifies
+the physical headboard/back; seat facing_side identifies use direction; desk use_side is
+the edge where the user sits. Local front/left/back/right rotate with the furniture.
+Task chairs do not get the close-wall support rule, preserving their required rear pullback.
+
+| Public rule | Actual geometric interpretation | Weight |
+| --- | --- | --- |
+| Clear entrance | All footprints avoid the entrance's true wall-aligned width × max(entry depth, hard walkway width) inward rectangle. Local openness proxy, not another global route check. | 1 |
+| Headboard / Sofa back support | Both endpoints of the full confirmed edge lie within the support band behind the same finite wall, within its tangent bounds and without door/window projection overlap. Wall must face that edge. | 3 / 1 |
+| Headboard away from windows | No nearby window overlaps the headboard's wall projection; sill height does not override this preference. | 2 |
+| Entrance in front or beside you | Entrance centre lies in the reference point's closed forward half-plane. Bed/seat reference is its footprint centre. Desk reference is its confirmed use-edge midpoint plus the outward policy offset, facing the desk. | 2 |
+| Feet / Desk away from the door line | No door intersects the forward furniture-width strip. Bed strip starts at its foot edge; desk strip starts at its use reference. Positive transverse overlap is required; a parallel door exactly on the front plane counts. | 2 |
+| Chair at its desk | Explicit chair/stool → desk pair, facing the desk from its use side with positive transverse overlap and a 0–maximum edge gap. | 2 |
+| Seating faces together | Explicit seat pair: each centre strictly inside the other's forward half-plane; nearest-edge Manhattan gap within the maximum. Parallel side-by-side seats do not count. | 1 |
+| Coffee table near seating | Explicit coffee table → seat pair, in front with positive transverse overlap and inclusive provisional 40–60 cm gap. | 1 |
+| Side table beside its furniture | Explicit side table/open-storage table → bed/seat pair, on either relative side with positive transverse overlap and inclusive 0–40 cm gap. | 1 |
+
+The coffee-table preference does **not** require a 60 cm gap across the whole seating front.
+Nam selected a reachable 60 cm approach on one chosen table side. The independent hard
+checker still enforces every required side. Another approach or partial overlap can allow
+a 40–60 cm table gap; failed hard access always blocks release. Desk/chair footprints remain
+disjoint: this relation does not model tucking a chair under a desk.
+
+Storage contents/clutter, mirror reflections and lighting quality have descriptive unassessed
+rows; floor rectangles cannot establish those facts. They never increase satisfied counts.
+Lamps participate in the entry preference. No sockets, cords, illumination, mounted objects,
+compass/Bagua, overhead beams, health or luck rules are inferred.
+
+### Policy, exactness and integration
+
+`FengShuiRoomPolicy` contains bounded whole-cm thresholds and is included in reports/hashes.
+Defaults: wall support 5 cm; desk-use offset 30 cm; entrance depth 100 cm; desk-chair maximum
+gap 80 cm; conversation maximum Manhattan edge gap 250 cm; coffee-table 40–60 cm; side-table
+maximum gap 40 cm. These and the listed weights/objective scale 200 are **provisional
+RoomCraft assumptions**, not sourced traditional or ergonomic standards. Physical/UAT review
+is pending. Any changed policy invalidates earlier verification context identity.
+
+V2 supports triangles, trapezoids and concave diagonal rooms. It uses exact integer
+projections and square-root floor/ceiling bounds for physical wall/opening lengths.
+Enclosing boxes do not replace reservations. Both endpoints must pass the support band;
+a near diagonal corner alone does not qualify. Furniture stays axis-aligned. Entrance
+direction and doorway strips are **2D proxies, not measured visibility**: eye height,
+occlusion and reflected views are unknown. Near-wall support grants no anchoring permission
+and does not certify wall strength.
+
+The soft geometry interpreter shares rule definitions between reified CP-SAT objective
+terms and final score measurements. It is deliberately shared within this preference
+feature; it is **not the independent K1 checker**, which imports none of these predicates.
+Rule satisfaction is never a hard requirement. Missing semantics adds no objective cost
+or success. Scoring requires complete, passed, current independent verification. Stale
+policies, pins and identities cannot reuse it. Grid fallback reports when it cleared the
+objective; the final plan is still rescored.
+
+`FengShuiRoomReport` retains common hashes, mode, counts and weighted penalty, with a policy
+snapshot and public titles, reasons, source IDs and typed facts. Pair gap measurements are
+exact cardinal/Manhattan distances; no unsupported visibility, angle or penetration value
+is invented. V1's rule enum stays v1-only, keeping its old evaluation denominators intact.
+JSON/TypeScript export and demo integration are handled by the parent integration task.

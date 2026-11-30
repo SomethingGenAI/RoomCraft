@@ -25,6 +25,19 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
         ):
             raise ValueError("order-priced products require a trusted delivery context")
         return None
+    if delivery.fulfilment_mode == "self_transport":
+        selected = [item for item in selection.items if isinstance(item, CatalogueItem)]
+        if any(item.product_id not in context.products for item in selected):
+            raise ValueError("selected product has no trusted price")
+        return DeliverySummary(
+            postal_code=delivery.postal_code,
+            orders=[],
+            fulfilment_mode="self_transport",
+            pickup_store_id=delivery.pickup_store_id,
+            product_subtotal_cents=sum(
+                context.products[item.product_id].price_cents for item in selected
+            ),
+        )
     groups: dict[str, list[CatalogueItem]] = defaultdict(list)
     for item in selection.items:
         if not isinstance(item, CatalogueItem):
@@ -41,11 +54,11 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
     orders = []
     for rule_id, items in sorted(groups.items()):
         rule = delivery.rules[rule_id]
-        if delivery.postal_code not in rule.postal_codes:
+        if rule.country_scope != "DE" and delivery.postal_code not in rule.postal_codes:
             raise ValueError("delivery is not validated for this destination")
         subtotal = sum(context.products[i.product_id].price_cents for i in items)
         tariff_subtotal = subtotal
-        surcharge = 0
+        surcharge = rule.postal_code_surcharges.get(delivery.postal_code, 0)
         packages: list[DeliveryPackage] = []
         if rule.subtotal_basis == "reference":
             tariff_subtotal = 0
@@ -76,6 +89,8 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
                         raise ValueError("delivery reference price is unknown")
                     if terms.reference_price_cents < unit_price:
                         raise ValueError("delivery reference price is below the purchase price")
+                    if rule.regular_price_only and terms.reference_price_cents != unit_price:
+                        raise ValueError("delivery tariff excludes discounted purchases")
                     tariff_subtotal += quantity * terms.reference_price_cents
                 if rule.product_surcharges:
                     if terms is None or terms.surcharge_cents is None:
@@ -121,7 +136,9 @@ def quote_delivery(selection: Plan, context: VerificationContext) -> DeliverySum
             and tariff_subtotal >= rule.free_at_subtotal_cents
         ):
             fee = 0
-        fee += surcharge  # A free base fee never silently waives a sourced product surcharge.
+        # Destination extras apply once per order, in addition to per-unit product extras.
+        # A free base fee does not silently waive either sourced surcharge.
+        fee += surcharge
         orders.append(
             DeliveryOrder(
                 rule_id=rule_id,

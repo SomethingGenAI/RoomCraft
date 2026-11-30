@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import math
 from collections import deque
+from fractions import Fraction
 
 from roomcraft_schema import DoorOpening, InputIssue, Room, VerificationContext
 
 from .checker import Rect, _headroom_deficits, _inside, _Item, _overlap, _wall_basis, _wall_strip
+from .checker_polygon import Scalar, compare_root_product
 
-Point = tuple[float, float]
+Point = tuple[Scalar, Scalar]
 
 
 def check_access(
@@ -55,22 +57,51 @@ def check_access(
     entrance = next(
         o for o in room.openings if isinstance(o, DoorOpening) and o.id == context.entrance_id
     )
-    x, y, ex, ey = _wall_basis(room, entrance.wall)
-    strip = _wall_strip(
-        room, entrance.wall, entrance.offset_cm, entrance.width_cm, math.ceil(half + step)
-    )
     queue: deque[Point] = deque()
     visited: set[Point] = set()
-    for px in range(math.ceil(strip[0] / step) * step, math.floor(strip[2]) + 1, step):
-        for py in range(math.ceil(strip[1] / step) * step, math.floor(strip[3]) + 1, step):
-            along = (px - x) * ex + (py - y) * ey - entrance.offset_cm
-            normal = -(px - x) * ey + (py - y) * ex
-            if not (half <= along <= entrance.width_cm - half and half <= normal <= half + step):
-                continue
-            threshold = (px + (normal - half) * ey, py - (normal - half) * ex)
-            if swept((px, py), threshold):
-                queue.append((px, py))
-                visited.add((px, py))
+    a = room.outline[entrance.wall]
+    b = room.outline[(entrance.wall + 1) % len(room.outline)]
+    if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+        half = Fraction(context.policy.walkway_width_cm, 2)
+        dx, dy = b.x_cm - a.x_cm, b.y_cm - a.y_cm
+        squared = dx * dx + dy * dy
+        support = Fraction(context.policy.walkway_width_cm, 2) * (abs(dx) + abs(dy))
+        for px in range(0, width + 1, step):
+            for py in range(0, depth + 1, step):
+                along = dx * (px - a.x_cm) + dy * (py - a.y_cm)
+                normal = -dy * (px - a.x_cm) + dx * (py - a.y_cm)
+                if not support <= normal <= support + step * (abs(dx) + abs(dy)):
+                    continue
+                if (
+                    compare_root_product(entrance.offset_cm, squared, along - support) > 0
+                    or compare_root_product(
+                        entrance.offset_cm + entrance.width_cm, squared, along + support
+                    )
+                    < 0
+                ):
+                    continue
+                delta = Fraction(normal - support, squared)
+                threshold = (Fraction(px) + dy * delta, Fraction(py) - dx * delta)
+                if swept((px, py), threshold):
+                    queue.append((px, py))
+                    visited.add((px, py))
+    else:
+        x, y, ex, ey = _wall_basis(room, entrance.wall)
+        strip = _wall_strip(
+            room, entrance.wall, entrance.offset_cm, entrance.width_cm, math.ceil(half + step)
+        )
+        for px in range(math.ceil(strip[0] / step) * step, math.floor(strip[2]) + 1, step):
+            for py in range(math.ceil(strip[1] / step) * step, math.floor(strip[3]) + 1, step):
+                along = (px - x) * ex + (py - y) * ey - entrance.offset_cm
+                normal = -(px - x) * ey + (py - y) * ex
+                if not (
+                    half <= along <= entrance.width_cm - half and half <= normal <= half + step
+                ):
+                    continue
+                threshold = (px + (normal - half) * ey, py - (normal - half) * ex)
+                if swept((px, py), threshold):
+                    queue.append((px, py))
+                    visited.add((px, py))
     while queue:
         point = queue.popleft()
         for dx, dy in ((step, 0), (-step, 0), (0, step), (0, -step)):

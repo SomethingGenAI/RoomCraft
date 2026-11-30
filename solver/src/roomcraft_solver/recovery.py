@@ -42,7 +42,8 @@ def solve_with_recovery(
 
     The optional delivery resolver is trusted backend code, never an agent tool. It
     receives a cloned selection and remaining seconds, and may return only delivery
-    authority for that basket. Every other context field remains fixed. The backend
+    authority for that basket. Destination, fulfilment mode and pickup-store choice
+    remain fixed, as does every other context field. The backend
     must reconstruct current catalogue delivery for the final selection before its
     independent release check; the initial context may describe a different basket.
     """
@@ -114,7 +115,7 @@ def solve_with_recovery(
                     delivery_resolver,
                     remaining,
                     started + limits.time_limit_s,
-                    context.delivery.postal_code if context.delivery is not None else None,
+                    context.delivery,
                 )
                 if failure is None:
                     attempt_context = context.model_copy(deep=True)
@@ -197,7 +198,7 @@ def _resolve_delivery(
     resolver: DeliveryResolver,
     remaining: float,
     deadline: float,
-    postal_code: str | None,
+    original_delivery: DeliveryContext | None,
 ) -> tuple[DeliveryContext | None, SolveResult | None]:
     started = monotonic()
     proposal = selection.model_copy(deep=True)
@@ -207,8 +208,16 @@ def _resolve_delivery(
         if not isinstance(returned, DeliveryContext):
             raise ValueError("delivery context required")
         delivery = DeliveryContext.model_validate(returned.model_dump())
-        if postal_code is not None and delivery.postal_code != postal_code:
-            raise ValueError("delivery destination changed")
+        if original_delivery is not None and (
+            delivery.postal_code,
+            delivery.fulfilment_mode,
+            delivery.pickup_store_id,
+        ) != (
+            original_delivery.postal_code,
+            original_delivery.fulfilment_mode,
+            original_delivery.pickup_store_id,
+        ):
+            raise ValueError("user fulfilment choice changed")
     except ValueError:
         status, reason = (
             "invalid_input",

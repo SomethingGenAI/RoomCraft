@@ -13,7 +13,7 @@ from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from .commerce import DeliveryContext, PurchaseIdentity
 from .common import Cents, Cm, Id, PositiveCm, Rotation, StrictModel
-from .feng_shui import FengShuiConfig
+from .feng_shui import FengShuiConfig, FengShuiRoomConfig
 from .plan import ItemPlacement, ProductSnapshot, Violation
 
 AccessSide = Literal["front", "left", "back", "right"]
@@ -63,7 +63,7 @@ class VerificationContext(StrictModel):
     pinned_assemblies: dict[Id, list[PurchaseIdentity]] = Field(default_factory=dict)
     access_sides: dict[Id, list[AccessSide]]
     entrance_id: Id
-    feng_shui: FengShuiConfig | None = None
+    feng_shui: FengShuiConfig | FengShuiRoomConfig | None = None
 
     @model_validator(mode="after")
     def _unique_references(self) -> VerificationContext:

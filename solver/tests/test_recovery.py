@@ -14,7 +14,7 @@ from roomcraft_schema import (
     SolveResult,
     VerificationContext,
 )
-from roomcraft_schema.commerce import DeliveryContext
+from roomcraft_schema.commerce import DeliveryContext, DeliveryRule, FulfilmentMode
 from roomcraft_solver.checker import verify_plan
 from roomcraft_solver.recovery import solve_with_recovery
 
@@ -259,6 +259,69 @@ def test_delivery_callback_failure_stops_safely_before_solver(
     assert result.attempts[0].result.plan is None and result.attempts[0].result.attempts == 0
     assert "untrusted" not in result.model_dump_json()
     assert original == (room.model_dump_json(), plan.model_dump_json(), context.model_dump_json())
+
+
+@pytest.mark.parametrize(
+    "original_mode,original_store,resolved_mode,resolved_store",
+    [
+        ("delivery", None, "self_transport", None),
+        ("self_transport", None, "delivery", None),
+        ("self_transport", "store_a", "self_transport", "store_b"),
+        ("self_transport", "store_a", "self_transport", None),
+        ("self_transport", None, "self_transport", "store_a"),
+        ("delivery", None, "delivery", None),
+        ("self_transport", None, "self_transport", None),
+        ("self_transport", "store_a", "self_transport", "store_a"),
+    ],
+)
+def test_recovery_preserves_user_fulfilment_choice(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    original_mode: FulfilmentMode,
+    original_store: str | None,
+    resolved_mode: FulfilmentMode,
+    resolved_store: str | None,
+) -> None:
+    def delivery(mode: FulfilmentMode, store: str | None) -> DeliveryContext:
+        rule = DeliveryRule(
+            id="tariff",
+            retailer_id="synthetic_shop",
+            postal_codes=["80331"],
+            mode="per_order",
+            fee_cents=1000,
+        )
+        return DeliveryContext(
+            postal_code="80331",
+            rules={rule.id: rule} if mode == "delivery" else {},
+            product_rule_ids={"test_product": rule.id} if mode == "delivery" else {},
+            fulfilment_mode=mode,
+            pickup_store_id=store,
+        )
+
+    context.products["test_product"].delivery_mode = "order"
+    context.products["test_product"].delivery_fee_cents = 0
+    plan.items[0].snapshot = context.products["test_product"].model_copy(deep=True)
+    context.delivery = delivery(original_mode, original_store)
+    before = room.model_dump_json(), plan.model_dump_json(), context.model_dump_json()
+    result = solve_with_recovery(
+        room,
+        plan,
+        context,
+        limits,
+        delivery_resolver=lambda _, remaining: delivery(resolved_mode, resolved_store),
+    )
+    unchanged = (original_mode, original_store) == (resolved_mode, resolved_store)
+    if unchanged:
+        assert result.status == "verified"
+        assert verify_plan(room, result.attempts[-1].result.plan, context).passed
+    else:
+        assert result.status == "stopped"
+        assert result.attempts[0].result.status == "invalid_input"
+        assert result.attempts[0].result.plan is None
+        assert result.attempts[0].result.attempts == 0
+    assert before == (room.model_dump_json(), plan.model_dump_json(), context.model_dump_json())
 
 
 @pytest.mark.parametrize("raises", [False, True])

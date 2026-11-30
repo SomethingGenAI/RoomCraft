@@ -17,6 +17,7 @@ from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from roomcraft_schema.catalogue import BedAccessProfile, CatalogueFile, CatalogueValidation
+from roomcraft_schema.commerce import FulfilmentMode
 
 from .catalogue import catalogue_snapshot_id, validate_catalogue
 from .config import get_settings
@@ -119,6 +120,8 @@ class CatalogueStore:
         postal_code: str,
         as_of: datetime | None = None,
         bed_access_profile: BedAccessProfile = "catalogue_default",
+        fulfilment_mode: FulfilmentMode = "delivery",
+        pickup_store_id: str | None = None,
     ) -> tuple[CatalogueFile, CatalogueValidation]:
         """Revalidate the selected snapshot at request time, including freshness/destination."""
         snapshot_id = self.current_id()
@@ -130,6 +133,8 @@ class CatalogueStore:
             postal_code=postal_code,
             as_of=as_of or datetime.now(UTC),
             bed_access_profile=bed_access_profile,
+            fulfilment_mode=fulfilment_mode,
+            pickup_store_id=pickup_store_id,
         )
         return catalogue, assessment
 

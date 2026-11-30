@@ -32,15 +32,25 @@ tests/              structural rules; run on every PR
 | Lengths | whole centimetres, `*_cm`; floats are rejected |
 | Money | whole euro cents, `*_cents`; EUR only |
 | Origin | top-left of the room's bounding box; x right, y down (SVG) |
-| Outline | corners clockwise on screen, every wall horizontal or vertical; wall `i` = `outline[i]` → `outline[i+1]` |
-| Openings | placed by wall index + `offset_cm` from the wall's start corner |
+| Outline | simple polygon corners clockwise on screen, including diagonal walls; wall `i` = `outline[i]` → `outline[i+1]` |
+| Openings | wall index + physical `offset_cm` and `width_cm` along the wall |
 | Rotation | direction the front faces: 0 = down, 90 = left, 180 = up, 270 = right; only these four in v1 |
 | Placement | `x_cm`, `y_cm` = top-left of the footprint **after** rotation; see `footprint()` |
 | IDs | stable lowercase strings (`door_1`, `own_bed`, `it_desk`), unique within a room / plan |
 
+Diagonal outlines use at least three integer-centimetre vertices. They cannot cross,
+self-touch, repeat the closing corner, contain redundant collinear corners, holes or
+curves. The bounding minimum remains `(0, 0)`. Opening lengths are physical Euclidean
+lengths along each wall; exact squared comparisons validate their spans. Furniture,
+obstacles and keep-free zones remain axis-aligned rectangles. Roof zones and full-side
+wall-anchor permissions currently require horizontal or vertical walls; they remain
+supported on those walls inside a mixed diagonal room. Diagonal-wall slopes/anchors
+are rejected explicitly. Existing orthogonal input data and hashes remain compatible.
+Boundary owners: Nam/Luis (A), Ishani (B); human review remains pending.
+
 ## What the schema checks and what it doesn't
 
-The models check structure: units, IDs and references, right-angle outline,
+The models check structure: units, IDs and references, simple polygon outline,
 openings fit on their wall, obstacles and fixed owned items lie inside the
 outline, unique item priorities, `passed` matches the violations, a passed plan
 has every item placed, and `total_cents` equals price plus delivery of the items.
@@ -72,15 +82,28 @@ envelope and nonzero use rectangles on `VerificationContext.access_sides`, never
 furniture footprint. Other mechanical movement rectangles retain assembled-height checks.
 This is a product assumption, not a physical-use or accessibility certification.
 
-ROO-18 extends this with catalogue evidence/eligibility and explicit order delivery. New
-catalogue products require their trusted delivery context; a missing quote cannot mean free
-shipping. Order summaries are part of verification identity. Legacy per-item plan hashes remain
+ROO-18 extends this with catalogue evidence/eligibility and explicit fulfilment. Delivery-mode
+catalogue products require a trusted applicable tariff; a missing quote cannot mean free
+shipping. Explicit self-transport is a separate context, described below. Order summaries
+and fulfilment choices are part of verification identity. Legacy per-item plan hashes remain
 stable when no order fields are used. See [catalogue intake](../data/catalogue/README.md) for
 source preservation, exact normalization, unapproved candidates and current integration limits.
 Catalogue policy also supports `fixed_allowance` with explicit `allowance_cm` for source-reviewed
 mechanically fixed front/sides. It is marked assumed, category/review-bound and cannot replace
 unknown moving geometry. Exact constants feed existing trusted directional snapshot fields;
 absent new fields preserve historical hashes. See the [unapproved use proposal](../data/catalogue/extended-use-policy-review.md).
+
+`ClearanceEvidence.method=motion_with_allowance` adds an explicit source-reviewed mechanical
+upper bound (`extent`) to the category-matched `fixed_allowance` rule named by `heuristic_id`.
+The bound describes extension beyond the complete closed assembly; it is not automatically
+drawer-interior depth, an exact stroke or human space. Both fields are required, and conflicting
+leaf-count derivation is rejected. Exact rational unit conversion precedes outward rounding:
+The synthetic 58 cm motion plus an assumed 60 cm human allowance produces 118 cm; this is
+not an approved ALEX source bound. A reviewed zero external
+extension is possible for retained internal sliding; missing motion is never zero. Compilation
+preserves method/source/policy provenance and `assumed=true`, feeding the unchanged trusted
+directional snapshot fields. Existing source/review/installation gates and historical hashes
+remain intact. See [support and source limits](../docs/furniture-support.md#reviewed-motion-plus-human-use).
 
 Floor-standing restraint requirements travel as `ProductSnapshot.wall_anchoring` or
 `OwnedItem.wall_anchoring`. `Room.wall_anchor_permissions` identifies explicit confirmed wall
@@ -104,8 +127,10 @@ purchase lines retain each required SKU, quantity, source date and conditional d
 The base is first, quantity one. A recipe uses one retailer/service group; separate furniture
 selections may use different groups.
 Research AssemblyPart.delivery_rule_id may be omitted or null while a component's
-delivery service remains unknown. The catalogue compiler reports each such missing
+delivery service remains unknown. In delivery mode, the compiler reports each such missing
 reference and cannot release a trusted snapshot/context, including after reapproval.
+Explicit self-transport still requires every component's price, complete use configuration
+and source evidence, but does not require retailer delivery or claim store availability.
 Complete existing recipe hashes and trusted commerce types are unchanged.
 `VerificationContext.pinned_assemblies` preserves original SKU/quantity pairs for pinned
 assemblies, so refreshed component choices cannot silently change while the base ID stays fixed.
@@ -126,6 +151,35 @@ singular reference. Catalogue validation retains individually valid exact flat q
 one complete retailer basket before the unchanged solver/checker gate; components must explicitly
 support the chosen option. Conditional/package options are unsupported. Empty new fields preserve
 historical catalogue/review hashes. See [selection resolution](../data/catalogue/README.md#several-observed-basket-quotes).
+
+## Delivery scope and self-transport
+
+`DeliveryRule` supports either a nonempty unique `postal_codes` list or explicit
+`country_scope="DE"` with an empty list. `postal_code_surcharges` adds nonnegative integer
+EUR cents once per order, in addition to any per-unit extras, after a base free-shipping
+threshold. Exact-basket quotes already contain the complete charge and reject extra postcode
+surcharges. `regular_price_only=true` requires purchase prices to equal sourced regular
+reference prices; it cannot silently price discounted goods under an ordinary-price tariff.
+The quotation and independent checker enforce these conditions separately. Country tariff
+scope does not establish destination product availability. Omitted new defaults preserve
+legacy review, catalogue and verification identities.
+
+`DeliveryContext.fulfilment_mode` is `delivery` by default, or explicitly `self_transport`.
+The latter has no tariff mappings/terms; `DeliverySummary` has no delivery orders and carries
+the complete product subtotal. `pickup_store_id` is an optional bounded store identifier
+available only in that mode. It is not stock evidence. Product/assembly totals are independently
+reconstructed; personal transport and Click & Collect costs are outside this mode. Existing
+delivery serialization remains unchanged when the new fields are absent/default. Changes to
+mode, store or postcode invalidate report identity; recovery cannot alter the user's choice.
+
+`CatalogueProduct.configuration_note` records a reviewed use restriction or a material
+difference from the retailer image. Changing it invalidates product review and catalogue
+identity; consumers should show it with the selection. An absent note preserves old identity.
+The local catalogue has 80 reviewed selections across 18 categories; 78 pass home-delivery
+availability at 80331, and all 80 support self-transport with store stock unconfirmed.
+[Furniture support](../docs/furniture-support.md) separates catalogue readiness
+from schema capability. Boundary owners: Nam/Luis (A), Ishani (B); human/physical and B
+integration reviews remain pending.
 
 ## Commands
 
@@ -188,3 +242,19 @@ and applicable inward-door/window strips. Operation-operation and keep-free over
 remain allowed. The opening-strip enforcement is a conservative tightening of the older
 front-only behaviour, documented in the solver README. Boundary review owners remain
 Nam/Luis (A) and Ishani (B); human review is pending.
+
+## Role-aware spatial-room-v2
+
+The separate FengShuiRoomConfig joins the optional context union without changing
+FengShuiConfig/spatial-bedroom-v1 or its serialized defaults. Its targets confirm roles
+and local support/facing/use sides against an exact product/catalogue snapshot or owned
+item/room revision. Relationships are explicit confirmed source/target pairs; no nearest
+neighbour is inferred. Policy contains typed versioned provisional lengths.
+FengShuiRoomReport is a separate result union member with common hashes/counts, a policy
+snapshot and clear titles/reasons/facts. V1 rule enums remain unchanged.
+
+All selected furniture receives the entry-buffer preference. Missing/stale role semantics
+remain unassessed. V2 supports diagonal rooms. Entrance direction is a 2D proxy, not
+visibility. Coffee-table proximity defaults to 40–60 cm and never relaxes independently
+checked access. See [rules, research and limits](../docs/feng-shui.md#role-aware-spatial-room-v2-30-november-2026).
+Boundary owners: Nam/Luis (A), Ishani (B); human/physical validation remains pending.

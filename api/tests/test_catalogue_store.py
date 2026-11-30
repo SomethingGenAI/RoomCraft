@@ -306,6 +306,7 @@ def _remove_later_catalogue_fields(payload: dict[str, object]) -> None:
         rule.pop("minimum_cm")
         rule.pop("allowance_cm")
     for product in payload["products"]:
+        product.pop("configuration_note")
         product.pop("allowed_bed_access_profiles")
         product.pop("delivery_rule_ids")
         product.pop("fulfilment")

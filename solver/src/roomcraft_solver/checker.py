@@ -12,6 +12,7 @@ import json
 import math
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from fractions import Fraction
 from itertools import combinations
 
 from roomcraft_schema import (
@@ -28,8 +29,9 @@ from roomcraft_schema import (
     compute_input_hash,
 )
 
-# Coordinates are integers or exact halves of integers, in cm. No numerical tolerance.
-Rect = tuple[float, float, float, float]
+# Fraction coordinates also cover diagonal entrance threshold sweeps.
+from .checker_polygon import Rect, inside_polygon, opening_overlaps
+
 CHECKER_VERSION = "independent-0.7.0"
 
 
@@ -330,7 +332,12 @@ def _check_trusted_inputs(room: Room, plan: Plan, context: VerificationContext) 
 
 
 def _inside(room: Room, rect: Rect) -> bool:
-    """Independent scan-line containment for a closed axis-aligned rectangle."""
+    """Independent rectangle containment, preserving the orthogonal scan-line path."""
+    if any(
+        a.x_cm != b.x_cm and a.y_cm != b.y_cm
+        for a, b in zip(room.outline, room.outline[1:] + room.outline[:1], strict=True)
+    ):
+        return inside_polygon(room, rect)
     x0, y0, x1, y1 = rect
     if x0 >= x1 or y0 >= y1:
         return False
@@ -413,7 +420,7 @@ def _headroom_deficits(room: Room, rect: Rect, height: int) -> list[tuple[str | 
         distance_twice = max(
             0,
             min(
-                -(int(2 * px) - 2 * x) * ey + (int(2 * py) - 2 * y) * ex
+                -(2 * px - 2 * x) * ey + (2 * py - 2 * y) * ex
                 for px in (rect[0], rect[2])
                 for py in (rect[1], rect[3])
             ),
@@ -424,7 +431,7 @@ def _headroom_deficits(room: Room, rect: Rect, height: int) -> list[tuple[str | 
         )
         if deficit > 0:
             divisor = 2 * slope.full_height_at_cm
-            deficits.append((slope.id, (deficit + divisor - 1) // divisor))
+            deficits.append((slope.id, math.ceil(Fraction(deficit) / divisor)))
     return deficits
 
 
@@ -478,6 +485,7 @@ def _check_geometry(
                     )
                 )
         opening_blockers = []
+        diagonal_openings = []
         for opening in room.openings:
             if isinstance(opening, DoorOpening):
                 if opening.swing == "outward":
@@ -488,6 +496,15 @@ def _check_geometry(
                 if item.height <= opening.sill_height_cm:
                     continue
                 depth, code = context.policy.window_clearance_cm, "WINDOW_BLOCKED"
+            a = room.outline[opening.wall]
+            b = room.outline[(opening.wall + 1) % len(room.outline)]
+            if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+                diagonal_openings.append((opening, depth))
+                if opening_overlaps(
+                    room, item.occupied, opening.wall, opening.offset_cm, opening.width_cm, depth
+                ):
+                    violations.append(Violation(code=code, items=[item.id], target=opening.id))
+                continue
             rect = _wall_strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth)
             opening_blockers.append((opening.id, rect))
             if _overlap(item.occupied, rect):
@@ -560,6 +577,13 @@ def _check_geometry(
                 violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
             if _overlap(reserved, item.occupied):
                 violations.append(Violation(code="CLEARANCE_BLOCKED", items=[item.id]))
+            for opening, depth in diagonal_openings:
+                if opening_overlaps(
+                    room, reserved, opening.wall, opening.offset_cm, opening.width_cm, depth
+                ):
+                    violations.append(
+                        Violation(code="CLEARANCE_BLOCKED", items=[item.id], target=opening.id)
+                    )
             blockers = (
                 obstacles
                 + opening_blockers

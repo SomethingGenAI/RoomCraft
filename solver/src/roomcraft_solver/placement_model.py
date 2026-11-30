@@ -18,6 +18,7 @@ from roomcraft_schema import (
 )
 
 from .feng_shui import HEADBOARD_GAP_CM, LOCAL_SIDE, OBJECTIVE_SCALE, RULE_WEIGHTS, target_issue
+from .placement_polygon import PolygonPlacement
 
 Expr = cp_model.LinearExpr | int
 Box = tuple[Expr, Expr, Expr, Expr]
@@ -43,7 +44,12 @@ class PlacementModel:
         self.width = max(p.x_cm for p in room.outline)
         self.depth = max(p.y_cm for p in room.outline)
         self._serial = 0
-        outside = _outside_cells(room)
+        self.polygon = (
+            PolygonPlacement(self.model, room)
+            if any(a.x_cm != b.x_cm and a.y_cm != b.y_cm for a, b in room.walls())
+            else None
+        )
+        outside = [] if self.polygon is not None else _outside_cells(room)
         obstacles = []
         for obstacle in room.obstacles:
             margin = context.policy.radiator_clearance_cm if obstacle.kind == "radiator" else 0
@@ -116,10 +122,20 @@ class PlacementModel:
                     if data.height_cm <= opening.sill_height_cm:
                         continue
                     depth = context.policy.window_clearance_cm
-                opening_box = _strip(room, opening.wall, opening.offset_cm, opening.width_cm, depth)
-                self._separate(variables.occupied, opening_box)
-                for clearance in variables.clearances:
-                    self._separate(clearance, opening_box)
+                a, b = room.walls()[opening.wall]
+                if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+                    assert self.polygon is not None
+                    for envelope in [variables.occupied, *variables.clearances]:
+                        self.polygon.exclude_opening(
+                            envelope, opening.wall, opening.offset_cm, opening.width_cm, depth
+                        )
+                else:
+                    opening_box = _strip(
+                        room, opening.wall, opening.offset_cm, opening.width_cm, depth
+                    )
+                    self._separate(variables.occupied, opening_box)
+                    for clearance in variables.clearances:
+                        self._separate(clearance, opening_box)
             if height > room.ceiling_height_cm:
                 self.model.add_bool_or([])
             roof_envelopes = [(variables.occupied, height)]
@@ -312,6 +328,8 @@ class PlacementModel:
             self.model.add(constraint)
         for cell in outside:
             self._separate(box, cell)
+        if self.polygon is not None:
+            self.polygon.contain(box)
 
     def _abs(self, value: Expr, bound: int) -> cp_model.IntVar:
         result = self.model.new_int_var(0, bound, self._name("abs"))
@@ -330,8 +348,13 @@ class PlacementModel:
             key: (v.box[0] + v.box[2], v.box[1] + v.box[3]) for key, v in self.items.items()
         }
         for opening in room.openings:
-            box = _strip(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
-            targets[opening.id] = (box[0] + box[2], box[1] + box[3])
+            if self.polygon is not None:
+                targets[opening.id] = self.polygon.opening_target(
+                    opening.wall, opening.offset_cm, opening.width_cm
+                )
+            else:
+                box = _strip(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
+                targets[opening.id] = (box[0] + box[2], box[1] + box[3])
         for obstacle in room.obstacles:
             targets[obstacle.id] = (
                 2 * obstacle.x_cm + obstacle.w_cm,
@@ -409,6 +432,10 @@ class PlacementModel:
         """Reified spatial rules: only objective costs, never required satisfaction."""
         if context.feng_shui is None:
             return []
+        if context.feng_shui.profile == "spatial-room-v2":
+            from .feng_shui_room import room_soft_penalties
+
+            return room_soft_penalties(self, room, plan, context)
         penalties = []
         for bed in context.feng_shui.beds:
             if target_issue(bed, room, plan, context) is not None:
@@ -495,6 +522,8 @@ class PlacementModel:
                     self.model.add(constraint)
                 for blocker in blockers:
                     self._separate(square, tuple(2 * edge for edge in blocker))
+                if self.polygon is not None:
+                    self.polygon.contain(square, scale=2)
                 if context.policy.standing_headroom_cm is not None:
                     self._roof_clearance(room, square, context.policy.standing_headroom_cm, scale=2)
                 for angle in context.policy.allowed_rotations:

@@ -5,7 +5,34 @@ recovery are implemented as an in-process library. Catalogue evidence validation
 order quotation are implemented too; see [catalogue status](../data/catalogue/README.md).
 Catalogue persistence and local refresh are implemented and tested. Production product/policy
 review, the real substitution adapter and application integration remain outstanding.
-This work is based on the unmerged shared-schema PR #2, not a replacement for it.
+The shared Pydantic schema remains the single room/plan contract for A and B.
+
+## Simple diagonal rooms
+
+Triangles, trapezoids and simple concave diagonal outlines use the shared integer-cm
+room polygon. Furniture keeps its four axis-aligned facings. The orthogonal solver path
+is unchanged. In diagonal rooms CP-SAT uses exact centre-in-triangle membership plus
+boundary-segment separation for complete rectangular containment. The independent checker
+instead uses raw edges, separating axes and rational ray intersections; it imports no
+solver triangulation or predicates.
+
+Door/window reservations follow their actual wall direction, with physical offsets and
+widths along the wall. Exact radical comparisons/integer thresholds handle irrational
+wall lengths; enclosing boxes never substitute for the reservation in fit acceptance.
+Diagonal opening violations omit a penetration distance because no axis-aligned measure
+was established. Doorway entry projects the entire walking square along the opening and
+checks its continuous approach to the wall using exact rational coordinates. The 5 cm
+grid and bounding rectangle of each sweep remain conservative. A 60 cm square needs
+about 85 cm of opening at a 45-degree wall; this policy is not a human-body simulation.
+
+Roof zones and full-side wall anchors on diagonal walls are not supported. Horizontal
+and vertical roof/anchor walls within such a room retain their checks. The legacy spatial-bedroom-v1
+advisory is `not_assessed` and its objective is omitted for diagonal rooms; the new
+spatial-room-v2 supports them. Generic
+`near`/`facing` preferences use rounded opening centres only for ranking. `against_wall`
+uses wall bounding-box gaps on diagonal segments, so its score is approximate; it never
+establishes fit or an anchoring permission. Existing orthogonal identities are unchanged.
+Boundary owners: Nam/Luis (A), Ishani (B); human review remains pending.
 
 ## Supported furniture and category limits
 
@@ -14,9 +41,11 @@ floor-standing category candidates and the missing rules handed off to A. It inc
 shelving/Regale, storage, bedside tables, seating, lamps, mirrors, rugs and other room items.
 The existing rectangular floor model can represent many fixed configurations with complete
 reviewed data; it does not establish category-specific ergonomics, electrical access,
-elevated/support-surface placement or transforming/stacked furniture behavior. Only beds,
-desks and chairs have reviewed real beta selections today. Missing rules are documented
-as deferred work, with no additional solver behavior or product approval in this update.
+elevated/support-surface placement or transforming/stacked furniture behavior. The active
+local demo has 80 reviewed selections across 18 categories, including complete floor-lamp
+recipes and stationary storage carts. All 80 support self-transport; 78 have checked
+home-delivery availability at 80331. Store stock and physical/electrical use remain unverified. Category names
+alone neither activate a product nor establish its physical use or installation safety.
 
 ## Library interface
 
@@ -47,8 +76,9 @@ Preference weights (1–5) multiply penalties expressed in twice-centimetres:
 
 - `near` minimizes Manhattan centre distance to the target; `far_from` maximizes it.
 - `facing` penalizes a target outside the item's forward 90-degree cone.
-- `against_wall` minimizes footprint distance to an actual finite wall segment,
-  including concave walls, rather than just the bounding box.
+- `against_wall` minimizes footprint distance to actual finite walls in orthogonal
+  rooms, including concave walls. Diagonal segments use the soft bounding-box estimate
+  described above.
 
 These are soft preferences and cannot override hard constraints. Finding a verified
 candidate does not imply optimality when CP-SAT returns a feasible incumbent at its limit.
@@ -80,7 +110,8 @@ For selection-dependent exact-basket quotations, recovery accepts a separate tru
 callback `delivery_resolver(candidate: Plan, remaining_time_s: float) -> DeliveryContext`.
 It runs before every solve, including round zero and deterministic removals. The callback gets
 a clone; changing it stops the attempt. Only a validated delivery context can be returned,
-and an existing postal-code destination cannot change. All geometry, products, budget, owned
+and existing postcode, fulfilment mode and pickup-store choice cannot change. All geometry,
+products, budget, owned
 items, required items, pins and access requirements stay in the original verification context.
 Invalid/missing quotations, callback errors or late responses become recorded stopped attempts,
 with no plan and no substitution retry. Resolver exceptions expose fixed reasons, not their
@@ -186,7 +217,7 @@ origin and x-right/y-down axes; pixels are not used in these calculations.
 
 Current geometric semantics, to review with A+B before application integration:
 
-- Footprints and every directional operating rectangle must lie inside the actual orthogonal
+- Footprints and every directional operating rectangle must lie inside the actual simple polygon
   outline, including concave corners. Boundary touching is allowed; positive-area
   overlap is not. Operational clearance can overlap another empty clearance area or
   a keep-free zone, but cannot overlap furniture, anchor envelopes or obstacles.
@@ -204,7 +235,9 @@ Current geometric semantics, to review with A+B before application integration:
   distance `s` in the sloped strip, height is `low + (ceiling - low) * s / run`.
   Thus roof pitch is represented by measurable rise/run; centre-only height is
   insufficient. Multiple slopes all apply, including two sides of a gabled roof.
-  The current schema models wall-aligned slopes, not arbitrary roof-plane polygons.
+  The current schema models slopes along horizontal/vertical walls, including those
+  walls inside mixed diagonal rooms. Diagonal-wall slopes and arbitrary roof-plane
+  polygons are rejected explicitly.
 - Every directional operating clearance needs roof headroom over its **whole rotated rectangle**.
   Without a separate sourced door/drawer operating height, both solver and checker
   conservatively require the full assembled furniture height throughout that rectangle.
@@ -254,6 +287,18 @@ relative to the item's facing. Chair pullback can therefore reserve the back sid
 front access, soft facing preferences and headboard semantics retain their actual meaning.
 A size heuristic does not establish physical or ergonomic accuracy; catalogue intake
 must identify its assumption and review evidence. The engine never invents a clearance.
+
+Catalogue intake now also supports `motion_with_allowance`: an explicit reviewed upper bound
+on extension beyond the complete closed assembly plus a separate category-matched fixed
+human-use allowance. Exact unit conversion and outward rounding produce the same directional
+snapshot fields used by every item. A synthetic example of 58 cm motion plus provisional
+60 cm use space reserves 118 cm; real ALEX travel remains unresolved and is not approved. A source-reviewed
+zero external extension for retained internal sliding differs from unknown movement.
+Product/policy/source changes invalidate review and verification identity. The solver has
+no new category-specific predicate and the independent checker shares no compiler/solver
+clearance derivation. Both independently enforce the compiled envelope at all four facings,
+including wall/obstacle, operating-roof, standing-roof and continuous-route boundaries.
+See [source limits and category handoff](../docs/furniture-support.md#reviewed-motion-plus-human-use).
 
 The three added sides default to zero for schema compatibility, not as a claim that an
 unknown real product needs no space. Catalogue eligibility and user intake own that
@@ -333,8 +378,10 @@ clearances/access, concave rooms, one-cm walkway/budget boundaries, roof edges a
 slopes, thin barriers, forged verification, altered catalogue facts, fixed/owned items,
 pin substitution, incomplete results and non-mutating drag previews. These are labelled
 synthetic regression cases, not physical validation, catalogue evidence or the frozen
-test set. Order delivery aggregation is covered by test_delivery.py; approved real tariffs,
-required-category matching, persistent request logging and browser integration remain work.
+test set. Order delivery aggregation is covered by `test_delivery.py` and the conditional,
+country-scope and regular-price suites. Real tariffs still need source review; passing these
+tests does not approve a retailer rate. Persistent production request logging, category
+intake and B application integration remain separate work.
 The checker still requires backend-owned eligible snapshots and trusted required item IDs.
 
 ## Conditional delivery verification
@@ -345,7 +392,21 @@ Quotation handles flat/banded costs, purchase/reference bases, surcharges and pa
 limits. The independent checker reconstructs them without importing quotation predicates.
 A known delivery-limit violation can enter bounded recovery; missing conditional facts or
 unknown band coverage cannot become a free quote or proof of general infeasibility.
-Checker version independent-0.3.0 requires fresh verification after this contract change.
+Current checker version `independent-0.7.0` requires fresh backend verification.
+
+Country-wide German tariffs require explicit `country_scope="DE"`; listed-postcode tariffs
+retain their original restriction. Postcode surcharges apply once per order, after any
+base free threshold, while product extras apply per purchased unit. `regular_price_only`
+separately requires sourced reference and purchase prices to match. Complete assembly
+quantities and package limits remain enforced. A tariff's destination scope supplies no
+product stock evidence, and public tariff estimates do not book a delivery.
+
+Explicit self-transport has no retailer delivery orders or fee. Both quotation and independent
+checking reconstruct the complete selected product subtotal, including required purchased
+components. Context/report identities include mode and optional pickup store; recovery may
+reprice a basket but cannot switch those user choices. Store availability stays unconfirmed,
+and personal transport/Click & Collect charges are outside this mode. These additions omit
+their absent/default fields from legacy identities.
 
 The 60-request development benchmark was rerun after these changes:
 58 verified, all 58 independently passed; the same two search-limited requests remain.
@@ -410,3 +471,17 @@ reflections, complete and partial concave wall support, strict opening boundarie
 missing/stale identities, owned revisions, protected poses, budgets/access, changed drag
 inputs and final grid-fallback reporting. They are regression evidence, not human ratings,
 physical measurements or proof of the proposal's no-loss K1/K2 criterion.
+
+## Role-aware spatial preferences
+
+Optional spatial-room-v2 covers confirmed beds, desks and seating, explicit desk/chair and
+table/seating relationships, and a local clear-entry preference for all selected furniture.
+Typed role/source confirmations and policy distances live in the shared schema. Diagonal
+wall/opening geometry uses exact projections; no rule changes hard fit, access or budget.
+V1 remains compatible. See the [rule and policy matrix](../docs/feng-shui.md#role-aware-spatial-room-v2-30-november-2026).
+
+The geometry interpreter in feng_shui_room_geometry.py is shared only by the soft objective
+and its final score. The independent hard checker imports none of it. Tests compare actual
+measurements and objective values against explicit boundaries, actual on/off solves and
+fallback provenance. Entrance direction is not visibility, wall proximity is not anchoring
+permission, and lighting/reflection/storage-content facts remain unassessed.

@@ -527,6 +527,19 @@
           "minLength": 1,
           "type": "string"
         },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reviewed use configuration or a material difference from the retailer image."
+        },
         "category": {
           "anyOf": [
             {
@@ -1075,14 +1088,15 @@
       "additionalProperties": false,
       "properties": {
         "method": {
-          "description": "fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; it does not bound unknown mechanism movement.",
+          "description": "fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; motion_with_allowance adds an explicit source-reviewed mechanical upper bound to that policy's fixed human-use allowance. Neither method bounds unknown mechanism movement.",
           "enum": [
             "measured",
             "no_motion",
             "door_leaf",
             "equal_leaves",
             "depth_ratio",
-            "fixed_allowance"
+            "fixed_allowance",
+            "motion_with_allowance"
           ],
           "type": "string"
         },
@@ -1095,7 +1109,8 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "For motion_with_allowance, the reviewed upper bound on mechanical extension beyond the complete closed assembly, distinct from human-use space. Explicit zero requires review establishing internally sliding motion with no external extension; missing or unknown motion is not zero."
         },
         "leaf_count": {
           "anyOf": [
@@ -1235,7 +1250,7 @@
             }
           ],
           "default": null,
-          "description": "Explicit assumed human-use space on a source-reviewed mechanically fixed side. Only fixed_allowance uses this field; unknown movement remains unknown."
+          "description": "Explicit assumed human-use space on a source-reviewed mechanically fixed side, or the human term of motion_with_allowance. Only fixed_allowance rules use this field; unknown movement remains unknown."
         },
         "rationale": {
           "minLength": 1,
@@ -1367,6 +1382,26 @@
             "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
           },
           "type": "object"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -1629,12 +1664,36 @@
           "type": "string"
         },
         "postal_codes": {
+          "description": "Listed destinations; empty only with country_scope.",
           "items": {
             "pattern": "^[0-9]{5}$",
             "type": "string"
           },
-          "minItems": 1,
           "type": "array"
+        },
+        "country_scope": {
+          "anyOf": [
+            {
+              "const": "DE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit Germany-wide tariff scope instead of listed postcodes."
+        },
+        "postal_code_surcharges": {
+          "description": "Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.",
+          "patternProperties": {
+            "^[0-9]{5}$": {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
         },
         "mode": {
           "enum": [
@@ -1684,6 +1743,11 @@
           ],
           "type": "string"
         },
+        "regular_price_only": {
+          "default": false,
+          "description": "Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.",
+          "type": "boolean"
+        },
         "product_surcharges": {
           "default": false,
           "type": "boolean"
@@ -1720,7 +1784,6 @@
       "required": [
         "id",
         "retailer_id",
-        "postal_codes",
         "mode"
       ],
       "title": "DeliveryRule",
@@ -1738,6 +1801,39 @@
             "$ref": "#/$defs/DeliveryOrder"
           },
           "type": "array"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "product_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -1873,7 +1969,7 @@
           "type": "integer"
         },
         "offset_cm": {
-          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "description": "Physical distance along the wall from its start corner to the opening.",
           "minimum": 0,
           "type": "integer"
         },
@@ -1895,7 +1991,7 @@
           "type": "string"
         },
         "swing": {
-          "description": "Inward doors block a width x width square inside the room; outward doors block nothing.",
+          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
           "enum": [
             "inward",
             "outward"
@@ -2251,6 +2347,42 @@
       "title": "FengShuiFacts",
       "type": "object"
     },
+    "FengShuiRelationship": {
+      "additionalProperties": false,
+      "description": "An explicit functional pairing, never an inferred nearest neighbour.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "desk_chair",
+            "conversation",
+            "coffee_table_seating",
+            "side_table_support"
+          ],
+          "type": "string"
+        },
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "target_item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "item_id",
+        "target_item_id"
+      ],
+      "title": "FengShuiRelationship",
+      "type": "object"
+    },
     "FengShuiReport": {
       "additionalProperties": false,
       "description": "Soft preferences for a checked layout, separate from hard verification.",
@@ -2317,6 +2449,347 @@
       "title": "FengShuiReport",
       "type": "object"
     },
+    "FengShuiRoomConfig": {
+      "additionalProperties": false,
+      "description": "Optional role-aware spatial profile. Existing bedroom-v1 remains a separate contract.",
+      "properties": {
+        "profile": {
+          "const": "spatial-room-v2",
+          "default": "spatial-room-v2",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/FengShuiTarget"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/FengShuiRelationship"
+          },
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/FengShuiRoomPolicy"
+        }
+      },
+      "title": "FengShuiRoomConfig",
+      "type": "object"
+    },
+    "FengShuiRoomFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "bed",
+                "desk",
+                "chair",
+                "sofa",
+                "stool",
+                "coffee_table",
+                "side_table",
+                "open_storage_table",
+                "storage",
+                "mirror",
+                "floor_lamp"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "related_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+              "enum": [
+                0,
+                90,
+                180,
+                270
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "minimum_gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "maximum_gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_ids": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "opening_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "FengShuiRoomFacts",
+      "type": "object"
+    },
+    "FengShuiRoomPolicy": {
+      "additionalProperties": false,
+      "description": "Provisional layout preferences, not sourced standards or hard access limits.",
+      "properties": {
+        "id": {
+          "const": "roomcraft-spatial-room-v2",
+          "default": "roomcraft-spatial-room-v2",
+          "type": "string"
+        },
+        "support_gap_cm": {
+          "default": 5,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "desk_use_offset_cm": {
+          "default": 30,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entry_depth_cm": {
+          "default": 100,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "desk_chair_max_gap_cm": {
+          "default": 80,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "conversation_max_gap_cm": {
+          "default": 250,
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "coffee_gap_min_cm": {
+          "default": 40,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "coffee_gap_max_cm": {
+          "default": 60,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "side_table_max_gap_cm": {
+          "default": 40,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "title": "FengShuiRoomPolicy",
+      "type": "object"
+    },
+    "FengShuiRoomReport": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "spatial-room-v2",
+          "default": "spatial-room-v2",
+          "type": "string"
+        },
+        "input_hash": {
+          "type": "string"
+        },
+        "context_hash": {
+          "type": "string"
+        },
+        "objective_mode": {
+          "enum": [
+            "spatial_soft_objective",
+            "grid_feasibility_without_soft_objective",
+            "recheck_only"
+          ],
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/FengShuiRoomPolicy"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/FengShuiRoomRuleResult"
+          },
+          "type": "array"
+        },
+        "satisfied": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unsatisfied": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "not_assessed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "weighted_penalty": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_hash",
+        "context_hash",
+        "objective_mode",
+        "policy",
+        "rules",
+        "satisfied",
+        "unsatisfied",
+        "not_assessed",
+        "weighted_penalty",
+        "limitations"
+      ],
+      "title": "FengShuiRoomReport",
+      "type": "object"
+    },
+    "FengShuiRoomRuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "rule_id": {
+          "enum": [
+            "clear_entrance",
+            "headboard_support",
+            "headboard_away_from_window",
+            "feet_away_from_door",
+            "entrance_in_front",
+            "away_from_door_line",
+            "sofa_back_support",
+            "chair_at_desk",
+            "seating_faces_together",
+            "coffee_table_near_seating",
+            "side_table_beside",
+            "storage_contents",
+            "mirror_reflection",
+            "lighting_quality",
+            "role_confirmation"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "satisfied",
+            "unsatisfied",
+            "not_assessed"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "$ref": "#/$defs/FengShuiRoomFacts"
+        }
+      },
+      "required": [
+        "item_id",
+        "rule_id",
+        "title",
+        "status",
+        "reason",
+        "weight",
+        "source_ids",
+        "facts"
+      ],
+      "title": "FengShuiRoomRuleResult",
+      "type": "object"
+    },
     "FengShuiRuleResult": {
       "additionalProperties": false,
       "properties": {
@@ -2369,6 +2842,144 @@
         "facts"
       ],
       "title": "FengShuiRuleResult",
+      "type": "object"
+    },
+    "FengShuiTarget": {
+      "additionalProperties": false,
+      "description": "Confirmed use of one current item; no role or human gaze inferred from its name.",
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "catalogue_snapshot": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "room_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "enum": [
+            "bed",
+            "desk",
+            "chair",
+            "sofa",
+            "stool",
+            "coffee_table",
+            "side_table",
+            "open_storage_table",
+            "storage",
+            "mirror",
+            "floor_lamp"
+          ],
+          "type": "string"
+        },
+        "semantics_confirmed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "support_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "facing_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "use_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item_id",
+        "role"
+      ],
+      "title": "FengShuiTarget",
       "type": "object"
     },
     "FulfilmentEvidence": {
@@ -3492,11 +4103,11 @@
           "type": "integer"
         },
         "outline": {
-          "description": "Corners in clockwise order on screen. Every wall is horizontal or vertical. Bounding box starts at (0, 0).",
+          "description": "Simple polygon corners in clockwise order on screen, without repeating the closing corner. Diagonal walls are supported. Bounding box starts at (0, 0).",
           "items": {
             "$ref": "#/$defs/Point"
           },
-          "minItems": 4,
+          "minItems": 3,
           "type": "array"
         },
         "openings": {
@@ -3585,7 +4196,7 @@
     },
     "SlopedZone": {
       "additionalProperties": false,
-      "description": "Sloped ceiling along one whole wall, rising linearly into the room.",
+      "description": "Sloped ceiling along one horizontal or vertical wall, rising linearly inward.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -3688,6 +4299,9 @@
           "anyOf": [
             {
               "$ref": "#/$defs/FengShuiReport"
+            },
+            {
+              "$ref": "#/$defs/FengShuiRoomReport"
             },
             {
               "type": "null"
@@ -3958,6 +4572,9 @@
               "$ref": "#/$defs/FengShuiConfig"
             },
             {
+              "$ref": "#/$defs/FengShuiRoomConfig"
+            },
+            {
               "type": "null"
             }
           ],
@@ -4224,7 +4841,7 @@
           "type": "integer"
         },
         "offset_cm": {
-          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "description": "Physical distance along the wall from its start corner to the opening.",
           "minimum": 0,
           "type": "integer"
         },

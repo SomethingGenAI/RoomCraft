@@ -168,6 +168,26 @@
             "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
           },
           "type": "object"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -368,12 +388,36 @@
           "type": "string"
         },
         "postal_codes": {
+          "description": "Listed destinations; empty only with country_scope.",
           "items": {
             "pattern": "^[0-9]{5}$",
             "type": "string"
           },
-          "minItems": 1,
           "type": "array"
+        },
+        "country_scope": {
+          "anyOf": [
+            {
+              "const": "DE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit Germany-wide tariff scope instead of listed postcodes."
+        },
+        "postal_code_surcharges": {
+          "description": "Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.",
+          "patternProperties": {
+            "^[0-9]{5}$": {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
         },
         "mode": {
           "enum": [
@@ -423,6 +467,11 @@
           ],
           "type": "string"
         },
+        "regular_price_only": {
+          "default": false,
+          "description": "Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.",
+          "type": "boolean"
+        },
         "product_surcharges": {
           "default": false,
           "type": "boolean"
@@ -459,7 +508,6 @@
       "required": [
         "id",
         "retailer_id",
-        "postal_codes",
         "mode"
       ],
       "title": "DeliveryRule",

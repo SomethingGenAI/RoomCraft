@@ -106,12 +106,26 @@ class FulfilmentEvidence(StrictModel):
 
 class ClearanceEvidence(StrictModel):
     method: Literal[
-        "measured", "no_motion", "door_leaf", "equal_leaves", "depth_ratio", "fixed_allowance"
+        "measured",
+        "no_motion",
+        "door_leaf",
+        "equal_leaves",
+        "depth_ratio",
+        "fixed_allowance",
+        "motion_with_allowance",
     ] = Field(
         description="fixed_allowance asserts a source-reviewed mechanically fixed front plus "
-        "assumed human-use space; it does not bound unknown mechanism movement.",
+        "assumed human-use space; motion_with_allowance adds an explicit source-reviewed "
+        "mechanical upper bound to that policy's fixed human-use allowance. Neither method "
+        "bounds unknown mechanism movement.",
     )
-    extent: SourceLength | None = None
+    extent: SourceLength | None = Field(
+        default=None,
+        description="For motion_with_allowance, the reviewed upper bound on mechanical extension "
+        "beyond the complete closed assembly, distinct from human-use space. Explicit zero "
+        "requires review establishing internally sliding motion with no external extension; "
+        "missing or unknown motion is not zero.",
+    )
     leaf_count: Annotated[StrictInt, Field(ge=1)] | None = None
     equal_leaves_confirmed: StrictBool = False
     heuristic_id: Id | None = None
@@ -129,6 +143,11 @@ class ClearanceEvidence(StrictModel):
             self.extent is not None or self.leaf_count is not None or self.equal_leaves_confirmed
         ):
             raise ValueError("fixed human-use allowance cannot replace a mechanical derivation")
+        if self.method == "motion_with_allowance":
+            if self.extent is None or self.heuristic_id is None:
+                raise ValueError("compound clearance requires a mechanical bound and use heuristic")
+            if self.leaf_count is not None or self.equal_leaves_confirmed:
+                raise ValueError("compound clearance cannot also derive a door leaf or leaf count")
         return self
 
 
@@ -159,7 +178,8 @@ class ClearanceHeuristic(StrictModel):
     allowance_cm: Cm | None = Field(
         default=None,
         description="Explicit assumed human-use space on a source-reviewed mechanically fixed "
-        "side. Only fixed_allowance uses this field; unknown movement remains unknown.",
+        "side, or the human term of motion_with_allowance. Only fixed_allowance rules use "
+        "this field; unknown movement remains unknown.",
     )
     rationale: str = Field(min_length=1)
     validation_evidence: list[HttpUrl] = Field(min_length=1)
@@ -265,6 +285,11 @@ class CatalogueProduct(StrictModel):
     variant_id: str = Field(min_length=1)
     product_url: HttpUrl
     title: str = Field(min_length=1, max_length=240)
+    configuration_note: str | None = Field(
+        default=None,
+        max_length=240,
+        description="Reviewed use configuration or a material difference from the retailer image.",
+    )
     category: Id | None = None
     style_tags: list[Id] = Field(default_factory=list)
     image_url: HttpUrl | None = None

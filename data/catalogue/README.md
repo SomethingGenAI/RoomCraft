@@ -1,5 +1,22 @@
 # Catalogue evidence and eligibility
 
+## Current 80-product engineering catalogue
+
+The [reviewed catalogue](expanded-beta.md) contains 80 complete selections across 18 categories,
+with 80 self-transport and 78 home-delivery eligible at 80331. Complete bed/lamp recipes,
+explicit stationary-use assumptions, standard delivery and 30-day freshness checks are
+integrated. Store stock remains unconfirmed. All 80/78 respective selections produced
+independently checked plans in one authored spacious room; this is not physical validation or UAT.
+
+[Review evidence](expanded-beta-review-2026-11-30.json) and
+[portable real vectors](expanded-image-vectors-2026-11-30.json) retain source/model hashes.
+Acquisition uses public product pages/manuals and the public endpoints used by IKEA's website,
+rather than an official IKEA partner API. Unknown drawer travel and installed wall gaps remain
+excluded; ALEX's preliminary 58 cm bound was not substantiated.
+The original 20 catalogues and exact quotes below remain dated historical evidence.
+
+## Historical 20-selection beta, 29 November
+
 The catalogue schema, validation, exact-order quotation and immutable storage are implemented.
 There are **106 research candidates** (99 IKEA, 7 JYSK). The separate
 [expanded reviewed beta catalogue](alternatives-beta.md) provides **20 furniture selections**:

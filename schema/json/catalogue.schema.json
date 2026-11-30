@@ -334,6 +334,19 @@
           "minLength": 1,
           "type": "string"
         },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reviewed use configuration or a material difference from the retailer image."
+        },
         "category": {
           "anyOf": [
             {
@@ -596,14 +609,15 @@
       "additionalProperties": false,
       "properties": {
         "method": {
-          "description": "fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; it does not bound unknown mechanism movement.",
+          "description": "fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; motion_with_allowance adds an explicit source-reviewed mechanical upper bound to that policy's fixed human-use allowance. Neither method bounds unknown mechanism movement.",
           "enum": [
             "measured",
             "no_motion",
             "door_leaf",
             "equal_leaves",
             "depth_ratio",
-            "fixed_allowance"
+            "fixed_allowance",
+            "motion_with_allowance"
           ],
           "type": "string"
         },
@@ -616,7 +630,8 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "For motion_with_allowance, the reviewed upper bound on mechanical extension beyond the complete closed assembly, distinct from human-use space. Explicit zero requires review establishing internally sliding motion with no external extension; missing or unknown motion is not zero."
         },
         "leaf_count": {
           "anyOf": [
@@ -756,7 +771,7 @@
             }
           ],
           "default": null,
-          "description": "Explicit assumed human-use space on a source-reviewed mechanically fixed side. Only fixed_allowance uses this field; unknown movement remains unknown."
+          "description": "Explicit assumed human-use space on a source-reviewed mechanically fixed side, or the human term of motion_with_allowance. Only fixed_allowance rules use this field; unknown movement remains unknown."
         },
         "rationale": {
           "minLength": 1,
@@ -961,12 +976,36 @@
           "type": "string"
         },
         "postal_codes": {
+          "description": "Listed destinations; empty only with country_scope.",
           "items": {
             "pattern": "^[0-9]{5}$",
             "type": "string"
           },
-          "minItems": 1,
           "type": "array"
+        },
+        "country_scope": {
+          "anyOf": [
+            {
+              "const": "DE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit Germany-wide tariff scope instead of listed postcodes."
+        },
+        "postal_code_surcharges": {
+          "description": "Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.",
+          "patternProperties": {
+            "^[0-9]{5}$": {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
         },
         "mode": {
           "enum": [
@@ -1016,6 +1055,11 @@
           ],
           "type": "string"
         },
+        "regular_price_only": {
+          "default": false,
+          "description": "Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.",
+          "type": "boolean"
+        },
         "product_surcharges": {
           "default": false,
           "type": "boolean"
@@ -1052,7 +1096,6 @@
       "required": [
         "id",
         "retailer_id",
-        "postal_codes",
         "mode"
       ],
       "title": "DeliveryRule",

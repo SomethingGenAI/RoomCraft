@@ -1,0 +1,190 @@
+{
+  "id": "ikea_20585883",
+  "retailer_id": "ikea_de",
+  "variant_id": "20585883",
+  "product_url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+  "title": "ÄLGANÄS Schuhaufbewahrung - schwarz 76x24x59 cm",
+  "category": "shoe_rack",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/aelganaes-schuhaufbewahrung-schwarz__1358334_pe953840_s5.jpg",
+  "image_sha256": "sha256:6ad23a3b11a51420a27d42de5692111e858e9326fc6ba839668468f0ac58a5d6",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+    "observed_at": "2026-11-30T15:13:01.607801Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"205.858.83\",\"name\":\"ÄLGANÄS Schuhaufbewahrung - schwarz 76x24x59 cm\",\"width\":\"76 cm\",\"depth\":\"24 cm\",\"height\":\"59 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "76",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "24",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "59",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"76 cm\",\"depth\":\"24 cm\",\"height\":\"59 cm\"},\"assembled_measurements\":{\"Breite\":\"76 cm\",\"Tiefe\":\"24 cm\",\"Höhe\":\"59 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "19.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"19.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/aelganaes-schuhaufbewahrung-schwarz__AA-2479208-2-2.pdf",
+      "observed_at": "2026-11-30T15:13:20.325775Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Fixed base and uprights; three trays are bolted tight horizontally. Complete four-page manual also permits vertical assembly, but this record uses horizontal trays only and no moving shelf in use. No wall restraint shown. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/aelganaes-schuhaufbewahrung-schwarz__AA-2479208-2-2.pdf",
+    "observed_at": "2026-11-30T15:13:20.325775Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "Horizontal trays only, bolts tightened before use; source dimension drawing explicitly shows76x24x59cm in this configuration. Local front is the long76cm open side. Contents projecting beyond the furniture body are outside claim."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Pro Boden Platz für ca. 12 Paar Schuhe. Mit einem Sechskantschlüssel lassen sich die Bolzen schnell justieren, um die Böden waagerecht oder senkrecht anzubringen. Kann in Bereichen mit hoher Luftfeuchtigkeit wie Badezimmern und Balkonen verwendet werden, sollte aber nicht direkt mit Wasser in Berührung kommen, z. B. durch eine Dusche oder Regen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/aelganaes-schuhaufbewahrung-schwarz__AA-2479208-2-2.pdf",
+      "observed_at": "2026-11-30T15:13:20.325775Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Fixed base and uprights; three trays are bolted tight horizontally. Complete four-page manual also permits vertical assembly, but this record uses horizontal trays only and no moving shelf in use. No wall restraint shown."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "Horizontal trays only, bolts tightened before use; source dimension drawing explicitly shows76x24x59cm in this configuration. Local front is the long76cm open side. Contents projecting beyond the furniture body are outside claim."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/images/products/aelganaes-schuhaufbewahrung-schwarz__1328246_pe944760_s5.jpg",
+      "observed_at": "2026-11-30T15:18:46.156003Z",
+      "locator": "Exact manufacturer dimensional drawing, inspected visually; retained image hash in manifest",
+      "excerpt": "Horizontal trays only, bolts tightened before use; source dimension drawing explicitly shows76x24x59cm in this configuration. Local front is the long76cm open side. Contents projecting beyond the furniture body are outside claim."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+      "observed_at": "2026-11-30T15:13:01.607801Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"ÄLGANÄS Schuhaufbewahrung - schwarz 76x24x59 cm\", \"tokens\": [\"colour_black\"]}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/images/products/aelganaes-schuhaufbewahrung-schwarz__1358334_pe953840_s5.jpg",
+      "observed_at": "2026-11-30T15:20:28.148218Z",
+      "locator": "Exact retailer primary image; configuration distinction",
+      "excerpt": "Primary product photo depicts tilted trays. This candidate verifies only horizontal trays with bolts tightened, as shown in its separate exact manufacturer dimensional drawing. Do not interpret photo tilt as the verified configuration or infer dimensions from it."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/aelganaes-schuhaufbewahrung-schwarz__AA-2180177-2-2.pdf",
+      "observed_at": "2026-11-30T15:22:24.325308Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "One-page multilingual care instructions: wipe with mild cleaner, wipe dry. No installation, moving-use or numeric geometry requirement."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "26",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "77",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+            "observed_at": "2026-11-30T15:13:01.607801Z",
+            "locator": "#SEC_measurements-packaging / 205.858.83 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.858.83\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"77 cm\",\"Gewicht\":\"3.46 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.46",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/aelganaes-schuhaufbewahrung-schwarz-20585883/",
+          "observed_at": "2026-11-30T15:13:01.607801Z",
+          "locator": "#SEC_measurements-packaging / 205.858.83 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.858.83\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"77 cm\",\"Gewicht\":\"3.46 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

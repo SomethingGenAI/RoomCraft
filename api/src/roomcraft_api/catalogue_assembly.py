@@ -15,7 +15,12 @@ from roomcraft_schema.catalogue import (
     EligibilityIssue,
     Evidence,
 )
-from roomcraft_schema.commerce import DeliveryProductTerms, DeliveryRule, PurchaseLine
+from roomcraft_schema.commerce import (
+    DeliveryProductTerms,
+    DeliveryRule,
+    FulfilmentMode,
+    PurchaseLine,
+)
 
 from .catalogue import _ceil, _commercial_facts, _delivery_terms, _issue, centimetres
 
@@ -53,6 +58,7 @@ def compile_assembly(
     issues: list[EligibilityIssue],
     *,
     delivery_rule_id: str | None,
+    fulfilment_mode: FulfilmentMode = "delivery",
 ) -> tuple[tuple[int, int, int], list[PurchaseLine]]:
     """Normalize all purchases and the complete envelope, retaining every rejection."""
     assembly = product.assembly
@@ -98,7 +104,7 @@ def compile_assembly(
         part_rules = part.delivery_rule_ids or (
             [part.delivery_rule_id] if part.delivery_rule_id is not None else []
         )
-        if not part_rules:
+        if fulfilment_mode == "delivery" and not part_rules:
             local.append(
                 _issue(
                     "delivery_rule_id",
@@ -107,7 +113,7 @@ def compile_assembly(
                 )
             )
         if part.retailer_id != product.retailer_id or (
-            part_rules and delivery_rule_id not in part_rules
+            fulfilment_mode == "delivery" and part_rules and delivery_rule_id not in part_rules
         ):
             local.append(
                 _issue(
@@ -131,7 +137,9 @@ def compile_assembly(
                     "A component exceeds the reviewed assembly envelope.",
                 )
             )
-        price = _commercial_facts(part, policy, postal_code, as_of, local)
+        price = _commercial_facts(
+            part, policy, postal_code, as_of, local, fulfilment_mode=fulfilment_mode
+        )
         terms = _delivery_terms(part, rule, policy, local, as_of) if rule is not None else None
         issues.extend(
             EligibilityIssue(

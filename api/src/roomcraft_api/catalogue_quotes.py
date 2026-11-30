@@ -19,6 +19,11 @@ def resolve_delivery(selection: Plan, validation: CatalogueValidation) -> Delive
     if selection.catalogue_snapshot != validation.snapshot_id:
         raise ValueError("Selection does not match the validated catalogue snapshot.")
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+    if validation.delivery.fulfilment_mode == "self_transport":
+        for item in selection.items:
+            if isinstance(item, CatalogueItem) and eligible.get(item.product_id) != item.snapshot:
+                raise ValueError("Selected product has no identical currently eligible snapshot.")
+        return validation.delivery.model_copy(deep=True)
     options = validation.quote_options
     rules = dict(validation.delivery.rules)
     if options is not None:
@@ -67,7 +72,10 @@ def resolve_delivery(selection: Plan, validation: CatalogueValidation) -> Delive
                 for rule_id in allowed
                 if rules[rule_id].exact_basket is not None
                 and rules[rule_id].limits is None
-                and resolved.postal_code in rules[rule_id].postal_codes
+                and (
+                    rules[rule_id].country_scope == "DE"
+                    or resolved.postal_code in rules[rule_id].postal_codes
+                )
                 and basket
                 == {
                     (line.product_id, line.unit_price_cents): line.quantity

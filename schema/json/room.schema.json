@@ -16,7 +16,7 @@
           "type": "integer"
         },
         "offset_cm": {
-          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "description": "Physical distance along the wall from its start corner to the opening.",
           "minimum": 0,
           "type": "integer"
         },
@@ -38,7 +38,7 @@
           "type": "string"
         },
         "swing": {
-          "description": "Inward doors block a width x width square inside the room; outward doors block nothing.",
+          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
           "enum": [
             "inward",
             "outward"
@@ -330,7 +330,7 @@
     },
     "SlopedZone": {
       "additionalProperties": false,
-      "description": "Sloped ceiling along one whole wall, rising linearly into the room.",
+      "description": "Sloped ceiling along one horizontal or vertical wall, rising linearly inward.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -487,7 +487,7 @@
           "type": "integer"
         },
         "offset_cm": {
-          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "description": "Physical distance along the wall from its start corner to the opening.",
           "minimum": 0,
           "type": "integer"
         },
@@ -552,11 +552,11 @@
       "type": "integer"
     },
     "outline": {
-      "description": "Corners in clockwise order on screen. Every wall is horizontal or vertical. Bounding box starts at (0, 0).",
+      "description": "Simple polygon corners in clockwise order on screen, without repeating the closing corner. Diagonal walls are supported. Bounding box starts at (0, 0).",
       "items": {
         "$ref": "#/$defs/Point"
       },
-      "minItems": 4,
+      "minItems": 3,
       "type": "array"
     },
     "openings": {

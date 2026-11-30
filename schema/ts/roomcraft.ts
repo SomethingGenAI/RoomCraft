@@ -150,7 +150,7 @@ export interface SolveResult {
   status: "verified" | "infeasible" | "timeout" | "search_limit" | "invalid_input" | "error";
   plan?: Plan | null;
   report?: CheckReport | null;
-  feng_shui?: FengShuiReport | null;
+  feng_shui?: FengShuiReport | FengShuiRoomReport | null;
   attempts: number;
   elapsed_s: number;
   reason: string;
@@ -206,6 +206,9 @@ export interface Plan {
 export interface DeliverySummary {
   postal_code: string;
   orders: DeliveryOrder[];
+  fulfilment_mode?: "delivery" | "self_transport";
+  product_subtotal_cents?: number | null;
+  pickup_store_id?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -509,6 +512,99 @@ export interface FengShuiFacts {
   support_gap_limit_cm?: 5;
 }
 /**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomReport".
+ */
+export interface FengShuiRoomReport {
+  profile?: "spatial-room-v2";
+  input_hash: string;
+  context_hash: string;
+  objective_mode: "spatial_soft_objective" | "grid_feasibility_without_soft_objective" | "recheck_only";
+  policy: FengShuiRoomPolicy;
+  rules: FengShuiRoomRuleResult[];
+  satisfied: number;
+  unsatisfied: number;
+  not_assessed: number;
+  weighted_penalty: number;
+  limitations: string[];
+}
+/**
+ * Provisional layout preferences, not sourced standards or hard access limits.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomPolicy".
+ */
+export interface FengShuiRoomPolicy {
+  id?: "roomcraft-spatial-room-v2";
+  support_gap_cm?: number;
+  desk_use_offset_cm?: number;
+  entry_depth_cm?: number;
+  desk_chair_max_gap_cm?: number;
+  conversation_max_gap_cm?: number;
+  coffee_gap_min_cm?: number;
+  coffee_gap_max_cm?: number;
+  side_table_max_gap_cm?: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomRuleResult".
+ */
+export interface FengShuiRoomRuleResult {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  rule_id:
+    | "clear_entrance"
+    | "headboard_support"
+    | "headboard_away_from_window"
+    | "feet_away_from_door"
+    | "entrance_in_front"
+    | "away_from_door_line"
+    | "sofa_back_support"
+    | "chair_at_desk"
+    | "seating_faces_together"
+    | "coffee_table_near_seating"
+    | "side_table_beside"
+    | "storage_contents"
+    | "mirror_reflection"
+    | "lighting_quality"
+    | "role_confirmation";
+  status: "satisfied" | "unsatisfied" | "not_assessed";
+  reason: string;
+  weight: number;
+  source_ids: string[];
+  facts: FengShuiRoomFacts;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomFacts".
+ */
+export interface FengShuiRoomFacts {
+  role?:
+    | (
+        | "bed"
+        | "desk"
+        | "chair"
+        | "sofa"
+        | "stool"
+        | "coffee_table"
+        | "side_table"
+        | "open_storage_table"
+        | "storage"
+        | "mirror"
+        | "floor_lamp"
+      )
+    | null;
+  related_item_id?: string | null;
+  direction?: (0 | 90 | 180 | 270) | null;
+  gap_cm?: number | null;
+  minimum_gap_cm?: number | null;
+  maximum_gap_cm?: number | null;
+  wall_ids?: number[];
+  opening_ids?: string[];
+}
+/**
  * Authoritative constraints, independent of what a candidate plan claims.
  *
  * Only eligible, already validated catalogue entries belong in products. This is a
@@ -558,7 +654,7 @@ export interface VerificationContext {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   entrance_id: string;
-  feng_shui?: FengShuiConfig | null;
+  feng_shui?: FengShuiConfig | FengShuiRoomConfig | null;
 }
 /**
  * Explicit, versioned domain choices; no implicit production defaults.
@@ -617,6 +713,8 @@ export interface DeliveryContext {
   product_terms?: {
     [k: string]: DeliveryProductTerms;
   };
+  fulfilment_mode?: "delivery" | "self_transport";
+  pickup_store_id?: string | null;
 }
 /**
  * One validated fulfilment group; unsupported conditional tariffs remain ineligible.
@@ -641,9 +739,25 @@ export interface DeliveryRule {
   retailer_id: string;
   country?: "DE";
   /**
-   * @minItems 1
+   * Listed destinations; empty only with country_scope.
    */
-  postal_codes: [string, ...string[]];
+  postal_codes?: string[];
+  /**
+   * Explicit Germany-wide tariff scope instead of listed postcodes.
+   */
+  country_scope?: "DE" | null;
+  /**
+   * Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.
+   */
+  postal_code_surcharges?: {
+    /**
+     * Amount in whole euro cents.
+     *
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[0-9]{5}$".
+     */
+    [k: string]: number;
+  };
   mode: "per_order" | "per_item";
   fee_cents?: number | null;
   free_at_subtotal_cents?: number | null;
@@ -652,6 +766,10 @@ export interface DeliveryRule {
    */
   subtotal_bands?: DeliveryBand[];
   subtotal_basis?: "purchase" | "reference";
+  /**
+   * Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.
+   */
+  regular_price_only?: boolean;
   product_surcharges?: boolean;
   limits?: DeliveryLimits | null;
   /**
@@ -745,6 +863,68 @@ export interface FengShuiBed {
   room_revision?: number | null;
   headboard_side?: ("front" | "left" | "back" | "right") | null;
   semantics_confirmed?: boolean;
+}
+/**
+ * Optional role-aware spatial profile. Existing bedroom-v1 remains a separate contract.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomConfig".
+ */
+export interface FengShuiRoomConfig {
+  profile?: "spatial-room-v2";
+  targets?: FengShuiTarget[];
+  relationships?: FengShuiRelationship[];
+  policy?: FengShuiRoomPolicy;
+}
+/**
+ * Confirmed use of one current item; no role or human gaze inferred from its name.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiTarget".
+ */
+export interface FengShuiTarget {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  product_id?: string | null;
+  owned_item_id?: string | null;
+  catalogue_snapshot?: string | null;
+  room_revision?: number | null;
+  role:
+    | "bed"
+    | "desk"
+    | "chair"
+    | "sofa"
+    | "stool"
+    | "coffee_table"
+    | "side_table"
+    | "open_storage_table"
+    | "storage"
+    | "mirror"
+    | "floor_lamp";
+  semantics_confirmed?: boolean;
+  support_side?: ("front" | "left" | "back" | "right") | null;
+  facing_side?: ("front" | "left" | "back" | "right") | null;
+  use_side?: ("front" | "left" | "back" | "right") | null;
+}
+/**
+ * An explicit functional pairing, never an inferred nearest neighbour.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRelationship".
+ */
+export interface FengShuiRelationship {
+  kind: "desk_chair" | "conversation" | "coffee_table_seating" | "side_table_support";
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  target_item_id: string;
+  confirmed?: boolean;
 }
 /**
  * An assertion from the catalogue review process, not an agent tool argument.
@@ -983,7 +1163,7 @@ export interface ClearanceHeuristic {
    */
   minimum_cm?: number;
   /**
-   * Explicit assumed human-use space on a source-reviewed mechanically fixed side. Only fixed_allowance uses this field; unknown movement remains unknown.
+   * Explicit assumed human-use space on a source-reviewed mechanically fixed side, or the human term of motion_with_allowance. Only fixed_allowance rules use this field; unknown movement remains unknown.
    */
   allowance_cm?: number | null;
   rationale: string;
@@ -1007,6 +1187,10 @@ export interface CatalogueProduct {
   retailer_id: string;
   variant_id: string;
   product_url: string;
+  /**
+   * Reviewed use configuration or a material difference from the retailer image.
+   */
+  configuration_note?: string | null;
   category?: string | null;
   style_tags?: string[];
   image_url?: string | null;
@@ -1049,9 +1233,19 @@ export interface CatalogueProduct {
  */
 export interface ClearanceEvidence {
   /**
-   * fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; it does not bound unknown mechanism movement.
+   * fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; motion_with_allowance adds an explicit source-reviewed mechanical upper bound to that policy's fixed human-use allowance. Neither method bounds unknown mechanism movement.
    */
-  method: "measured" | "no_motion" | "door_leaf" | "equal_leaves" | "depth_ratio" | "fixed_allowance";
+  method:
+    | "measured"
+    | "no_motion"
+    | "door_leaf"
+    | "equal_leaves"
+    | "depth_ratio"
+    | "fixed_allowance"
+    | "motion_with_allowance";
+  /**
+   * For motion_with_allowance, the reviewed upper bound on mechanical extension beyond the complete closed assembly, distinct from human-use space. Explicit zero requires review establishing internally sliding motion with no external extension; missing or unknown motion is not zero.
+   */
   extent?: SourceLength | null;
   leaf_count?: number | null;
   equal_leaves_confirmed?: boolean;
@@ -1211,7 +1405,7 @@ export interface DoorOpening {
    */
   wall: number;
   /**
-   * Distance from the wall's start corner to the near edge of the opening.
+   * Physical distance along the wall from its start corner to the opening.
    */
   offset_cm: number;
   /**
@@ -1224,7 +1418,7 @@ export interface DoorOpening {
    */
   hinge: "start" | "end";
   /**
-   * Inward doors block a width x width square inside the room; outward doors block nothing.
+   * Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.
    */
   swing: "inward" | "outward";
 }
@@ -1517,11 +1711,11 @@ export interface Room {
    */
   ceiling_height_cm: number;
   /**
-   * Corners in clockwise order on screen. Every wall is horizontal or vertical. Bounding box starts at (0, 0).
+   * Simple polygon corners in clockwise order on screen, without repeating the closing corner. Diagonal walls are supported. Bounding box starts at (0, 0).
    *
-   * @minItems 4
+   * @minItems 3
    */
-  outline: [Point, Point, Point, Point, ...Point[]];
+  outline: [Point, Point, Point, ...Point[]];
   openings?: (DoorOpening | WindowOpening)[];
   obstacles?: Obstacle[];
   sloped_zones?: SlopedZone[];
@@ -1546,7 +1740,7 @@ export interface WindowOpening {
    */
   wall: number;
   /**
-   * Distance from the wall's start corner to the near edge of the opening.
+   * Physical distance along the wall from its start corner to the opening.
    */
   offset_cm: number;
   /**
@@ -1560,7 +1754,7 @@ export interface WindowOpening {
   sill_height_cm: number;
 }
 /**
- * Sloped ceiling along one whole wall, rising linearly into the room.
+ * Sloped ceiling along one horizontal or vertical wall, rising linearly inward.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "SlopedZone".

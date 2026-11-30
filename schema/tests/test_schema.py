@@ -147,7 +147,6 @@ def _outline(*pts: tuple[int, int]) -> list[dict]:
 @pytest.mark.parametrize(
     ("outline", "message"),
     [
-        (_outline((0, 0), (380, 0), (380, 320), (10, 320)), "not horizontal or vertical"),
         (_outline((0, 0), (0, 320), (380, 320), (380, 0)), "clockwise"),
         (_outline((10, 10), (390, 10), (390, 330), (10, 330)), r"starts at \(0, 0\)"),
         (_outline((0, 0), (200, 0), (380, 0), (380, 320), (0, 320)), "not a corner"),
@@ -174,7 +173,7 @@ def test_rejects_bad_outlines(room_data: dict, outline: list[dict], message: str
 
 def test_rejects_opening_longer_than_wall(room_data: dict) -> None:
     room_data["openings"][1]["offset_cm"] = 250  # wall 1 is 320 cm, window is 120 cm wide
-    with pytest.raises(ValidationError, match="320 cm long"):
+    with pytest.raises(ValidationError, match="exceeds wall 1"):
         Room.model_validate(room_data)
 
 
