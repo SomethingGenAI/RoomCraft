@@ -1,0 +1,12 @@
+{
+  "name": "@roomcraft/schema",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript types generated from the Pydantic models in roomcraft_schema/. Do not edit ts/ by hand.",
+  "scripts": {
+    "gen:ts": "json2ts -i json/bundle.schema.json -o ts/roomcraft.ts --unreachableDefinitions --additionalProperties false --bannerComment \"/* Generated from schema/json/bundle.schema.json by json-schema-to-typescript. Do not edit; run: npm run gen:ts */\""
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "15.0.4"
+  }
+}

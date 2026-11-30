@@ -7,8 +7,9 @@ or whole apartments, acoustics.
 
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
-Current state: an empty runnable scaffold (`api/`, `solver/`, `web/`, Postgres via Docker or Neon);
-no product features yet. Setup and run commands are in the [README](README.md#local-setup).
+Current state: an empty runnable scaffold (`api/`, `solver/`, `web/`, Postgres via Docker or Neon)
+and the shared room/plan schema v1 in `schema/` (see `schema/README.md`); no product features yet.
+Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources
 
@@ -67,7 +68,8 @@ Build one end-to-end flow first (room → selection → solve → verify → dis
 the approved MVP. Add a dependency, service or abstraction only when a concrete need appears.
 
 - Define room and plan shapes once in `schema/`; consumers import them instead of redefining.
-- Lengths are in centimetres; furniture rotates by 0° or 90° only. Before implementing, record
+- Lengths are in centimetres. Furniture stays axis-aligned: `rotation` is 0°, 90°, 180° or 270°,
+  the direction its front faces (see decisions). Before implementing, record
   numeric precision, coordinate origin/axes and money format in decisions. Use screen coordinates
   only in the UI, never in domain calculations.
 - Type-annotate public Python functions.
@@ -122,7 +124,8 @@ styling. Browser tests do not replace testing with real users.
 - Before finishing, run the relevant checks and report what you could not check. Current checks:
   `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
   `uv run ruff check`, `uv run ruff format --check`, `npm run build`, `npm run lint` and
-  `npm test`.
+  `npm test` (`uv run pytest` includes `schema/tests`); after schema changes, also the
+  regeneration commands in `schema/README.md`.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

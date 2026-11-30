@@ -1,0 +1,25 @@
+name: branch-name
+
+# Repo convention (docs/decisions.md, "Branch naming"):
+#   ROO-<ticket number>/<short-description-in-kebab-case>
+#   e.g. ROO-16/adding-room-schemas  (lowercase roo-16/... from Linear is also fine)
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Branch name follows ROO-<n>/<description>
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          pattern='^(ROO|roo)-[0-9]+/[a-z0-9]+(-[a-z0-9]+)*$'
+          if [[ "$BRANCH" =~ $pattern || "$BRANCH" == dependabot/* ]]; then
+            echo "Branch name OK: $BRANCH"
+          else
+            echo "::error::Branch '$BRANCH' does not follow ROO-<ticket number>/<short-description>, e.g. ROO-16/adding-room-schemas. Rename it with: git branch -m <new-name> && git push origin -u <new-name>"
+            exit 1
+          fi

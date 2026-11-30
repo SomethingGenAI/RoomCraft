@@ -9,7 +9,8 @@ The LLM selects products and preferences; a solver places them and code verifies
 ## Status and starting point
 
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The repository has an empty, runnable
-scaffold (ROO-28): it installs and starts, but holds no product features or design yet.
+scaffold (ROO-28) and the shared room/plan schema v1 ([`schema/`](schema/README.md)); it installs and
+starts, but holds no product features or design yet.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
@@ -57,7 +58,8 @@ resets the database.
 | `api/` | FastAPI app (`roomcraft_api`); settings in `config.py`, all read from env |
 | `solver/` | CP-SAT placement package (`roomcraft_solver`), imported by the API in-process |
 | `web/` | React + TypeScript (Vite) frontend, styled with Tailwind CSS v4 |
-| `schema/`, `catalog/`, `eval/` | Placeholders; see each README |
+| `schema/` | Shared room/plan schema v1: Pydantic models, generated JSON Schema and TypeScript ([README](schema/README.md)) |
+| `catalog/`, `eval/` | Placeholders; see each README |
 
 **Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
 `.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI

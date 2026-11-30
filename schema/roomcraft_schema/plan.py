@@ -1,0 +1,327 @@
+"""Plan schema v1: product selection, layout preferences, placements and verification result.
+
+The same format is used by the agent loop, the solver, the independent checker
+and the LLM-only baseline, so one checker can measure all of them (K1).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+from typing import Annotated, Literal
+
+from pydantic import AwareDatetime, Field, model_validator
+
+from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
+from .room import Room
+
+# --- Selection -----------------------------------------------------------------
+
+
+class ProductSnapshot(StrictModel):
+    """Product data as it was when the plan was made. Prices change; plans stay reproducible."""
+
+    w_cm: PositiveCm
+    d_cm: PositiveCm
+    height_cm: PositiveCm
+    front_clearance_cm: Cm = Field(
+        description="Free space needed in front, e.g. for doors or drawers. 0 if none."
+    )
+    price_cents: Cents
+    delivery_fee_cents: Cents = Field(
+        description="Delivery fee for this item; counted in the plan total and the budget check."
+    )
+    price_checked_at: dt.date
+
+
+class CatalogueItem(StrictModel):
+    id: Id
+    source: Literal["catalogue"]
+    product_id: Id
+    snapshot: ProductSnapshot
+    role: Literal["must_have", "optional"]
+    priority: Annotated[
+        StrictInt,
+        Field(
+            ge=1,
+            description=(
+                "1 = most important. Unique within a plan. "
+                "The revision rule drops the optional item with the highest number first."
+            ),
+        ),
+    ]
+    pinned: bool = False
+
+
+class OwnedRef(StrictModel):
+    """Reference to an owned item in the room. Its size and position come from the room."""
+
+    id: Id
+    source: Literal["owned"]
+    owned_item_id: Id
+
+
+PlanItem = Annotated[CatalogueItem | OwnedRef, Field(discriminator="source")]
+
+# --- Layout preferences (soft constraints set by the agent) --------------------
+
+
+class Preference(StrictModel):
+    type: Literal["near", "far_from", "facing", "against_wall"]
+    item: Id = Field(description="Plan item the preference is about.")
+    target: Id | None = Field(
+        default=None,
+        description=(
+            "Plan item, opening or obstacle id. "
+            "Required for near/far_from/facing; empty for against_wall."
+        ),
+    )
+    weight: Annotated[StrictInt, Field(ge=1, le=5)]
+
+    @model_validator(mode="after")
+    def _target_matches_type(self) -> Preference:
+        if self.type == "against_wall" and self.target is not None:
+            raise ValueError("against_wall takes no target")
+        if self.type != "against_wall" and self.target is None:
+            raise ValueError(f"{self.type} needs a target")
+        return self
+
+
+# --- Placements ----------------------------------------------------------------
+
+
+class ItemPlacement(StrictModel):
+    item: Id
+    x_cm: Cm = Field(description="Left edge of the footprint after rotation.")
+    y_cm: Cm = Field(description="Top edge of the footprint after rotation.")
+    rotation: Rotation
+
+
+# --- Verification --------------------------------------------------------------
+
+ViolationCode = Literal[
+    "OUT_OF_ROOM",
+    "ITEM_OVERLAP",
+    "OBSTACLE_OVERLAP",
+    "KEEP_FREE_BLOCKED",
+    "DOOR_SWING_BLOCKED",
+    "CLEARANCE_BLOCKED",
+    "WINDOW_BLOCKED",
+    "CEILING_TOO_LOW",
+    "NO_WALKWAY",
+    "OVER_BUDGET",
+    "MISSING_MUST_HAVE",
+    "UNPLACED_ITEM",
+]
+
+
+class Violation(StrictModel):
+    """Structured finding. User-facing text is written from these numbers, never generated."""
+
+    code: ViolationCode
+    items: list[Id] = Field(default_factory=list)
+    target: Id | None = Field(
+        default=None, description="Opening, obstacle or item the violation is against."
+    )
+    amount_cm: Cm | None = Field(
+        default=None, description="E.g. how far a wardrobe reaches into a door swing."
+    )
+    amount_cents: Cents | None = Field(
+        default=None, description="E.g. how far the plan is over budget."
+    )
+
+
+class Verification(StrictModel):
+    passed: bool
+    checker_version: str = Field(min_length=1)
+    checked_at: AwareDatetime
+    input_hash: str = Field(
+        pattern=r"^sha256:[0-9a-f]{64}$",
+        description="compute_input_hash() of the room and plan inputs this result was made for.",
+    )
+    total_cents: Cents = Field(description="Sum of price and delivery fee of all catalogue items.")
+    violations: list[Violation] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _passed_iff_no_violations(self) -> Verification:
+        if self.passed == bool(self.violations):
+            raise ValueError("passed must be true exactly when there are no violations")
+        return self
+
+
+# --- Plan ----------------------------------------------------------------------
+
+
+class Plan(StrictModel):
+    schema_version: SchemaVersion
+    id: Id
+    room_id: Id
+    room_revision: Annotated[StrictInt, Field(ge=1)]
+    catalogue_snapshot: str = Field(
+        min_length=1,
+        description="Identifies the catalogue version used (format: see docs/decisions.md).",
+    )
+    budget_cents: Cents
+    items: list[PlanItem]
+    preferences: list[Preference] = Field(default_factory=list)
+    placements: list[ItemPlacement] = Field(default_factory=list)
+    verification: Verification | None = Field(
+        default=None, description="Empty until the plan has been checked."
+    )
+
+    def total_cents(self) -> int:
+        """Price plus delivery fee of every catalogue item. Owned items cost nothing."""
+        return sum(
+            i.snapshot.price_cents + i.snapshot.delivery_fee_cents
+            for i in self.items
+            if isinstance(i, CatalogueItem)
+        )
+
+    @model_validator(mode="after")
+    def _check_references(self) -> Plan:
+        ids = [i.id for i in self.items]
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        if dupes:
+            raise ValueError(f"duplicate plan item ids: {dupes}")
+        known = set(ids)
+
+        owned_refs = [i.owned_item_id for i in self.items if isinstance(i, OwnedRef)]
+        twice_owned = sorted({o for o in owned_refs if owned_refs.count(o) > 1})
+        if twice_owned:
+            raise ValueError(f"owned items referenced more than once: {twice_owned}")
+
+        placed = [p.item for p in self.placements]
+        for item in placed:
+            if item not in known:
+                raise ValueError(f"placement for unknown item '{item}'")
+        twice = sorted({i for i in placed if placed.count(i) > 1})
+        if twice:
+            raise ValueError(f"items placed more than once: {twice}")
+
+        priorities = [i.priority for i in self.items if isinstance(i, CatalogueItem)]
+        tied = sorted({p for p in priorities if priorities.count(p) > 1})
+        if tied:
+            raise ValueError(f"catalogue items share priorities {tied}; priorities must be unique")
+
+        for pref in self.preferences:
+            if pref.item not in known:
+                raise ValueError(f"preference for unknown item '{pref.item}'")
+
+        for v in self.verification.violations if self.verification else []:
+            for item in v.items:
+                if item not in known:
+                    raise ValueError(f"violation refers to unknown item '{item}'")
+        return self
+
+    @model_validator(mode="after")
+    def _check_verification_matches_plan(self) -> Plan:
+        v = self.verification
+        if v is None:
+            return self
+        if v.total_cents != self.total_cents():
+            raise ValueError(
+                f"verification total is {v.total_cents} cents, "
+                f"but the items add up to {self.total_cents()}"
+            )
+        if v.passed:
+            unplaced = sorted({i.id for i in self.items} - {p.item for p in self.placements})
+            if unplaced:
+                raise ValueError(f"verification passed but items are not placed: {unplaced}")
+        return self
+
+
+def check_plan_against_room(plan: Plan, room: Room) -> list[str]:
+    """Cross-document checks that need both files. Returns problems; empty means consistent.
+
+    Does not check geometry or fit; that is the independent checker's job.
+    """
+    problems: list[str] = []
+    if plan.room_id != room.id:
+        problems.append(f"plan is for room '{plan.room_id}', not '{room.id}'")
+    if plan.room_revision != room.revision:
+        problems.append(
+            f"plan was made for room revision {plan.room_revision}, room is at {room.revision}"
+        )
+
+    owned = {o.id: o for o in room.owned_items}
+    referenced = {i.owned_item_id: i.id for i in plan.items if isinstance(i, OwnedRef)}
+    for owned_id in referenced:
+        if owned_id not in owned:
+            problems.append(f"plan refers to owned item '{owned_id}', which is not in the room")
+        elif owned[owned_id].mode == "replace":
+            problems.append(f"owned item '{owned_id}' is marked for replacement but is in the plan")
+    for o in room.owned_items:
+        if o.mode != "replace" and o.id not in referenced:
+            problems.append(f"owned item '{o.id}' must be kept but is missing from the plan")
+
+    placements = {p.item: p for p in plan.placements}
+    for owned_id, item_id in referenced.items():
+        o = owned.get(owned_id)
+        if o is None or o.mode != "fixed" or o.placement is None:
+            continue
+        p = placements.get(item_id)
+        if p is not None and (p.x_cm, p.y_cm, p.rotation) != (
+            o.placement.x_cm,
+            o.placement.y_cm,
+            o.placement.rotation,
+        ):
+            problems.append(f"fixed owned item '{owned_id}' was moved")
+
+    targets = (
+        {i.id for i in plan.items} | {o.id for o in room.openings} | {o.id for o in room.obstacles}
+    )
+    for pref in plan.preferences:
+        if pref.target is not None and pref.target not in targets:
+            problems.append(
+                f"preference target '{pref.target}' is not an item, opening or obstacle"
+            )
+    for v in plan.verification.violations if plan.verification else []:
+        zones = {z.id for z in room.sloped_zones} | {z.id for z in room.keep_free_zones}
+        if v.target is not None and v.target not in targets | zones:
+            problems.append(f"violation target '{v.target}' does not exist")
+    return problems
+
+
+# --- Is the verification still valid? -------------------------------------------
+
+
+def compute_input_hash(plan: Plan, room: Room) -> str:
+    """Hash of everything a verification result depends on.
+
+    Covers the whole room and the plan's room id/revision, catalogue snapshot, budget,
+    items (incl. pins and product snapshots) and placements. Preferences are left out:
+    they steer the solver but do not change whether a layout fits.
+    """
+    data = {
+        "room": room.model_dump(mode="json"),
+        "plan": plan.model_dump(
+            mode="json",
+            include={
+                "room_id",
+                "room_revision",
+                "catalogue_snapshot",
+                "budget_cents",
+                "items",
+                "placements",
+            },
+        ),
+    }
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def is_verification_current(plan: Plan, room: Room) -> bool:
+    """True if the plan matches this room and its verification was computed for exactly
+    these inputs. Says nothing about whether the check passed; see ``can_show_plan()``.
+    """
+    return (
+        plan.verification is not None
+        and not check_plan_against_room(plan, room)
+        and plan.verification.input_hash == compute_input_hash(plan, room)
+    )
+
+
+def can_show_plan(plan: Plan, room: Room) -> bool:
+    """The display gate: the verification is current for this room and it passed."""
+    return is_verification_current(plan, room) and plan.verification.passed
