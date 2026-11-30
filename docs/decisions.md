@@ -19,6 +19,17 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Settle with implementation
 
+PR 2 editor draft (30 Nov 2026, Dennis's requested UI migration): reuse the unchanged
+ROO-16 TypeScript contract from `fbd6b805aee8361ee5f5e76f2cf4576f37097c2a`.
+Lengths are whole centimetres; origin is the bounding box's top-left, x right/y down,
+and wall offsets follow the clockwise outline. Canvas pixels are view coordinates only.
+The editor currently creates rectangular rooms and does not implement rotation or money
+editing (the shared contract uses integer euro cents). Schema/API integration review
+contacts remain Luis (A) and Ishani (B); no approval of the unmerged contract is claimed.
+Sample geometry comes from prototype `1b3010d`. Its 250 cm ceiling, 60 cm radiator
+height and 30 cm window reserve are labelled demo assumptions, not measured facts or clearance policy.
+Backend validation and solver enforcement remain pending; this UI never marks a plan verified.
+
 | When / owners | Open choice |
 | --- | --- |
 | Shared schema — A+B, Luis/Ishani coordinate | JSON Schema/consumer generation, origin/axes, rounding/versioning and money precision. Cm and 0°/90° are fixed; integer CP-SAT scaling and cents remain recommendations. |

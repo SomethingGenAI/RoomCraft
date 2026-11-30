@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Welcome from './Welcome.tsx'
 import RoomEditor from './RoomEditor.tsx'
+import { createRoom } from './room'
+import type { RoomDraft } from './room'
 
 const steps = [
-  { label: 'Plan', title: 'Create your room', description: 'Add your photos and set the room dimensions.', next: 'Continue to photos' },
+  { label: 'Plan', title: 'Create your room', description: 'Set your room dimensions and add doors, windows and fixed obstacles.', next: 'Continue to photos' },
   { label: 'Photos', title: 'Add room photos', description: 'Choose photos that show a stretch of floor. You can check the preview as you go.', next: 'Continue to ideas' },
   { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
   { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
@@ -15,6 +17,7 @@ export default function App() {
   const [step, setStep] = useState(-1) // -1 is the welcome page.
   const [furthestStep, setFurthestStep] = useState(0)
   const [useExample, setUseExample] = useState(false)
+  const [room, setRoom] = useState<RoomDraft | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const current = steps[step]
 
@@ -28,8 +31,13 @@ export default function App() {
     setFurthestStep(previous => Math.max(previous, index))
   }
 
-  /** The room editor will use this choice; navigating back keeps it. */
+  /** Preserve an existing draft; confirm before replacing owned furniture. */
   function startRoom(example: boolean) {
+    if (room && example !== useExample && room.owned_items.length && !window.confirm('Replace this room and its existing furniture?')) return
+    if (!room || example !== useExample) {
+      setRoom(createRoom(example))
+      setFurthestStep(0)
+    }
     setUseExample(example)
     goToStep(0)
   }
@@ -77,12 +85,13 @@ export default function App() {
                 )}
               </div>
             </header>
-            <section className="step-placeholder" aria-label={`${current.label} preview`}>
+            {step === 0 && room ? (
+              <RoomEditor room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
+            ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
               <p>No furnishing plan has been verified.</p>
-            </section>
-            {step === 0 && <RoomEditor />}
+            </section>}
           </>
         )}
       </main>

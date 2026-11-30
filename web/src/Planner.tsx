@@ -1,58 +1,69 @@
-export function Planner() {
-  return (<>
-<section className="card planner" id="planner-card" aria-labelledby="plan-title">
-        <div className="section-title plan-title"><div><h2 id="plan-title">Floor plan</h2><p id="room-summary"></p></div><span className="state" id="fit-state"></span></div>
-        <div id="view-switch" className="view-switch" aria-label="Room view">
-          <div className="view-tabs"><button type="button" id="tab-floor" aria-controls="floor-panel" aria-pressed="true"><span data-icon="map"></span> 2D plan</button><button type="button" id="tab-photo" aria-controls="photo-panel" aria-pressed="false"><span data-icon="camera"></span> Room preview</button></div>
-        </div>
-        <div id="floor-panel">
-        <div className="plan-toolbar" id="plan-toolbar">
-          <div className="plan-tool-group" aria-label="Room elements">
-            <button type="button" data-plan-tool="wall" aria-pressed="false">Walls</button>
-            <button type="button" data-plan-tool="door" aria-pressed="false">Door</button>
-            <button type="button" data-plan-tool="window" aria-pressed="false">Window</button>
-            <button type="button" data-plan-tool="radiator" aria-pressed="false">Radiator</button>
-            <button type="button" data-plan-tool="slope" aria-pressed="false">Low ceiling</button>
-          </div>
-          
-        </div>
-        <div className="canvas-workspace">
-          <div className="drawing-column">
-        <div className="surface">
-          <div className="view-tools"><button id="toggle-ruler" type="button" className="icon-button" title="Measure between two points" aria-label="Measure between two points" aria-pressed="false"><span data-icon="measure"></span></button><button id="toggle-clearance" type="button" className="icon-button" title="Show space to open and use furniture" aria-label="Show space to open and use furniture" aria-pressed="false"><span data-icon="layers"></span></button></div>
-          <canvas id="floor" width="620" height="425" role="img"></canvas>
-          <div className="plan-placeholder" id="plan-placeholder" hidden></div>
-        </div>
-        <div className="plan-legend"><span><i className="legend-furniture"></i> Furniture</span><span><i className="legend-window"></i> Window</span><span><i className="legend-door"></i> Door swing</span><span><i className="legend-radiator"></i> Radiator</span></div>
-        <div id="move-tools" className="move-tools">
-          <details id="measurements"><summary>Measure between items</summary>
-            <div className="measurement-selectors field-row"><label className="field">From<select id="distance-from"></select></label><label className="field">To<select id="distance-to"></select></label></div>
-            <p id="distance-result" role="status"></p>
-            <div id="ruler-values"></div>
-          </details>
-        </div>
-        </div>
-        <section id="plan-inspector" className="plan-inspector" aria-label="Room and furniture measurements">
-          <label className="field plan-selection" id="plan-selection" hidden>Edit measurements<select id="select-plan-piece"></select></label>
-          <div className="inspector-heading"><span id="inspector-type">Room</span><h3 id="inspector-title">Room size</h3></div>
-          <form id="inspector-form">
-            <div id="inspector-fields"></div>
-            <div id="inspector-photo" hidden>
-              <img id="furniture-reference" alt="Reference for selected furniture" hidden />
-              <label className="reference-upload"><span id="furniture-photo-label">Add furniture photo</span><input id="furniture-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" /></label>
-            </div>
-            <div className="inspector-actions"><button type="submit" className="primary" id="inspector-apply">Update</button><button type="button" className="text-button" id="inspector-rotate" hidden>Turn 90°</button><button type="button" className="text-button" id="inspector-remove" hidden>Remove</button></div>
-          </form>
-          <p className="inspector-hint" id="inspector-hint">Drag a wall to resize. Select a piece to edit it.</p>
-          <p id="inspector-status" className="feedback" role="status" hidden></p>
-        </section>
-        </div>
-        <section id="furniture-tray" className="furniture-tray" aria-label="Existing furniture">
-          <header><div><h3>Add furniture you own</h3><p>Click to add, or drag onto the plan.</p></div>
-          <label className="reference-upload"><span>Upload furniture photo</span><input id="new-furniture-photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" /></label></header>
-          <div id="furniture-templates" className="furniture-templates"></div>
-        </section>
-        </div>
-</section>
-</>);
+﻿import { useEffect, useRef } from 'react'
+import { blockedAreas, ownedRects, roomSize, wallRect } from './room'
+import type { RoomDraft } from './room'
+
+type Props = { room: RoomDraft; onSelect: (id: string) => void }
+
+export function Planner({ room, onSelect }: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [width, depth] = roomSize(room)
+  const scale = Math.min(540 / width, 360 / depth)
+  const left = (620 - width * scale) / 2, top = (425 - depth * scale) / 2
+
+  useEffect(() => {
+    const ctx = canvas.current?.getContext('2d')
+    if (!ctx) return
+    ctx.clearRect(0, 0, 620, 425)
+    ctx.textAlign = 'left'
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(left, top, width * scale, depth * scale)
+    ctx.save()
+    ctx.translate(left, top)
+    ctx.scale(scale, scale)
+    ctx.lineWidth = 1 / scale
+    ctx.strokeStyle = '#eee8df'
+    for (let x = 50; x < width; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, depth); ctx.stroke() }
+    for (let y = 50; y < depth; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke() }
+    for (const rect of blockedAreas(room)) {
+      ctx.fillStyle = '#c94e482b'; ctx.strokeStyle = '#b14b43'
+      ctx.fillRect(rect.x_cm, rect.y_cm, rect.w_cm, rect.d_cm)
+      ctx.strokeRect(rect.x_cm, rect.y_cm, rect.w_cm, rect.d_cm)
+    }
+    for (const rect of ownedRects(room)) {
+      ctx.fillStyle = '#ddc8af'; ctx.strokeStyle = '#89684c'
+      ctx.fillRect(rect.x_cm, rect.y_cm, rect.w_cm, rect.d_cm)
+      ctx.strokeRect(rect.x_cm, rect.y_cm, rect.w_cm, rect.d_cm)
+      ctx.save(); ctx.beginPath(); ctx.rect(rect.x_cm, rect.y_cm, rect.w_cm, rect.d_cm); ctx.clip()
+      ctx.fillStyle = '#493220'; ctx.font = `${10 / scale}px system-ui`
+      ctx.fillText(rect.label ?? '', rect.x_cm + 3 / scale, rect.y_cm + 13 / scale)
+      ctx.restore()
+    }
+    ctx.strokeStyle = '#62594f'; ctx.lineWidth = 3 / scale
+    ctx.strokeRect(0, 0, width, depth)
+    for (const opening of room.openings) {
+      const rect = wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 3 / scale)
+      ctx.fillStyle = opening.kind === 'window' ? '#72a8c4' : '#c9816f'
+      ctx.fillRect(rect.x_cm, rect.y_cm, rect.w_cm, rect.d_cm)
+    }
+    ctx.restore()
+    ctx.fillStyle = '#62594f'; ctx.font = '12px system-ui'; ctx.textAlign = 'center'
+    ctx.fillText(`${width} cm`, 310, top - 12)
+    ctx.save(); ctx.translate(left - 14, 212); ctx.rotate(-Math.PI / 2); ctx.fillText(`${depth} cm`, 0, 0); ctx.restore()
+  }, [room, width, depth, scale, left, top])
+
+  /** Convert pointer coordinates only for choosing an existing drawing element. */
+  function select(event: React.MouseEvent<HTMLCanvasElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = ((event.clientX - bounds.left) * 620 / bounds.width - left) / scale
+    const y = ((event.clientY - bounds.top) * 425 / bounds.height - top) / scale
+    const hit = [...ownedRects(room), ...room.obstacles, ...blockedAreas(room)].find(rect => x >= rect.x_cm && x <= rect.x_cm + rect.w_cm && y >= rect.y_cm && y <= rect.y_cm + rect.d_cm)
+    if (hit) onSelect(hit.id)
+  }
+
+  return (
+    <div className="drawing-column">
+      <div className="surface"><canvas ref={canvas} width="620" height="425" onClick={select} role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} owned items. Use the element list to edit.`} /></div>
+      <div className="plan-legend"><span><i className="legend-furniture" />Owned furniture</span><span><i className="legend-window" />Window</span><span><i className="legend-blocked" />Blocked area</span></div>
+    </div>
+  )
 }
