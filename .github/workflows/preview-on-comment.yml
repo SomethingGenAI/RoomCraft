@@ -61,7 +61,11 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        # Vercel's Hobby plan blocks deployments whose commit author is not on the Vercel team
+        # (TEAM_ACCESS_REQUIRED). Without git metadata the deployment is attributed to the token
+        # owner instead. Team decision, see docs/decisions.md (ROO-29, previews).
         run: |
+          rm -rf .git
           url=$(npx --yes vercel@66.6.0 deploy --yes --token "$VERCEL_TOKEN")
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
