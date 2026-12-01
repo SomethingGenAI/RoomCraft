@@ -28,7 +28,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   }
   ctx.setLineDash([4, 4])
   for (const zone of room.keep_free_zones) {
-    ctx.fillStyle = invalid.has(zone.id) ? '#d85b5b20' : '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
+    ctx.fillStyle = invalid.has(zone.id) ? '#d85b5b50' : '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
     ctx.fillRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
     ctx.strokeRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
     if (!zone.id.endsWith('_clearance')) {
@@ -48,7 +48,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     const span = wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
     line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#fffefd', 7)
     if (opening.kind === 'window') {
-      line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`) ? '#e5b3b3' : '#b8deef', 7)
+      line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`) ? '#d96868' : '#b8deef', 7)
       line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#6dacca', 1.5)
     } else {
       // Local x follows the wall clockwise; local y points into the room.
@@ -57,7 +57,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       if (opening.hinge === 'end') { ctx.translate(r, 0); ctx.scale(-1, 1) }
       if (opening.swing === 'outward') ctx.scale(1, -1)
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, 0, Math.PI / 2); ctx.closePath()
-      ctx.fillStyle = invalid.has(opening.id) ? '#d85b5b20' : '#eceef080'; ctx.fill()
+      ctx.fillStyle = invalid.has(opening.id) ? '#d85b5b50' : '#eceef080'; ctx.fill()
       ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI / 2)
       ctx.strokeStyle = '#9b9da3'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([])
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, r); ctx.lineWidth = 2; ctx.stroke(); ctx.restore()
@@ -83,7 +83,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   for (const rect of editableRects(room)) {
     if (room.openings.some(opening => opening.id === rect.id)) continue
     if (!invalid.has(rect.id) && !invalid.has(`${rect.id}_clearance`)) continue
-    ctx.fillStyle = '#d85b5b20'; ctx.strokeStyle = '#b85a5a80'; ctx.lineWidth = 1
+    ctx.fillStyle = '#d85b5b50'; ctx.strokeStyle = '#b43f3f'; ctx.lineWidth = 2
     ctx.beginPath(); ctx.roundRect(X(rect.x_cm), Y(rect.y_cm), Math.max(6, rect.w_cm * s), Math.max(6, rect.d_cm * s), 2)
     ctx.fill(); ctx.stroke()
   }

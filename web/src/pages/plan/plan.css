@@ -45,6 +45,7 @@
   .surface canvas:focus-visible { outline: 2px solid #6f787b; }
   .dimension-label, .dimension-editor { position: absolute; z-index: 1; border: 0; border-radius: 3px; background: #f9f9fa; color: #55575c; font: 500 11px/20px system-ui; padding: 0 6px; white-space: nowrap; }
   .dimension-label:hover { background: #eee8df; }
+  .dimension-label { max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; }
   .dimension-label.piece-label { color: #765037; background: #fdfcf9; }
   .dimension-editor { display: flex; align-items: center; gap: 4px; padding: 4px; box-shadow: 0 1px 5px #0002; }
   .dimension-editor input { width: 65px; height: 28px; padding: 0 4px; font-size: 12px; }
