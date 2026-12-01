@@ -20,6 +20,11 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+The list below retains the original pre-implementation ROO-16 notes. The shared schema was
+subsequently merged as `8049ff2`, and Nam accepted four furniture facings for this work.
+Current implementing sections below describe this review stack; A/B review of those additions
+remains pending.
+
 Awaiting review; move to Accepted when approved.
 
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
@@ -69,6 +74,23 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Optional spatial preferences slice (1 December 2026)
+
+This slice restores the existing bedroom-v1/room-v2 source, schema and paired reporting
+from `4f4fa68`, after the independent hard engine, catalogue and evaluation prerequisites.
+All originally deferred optional tests/assertions are restored. No new principle, threshold,
+tradition or user measurement is introduced by this extraction.
+
+Roles, local sides and relationships need source-bound confirmation. Unknown facts remain
+unassessed; preferences never override fit, use/access/headroom, budget or protected items.
+Entrance direction is a 2D proxy rather than measured visibility. Compass/Bagua, lighting
+quality, reflections and health/fortune effects remain outside the verified claim.
+
+Code/scoped tests and historical development comparisons do not establish cultural or
+human acceptance. Nam/Luis (A), Ishani (B) remain boundary reviewers; human review and B UI
+integration remain pending. The current rules and numeric assumptions are documented in
+[Feng Shui](feng-shui.md).
 
 ### Isolated baseline and final-reporting slice (1 December 2026)
 
@@ -248,6 +270,10 @@ and the held-out final evaluation are not supplied by this extraction.
 - To rename a branch: `git branch -m <new-name> && git push origin -u <new-name>`, then delete the old remote branch.
 
 ### Shared room/plan schema v1 (ROO-16)
+
+These original design notes are retained as history. The current hard engine above additionally
+supports simple diagonal polygons and the accepted use/headroom policies. Domain coordinates
+remain centimetres in the declared room frame; screen pixels are converted only in the UI.
 
 **Status:** proposed by Luis, 25 Nov 2026. Needs review by Ishani and one owner from each subgroup.
 **Code:** `schema/` (see `schema/README.md`)

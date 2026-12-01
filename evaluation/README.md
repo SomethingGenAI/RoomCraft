@@ -1,8 +1,5 @@
 # Development data and engine evaluation
 
-This evaluation slice omits optional Feng Shui until P7. Historical observations retain their
-original full-source branch and policy context; this extraction supplies no new final KPI result.
-
 Implemented: a pinned dataset adapter, 20 imported development rooms, source-level
 development/held-out allocation, a three-budget engine benchmark, independent rechecks and
 [test-set sealing/integrity tooling](freeze.md), and the original-layout comparison below.
@@ -14,7 +11,12 @@ does not establish general model quality or a final KPI.
 An [independent local CLIP evaluator](style.md) now scores comparable development selections;
 all 106 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
 smoke checks have run, so no style superiority or human-rating claim is made.
-Optional Feng Shui comparison belongs to a later feature slice and is not included here.
+A [paired optional feng shui comparison](../docs/feng-shui.md#measured-development-comparison-and-local-demo)
+also runs on the existing dev cases via `uv run python -m evaluation.feng_shui`. Both modes
+with the current standing200 policy released 49/60 standard and 51/60 enabled plans, all
+independently passed; among 49 fully assessed pairs the enabled weighted penalty improved in
+19, tied in 28 and worsened in two. Eleven pairs remain incomparable. Raw failures/missing
+scores remain; this does not establish universal improvement or a final KPI.
 The [final engine runner](final.md) now executes exact sealed room requests after the explicit
 final-evaluation gate, preserving failures and all three budget slots. Only authored temporary
 fixtures have tested it; the actual held-out set is not frozen. A [human collection kit](human-evaluation.md)
@@ -30,7 +32,7 @@ The [gated final internal checks](final-internal.md) similarly consume sealed en
 and settings, then exercise the actual numeric renderer and cheaper-alternative service.
 Failed sources and invalid target registrations remain explicit. These library checks do
 not evaluate arbitrary B prose or supply human ratings.
-The [offline report exporter](report.md) turns captured engine-dev
+The [offline report exporter](report.md) turns captured engine-dev, paired feng-shui-dev
 and gated final-engine runs into reproducible Markdown/HTML tables and rate charts. It
 checks saved registrations and summaries, retains failed and missing slots, and suppresses
 positive rates when recorded evidence changed. Final export reads only captured sealed

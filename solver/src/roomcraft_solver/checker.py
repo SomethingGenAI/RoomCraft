@@ -52,6 +52,8 @@ def context_hash(context: VerificationContext) -> str:
     data = context.model_dump(mode="json")
     if data["policy"]["standing_headroom_cm"] is None:
         del data["policy"]["standing_headroom_cm"]
+    if data["feng_shui"] is None:
+        del data["feng_shui"]  # Preserve historical identities when this mode is off.
     if data["delivery"] is not None:
         for rule in data["delivery"]["rules"].values():
             if rule["exact_basket"] is None:

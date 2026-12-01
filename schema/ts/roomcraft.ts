@@ -150,6 +150,7 @@ export interface SolveResult {
   status: "verified" | "infeasible" | "timeout" | "search_limit" | "invalid_input" | "error";
   plan?: Plan | null;
   report?: CheckReport | null;
+  feng_shui?: FengShuiReport | FengShuiRoomReport | null;
   attempts: number;
   elapsed_s: number;
   reason: string;
@@ -462,6 +463,148 @@ export interface Verification {
   violations?: Violation[];
 }
 /**
+ * Soft preferences for a checked layout, separate from hard verification.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiReport".
+ */
+export interface FengShuiReport {
+  profile: "spatial-bedroom-v1";
+  input_hash: string;
+  context_hash: string;
+  objective_mode: "spatial_soft_objective" | "grid_feasibility_without_soft_objective" | "recheck_only";
+  rules: FengShuiRuleResult[];
+  satisfied: number;
+  unsatisfied: number;
+  not_assessed: number;
+  weighted_penalty: number;
+  limitations: string[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRuleResult".
+ */
+export interface FengShuiRuleResult {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  rule_id: "solid_headboard_support" | "avoid_headboard_window" | "avoid_foot_door_alignment";
+  status: "satisfied" | "unsatisfied" | "not_assessed";
+  reason: string;
+  weight: number;
+  source_ids: string[];
+  facts: FengShuiFacts;
+}
+/**
+ * Measured geometry; missing semantics leaves the measurements absent.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiFacts".
+ */
+export interface FengShuiFacts {
+  headboard_direction?: (0 | 90 | 180 | 270) | null;
+  edge_length_cm?: number | null;
+  minimum_wall_gap_cm?: number | null;
+  maximum_opening_overlap_cm?: number | null;
+  wall_ids?: number[];
+  opening_ids?: string[];
+  support_gap_limit_cm?: 5;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomReport".
+ */
+export interface FengShuiRoomReport {
+  profile?: "spatial-room-v2";
+  input_hash: string;
+  context_hash: string;
+  objective_mode: "spatial_soft_objective" | "grid_feasibility_without_soft_objective" | "recheck_only";
+  policy: FengShuiRoomPolicy;
+  rules: FengShuiRoomRuleResult[];
+  satisfied: number;
+  unsatisfied: number;
+  not_assessed: number;
+  weighted_penalty: number;
+  limitations: string[];
+}
+/**
+ * Provisional layout preferences, not sourced standards or hard access limits.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomPolicy".
+ */
+export interface FengShuiRoomPolicy {
+  id?: "roomcraft-spatial-room-v2";
+  support_gap_cm?: number;
+  desk_use_offset_cm?: number;
+  entry_depth_cm?: number;
+  desk_chair_max_gap_cm?: number;
+  conversation_max_gap_cm?: number;
+  coffee_gap_min_cm?: number;
+  coffee_gap_max_cm?: number;
+  side_table_max_gap_cm?: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomRuleResult".
+ */
+export interface FengShuiRoomRuleResult {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  rule_id:
+    | "clear_entrance"
+    | "headboard_support"
+    | "headboard_away_from_window"
+    | "feet_away_from_door"
+    | "entrance_in_front"
+    | "away_from_door_line"
+    | "sofa_back_support"
+    | "chair_at_desk"
+    | "seating_faces_together"
+    | "coffee_table_near_seating"
+    | "side_table_beside"
+    | "storage_contents"
+    | "mirror_reflection"
+    | "lighting_quality"
+    | "role_confirmation";
+  status: "satisfied" | "unsatisfied" | "not_assessed";
+  reason: string;
+  weight: number;
+  source_ids: string[];
+  facts: FengShuiRoomFacts;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomFacts".
+ */
+export interface FengShuiRoomFacts {
+  role?:
+    | (
+        | "bed"
+        | "desk"
+        | "chair"
+        | "sofa"
+        | "stool"
+        | "coffee_table"
+        | "side_table"
+        | "open_storage_table"
+        | "storage"
+        | "mirror"
+        | "floor_lamp"
+      )
+    | null;
+  related_item_id?: string | null;
+  direction?: (0 | 90 | 180 | 270) | null;
+  gap_cm?: number | null;
+  minimum_gap_cm?: number | null;
+  maximum_gap_cm?: number | null;
+  wall_ids?: number[];
+  opening_ids?: string[];
+}
+/**
  * Authoritative constraints, independent of what a candidate plan claims.
  *
  * Only eligible, already validated catalogue entries belong in products. This is a
@@ -511,6 +654,7 @@ export interface VerificationContext {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   entrance_id: string;
+  feng_shui?: FengShuiConfig | FengShuiRoomConfig | null;
 }
 /**
  * Explicit, versioned domain choices; no implicit production defaults.
@@ -693,6 +837,94 @@ export interface PurchaseIdentity {
    */
   product_id: string;
   quantity: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiConfig".
+ */
+export interface FengShuiConfig {
+  profile?: "spatial-bedroom-v1";
+  beds?: FengShuiBed[];
+}
+/**
+ * User-designated bed/headboard edge, bound to the confirmed source version.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiBed".
+ */
+export interface FengShuiBed {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  product_id?: string | null;
+  owned_item_id?: string | null;
+  catalogue_snapshot?: string | null;
+  room_revision?: number | null;
+  headboard_side?: ("front" | "left" | "back" | "right") | null;
+  semantics_confirmed?: boolean;
+}
+/**
+ * Optional role-aware spatial profile. Existing bedroom-v1 remains a separate contract.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRoomConfig".
+ */
+export interface FengShuiRoomConfig {
+  profile?: "spatial-room-v2";
+  targets?: FengShuiTarget[];
+  relationships?: FengShuiRelationship[];
+  policy?: FengShuiRoomPolicy;
+}
+/**
+ * Confirmed use of one current item; no role or human gaze inferred from its name.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiTarget".
+ */
+export interface FengShuiTarget {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  product_id?: string | null;
+  owned_item_id?: string | null;
+  catalogue_snapshot?: string | null;
+  room_revision?: number | null;
+  role:
+    | "bed"
+    | "desk"
+    | "chair"
+    | "sofa"
+    | "stool"
+    | "coffee_table"
+    | "side_table"
+    | "open_storage_table"
+    | "storage"
+    | "mirror"
+    | "floor_lamp";
+  semantics_confirmed?: boolean;
+  support_side?: ("front" | "left" | "back" | "right") | null;
+  facing_side?: ("front" | "left" | "back" | "right") | null;
+  use_side?: ("front" | "left" | "back" | "right") | null;
+}
+/**
+ * An explicit functional pairing, never an inferred nearest neighbour.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FengShuiRelationship".
+ */
+export interface FengShuiRelationship {
+  kind: "desk_chair" | "conversation" | "coffee_table_seating" | "side_table_support";
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  target_item_id: string;
+  confirmed?: boolean;
 }
 /**
  * An assertion from the catalogue review process, not an agent tool argument.

@@ -19,7 +19,9 @@ tools are included; the required measured held-out set remains unprepared.
 input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable
 image vectors, style retrieval and checked cheaper alternatives. [Operator source refresh](data/catalogue/refresh.md) produces unapproved review candidates
 with bounded acquisition and immutable evidence. Engine/source tests need no credentials or
-retailer access; store integration tests require an explicit local disposable database. Software
+retailer access; store integration tests require an explicit local disposable database. The
+[optional Feng Shui profiles](docs/feng-shui.md) use confirmed roles/relationships and soft
+spatial preferences; human usability/cultural review remains pending. Software
 checks do not establish physical fit or UAT.
 
 Build one room → selection → solve → verify → display flow with a small validated development
