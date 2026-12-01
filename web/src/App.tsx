@@ -21,6 +21,7 @@ export default function App() {
   const [furthestStep, setFurthestStep] = useState(0)
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
+  const [photos, setPhotos] = useState<File[]>([])
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
@@ -49,6 +50,7 @@ export default function App() {
     setPendingStart(null)
     if (!room || example !== useExample) {
       setRoom(createRoom(example))
+      setPhotos([])
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -57,6 +59,7 @@ export default function App() {
 
   function resetRoom() {
     setRoom(createRoom(true))
+    setPhotos([])
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -109,13 +112,13 @@ export default function App() {
             </header>
             {step === 0 && room ? (
               <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
-            ) : <>
-              {step === 1 && <PhotosPage />}
-              <section className="step-placeholder" aria-label={`${current.label} preview`}>
+            ) : step === 1 ? (
+              <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
+            ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
               <p>No furnishing plan has been verified.</p>
-            </section></>}
+            </section>}
           </>
         )}
       </main>

@@ -3,6 +3,7 @@ import { editableRects, elementAt, moveItem, ownedRects, resizeHandles, resizeIt
 import { floorLayout } from '../drawing/floor'
 import type { Rect, RoomDraft } from '../model/room'
 import { canvasPoint } from './canvasPoint'
+import { snapToWalls } from './snapToWalls'
 
 type Point = { x: number; y: number }
 type Drag = {
@@ -97,7 +98,10 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
       previewWall(current, handle.wall, dx, dy)
     } else if (handle?.id) {
       previewPiece(source, handle.id, handle.corner, dx, dy)
-    } else if (item) preview(moveItem(source, item.id, item.x_cm + dx, item.y_cm + dy))
+    } else if (item) {
+      const snapped = snapToWalls(source, item, item.x_cm + dx, item.y_cm + dy, 8 / current.layout.scale)
+      preview(moveItem(source, item.id, snapped.x, snapped.y))
+    }
   }
 
   /** Compensate for the changed origin when dragging the top or left wall. */
