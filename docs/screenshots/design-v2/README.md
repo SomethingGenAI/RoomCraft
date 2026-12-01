@@ -7,6 +7,10 @@ is retained in [pr-2](../pr-2/).
 Screenshots 03 and 09 were refreshed after adding the four Room size wall fields,
 removing the pointer-focus outline and centring the desk accessory along an edge.
 
+Screenshots 03, 09 and 12 were refreshed again for the laptop layout and Luis's
+review feedback. Screenshots 18 and 19 show direct label editing. Other interaction
+captures document the earlier iteration; unavailable pages remain placeholders in PR #11.
+
 | Screenshot | What it shows |
 | --- | --- |
 | [01 Welcome](01-welcome.png) | Entry page and course footer. |
@@ -26,6 +30,8 @@ removing the pointer-focus outline and centring the desk accessory along an edge
 | [15 Door properties](15-door-properties.png) | Door width, hinge and swing controls, without a Wall selector. |
 | [16 Window properties](16-window-clearance.png) | Window width, 10 cm keep-clear depth and sill height. |
 | [17 Moved radiator](17-moved-radiator.png) | Radiator dragged from the top to the bottom wall, still wall-snapped. |
+| [18 Edit wall label](18-edit-wall-label.png) | Click a wall label and edit its length directly in centimetres. |
+| [19 Edit furniture label](19-edit-furniture-label.png) | Click the selected furniture label and edit width/depth directly. |
 
 The interaction captures show actual selection, edits and pointer drags. They are
 engineering evidence, not a usability study. Photos, Ideas, Picks, Furnish and

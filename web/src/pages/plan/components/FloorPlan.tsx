@@ -12,6 +12,7 @@ import { drawMeasurements } from '../drawing/measurements'
 import { PlanToolbar } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
+import { DimensionLabels } from './DimensionLabels'
 
 type Props = {
   room: RoomDraft; saved: RoomDraft; selected?: string; error: string
@@ -42,13 +43,18 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
 export function FloorPlan({ room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
+  const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
   const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit)
 
   useEffect(() => {
     const element = canvas.current!
-    const draw = () => paint(element, room, selected, measurements, grid, layoutFor(Math.max(300, element.clientWidth), element.parentElement!.clientHeight || 420))
+    const draw = () => {
+      const next = layoutFor(Math.max(300, element.clientWidth), element.parentElement!.clientHeight || 420)
+      setLayout(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next)
+      paint(element, room, selected, measurements, grid, next)
+    }
     draw()
     let active = true
     void loadFurniture().then(() => { if (active) draw() })
@@ -104,6 +110,7 @@ export function FloorPlan({ room, saved, selected, error, measurements, onMeasur
     <div className="surface"><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} owned items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
+      {layout && <DimensionLabels room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     <div className="drawing-status"><p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
   </div>

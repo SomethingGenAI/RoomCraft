@@ -7,6 +7,39 @@ function openSample() {
   fireEvent.click(screen.getByRole('button', { name: /^Open 17 m.*example$/ }))
 }
 
+test('edits room lengths directly from each canvas label in centimetres', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  for (const [wall, opposite, value] of [
+    ['Top wall', 'Bottom wall', 400], ['Bottom wall', 'Top wall', 420],
+    ['Left wall', 'Right wall', 330], ['Right wall', 'Left wall', 350],
+  ] as const) {
+    fireEvent.click(screen.getByRole('button', { name: `Edit ${wall} length` }))
+    const input = screen.getByLabelText(`${wall} length (cm)`)
+    fireEvent.change(input, { target: { value: String(value) } })
+    expect(screen.getByLabelText(`${opposite} (cm)`)).toHaveValue(value)
+    fireEvent.click(screen.getByRole('button', { name: 'Done editing dimensions' }))
+  }
+  expect(screen.getByRole('img', { name: /Floor plan: 420 by 350 cm/ })).toBeInTheDocument()
+})
+
+test('edits a rotated furniture label without changing its name or rotation', () => {
+  render(<App />)
+  openSample()
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Rotate right 90 degrees' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed dimensions' }))
+  fireEvent.change(screen.getByLabelText('Existing bed width (cm)'), { target: { value: '120' } })
+  fireEvent.change(screen.getByLabelText('Existing bed depth (cm)'), { target: { value: '187' } })
+  expect(screen.getByLabelText('Width (cm)')).toHaveValue(120)
+  expect(screen.getByLabelText('Depth (cm)')).toHaveValue(187)
+  expect(screen.getByLabelText('Current rotation')).toHaveTextContent('90°')
+  fireEvent.change(screen.getByLabelText('Existing bed width (cm)'), { target: { value: '0' } })
+  expect(screen.getByLabelText('Width (cm)')).toHaveValue(120)
+  fireEvent.keyDown(screen.getByLabelText('Existing bed width (cm)'), { key: 'Escape' })
+  expect(screen.getByRole('button', { name: 'Edit Existing bed dimensions' })).toBeInTheDocument()
+})
+
 // jsdom has no native dialog implementation; browser checks cover the real modal.
 beforeAll(() => Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
   configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute('open', '') },
