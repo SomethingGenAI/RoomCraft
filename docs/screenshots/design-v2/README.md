@@ -32,6 +32,8 @@ captures document the earlier iteration; unavailable pages remain placeholders i
 | [17 Moved radiator](17-moved-radiator.png) | Radiator dragged from the top to the bottom wall, still wall-snapped. |
 | [18 Edit wall label](18-edit-wall-label.png) | Click a wall label and edit its length directly in centimetres. |
 | [19 Edit furniture label](19-edit-furniture-label.png) | Click the selected furniture label and edit width/depth directly. |
+| [20 Separate dimension labels](20-separated-dimension-labels.png) | Luis's 17 cm near-wall example with separated distance and furniture labels. |
+| [21 Invalid furniture outline](21-invalid-furniture-outline.png) | Stronger red tint and 2 px outline on an invalid wardrobe; Continue is blocked. |
 
 The interaction captures show actual selection, edits and pointer drags. They are
 engineering evidence, not a usability study. Photos, Ideas, Picks, Furnish and
