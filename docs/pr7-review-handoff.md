@@ -7,20 +7,20 @@ the original ROO-16 commits already squashed into `8049ff2`. Integration commits
 Tran's configured identity and cite the original implementation rather than reassigning
 its authorship.
 
-Nam approved temporary stacked PR bases on 1 December. Review/merge in the order below,
+Nam approved temporary stacked PR bases on 1 December; PRs #16–23 are published for review. Review/merge in the order below,
 retargeting the next branch to `main` after its prerequisite merges. The original PR #7
 is the source/history and review index. No merge or deployment is part of this work.
 
-| Order | Branch | Scope | Cumulative Python checks |
-| --- | --- | --- | ---: |
-| 1 | `ROO-19/schema-core-split` | Hard schema, placement, independent checks, protected recovery | 990 |
-| 2 | `ROO-18/schema-catalogue-split` | Catalogue validation, exact quotes, immutable storage, minimal input | 1,482 |
-| 3 | `ROO-35/catalogue-refresh-split` | Bounded acquisition, source/price/stock refresh | 1,764 |
-| 4 | `ROO-34/schema-catalogue-ranking-split` | 80 current selections, actual vectors, checked alternatives | 1,838 |
-| 5 | `ROO-22/dev-freeze-split` | Development data, benchmark, language/adversarial and freeze tools | 2,020 |
-| 6 | `ROO-40/baseline-final-evaluation-split` | Isolated baseline, independent CLIP, gated final/human/reporting tools | 2,667 |
-| 7 | `ROO-100/schema-feng-shui-split` | Existing optional room/bed profiles and paired reporting | 2,882 |
-| 8 | `ROO-18/catalogue-evidence-split` | Historical records, artifact index, source/contribution preservation | 3,126 |
+| Order | PR | Branch | Scope | Cumulative Python checks |
+| --- | --- | --- | --- | ---: |
+| 1 | [#16](https://github.com/SomethingGenAI/RoomCraft/pull/16) | `ROO-19/schema-core-split` | Hard schema, placement, independent checks, protected recovery | 990 |
+| 2 | [#17](https://github.com/SomethingGenAI/RoomCraft/pull/17) | `ROO-18/schema-catalogue-split` | Catalogue validation, exact quotes, immutable storage, minimal input | 1,482 |
+| 3 | [#18](https://github.com/SomethingGenAI/RoomCraft/pull/18) | `ROO-35/catalogue-refresh-split` | Bounded acquisition, source/price/stock refresh | 1,764 |
+| 4 | [#19](https://github.com/SomethingGenAI/RoomCraft/pull/19) | `ROO-34/schema-catalogue-ranking-split` | 80 current selections, actual vectors, checked alternatives | 1,838 |
+| 5 | [#20](https://github.com/SomethingGenAI/RoomCraft/pull/20) | `ROO-22/dev-freeze-split` | Development data, benchmark, language/adversarial and freeze tools | 2,020 |
+| 6 | [#21](https://github.com/SomethingGenAI/RoomCraft/pull/21) | `ROO-40/baseline-final-evaluation-split` | Isolated baseline, independent CLIP, gated final/human/reporting tools | 2,667 |
+| 7 | [#22](https://github.com/SomethingGenAI/RoomCraft/pull/22) | `ROO-100/schema-feng-shui-split` | Existing optional room/bed profiles and paired reporting | 2,882 |
+| 8 | [#23](https://github.com/SomethingGenAI/RoomCraft/pull/23) | `ROO-18/catalogue-evidence-split` | Historical records, artifact index, source/contribution preservation | 3,126 |
 
 Every applicable stage used actual PostgreSQL tests (20, from stage 2). The final tree
 matches all original Python/generated contracts and catalogue/evidence bytes; the old
