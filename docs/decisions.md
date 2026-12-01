@@ -351,3 +351,18 @@ the default and B's design/workflow remain owned by B. No frontend change is req
 for this media slice. Proposed boundary reviewers: Nam/Luis (A), Ishani/Zishan (B), with
 Dennis for any later UI adaptation. Human review remains pending. See the
 [goal implementation plan](roo-101-102-plan.md).
+
+### Picks retrieval/feedback and human boundary (1 December 2026)
+
+Nam requested usable backend RAG support while preserving B's AI mapper, design and workflow.
+One current eligible catalogue path now serves Picks/replacements/Furnish and compact grounded
+facts for B's agent. It reuses actual compatible image/query vectors and source facts; Like
+is soft, Pass excludes its exact variant, and code retains plan/budget/pin authority.
+
+The independently checked authored example totals EUR304.94 for six selections. It is not
+physical/UAT or live B integration evidence. Photo reuse remains unconfirmed and no current
+photo is labelled display-ready; proposed themes are not human/retailer-approved facts.
+The sole frontend exception is an empty wall-anchor default needed to compile PR15 with A's
+schema, permitted by Nam's later minimal-necessary-change instruction. No design/workflow
+change or wall-fixing permission is introduced. See [handoff](picks-rag-handoff.md) for the
+remaining source/rights and B integration work; boundary review remains pending.

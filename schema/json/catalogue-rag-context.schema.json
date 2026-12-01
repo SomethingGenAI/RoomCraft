@@ -111,6 +111,15 @@
       "maxItems": 20,
       "type": "array"
     },
+    "available_categories": {
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "type": "array"
+    },
     "fulfilment_mode": {
       "enum": [
         "delivery",
@@ -136,6 +145,7 @@
     "request_hash",
     "preference_revision",
     "products",
+    "available_categories",
     "fulfilment_mode",
     "delivery_cost_status"
   ],

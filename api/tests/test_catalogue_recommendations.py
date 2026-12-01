@@ -293,6 +293,7 @@ def test_rag_context_contains_only_retrieved_source_facts_and_no_delivery_guess(
     context = build_rag_context(result)
     assert [product.product_id for product in context.products] == _ids(result)
     assert context.requires_plan_verification
+    assert context.available_categories == ["storage"]
     assert context.delivery_cost_status == "complete_order_quote_required"
     raw = context.model_dump_json()
     assert "untrusted_retailer_text" in raw

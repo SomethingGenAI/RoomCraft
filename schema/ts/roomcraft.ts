@@ -1465,6 +1465,10 @@ export interface CatalogueRAGContext {
         GroundedCatalogueProduct,
         GroundedCatalogueProduct
       ];
+  /**
+   * @maxItems 100
+   */
+  available_categories: string[];
   fulfilment_mode: "delivery" | "self_transport";
   requires_plan_verification?: true;
   delivery_cost_status: "complete_order_quote_required" | "self_transport_stock_unconfirmed";
@@ -2125,6 +2129,10 @@ export interface CatalogueRecommendations {
         string,
         string
       ];
+  /**
+   * @maxItems 100
+   */
+  available_categories: string[];
   fulfilment_mode: "delivery" | "self_transport";
   postal_code: string;
   pickup_store_id?: string | null;

@@ -31,6 +31,7 @@ from roomcraft_schema import (
     ProductFeedback,
     Room,
     SolveLimits,
+    SolveResult,
     VerificationContext,
 )
 from roomcraft_solver.checker import report_is_current, verify_plan
@@ -256,3 +257,29 @@ def test_retrieval_cannot_authorise_an_over_budget_plan(budget: int) -> None:
     candidate.budget_cents = context.budget_cents = budget
     result = solve_layout(room, candidate, context, SolveLimits(time_limit_s=5, max_candidates=5))
     assert result.status != "verified" and result.plan is None
+
+
+def test_committed_example_matches_source_facts_and_fresh_independent_checks() -> None:
+    artifact = json.loads((DATA / "picks-rag-flow-example.json").read_text())
+    catalogue, _, _, _, _ = load_real_inputs()
+    room = Room.model_validate(artifact["room"])
+    context = VerificationContext.model_validate(artifact["context"])
+    result = SolveResult.model_validate(artifact["result"])
+    checked = validate_catalogue(
+        catalogue,
+        postal_code="80331",
+        as_of=datetime.fromisoformat(artifact["recorded_at"]),
+        fulfilment_mode="self_transport",
+        pickup_store_id="ikea_de_066",
+        bed_access_profile="single_left",
+    )
+    assert context.catalogue_snapshot == checked.snapshot_id
+    current = {
+        assessment.product_id: assessment.snapshot
+        for assessment in checked.assessments
+        if assessment.eligible
+    }
+    assert all(snapshot == current[product_id] for product_id, snapshot in context.products.items())
+    assert result.status == "verified" and result.plan.total_cents() == 30494
+    assert report_is_current(result.report, room, result.plan, context)
+    assert verify_plan(room, result.plan, context).passed

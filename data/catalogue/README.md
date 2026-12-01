@@ -17,6 +17,11 @@ retailer review or approval. Other historical snapshots and research remain on t
 
 See [retrieval and vector validation](embeddings.md) and [supported furniture](../../docs/furniture-support.md).
 
+The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
+[media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
+[theme coverage](picks-theme-coverage.md) and real-vector headless checks. These sidecars
+do not renew catalogue observations or approve image reuse. Full B integration remains open.
+
 ## Trust and eligibility
 
 `roomcraft_api.catalogue.validate_catalogue` takes a `CatalogueFile`, explicit aware `as_of`,

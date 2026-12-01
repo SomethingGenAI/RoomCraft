@@ -233,6 +233,9 @@ class CatalogueRecommender:
             hits=hits,
             excluded=omitted,
             unsupported_categories=unsupported,
+            available_categories=sorted(
+                {self._products[product_id].category for product_id in eligible}
+            ),
             fulfilment_mode=fulfilment_mode,
             postal_code=postal_code,
             pickup_store_id=pickup_store_id,
@@ -253,6 +256,7 @@ def build_rag_context(result: CatalogueRecommendations) -> CatalogueRAGContext:
         request_hash=result.request_hash,
         preference_revision=result.preference_revision,
         products=[hit.facts for hit in result.hits],
+        available_categories=result.available_categories,
         fulfilment_mode=result.fulfilment_mode,
         delivery_cost_status="self_transport_stock_unconfirmed"
         if result.fulfilment_mode == "self_transport"

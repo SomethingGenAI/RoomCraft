@@ -77,6 +77,7 @@ class CatalogueRecommendations(StrictModel):
     hits: list[CatalogueRecommendation] = Field(max_length=20)
     excluded: dict[Id, str]
     unsupported_categories: list[CategoryQuery] = Field(max_length=20)
+    available_categories: list[Id] = Field(max_length=100)
     fulfilment_mode: Literal["delivery", "self_transport"]
     postal_code: str = Field(pattern=r"^[0-9]{5}$")
     pickup_store_id: Id | None = None
@@ -100,6 +101,7 @@ class CatalogueRAGContext(StrictModel):
     request_hash: ContentHash
     preference_revision: Annotated[StrictInt, Field(ge=0)]
     products: list[GroundedCatalogueProduct] = Field(max_length=20)
+    available_categories: list[Id] = Field(max_length=100)
     fulfilment_mode: Literal["delivery", "self_transport"]
     requires_plan_verification: Literal[True] = True
     delivery_cost_status: Literal[

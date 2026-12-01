@@ -1,5 +1,9 @@
 # RoomCraft shared schema (v1)
 
+The additive CatalogueMedia, CatalogueThemeHints and recommendation/RAG request/result
+contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
+media rights and proposed aesthetics remain distinct; none replaces plan verification.
+
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
 

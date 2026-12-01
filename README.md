@@ -20,6 +20,11 @@ with bounded acquisition and immutable evidence. Engine/source tests need no cre
 retailer access; store integration tests require an explicit local disposable database. Software
 checks do not establish physical fit or UAT.
 
+The [Picks/RAG handoff](docs/picks-rag-handoff.md) adds exact-variant media, proposed theme
+coverage and one source-bound recommendation/context library for Likes, Passes and Furnish.
+PR #15 retains its draft workflow; live AI/photo/planning wiring and image-use permission
+remain open. One empty room wall-permission default supplies schema compatibility.
+
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
 The submitted stack is React/TypeScript with canvas, Python/FastAPI, OR-Tools CP-SAT, PostgreSQL
