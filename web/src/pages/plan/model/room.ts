@@ -1,6 +1,8 @@
 import type { KeepFreeZone, Room } from '../../../../../schema/ts/roomcraft'
 
-export type RoomDraft = Required<Room>
+export type PieceShape = 'rectangle' | 'rounded' | 'oval'
+// Illustration choices belong to the editor, not the shared geometry contract.
+export type RoomDraft = Required<Room> & { piece_shapes?: Record<string, PieceShape> }
 export type Rect = Pick<KeepFreeZone, 'id' | 'label' | 'x_cm' | 'y_cm' | 'w_cm' | 'd_cm'>
 export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture'
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
@@ -34,6 +36,25 @@ export function intersects(a: Rect, b: Rect): boolean {
     a.y_cm < b.y_cm + b.d_cm && b.y_cm < a.y_cm + a.d_cm
 }
 
+/** Door bounds are only a first check; the swept area is a quarter-circle. */
+export function overlapsBlockedArea(room: RoomDraft, item: Rect, area: Rect): boolean {
+  if (!intersects(item, area)) return false
+  const door = room.openings.find(opening => opening.id === area.id && opening.kind === 'door' && opening.swing === 'inward')
+  if (!door || door.kind !== 'door') return true
+  const hinge = wallRect(room, door.wall, door.offset_cm + (door.hinge === 'end' ? door.width_cm : 0), 0, 0)
+  const dx = Math.max(item.x_cm - hinge.x_cm, 0, hinge.x_cm - item.x_cm - item.w_cm)
+  const dy = Math.max(item.y_cm - hinge.y_cm, 0, hinge.y_cm - item.y_cm - item.d_cm)
+  return dx * dx + dy * dy < door.width_cm * door.width_cm
+}
+
+/** Keep a window's access zone aligned after moving or resizing its wall. */
+function updateWindowClearance(room: RoomDraft, opening: RoomDraft['openings'][number]) {
+  const zone = room.keep_free_zones.find(zone => zone.id === `${opening.id}_clearance`)
+  if (!zone) return
+  const depth = opening.wall % 2 === 0 ? zone.d_cm : zone.w_cm
+  Object.assign(zone, wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, depth), { id: zone.id })
+}
+
 /** Give a new piece a free starting spot; the user can then drag it. */
 export function freePosition(room: RoomDraft, width: number, depth: number) {
   const [w, d] = roomSize(room)
@@ -41,7 +62,7 @@ export function freePosition(room: RoomDraft, width: number, depth: number) {
   for (let y = 0; y + depth <= d; y += 10) {
     for (let x = 0; x + width <= w; x += 10) {
       const candidate = { id: '', x_cm: x, y_cm: y, w_cm: width, d_cm: depth }
-      if (!occupied.some(item => intersects(candidate, item))) return { x_cm: x, y_cm: y }
+      if (!occupied.some(item => overlapsBlockedArea(room, candidate, item))) return { x_cm: x, y_cm: y }
     }
   }
   return null
@@ -61,6 +82,14 @@ export function editableRects(room: RoomDraft): Rect[] {
   return [...ownedRects(room), ...room.obstacles,
     ...room.openings.map(opening => ({ ...wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, opening.kind === 'door' && opening.swing === 'inward' ? opening.width_cm : 8), id: opening.id })),
     ...room.keep_free_zones.filter(zone => !zone.id.endsWith('_clearance'))]
+}
+
+/** Openings remain clickable on both sides of their thin painted wall line. */
+export function elementAt(room: RoomDraft, x: number, y: number, tolerance: number): Rect | undefined {
+  const items = editableRects(room)
+  return items.find(item => x >= item.x_cm && x <= item.x_cm + item.w_cm && y >= item.y_cm && y <= item.y_cm + item.d_cm) ??
+    room.openings.map(opening => ({ ...wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 0), id: opening.id })).find(item =>
+      x >= item.x_cm - tolerance && x <= item.x_cm + item.w_cm + tolerance && y >= item.y_cm - tolerance && y <= item.y_cm + item.d_cm + tolerance)
 }
 
 /** Copy a pointer edit without changing the saved draft. */
@@ -95,11 +124,7 @@ export function resizeRoom(room: RoomDraft, width: number, depth: number): RoomD
   for (const opening of next.openings) {
     if (opening.wall === 2) opening.offset_cm += width - w
     if (opening.wall === 3) opening.offset_cm += depth - d
-    const zone = next.keep_free_zones.find(zone => zone.id === `${opening.id}_clearance`)
-    if (zone) {
-      const clearance = opening.wall % 2 === 0 ? zone.d_cm : zone.w_cm
-      Object.assign(zone, wallRect(next, opening.wall, opening.offset_cm, opening.width_cm, clearance), { id: zone.id })
-    }
+    updateWindowClearance(next, opening)
   }
   for (const radiator of next.obstacles) {
     if (radiator.x_cm + radiator.w_cm === w) radiator.x_cm = width - radiator.w_cm
@@ -128,11 +153,7 @@ export function resizeWall(room: RoomDraft, wall: number, delta: number): RoomDr
   })
   for (const opening of next.openings) {
     opening.offset_cm += [-x, -y, x, y][opening.wall]
-    const zone = next.keep_free_zones.find(zone => zone.id === opening.id + '_clearance')
-    if (zone) {
-      const clearance = opening.wall % 2 === 0 ? zone.d_cm : zone.w_cm
-      Object.assign(zone, wallRect(next, opening.wall, opening.offset_cm, opening.width_cm, clearance), { id: zone.id })
-    }
+    updateWindowClearance(next, opening)
   }
   return next
 }
@@ -166,7 +187,17 @@ export function resizeHandles(room: RoomDraft, selected?: string): Array<{ x: nu
   const [w, d] = roomSize(room)
   const item = [...ownedRects(room), ...room.keep_free_zones].find(item => item.id === selected && !item.id.endsWith('_clearance'))
   if (item) return [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y], corner) => ({ id: item.id, corner, x: item.x_cm + x * item.w_cm, y: item.y_cm + y * item.d_cm }))
-  return [{ wall: 0, x: w / 2, y: 0 }, { wall: 1, x: w, y: d / 2 }, { wall: 2, x: w / 2, y: d }, { wall: 3, x: 0, y: d / 2 }]
+  // Place wall handles in a free span so they do not steal clicks from a window.
+  return [0, 1, 2, 3].map(wall => {
+    const length = wall % 2 ? d : w
+    const openings = room.openings.filter(item => item.wall === wall).sort((a, b) => a.offset_cm - b.offset_cm)
+    const ends = [0, ...openings.map(item => item.offset_cm + item.width_cm)]
+    const starts = [...openings.map(item => item.offset_cm), length]
+    const gaps = ends.map((start, index) => ({ start, width: starts[index] - start }))
+    const gap = gaps.reduce((best, candidate) => candidate.width > best.width ? candidate : best)
+    const point = wallRect(room, wall, gap.start + gap.width / 2, 0, 0)
+    return { wall, x: point.x_cm, y: point.y_cm }
+  })
 }
 
 /** These are draft exclusion areas, not a solver verification result. */

@@ -1,16 +1,16 @@
-import { ownedRects, resizeHandles, roomSize, wallRect } from '../model/room'
+import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '../model/room'
 import type { RoomDraft } from '../model/room'
 import { drawFurniture, furnitureKind } from './furniture'
 
-export function floorLayout(room: RoomDraft, width: number) {
+export function floorLayout(room: RoomDraft, width: number, availableHeight?: number) {
   const [w, d] = roomSize(room)
-  const height = Math.max(420, Math.min(640, width * 1.15))
-  const scale = Math.min((width - 100) / w, (height - 110) / d)
+  const height = availableHeight ?? Math.max(420, Math.min(640, width * 1.15))
+  const scale = Math.min((width - 100) / w, (height - 96) / d)
   return { width, height, scale, left: (width - w * scale) / 2, top: (height - d * scale) / 2 + 8 }
 }
 
 /** Draw the draft in centimetres; canvas scaling is presentation only. */
-export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width)) {
+export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true) {
   const [w, d] = roomSize(room)
   const { height, scale: s, left, top } = layout
   const X = (x: number) => left + x * s, Y = (y: number) => top + y * s
@@ -19,20 +19,31 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.strokeStyle = color; ctx.lineWidth = weight; ctx.stroke()
   }
   function label(text: string, x: number, y: number, fill = '#55575c', background = '#f9f9fa') {
-    ctx.font = '600 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.font = '500 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
     const textWidth = ctx.measureText(text).width + 12
     ctx.fillStyle = background; ctx.beginPath(); ctx.roundRect(x - textWidth / 2, y - 10, textWidth, 20, 3); ctx.fill()
     ctx.fillStyle = fill; ctx.fillText(text, x, y)
   }
   ctx.clearRect(0, 0, width, height)
   ctx.fillStyle = '#fffefd'; ctx.fillRect(X(0), Y(0), w * s, d * s)
-  for (let x = 20; x < w; x += 20) line(x, 0, x, d, x % 100 ? '#f0f0f1' : '#e5e6e8', .7)
-  for (let y = 20; y < d; y += 20) line(0, y, w, y, y % 100 ? '#f0f0f1' : '#e5e6e8', .7)
+  if (grid) {
+    for (let x = 20; x < w; x += 20) line(x, 0, x, d, x % 100 ? '#e5dfd6' : '#d5cdc1', .7)
+    for (let y = 20; y < d; y += 20) line(0, y, w, y, y % 100 ? '#e5dfd6' : '#d5cdc1', .7)
+  }
   ctx.setLineDash([4, 4])
   for (const zone of room.keep_free_zones) {
-    ctx.fillStyle = '#c9aa7920'; ctx.strokeStyle = '#baa17d'; ctx.lineWidth = 1
+    ctx.fillStyle = '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
     ctx.fillRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
     ctx.strokeRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
+    if (!zone.id.endsWith('_clearance')) {
+      ctx.save(); ctx.beginPath(); ctx.rect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s); ctx.clip()
+      ctx.setLineDash([]); ctx.strokeStyle = '#c6a57588'; ctx.lineWidth = .7
+      for (let offset = -zone.d_cm * s; offset < zone.w_cm * s; offset += 7) {
+        const x = X(zone.x_cm) + offset, y = Y(zone.y_cm), height = zone.d_cm * s
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + height, y + height); ctx.stroke()
+      }
+      ctx.restore()
+    }
   }
   ctx.setLineDash([])
   line(0, 0, w, 0, '#52555b', 5); line(w, 0, w, d, '#52555b', 5)
@@ -71,26 +82,29 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.save(); ctx.translate(X(item.x_cm + item.w_cm / 2), Y(item.y_cm + item.d_cm / 2))
     ctx.rotate((original.placement?.rotation ?? 0) * Math.PI / 180); ctx.scale(s, s)
     ctx.translate(-original.w_cm / 2, -original.d_cm / 2); ctx.lineWidth = 1.2 / s
-    drawFurniture(ctx, kind, original.w_cm, original.d_cm); ctx.restore()
-    if (selected === item.id) {
-      ctx.strokeStyle = '#936c3d'; ctx.lineWidth = 2
-      ctx.strokeRect(X(item.x_cm) - 2, Y(item.y_cm) - 2, item.w_cm * s + 4, item.d_cm * s + 4)
-      label(`${original.w_cm} × ${original.d_cm} cm`, X(item.x_cm + item.w_cm / 2), Y(item.y_cm) - 15, '#fff', '#815b32')
-    }
-    if ((kind === 'bed' || kind === 'cabinet') && item.w_cm * s > 55 && item.d_cm * s > 40) {
-      const name = kind === 'cabinet' ? item.label ?? 'Custom piece' : kind[0].toUpperCase() + kind.slice(1)
-      const maxLetters = Math.max(4, Math.floor((item.w_cm * s - 16) / 7))
-      label(name.length > maxLetters ? name.slice(0, maxLetters - 1) + '…' : name, X(item.x_cm + item.w_cm / 2), Y(item.y_cm + item.d_cm * .65))
-    }
+    drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id]); ctx.restore()
   }
-  line(0, -30 / s, w, -30 / s); line(-30 / s, 0, -30 / s, d)
-  for (const x of [0, w]) line(x, -35 / s, x, -25 / s)
-  for (const y of [0, d]) line(-35 / s, y, -25 / s, y)
-  label(`${(w / 100).toFixed(2)} m`, X(w / 2), top - 30)
-  ctx.save(); ctx.translate(left - 30, Y(d / 2)); ctx.rotate(-Math.PI / 2)
-  label(`${(d / 100).toFixed(2)} m`, 0, 0); ctx.restore()
+  for (const y of [-30 / s, d + 30 / s]) {
+    line(0, y, w, y)
+    for (const x of [0, w]) line(x, y - 5 / s, x, y + 5 / s)
+    label(`${(w / 100).toFixed(2)} m`, X(w / 2), Y(y))
+  }
+  for (const x of [-30 / s, w + 30 / s]) {
+    line(x, 0, x, d)
+    for (const y of [0, d]) line(x - 5 / s, y, x + 5 / s, y)
+    ctx.save(); ctx.translate(X(x), Y(d / 2)); ctx.rotate(-Math.PI / 2)
+    label(`${(d / 100).toFixed(2)} m`, 0, 0); ctx.restore()
+  }
   for (const handle of resizeHandles(room, selected)) {
     ctx.beginPath(); ctx.roundRect(X(handle.x) - 5, Y(handle.y) - 5, 10, 10, 3)
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#9497a1'; ctx.lineWidth = 1.3; ctx.stroke()
+  }
+  const active = editableRects(room).find(item => item.id === selected)
+  if (active) {
+    const opening = room.openings.find(item => item.id === selected)
+    const owned = room.owned_items.find(item => item.id === selected)
+    const name = active.label ?? (opening ? opening.kind[0].toUpperCase() + opening.kind.slice(1) : 'Element')
+    const text = `${name} · ${opening ? opening.width_cm : `${owned?.w_cm ?? active.w_cm} × ${owned?.d_cm ?? active.d_cm}`} cm`
+    label(text, X(active.x_cm + active.w_cm / 2), Y(active.y_cm) - 14, '#765037', '#fdfcf9')
   }
 }

@@ -61,6 +61,35 @@ test('window sill and item height respect the ceiling boundary', () => {
   expect(roomIssue(room)).toContain('height')
 })
 
+test.each([0, 1, 2, 3].flatMap(wall => (['start', 'end'] as const).map(hinge => ({ wall, hinge }))))(
+  'door arc on wall $wall with $hinge hinge allows its outer corner but rejects the swept area',
+  ({ wall, hinge }) => {
+    const room = resizeRoom(createRoom(false), 400, 400)
+    room.openings = [{ id: 'door', kind: 'door', wall, offset_cm: 100, width_cm: 100, hinge, swing: 'inward' }]
+
+    // Independent fixtures: rotate a 10 cm square from the hinge's local quadrant.
+    function placeChair(x: number, y: number) {
+      const corners = [[x, y], [x + 10, y], [x, y + 10], [x + 10, y + 10]].map(([u, v]) => {
+        const along = hinge === 'end' ? 100 - u : u
+        return [[100 + along, v], [400 - v, 100 + along], [300 - along, 400 - v], [v, 300 - along]][wall]
+      })
+      room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 10, d_cm: 10, height_cm: 80, mode: 'fixed',
+        placement: { x_cm: Math.min(...corners.map(([x]) => x)), y_cm: Math.min(...corners.map(([, y]) => y)), rotation: 0 } }]
+    }
+
+    placeChair(80, 80)
+    expect(roomIssue(room)).toBe('')
+    placeChair(60, 80) // Exactly tangent: 60² + 80² = 100².
+    expect(roomIssue(room)).toBe('')
+    placeChair(59, 80)
+    expect(roomIssue(room)).toBe('Chair overlaps Door swing.')
+    placeChair(0, 0)
+    expect(roomIssue(room)).toBe('Chair overlaps Door swing.')
+    room.openings[0] = { ...room.openings[0], kind: 'door', hinge, swing: 'outward' }
+    expect(roomIssue(room)).toBe('')
+  },
+)
+
 test('radiators stay wall-mounted and reserved rectangles stay inside the room', () => {
   const room = createRoom(false)
   const radiator = { id: 'heater', kind: 'radiator' as const, x_cm: 0, y_cm: 1, w_cm: 20, d_cm: 20, height_cm: 60 }
@@ -74,13 +103,16 @@ test('radiators stay wall-mounted and reserved rectangles stay inside the room',
   expect(roomIssue(room)).toContain('inside the room')
 })
 
-test('owned furniture may touch a blocked area but cannot overlap it', () => {
+test('owned furniture can occupy reserved space; it still cannot overlap another piece', () => {
   const room = createRoom(false)
   room.keep_free_zones = [{ id: 'reserved', x_cm: 0, y_cm: 0, w_cm: 80, d_cm: 50 }]
   room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 40, d_cm: 40, height_cm: 80, mode: 'fixed', placement: { x_cm: 80, y_cm: 0, rotation: 0 } }]
   expect(roomIssue(room)).toBe('')
   room.owned_items[0].placement!.x_cm = 79
-  expect(roomIssue(room)).toContain('overlaps a blocked area')
+  expect(roomIssue(room)).toBe('')
+  room.owned_items[0].placement!.x_cm = 0
+  expect(roomIssue(room)).toBe('')
+  expect(blockedAreas(room)).toContainEqual(room.keep_free_zones[0])
   room.owned_items[0].placement!.x_cm = 80
   room.owned_items.push({ ...room.owned_items[0], id: 'chair_2', placement: { x_cm: 120, y_cm: 0, rotation: 0 } })
   expect(roomIssue(room)).toBe('')
@@ -88,15 +120,15 @@ test('owned furniture may touch a blocked area but cannot overlap it', () => {
   expect(roomIssue(room)).toContain('another piece')
 })
 
-test('a desk may sit below the sill; taller furniture and radiator overlaps still fail', () => {
+test('window clearance rejects even low furniture; touching its edge is allowed', () => {
   const room = createRoom(false)
   room.openings = [{ id: 'window', kind: 'window', wall: 0, offset_cm: 0, width_cm: 150, sill_height_cm: 88 }]
-  room.keep_free_zones = [{ id: 'window_clearance', label: 'Window access', x_cm: 0, y_cm: 0, w_cm: 150, d_cm: 30 }]
-  room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 100, d_cm: 55, height_cm: 88, mode: 'fixed', placement: { x_cm: 0, y_cm: 0, rotation: 0 } }]
+  room.keep_free_zones = [{ id: 'window_clearance', label: 'Window access', x_cm: 0, y_cm: 0, w_cm: 150, d_cm: 10 }]
+  room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 100, d_cm: 55, height_cm: 75, mode: 'fixed', placement: { x_cm: 0, y_cm: 10, rotation: 0 } }]
   expect(roomIssue(room)).toBe('')
-  room.owned_items[0].height_cm = 89
+  room.owned_items[0].placement!.y_cm = 9
   expect(roomIssue(room)).toContain('Window access')
-  room.owned_items[0].height_cm = 75
+  room.owned_items[0].placement!.y_cm = 10
   room.obstacles = [{ id: 'radiator', label: 'Radiator', kind: 'radiator', x_cm: 0, y_cm: 0, w_cm: 80, d_cm: 17, height_cm: 60 }]
   expect(roomIssue(room)).toContain('Radiator')
 })

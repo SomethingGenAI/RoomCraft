@@ -12,7 +12,7 @@ export function createRoom(example: boolean): RoomDraft {
       { id: 'sample_window', kind: 'window', wall: 0, offset_cm: 15, width_cm: 310, sill_height_cm: 88 },
     ] : [],
     obstacles: example ? [{ id: 'sample_radiator', kind: 'radiator', label: 'Radiator', x_cm: 186, y_cm: 0, w_cm: 133, d_cm: 17, height_cm: 60 }] : [],
-    keep_free_zones: example ? [{ id: 'sample_window_clearance', label: 'Window access (demo assumption)', x_cm: 15, y_cm: 0, w_cm: 310, d_cm: 30 }] : [],
+    keep_free_zones: example ? [{ id: 'sample_window_clearance', label: 'Window access (demo assumption)', x_cm: 15, y_cm: 0, w_cm: 310, d_cm: 10 }] : [],
     sloped_zones: [],
     owned_items: example ? [
       { id: 'sample_bed', label: 'Existing bed', w_cm: 144, d_cm: 209, height_cm: 88, mode: 'fixed', placement: { x_cm: 196, y_cm: 291, rotation: 0 } },

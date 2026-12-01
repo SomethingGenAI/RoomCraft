@@ -13,6 +13,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Keep the steps aligned when shorter pages no longer need a scrollbar. */
+html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 #root { min-height: 100svh; display: flex; flex-direction: column; }
 a { color: inherit; text-decoration: none; }
@@ -32,7 +34,8 @@ svg { display: block; width: 19px; height: 19px; }
 main { width: 100%; flex: 1; padding-top: 26px; padding-bottom: 36px; }
 .primary, .secondary { border: 1px solid transparent; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; padding: 8px 12px; font-size: .88rem; font-weight: 710; }
 .primary { background: var(--accent); color: #fff; }
-.primary:hover { background: var(--accent-dark); }
+.primary:hover:not(:disabled) { background: var(--accent-dark); }
+.primary:disabled { opacity: .45; cursor: not-allowed; }
 .secondary { color: var(--accent-dark); background: transparent; }
 .secondary:hover { background: var(--accent-soft); }
 .text-button { border: 0; background: none; color: var(--accent-dark); padding: 0; text-align: left; display: inline-flex; align-items: center; gap: 6px; font-weight: 660; font-size: .82rem; justify-self: start; }

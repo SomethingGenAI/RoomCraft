@@ -4,6 +4,7 @@ import PlanPage from './pages/plan/PlanPage'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
 import { ConfirmDialog } from './components/ConfirmDialog'
+import { roomIssue } from './pages/plan/model/validation'
 
 const steps = [
   { label: 'Plan', title: 'Create your room', description: 'Set your room dimensions and add doors, windows and fixed obstacles.', next: 'Continue to photos' },
@@ -20,8 +21,11 @@ export default function App() {
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
+  const [reset, setReset] = useState(false)
+  const [editorSession, setEditorSession] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
   const current = steps[step]
+  const roomError = room ? roomIssue(room) : 'Create a room first.'
 
   useEffect(() => {
     heading.current?.focus()
@@ -29,6 +33,7 @@ export default function App() {
 
   /** Keep visited steps available and let the heading announce each page. */
   function goToStep(index: number) {
+    if (index > 0 && roomError) return
     setStep(index)
     setFurthestStep(previous => Math.max(previous, index))
   }
@@ -49,6 +54,13 @@ export default function App() {
     goToStep(0)
   }
 
+  function resetRoom() {
+    setRoom(createRoom(true))
+    setUseExample(true)
+    setEditorSession(previous => previous + 1)
+    setReset(false)
+  }
+
   return (
     <>
       <header className="top">
@@ -59,8 +71,8 @@ export default function App() {
           }}>
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
-                <path d="M10 4v16M10 13h10" />
+                <rect x="3" y="3" width="18" height="18" rx="1" />
+                <path d="M10 3v18m0-10h11m-5 0v5" />
               </svg>
             </span>
             RoomCraft
@@ -74,7 +86,7 @@ export default function App() {
           <>
             <nav className="steps" aria-label="Planning steps">
               {steps.map(({ label }, index) => (
-                <button key={label} type="button" disabled={index > furthestStep}
+                <button key={label} type="button" disabled={index > furthestStep || (index > 0 && !!roomError)}
                   aria-current={index === step ? 'step' : undefined} onClick={() => goToStep(index)}>
                   <span>{index + 1}</span> {label}
                 </button>
@@ -86,14 +98,16 @@ export default function App() {
                 <p>{current.description}</p>
               </div>
               <div className="stage-actions">
-                <button type="button" className="secondary" onClick={() => goToStep(step - 1)}>Back</button>
+                <button type="button" className="secondary" onClick={() => step === 0 ? setReset(true) : goToStep(step - 1)}>{step === 0 ? 'Reset' : 'Back'}</button>
                 {current.next && (
-                  <button type="button" className="primary" onClick={() => goToStep(step + 1)}>{current.next}</button>
+                  <button type="button" className="primary" disabled={!!roomError}
+                    title={roomError ? 'Fix room errors before continuing.' : undefined}
+                    onClick={() => goToStep(step + 1)}>{current.next}</button>
                 )}
               </div>
             </header>
             {step === 0 && room ? (
-              <PlanPage room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
+              <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
@@ -103,6 +117,7 @@ export default function App() {
         )}
       </main>
       {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
+      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <p><strong>RoomCraft</strong><span>Group 15 · Course project</span></p>

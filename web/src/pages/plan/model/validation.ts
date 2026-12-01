@@ -1,4 +1,4 @@
-import { blockedAreas, intersects, ownedRects, roomSize, wallNames } from './room'
+import { blockedAreas, intersects, overlapsBlockedArea, ownedRects, roomSize, wallNames } from './room'
 import type { RoomDraft } from './room'
 
 /** Reject malformed measurements and visible draft conflicts before changing state. */
@@ -26,10 +26,9 @@ export function roomIssue(room: RoomDraft): string {
   const furniture = ownedRects(room)
   for (const item of furniture) {
     for (const zone of blockedAreas(room)) {
-      const window = room.openings.find(opening => opening.kind === 'window' && `${opening.id}_clearance` === zone.id)
-      const height = room.owned_items.find(owned => owned.id === item.id)!.height_cm
-      if (window?.kind === 'window' && height <= window.sill_height_cm) continue
-      if (intersects(item, zone)) return `${item.label} overlaps ${zone.label ?? 'a blocked area'}.`
+      // User-reserved space blocks future additions, not furniture already owned.
+      if (room.keep_free_zones.some(reserved => reserved.id === zone.id && !reserved.id.endsWith('_clearance'))) continue
+      if (overlapsBlockedArea(room, item, zone)) return `${item.label} overlaps ${zone.label ?? 'a blocked area'}.`
     }
     if (furniture.some(other => other.id !== item.id && intersects(item, other))) return `${item.label} overlaps another piece of furniture.`
   }

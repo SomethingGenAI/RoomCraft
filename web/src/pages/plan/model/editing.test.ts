@@ -2,8 +2,24 @@ import { expect, test } from 'vitest'
 import { addRoomElement } from './elements'
 import { createRoom } from './sample'
 import { itemDistances } from './measurements'
-import { moveItem, ownedRects, resizeHandles, resizeWall, roomSize, rotateItem, wallRect } from './room'
+import { elementAt, moveItem, ownedRects, resizeHandles, resizeWall, roomSize, rotateItem, wallRect } from './room'
 import { roomIssue } from './validation'
+import { pieceDetails, readPiece } from './pieces'
+
+test.each(['door', 'window', 'radiator'] as const)('editing %s dimensions preserves its wall without a Wall field', kind => {
+  const { room, id } = addRoomElement(createRoom(false), kind, { x: 390, y: 120 })
+  const selection = { kind, id }
+  const data = new FormData()
+  for (const [name, value] of Object.entries({ label: kind, width: 90, depth: 30, height: 60, sill: 90, hinge: 'start', swing: 'inward' })) {
+    data.set(name, String(value))
+  }
+  const next = readPiece(room, selection, data)
+  expect(typeof next).not.toBe('string')
+  if (typeof next === 'string') return
+  expect(pieceDetails(next, selection).wall).toBe(1)
+  expect(pieceDetails(next, selection).width).toBe(90)
+  expect(roomIssue(next)).toBe('')
+})
 
 test('quarter-turns work in both directions and four turns restore the exact position', () => {
   const room = createRoom(false)
@@ -29,6 +45,24 @@ test('measurement lines find the actual 2 cm gap to the nightstand', () => {
   expect(itemDistances(room)).toEqual([])
 })
 
+test('window clicks include the outer wall edge while radiator clicks keep their own target', () => {
+  const room = createRoom(true)
+  expect(elementAt(room, 170, -4, 8)?.id).toBe('sample_window')
+  expect(elementAt(room, 252, 8, 8)?.id).toBe('sample_radiator')
+  const handle = resizeHandles(room).find(item => item.wall === 0)!
+  expect(handle.x < 15 || handle.x > 325).toBe(true)
+})
+
+test('a nearer reserved area takes precedence over the wall in distance measurements', () => {
+  const room = createRoom(false)
+  room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 45, d_cm: 45, height_cm: 85, mode: 'fixed', placement: { x_cm: 100, y_cm: 100, rotation: 0 } }]
+  room.keep_free_zones = [{ id: 'reserved', label: 'Exercise space', x_cm: 20, y_cm: 100, w_cm: 60, d_cm: 60 }]
+  const left = itemDistances(room, 'chair').find(distance => distance.side === 'Left')!
+  expect(left.cm).toBe(20)
+  expect(left.from.x).toBe(80)
+  expect(left.to.x).toBe(100)
+})
+
 test('door-only overlap errors do not claim a window exists', () => {
   let room = createRoom(false)
   room = addRoomElement(room, 'door', { x: 100, y: 0 }).room
@@ -49,7 +83,7 @@ test('window dragging changes walls and moves its own access strip with it', () 
   const { room, id } = addRoomElement(createRoom(false), 'window', { x: 150, y: 0 })
   const next = moveItem(room, id, 382, 100)
   expect(next.openings[0].wall).toBe(1)
-  expect(next.keep_free_zones[0]).toMatchObject({ id: `${id}_clearance`, x_cm: 360, w_cm: 30, d_cm: 80 })
+  expect(next.keep_free_zones[0]).toMatchObject({ id: `${id}_clearance`, x_cm: 380, w_cm: 10, d_cm: 80 })
   expect(roomIssue(next)).toBe('')
   expect(room.openings[0].wall).toBe(0)
 })
