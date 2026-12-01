@@ -70,6 +70,22 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Development and freeze tooling slice (1 December 2026)
+
+This slice restores original allocated development rooms, attribution/source split, authored
+challenge variants and wish/edit labels from `4f4fa68`; it does not curate or inspect a new
+held-out set. NumPy is now an explicit development dependency. Dataset/freeze/benchmark,
+adversarial, source comparison and language scorers use their existing implementations.
+
+Disjoint development/held-out allocation, immutable manifests and final authorization gates
+remain required. The proposal's measured rooms and held-out wishes/edits are not prepared or
+frozen by this change. Historical failures and policy-dependent development results remain
+unaltered; software tests do not establish final K1–K6 or physical/user outcomes.
+
+Boundary owners: Nam/Luis (A), Ishani (B); human curation, source/physical review, ratings and
+final-run authorization remain pending. Baseline/final reporting and optional Feng Shui
+are separate review slices.
+
 ### Reviewed catalogue and retrieval slice (1 December 2026)
 
 Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors

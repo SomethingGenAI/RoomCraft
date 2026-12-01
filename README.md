@@ -12,7 +12,8 @@ The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
 [schema](schema/README.md) and [planning engine](solver/README.md) implement placement,
 independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
 is present; the HTTP application still exposes health checks. Production planning integration
-and evaluation tooling are separate follow-up work.
+and final evaluation are separate follow-up work. [Development data and benchmark/freeze
+tooling](evaluation/README.md) are included; the required measured held-out set remains unprepared.
 [Catalogue validation/storage](data/catalogue/README.md) includes a dated three-selection real
 input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable
 image vectors, style retrieval and checked cheaper alternatives. [Operator source refresh](data/catalogue/refresh.md) produces unapproved review candidates
