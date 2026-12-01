@@ -8,3 +8,5 @@ furniture without prices or verification.
 - `after-drag.png`: the desk after a drag in the photo and a 2D edit; both views show the same spot.
 - `align-photo.png`: *Align photo* after clearing the sample marks and marking eight points by hand;
   the plan's wireframe and each mark's error are drawn on the photo.
+- `invalid-drag.png`: the desk dragged onto the bed; it is outlined in red and the warning says
+  releasing keeps it where it was.

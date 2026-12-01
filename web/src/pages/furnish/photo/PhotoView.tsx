@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { moveItem, ownedRects, roomSize } from '../../plan/model/room'
 import type { RoomDraft } from '../../plan/model/room'
-import { isMockFurniture } from '../mocks'
+import { furnishIssue, isMockFurniture } from '../mocks'
+import { roomIssues } from '../../plan/model/validation'
 import { pixelToPlane, project } from './camera'
 import type { Camera } from './camera'
-import { RECOMMENDED_POINTS, solveAlignment } from './alignment'
+import { confirmedElements, RECOMMENDED_POINTS, solveAlignment } from './alignment'
 import type { Alignment } from './alignment'
 import { setAlignment, useAlignment } from './alignmentStore'
 import { boxes, inside, paintPhoto, projectPolygon, rayHit } from './render'
@@ -95,6 +96,15 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   const result = useMemo(() => alignment ? solveAlignment(room, alignment, lastCamera.current) : null, [alignment, fixed])
   lastCamera.current = result?.camera ?? lastCamera.current
   const camera = result?.camera
+  const occluders = useMemo(() => confirmedElements(result), [result])
+  // Same rules as the 2D plan; while a piece is being moved, also the Furnish-only rules
+  // (reserved areas, Keep in place). The edit is still only refused when it is released.
+  const issue = room !== saved && selected && isMockFurniture(selected) ? furnishIssue(saved, room, locked) : ''
+  const invalid = useMemo(() => {
+    const ids = new Set(roomIssues(room).flatMap(entry => entry.ids).filter(isMockFurniture))
+    if (issue && selected) ids.add(selected)
+    return ids
+  }, [room, issue, selected])
   const refs = useMemo(() => references(room), [fixed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Canvas pixels per photo pixel and the photo's offset, fitted into the canvas. */
@@ -117,7 +127,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     ctx.clearRect(0, 0, w, h)
     const { scale, left, top } = fit(element, size)
     if (camera && !aligning) {
-      painted.current = paintPhoto({ ctx, image: size.source, camera, scale, left, top, boxes: boxes(room), selected })
+      painted.current = paintPhoto({ ctx, image: size.source, camera, scale, left, top, boxes: boxes(room), selected, occluders, invalid })
     } else {
       ctx.drawImage(size.source, left, top, size.width * scale, size.height * scale)
       painted.current = []
@@ -338,6 +348,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     </div>
     <div className="photo-footer">
       <p id="photo-status" role="status">{status}</p>
+      {issue && !aligning && <p className="photo-notice" role="alert">{issue} Releasing here keeps the piece where it was.</p>}
       {notice && <p className="photo-notice">{notice}</p>}
       {!aligning && result?.hints.length ? <ul className="photo-hints" aria-label="Plan and photo disagree">
         {result.hints.slice(0, 3).map(hint => <li key={hint.element}>{hint.text}</li>)}

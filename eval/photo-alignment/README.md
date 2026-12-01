@@ -93,7 +93,8 @@ measures every camera; floor errors compare where a round-2 floor click lands wi
 `e2e.cjs` drives the production build in headless Chromium and writes `results/e2e.json`
 (screenshots: `docs/screenshots/photo-alignment/`). Last run, all checks passed: sample photo aligned
 (1.8 px); a photo drag moved the desk in 2D; a 2D edit moved it in the photo; dropping it on the bed
-was refused with the same message as in 2D; a kept-in-place piece did not move; eight hand marks gave
+was outlined in red with a live warning and refused on release with the same message as in 2D; the
+plan's unmarked desk chair no longer covers new furniture; a kept-in-place piece did not move; eight hand marks gave
 a good alignment (1.6 px); dragging side by side at 4× CPU slowdown ran at p95 16.7 ms with no task
 over 50 ms; no request left the app's own origin and nothing was uploaded.
 
@@ -105,8 +106,9 @@ always measure the production build.
 
 - **G4 automatic calibration** (no marks at all) is not implemented. Photos are aligned with marks:
   shipped marks for the sample photos, or the user's own via *Align photo*.
-- **G7 depth model.** New furniture is hidden behind existing furniture using the plan's geometry. A
-  chair or plant that is not in the plan still draws over new furniture; that needs a depth model.
+- **G7 depth model.** New furniture is hidden only behind existing furniture the photo confirms
+  (marked in it, no disagreement), using the plan's geometry. Anything else, including a chair that is
+  in the plan but stands elsewhere in the photo, is drawn over; that needs a depth model.
 - **G3c real-world accuracy** needs a room measured with a tape and photographed by the team. It
   should become the held-out test set.
 - Real users have not tried alignment yet.

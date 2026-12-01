@@ -115,3 +115,15 @@ export function disagreementHints(camera: Camera, used: AlignmentResult['used'],
     return [{ element: reference.element, px, text: `The ${reference.elementLabel} does not line up with this photo (${px} px off). Check its size and position in your plan, or move its mark.` }]
   })
 }
+
+/**
+ * Existing furniture whose place this photo confirms: it has marks here and no disagreement
+ * hint. Only these may hide new furniture behind them. A piece the photo does not confirm (a
+ * chair that moved, an estimate in the plan) would otherwise paste photo pixels of whatever
+ * really stands there over the new furniture.
+ */
+export function confirmedElements(result: AlignmentResult | null): Set<string> {
+  if (!result) return new Set()
+  const disputed = new Set(result.hints.map(hint => hint.element))
+  return new Set(result.used.map(entry => entry.reference.element).filter(element => !disputed.has(element)))
+}

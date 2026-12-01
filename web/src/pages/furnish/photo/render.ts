@@ -108,6 +108,10 @@ type Paint = {
   scale: number; left: number; top: number
   boxes: Box[]
   selected?: string
+  /** Existing furniture this photo confirms; only these hide new pieces behind them. */
+  occluders: Set<string>
+  /** New pieces whose current spot breaks a draft rule; outlined in red. */
+  invalid: Set<string>
 }
 
 const outline = (ctx: CanvasRenderingContext2D, poly: Point[], toCanvas: (p: Point) => [number, number]) => {
@@ -138,7 +142,7 @@ function paintParts(ctx: CanvasRenderingContext2D, camera: Camera, m: ReturnType
  * already in the photo: where it stands in front of a new piece, the photo's own pixels are
  * drawn again on top, so the new piece appears behind it. Far boxes are painted first.
  */
-export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, selected }: Paint): Painted[] {
+export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, selected, occluders, invalid }: Paint): Painted[] {
   const toCanvas = (p: Point): [number, number] => [left + p.u * scale, top + p.v * scale]
   const width = camera.width * scale, height = camera.height * scale
   ctx.drawImage(image, left, top, width, height)
@@ -150,6 +154,8 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
   ctx.save()
   ctx.beginPath(); ctx.rect(left, top, width, height); ctx.clip()
   for (const { box } of ordered) {
+    // Unconfirmed existing furniture is neither drawn nor clickable: the photo shows what is really there.
+    if (!box.added && !occluders.has(box.id)) continue
     const silhouette = hull(visibleFaces(camera, solid(box), m).flatMap(entry => entry.poly))
     if (silhouette.length < 3) continue
     if (!box.added) {
@@ -178,13 +184,20 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
         ctx.fill()
       }
       paintParts(ctx, camera, m, modelParts(box.label, box.x0, box.y0, box.w, box.d, box.h, box.rotation), toCanvas)
-      if (box.id === selected) {
+      if (box.id === selected && !invalid.has(box.id)) {
         outline(ctx, silhouette, toCanvas)
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.stroke()
         ctx.strokeStyle = '#8a5a35'; ctx.lineWidth = 2; ctx.stroke()
       }
     }
     painted.push({ id: box.id, added: box.added, hull: silhouette })
+  }
+  // Invalid spots are drawn last so furniture in front can never hide the warning.
+  for (const entry of painted.filter(entry => entry.added && invalid.has(entry.id))) {
+    outline(ctx, entry.hull, toCanvas)
+    ctx.fillStyle = 'rgba(200, 40, 30, .14)'; ctx.fill()
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.stroke()
+    ctx.strokeStyle = '#c8281e'; ctx.lineWidth = 2.5; ctx.stroke()
   }
   ctx.restore()
   return painted

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createRoom } from '../../plan/model/sample'
 import { moveItem } from '../../plan/model/room'
-import { solveAlignment } from './alignment'
+import { confirmedElements, solveAlignment } from './alignment'
 import { references } from './references'
 import { sampleAlignment, SAMPLE_IMAGE } from './sampleAlignment'
 
@@ -43,5 +43,20 @@ describe('sample photo alignment', () => {
     const withoutBed = { ...room, owned_items: room.owned_items.filter(item => item.id !== 'sample_bed') }
     const result = solveAlignment(withoutBed, sample('bed'))!
     expect(result.used.every(entry => !entry.reference.id.includes('sample_bed'))).toBe(true)
+  })
+
+  it.each(['window', 'entry', 'bed', 'desk'])('never lets the unmarked plan chair hide new furniture in the %s photo', photo => {
+    const confirmed = confirmedElements(solveAlignment(createRoom(true), sample(photo)))
+    expect(confirmed.size).toBeGreaterThan(0)
+    expect(confirmed).not.toContain('sample_chair')
+  })
+
+  it('stops treating furniture as confirmed once the photo disputes its place', () => {
+    const room = createRoom(true)
+    expect(confirmedElements(solveAlignment(room, sample('entry')))).toContain('sample_dresser')
+    const moved = moveItem(room, 'sample_dresser', 0, 229)
+    const confirmed = confirmedElements(solveAlignment(moved, sample('entry')))
+    expect(confirmed).not.toContain('sample_dresser')
+    expect(confirmed).toContain('sample_wardrobe')
   })
 })

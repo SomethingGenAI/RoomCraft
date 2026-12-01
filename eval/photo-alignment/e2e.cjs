@@ -83,10 +83,20 @@ function referenceId(name) {
     { plan: now, photoFrom: inPhoto, photoTo: moved })
   await page.screenshot({ path: path.join(SHOTS, 'after-drag.png') })
 
-  // G2: the photo applies the same draft rules as 2D. Dropping the desk onto the bed is refused.
+  // G8: only furniture this photo confirms may hide new pieces. The plan's desk chair is an estimate
+  // without marks, so it must not be painted (it used to paste rug pixels over new furniture).
+  const painted = (await pieces()).map(p => p.id)
+  check('G8 unconfirmed plan chair does not cover new furniture', !painted.includes('sample_chair') && painted.includes('sample_bed'), painted)
+
+  // G2: the photo applies the same draft rules as 2D. Dropping the desk onto the bed is refused,
+  // and while it hovers there the piece is outlined in red with a live warning.
   const placed = await position(), bed = (await pieces()).find(p => p.id === 'sample_bed'), from = await desk()
   await page.mouse.move(from.x, from.y); await page.mouse.down()
   for (let i = 1; i <= 20; i++) await page.mouse.move(from.x + (bed.x - from.x) * i / 20, from.y + (bed.y - from.y) * i / 20)
+  await page.waitForTimeout(150)
+  const live = await page.locator('.photo-footer [role=alert]').textContent().catch(() => '')
+  await page.screenshot({ path: path.join(SHOTS, 'invalid-drag.png') })
+  check('G2 invalid spot warned while dragging', /Releasing here keeps the piece where it was/.test(live), { live })
   await page.mouse.up(); await page.waitForTimeout(200)
   const alert = await page.locator('.furnish-error').textContent().catch(() => '')
   check('G2 overlap rejected in the photo like in 2D', /not applied/.test(alert) && JSON.stringify(await position()) === JSON.stringify(placed), { alert })

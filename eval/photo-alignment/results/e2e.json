@@ -26,17 +26,32 @@
      200
     ],
     "photoFrom": {
-     "id": "mock_desk_c9322bc6c4884dd7b5939201848839f1",
+     "id": "mock_desk_20d51a32bc384520a19e695146678664",
      "added": true,
      "x": 839.5,
      "y": 535.171875
     },
     "photoTo": {
-     "id": "mock_desk_c9322bc6c4884dd7b5939201848839f1",
+     "id": "mock_desk_20d51a32bc384520a19e695146678664",
      "added": true,
      "x": 842.5,
      "y": 505.171875
     }
+   }
+  },
+  "G8 unconfirmed plan chair does not cover new furniture": {
+   "ok": true,
+   "detail": [
+    "sample_desk",
+    "sample_dresser",
+    "mock_desk_20d51a32bc384520a19e695146678664",
+    "sample_bed"
+   ]
+  },
+  "G2 invalid spot warned while dragging": {
+   "ok": true,
+   "detail": {
+    "live": "Existing bed overlaps another piece of furniture. Releasing here keeps the piece where it was."
    }
   },
   "G2 overlap rejected in the photo like in 2D": {
@@ -62,15 +77,15 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 568
+    "ms": 632
    }
   },
   "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown)": {
    "ok": true,
    "detail": {
-    "frames": 153,
+    "frames": 190,
     "p50": 16.7,
-    "p95": 16.7,
+    "p95": 16.8,
     "max": 66.7,
     "longTasks": []
    }
@@ -90,9 +105,9 @@
  },
  "measurements": {
   "dragFrames4x": {
-   "frames": 153,
+   "frames": 190,
    "p50": 16.7,
-   "p95": 16.7,
+   "p95": 16.8,
    "max": 66.7,
    "longTasks": []
   },
