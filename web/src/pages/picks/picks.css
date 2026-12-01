@@ -22,7 +22,8 @@
 .pick-actions .secondary { border-color: var(--line); }
 .pick-actions button:disabled { opacity: .5; }
 .pick-feedback { position: absolute; inset: 0; display: grid; place-items: center; background: #ffffffc9; }
-.pick-feedback span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; font-size: 48px; line-height: 1; animation: pick-confirm 180ms ease-out; }
+.pick-feedback span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; animation: pick-confirm 180ms ease-out; }
+.pick-feedback svg { width: 48px; height: 48px; }
 .pick-feedback.like span { background: #e3efe2; color: #2f633a; }
 .pick-feedback.pass span { background: #f7e5e2; color: #a4352e; }
 .picks-note { color: var(--muted); font-size: 12px; }
