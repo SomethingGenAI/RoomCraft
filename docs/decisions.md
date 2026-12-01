@@ -82,6 +82,12 @@ This is local UI intake, not an AI conversation or a verified planning result. S
 schema/API mapping, model replies and mandatory solver verification remain integration work;
 no schema or backend contract changes are introduced here.
 
+Ideas visual revision (2026-12-01, Dennis feedback): the supplied `roomcraft-ideas.html`
+supersedes the stacked panel layout above. Use one divided workspace with wishes on the
+left and vertically grouped preferences on the right, stacking on mobile. Wish rows can
+be removed; counts and selection ticks reflect the same session state. Keep the existing
+application header, navigation, footer and budget validation.
+
 ### Branch naming (whole repo)
 
 **Status:** decided by Luis, 25 Nov 2026.
