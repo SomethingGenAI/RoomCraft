@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <circle cx="25" cy="25" r="15" fill="#c5ac8b" stroke="#978167"/>
+  <circle cx="25" cy="25" r="12" fill="#776653"/>
+  <defs><path id="leaf" d="M25 25C10 22 3 12 7 6c9-1 20 7 18 19Z" fill="#99a58c" stroke="#6e8062" stroke-width=".8"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(72 25 25)"/><use href="#leaf" transform="rotate(144 25 25)"/><use href="#leaf" transform="rotate(216 25 25)"/><use href="#leaf" transform="rotate(288 25 25)"/>
+  <circle cx="25" cy="25" r="4" fill="#b1bca0" stroke="#7f8e71"/>
+</svg>

@@ -1,0 +1,27 @@
+// SVG icons copied from the supplied hybrid reference.
+const icons = {
+  door: <><path d="M5 21V3h14v18M5 3l10 3v15H5m7-8h.1"/></>,
+  window: <><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></>,
+  radiator: <><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14m5-14v14m5-14v14M5 19v2m14-2v2"/></>,
+  reserved: <><path strokeDasharray="3 3" d="M4 4h16v16H4z"/></>,
+  trash: <><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 10v7m4-7v7"/></>,
+  back: <><path d="m14 6-6 6 6 6"/></>,
+  right: <><path d="m9 6 6 6-6 6"/></>,
+  measure: <><path d="m3 16 13-13 5 5L8 21zM7 12l3 3m1-7 3 3m1-7 3 3"/></>,
+  rotateLeft: <><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></>,
+  rotateRight: <><path d="M21 11a9 9 0 1 0-3 7m3-14v7h-7"/></>,
+  select: <><path d="m5 3 14 10-7 1-3 7z"/></>,
+  hand: <><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6h-1c-3 0-5-2-7-5l-2-3a1.5 1.5 0 0 1 2-2z"/></>,
+  undo: <><path d="M8 5 3 10l5 5m-5-5h11a6 6 0 0 1 0 12" transform="translate(0 -2)"/></>,
+  redo: <><path d="m16 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12" transform="translate(0 -2)"/></>,
+  minus: <><path d="M5 12h14"/></>,
+  plus: <><path d="M5 12h14m-7-7v14"/></>,
+  fit: <><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></>,
+  grid: <><rect x="4" y="4" width="16" height="16"/><path d="M4 9h16M4 15h16M9 4v16m6-16v16"/></>,
+  furniture: <><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></>,
+  cube: <><path d="m12 3 9 5v8l-9 5-9-5V8zm0 0v10m9-5-9 5-9-5m9 5v8"/></>,
+  floorplan: <><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M10 3v18m0-10h11m-5 0v5"/></>,
+}
+export function PlanIcon({ name }: { name: keyof typeof icons }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[name]}</svg>
+}

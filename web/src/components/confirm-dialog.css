@@ -1,0 +1,13 @@
+.confirm-dialog {
+  margin: auto; inset: 0; width: min(390px,calc(100% - 32px)); padding: 28px;
+  border: 1px solid #e8e8ed; border-radius: 16px; background: white; color: #242429;
+  box-shadow: 0 24px 80px #10102022;
+  &::backdrop { background: #20203044; backdrop-filter: blur(4px); }
+  h2 { margin: 0 0 10px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+  p { color: #73737d; font-size: 13px; line-height: 1.65; }
+  div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 26px; }
+  button { border: 0; border-radius: 8px; padding: 9px 16px; font-size: 13px; }
+  .confirm-cancel { background: #f1f1f4; color: #555560; }
+  .confirm-action { background: #aa463b; color: white; }
+  .confirm-action:hover { background: #8c362d; }
+}
