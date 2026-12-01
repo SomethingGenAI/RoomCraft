@@ -1,26 +1,96 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Welcome from './Welcome.tsx'
 
-type Health = { status: string; database: string }
+const steps = [
+  { label: 'Plan', title: 'Create your room', description: 'Add your photos and set the room dimensions.', next: 'Continue to photos' },
+  { label: 'Photos', title: 'Add room photos', description: 'Choose photos that show a stretch of floor. You can check the preview as you go.', next: 'Continue to ideas' },
+  { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
+  { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
+  { label: 'Furnish', title: 'Furnish your room', description: 'Drag furniture into the plan or photo to see where it fits.', next: 'Review my room' },
+  { label: 'Review', title: 'Your room at a glance', description: 'See how everything comes together and save your project.', next: '' },
+]
 
-// Placeholder page: only proves web → api → database is wired. No design decisions here.
 export default function App() {
-  const [health, setHealth] = useState<Health | 'unreachable' | null>(null)
+  const [step, setStep] = useState(-1) // -1 is the welcome page.
+  const [furthestStep, setFurthestStep] = useState(0)
+  const [useExample, setUseExample] = useState(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const current = steps[step]
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((r) => r.json() as Promise<Health>)
-      .then(setHealth)
-      .catch(() => setHealth('unreachable'))
-  }, [])
+    heading.current?.focus()
+  }, [step])
+
+  /** Keep visited steps available and let the heading announce each page. */
+  function goToStep(index: number) {
+    setStep(index)
+    setFurthestStep(previous => Math.max(previous, index))
+  }
+
+  /** The room editor will use this choice; navigating back keeps it. */
+  function startRoom(example: boolean) {
+    setUseExample(example)
+    goToStep(0)
+  }
 
   return (
-    <main className="p-4">
-      <h1>RoomCraft</h1>
-      <p>
-        API:{' '}
-        {health === null ? 'checking…' : health === 'unreachable' ? 'unreachable' : health.status}
-      </p>
-      {health !== null && health !== 'unreachable' && <p>Database: {health.database}</p>}
-    </main>
+    <>
+      <header className="top">
+        <div className="top-inner">
+          <a className="brand" href="#welcome" onClick={event => {
+            event.preventDefault()
+            goToStep(-1)
+          }}>
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+                <path d="M10 4v16M10 13h10" />
+              </svg>
+            </span>
+            RoomCraft
+          </a>
+        </div>
+      </header>
+      <main>
+        {step === -1 ? (
+          <Welcome headingRef={heading} onStart={startRoom} />
+        ) : (
+          <>
+            <nav className="steps" aria-label="Planning steps">
+              {steps.map(({ label }, index) => (
+                <button key={label} type="button" disabled={index > furthestStep}
+                  aria-current={index === step ? 'step' : undefined} onClick={() => goToStep(index)}>
+                  <span>{index + 1}</span> {label}
+                </button>
+              ))}
+            </nav>
+            <header className="stage-header">
+              <div>
+                <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
+                <p>{current.description}</p>
+              </div>
+              <div className="stage-actions">
+                <button type="button" className="secondary" onClick={() => goToStep(step - 1)}>Back</button>
+                {current.next && (
+                  <button type="button" className="primary" onClick={() => goToStep(step + 1)}>{current.next}</button>
+                )}
+              </div>
+            </header>
+            <section className="step-placeholder" aria-label={`${current.label} preview`}>
+              <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
+              <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
+              <p>No furnishing plan has been verified.</p>
+            </section>
+          </>
+        )}
+      </main>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <p><strong>RoomCraft</strong><span>Group 15 · Course project</span></p>
+          <p>Foundations and Application of Generative AI<span>(CITHN2014)</span></p>
+          <address>Arcisstraße 21<br />80333 München-Maxvorstadt</address>
+        </div>
+      </footer>
+    </>
   )
 }
