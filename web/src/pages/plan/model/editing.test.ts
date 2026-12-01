@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { sketchRoom } from './fixtures'
 import { addRoomElement } from './elements'
 import { createRoom } from './sample'
 import { itemDistances } from './measurements'
@@ -38,7 +39,7 @@ test('quarter-turns work in both directions and four turns restore the exact pos
 })
 
 test('measurement lines find the actual 2 cm gap to the nightstand', () => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   const distances = itemDistances(room, 'sample_bed')
   expect(distances.map(distance => [distance.side, distance.cm])).toEqual([['Left', 2], ['Right', 0], ['Top', 138], ['Bottom', 0]])
   expect(distances[0].from).toEqual({ x: 194, y: 475 })
@@ -46,7 +47,7 @@ test('measurement lines find the actual 2 cm gap to the nightstand', () => {
 })
 
 test('window clicks include the outer wall edge while radiator clicks keep their own target', () => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   expect(elementAt(room, 170, -4, 8)?.id).toBe('sample_window')
   expect(elementAt(room, 252, 8, 8)?.id).toBe('sample_radiator')
   const handle = resizeHandles(room).find(item => item.wall === 0)!
@@ -90,7 +91,7 @@ test('window dragging changes walls and moves its own access strip with it', () 
 
 
 test.each([0, 1, 2, 3])('wall %s resizes independently while contents keep their physical positions', wall => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   const delta = wall === 0 || wall === 3 ? -20 : 20
   const next = resizeWall(room, wall, delta)
   const [w, d] = roomSize(room), [width, depth] = roomSize(next)
