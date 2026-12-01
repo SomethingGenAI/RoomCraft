@@ -1053,6 +1053,120 @@ export interface WallAnchoringEvidence {
   evidence: Evidence;
 }
 /**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueMedia".
+ */
+export interface CatalogueMedia {
+  catalogue_snapshot: string;
+  recorded_at: string;
+  /**
+   * @maxItems 500
+   */
+  products: ProductMedia[];
+  /**
+   * @maxItems 250
+   */
+  variant_groups?: VariantGroup[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductMedia".
+ */
+export interface ProductMedia {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  family_id: string;
+  family_name: string;
+  family_evidence: Evidence;
+  colour_label?: string | null;
+  alt_text: string;
+  configuration_note?: string | null;
+  photo?: PhotoReference | null;
+  missing_reason?: ("not_sourced" | "retrieval_failed" | "identity_unconfirmed") | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PhotoReference".
+ */
+export interface PhotoReference {
+  original_url: string;
+  source_hash: string;
+  evidence: Evidence;
+  byte_length?: number | null;
+  width_px?: number | null;
+  height_px?: number | null;
+  mime_type?: ("image/jpeg" | "image/png" | "image/webp" | "image/avif") | null;
+  rights: ImageRights;
+}
+/**
+ * An operator's sourced rights record, never supplied by the recommendation model.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ImageRights".
+ */
+export interface ImageRights {
+  status: "unconfirmed" | "permitted" | "restricted";
+  /**
+   * @maxItems 4
+   */
+  permitted_uses?:
+    | []
+    | ["external_display" | "download" | "redistribute" | "transform"]
+    | [
+        "external_display" | "download" | "redistribute" | "transform",
+        "external_display" | "download" | "redistribute" | "transform"
+      ]
+    | [
+        "external_display" | "download" | "redistribute" | "transform",
+        "external_display" | "download" | "redistribute" | "transform",
+        "external_display" | "download" | "redistribute" | "transform"
+      ]
+    | [
+        "external_display" | "download" | "redistribute" | "transform",
+        "external_display" | "download" | "redistribute" | "transform",
+        "external_display" | "download" | "redistribute" | "transform",
+        "external_display" | "download" | "redistribute" | "transform"
+      ];
+  evidence?: Evidence | null;
+  scope: string;
+  expires_at?: string | null;
+}
+/**
+ * Only source-reviewed interchangeable configurations belong in a colour control.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "VariantGroup".
+ */
+export interface VariantGroup {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  label: string;
+  /**
+   * @minItems 2
+   * @maxItems 32
+   */
+  product_ids: [string, string, ...string[]];
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  evidence: [Evidence, ...Evidence[]];
+  configuration: string;
+}
+/**
  * Current approved quote choices, deliberately not a resolved DeliveryContext.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

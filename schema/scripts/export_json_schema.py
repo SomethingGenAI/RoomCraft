@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 from roomcraft_schema import (  # noqa: E402
     AlternativeSearchResult,
     CatalogueFile,
+    CatalogueMedia,
     CatalogueValidation,
     CheckReport,
     EmbeddingVector,
@@ -64,6 +65,7 @@ def render() -> dict[str, str]:
         (SolveResult, "solve-result"),
         (RecoveryResult, "recovery-result"),
         (CatalogueFile, "catalogue"),
+        (CatalogueMedia, "catalogue-media"),
         (CatalogueValidation, "catalogue-validation"),
         (EmbeddingVector, "embedding-vector"),
         (RankingResult, "ranking-result"),

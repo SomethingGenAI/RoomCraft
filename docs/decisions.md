@@ -337,3 +337,17 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 ### Design V2 merge with main (2026-12-01)
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
+
+### Exact catalogue media and implementation scope (1 December 2026)
+
+Media lives in an additive shared sidecar, bound to the unchanged catalogue snapshot;
+image rights are distinct from source identity and planning eligibility. Exact variant
+photos are references, not permission claims. Only explicit sourced compatible groups
+may drive colour choices; aesthetic family labels do not prove interchangeability.
+
+Nam resumed implementation and requested usable backend RAG support. He later allowed
+only indispensable minimal frontend adaptations, isolated for review; data/backend is
+the default and B's design/workflow remain owned by B. No frontend change is required
+for this media slice. Proposed boundary reviewers: Nam/Luis (A), Ishani/Zishan (B), with
+Dennis for any later UI adaptation. Human review remains pending. See the
+[goal implementation plan](roo-101-102-plan.md).

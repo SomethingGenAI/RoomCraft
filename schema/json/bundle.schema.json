@@ -432,6 +432,40 @@
       "title": "CatalogueItem",
       "type": "object"
     },
+    "CatalogueMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/ProductMedia"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "variant_groups": {
+          "items": {
+            "$ref": "#/$defs/VariantGroup"
+          },
+          "maxItems": 250,
+          "type": "array"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "recorded_at",
+        "products"
+      ],
+      "title": "CatalogueMedia",
+      "type": "object"
+    },
     "CataloguePolicy": {
       "additionalProperties": false,
       "properties": {
@@ -2198,6 +2232,67 @@
       "title": "FulfilmentEvidence",
       "type": "object"
     },
+    "ImageRights": {
+      "additionalProperties": false,
+      "description": "An operator's sourced rights record, never supplied by the recommendation model.",
+      "properties": {
+        "status": {
+          "enum": [
+            "unconfirmed",
+            "permitted",
+            "restricted"
+          ],
+          "type": "string"
+        },
+        "permitted_uses": {
+          "items": {
+            "enum": [
+              "external_display",
+              "download",
+              "redistribute",
+              "transform"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "scope"
+      ],
+      "title": "ImageRights",
+      "type": "object"
+    },
     "InputIssue": {
       "additionalProperties": false,
       "description": "A mismatch with trusted state, distinct from a measured geometric violation.",
@@ -2552,6 +2647,91 @@
       "title": "PackageEvidence",
       "type": "object"
     },
+    "PhotoReference": {
+      "additionalProperties": false,
+      "properties": {
+        "original_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "byte_length": {
+          "anyOf": [
+            {
+              "maximum": 50000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width_px": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height_px": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/avif"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rights": {
+          "$ref": "#/$defs/ImageRights"
+        }
+      },
+      "required": [
+        "original_url",
+        "source_hash",
+        "evidence",
+        "rights"
+      ],
+      "title": "PhotoReference",
+      "type": "object"
+    },
     "Placement": {
       "additionalProperties": false,
       "description": "Top-left corner of the item's footprint *after* rotation, plus rotation.",
@@ -2857,6 +3037,114 @@
         "issues"
       ],
       "title": "ProductAssessment",
+      "type": "object"
+    },
+    "ProductMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "family_name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "colour_label": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alt_text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhotoReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_sourced",
+                "retrieval_failed",
+                "identity_unconfirmed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "product_url",
+        "family_id",
+        "family_name",
+        "family_evidence",
+        "alt_text"
+      ],
+      "title": "ProductMedia",
       "type": "object"
     },
     "ProductSnapshot": {
@@ -3580,6 +3868,54 @@
         "unit"
       ],
       "title": "SourceMass",
+      "type": "object"
+    },
+    "VariantGroup": {
+      "additionalProperties": false,
+      "description": "Only source-reviewed interchangeable configurations belong in a colour control.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 2,
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "configuration": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "product_ids",
+        "evidence",
+        "configuration"
+      ],
+      "title": "VariantGroup",
       "type": "object"
     },
     "Verification": {

@@ -13,6 +13,7 @@ from .commerce import (
 from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
 from .installation import WallAnchoring, WallAnchorPermission
+from .media import CatalogueMedia, ImageRights, PhotoReference, ProductMedia, VariantGroup
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -45,6 +46,7 @@ __all__ = [
     "CheaperAlternative",
     "CatalogueItem",
     "CatalogueFile",
+    "CatalogueMedia",
     "CatalogueValidation",
     "CheckPolicy",
     "CheckReport",
@@ -58,15 +60,18 @@ __all__ = [
     "EmbeddingVector",
     "ItemPlacement",
     "InputIssue",
+    "ImageRights",
     "KeepFreeZone",
     "Obstacle",
     "OwnedItem",
     "OwnedRef",
     "Placement",
+    "PhotoReference",
     "Plan",
     "Point",
     "Preference",
     "ProductSnapshot",
+    "ProductMedia",
     "RankedProduct",
     "RankingResult",
     "RecoveryFeedback",
@@ -78,6 +83,7 @@ __all__ = [
     "SolveResult",
     "Verification",
     "VerificationContext",
+    "VariantGroup",
     "Violation",
     "WindowOpening",
     "WallAnchoring",
