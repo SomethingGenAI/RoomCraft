@@ -21,6 +21,7 @@ test('retains liked Picks and variants across navigation and clears them on room
   card = within(screen.getByRole('article', { name: 'Lounge chair' }))
   expect(card.getByRole('radio', { name: 'Charcoal' })).toBeChecked()
   expect(card.getByRole('status')).toHaveTextContent('Added to your picks · Charcoal')
+  expect(card.getByText('✓')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
   fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))

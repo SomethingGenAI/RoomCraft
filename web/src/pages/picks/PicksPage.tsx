@@ -28,6 +28,7 @@ function PickCard({ pick, onChange }: { pick: Pick; onChange: (pick: Pick) => vo
   const locked = useRef(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const shown = feedback?.previous ?? pick
+  const displayedVote = feedback?.vote ?? pick.vote
   const { product } = shown
   const variant = product.variants.find(option => option.id === shown.variantId)
 
@@ -46,8 +47,8 @@ function PickCard({ pick, onChange }: { pick: Pick; onChange: (pick: Pick) => vo
     <div className="pick-art">
       <img src={product.image} alt={`${product.name} illustration; colours are selected below`} />
       <span className="pick-demo">Illustration</span>
-      {feedback && <div className={`pick-feedback ${feedback.vote}`} aria-hidden="true">
-        <span>{feedback.vote === 'like' ? '✓' : '×'}</span>
+      {displayedVote && <div className={`pick-feedback ${displayedVote}`} aria-hidden="true">
+        <span>{displayedVote === 'like' ? '✓' : '×'}</span>
       </div>}
     </div>
     <div className="pick-details">
