@@ -72,6 +72,9 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ### Ideas intake (2026-12-01, Dennis request)
 
+Status: implemented UI request, pending team confirmation. This records the requested
+preview behaviour, not an accepted team decision or approval of a backend contract.
+
 PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above style,
 budget and must-have controls, without the static original-room photo. Inputs live in
 the React flow state and clear when replacing/resetting the room; there is no persistence.
@@ -87,6 +90,13 @@ supersedes the stacked panel layout above. Use one divided workspace with wishes
 left and vertically grouped preferences on the right, stacking on mobile. Wish rows can
 be removed; counts and selection ticks reflect the same session state. Keep the existing
 application header, navigation, footer and budget validation.
+
+PR #13 review fixes: each wish has a stable local ID; the local intake accepts up to
+20 wishes of 2,000 characters, with deletion freeing a slot. New wishes scroll into view;
+mobile empty lists use only their content height. Budget interaction state persists across
+steps so invalid inputs keep their error message on return. The intake limit is a local
+preview safeguard pending team confirmation; backend prompt/input limits still need
+their own validation when the intake API is agreed.
 
 ### Branch naming (whole repo)
 

@@ -1,15 +1,18 @@
 /** Local intake only; map to the shared API contract when wish intake is agreed. */
 export interface WishesDraft {
-  messages: string[]
+  messages: { id: string; text: string }[]
   message: string
   style: string
   budget: string
+  budgetTouched: boolean
   mustHave: string[]
 }
 
 export function emptyWishes(): WishesDraft {
-  return { messages: [], message: '', style: '', budget: '', mustHave: [] }
+  return { messages: [], message: '', style: '', budget: '', budgetTouched: false, mustHave: [] }
 }
+
+export const MAX_WISHES = 20
 
 /** Parse user-entered euros exactly, without floating-point money arithmetic. */
 export function budgetCents(value: string): number | null {

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { budgetCents, type WishesDraft } from './wishes'
+import { useEffect, useRef } from 'react'
+import { budgetCents, MAX_WISHES, type WishesDraft } from './wishes'
 import './ideas.css'
 
 const styles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference']
@@ -21,14 +21,21 @@ export default function IdeasPage({ wishes, onChange }: {
   wishes: WishesDraft
   onChange: (wishes: WishesDraft) => void
 }) {
-  const [budgetTouched, setBudgetTouched] = useState(false)
+  const wishList = useRef<HTMLDivElement>(null)
   const budgetInvalid = budgetCents(wishes.budget) === null
+  const showBudgetError = wishes.budgetTouched && budgetInvalid
+  const wishLimit = wishes.messages.length >= MAX_WISHES
+
+  useEffect(() => {
+    const list = wishList.current
+    if (list) list.scrollTop = list.scrollHeight
+  }, [wishes.messages.length])
 
   function addWish(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const text = wishes.message.trim()
-    if (!text) return
-    onChange({ ...wishes, messages: [...wishes.messages, text], message: '' })
+    if (!text || wishLimit) return
+    onChange({ ...wishes, messages: [...wishes.messages, { id: crypto.randomUUID(), text }], message: '' })
   }
 
   function toggleCategory(category: string) {
@@ -49,13 +56,13 @@ export default function IdeasPage({ wishes, onChange }: {
           <h2 id="ideas-chat-title">What would you like to change?</h2>
           <p>Tell us about your routine, favourite materials or the feeling you want. What matters most to you?</p>
         </div>
-        <div className="ideas-messages" role="log" aria-label="Room wishes" aria-live="polite" aria-relevant="additions">
+        <div ref={wishList} className="ideas-messages" role="log" tabIndex={0} aria-label="Room wishes" aria-live="polite" aria-relevant="additions">
           {!wishes.messages.length && <p className="ideas-empty">No wishes yet. Add what matters to you below.</p>}
-          {wishes.messages.map((text, index) => (
-            <div className="ideas-message" key={index}>
+          {wishes.messages.map(({ id, text }, index) => (
+            <div className="ideas-message" key={id}>
               <IdeasIcon name="note" /><p>{text}</p>
               <button type="button" className="ideas-remove" aria-label={`Remove wish ${index + 1}`}
-                onClick={() => onChange({ ...wishes, messages: wishes.messages.filter((_, position) => position !== index) })}><IdeasIcon name="close" /></button>
+                onClick={() => onChange({ ...wishes, messages: wishes.messages.filter(wish => wish.id !== id) })}><IdeasIcon name="close" /></button>
             </div>
           ))}
         </div>
@@ -64,8 +71,8 @@ export default function IdeasPage({ wishes, onChange }: {
           <div className="ideas-compose-box">
             <textarea id="room-wish" rows={3} maxLength={2000} value={wishes.message}
               onChange={event => onChange({ ...wishes, message: event.target.value })} placeholder="A calm place to study, warm wood, and room for friends…" />
-            <div className="ideas-compose-actions"><span>Describe it in your own words.</span>
-              <button type="submit" className="primary" disabled={!wishes.message.trim()}><IdeasIcon name="plus" />Add wish</button>
+            <div className="ideas-compose-actions"><span role="status">{wishLimit ? `Limit of ${MAX_WISHES} wishes reached. Remove one to add another.` : 'Describe it in your own words.'}</span>
+              <button type="submit" className="primary" disabled={!wishes.message.trim() || wishLimit}><IdeasIcon name="plus" />Add wish</button>
             </div>
           </div>
         </form>
@@ -86,12 +93,12 @@ export default function IdeasPage({ wishes, onChange }: {
           <div className="ideas-money"><span aria-hidden="true">€</span>
             <input id="furniture-budget" type="number" inputMode="decimal" min="0" max="100000" step="0.01" required
               value={wishes.budget} placeholder="e.g. 700" aria-describedby="budget-help"
-              aria-invalid={budgetTouched && budgetInvalid}
-              onBlur={() => setBudgetTouched(true)}
-              onChange={event => { setBudgetTouched(true); onChange({ ...wishes, budget: event.target.value }) }} />
+              aria-invalid={showBudgetError}
+              onBlur={() => onChange({ ...wishes, budgetTouched: true })}
+              onChange={event => onChange({ ...wishes, budgetTouched: true, budget: event.target.value })} />
           </div>
-          <p id="budget-help" role={budgetTouched && budgetInvalid ? 'alert' : undefined}>
-            {budgetTouched && budgetInvalid ? 'Enter €0–€100,000 with up to two decimal places.' : 'Your total limit, including delivery.'}
+          <p id="budget-help" role={showBudgetError ? 'alert' : undefined}>
+            {showBudgetError ? 'Enter €0–€100,000 with up to two decimal places.' : 'Your total limit, including delivery.'}
           </p>
         </div>
         <fieldset>
