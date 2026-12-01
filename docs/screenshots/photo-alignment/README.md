@@ -10,3 +10,5 @@ furniture without prices or verification.
   the plan's wireframe and each mark's error are drawn on the photo.
 - `invalid-drag.png`: the desk dragged onto the bed; it is outlined in red and the warning says
   releasing keeps it where it was.
+- `depth-behind-chair.png`: entry photo with a new side table behind the real desk chair, which is not
+  confirmed by the plan; depth makes the chair cover the table.

@@ -3,7 +3,17 @@
  "checks": {
   "G12 sample photo aligned in Furnish": {
    "ok": true,
-   "detail": "Aligned with sample marks · fit good (1.8 px). Drag a new piece to move it; the 2D plan follows."
+   "detail": "Aligned with sample marks · fit good (1.8 px). Measuring depth… Drag a new piece to move it; the 2D plan follows."
+  },
+  "G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)": {
+   "ok": true,
+   "detail": {
+    "readyAfterMs": 2775,
+    "longTasks": [
+     73
+    ],
+    "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
+   }
   },
   "G1 photo drag updates the 2D placement": {
    "ok": true,
@@ -26,14 +36,16 @@
      200
     ],
     "photoFrom": {
-     "id": "mock_desk_20d51a32bc384520a19e695146678664",
+     "id": "mock_desk_93b603b4838443a8b950db63224b440d",
      "added": true,
+     "depthHidden": 0,
      "x": 839.5,
      "y": 535.171875
     },
     "photoTo": {
-     "id": "mock_desk_20d51a32bc384520a19e695146678664",
+     "id": "mock_desk_93b603b4838443a8b950db63224b440d",
      "added": true,
+     "depthHidden": 0,
      "x": 842.5,
      "y": 505.171875
     }
@@ -44,7 +56,7 @@
    "detail": [
     "sample_desk",
     "sample_dresser",
-    "mock_desk_20d51a32bc384520a19e695146678664",
+    "mock_desk_93b603b4838443a8b950db63224b440d",
     "sample_bed"
    ]
   },
@@ -77,23 +89,30 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 632
+    "ms": 584
    }
   },
-  "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown)": {
+  "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)": {
    "ok": true,
    "detail": {
-    "frames": 190,
+    "frames": 204,
     "p50": 16.7,
     "p95": 16.8,
-    "max": 66.7,
+    "max": 33.4,
     "longTasks": []
+   }
+  },
+  "G8 real chair (not confirmed by the plan) hides a new side table behind it": {
+   "ok": true,
+   "detail": {
+    "placedTable": true,
+    "depthHiddenCells": 704
    }
   },
   "G9 no uploads and no requests to other hosts": {
    "ok": true,
    "detail": {
-    "total": 22,
+    "total": 26,
     "outside": [],
     "uploads": []
    }
@@ -104,15 +123,22 @@
   }
  },
  "measurements": {
+  "depth": {
+   "readyAfterMs": 2775,
+   "longTasks": [
+    73
+   ],
+   "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
+  },
   "dragFrames4x": {
-   "frames": 190,
+   "frames": 204,
    "p50": 16.7,
    "p95": 16.8,
-   "max": 66.7,
+   "max": 33.4,
    "longTasks": []
   },
   "requests": {
-   "total": 22,
+   "total": 26,
    "outside": [],
    "uploads": []
   }

@@ -8,6 +8,8 @@ import type { Camera } from './camera'
 import { confirmedElements, RECOMMENDED_POINTS, solveAlignment } from './alignment'
 import type { Alignment } from './alignment'
 import { setAlignment, useAlignment } from './alignmentStore'
+import { estimateDepth, fitDepth } from './depth'
+import type { DepthMap } from './depth'
 import { boxes, inside, paintPhoto, projectPolygon, rayHit } from './render'
 import type { Painted } from './render'
 import { references } from './references'
@@ -75,6 +77,15 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   const frame = useRef(0)
   const lastCamera = useRef<Camera | undefined>(undefined)
 
+  // Depth runs once per photo in a worker; the photo is usable meanwhile.
+  const [depth, setDepth] = useState<{ file: File; map?: DepthMap; failed?: boolean } | null>(null)
+  const currentDepth = depth?.file === file ? depth : null
+  useEffect(() => {
+    let active = true
+    estimateDepth(file).then(map => { if (active) setDepth({ file, map }) }, () => { if (active) setDepth({ file, failed: true }) })
+    return () => { active = false }
+  }, [file])
+
   useEffect(() => {
     let active = true
     loadPhoto(file).then(result => { if (active) setPhoto({ file, loaded: result }) }, () => { if (active) setPhoto({ file, failed: true }) })
@@ -97,6 +108,9 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   lastCamera.current = result?.camera ?? lastCamera.current
   const camera = result?.camera
   const occluders = useMemo(() => confirmedElements(result), [result])
+  const depthMap = currentDepth?.map
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `fixed` stands for the plan geometry.
+  const depthFit = useMemo(() => depthMap && camera ? fitDepth(depthMap, camera, room) : null, [depthMap, camera, fixed])
   // Same rules as the 2D plan; while a piece is being moved, also the Furnish-only rules
   // (reserved areas, Keep in place). The edit is still only refused when it is released.
   const issue = room !== saved && selected && isMockFurniture(selected) ? furnishIssue(saved, room, locked) : ''
@@ -127,15 +141,16 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     ctx.clearRect(0, 0, w, h)
     const { scale, left, top } = fit(element, size)
     if (camera && !aligning) {
-      painted.current = paintPhoto({ ctx, image: size.source, camera, scale, left, top, boxes: boxes(room), selected, occluders, invalid })
+      painted.current = paintPhoto({ ctx, image: size.source, camera, scale, left, top, boxes: boxes(room), selected, occluders, invalid,
+        depth: depthMap && depthFit ? { map: depthMap, fit: depthFit } : undefined })
     } else {
       ctx.drawImage(size.source, left, top, size.width * scale, size.height * scale)
       painted.current = []
     }
     if (aligning && alignment) paintMarks(ctx, scale, left, top)
     // Where each piece appears, in CSS pixels of the canvas: lets end-to-end tests find furniture.
-    element.dataset.pieces = JSON.stringify(painted.current.map(({ id, added, hull }) => ({
-      id, added,
+    element.dataset.pieces = JSON.stringify(painted.current.map(({ id, added, hull, depthHidden }) => ({
+      id, added, depthHidden,
       x: Math.round(left + scale * hull.reduce((sum, p) => sum + p.u, 0) / hull.length),
       y: Math.round(top + scale * hull.reduce((sum, p) => sum + p.v, 0) / hull.length),
     })))
@@ -294,13 +309,16 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     setAligning(false); setActiveMark(null); setNotice('')
   }
 
+  const depthStatus = currentDepth?.failed ? 'Depth unavailable: new pieces hide only behind furniture in your plan.'
+    : !currentDepth ? 'Measuring depth…'
+      : depthFit ? 'Depth ready.' : 'Depth too uncertain for this photo: new pieces hide only behind furniture in your plan.'
   const marks = alignment?.marks ?? {}
   const marked = Object.keys(marks).length
   const added = boxes(room).filter(box => box.added).length
   const status = current?.failed ? '' : !current?.loaded ? 'Loading photo…'
     : aligning ? `${marked} of at least ${RECOMMENDED_POINTS} points marked.${result ? ` Typical mark error ${result.solution.median.toFixed(1)} px (${result.quality}).` : ''}`
       : !result ? 'This photo is not aligned with your plan yet. Align it to see new furniture here.'
-        : `${alignment?.source === 'sample' ? 'Aligned with sample marks' : 'Aligned with your marks'} · fit ${result.quality} (${result.solution.median.toFixed(1)} px).${added ? ' Drag a new piece to move it; the 2D plan follows.' : ' Add furniture to see it here.'}`
+        : `${alignment?.source === 'sample' ? 'Aligned with sample marks' : 'Aligned with your marks'} · fit ${result.quality} (${result.solution.median.toFixed(1)} px). ${depthStatus}${added ? ' Drag a new piece to move it; the 2D plan follows.' : ' Add furniture to see it here.'}`
   const groups = useMemo(() => {
     const out = new Map<string, typeof refs>()
     for (const reference of refs) out.set(reference.group, [...(out.get(reference.group) ?? []), reference])

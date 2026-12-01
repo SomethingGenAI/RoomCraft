@@ -5,6 +5,8 @@ import { imageOf, NEAR_CM, rotationMatrix, toCamera } from './camera'
 import type { Camera, Vec3 } from './camera'
 import { modelParts } from './models'
 import type { Part } from './models'
+import { photoDepth, photoInFront } from './depth'
+import type { DepthFit, DepthMap } from './depth'
 
 /** One piece of furniture as an axis-aligned box in plan cm. */
 export type Box = {
@@ -14,7 +16,7 @@ export type Box = {
 }
 type Point = { u: number; v: number }
 /** What a painted box covers in the photo, nearest last; used for hit tests. */
-export type Painted = { id: string; added: boolean; hull: Point[] }
+export type Painted = { id: string; added: boolean; hull: Point[]; depthHidden?: number }
 
 export function boxes(room: RoomDraft): Box[] {
   return ownedRects(room).map(rect => {
@@ -112,6 +114,8 @@ type Paint = {
   occluders: Set<string>
   /** New pieces whose current spot breaks a draft rule; outlined in red. */
   invalid: Set<string>
+  /** Depth of the photo with its fitted scale: hides new pieces behind anything nearer. */
+  depth?: { map: DepthMap; fit: DepthFit }
 }
 
 const outline = (ctx: CanvasRenderingContext2D, poly: Point[], toCanvas: (p: Point) => [number, number]) => {
@@ -142,7 +146,7 @@ function paintParts(ctx: CanvasRenderingContext2D, camera: Camera, m: ReturnType
  * already in the photo: where it stands in front of a new piece, the photo's own pixels are
  * drawn again on top, so the new piece appears behind it. Far boxes are painted first.
  */
-export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, selected, occluders, invalid }: Paint): Painted[] {
+export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, selected, occluders, invalid, depth }: Paint): Painted[] {
   const toCanvas = (p: Point): [number, number] => [left + p.u * scale, top + p.v * scale]
   const width = camera.width * scale, height = camera.height * scale
   ctx.drawImage(image, left, top, width, height)
@@ -183,12 +187,21 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
         ctx.fillStyle = `rgba(40, 28, 16, ${alpha})`
         ctx.fill()
       }
-      paintParts(ctx, camera, m, modelParts(box.label, box.x0, box.y0, box.w, box.d, box.h, box.rotation), toCanvas)
+      const parts = modelParts(box.label, box.x0, box.y0, box.w, box.d, box.h, box.rotation)
+      paintParts(ctx, camera, m, parts, toCanvas)
       if (box.id === selected && !invalid.has(box.id)) {
         outline(ctx, silhouette, toCanvas)
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.stroke()
         ctx.strokeStyle = '#8a5a35'; ctx.lineWidth = 2; ctx.stroke()
       }
+      // Anything the photo shows nearer (a chair, a plant, people) covers the piece and its outline.
+      let depthHidden = 0
+      if (depth) {
+        const mask = depthMask(camera, m, parts, silhouette, depth, box)
+        if (mask) { drawThroughMask(ctx, image, camera, mask, scale, left, top); depthHidden = mask.hidden }
+      }
+      painted.push({ id: box.id, added: true, hull: silhouette, depthHidden })
+      continue
     }
     painted.push({ id: box.id, added: box.added, hull: silhouette })
   }
@@ -225,4 +238,106 @@ export function rayHit(camera: Camera, box: Box, u: number, v: number): Vec3 | n
     if (near > far) return null
   }
   return [camera.centre[0] + near * dir[0], camera.centre[1] + near * dir[1], camera.centre[2] + near * dir[2]]
+}
+
+// ---- Hiding new furniture behind what the photo shows nearer -----------------------------
+
+/** Cells of the depth map (one cell = one model pixel) where the photo is in front of a piece. */
+export type Mask = { i0: number; j0: number; width: number; height: number; alpha: Uint8ClampedArray; cell: number; hidden: number }
+const masks = new WeakMap<object, Map<string, Mask | null>>()
+
+/** Nearest hit of a ray (origin + t · dir) with any part; t is the camera-axis depth. */
+export function nearestHit(origin: Vec3, dir: Vec3, parts: Part[]): number {
+  let best = Infinity
+  for (const part of parts) {
+    const lo = [part.x0, part.y0, part.z0], hi = [part.x1, part.y1, part.z1]
+    let near = 0, far = Infinity
+    for (let axis = 0; axis < 3 && near <= far; axis++) {
+      if (Math.abs(dir[axis]) < 1e-12) {
+        if (origin[axis] < lo[axis] || origin[axis] > hi[axis]) far = -1
+        continue
+      }
+      let t0 = (lo[axis] - origin[axis]) / dir[axis], t1 = (hi[axis] - origin[axis]) / dir[axis]
+      if (t0 > t1) [t0, t1] = [t1, t0]
+      near = Math.max(near, t0); far = Math.min(far, t1)
+    }
+    if (near <= far && near < best) best = near
+  }
+  return best
+}
+
+/**
+ * For every depth cell inside a new piece's outline, cast a ray, find the piece's nearest surface
+ * and compare it with the photo's fitted depth. Cached per piece position and depth fit, so a
+ * drag only recomputes the piece being dragged.
+ */
+export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, parts: Part[], silhouette: Point[], depth: { map: DepthMap; fit: DepthFit }, box: Box): Mask | null {
+  const key = [box.id, box.x0, box.y0, box.x1, box.y1, box.h, box.rotation, ...camera.centre, ...camera.rotation, camera.f].join()
+  let byKey = masks.get(depth.fit)
+  if (!byKey) { byKey = new Map(); masks.set(depth.fit, byKey) }
+  if (byKey.has(key)) return byKey.get(key)!
+  const { map, fit } = depth
+  const cell = camera.width / map.width
+  const area = bounds(silhouette)
+  const i0 = Math.max(0, Math.floor(area.u0 / cell)), i1 = Math.min(map.width - 1, Math.ceil(area.u1 / cell))
+  const j0 = Math.max(0, Math.floor(area.v0 / (camera.height / map.height))), j1 = Math.min(map.height - 1, Math.ceil(area.v1 / (camera.height / map.height)))
+  let mask: Mask | null = null
+  if (i1 >= i0 && j1 >= j0) {
+    const width = i1 - i0 + 1, height = j1 - j0 + 1, front = new Uint8Array(width * height)
+    const origin = camera.centre
+    for (let j = j0; j <= j1; j++) {
+      for (let i = i0; i <= i1; i++) {
+        const u = (i + .5) * cell, v = (j + .5) * camera.height / map.height
+        const lx = (u - camera.width / 2) / camera.f, ly = (v - camera.height / 2) / camera.f
+        // World direction Rᵀ·local in the right-handed frame, then y flipped back to plan axes.
+        const dir: Vec3 = [m[0] * lx + m[3] * ly + m[6], -(m[1] * lx + m[4] * ly + m[7]), m[2] * lx + m[5] * ly + m[8]]
+        const item = nearestHit(origin, dir, parts)
+        if (item === Infinity) continue
+        if (photoInFront(photoDepth(map, fit, i, j), item)) front[(j - j0) * width + (i - i0)] = 1
+      }
+    }
+    // A single cell that disagrees with its neighbours is model noise (a reflection, a speck),
+    // not an object: keep a cell only if at least two of its four neighbours agree.
+    const alpha = new Uint8ClampedArray(width * height)
+    let hidden = 0
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const k = y * width + x
+        if (!front[k]) continue
+        const agree = (x > 0 ? front[k - 1] : 0) + (x < width - 1 ? front[k + 1] : 0) + (y > 0 ? front[k - width] : 0) + (y < height - 1 ? front[k + width] : 0)
+        if (agree >= 2) { alpha[k] = 255; hidden++ }
+      }
+    }
+    mask = hidden ? { i0, j0, width, height, alpha, cell, hidden } : null
+  }
+  if (byKey.size > 200) byKey.clear()
+  byKey.set(key, mask)
+  return mask
+}
+
+let scratch: { mask: HTMLCanvasElement; layer: HTMLCanvasElement } | null = null
+/** Redraw the photo's own pixels where the mask says the photo is in front (soft edges). */
+function drawThroughMask(ctx: CanvasRenderingContext2D, image: CanvasImageSource, camera: Camera, mask: Mask, scale: number, left: number, top: number) {
+  scratch ??= { mask: document.createElement('canvas'), layer: document.createElement('canvas') }
+  const { mask: small, layer } = scratch
+  small.width = mask.width; small.height = mask.height
+  const smallCtx = small.getContext('2d')
+  if (!smallCtx) return
+  const pixels = smallCtx.createImageData(mask.width, mask.height)
+  for (let k = 0; k < mask.alpha.length; k++) pixels.data[k * 4 + 3] = mask.alpha[k]
+  smallCtx.putImageData(pixels, 0, 0)
+  const cellV = camera.height * mask.cell / camera.width
+  const u0 = mask.i0 * mask.cell, v0 = mask.j0 * cellV, uw = mask.width * mask.cell, vh = mask.height * cellV
+  const transform = ctx.getTransform(), dpr = transform.a || 1
+  const width = Math.max(1, Math.round(uw * scale * dpr)), height = Math.max(1, Math.round(vh * scale * dpr))
+  layer.width = width; layer.height = height
+  const layerCtx = layer.getContext('2d')
+  if (!layerCtx) return
+  layerCtx.imageSmoothingEnabled = true
+  layerCtx.drawImage(small, 0, 0, width, height)
+  layerCtx.globalCompositeOperation = 'source-in'
+  const sw = image instanceof HTMLImageElement ? image.naturalWidth : (image as HTMLCanvasElement).width
+  const ratio = sw / camera.width
+  layerCtx.drawImage(image, u0 * ratio, v0 * ratio, uw * ratio, vh * ratio, 0, 0, width, height)
+  ctx.drawImage(layer, left + u0 * scale, top + v0 * scale, uw * scale, vh * scale)
 }

@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest'
+import { createRoom } from '../../plan/model/sample'
+import { lookAt, pixelToPlane, rotationMatrix, toCamera } from './camera'
+import { fitDepth, photoDepth, photoInFront } from './depth'
+import type { DepthMap } from './depth'
+import { boxes, depthMask, nearestHit } from './render'
+import { modelParts } from './models'
+
+const W = 623, H = 830
+const room = createRoom(true)
+const camera = lookAt([150, 440, 150], [200, 60, 40], 340, W, H)
+const SCALE = 900, OFFSET = .4
+
+/** A depth map that is exact on the floor (value = SCALE / depth + OFFSET) and noisy elsewhere. */
+function syntheticMap(near?: { i0: number; i1: number; j0: number; j1: number; depth: number }): DepthMap {
+  const width = 98, height = 130, data = new Float32Array(width * height)
+  const m = rotationMatrix(camera.rotation)
+  let seed = 5
+  const noise = () => ((seed = seed * 16807 % 2147483647) / 2147483647 - .5)
+  for (let j = 0; j < height; j++) {
+    for (let i = 0; i < width; i++) {
+      const u = (i + .5) * W / width, v = (j + .5) * H / height
+      const floor = pixelToPlane(camera, u, v)
+      const z = floor ? toCamera(camera, [floor.x, floor.y, 0], m)[2] : 2000
+      data[j * width + i] = SCALE / z + OFFSET + noise() * .02
+      if (near && i >= near.i0 && i <= near.i1 && j >= near.j0 && j <= near.j1) data[j * width + i] = SCALE / near.depth + OFFSET
+    }
+  }
+  // Some wild values, like reflections the model gets wrong.
+  for (let k = 0; k < 200; k++) data[Math.floor((noise() + .5) * data.length)] = 50
+  return { width, height, data, ms: 0 }
+}
+
+describe('depth scale from the floor', () => {
+  it('recovers the scale and offset of relative depth despite noise and outliers', () => {
+    const fit = fitDepth(syntheticMap(), camera, room)!
+    expect(fit).not.toBeNull()
+    expect(Math.abs(fit.scale / SCALE - 1)).toBeLessThan(.02)
+    expect(Math.abs(fit.offset - OFFSET)).toBeLessThan(.02)
+  })
+
+  it('refuses a depth map that does not follow the floor', () => {
+    const map = syntheticMap()
+    let seed = 9
+    map.data = map.data.map(() => (seed = seed * 16807 % 2147483647) / 2147483647 * 10)
+    expect(fitDepth(map, camera, room)).toBeNull()
+  })
+
+  it('needs a clear margin before the photo counts as in front', () => {
+    expect(photoInFront(100, 300)).toBe(true)
+    expect(photoInFront(295, 300)).toBe(false)
+    expect(photoInFront(Infinity, 300)).toBe(false)
+  })
+})
+
+describe('hiding new furniture behind nearer things', () => {
+  const desk = { ...room.owned_items[0], id: 'mock_desk', label: 'Desk', w_cm: 110, d_cm: 55, height_cm: 74, placement: { x_cm: 150, y_cm: 150, rotation: 0 as const } }
+  const withDesk = { ...room, owned_items: [...room.owned_items, desk] }
+  const box = boxes(withDesk).find(b => b.id === 'mock_desk')!
+  const parts = modelParts(box.label, box.x0, box.y0, box.w, box.d, box.h, box.rotation)
+  const silhouette = [{ u: 0, v: 0 }, { u: W, v: 0 }, { u: W, v: H }, { u: 0, v: H }]
+  const m = rotationMatrix(camera.rotation)
+
+  it('finds the nearest surface of a part along a ray', () => {
+    expect(nearestHit([0, 0, 50], [1, 0, 0], [{ x0: 100, x1: 120, y0: -10, y1: 10, z0: 0, z1: 100, colour: [0, 0, 0] }])).toBeCloseTo(100)
+    expect(nearestHit([0, 0, 50], [-1, 0, 0], [{ x0: 100, x1: 120, y0: -10, y1: 10, z0: 0, z1: 100, colour: [0, 0, 0] }])).toBe(Infinity)
+  })
+
+  it('hides cells where the photo shows something nearer than the piece, and only those', () => {
+    const map = syntheticMap({ i0: 0, i1: 97, j0: 0, j1: 129, depth: 60 })
+    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0 }
+    const mask = depthMask(camera, m, parts, silhouette, { map, fit }, box)!
+    expect(mask.hidden).toBeGreaterThan(20)
+    expect(photoDepth(map, fit, 10, 10)).toBeCloseTo(60, 0)
+  })
+
+  it('keeps the piece visible when the photo behind it is just floor and walls', () => {
+    const map = syntheticMap()
+    const fit = fitDepth(map, camera, room)!
+    expect(depthMask(camera, m, parts, silhouette, { map, fit }, { ...box, id: 'mock_desk_2' })).toBeNull()
+  })
+})

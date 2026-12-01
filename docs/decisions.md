@@ -94,16 +94,23 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
   an unconfirmed piece such as a moved chair would otherwise paste the photo's floor over new
   furniture. A new piece on a spot the draft checks would refuse is outlined in red while it is
   dragged, with the same message as in 2D. Furnish offers 2D, Photos and Side by side.
-- **Privacy.** Photos, marks and cameras stay in the browser tab's memory; nothing is uploaded or
-  stored. No dependency was added.
+- **Depth for things not in the plan.** Depth Anything V2 Small (Apache 2.0; the ONNX Community
+  quantized export, 27 MB, in `web/public/models/` with its licence and hash) runs once per photo in a
+  Web Worker through ONNX Runtime Web (`onnxruntime-web` 1.31.1, single-threaded WASM, loaded only when
+  a photo is shown). Its relative depth gets a scale from the visible floor, whose distance the solved
+  camera knows; where the photo is clearly nearer than a new piece (a chair, a plant, a person), the
+  photo's pixels are drawn over it. Isolated cells are ignored as noise. If depth fails or its fit
+  does not hold, the view says so and only confirmed plan furniture hides new pieces.
+- **Privacy.** Photos, marks, depth and cameras stay in the browser tab's memory; nothing is uploaded
+  or stored. The model and runtime are served by the app itself.
 - **Sample plan.** The sketched 17 m² example did not match its photos (one camera would have stood
   2 m outside the room). It is replaced by a layout reconstructed from two rounds of reference clicks
   ([evaluation](../eval/photo-alignment/README.md)): 386 × 464 cm, ceiling 248 cm, furniture moved by
   up to 1.4 m. Window span, chair and window reserve remain estimates. Editor tests keep the old
   sketch as a test fixture (`fixtures.ts`); UI tests use the new numbers. The "17 m²" name is kept
   (listing size; the reconstruction gives 17.9 m²).
-- **Not in this change.** Automatic calibration without marks (goal G4) and a depth model for objects
-  missing from the plan (G7). Both are follow-ups; the dev-set results are in the evaluation README.
+- **Not in this change.** Automatic calibration without marks (goal G4), a follow-up. The dev-set
+  results are in the evaluation README.
 
 ### Furnish workspace (2026-12-01, Dennis request)
 

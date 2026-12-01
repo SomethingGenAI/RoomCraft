@@ -50,10 +50,20 @@ function referenceId(name) {
   for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) await page.getByRole('button', { name }).click()
   await page.getByRole('region', { name: 'Add mock furniture' }).getByRole('button', { name: /^Desk/ }).click()
   await page.getByRole('button', { name: 'Measurements' }).click()
+  // G7: depth runs in a worker the first time a photo is shown; the page must stay responsive.
+  await page.evaluate(() => {
+    window.__depthLong = []
+    new PerformanceObserver(list => { for (const e of list.getEntries()) window.__depthLong.push(Math.round(e.duration)) }).observe({ type: 'longtask' })
+  })
+  const depthStart = Date.now()
   await page.getByRole('button', { name: 'Side by side' }).click()
   const status = page.locator('#photo-status')
   await page.waitForFunction(() => document.querySelector('#photo-status')?.textContent?.includes('fit good'))
   check('G12 sample photo aligned in Furnish', (await status.textContent()).includes('fit good'), await status.textContent())
+  await page.waitForFunction(() => /Depth (ready|unavailable|too uncertain)/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
+  const depthMs = Date.now() - depthStart, depthLong = await page.evaluate(() => window.__depthLong)
+  results.measurements.depth = { readyAfterMs: depthMs, longTasks: depthLong, status: await status.textContent() }
+  check('G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)', /Depth ready/.test(await status.textContent()) && depthMs < 10000 && !depthLong.some(t => t > 100), results.measurements.depth)
   await page.screenshot({ path: path.join(SHOTS, 'side-by-side.png') })
 
   const canvas = page.getByRole('img', { name: /^Room photo 1/ })
@@ -149,7 +159,27 @@ function referenceId(name) {
   })
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 })
   results.measurements.dragFrames4x = frames
-  check('G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown)', frames.p95 <= 16.8 && !frames.longTasks.some(t => t > 50), frames)
+  check('G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)', frames.p95 <= 16.8 && !frames.longTasks.some(t => t > 50), frames)
+
+  // G8: something that is not confirmed by the plan (the real desk chair) hides a new piece behind it.
+  await page.getByRole('region', { name: 'Add mock furniture' }).getByRole('button', { name: /^Side table/ }).click()
+  const moveTo = async (x, y) => {
+    for (const [a, b] of [['From left wall (cm)', 'From top wall (cm)'], ['From top wall (cm)', 'From left wall (cm)']]) {
+      await page.getByLabel('From left wall (cm)').fill('130'); await page.getByLabel('From top wall (cm)').fill('300')
+      await page.getByLabel(a).fill(String(a.includes('left') ? x : y)); await page.getByLabel(b).fill(String(b.includes('left') ? x : y))
+      await page.waitForTimeout(100)
+      if (JSON.stringify(await position()) === JSON.stringify([x, y])) return true
+    }
+    return false
+  }
+  const placedTable = await moveTo(270, 180)
+  await page.getByRole('button', { name: 'Next room photo' }).click()
+  await page.waitForFunction(() => /Depth ready/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
+  await page.waitForTimeout(300)
+  const entry = page.getByRole('img', { name: /^Room photo 2/ })
+  const table = JSON.parse(await entry.getAttribute('data-pieces')).find(p => p.added && p.id.startsWith('mock_side_table'))
+  await page.screenshot({ path: path.join(SHOTS, 'depth-behind-chair.png') })
+  check('G8 real chair (not confirmed by the plan) hides a new side table behind it', placedTable && table?.depthHidden > 0, { placedTable, depthHiddenCells: table?.depthHidden })
 
   // G9: no photo data leaves the browser. Only the app's own static files are fetched.
   const origin = new URL(BASE).origin

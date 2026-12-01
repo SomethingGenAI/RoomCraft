@@ -96,19 +96,38 @@ measures every camera; floor errors compare where a round-2 floor click lands wi
 was outlined in red with a live warning and refused on release with the same message as in 2D; the
 plan's unmarked desk chair no longer covers new furniture; a kept-in-place piece did not move; eight hand marks gave
 a good alignment (1.6 px); dragging side by side at 4× CPU slowdown ran at p95 16.7 ms with no task
-over 50 ms; no request left the app's own origin and nothing was uploaded.
+over 50 ms; no request left the app's own origin and nothing was uploaded (the depth model and its
+runtime come from the app's own server).
 
 Headless Chromium renders without a GPU, so frame times on a laptop should be lower; a run on a team
 laptop is still missing. In the development server, React's development mode alone causes long tasks;
 always measure the production build.
 
+## G7/G8: depth for things not in the plan (measured)
+
+`depth.ts` and `depth.worker.ts` run Depth Anything V2 Small (Apache 2.0, ONNX, 27 MB) in a Web
+Worker. The model's relative depth is fitted to the visible floor, whose distance the solved camera
+knows (robust least squares; refused if the floor does not follow one line). `depth.test.ts` checks the
+fit on synthetic depth with noise and outliers (scale within 2 %), that a map unrelated to the floor is
+refused, and that isolated noisy cells do not punch holes into new furniture.
+
+In the browser (headless Chromium, no GPU), depth was ready 2.8 s after the first photo was shown,
+including the first model download from the app's own server, and the fit held on all four sample
+photos. The one main-thread task over 50 ms in that window (73 ms) also occurs with the model
+blocked: it is the first layout of the side-by-side view, not depth. In the entry photo, a new side
+table at 270, 180 cm behind the real desk chair (not confirmed by the plan) had 704 depth cells
+hidden by the chair (`docs/screenshots/photo-alignment/depth-behind-chair.png`). Dragging with depth
+on at 4× CPU slowdown: p95 16.8 ms, no long tasks.
+
+How well depth separates objects was judged on these screenshots only; there is no pixel-level
+ground truth for occlusion.
+
 ## Not covered
 
 - **G4 automatic calibration** (no marks at all) is not implemented. Photos are aligned with marks:
   shipped marks for the sample photos, or the user's own via *Align photo*.
-- **G7 depth model.** New furniture is hidden only behind existing furniture the photo confirms
-  (marked in it, no disagreement), using the plan's geometry. Anything else, including a chair that is
-  in the plan but stands elsewhere in the photo, is drawn over; that needs a depth model.
+- **Occlusion accuracy.** Depth edges follow the model at 294 × 392 cells, so thin parts (chair legs)
+  and objects within about 10 cm (or 8 %) of a new piece's depth do not hide it.
 - **G3c real-world accuracy** needs a room measured with a tape and photographed by the team. It
   should become the held-out test set.
 - Real users have not tried alignment yet.
