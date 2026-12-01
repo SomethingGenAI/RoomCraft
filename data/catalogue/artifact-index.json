@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "scope": "Classification and software contracts, not authentication of retailer facts or human approval. Existing evidence is unchanged.",
+  "groups": [
+    {
+      "id": "current-catalogue",
+      "role": "Canonical 80-product runtime input",
+      "validation": "CatalogueFile; content-bound approvals; fixed-time eligibility; freshness; purchase arithmetic",
+      "files": [
+        "expanded-beta-catalogue.json"
+      ]
+    },
+    {
+      "id": "current-vectors",
+      "role": "Canonical portable image embeddings",
+      "validation": "EmbeddingSpace/EmbeddingVector and CLIP ClipSpace/ClipVector; catalogue/image/model binding; no inference",
+      "files": [
+        "expanded-image-vectors-2026-11-30.json"
+      ]
+    },
+    {
+      "id": "current-review",
+      "role": "Supporting dated review of canonical runtime input",
+      "validation": "Limited contract: exact catalogue/vector hashes, counts, eligibility and purchase amounts. No full review-manifest schema.",
+      "files": [
+        "expanded-beta-review-2026-11-30.json"
+      ]
+    },
+    {
+      "id": "historical-catalogues",
+      "role": "Historical 3- and 20-product runnable snapshots",
+      "validation": "CatalogueFile; content-bound approvals; fixed-time eligibility; freshness",
+      "files": [
+        "alternatives-beta-catalogue.json",
+        "minimal-beta-catalogue.json"
+      ]
+    },
+    {
+      "id": "historical-policy",
+      "role": "Approved historical policy; expanded file embeds its own policy",
+      "validation": "CataloguePolicy and content-bound approval",
+      "files": [
+        "beta-policy.json"
+      ]
+    },
+    {
+      "id": "draft-policies",
+      "role": "Unapproved policy proposals; never runtime defaults",
+      "validation": "CataloguePolicy; approval must remain null",
+      "files": [
+        "draft-beta-policy.json",
+        "draft-extended-use-policy.json"
+      ]
+    },
+    {
+      "id": "draft-heuristic",
+      "role": "Unapproved heuristic proposal; inclusion is not acceptance",
+      "validation": "ClearanceHeuristic",
+      "files": [
+        "draft-fixed-chair-heuristic.json"
+      ]
+    },
+    {
+      "id": "store-directory",
+      "role": "Supporting dated store choices, not availability",
+      "validation": "Limited contract: source URL/time and unique store IDs/URLs; no PickupStore schema or stock assertion",
+      "files": [
+        "pickup-stores-2026-11-30.json"
+      ]
+    },
+    {
+      "id": "typed-history",
+      "role": "Historical research with registered schema-shaped payloads",
+      "validation": "Only explicit paths in typed_payloads receive schema validation; the containing narratives/receipts do not",
+      "files": [
+        "bed-access-profiles-2026-11-29.json",
+        "desk-axis-normalization-2026-11-29.json",
+        "desk-use-review-2026-11-28.json",
+        "fixed-bed-recipes-2026-11-29.json",
+        "minimal-selection-fulfilment-2026-11-28.json",
+        "neiden-assembly-research-2026-11-28.json",
+        "reviewed-metadata-integration-2026-11-29.json"
+      ]
+    },
+    {
+      "id": "historical-vector-receipts",
+      "role": "Historical image acquisition/cache receipts; not vector exports",
+      "validation": "JSON object only; ignored cache paths and original provider receipts are not reproducible from this checkout",
+      "files": [
+        "expansion-image-vectors-2026-11-30.json",
+        "expansion60-image-vectors-2026-11-30.json",
+        "supplement-image-vectors-2026-11-30.json"
+      ]
+    },
+    {
+      "id": "operational-docs",
+      "role": "Current setup/intake and interpretation guidance",
+      "validation": "Indexed documentation only",
+      "files": [
+        "README.md",
+        "availability.md",
+        "components/README.md",
+        "expanded-beta.md",
+        "refresh.md"
+      ]
+    },
+    {
+      "id": "historical-json",
+      "role": "Historical acquisitions, review notes and revision receipts; no current runtime input",
+      "validation": "JSON object only. No registered full schema; no semantic/source interpretation validation.",
+      "files": [
+        "acquisition-2026-11-28.json",
+        "alternatives-beta-evidence-2026-11-29.json",
+        "bed-use-integration-2026-11-29.json",
+        "bed-use-review-2026-11-28.json",
+        "chair-clearance-enrichment-2026-11-28.json",
+        "clearance-heuristics-evidence-2026-11-28.json",
+        "component-acquisition-2026-11-28.json",
+        "construction-review-2026-11-28.json",
+        "drawer-source-followup-2026-11-29.json",
+        "expansion-source-review-2026-11-30.json",
+        "expansion60-source-review-2026-11-30.json",
+        "fixed-bed-integration-2026-11-29.json",
+        "fixed-bed-use-integration-2026-11-29.json",
+        "fixed-chair-review-2026-11-28.json",
+        "fixed-shelf-use-integration-2026-11-29.json",
+        "mattress-component-reextraction-2026-11-28.json",
+        "minimal-beta-evidence-2026-11-29.json",
+        "moving-chair-use-review-2026-11-28.json",
+        "neiden-assembly-integration-2026-11-29.json",
+        "packaging-evidence-2026-11-28.json",
+        "postcode-availability-evidence-2026-11-28.json",
+        "remaining-use-integration-2026-11-29.json",
+        "source-attribute-integration-2026-11-29.json",
+        "stopped-drawer-integration-2026-11-29.json",
+        "storage-use-review-2026-11-28.json",
+        "style-review-2026-11-28.json",
+        "supplement-source-review-2026-11-30.json",
+        "use-evidence-2026-11-28.json",
+        "wardrobe-source-completion-2026-11-29T0651Z.json",
+        "wardrobe-use-review-2026-11-28.json"
+      ]
+    },
+    {
+      "id": "historical-docs",
+      "role": "Historical narrative and policy proposals/acceptance; preserve dates and scope",
+      "validation": "Indexed documentation only",
+      "files": [
+        "alternatives-beta.md",
+        "bed-access-profiles-2026-11-29.md",
+        "bed-use-integration-2026-11-29.md",
+        "bed-use-review-2026-11-28.md",
+        "beta-policy-acceptance.md",
+        "beta-policy-review.md",
+        "clearance-heuristics.md",
+        "desk-axis-normalization-2026-11-29.md",
+        "desk-use-review-2026-11-28.md",
+        "drawer-source-followup-2026-11-29.md",
+        "expansion-source-review-2026-11-30.md",
+        "expansion60-source-review-2026-11-30.md",
+        "extended-use-policy-review.md",
+        "fixed-bed-integration-2026-11-29.md",
+        "fixed-bed-recipes-2026-11-29.md",
+        "fixed-chair-review-2026-11-28.md",
+        "minimal-beta.md",
+        "minimal-selection-fulfilment-2026-11-28.md",
+        "moving-chair-use-review-2026-11-28.md",
+        "neiden-assembly-integration-2026-11-29.md",
+        "neiden-assembly-research-2026-11-28.md",
+        "remaining-use-integration-2026-11-29.md",
+        "review-notes.md",
+        "reviewed-metadata-integration-2026-11-29.md",
+        "source-attribute-integration-2026-11-29.md",
+        "storage-use-review-2026-11-28.md",
+        "style-review-2026-11-28.md",
+        "supplement-source-review-2026-11-30.md",
+        "wardrobe-source-completion-2026-11-29T0651Z.md",
+        "wardrobe-use-review-2026-11-28.md"
+      ]
+    },
+    {
+      "id": "index",
+      "role": "Coverage and review guide added with these tests",
+      "validation": "Explicit full path coverage; no duplicated or unclassified files",
+      "files": [
+        "ARTIFACTS.md",
+        "artifact-index.json"
+      ]
+    },
+    {
+      "id": "split-documentation",
+      "role": "Current retrieval guide and unchanged original README retained as historical documentation.",
+      "validation": "File coverage only; dated prose is not a current result or retailer-truth schema.",
+      "files": [
+        "embeddings.md",
+        "HISTORY.md"
+      ]
+    }
+  ],
+  "product_families": [
+    {
+      "directory": "candidates",
+      "expected_records": 150,
+      "role": "Unapproved research candidates",
+      "validation": "CatalogueProduct; filename identity; no approval or eligible solver snapshot"
+    },
+    {
+      "directory": "components",
+      "expected_records": 7,
+      "role": "Unapproved research components; not standalone furniture",
+      "validation": "CatalogueProduct; filename identity; no approval or eligible solver snapshot"
+    }
+  ],
+  "catalogue_contracts": {
+    "minimal-beta-catalogue.json": {
+      "products": 3,
+      "delivery_rules": 1,
+      "as_of": "2026-11-29T15:40:56.973355+00:00",
+      "snapshot_id": "sha256:18e62f632fa5f8ce458eba789ac7793fb4d34c56ac3b91fd3f40cd08e08d3dbd",
+      "delivery_rejected": []
+    },
+    "alternatives-beta-catalogue.json": {
+      "products": 20,
+      "delivery_rules": 19,
+      "as_of": "2026-11-29T15:40:56.973355+00:00",
+      "snapshot_id": "sha256:9090734c90a68d565f6c7b18e9c286233b5c2f36be336d67f98ed0de7a933917",
+      "delivery_rejected": []
+    },
+    "expanded-beta-catalogue.json": {
+      "products": 80,
+      "delivery_rules": 1,
+      "as_of": "2026-11-30T18:44:53.926427+00:00",
+      "snapshot_id": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+      "delivery_rejected": [
+        "ikea_40517906",
+        "ikea_60506898"
+      ]
+    }
+  },
+  "typed_payloads": {
+    "bed-access-profiles-2026-11-29.json": [
+      {
+        "path": "/records/*/changes/*/old_approval",
+        "model": "Approval",
+        "expected_count": 8
+      },
+      {
+        "path": "/records/*/changes/*/new_approval",
+        "model": "Approval",
+        "expected_count": 8
+      }
+    ],
+    "desk-axis-normalization-2026-11-29.json": [
+      {
+        "path": "/records/*/changed_fields/dimensions/before",
+        "model": "DimensionsEvidence",
+        "expected_count": 4
+      },
+      {
+        "path": "/records/*/changed_fields/dimensions/after",
+        "model": "DimensionsEvidence",
+        "expected_count": 4
+      }
+    ],
+    "desk-use-review-2026-11-28.json": [
+      {
+        "path": "/records/*/retained_source_dimensions",
+        "model": "DimensionsEvidence",
+        "expected_count": 16
+      }
+    ],
+    "fixed-bed-recipes-2026-11-29.json": [
+      {
+        "path": "/recipes/*/proposed_fields/assembly",
+        "model": "AssemblyEvidence",
+        "expected_count": 5
+      }
+    ],
+    "minimal-selection-fulfilment-2026-11-28.json": [
+      {
+        "path": "/products/*/stock/minimal_validated_availability",
+        "model": "AvailabilityEvidence",
+        "expected_count": 5
+      },
+      {
+        "path": "/applied_revisions/*/availability_after",
+        "model": "AvailabilityEvidence",
+        "expected_count": 5
+      }
+    ],
+    "neiden-assembly-research-2026-11-28.json": [
+      {
+        "path": "/normalised_observations/*",
+        "model": "CatalogueProduct",
+        "expected_count": 3
+      }
+    ],
+    "reviewed-metadata-integration-2026-11-29.json": [
+      {
+        "path": "/records/*/changed_fields/clearance/after",
+        "model": "ClearanceEvidence",
+        "expected_count": 17
+      }
+    ]
+  }
+}

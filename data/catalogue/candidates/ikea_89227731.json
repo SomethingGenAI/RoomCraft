@@ -1,0 +1,257 @@
+{
+  "id": "ikea_89227731",
+  "retailer_id": "ikea_de",
+  "variant_id": "89227731",
+  "product_url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+  "title": "SLÄKT Bettgestell, Unterbett+Aufbewahrung - weiß 90x200 cm",
+  "category": "bed",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/slaekt-bettgestell-unterbett-aufbewahrung-weiss__0637775_pe698535_s5.jpg",
+  "image_sha256": "sha256:e3c1759c2d6b9951ceed59928292756dcd33464871f6901ba392538035389b4a",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+    "observed_at": "2026-11-28T17:43:13.489361Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"892.277.31\",\"name\":\"SLÄKT Bettgestell, Unterbett+Aufbewahrung - weiß 90x200 cm\",\"width\":\"96 cm\",\"depth\":\"206 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "96",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "206",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "78",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"96 cm\",\"depth\":\"206 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"206 cm\",\"Breite\":\"96 cm\",\"Kopfteilhöhe\":\"78 cm\",\"Fußteilhöhe\":\"57 cm\",\"Matratzenbreite\":\"90 cm\",\"Matratzenlänge\":\"200 cm\",\"Schubladenbreite (innen)\":\"90 cm\",\"Schubladentiefe (innen)\":\"57 cm\",\"Bettmaß (Breite)\":\"189 cm\",\"Max. Stärke, Matratze für Unterbett\":\"10 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Inklusive Lattenrost. Matratze und Bettzeug separat erhältlich. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Die Matratze im Unterbett darf höchstens 10 cm stark sein. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Zur Vermeidung von Verletzungen muss der Abstand zwischen Bett und Wand immer weniger als 65 mm resp. soll mehr als 230 mm betragen. Bitte auf keinen Fall Haken oder Griffe am Bett befestigen und keine Seile oder Gürtel aufhängen, in denen sich spielende Kinder verfangen können. Dieser Federholzrahmen ist für Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten. Das Bett wurde geprüft und entspricht der europäischen Norm EN 1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361+00:00",
+      "locator": "#SEC_measurements-packaging and included products; role labels corrected against original page",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"003.627.51\",\"quantity\":1,\"role\":\"SLÄKT underbed with two drawers\"},{\"article_number\":\"901.602.11\",\"quantity\":2,\"role\":\"LURÖY 90×200 slat-base component\"},{\"article_number\":\"003.627.46\",\"quantity\":1,\"role\":\"SLÄKT main frame\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The source Bettmaß (Breite) = 189 cm does not establish the complete moving outside envelope."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slaekt-unterbett-mit-aufbewahrung-weiss__AA-2007924-5-2.pdf",
+      "observed_at": "2026-11-28T21:59:54.558310+00:00",
+      "locator": "AA-2007924-5; findings on PDF pages 17, 18, 19, 20, 21, 22, 23, 24; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: The wheeled underbed contains two guided drawers; pages 23–24 show wheel locking states and a mattress no thicker than 10 cm. No maximum outer operating envelope or drawer stroke established. Prior visual inspection covered pages [1, 2, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] of 24. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/slaekt-bettrahmen-weiss__AA-2097936-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:55.380129+00:00",
+      "locator": "AA-2097936-3; findings on PDF pages 1; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: English/German bed-to-wall warning on page 1 requires gap <65 mm OR gap >230 mm, exactly gap <6.5 cm OR gap >23 cm; both endpoints are excluded. Retained as a source warning only: not encoded as generic 23 cm clearance and not currently enforced by the solver. Prior visual inspection covered pages [1] of 2. Page 1, English/German warning; other language sections/pages not individually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "observed_at": "2026-11-28T17:43:13.489361+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 89227731 / style-review-2026-11-28.json records[90] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89227731, field name\",\"value\":\"SLÄKT Bettgestell, Unterbett+Aufbewahrung - weiß 90x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89227731, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 89227731, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "35",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "209",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+            "observed_at": "2026-11-28T17:43:13.489361Z",
+            "locator": "#SEC_measurements-packaging / 003.627.51 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"003.627.51\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"35 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"209 cm\",\"Gewicht\":\"30.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+          "observed_at": "2026-11-28T17:43:13.489361Z",
+          "locator": "#SEC_measurements-packaging / 003.627.51 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"003.627.51\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"35 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"209 cm\",\"Gewicht\":\"30.40 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "34",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "105",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+            "observed_at": "2026-11-28T17:43:13.489361Z",
+            "locator": "#SEC_measurements-packaging / 003.627.51 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"003.627.51\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"34 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"105 cm\",\"Gewicht\":\"11.84 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "11.84",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+          "observed_at": "2026-11-28T17:43:13.489361Z",
+          "locator": "#SEC_measurements-packaging / 003.627.51 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"003.627.51\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"34 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"105 cm\",\"Gewicht\":\"11.84 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "26",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "90",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+            "observed_at": "2026-11-28T17:43:13.489361Z",
+            "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "6.60",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+          "observed_at": "2026-11-28T17:43:13.489361Z",
+          "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "81",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+            "observed_at": "2026-11-28T17:43:13.489361Z",
+            "locator": "#SEC_measurements-packaging / 003.627.46 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"003.627.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"81 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"25.94 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.94",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+          "observed_at": "2026-11-28T17:43:13.489361Z",
+          "locator": "#SEC_measurements-packaging / 003.627.46 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"003.627.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"81 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"25.94 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

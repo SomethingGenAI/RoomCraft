@@ -1,0 +1,131 @@
+{
+  "id": "ikea_70367458",
+  "retailer_id": "ikea_de",
+  "variant_id": "70367458",
+  "product_url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+  "title": "ALEFJÄLL Drehstuhl - Glose schwarz",
+  "category": "chair",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/alefjaell-drehstuhl-glose-schwarz__0724715_pe734598_s5.jpg",
+  "image_sha256": "sha256:6f6cb330532727f2ddf2cbf1f5f732671b762488a8c249d75ecf26ad93ac2f40",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+    "observed_at": "2026-11-28T17:41:22.418374Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"703.674.58\",\"name\":\"ALEFJÄLL Drehstuhl - Glose schwarz\",\"width\":\"64 cm\",\"depth\":\"64 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "64",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "64",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "95",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"64 cm\",\"depth\":\"64 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"64 cm\",\"Tiefe\":\"64 cm\",\"Höhe max.\":\"95 cm\",\"Sitzbreite\":\"51 cm\",\"Sitztiefe\":\"42 cm\",\"Sitzhöhe max.\":\"56 cm\",\"Sitzhöhe mind.\":\"45 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "349",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"349\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Verstellbare Sitzhöhe. Verstellbare Sitztiefe. Verstellbare Stütze im Lendenwirbelbereich. Automatische Neigungsspannung. Synchronisierter Wippmechanismus. Stütze im Lendenwirbelbereich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Rückenlehne mit verstellbarer Höhe: Passt sich deinem Rücken an und verbessert deine Sitzhaltung.\"}, {\"locator\": \"Exact product details paragraph 11 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70367458 / style-review-2026-11-28.json records[68] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70367458, field name\",\"value\":\"ALEFJÄLL Drehstuhl - Glose schwarz\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "50",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "59",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "36",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+            "observed_at": "2026-11-28T17:41:22.418374Z",
+            "locator": "#SEC_measurements-packaging / 703.674.58 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"703.674.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"36 cm\",\"Länge\":\"59 cm\",\"Gewicht\":\"20.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+          "observed_at": "2026-11-28T17:41:22.418374Z",
+          "locator": "#SEC_measurements-packaging / 703.674.58 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"703.674.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"36 cm\",\"Länge\":\"59 cm\",\"Gewicht\":\"20.80 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

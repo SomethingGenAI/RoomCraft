@@ -9,9 +9,9 @@ one or more candidate JSON files, or from a complete catalogue JSON file:
 
 ```sh
 uv run python -m roomcraft_api.catalogue_acquire \
-  --input data/catalogue/minimal-beta-catalogue.json \
-  --product ikea_90493955 \
-  --output artifacts/catalogue-refresh/desk-review-001
+  --input data/catalogue/candidates/ikea_00457235.json \
+  --product ikea_00457235 \
+  --output artifacts/catalogue-refresh/chair-review-001
 ```
 
 Repeat `--input` and `--product` for a batch. The output must be a **new direct child** of

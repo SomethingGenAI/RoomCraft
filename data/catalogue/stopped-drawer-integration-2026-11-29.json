@@ -1,0 +1,622 @@
+{
+  "kind": "unapproved_stopped_drawer_use_integration",
+  "source_review_prepared_at": "2026-11-29T10:41:21.443750+00:00",
+  "source_proposal_sha256": "sha256:e408c16b83f13adff147440c590fda5deb299019976886f866eac15112ddf77b",
+  "source_proposal_cache": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/source-proposal.json",
+  "based_on_commit": "aa56a29f0a5fead06df6305b88a019ccf4a1d0ce",
+  "operator": "Nam Tran; Codex and source-review agent, exact model IDs unknown",
+  "human_review": "pending",
+  "product_approvals_created": 0,
+  "policy_approval": null,
+  "policy": {
+    "path": "data/catalogue/draft-extended-use-policy.json",
+    "sha256": "sha256:a7fb227054cc3d00c83a2178ba4dbeff984fa4520787051ab2347b6d1c603688",
+    "id": "beta_catalogue_policy_proposal_v2"
+  },
+  "counts": {
+    "products": 6,
+    "typed_before_after_checks": 12,
+    "source_urls_checked": 6,
+    "released_snapshots": 0
+  },
+  "validation": {
+    "as_of": "2026-11-29T10:41:21.443750+00:00",
+    "postal_code": "80331",
+    "method": "Exact replay of independent source-review before/after compiler results."
+  },
+  "root_review": "All source/receipt/Git/change/validator chains; MICKE p15, TRAPPEDAL p21 and KNABSTRUP p20 visually reinspected. Earlier KULLEN independent review retained.",
+  "records": [
+    {
+      "product_id": "ikea_60484764",
+      "candidate_path": "data/catalogue/candidates/ikea_60484764.json",
+      "before_sha256": "sha256:c70ad753b59f41bea998eebfb55fe1c5bde8bb88cf136f1978884467c4b03a2d",
+      "after_sha256": "sha256:25e87480eff9adf28d88d6940a4152e94656a3c511ecb0ec8365a9b64ef3a687",
+      "archived_before": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/ikea_60484764.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "source_product_page": {
+        "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+        "observed_at": "2026-11-28T17:40:57.605906+00:00",
+        "sha256": "sha256:5e9e1964e3d9d4a1c7c7e20c0ac13a3086ee027e94f721fd85b9db03d1acda3d",
+        "cache_path": ".roomcraft-cache/catalogue-pages/2231bec1853b1eeefb610083b8747d1c2ad4f3cf629c0b47e5b719b8355e648c.html"
+      },
+      "source_manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+        "observed_at": "2026-11-28T21:40:54.953311+00:00",
+        "sha256": "sha256:d2c560375a424e55c192f47366bd0985506f000cb05dc66b9bca8efde60b835e",
+        "bytes": 2612815,
+        "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/19e86d0e8b9ba082.pdf"
+      },
+      "visual_review": {
+        "overview_pages_this_review": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "individually_reinspected_pages_this_review": [
+          4,
+          10,
+          15
+        ],
+        "method": "Existing cached contact sheets for assembly overview; listed individual readable renders for detailed mechanism. No dimensions scaled from pixels. Existing full-source review retained separately.",
+        "prior_source_review": "data/catalogue/desk-use-review-2026-11-28.json"
+      },
+      "mechanical_derivation": {
+        "complete_depth_cm": 50,
+        "conditional_travel_upper_bound_cm": 50,
+        "measured_travel_cm": null,
+        "proof": "The drawer has one moving rear roller per side retained on a single fixed rail. The complete fixed rails are screwed within the side panels (pp10/18); pp15/23 show tilt-over-stop insertion. In normal level operation with stops engaged, rear-roller translation T cannot exceed the fixed rail length, itself within complete assembled depth D=50 cm. Thus T<=50 cm; this is a conservative geometric derivation, not a measured stroke.",
+        "complete_closed_front": "The supplied plain drawer front is part of the closed bare desk shown pp1,16,24; pp3-8 list/assemble no protruding handle. The product page labels complete assembled depth 50 cm. Drawer-front thickness is included in that closed envelope, rather than added as an unknown handle. The top cable fitting (pp4,16,24) is an open fixed grommet, not a hinged lid.",
+        "other_sides_zero_proof": "Rigid bolted/dowelled top, rear panel, side panel and metal leg; single drawer follows parallel front-to-back rails within the 73 cm front width. No door, leaf, castor, telescoping worktop or independently moving side/rear part appears in the complete assembly. During retained straight drawer operation the closed x interval is unchanged and the rear boundary does not move outward, supporting left/back/right mechanical extension 0 cm."
+      },
+      "canonical_front": "Drawer face and knee opening along the 73 cm edge; front-to-back depth is 50 cm.",
+      "assumed_front_cm": 120,
+      "limitations": [
+        "AI source interpretation only; human review and physical validation pending. Neither product nor policy is approved.",
+        "Ordinary level retained drawer opening only, correctly assembled stops engaged; excludes tilting/removal, disassembly, damage or incorrect assembly.",
+        "The60 cm standing allowance is an engineering assumption distinct from mechanical travel; does not certify body width, bending/reaching, headroom, accessibility or simultaneous passage.",
+        "Zero left/back/right means no additional mechanical extension during ordinary operation; it is not a zero installation gap or guaranteed human approach at those sides.",
+        "Product/source freshness, destination availability, delivery and required installation checks still apply.",
+        "Chair pairing/repositioning and simultaneous sitting/drawer access remain outside this envelope."
+      ],
+      "before_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "clearance/MISSING",
+        "delivery_rule_id/MISSING",
+        "availability/UNAVAILABLE",
+        "availability/DESTINATION",
+        "availability/STALE",
+        "delivery/MISSING"
+      ],
+      "after_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "delivery_rule_id/MISSING",
+        "availability/UNAVAILABLE",
+        "availability/DESTINATION",
+        "availability/STALE",
+        "delivery/MISSING"
+      ]
+    },
+    {
+      "product_id": "jysk_3601094",
+      "candidate_path": "data/catalogue/candidates/jysk_3601094.json",
+      "before_sha256": "sha256:7d87332bab132416daccacdb016a87801e7de4b94db1b41140ab7ad234e18433",
+      "after_sha256": "sha256:a177660d560e25560ef88351468ae44a3de548eaba42b1bee3ba9708b4c022c8",
+      "archived_before": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/jysk_3601094.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "source_product_page": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+        "observed_at": "2026-11-28T17:41:01.144164+00:00",
+        "sha256": "sha256:f26a7ce54c5f39882af093abdbd542372e03cbee6dff07836200c35df25bece8",
+        "cache_path": ".roomcraft-cache/catalogue-pages/3361b84cd66bfd2e11f37757acd722ee6ee6799264fd1fb59b64131dbb8788d4.html"
+      },
+      "source_manual": {
+        "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+        "observed_at": "2026-11-28T21:40:49.205927+00:00",
+        "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+        "bytes": 7913016,
+        "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/1af6e388740d571d.pdf"
+      },
+      "visual_review": {
+        "overview_pages_this_review": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "individually_reinspected_pages_this_review": [
+          2,
+          21
+        ],
+        "method": "Existing cached contact sheets for assembly overview; listed individual readable renders for detailed mechanism. No dimensions scaled from pixels. Existing full-source review retained separately.",
+        "prior_source_review": "data/catalogue/desk-use-review-2026-11-28.json"
+      },
+      "mechanical_derivation": {
+        "complete_depth_cm": 48,
+        "conditional_travel_upper_bound_cm": 48,
+        "measured_travel_cm": null,
+        "proof": "The simple wooden drawer has no nested or extending rails. Two K stops are installed and turned after insertion (p21); the rear of the drawer is retained within the fixed housing. In ordinary level translation with both stops engaged, travel cannot exceed the containing closed housing depth, which is within the complete assembled depth 480 mm=48 cm. Thus T<=48 cm; actual stroke is not measured. The 416 mm drawer interior dimension is not used as travel.",
+        "complete_closed_front": "The p2 side elevation dimensions the full closed desk depth as 480 mm. Its plain drawer front has an integral finger cut-out (pp2,11,19-22); no projecting knob/handle is listed or fitted. Top, housing and closed drawer front are inside that assembled envelope. Exact page assembled dimensions corroborate 48 cm depth; retained 76/76.3 cm height conflict is unrelated and remains unresolved.",
+        "other_sides_zero_proof": "The fixed top/cubby housing and steel frame/braces are screwed/cam-locked (pp10-18). Drawer choice left or right on p21 changes its front location, not its forward translation direction. It stays between the housing side walls; no doors, lids, folding leaves or wheels occur in the parts/assembly. Ordinary straight opening adds no left/right extent or outward rear movement, supporting mechanical left/back/right 0 cm. Rear restraint installation gap is separate and still unknown."
+      },
+      "canonical_front": "Drawer/knee opening along the explicitly labelled 950 mm edge; normalized width95/depth48 cm.",
+      "assumed_front_cm": 120,
+      "limitations": [
+        "AI source interpretation only; human review and physical validation pending. Neither product nor policy is approved.",
+        "Ordinary level retained drawer opening only, correctly assembled stops engaged; excludes tilting/removal, disassembly, damage or incorrect assembly.",
+        "The60 cm standing allowance is an engineering assumption distinct from mechanical travel; does not certify body width, bending/reaching, headroom, accessibility or simultaneous passage.",
+        "Zero left/back/right means no additional mechanical extension during ordinary operation; it is not a zero installation gap or guaranteed human approach at those sides.",
+        "Product/source freshness, destination availability, delivery and required installation checks still apply.",
+        "Chair pairing/repositioning and simultaneous sitting/drawer access remain outside this envelope.",
+        "Mandatory wall anchoring remains; no numeric rear gap, overhead space, substrate permission or fixing suitability is established.",
+        "Retain page76 cm vs manual76.3 cm height discrepancy and existing conservative76.3 cm envelope; no physical height resolution claimed."
+      ],
+      "before_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "clearance/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ],
+      "after_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ]
+    },
+    {
+      "product_id": "jysk_3601264",
+      "candidate_path": "data/catalogue/candidates/jysk_3601264.json",
+      "before_sha256": "sha256:b98b1b61e0865209598311f3171f34d7d6011a9b54dfce9057a4bf50fc54aa75",
+      "after_sha256": "sha256:31b7a09856ce5efff9e87ae481f04cf0ad80c86845af28cb75b6a3b10b8b004e",
+      "archived_before": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/jysk_3601264.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "source_product_page": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+        "observed_at": "2026-11-28T17:40:59.899800+00:00",
+        "sha256": "sha256:ed2ae97d4ba83cd24b1b60d9b7c12976f918e3c5f4bb61636d7295532e8e1a1c",
+        "cache_path": ".roomcraft-cache/catalogue-pages/2ccb623289b3419f1909ab52b5c8a882ec5a5dd72072205c36e3d1d0905aec38.html"
+      },
+      "source_manual": {
+        "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+        "observed_at": "2026-11-28T21:40:49.104839+00:00",
+        "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+        "bytes": 7913016,
+        "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68.pdf"
+      },
+      "visual_review": {
+        "overview_pages_this_review": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "individually_reinspected_pages_this_review": [
+          2,
+          21
+        ],
+        "method": "Existing cached contact sheets for assembly overview; listed individual readable renders for detailed mechanism. No dimensions scaled from pixels. Existing full-source review retained separately.",
+        "prior_source_review": "data/catalogue/desk-use-review-2026-11-28.json"
+      },
+      "mechanical_derivation": {
+        "complete_depth_cm": 48,
+        "conditional_travel_upper_bound_cm": 48,
+        "measured_travel_cm": null,
+        "proof": "The simple wooden drawer has no nested or extending rails. Two K stops are installed and turned after insertion (p21); the rear of the drawer is retained within the fixed housing. In ordinary level translation with both stops engaged, travel cannot exceed the containing closed housing depth, which is within the complete assembled depth 480 mm=48 cm. Thus T<=48 cm; actual stroke is not measured. The 416 mm drawer interior dimension is not used as travel.",
+        "complete_closed_front": "The p2 side elevation dimensions the full closed desk depth as 480 mm. Its plain drawer front has an integral finger cut-out (pp2,11,19-22); no projecting knob/handle is listed or fitted. Top, housing and closed drawer front are inside that assembled envelope. Exact page assembled dimensions corroborate 48 cm depth; retained 76/76.3 cm height conflict is unrelated and remains unresolved.",
+        "other_sides_zero_proof": "The fixed top/cubby housing and steel frame/braces are screwed/cam-locked (pp10-18). Drawer choice left or right on p21 changes its front location, not its forward translation direction. It stays between the housing side walls; no doors, lids, folding leaves or wheels occur in the parts/assembly. Ordinary straight opening adds no left/right extent or outward rear movement, supporting mechanical left/back/right 0 cm. Rear restraint installation gap is separate and still unknown."
+      },
+      "canonical_front": "Drawer/knee opening along the explicitly labelled 950 mm edge; normalized width95/depth48 cm.",
+      "assumed_front_cm": 120,
+      "limitations": [
+        "AI source interpretation only; human review and physical validation pending. Neither product nor policy is approved.",
+        "Ordinary level retained drawer opening only, correctly assembled stops engaged; excludes tilting/removal, disassembly, damage or incorrect assembly.",
+        "The60 cm standing allowance is an engineering assumption distinct from mechanical travel; does not certify body width, bending/reaching, headroom, accessibility or simultaneous passage.",
+        "Zero left/back/right means no additional mechanical extension during ordinary operation; it is not a zero installation gap or guaranteed human approach at those sides.",
+        "Product/source freshness, destination availability, delivery and required installation checks still apply.",
+        "Chair pairing/repositioning and simultaneous sitting/drawer access remain outside this envelope.",
+        "Mandatory wall anchoring remains; no numeric rear gap, overhead space, substrate permission or fixing suitability is established.",
+        "Retain page76 cm vs manual76.3 cm height discrepancy and existing conservative76.3 cm envelope; no physical height resolution claimed."
+      ],
+      "before_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "clearance/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ],
+      "after_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ]
+    },
+    {
+      "product_id": "jysk_3630134",
+      "candidate_path": "data/catalogue/candidates/jysk_3630134.json",
+      "before_sha256": "sha256:2a04ddc0f7f50ac995e8bea5036e3db481015015c33ceeb08e719fc2a5b35a2c",
+      "after_sha256": "sha256:c8e57924a3a3174ece64c7b4d44024f9eb0d34c4a84b6522ddb3c1bf85f6029d",
+      "archived_before": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/jysk_3630134.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "source_product_page": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+        "observed_at": "2026-11-28T17:40:53.312346+00:00",
+        "sha256": "sha256:7ac69d6f8f33fa27da5d9662e06b3c64c3ee6b4f5248b6f88ed29f18695bce32",
+        "cache_path": ".roomcraft-cache/catalogue-pages/8f97590356845c631ed3084642782a3d141bf64bcf3091986bf3327bb96e9cf6.html"
+      },
+      "source_manual": {
+        "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+        "observed_at": "2026-11-28T21:42:38.007420+00:00",
+        "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+        "bytes": 26947919,
+        "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e.pdf"
+      },
+      "visual_review": {
+        "overview_pages_this_review": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "individually_reinspected_pages_this_review": [
+          9,
+          21
+        ],
+        "method": "Existing cached contact sheets for assembly overview; listed individual readable renders for detailed mechanism. No dimensions scaled from pixels. Existing full-source review retained separately.",
+        "prior_source_review": "data/catalogue/desk-use-review-2026-11-28.json"
+      },
+      "mechanical_derivation": {
+        "complete_depth_cm": 40,
+        "conditional_travel_upper_bound_cm": 30,
+        "measured_travel_cm": null,
+        "proof": "Each CL/CR/DL/DR single-stage roller rail is explicitly labelled 300 mm on p9. Fixed rails screw to the side/divider (pp12,14); moving rails screw to the drawer (p20), with tilt-over-stop insertion p21. During ordinary retained level operation, rear-roller translation is bounded by fixed rail length: T<=300 mm=30 cm<=complete depth40 cm. This is an upper bound, not a manufacturer-stated actual stroke.",
+        "complete_closed_front": "The p2 side elevation labels full assembled depth400 mm=40 cm; p1 shows the complete closed desk, consistent with the exact page assembled dimension. The drawer front is a plain panel without projecting handles (parts pp9-11, assembly pp18-21); it is contained within the complete closed footprint. No separately purchased front fitting is used.",
+        "other_sides_zero_proof": "Side panels, fixed top and rear panel/divider are rigidly dowelled/cam/screw fastened (pp10-16). One drawer slides straight forwards on parallel fixed rails between the left side/divider. No door, folding leaf, lid, castor or moving rear component occurs in the parts/assembly. Retained opening preserves its closed lateral interval and cannot increase rear extent, supporting left/back/right mechanical extension0 cm. Unknown rear mounting gap remains separate."
+      },
+      "canonical_front": "Drawer/knee edge across1000 mm; normalized width100/depth40 cm.",
+      "assumed_front_cm": 120,
+      "limitations": [
+        "AI source interpretation only; human review and physical validation pending. Neither product nor policy is approved.",
+        "Ordinary level retained drawer opening only, correctly assembled stops engaged; excludes tilting/removal, disassembly, damage or incorrect assembly.",
+        "The60 cm standing allowance is an engineering assumption distinct from mechanical travel; does not certify body width, bending/reaching, headroom, accessibility or simultaneous passage.",
+        "Zero left/back/right means no additional mechanical extension during ordinary operation; it is not a zero installation gap or guaranteed human approach at those sides.",
+        "Product/source freshness, destination availability, delivery and required installation checks still apply.",
+        "Chair pairing/repositioning and simultaneous sitting/drawer access remain outside this envelope.",
+        "Mandatory wall anchoring remains; no numeric rear gap, overhead space, substrate permission or fixing suitability is established."
+      ],
+      "before_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "clearance/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ],
+      "after_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ]
+    },
+    {
+      "product_id": "jysk_3630135",
+      "candidate_path": "data/catalogue/candidates/jysk_3630135.json",
+      "before_sha256": "sha256:20e2c563a4651d771ba83cbbb091ed245d8c6ee28d33c4ce309f16eab00e3cc4",
+      "after_sha256": "sha256:76cb4cc8256b8aee4e1cb4582e60289425ccf7b8a419edecd71a170e8ca110aa",
+      "archived_before": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/jysk_3630135.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "source_product_page": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+        "observed_at": "2026-11-28T17:40:54.693682+00:00",
+        "sha256": "sha256:ea4949b601fd3a54766fe4108431048c985505a519069c465f7fda389e18f7dd",
+        "cache_path": ".roomcraft-cache/catalogue-pages/c9982251b12af09ee4ad361521149953edad8244b9135ed9fc8cf9f88c091a70.html"
+      },
+      "source_manual": {
+        "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+        "observed_at": "2026-11-28T21:43:42.601371+00:00",
+        "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+        "bytes": 26947919,
+        "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/e99baf9d6b7894a2.pdf"
+      },
+      "visual_review": {
+        "overview_pages_this_review": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "individually_reinspected_pages_this_review": [
+          9,
+          21
+        ],
+        "method": "Existing cached contact sheets for assembly overview; listed individual readable renders for detailed mechanism. No dimensions scaled from pixels. Existing full-source review retained separately.",
+        "prior_source_review": "data/catalogue/desk-use-review-2026-11-28.json"
+      },
+      "mechanical_derivation": {
+        "complete_depth_cm": 40,
+        "conditional_travel_upper_bound_cm": 30,
+        "measured_travel_cm": null,
+        "proof": "Each CL/CR/DL/DR single-stage roller rail is explicitly labelled 300 mm on p9. Fixed rails screw to the side/divider (pp12,14); moving rails screw to the drawer (p20), with tilt-over-stop insertion p21. During ordinary retained level operation, rear-roller translation is bounded by fixed rail length: T<=300 mm=30 cm<=complete depth40 cm. This is an upper bound, not a manufacturer-stated actual stroke.",
+        "complete_closed_front": "The p2 side elevation labels full assembled depth400 mm=40 cm; p1 shows the complete closed desk, consistent with the exact page assembled dimension. The drawer front is a plain panel without projecting handles (parts pp9-11, assembly pp18-21); it is contained within the complete closed footprint. No separately purchased front fitting is used.",
+        "other_sides_zero_proof": "Side panels, fixed top and rear panel/divider are rigidly dowelled/cam/screw fastened (pp10-16). One drawer slides straight forwards on parallel fixed rails between the left side/divider. No door, folding leaf, lid, castor or moving rear component occurs in the parts/assembly. Retained opening preserves its closed lateral interval and cannot increase rear extent, supporting left/back/right mechanical extension0 cm. Unknown rear mounting gap remains separate."
+      },
+      "canonical_front": "Drawer/knee edge across1000 mm; normalized width100/depth40 cm.",
+      "assumed_front_cm": 120,
+      "limitations": [
+        "AI source interpretation only; human review and physical validation pending. Neither product nor policy is approved.",
+        "Ordinary level retained drawer opening only, correctly assembled stops engaged; excludes tilting/removal, disassembly, damage or incorrect assembly.",
+        "The60 cm standing allowance is an engineering assumption distinct from mechanical travel; does not certify body width, bending/reaching, headroom, accessibility or simultaneous passage.",
+        "Zero left/back/right means no additional mechanical extension during ordinary operation; it is not a zero installation gap or guaranteed human approach at those sides.",
+        "Product/source freshness, destination availability, delivery and required installation checks still apply.",
+        "Chair pairing/repositioning and simultaneous sitting/drawer access remain outside this envelope.",
+        "Mandatory wall anchoring remains; no numeric rear gap, overhead space, substrate permission or fixing suitability is established."
+      ],
+      "before_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "clearance/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ],
+      "after_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "availability/MISSING",
+        "delivery_rule_id/MISSING",
+        "components/INCOMPLETE_PRODUCT",
+        "installation/MISSING",
+        "delivery/MISSING"
+      ]
+    },
+    {
+      "product_id": "ikea_00309235",
+      "candidate_path": "data/catalogue/candidates/ikea_00309235.json",
+      "before_sha256": "sha256:27a4ec8f92d0820aa7608a8db35fe6320b3358c09b2497335f7ccf3400b4875a",
+      "after_sha256": "sha256:b82853335dafac995a0f7522863826c2d7e5d83ec322dfb372b74dee4d882616",
+      "archived_before": ".roomcraft-cache/stopped-drawer-integration-2026-11-29/ikea_00309235.before.json",
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "clearance"
+      ],
+      "source_product_page": {
+        "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+        "observed_at": "2026-11-28T17:42:50.948610+00:00",
+        "sha256": "sha256:0211505627471873d942de53d1e85a8ba4820ffe290de2e90bd34967adc1b309",
+        "cache_path": ".roomcraft-cache/catalogue-pages/78db6af66f42f63f303eae280d9e930672b78aeab425663edd3eb10b44f29b1c.html"
+      },
+      "source_manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+        "observed_at": "2026-11-29T06:51:49.569156+00:00",
+        "sha256": "sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4",
+        "bytes": 6087194,
+        "cache_path": ".roomcraft-cache/drawer-source-followup-2026-11-29/ikea_00309235-1.pdf"
+      },
+      "visual_review": {
+        "overview_pages_this_review": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "individually_reinspected_pages_this_review": [
+          8,
+          10,
+          19,
+          20,
+          23,
+          27,
+          36,
+          37
+        ],
+        "method": "Existing cached contact sheets for assembly overview; listed individual readable renders for detailed mechanism. No dimensions scaled from pixels. Existing full-source review retained separately.",
+        "prior_source_review": "data/catalogue/drawer-source-followup-2026-11-29.json"
+      },
+      "mechanical_derivation": {
+        "complete_depth_cm": 40,
+        "conditional_travel_upper_bound_cm": 40,
+        "measured_travel_cm": null,
+        "proof": "Supplied guide149842 has a closed slot (p8) and is fixed wholly within the cabinet side (p10). Each ordinary moving drawer retains screw102323 inside the fixed slot (pp36-37). Thus screw/drawer translation T<=fixed slot length<=complete cabinet depthD=40 cm. The same guide and retained-stop topology applies to the two shallow and four deeper drawer boxes shown p27. No scaled drawing or34 cm internal drawer-depth inference; not a manufacturer stroke.",
+        "complete_closed_front": "The exact product page labels assembled cabinet Tiefe40 cm. Complete closed views pp1,36-37 include the plain drawer fronts within the cabinet/top envelope; pp27-33 assemble integral plain fronts without a separate projecting handle. The supplied six-drawer configuration therefore has no unknown knob/handle projection to add. Drawer fronts translate rigidly from that closed envelope.",
+        "other_sides_zero_proof": "The carcass sides/top/rails/back panels are fixed by cams, dowels and screws (pp9-23). All six drawer grooves run on parallel fixed guides within the cabinet width. There is no operating side/rear leaf, wheel, hinged lid or extendable top in the parts/assembly. Straight retained opening preserves drawer lateral coordinates and only moves forwards: left/back/right mechanical extension0 cm. Rear anchoring bracket adjustment/required wall gap is separate and remains unknown."
+      },
+      "canonical_front": "The140 cm face carrying all six drawer fronts is canonical front, facing outward in opening arrows pp34-37;40 cm is the perpendicular front-to-back dimension. This is source-derived, not inferred from an empty access list.",
+      "assumed_front_cm": 120,
+      "limitations": [
+        "AI source interpretation only; human review and physical validation pending. Neither product nor policy is approved.",
+        "Ordinary level retained drawer opening only, correctly assembled stops engaged; excludes tilting/removal, disassembly, damage or incorrect assembly.",
+        "The60 cm standing allowance is an engineering assumption distinct from mechanical travel; does not certify body width, bending/reaching, headroom, accessibility or simultaneous passage.",
+        "Zero left/back/right means no additional mechanical extension during ordinary operation; it is not a zero installation gap or guaranteed human approach at those sides.",
+        "Product/source freshness, destination availability, delivery and required installation checks still apply.",
+        "Mandatory wall anchoring remains; no numeric rear gap, overhead space, substrate permission or fixing suitability is established."
+      ],
+      "before_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "clearance/MISSING",
+        "access_evidence/MISSING",
+        "delivery_rule_id/MISSING",
+        "access_sides/MISSING",
+        "installation/MISSING",
+        "availability/UNAVAILABLE",
+        "availability/DESTINATION",
+        "availability/STALE",
+        "delivery/MISSING"
+      ],
+      "after_issues": [
+        "policy/UNREVIEWED",
+        "product/UNREVIEWED",
+        "delivery_rule_id/MISSING",
+        "installation/MISSING",
+        "availability/UNAVAILABLE",
+        "availability/DESTINATION",
+        "availability/STALE",
+        "delivery/MISSING"
+      ]
+    }
+  ],
+  "limits": "Unapproved engineering human-space assumption, separate from conditional source-derived mechanical bounds. No physical result, current-stock guarantee, installation measurement or catalogue release. Unrelated products and historical reviews remain unchanged."
+}

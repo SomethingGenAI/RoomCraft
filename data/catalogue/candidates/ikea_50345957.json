@@ -1,0 +1,178 @@
+{
+  "id": "ikea_50345957",
+  "retailer_id": "ikea_de",
+  "variant_id": "50345957",
+  "product_url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+  "title": "MUSKAN Bank - weiß 58x38 cm",
+  "category": "bench",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/muskan-bank-weiss__0464211_pe609302_s5.jpg",
+  "image_sha256": "sha256:661fad3d2b2668af52e5b61db64b6c1d26c0f39878db6d1b136b998731721b3e",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+    "observed_at": "2026-11-30T15:13:05.375248Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"503.459.57\",\"name\":\"MUSKAN Bank - weiß 58x38 cm\",\"width\":\"38 cm\",\"depth\":\"58 cm\",\"height\":\"50 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "58",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "38",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "50",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained / canonical front long edge: width=source length,depth=source width",
+      "excerpt": "{\"json_ld\":{\"width\":\"38 cm\",\"depth\":\"58 cm\",\"height\":\"50 cm\"},\"assembled_measurements\":{\"Länge\":\"58 cm\",\"Breite\":\"38 cm\",\"Höhe\":\"50 cm\"}}; One stationary bench; long58cm side is canonical front, mapping source length58/width38 to width58/depth38. Optional stored objects stay outside claim if they project beyond frame."
+    }
+  },
+  "price": {
+    "amount": "39.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"39.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/muskan-bank-weiss__AA-2009545-2-1.pdf",
+      "observed_at": "2026-11-30T15:13:22.743072Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Fixed slatted seat, lower shelf and two sideframes joined with10 dowels and8 screws; both PDF pages/four printed leaf pages reviewed. No folding, lid, drawer or wall fixing. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/muskan-bank-weiss__AA-2009545-2-1.pdf",
+    "observed_at": "2026-11-30T15:13:22.743072Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One stationary bench; long58cm side is canonical front, mapping source length58/width38 to width58/depth38. Optional stored objects stay outside claim if they project beyond frame."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Getestet und für Feuchträume (Badezimmer) zugelassen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/muskan-bank-weiss__AA-2009545-2-1.pdf",
+      "observed_at": "2026-11-30T15:13:22.743072Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Fixed slatted seat, lower shelf and two sideframes joined with10 dowels and8 screws; both PDF pages/four printed leaf pages reviewed. No folding, lid, drawer or wall fixing."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One stationary bench; long58cm side is canonical front, mapping source length58/width38 to width58/depth38. Optional stored objects stay outside claim if they project beyond frame."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+      "observed_at": "2026-11-30T15:13:05.375248Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"MUSKAN Bank - weiß 58x38 cm\", \"tokens\": [\"colour_white\"]}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/muskan-bank-weiss__AA-2120737-5-2.pdf",
+      "observed_at": "2026-11-30T15:22:24.652031Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "Two-page generic multilingual care sheet: mild soapy solution and retighten screws when necessary. Leather/direct-sun and rattan/radiator warnings are conditional material sections; this exact MUSKAN is painted solid birch, not leather or rattan. No numeric installed gap specified."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+            "observed_at": "2026-11-30T15:13:05.375248Z",
+            "locator": "#SEC_measurements-packaging / 503.459.57 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"503.459.57\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"54 cm\",\"Gewicht\":\"3.99 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.99",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/muskan-bank-weiss-50345957/",
+          "observed_at": "2026-11-30T15:13:05.375248Z",
+          "locator": "#SEC_measurements-packaging / 503.459.57 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"503.459.57\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"54 cm\",\"Gewicht\":\"3.99 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

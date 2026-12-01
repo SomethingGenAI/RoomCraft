@@ -1,0 +1,50 @@
+{
+  "id": "beta_catalogue_policy_proposal_v1",
+  "max_price_age_hours": 24,
+  "max_availability_age_hours": 6,
+  "max_delivery_age_hours": 24,
+  "style_tags": [
+    "appearance_ash_effect",
+    "appearance_oak_effect",
+    "appearance_oak_named_decor_foil",
+    "appearance_walnut_effect",
+    "colour_anthracite",
+    "colour_beige",
+    "colour_black",
+    "colour_black_brown",
+    "colour_blue",
+    "colour_brown",
+    "colour_dark_grey",
+    "colour_green",
+    "colour_grey",
+    "colour_grey_beige",
+    "colour_grey_green",
+    "colour_light_brown",
+    "colour_light_grey",
+    "colour_white",
+    "construction_upholstered",
+    "finish_lasiert",
+    "finish_stained",
+    "surface_birch_veneer",
+    "surface_frosted_glass",
+    "surface_oak_veneer"
+  ],
+  "heuristics": {
+    "fixed_chair_straight_pullback_v1": {
+      "id": "fixed_chair_straight_pullback_v1",
+      "method": "depth_ratio",
+      "categories": [
+        "chair"
+      ],
+      "numerator": 1,
+      "denominator": 1,
+      "minimum_cm": 60,
+      "rationale": "DRAFT, not physically validated: reserve max(ceil(complete assembled depth), 60 cm) behind the backrest of a source-reviewed fixed chair for straight rear translation. The 60 cm floor is our engineering assumption, not a manufacturer requirement. No lateral or forward translation is modelled; zero there concerns fixed mechanical parts only. Front approach is separately required. Does not certify human width, knees, standing headroom, desk pairing, simultaneous passage or accessibility. Excludes swivel, tilt, recline and folding. Sources below provide contextual planning guidance, not validation of this formula. See clearance-heuristics.md for exact excerpts, limitations and physical validation protocol.",
+      "validation_evidence": [
+        "https://media.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf",
+        "https://www.ikea.com/gb/en/cat/dining-tables-21825/"
+      ]
+    }
+  },
+  "approval": null
+}

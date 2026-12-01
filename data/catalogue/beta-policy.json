@@ -1,0 +1,71 @@
+{
+  "id": "beta_catalogue_policy_v1",
+  "max_price_age_hours": 720,
+  "max_availability_age_hours": 720,
+  "max_delivery_age_hours": 720,
+  "style_tags": [
+    "appearance_ash_effect",
+    "appearance_oak_effect",
+    "appearance_oak_named_decor_foil",
+    "appearance_walnut_effect",
+    "colour_anthracite",
+    "colour_beige",
+    "colour_black",
+    "colour_black_brown",
+    "colour_blue",
+    "colour_brown",
+    "colour_dark_grey",
+    "colour_green",
+    "colour_grey",
+    "colour_grey_beige",
+    "colour_grey_green",
+    "colour_light_brown",
+    "colour_light_grey",
+    "colour_white",
+    "construction_upholstered",
+    "finish_lasiert",
+    "finish_stained",
+    "surface_birch_veneer",
+    "surface_frosted_glass",
+    "surface_oak_veneer"
+  ],
+  "heuristics": {
+    "fixed_chair_straight_pullback_v1": {
+      "id": "fixed_chair_straight_pullback_v1",
+      "method": "depth_ratio",
+      "categories": [
+        "chair"
+      ],
+      "numerator": 1,
+      "denominator": 1,
+      "minimum_cm": 60,
+      "rationale": "Accepted provisional beta assumption; not physically validated: reserve max(ceil(complete assembled depth), 60 cm) behind the backrest of a source-reviewed fixed chair for straight rear translation. The 60 cm floor is our engineering assumption, not a manufacturer requirement. No lateral or forward translation is modelled; zero there concerns fixed mechanical parts only. Front approach is separately required. Does not certify human width, knees, standing headroom, desk pairing, simultaneous passage or accessibility. Excludes swivel, tilt, recline and folding. Sources below provide contextual planning guidance, not validation of this formula. See clearance-heuristics.md for exact excerpts, limitations and physical validation protocol.",
+      "validation_evidence": [
+        "https://media.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf",
+        "https://www.ikea.com/gb/en/cat/dining-tables-21825/"
+      ]
+    },
+    "fixed_bed_long_side_approach_v1": {
+      "id": "fixed_bed_long_side_approach_v1",
+      "method": "fixed_allowance",
+      "categories": [
+        "bed"
+      ],
+      "allowance_cm": 80,
+      "rationale": "Accepted provisional beta assumption; not physically validated: 80 cm at each configured long approach side of a complete fixed frame/base/mattress with no operating storage or transformation. The value rounds the cited general retailer recommendation of at least 76 cm around a bed upward; the selected sides and omission of an unused head/foot-side allowance remain explicit RoomCraft configuration choices. It is not manufacturer endorsement of that configuration or proof of bed-making, sitting/standing headroom, human width, accessibility or comfort. Source-backed zero mechanical extension is required on the chosen sides. This rule cannot cover storage drawers, lifts, wheeled boxes or underbeds. See clearance-heuristics.md.",
+      "validation_evidence": [
+        "https://www.dunelm.com/info/buying-guides/beds-buying-guide"
+      ]
+    }
+  },
+  "approval": {
+    "content_hash": "sha256:9c7060dedfe1e8d0a3aaaa1059b7a5da05a56e182d082325d4c80b7d7907230b",
+    "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+    "reviewed_at": "2026-11-29T15:40:56.973355Z",
+    "rationale": "Nam explicitly requested a one-month freshness limit for all items for the local demo. Record one month as 30 days (720 hours) for price, destination availability and delivery evidence, including required assembly components. Source observation dates, product and quote reviews, explicit price validity dates, clearance heuristics and eligibility requirements remain unchanged. This temporary demo tolerance is not a new retailer check or assurance of current stock or prices."
+  },
+  "allowed_bed_access_profiles": [
+    "single_left",
+    "single_right"
+  ]
+}

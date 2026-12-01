@@ -1,0 +1,161 @@
+{
+  "id": "ikea_40277143",
+  "retailer_id": "ikea_de",
+  "variant_id": "40277143",
+  "product_url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+  "title": "GNEDBY Regal - weiß 202 cm",
+  "category": "shelf",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/gnedby-regal-weiss__1602135_pe1043227_s5.jpg",
+  "image_sha256": "sha256:2fb3a28effcbebe174337db193cd3bf9f51a393c699d25e35548db6987cbc617",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+    "observed_at": "2026-11-28T17:41:58.269712Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"402.771.43\",\"name\":\"GNEDBY Regal - weiß 202 cm\",\"width\":\"20 cm\",\"depth\":\"17 cm\",\"height\":\"202 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "20",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "17",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "202",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "observed_at": "2026-11-28T17:41:58.269712Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"20 cm\",\"depth\":\"17 cm\",\"height\":\"202 cm\"},\"assembled_measurements\":{\"Breite\":\"20 cm\",\"Tiefe\":\"17 cm\",\"Höhe\":\"202 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "25",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "observed_at": "2026-11-28T17:41:58.269712Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"25\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "observed_at": "2026-11-28T17:41:58.269712Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "fixed_allowance",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "fixed_storage_front_approach_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf",
+      "observed_at": "2026-11-28T21:42:47.627313+00:00",
+      "locator": "Official manual AA-987289-9-2; completed review of all 20 pages; parts pp. [12], anchoring pp. [18], configuration pp. [16, 17]; normal-use body mechanisms only; proposed fixed front approach under unapproved policy",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\", \"proposed_human_approach\": {\"prepared_at\": \"2026-11-29T10:37:09.827770+00:00\", \"policy_id\": \"beta_catalogue_policy_proposal_v2\", \"heuristic_id\": \"fixed_storage_front_approach_v1\", \"side\": \"front\", \"allowance_cm\": 60, \"status\": \"Unapproved engineering assumption; not an IKEA measurement or human test.\", \"scope\": \"Single-user retrieval strip in front of the fixed open configuration only. No extra mechanism bound, mounting clearance, body width, standing headroom, accessibility or physical usability is established.\"}}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf",
+    "observed_at": "2026-11-28T21:42:47.627313+00:00",
+    "locator": "Official manual AA-987289-9-2; completed review of all 20 pages; parts pp. [12], anchoring pp. [18], configuration pp. [16, 17]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "observed_at": "2026-11-28T17:41:58.269712Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Bitte beachten, dass zwischen der Oberseite des Möbelstücks und der Decke genügend Platz sein muss, damit das Produkt an der Wand verankert werden kann. Platz für 180 CDs oder 88 DVDs. Passt zu BILLY Bücherregal. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "observed_at": "2026-11-28T17:41:58.269712Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf",
+      "observed_at": "2026-11-28T21:42:47.627313+00:00",
+      "locator": "Official manual AA-987289-9-2; completed review of all 20 pages; parts pp. [12], anchoring pp. [18], configuration pp. [16, 17]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Standalone option uses one top L-bracket to the rear wall. A separate diagram connects GNEDBY beside other shelving; only standalone wall attachment is reviewed here.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "observed_at": "2026-11-28T17:41:58.269712+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40277143 / style-review-2026-11-28.json records[41] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40277143, field name\",\"value\":\"GNEDBY Regal - weiß 202 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40277143, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40277143, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "18",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "211",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+            "observed_at": "2026-11-28T17:41:58.269712Z",
+            "locator": "#SEC_measurements-packaging / 402.771.43 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"402.771.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"18 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"211 cm\",\"Gewicht\":\"11.48 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "11.48",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+          "observed_at": "2026-11-28T17:41:58.269712Z",
+          "locator": "#SEC_measurements-packaging / 402.771.43 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"402.771.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"18 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"211 cm\",\"Gewicht\":\"11.48 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}
