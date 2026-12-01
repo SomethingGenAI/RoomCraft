@@ -70,6 +70,31 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Operator source acquisition and refresh slice (1 December 2026)
+
+Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's
+authorized PR split. Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This
+implements the existing operator workflow without new observations, policy acceptance or
+product approvals.
+
+- Source acquisition selects exact IKEA Germany/JYSK Germany products and public HTTPS paths,
+  bounds requests/bytes/time/products and preserves immutable input/response/receipt evidence
+  in a new run directory. No retries or background scheduling; denial responses stop the batch.
+- Offline parsing verifies product/offer identity and assembled dimensions independently of
+  packaging. Package counts/components must reconcile; missing source facts remain missing.
+- Source refresh requires an aware actual acquisition time, rejects backward/future dates and
+  clears approval, image hashes, assembly/completeness, installation and reviewed bed profiles.
+  Failed acquisition/parsing leaves the prior input intact; successful candidates need review.
+- Postcode stock refresh changes availability and clears approval while retaining other facts.
+  Its provider response timestamp controls age, so a later capture cannot renew cached stock.
+  Stock does not prove a delivery fee, complete-basket fulfilment or quantity reservation.
+- Freshness thresholds remain explicit catalogue policy. Bounded acquisition configuration
+  stays in `AcquisitionLimits`; no model/provider configuration or schema expansion is required.
+  These are operator commands, not agent tools or implicit permission for recurring scraping.
+
+See [acquisition/refresh](../data/catalogue/refresh.md) and [availability](../data/catalogue/availability.md).
+Ordinary checks inject source fragments/transport and make no retailer or model calls.
+
 ### Catalogue validation and immutable storage slice (1 December 2026)
 
 Extracted from engineering `4f4fa68` after the core slice, under Nam's authorized PR split.
