@@ -1,0 +1,52 @@
+"""RoomCraft shared room/plan schema (v1). Pydantic models are the source of truth."""
+
+from .common import SCHEMA_VERSION, Placement, Point, footprint
+from .plan import (
+    CatalogueItem,
+    ItemPlacement,
+    OwnedRef,
+    Plan,
+    Preference,
+    ProductSnapshot,
+    Verification,
+    Violation,
+    can_show_plan,
+    check_plan_against_room,
+    compute_input_hash,
+    is_verification_current,
+)
+from .room import (
+    DoorOpening,
+    KeepFreeZone,
+    Obstacle,
+    OwnedItem,
+    Room,
+    SlopedZone,
+    WindowOpening,
+)
+
+__all__ = [
+    "SCHEMA_VERSION",
+    "CatalogueItem",
+    "DoorOpening",
+    "ItemPlacement",
+    "KeepFreeZone",
+    "Obstacle",
+    "OwnedItem",
+    "OwnedRef",
+    "Placement",
+    "Plan",
+    "Point",
+    "Preference",
+    "ProductSnapshot",
+    "Room",
+    "SlopedZone",
+    "Verification",
+    "Violation",
+    "WindowOpening",
+    "can_show_plan",
+    "check_plan_against_room",
+    "compute_input_hash",
+    "footprint",
+    "is_verification_current",
+]

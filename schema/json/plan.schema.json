@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/plan.schema.json",
+  "$defs": {
+    "CatalogueItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source": {
+          "const": "catalogue",
+          "type": "string"
+        },
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/ProductSnapshot"
+        },
+        "role": {
+          "enum": [
+            "must_have",
+            "optional"
+          ],
+          "type": "string"
+        },
+        "priority": {
+          "description": "1 = most important. Unique within a plan. The revision rule drops the optional item with the highest number first.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pinned": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "product_id",
+        "snapshot",
+        "role",
+        "priority"
+      ],
+      "title": "CatalogueItem",
+      "type": "object"
+    },
+    "ItemPlacement": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "x_cm": {
+          "description": "Left edge of the footprint after rotation.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Top edge of the footprint after rotation.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rotation": {
+          "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item",
+        "x_cm",
+        "y_cm",
+        "rotation"
+      ],
+      "title": "ItemPlacement",
+      "type": "object"
+    },
+    "OwnedRef": {
+      "additionalProperties": false,
+      "description": "Reference to an owned item in the room. Its size and position come from the room.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source": {
+          "const": "owned",
+          "type": "string"
+        },
+        "owned_item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "owned_item_id"
+      ],
+      "title": "OwnedRef",
+      "type": "object"
+    },
+    "Preference": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "near",
+            "far_from",
+            "facing",
+            "against_wall"
+          ],
+          "type": "string"
+        },
+        "item": {
+          "description": "Plan item the preference is about.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+        },
+        "weight": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "item",
+        "weight"
+      ],
+      "title": "Preference",
+      "type": "object"
+    },
+    "ProductSnapshot": {
+      "additionalProperties": false,
+      "description": "Product data as it was when the plan was made. Prices change; plans stay reproducible.",
+      "properties": {
+        "w_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "front_clearance_cm": {
+          "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delivery_fee_cents": {
+          "description": "Delivery fee for this item; counted in the plan total and the budget check.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "height_cm",
+        "front_clearance_cm",
+        "price_cents",
+        "delivery_fee_cents",
+        "price_checked_at"
+      ],
+      "title": "ProductSnapshot",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "checker_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "input_hash": {
+          "description": "compute_input_hash() of the room and plan inputs this result was made for.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "total_cents": {
+          "description": "Sum of price and delivery fee of all catalogue items.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Violation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "checker_version",
+        "checked_at",
+        "input_hash",
+        "total_cents"
+      ],
+      "title": "Verification",
+      "type": "object"
+    },
+    "Violation": {
+      "additionalProperties": false,
+      "description": "Structured finding. User-facing text is written from these numbers, never generated.",
+      "properties": {
+        "code": {
+          "enum": [
+            "OUT_OF_ROOM",
+            "ITEM_OVERLAP",
+            "OBSTACLE_OVERLAP",
+            "KEEP_FREE_BLOCKED",
+            "DOOR_SWING_BLOCKED",
+            "CLEARANCE_BLOCKED",
+            "WINDOW_BLOCKED",
+            "CEILING_TOO_LOW",
+            "NO_WALKWAY",
+            "OVER_BUDGET",
+            "MISSING_MUST_HAVE",
+            "UNPLACED_ITEM"
+          ],
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Opening, obstacle or item the violation is against."
+        },
+        "amount_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "E.g. how far a wardrobe reaches into a door swing."
+        },
+        "amount_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "E.g. how far the plan is over budget."
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Violation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "id": {
+      "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "type": "string"
+    },
+    "room_id": {
+      "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "type": "string"
+    },
+    "room_revision": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "catalogue_snapshot": {
+      "description": "Identifies the catalogue version used (format: see docs/decisions.md).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "budget_cents": {
+      "description": "Amount in whole euro cents.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "catalogue": "#/$defs/CatalogueItem",
+            "owned": "#/$defs/OwnedRef"
+          },
+          "propertyName": "source"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CatalogueItem"
+          },
+          {
+            "$ref": "#/$defs/OwnedRef"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "preferences": {
+      "items": {
+        "$ref": "#/$defs/Preference"
+      },
+      "type": "array"
+    },
+    "placements": {
+      "items": {
+        "$ref": "#/$defs/ItemPlacement"
+      },
+      "type": "array"
+    },
+    "verification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Verification"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Empty until the plan has been checked."
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "room_id",
+    "room_revision",
+    "catalogue_snapshot",
+    "budget_cents",
+    "items"
+  ],
+  "title": "Plan",
+  "type": "object"
+}

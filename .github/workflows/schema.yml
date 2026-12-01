@@ -1,0 +1,36 @@
+name: schema
+
+on:
+  pull_request:
+    paths: ["schema/**", ".github/workflows/schema.yml", "pyproject.toml", "uv.lock"]
+  push:
+    branches: [main]
+    paths: ["schema/**"]
+
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: schema
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same toolchain as the rest of the repo: uv workspace, Python from .python-version.
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+
+      - name: Generated files are up to date
+        run: |
+          uv run python scripts/export_json_schema.py
+          npm run gen:ts
+          git diff --exit-code -- json ts || {
+            echo "::error::schema/json or schema/ts is out of date. Run 'uv run python scripts/export_json_schema.py && npm run gen:ts' in schema/ and commit."
+            exit 1
+          }
