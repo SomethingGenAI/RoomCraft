@@ -893,6 +893,309 @@
       "title": "CatalogueQuoteOptions",
       "type": "object"
     },
+    "CatalogueRAGContext": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/GroundedCatalogueProduct"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "fulfilment_mode": {
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "requires_plan_verification": {
+          "const": true,
+          "default": true,
+          "type": "boolean"
+        },
+        "delivery_cost_status": {
+          "enum": [
+            "complete_order_quote_required",
+            "self_transport_stock_unconfirmed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "request_hash",
+        "preference_revision",
+        "products",
+        "fulfilment_mode",
+        "delivery_cost_status"
+      ],
+      "title": "CatalogueRAGContext",
+      "type": "object"
+    },
+    "CatalogueRecommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/GroundedCatalogueProduct"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "media": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductMedia"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo_status": {
+          "enum": [
+            "ready",
+            "missing",
+            "rights_unconfirmed",
+            "restricted",
+            "permission_expired"
+          ],
+          "type": "string"
+        },
+        "compatible_variant_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "related_to_passed_family": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "facts",
+        "cosine_similarity",
+        "photo_status",
+        "compatible_variant_product_ids"
+      ],
+      "title": "CatalogueRecommendation",
+      "type": "object"
+    },
+    "CatalogueRecommendationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "query": {
+          "$ref": "#/$defs/EmbeddingVector"
+        },
+        "categories": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z_ ]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "limit": {
+          "default": 2,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "feedback": {
+          "items": {
+            "$ref": "#/$defs/ProductFeedback"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "exclude_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "disliked_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "max_unit_price_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "preference_revision",
+        "query"
+      ],
+      "title": "CatalogueRecommendationRequest",
+      "type": "object"
+    },
+    "CatalogueRecommendations": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "space": {
+          "$ref": "#/$defs/EmbeddingSpace"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "empty"
+          ],
+          "type": "string"
+        },
+        "hits": {
+          "items": {
+            "$ref": "#/$defs/CatalogueRecommendation"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "unsupported_categories": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z_ ]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "fulfilment_mode": {
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bed_access_profile": {
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        },
+        "assessed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "requires_plan_verification": {
+          "const": true,
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "media_snapshot",
+        "request_hash",
+        "preference_revision",
+        "space",
+        "status",
+        "hits",
+        "excluded",
+        "unsupported_categories",
+        "fulfilment_mode",
+        "postal_code",
+        "bed_access_profile",
+        "assessed_at"
+      ],
+      "title": "CatalogueRecommendations",
+      "type": "object"
+    },
     "CatalogueThemeHints": {
       "additionalProperties": false,
       "properties": {
@@ -2279,6 +2582,93 @@
       "title": "FulfilmentEvidence",
       "type": "object"
     },
+    "GroundedCatalogueProduct": {
+      "additionalProperties": false,
+      "description": "Code-selected trusted numbers plus explicitly untrusted text for the existing agent.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "category": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "merchandise_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "depth_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "untrusted_retailer_text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "category",
+        "merchandise_cents",
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "product_url",
+        "source_attribute_tags",
+        "untrusted_retailer_text"
+      ],
+      "title": "GroundedCatalogueProduct",
+      "type": "object"
+    },
     "ImageRights": {
       "additionalProperties": false,
       "description": "An operator's sourced rights record, never supplied by the recommendation model.",
@@ -3086,6 +3476,35 @@
       "title": "ProductAssessment",
       "type": "object"
     },
+    "ProductFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "vote": {
+          "enum": [
+            "like",
+            "pass"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "vote"
+      ],
+      "title": "ProductFeedback",
+      "type": "object"
+    },
     "ProductMedia": {
       "additionalProperties": false,
       "properties": {
@@ -3457,7 +3876,8 @@
                 "WRONG_SPACE",
                 "WRONG_INPUT_KIND",
                 "CATEGORY_FILTER",
-                "PRICE_FILTER"
+                "PRICE_FILTER",
+                "USER_EXCLUDED"
               ],
               "type": "string"
             }

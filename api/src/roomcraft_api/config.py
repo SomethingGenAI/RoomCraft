@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     embedding_image_usd_per_million_tokens: Decimal = Field(default=Decimal("0.45"), gt=0)
     # Reserve at least the documented per-request token ceiling, even if usage is absent.
     embedding_reservation_tokens: int = Field(default=8192, ge=8192)
+    catalogue_like_weight: float = Field(default=0.5, ge=0, le=5, allow_inf_nan=False)
+    catalogue_pass_weight: float = Field(default=0.25, ge=0, le=5, allow_inf_nan=False)
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
     session_spend_cap_eur: float = 0.50

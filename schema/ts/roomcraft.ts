@@ -1218,6 +1218,922 @@ export interface EligibilityIssue {
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueRAGContext".
+ */
+export interface CatalogueRAGContext {
+  catalogue_snapshot: string;
+  request_hash: string;
+  preference_revision: number;
+  /**
+   * @maxItems 20
+   */
+  products:
+    | []
+    | [GroundedCatalogueProduct]
+    | [GroundedCatalogueProduct, GroundedCatalogueProduct]
+    | [GroundedCatalogueProduct, GroundedCatalogueProduct, GroundedCatalogueProduct]
+    | [GroundedCatalogueProduct, GroundedCatalogueProduct, GroundedCatalogueProduct, GroundedCatalogueProduct]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ]
+    | [
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct,
+        GroundedCatalogueProduct
+      ];
+  fulfilment_mode: "delivery" | "self_transport";
+  requires_plan_verification?: true;
+  delivery_cost_status: "complete_order_quote_required" | "self_transport_stock_unconfirmed";
+}
+/**
+ * Code-selected trusted numbers plus explicitly untrusted text for the existing agent.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "GroundedCatalogueProduct".
+ */
+export interface GroundedCatalogueProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  variant_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  category: string;
+  /**
+   * Amount in whole euro cents.
+   */
+  merchandise_cents: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  width_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  depth_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  height_cm: number;
+  product_url: string;
+  /**
+   * @maxItems 100
+   */
+  source_attribute_tags: string[];
+  untrusted_retailer_text: string;
+  configuration_note?: string | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueRecommendation".
+ */
+export interface CatalogueRecommendation {
+  facts: GroundedCatalogueProduct;
+  cosine_similarity: number;
+  media?: ProductMedia | null;
+  photo_status: "ready" | "missing" | "rights_unconfirmed" | "restricted" | "permission_expired";
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  compatible_variant_product_ids: [string, ...string[]];
+  related_to_passed_family?: boolean;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueRecommendationRequest".
+ */
+export interface CatalogueRecommendationRequest {
+  catalogue_snapshot: string;
+  preference_revision: number;
+  query: EmbeddingVector;
+  /**
+   * @maxItems 20
+   */
+  categories?:
+    | []
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string]
+    | [string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ];
+  limit?: number;
+  /**
+   * @maxItems 500
+   */
+  feedback?: ProductFeedback[];
+  /**
+   * @maxItems 500
+   */
+  exclude_product_ids?: string[];
+  /**
+   * @maxItems 64
+   */
+  disliked_attribute_tags?: string[];
+  max_unit_price_cents?: number | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EmbeddingVector".
+ */
+export interface EmbeddingVector {
+  space: EmbeddingSpace;
+  input_kind: "image" | "text" | "style_mix";
+  source_hash: string;
+  /**
+   * @minItems 1
+   * @maxItems 8192
+   */
+  values: [number, ...number[]];
+  created_at: string;
+}
+/**
+ * Exact provider/model revision and preprocessing recipe shared by image/text vectors.
+ *
+ * The producer must confirm multimodal compatibility before using a real model.
+ * Merely constructing this metadata is not evidence of provider access or quality.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EmbeddingSpace".
+ */
+export interface EmbeddingSpace {
+  provider: "google";
+  model: string;
+  model_revision: string;
+  dimensions: number;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  recipe_id: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductFeedback".
+ */
+export interface ProductFeedback {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  variant_id: string;
+  vote: "like" | "pass";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueRecommendations".
+ */
+export interface CatalogueRecommendations {
+  catalogue_snapshot: string;
+  media_snapshot: string;
+  request_hash: string;
+  preference_revision: number;
+  space: EmbeddingSpace;
+  status: "ready" | "empty";
+  /**
+   * @maxItems 20
+   */
+  hits:
+    | []
+    | [CatalogueRecommendation]
+    | [CatalogueRecommendation, CatalogueRecommendation]
+    | [CatalogueRecommendation, CatalogueRecommendation, CatalogueRecommendation]
+    | [CatalogueRecommendation, CatalogueRecommendation, CatalogueRecommendation, CatalogueRecommendation]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ]
+    | [
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation,
+        CatalogueRecommendation
+      ];
+  excluded: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string;
+  };
+  /**
+   * @maxItems 20
+   */
+  unsupported_categories:
+    | []
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string]
+    | [string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ];
+  fulfilment_mode: "delivery" | "self_transport";
+  postal_code: string;
+  pickup_store_id?: string | null;
+  bed_access_profile: "catalogue_default" | "single_left" | "single_right";
+  assessed_at: string;
+  requires_plan_verification?: true;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "CatalogueThemeHints".
  */
 export interface CatalogueThemeHints {
@@ -1361,40 +2277,6 @@ export interface DoorOpening {
    * Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.
    */
   swing: "inward" | "outward";
-}
-/**
- * Exact provider/model revision and preprocessing recipe shared by image/text vectors.
- *
- * The producer must confirm multimodal compatibility before using a real model.
- * Merely constructing this metadata is not evidence of provider access or quality.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "EmbeddingSpace".
- */
-export interface EmbeddingSpace {
-  provider: "google";
-  model: string;
-  model_revision: string;
-  dimensions: number;
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  recipe_id: string;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "EmbeddingVector".
- */
-export interface EmbeddingVector {
-  space: EmbeddingSpace;
-  input_kind: "image" | "text" | "style_mix";
-  source_hash: string;
-  /**
-   * @minItems 1
-   * @maxItems 8192
-   */
-  values: [number, ...number[]];
-  created_at: string;
 }
 /**
  * Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
@@ -1582,7 +2464,8 @@ export interface RankingResult {
       | "WRONG_SPACE"
       | "WRONG_INPUT_KIND"
       | "CATEGORY_FILTER"
-      | "PRICE_FILTER";
+      | "PRICE_FILTER"
+      | "USER_EXCLUDED";
   };
 }
 /**

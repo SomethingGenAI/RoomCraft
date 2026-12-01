@@ -63,5 +63,6 @@ class RankingResult(StrictModel):
             "WRONG_INPUT_KIND",
             "CATEGORY_FILTER",
             "PRICE_FILTER",
+            "USER_EXCLUDED",
         ],
     ]

@@ -28,6 +28,14 @@ from .plan import (
     compute_input_hash,
     is_verification_current,
 )
+from .recommendations import (
+    CatalogueRAGContext,
+    CatalogueRecommendation,
+    CatalogueRecommendationRequest,
+    CatalogueRecommendations,
+    GroundedCatalogueProduct,
+    ProductFeedback,
+)
 from .room import (
     DoorOpening,
     KeepFreeZone,
@@ -49,6 +57,10 @@ __all__ = [
     "CatalogueFile",
     "CatalogueMedia",
     "CatalogueThemeHints",
+    "CatalogueRecommendation",
+    "CatalogueRecommendationRequest",
+    "CatalogueRecommendations",
+    "CatalogueRAGContext",
     "CatalogueValidation",
     "CheckPolicy",
     "CheckReport",
@@ -63,6 +75,7 @@ __all__ = [
     "ItemPlacement",
     "InputIssue",
     "ImageRights",
+    "GroundedCatalogueProduct",
     "KeepFreeZone",
     "Obstacle",
     "OwnedItem",
@@ -75,6 +88,7 @@ __all__ = [
     "ProductSnapshot",
     "ProductMedia",
     "ProductThemeHints",
+    "ProductFeedback",
     "RankedProduct",
     "RankingResult",
     "RecoveryFeedback",
