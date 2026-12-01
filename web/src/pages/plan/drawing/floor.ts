@@ -1,6 +1,7 @@
 import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '../model/room'
 import type { RoomDraft } from '../model/room'
 import { drawFurniture, furnitureKind } from './furniture'
+import { roomIssues } from '../model/validation'
 
 export function floorLayout(room: RoomDraft, width: number, availableHeight?: number) {
   const [w, d] = roomSize(room)
@@ -12,17 +13,12 @@ export function floorLayout(room: RoomDraft, width: number, availableHeight?: nu
 /** Draw the draft in centimetres; canvas scaling is presentation only. */
 export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true) {
   const [w, d] = roomSize(room)
+  const invalid = new Set(roomIssues(room).flatMap(issue => issue.ids))
   const { height, scale: s, left, top } = layout
   const X = (x: number) => left + x * s, Y = (y: number) => top + y * s
   function line(x: number, y: number, endX: number, endY: number, color = '#d9dadc', weight = 1) {
     ctx.beginPath(); ctx.moveTo(X(x), Y(y)); ctx.lineTo(X(endX), Y(endY))
     ctx.strokeStyle = color; ctx.lineWidth = weight; ctx.stroke()
-  }
-  function label(text: string, x: number, y: number, fill = '#55575c', background = '#f9f9fa') {
-    ctx.font = '500 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    const textWidth = ctx.measureText(text).width + 12
-    ctx.fillStyle = background; ctx.beginPath(); ctx.roundRect(x - textWidth / 2, y - 10, textWidth, 20, 3); ctx.fill()
-    ctx.fillStyle = fill; ctx.fillText(text, x, y)
   }
   ctx.clearRect(0, 0, width, height)
   ctx.fillStyle = '#fffefd'; ctx.fillRect(X(0), Y(0), w * s, d * s)
@@ -32,7 +28,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   }
   ctx.setLineDash([4, 4])
   for (const zone of room.keep_free_zones) {
-    ctx.fillStyle = '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
+    ctx.fillStyle = invalid.has(zone.id) ? '#d85b5b20' : '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
     ctx.fillRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
     ctx.strokeRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
     if (!zone.id.endsWith('_clearance')) {
@@ -52,7 +48,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     const span = wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
     line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#fffefd', 7)
     if (opening.kind === 'window') {
-      line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#b8deef', 7)
+      line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`) ? '#e5b3b3' : '#b8deef', 7)
       line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#6dacca', 1.5)
     } else {
       // Local x follows the wall clockwise; local y points into the room.
@@ -61,7 +57,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       if (opening.hinge === 'end') { ctx.translate(r, 0); ctx.scale(-1, 1) }
       if (opening.swing === 'outward') ctx.scale(1, -1)
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, 0, Math.PI / 2); ctx.closePath()
-      ctx.fillStyle = '#eceef080'; ctx.fill()
+      ctx.fillStyle = invalid.has(opening.id) ? '#d85b5b20' : '#eceef080'; ctx.fill()
       ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI / 2)
       ctx.strokeStyle = '#9b9da3'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([])
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, r); ctx.lineWidth = 2; ctx.stroke(); ctx.restore()
@@ -84,27 +80,23 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.translate(-original.w_cm / 2, -original.d_cm / 2); ctx.lineWidth = 1.2 / s
     drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id]); ctx.restore()
   }
+  for (const rect of editableRects(room)) {
+    if (room.openings.some(opening => opening.id === rect.id)) continue
+    if (!invalid.has(rect.id) && !invalid.has(`${rect.id}_clearance`)) continue
+    ctx.fillStyle = '#d85b5b20'; ctx.strokeStyle = '#b85a5a80'; ctx.lineWidth = 1
+    ctx.beginPath(); ctx.roundRect(X(rect.x_cm), Y(rect.y_cm), Math.max(6, rect.w_cm * s), Math.max(6, rect.d_cm * s), 2)
+    ctx.fill(); ctx.stroke()
+  }
   for (const y of [-30 / s, d + 30 / s]) {
     line(0, y, w, y)
     for (const x of [0, w]) line(x, y - 5 / s, x, y + 5 / s)
-    label(`${(w / 100).toFixed(2)} m`, X(w / 2), Y(y))
   }
   for (const x of [-30 / s, w + 30 / s]) {
     line(x, 0, x, d)
     for (const y of [0, d]) line(x - 5 / s, y, x + 5 / s, y)
-    ctx.save(); ctx.translate(X(x), Y(d / 2)); ctx.rotate(-Math.PI / 2)
-    label(`${(d / 100).toFixed(2)} m`, 0, 0); ctx.restore()
   }
   for (const handle of resizeHandles(room, selected)) {
     ctx.beginPath(); ctx.roundRect(X(handle.x) - 5, Y(handle.y) - 5, 10, 10, 3)
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#9497a1'; ctx.lineWidth = 1.3; ctx.stroke()
-  }
-  const active = editableRects(room).find(item => item.id === selected)
-  if (active) {
-    const opening = room.openings.find(item => item.id === selected)
-    const owned = room.owned_items.find(item => item.id === selected)
-    const name = active.label ?? (opening ? opening.kind[0].toUpperCase() + opening.kind.slice(1) : 'Element')
-    const text = `${name} · ${opening ? opening.width_cm : `${owned?.w_cm ?? active.w_cm} × ${owned?.d_cm ?? active.d_cm}`} cm`
-    label(text, X(active.x_cm + active.w_cm / 2), Y(active.y_cm) - 14, '#765037', '#fdfcf9')
   }
 }
