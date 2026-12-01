@@ -302,5 +302,38 @@
         "expected_count": 17
       }
     ]
-  }
+  },
+  "optional_integrations": [
+    {
+      "id": "picks-media",
+      "activate_when": "picks-media.json",
+      "files": [
+        "picks-media.json",
+        "picks-media-source-audit.json",
+        "picks-media-review.md"
+      ],
+      "role": "Exact variant media and dated source/rights audit from the PR15-based Picks stack.",
+      "validation": "File/envelope coverage here; CatalogueMedia and source joins in the feature tests. Rights remain unconfirmed."
+    },
+    {
+      "id": "picks-themes",
+      "activate_when": "picks-theme-hints.json",
+      "files": [
+        "picks-theme-hints.json",
+        "picks-theme-coverage.md"
+      ],
+      "role": "Source/image-bound proposed theme coordination hints and readable coverage.",
+      "validation": "File/envelope coverage here; CatalogueThemeHints, eligibility and complete-price coverage in feature tests. No human style approval."
+    },
+    {
+      "id": "picks-rag-dev",
+      "activate_when": "picks-rag-dev-queries.json",
+      "files": [
+        "picks-rag-dev-queries.json",
+        "picks-rag-flow-example.json"
+      ],
+      "role": "Actual authored Gemini query vectors and an independently checked authored room flow.",
+      "validation": "File/envelope coverage here; model/template/identity and independent-checker regressions in feature tests. No live B UI/agent, physical or UAT claim."
+    }
+  ]
 }

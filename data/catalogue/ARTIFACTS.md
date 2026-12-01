@@ -107,3 +107,16 @@ evidence slice. The index covers the combined tree; earlier slices have their ow
 artifact checks. Full CLIP validation belongs
 with the evaluation module that owns `ClipVector`; the API artifact tests intentionally
 do not import evaluation code. No evidence can be dropped merely to make CI green.
+
+## Picks media/RAG integration
+
+The separate PR #15-based Picks stack introduces seven catalogue artifacts: three media
+files, two proposed-theme files and two authored RAG development/evidence files. They are
+registered as three optional integration stages. The historical 88-file top-level inventory
+above describes this evidence branch before those stages land; the complete union has 95.
+Each stage may be absent, but once any of its files is installed all its files are required.
+Unknown files and duplicate classifications still fail.
+
+The feature stack's tests validate exact media/SKU/image joins, proposed-theme bindings and
+the real-vector/independent-fit flow. This index adds portable file/envelope coverage; it
+does not grant image rights, approve aesthetic labels or establish physical/UAT results.

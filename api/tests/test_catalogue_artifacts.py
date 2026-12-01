@@ -68,6 +68,25 @@ def _read(name: str) -> dict[str, Any]:
     return json.loads((ROOT / name).read_text())
 
 
+def _integration_files(root: Path) -> list[str]:
+    """Independent feature stacks may be absent, but an installed stage must be complete."""
+    integrations = INDEX.get("optional_integrations", [])
+    ids = [integration["id"] for integration in integrations]
+    assert len(set(ids)) == len(ids), "duplicate optional integration IDs"
+    files = []
+    for integration in integrations:
+        names = integration["files"]
+        assert integration["role"] and integration["validation"] and names
+        assert integration["activate_when"] in names
+        if any((root / name).is_file() for name in names):
+            assert all((root / name).is_file() for name in names), (
+                "incomplete optional integration",
+                integration["id"],
+            )
+            files.extend(names)
+    return files
+
+
 def _sha256(name: str) -> str:
     return "sha256:" + hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
 
@@ -108,6 +127,7 @@ def test_index_classifies_every_artifact_once() -> None:
     assert INDEX["version"] == 1
     assert len(GROUPS) == len(INDEX["groups"])
     declared = [name for group in GROUPS.values() for name in group["files"]]
+    declared.extend(_integration_files(ROOT))
     for family in INDEX["product_families"]:
         paths = sorted((ROOT / family["directory"]).glob("*.json"))
         assert len(paths) == family["expected_records"]
@@ -134,9 +154,23 @@ def test_index_classifies_every_artifact_once() -> None:
         assert group["role"] and group["validation"] and group["files"]
 
 
+def test_partial_picks_stage_is_not_silently_ignored(tmp_path: Path) -> None:
+    # A single real stage marker without its audit/companion files must block classification.
+    (tmp_path / "picks-media.json").write_text("{}")
+    with pytest.raises(AssertionError, match="incomplete optional integration"):
+        _integration_files(tmp_path)
+
+
 @pytest.mark.parametrize(
     "name",
-    sorted(name for group in GROUPS.values() for name in group["files"] if name.endswith(".json")),
+    sorted(
+        name
+        for name in (
+            [name for group in GROUPS.values() for name in group["files"]]
+            + _integration_files(ROOT)
+        )
+        if name.endswith(".json")
+    ),
 )
 def test_json_artifacts_have_object_envelopes_only(name: str) -> None:
     # Syntax/envelope coverage only. This is NOT a schema for research prose/receipts.
