@@ -13,7 +13,7 @@ import { PlanToolbar } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
-import { RoomPhotos } from '../../furnish/RoomPhotos'
+import { PhotoView } from '../../furnish/photo/PhotoView'
 import { isMockFurniture } from '../../furnish/mocks'
 
 type Props = {
@@ -47,8 +47,10 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
 }
 
 export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
-  const [photoView, setPhotoView] = useState(false)
-  const showingPhotos = photoView && photos.length > 0
+  // 'photos' replaces the 2D canvas; 'split' shows both, and either can be edited.
+  const [photoView, setPhotoView] = useState<'off' | 'photos' | 'split'>('off')
+  const showingPhotos = photoView === 'photos' && photos.length > 0
+  const splitting = photoView === 'split' && photos.length > 0
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
@@ -112,18 +114,21 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], roo
     event.dataTransfer.dropEffect = 'copy'
   }
 
-  return <div className="drawing-column">
+  return <div className={`drawing-column${splitting ? ' is-split' : ''}`}>
     <PlanToolbar zoom={zoom} panMode={panMode} grid={grid} measurements={measurements}
-      photoView={showingPhotos} onPhotoView={photos.length ? setPhotoView : undefined}
+      photoView={showingPhotos} splitView={splitting}
+      onPhotoView={photos.length ? active => setPhotoView(active ? 'photos' : 'off') : undefined}
+      onSplitView={photos.length ? () => setPhotoView(splitting ? 'off' : 'split') : undefined}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
       onZoom={zoomTo} onPan={setPanMode} onFit={fit}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
-    <div className="surface" hidden={showingPhotos}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className="split-views"><div className="surface" hidden={showingPhotos}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !isMockFurniture(item.id)).length} owned items. ${room.owned_items.filter(item => isMockFurniture(item.id)).length} mock items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
       {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
-    {showingPhotos && <RoomPhotos files={photos} />}
-    <div className="drawing-status"><p className="plan-help">{showingPhotos ? 'Use the arrows to browse your room photos.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
+    {(showingPhotos || splitting) && <PhotoView photos={photos} room={room} saved={saved} selected={selected} locked={locked}
+      onSelect={onSelect} onPreview={onPreview} onCommit={onCommit} />}</div>
+    <div className="drawing-status"><p className="plan-help">{showingPhotos || splitting ? 'Drag new furniture in the photo or the plan; both follow. Use the arrows to browse photos.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
   </div>
 }
