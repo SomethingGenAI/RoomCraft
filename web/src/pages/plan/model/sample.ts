@@ -14,6 +14,7 @@ export function createRoom(example: boolean): RoomDraft {
     obstacles: example ? [{ id: 'sample_radiator', kind: 'radiator', label: 'Radiator', x_cm: 186, y_cm: 0, w_cm: 133, d_cm: 17, height_cm: 60 }] : [],
     keep_free_zones: example ? [{ id: 'sample_window_clearance', label: 'Window access (demo assumption)', x_cm: 15, y_cm: 0, w_cm: 310, d_cm: 10 }] : [],
     sloped_zones: [],
+    wall_anchor_permissions: [],
     owned_items: example ? [
       { id: 'sample_bed', label: 'Existing bed', w_cm: 144, d_cm: 209, height_cm: 88, mode: 'fixed', placement: { x_cm: 196, y_cm: 291, rotation: 0 } },
       { id: 'sample_nightstand', label: 'Existing nightstand', w_cm: 40, d_cm: 44, height_cm: 52, mode: 'fixed', placement: { x_cm: 154, y_cm: 453, rotation: 0 } },

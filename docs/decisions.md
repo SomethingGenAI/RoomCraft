@@ -70,6 +70,55 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Core engine extraction and boundary (1 December 2026)
+
+Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
+Luis's PR #7 review requested separate core, catalogue, refresh, retrieval, evaluation and
+optional Feng Shui PRs. Nam authorized the split. The source is engineering commit
+`4f4fa68ec993deaef6888bbb4ed6904c78319389` (engine code last changed in `2d94178`); original
+history and contributor authors remain on `ROO-19/verified-engine`. The original schema tip
+`fbd6b80` and main's squash `8049ff2` have identical trees, so this branch starts from current
+main `18de075` without replaying the duplicate schema ancestry or removing Dennis's UI.
+
+The core retains current hard contracts together: polygon geometry, directional operation
+space, standing headroom, permanent wall anchoring, complete purchase lines, delivery rules,
+exact quotes and explicit self-transport. These are required by placement and independent
+verification. Catalogue source intake/approval, embeddings, research data and evaluation
+implementations follow separately. No provider, agent tool or product endpoint is added.
+Optional Feng Shui types/objectives/reports are deferred; unsupported optional input remains
+rejected by strict schema validation rather than silently ignored.
+
+- Coordinates and money retain the original schema conventions below. Room outlines may be
+  simple concave/diagonal polygons; furniture, obstacles and keep-free zones remain rectangular.
+  No curved walls or holes. Diagonal-wall slopes/anchors remain unsupported.
+- Code supplies `VerificationContext` with trusted budget/product facts, exact catalogue
+  identity, pins, required items, access sides, entrance and policy. The candidate cannot
+  authorize itself. The policy explicitly supplies walking width and a bounded 5 cm grid;
+  optional standing headroom applies to walking/use envelopes. No physical-use assumption
+  is promoted to a sourced measurement by this engine contract.
+- `SolveResult` distinguishes verified, infeasible, timeout, search limit, invalid input and
+  error. Only verified results release a plan after the independent checker passes and its
+  exact-input/context identity matches. A changed room, budget, pin, product or delivery
+  choice requires a new report. Frontend hash checks cannot authenticate product facts.
+- Recovery records initial attempt plus at most three revisions, tries deterministic optional
+  removal before substitution, and preserves owned/must-have/pinned identities and assemblies.
+  It cannot change the budget, delivery mode, store or destination. Current exact basket
+  quotation is required after each selection change. A timeout is not proof of infeasibility.
+- Solver and checker independently reconstruct hard geometry/access/costs. The checker may
+  share schema and raw input, never solver preprocessing/predicates. Complete assemblies
+  remain one plan item; required SKU quantities and purchase totals remain explicit.
+- Wall permissions are trusted user confirmations tied to exact products/owned items. They
+  do not certify wall strength/fixings. Permanent extra installed height is checked when
+  recorded; temporary assembly/raising/tool workspace is outside final-layout verification.
+- Source-bound explanation facts come from fresh checker results and trusted lookup. Model
+  prose cannot fabricate numbers or relax hard constraints. This implements engine feedback
+  support; B still owns production orchestration, model calls and the user flow.
+
+These implemented outcomes supersede the earlier open solver-outcome/revision implementation
+proposals above; broader B intake/persistence decisions and human boundary review remain open.
+See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
+and the held-out final evaluation are not supplied by this extraction.
+
 ### Branch naming (whole repo)
 
 **Status:** decided by Luis, 25 Nov 2026.

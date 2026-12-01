@@ -16,7 +16,7 @@
           "type": "integer"
         },
         "offset_cm": {
-          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "description": "Physical distance along the wall from its start corner to the opening.",
           "minimum": 0,
           "type": "integer"
         },
@@ -38,7 +38,7 @@
           "type": "string"
         },
         "swing": {
-          "description": "Inward doors block a width x width square inside the room; outward doors block nothing.",
+          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
           "enum": [
             "inward",
             "outward"
@@ -206,9 +206,38 @@
           "exclusiveMinimum": 0,
           "type": "integer"
         },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "front_clearance_cm": {
           "default": 0,
           "description": "Free space needed in front, e.g. for wardrobe doors or drawers.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
           "minimum": 0,
           "type": "integer"
         },
@@ -301,7 +330,7 @@
     },
     "SlopedZone": {
       "additionalProperties": false,
-      "description": "Sloped ceiling along one whole wall, rising linearly into the room.",
+      "description": "Sloped ceiling along one horizontal or vertical wall, rising linearly inward.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -332,6 +361,118 @@
       "title": "SlopedZone",
       "type": "object"
     },
+    "WallAnchorPermission": {
+      "additionalProperties": false,
+      "description": "User-confirmed wall span for one exact product or owned item.\n\nSupplied through trusted room intake, never inferred by an agent. Suitability and\npermission must be checked for this furniture and its required fixings; geometry\ncannot check wall construction, hidden services or structural/installation safety.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "permission_confirmed": {
+          "type": "boolean"
+        },
+        "suitability_confirmed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "permission_confirmed",
+        "suitability_confirmed"
+      ],
+      "title": "WallAnchorPermission",
+      "type": "object"
+    },
+    "WallAnchoring": {
+      "additionalProperties": false,
+      "description": "Floor-standing furniture with one wall restraint side and explicit wall gaps.\n\nThe entire side and the gap to the wall are reserved, conservatively. An explicit\nclearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling\nrequirement across that envelope. None records no additional installed constraint,\nnot a sourced zero. Temporary assembly/tool space and the assembly/tilting path\nare outside final-layout verification; geometry does not certify fixing strength.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "clearance_above_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "side",
+        "min_gap_cm",
+        "max_gap_cm"
+      ],
+      "title": "WallAnchoring",
+      "type": "object"
+    },
     "WindowOpening": {
       "additionalProperties": false,
       "properties": {
@@ -346,7 +487,7 @@
           "type": "integer"
         },
         "offset_cm": {
-          "description": "Distance from the wall's start corner to the near edge of the opening.",
+          "description": "Physical distance along the wall from its start corner to the opening.",
           "minimum": 0,
           "type": "integer"
         },
@@ -411,11 +552,11 @@
       "type": "integer"
     },
     "outline": {
-      "description": "Corners in clockwise order on screen. Every wall is horizontal or vertical. Bounding box starts at (0, 0).",
+      "description": "Simple polygon corners in clockwise order on screen, without repeating the closing corner. Diagonal walls are supported. Bounding box starts at (0, 0).",
       "items": {
         "$ref": "#/$defs/Point"
       },
-      "minItems": 4,
+      "minItems": 3,
       "type": "array"
     },
     "openings": {
@@ -460,6 +601,12 @@
     "owned_items": {
       "items": {
         "$ref": "#/$defs/OwnedItem"
+      },
+      "type": "array"
+    },
+    "wall_anchor_permissions": {
+      "items": {
+        "$ref": "#/$defs/WallAnchorPermission"
       },
       "type": "array"
     }
