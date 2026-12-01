@@ -1,0 +1,105 @@
+{
+ "base": "http://localhost:4173",
+ "checks": {
+  "G12 sample photo aligned in Furnish": {
+   "ok": true,
+   "detail": "Aligned with sample marks · fit good (1.8 px). Drag a new piece to move it; the 2D plan follows."
+  },
+  "G1 photo drag updates the 2D placement": {
+   "ok": true,
+   "detail": {
+    "before": [
+     0,
+     10
+    ],
+    "after": [
+     74,
+     255
+    ]
+   }
+  },
+  "G1 2D edit moves the piece in the photo": {
+   "ok": true,
+   "detail": {
+    "plan": [
+     74,
+     200
+    ],
+    "photoFrom": {
+     "id": "mock_desk_c9322bc6c4884dd7b5939201848839f1",
+     "added": true,
+     "x": 839.5,
+     "y": 535.171875
+    },
+    "photoTo": {
+     "id": "mock_desk_c9322bc6c4884dd7b5939201848839f1",
+     "added": true,
+     "x": 842.5,
+     "y": 505.171875
+    }
+   }
+  },
+  "G2 overlap rejected in the photo like in 2D": {
+   "ok": true,
+   "detail": {
+    "alert": "Existing bed overlaps another piece of furniture. Your last edit was not applied."
+   }
+  },
+  "G2 kept-in-place piece stays put in the photo": {
+   "ok": true,
+   "detail": {
+    "pinned": [
+     74,
+     200
+    ],
+    "now": [
+     74,
+     200
+    ]
+   }
+  },
+  "G5 eight hand marks give a good alignment": {
+   "ok": true,
+   "detail": {
+    "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
+    "ms": 568
+   }
+  },
+  "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown)": {
+   "ok": true,
+   "detail": {
+    "frames": 153,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 66.7,
+    "longTasks": []
+   }
+  },
+  "G9 no uploads and no requests to other hosts": {
+   "ok": true,
+   "detail": {
+    "total": 22,
+    "outside": [],
+    "uploads": []
+   }
+  },
+  "no page errors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "measurements": {
+  "dragFrames4x": {
+   "frames": 153,
+   "p50": 16.7,
+   "p95": 16.7,
+   "max": 66.7,
+   "longTasks": []
+  },
+  "requests": {
+   "total": 22,
+   "outside": [],
+   "uploads": []
+  }
+ }
+}
