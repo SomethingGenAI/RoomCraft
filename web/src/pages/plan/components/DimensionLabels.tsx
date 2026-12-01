@@ -6,13 +6,13 @@ import { pieceDetails, readPiece } from '../model/pieces'
 import type { floorLayout } from '../drawing/floor'
 import { dimensionTargets } from '../drawing/labelLayout'
 
-type Props = { room: RoomDraft; selected?: string; layout: ReturnType<typeof floorLayout>; onSave: (room: RoomDraft) => void }
+type Props = { room: RoomDraft; selected?: string; layout: ReturnType<typeof floorLayout>; onSave: (room: RoomDraft) => void; furnitureOnly?: boolean }
 
 /** Native controls sit over the drawing, so dimensions also work with a keyboard. */
-export function DimensionLabels({ room, selected, layout, onSave }: Props) {
+export function DimensionLabels({ room, selected, layout, onSave, furnitureOnly = false }: Props) {
   const [editing, setEditing] = useState('')
   const [width, depth] = roomSize(room)
-  const targets = dimensionTargets(room, selected, layout)
+  const targets = dimensionTargets(room, selected, layout).filter(target => !furnitureOnly || !target.id.startsWith('wall-'))
   const selection = roomElementList(room).find(item => item.id === selected)
   const details = selection ? pieceDetails(room, selection) : null
 

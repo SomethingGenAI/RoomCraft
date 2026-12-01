@@ -7,13 +7,14 @@ import { Measurement } from './Measurement'
 import type { ElementSelection as Selection } from '../model/elements'
 
 type Props = {
+  mock?: boolean
   room: RoomDraft; selection: Selection; measurements: boolean
   onSave: (room: RoomDraft) => void; onClose: () => void
   onRotate: (direction: -1 | 1) => void
 }
 
 /** Properties update immediately; dragging keeps the same fields in sync. */
-export function PieceForm({ room, selection, measurements, onSave, onClose, onRotate }: Props) {
+export function PieceForm({ mock = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
   const { opening, owned, label, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
@@ -38,7 +39,7 @@ export function PieceForm({ room, selection, measurements, onSave, onClose, onRo
   return <form ref={form} onSubmit={event => event.preventDefault()} onChange={applyEdit}>
     <div className="selected-head">
       <span className="selected-thumb">{owned ? <FurniturePreview name={label} width={width} depth={depth} height={height} shape={shape} /> : <PlanIcon name={kind} />}</span>
-      <div><h3>{label}</h3><small>{owned ? 'Existing furniture' : 'Room element'}</small></div>
+      <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
     </div>
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">

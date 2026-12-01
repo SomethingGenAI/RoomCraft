@@ -3,6 +3,8 @@ import Welcome from './pages/welcome/Welcome'
 import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
+import FurnishPage from './pages/furnish/FurnishPage'
+import type { MockFurniture } from './pages/furnish/mocks'
 import { createPicks } from './pages/picks/picks'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
@@ -14,7 +16,7 @@ const steps = [
   { label: 'Photos', title: 'Add room photos', description: 'Choose photos that show a stretch of floor. You can check the preview as you go.', next: 'Continue to ideas' },
   { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
   { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
-  { label: 'Furnish', title: 'Furnish your room', description: 'Drag furniture into the plan or photo to see where it fits.', next: 'Review my room' },
+  { label: 'Furnish', title: 'Furnish your room', description: 'Arrange your existing furniture and explore your room in 2D.', next: 'Review my room' },
   { label: 'Review', title: 'Your room at a glance', description: 'See how everything comes together and save your project.', next: '' },
 ]
 
@@ -25,6 +27,7 @@ export default function App() {
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
   const [picks, setPicks] = useState(createPicks)
+  const [mocks, setMocks] = useState<MockFurniture>({ items: [], pins: [] })
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
@@ -55,6 +58,7 @@ export default function App() {
       setRoom(createRoom(example))
       setPhotos([])
       setPicks(createPicks())
+      setMocks({ items: [], pins: [] })
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -65,6 +69,7 @@ export default function App() {
     setRoom(createRoom(true))
     setPhotos([])
     setPicks(createPicks())
+    setMocks({ items: [], pins: [] })
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -121,6 +126,8 @@ export default function App() {
               <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
             ) : step === 3 ? (
               <PicksPage picks={picks} onChange={setPicks} />
+            ) : step === 4 && room ? (
+              <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>

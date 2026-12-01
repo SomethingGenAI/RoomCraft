@@ -11,7 +11,7 @@ function PhotoIcon({ upload = false }: { upload?: boolean }) {
 }
 
 /** Release each local image URL when its preview is removed. */
-function PhotoImage({ file, alt, onError }: { file: File; alt: string; onError?: () => void }) {
+export function PhotoImage({ file, alt, onError }: { file: File; alt: string; onError?: () => void }) {
   const image = useRef<HTMLImageElement>(null)
   useEffect(() => {
     const url = URL.createObjectURL(file)

@@ -26,8 +26,8 @@
   .preset-grid strong { display: block; font-size: 12px; font-weight: 560; }
   .preset-grid small { display: block; font-size: 10px; color: var(--muted); }
   .add-symbol { margin-left: auto; font-size: 18px; font-weight: 350; color: #8e8780; }
-  .preset-grid button:last-child { min-height: 35px; margin-top: 8px; justify-content: center; border: 1px dashed var(--line); }
-  .preset-grid button:last-child small { display: none; }
+  .preset-grid .custom-preset { min-height: 35px; margin-top: 8px; justify-content: center; border: 1px dashed var(--line); }
+  .preset-grid .custom-preset small { display: none; }
   .custom-plus { font-size: 18px; color: var(--muted); }
   .drawing-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--paper); }
   .canvas-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; min-height: 55px; padding: 10px 12px; background: white; border-bottom: 1px solid var(--line); }
@@ -100,7 +100,7 @@
     .preset-grid strong { font-size: 10px; }
     .preset-grid small { font-size: 8px; }
     .preset-grid .add-symbol { display: none; }
-    .preset-grid button:last-child { grid-column: 1 / -1; margin-top: 4px; min-height: 28px; }
+    .preset-grid .custom-preset { grid-column: 1 / -1; margin-top: 4px; min-height: 28px; }
     .canvas-toolbar { min-height: 40px; padding-block: 4px; }
     .drawing-status { min-height: 28px; padding-block: 4px; }
     .selected-head { margin-bottom: 8px; }

@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react'
 import { PlanIcon } from './PlanIcon'
 
 type Props = {
+  photoView?: boolean; onPhotoView?: (active: boolean) => void
   zoom: number; panMode: boolean; grid: boolean; measurements: boolean
   canUndo: boolean; canRedo: boolean
   onZoom: (zoom: number) => void; onPan: (active: boolean) => void
@@ -33,20 +34,21 @@ function ZoomInput({ zoom, onChange }: { zoom: number; onChange: (zoom: number) 
     onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
 }
 
-export function PlanToolbar({ zoom, panMode, grid, measurements, canUndo, canRedo, onZoom, onPan, onUndo, onRedo, onFit, onGrid, onMeasurements }: Props) {
+export function PlanToolbar({ photoView = false, onPhotoView, zoom, panMode, grid, measurements, canUndo, canRedo, onZoom, onPan, onUndo, onRedo, onFit, onGrid, onMeasurements }: Props) {
   return (
     <div className="canvas-toolbar" role="toolbar" aria-label="Floor plan tools">
-      <div className="canvas-tools">
+      <div className="canvas-tools" hidden={photoView}>
         <ToolButton label="Select and move" icon="select" aria-pressed={!panMode} onClick={() => onPan(false)} />
         <ToolButton label="Pan canvas" icon="hand" aria-pressed={panMode} onClick={() => onPan(!panMode)} />
         <ToolButton label="Undo" icon="undo" disabled={!canUndo} onClick={onUndo} />
         <ToolButton label="Redo" icon="redo" disabled={!canRedo} onClick={onRedo} />
       </div>
       <div className="view-switch" role="group" aria-label="Plan view">
-        <button type="button" aria-pressed="true" title="Top view"><PlanIcon name="floorplan" />2D</button>
+        <button type="button" aria-pressed={!photoView} title="Top view" onClick={() => onPhotoView?.(false)}><PlanIcon name="floorplan" />2D</button>
         <button type="button" title="3D preview is not available yet" aria-disabled="true"><PlanIcon name="cube" />3D</button>
+        {onPhotoView && <button type="button" aria-pressed={photoView} onClick={() => onPhotoView(true)}>Photos</button>}
       </div>
-      <div className="canvas-tools">
+      <div className="canvas-tools" hidden={photoView}>
         <ToolButton label="Zoom out" icon="minus" onClick={() => onZoom(zoom - .15)} />
         <ZoomInput zoom={zoom} onChange={onZoom} />
         <ToolButton label="Zoom in" icon="plus" onClick={() => onZoom(zoom + .15)} />

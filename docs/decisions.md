@@ -70,6 +70,38 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Furnish workspace (2026-12-01, Dennis request)
+
+UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
+panels, canvas, toolbar, furniture properties, history and confirmation dialog.
+Furnish omits room/architecture editing and the owned-furniture palette, shows
+liked Picks as style references and reserves the right panel for furniture and
+the shopping cart (ROO-43/67/68/69/70). Invalid furniture edits are rejected with
+a message above the workspace (ROO-44/72/73); these draft checks do not verify
+the 60 cm walkway. Catalogue selection, pinning new products, chat, solver
+verification and cart totals still require the application/backend integration.
+No fictional Pick is promoted into catalogue data or solver input.
+
+When room photos exist, show Photos beside 2D and the existing inactive 3D
+control. Browse original uploads using Previous/Next or the left/right keys.
+Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
+to the future backend: this PR performs no alignment, projection, photo editing
+or overlays. Existing owned furniture is not rendered onto photos again.
+The original-photo caption remains until actual furnished images are available.
+Room and photos remain in memory; no upload or storage is added.
+
+Dennis's follow-up adds the eight existing Plan presets as explicit mock
+furnishings for interaction testing. Reuse the same palette and drawings;
+mock selections have no prices, delivery fees or verified product identity.
+Keep mock items and their pins in separate session state, combining them with
+owned items only inside the Furnish preview and filtering them out before
+updating the measured room. They survive step navigation and clear on room
+replacement/reset. New mock items must also respect user-reserved areas;
+owned furniture keeps the existing Plan draft policy. Keep in place blocks
+mock movement, resizing and rotation until the user chooses Allow moving.
+This is a local UI fixture, excluded from catalogue and solver input. Photo
+mapping/rendering remains backend work, including mock furnishings.
+
 ### Branch naming (whole repo)
 
 **Status:** decided by Luis, 25 Nov 2026.

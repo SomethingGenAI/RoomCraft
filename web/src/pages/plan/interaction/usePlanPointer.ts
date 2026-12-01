@@ -18,7 +18,7 @@ type Drag = {
 }
 
 /** Preview a gesture, then keep it as one undoable edit on release. */
-export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: string | undefined, onSelect: (id: string) => void, onPreview: (room: RoomDraft) => void, onCommit: (room: RoomDraft) => void) {
+export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: string | undefined, onSelect: (id: string) => void, onPreview: (room: RoomDraft) => void, onCommit: (room: RoomDraft) => void, furnitureOnly = false, locked: string[] = []) {
   const drag = useRef<Drag | null>(null)
   const touches = useRef(new Map<number, Point>())
   const pinch = useRef<{ distance: number; zoom: number } | null>(null)
@@ -63,8 +63,9 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
       drag.current = { room, layout, start: { x: event.clientX, y: event.clientY }, origin, pan: { x: view.x, y: view.y } }
       return
     }
-    const handle = resizeHandles(room, selected).find(handle => Math.hypot(at.x - handle.x, at.y - handle.y) < 10 / layout.scale)
+    const handle = resizeHandles(room, selected).filter(handle => !furnitureOnly || handle.id).find(handle => Math.hypot(at.x - handle.x, at.y - handle.y) < 10 / layout.scale)
     const item = elementAt(room, at.x, at.y, 7 / layout.scale)
+    if (furnitureOnly && !room.owned_items.some(owned => owned.id === (handle?.id ?? item?.id))) { onSelect(''); return }
     if (!handle && !item) {
       onSelect('')
       return
@@ -72,6 +73,7 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
     const id = handle ? handle.id ?? '' : item?.id ?? ''
     if (id !== selected) setCamera({ room: saved, x: 0, y: 0 })
     onSelect(id)
+    if (locked.includes(id)) return
     const source = id === selected || (!id && !selected) ? room : saved
     const movable = editableRects(source).some(piece => piece.id === id)
     if (!handle && !movable) return
