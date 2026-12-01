@@ -1,12 +1,14 @@
 """Room schema v1: what the floor-plan editor produces and the solver consumes.
 
-Structural checks live here (units, IDs, references, right-angle outline,
+Structural checks live here (units, IDs, references, simple polygon outline,
 openings fit on their wall). Whether furniture fits is NOT checked here; that
 is the job of the solver and the independent checker (ROO-19).
 """
 
 from __future__ import annotations
 
+import math
+from fractions import Fraction
 from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
@@ -22,6 +24,7 @@ from .common import (
     StrictModel,
     footprint,
 )
+from .installation import WallAnchoring, WallAnchorPermission
 
 # --- Openings ------------------------------------------------------------------
 
@@ -33,7 +36,7 @@ class _OpeningBase(StrictModel):
         Field(ge=0, description="Index of the wall: wall i runs from outline[i] to outline[i+1]."),
     ]
     offset_cm: Cm = Field(
-        description="Distance from the wall's start corner to the near edge of the opening."
+        description="Physical distance along the wall from its start corner to the opening."
     )
     width_cm: PositiveCm
 
@@ -45,7 +48,7 @@ class DoorOpening(_OpeningBase):
     )
     swing: Literal["inward", "outward"] = Field(
         description=(
-            "Inward doors block a width x width square inside the room; "
+            "Inward doors block a wall-aligned width x width square inside the room; "
             "outward doors block nothing."
         )
     )
@@ -90,7 +93,7 @@ class KeepFreeZone(StrictModel):
 
 
 class SlopedZone(StrictModel):
-    """Sloped ceiling along one whole wall, rising linearly into the room."""
+    """Sloped ceiling along one horizontal or vertical wall, rising linearly inward."""
 
     id: Id
     wall: Annotated[StrictInt, Field(ge=0)]
@@ -110,8 +113,18 @@ class OwnedItem(StrictModel):
     w_cm: PositiveCm = Field(description="Width in the item's own frame (along its front).")
     d_cm: PositiveCm = Field(description="Depth in the item's own frame (front to back).")
     height_cm: PositiveCm
+    wall_anchoring: WallAnchoring | None = None
     front_clearance_cm: Cm = Field(
         default=0, description="Free space needed in front, e.g. for wardrobe doors or drawers."
+    )
+    left_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local left edge."
+    )
+    back_clearance_cm: Cm = Field(
+        default=0, description="Operating space behind the true local front."
+    )
+    right_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local right edge."
     )
     mode: Literal["fixed", "place_anywhere", "replace"] = Field(
         description=(
@@ -143,10 +156,10 @@ class Room(StrictModel):
     name: str | None = Field(default=None, max_length=120)
     ceiling_height_cm: PositiveCm
     outline: list[Point] = Field(
-        min_length=4,
+        min_length=3,
         description=(
-            "Corners in clockwise order on screen. Every wall is horizontal or vertical. "
-            "Bounding box starts at (0, 0)."
+            "Simple polygon corners in clockwise order on screen, without repeating the "
+            "closing corner. Diagonal walls are supported. Bounding box starts at (0, 0)."
         ),
     )
     openings: list[Opening] = Field(default_factory=list)
@@ -156,6 +169,7 @@ class Room(StrictModel):
         default_factory=list, description="User-drawn areas where no furniture may stand."
     )
     owned_items: list[OwnedItem] = Field(default_factory=list)
+    wall_anchor_permissions: list[WallAnchorPermission] = Field(default_factory=list)
 
     # -- geometry helpers (also used by the validators) --
 
@@ -163,9 +177,15 @@ class Room(StrictModel):
         n = len(self.outline)
         return [(self.outline[i], self.outline[(i + 1) % n]) for i in range(n)]
 
-    def wall_length_cm(self, index: int) -> int:
+    def wall_length_squared_cm2(self, index: int) -> int:
         a, b = self.walls()[index]
-        return abs(b.x_cm - a.x_cm) + abs(b.y_cm - a.y_cm)
+        return (b.x_cm - a.x_cm) ** 2 + (b.y_cm - a.y_cm) ** 2
+
+    def wall_length_cm(self, index: int) -> int | float:
+        """Display length; structural comparisons use exact squared integer lengths."""
+        squared = self.wall_length_squared_cm2(index)
+        whole = math.isqrt(squared)
+        return whole if whole * whole == squared else math.sqrt(squared)
 
     def bounding_box(self) -> tuple[int, int]:
         return max(p.x_cm for p in self.outline), max(p.y_cm for p in self.outline)
@@ -173,27 +193,40 @@ class Room(StrictModel):
     def contains_rect(self, x_cm: int, y_cm: int, dx_cm: int, dy_cm: int) -> bool:
         """True if the rectangle lies inside the outline (touching a wall counts as inside).
 
-        Works for any right-angled outline, e.g. L-shapes, not just the bounding box.
+        Uses exact rational segment clipping for arbitrary simple polygon outlines.
         """
         x0, y0, x1, y1 = x_cm, y_cm, x_cm + dx_cm, y_cm + dy_cm
-        # No wall may pass through the rectangle's interior ...
+        if dx_cm <= 0 or dy_cm <= 0:
+            return False
+        # A wall crossing the open rectangle makes complete containment impossible.
         for a, b in self.walls():
-            if _is_horizontal((a, b)):
-                lo, hi = sorted((a.x_cm, b.x_cm))
-                if y0 < a.y_cm < y1 and lo < x1 and hi > x0:
-                    return False
-            else:
-                lo, hi = sorted((a.y_cm, b.y_cm))
-                if x0 < a.x_cm < x1 and lo < y1 and hi > y0:
-                    return False
+            lo, hi = Fraction(0), Fraction(1)
+            for start, change, minimum, maximum in (
+                (a.x_cm, b.x_cm - a.x_cm, x0, x1),
+                (a.y_cm, b.y_cm - a.y_cm, y0, y1),
+            ):
+                if change == 0:
+                    if not minimum < start < maximum:
+                        hi = lo
+                        break
+                else:
+                    entry, leave = sorted(
+                        (Fraction(minimum - start, change), Fraction(maximum - start, change))
+                    )
+                    lo, hi = max(lo, entry), min(hi, leave)
+            if lo < hi:
+                return False
         # ... so the interior is wholly inside or wholly outside; its centre decides.
         # Doubled coordinates keep the centre an integer. Ray cast towards +x.
         cx2, cy2 = x0 + x1, y0 + y1
         crossings = 0
         for a, b in self.walls():
-            if not _is_horizontal((a, b)):
-                lo, hi = sorted((a.y_cm, b.y_cm))
-                if 2 * lo <= cy2 < 2 * hi and 2 * a.x_cm > cx2:
+            lo, hi = sorted((a.y_cm, b.y_cm))
+            if 2 * lo <= cy2 < 2 * hi:
+                crossing2 = 2 * a.x_cm + Fraction(
+                    (cy2 - 2 * a.y_cm) * (b.x_cm - a.x_cm), b.y_cm - a.y_cm
+                )
+                if crossing2 > cx2:
                     crossings += 1
         return crossings % 2 == 1
 
@@ -204,9 +237,27 @@ class Room(StrictModel):
             *(z.id for z in self.sloped_zones),
             *(z.id for z in self.keep_free_zones),
             *(i.id for i in self.owned_items),
+            *(p.id for p in self.wall_anchor_permissions),
         ]
 
     # -- validators --
+
+    @model_validator(mode="after")
+    def _anchor_permissions(self) -> Room:
+        owned = {item.id for item in self.owned_items}
+        for permission in self.wall_anchor_permissions:
+            if permission.wall >= len(self.outline):
+                raise ValueError("wall permission references an unknown wall")
+            a, b = self.walls()[permission.wall]
+            if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+                raise ValueError("full-side anchoring requires a horizontal or vertical wall")
+            if (permission.offset_cm + permission.width_cm) ** 2 > self.wall_length_squared_cm2(
+                permission.wall
+            ):
+                raise ValueError("wall permission exceeds its wall span")
+            if permission.owned_item_id is not None and permission.owned_item_id not in owned:
+                raise ValueError("wall permission references an unknown owned item")
+        return self
 
     @model_validator(mode="after")
     def _check_outline(self) -> Room:
@@ -215,16 +266,16 @@ class Room(StrictModel):
         walls = self.walls()
 
         for i, (a, b) in enumerate(walls):
-            if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
-                raise ValueError(f"wall {i} is not horizontal or vertical")
             if a == b:
                 raise ValueError(f"wall {i} has zero length")
 
         for i in range(n):
-            if _is_horizontal(walls[i]) == _is_horizontal(walls[(i + 1) % n]):
+            a, b = walls[i]
+            _, c = walls[(i + 1) % n]
+            if _orientation(a, b, c) == 0:
                 raise ValueError(
                     f"corner {(i + 1) % n} is not a corner "
-                    f"(walls {i} and {(i + 1) % n} are parallel)"
+                    f"(walls {i} and {(i + 1) % n} are collinear)"
                 )
 
         if min(p.x_cm for p in pts) != 0 or min(p.y_cm for p in pts) != 0:
@@ -263,11 +314,10 @@ class Room(StrictModel):
                 raise ValueError(
                     f"opening '{o.id}': wall {o.wall} does not exist (room has {n} walls)"
                 )
-            length = self.wall_length_cm(o.wall)
-            if o.offset_cm + o.width_cm > length:
+            if (o.offset_cm + o.width_cm) ** 2 > self.wall_length_squared_cm2(o.wall):
                 raise ValueError(
                     f"opening '{o.id}' ends at {o.offset_cm + o.width_cm} cm "
-                    f"but wall {o.wall} is {length} cm long"
+                    f"which exceeds wall {o.wall}'s length"
                 )
             if isinstance(o, WindowOpening) and o.sill_height_cm >= self.ceiling_height_cm:
                 raise ValueError(f"window '{o.id}': sill height is not below the ceiling")
@@ -286,6 +336,11 @@ class Room(StrictModel):
         for z in self.sloped_zones:
             if z.wall >= n:
                 raise ValueError(f"sloped zone '{z.id}': wall {z.wall} does not exist")
+            a, b = self.walls()[z.wall]
+            if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+                raise ValueError(
+                    f"sloped zone '{z.id}': slopes on diagonal walls are not supported"
+                )
             if z.low_height_cm >= self.ceiling_height_cm:
                 raise ValueError(
                     f"sloped zone '{z.id}': low height must be below the ceiling height"
@@ -311,14 +366,19 @@ class Room(StrictModel):
         return self
 
 
-def _is_horizontal(wall: tuple[Point, Point]) -> bool:
-    return wall[0].y_cm == wall[1].y_cm
+def _orientation(a: Point, b: Point, c: Point) -> int:
+    return (b.x_cm - a.x_cm) * (c.y_cm - a.y_cm) - (b.y_cm - a.y_cm) * (c.x_cm - a.x_cm)
 
 
 def _segments_touch(a: tuple[Point, Point], b: tuple[Point, Point]) -> bool:
-    """Axis-aligned segments share a point iff their bounding boxes overlap (inclusive)."""
+    """Exact closed segment intersection, including collinear touching."""
     ax0, ax1 = sorted((a[0].x_cm, a[1].x_cm))
     ay0, ay1 = sorted((a[0].y_cm, a[1].y_cm))
     bx0, bx1 = sorted((b[0].x_cm, b[1].x_cm))
     by0, by1 = sorted((b[0].y_cm, b[1].y_cm))
-    return ax0 <= bx1 and bx0 <= ax1 and ay0 <= by1 and by0 <= ay1
+    if not (ax0 <= bx1 and bx0 <= ax1 and ay0 <= by1 and by0 <= ay1):
+        return False
+    return (
+        _orientation(a[0], a[1], b[0]) * _orientation(a[0], a[1], b[1]) <= 0
+        and _orientation(b[0], b[1], a[0]) * _orientation(b[0], b[1], a[1]) <= 0
+    )

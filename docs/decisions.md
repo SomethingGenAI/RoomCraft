@@ -101,6 +101,136 @@ owned furniture keeps the existing Plan draft policy. Keep in place blocks
 mock movement, resizing and rotation until the user chooses Allow moving.
 This is a local UI fixture, excluded from catalogue and solver input. Photo
 mapping/rendering remains backend work, including mock furnishings.
+### Reviewed catalogue and retrieval slice (1 December 2026)
+
+Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
+while splitting PR #7 for review. These are the existing source bytes from `4f4fa68`,
+not new product approvals, model runs or stock observations. Boundary owners: Nam/Luis (A),
+Ishani (B); human source/use and integration review remain pending.
+
+`CatalogueVectorIndex` ranks eligible source/image/model-bound candidates. Unit-price
+filters do not establish cheaper delivered fit; `find_similar_for_less` re-solves and
+independently checks the complete basket while retaining required, owned and pinned items.
+Code owns budget and release, including assembly purchases and delivery/self-transport.
+
+The embedded catalogue policy retains the accepted 30-day demo tolerance, actual source
+dates, complete lamp packs and stationary cart configurations. All 80 support self-transport
+planning with unconfirmed store stock; 78 have dated delivery availability at 80331.
+Unknown drawer travel or installed wall gaps stay excluded. Source hashes cannot substitute
+for human/physical validation or guarantee checkout/store availability.
+
+The current portable checks bind catalogue approvals, recorded eligibility and expiry,
+purchase-pack arithmetic, Gemini vectors and store identities. Full CLIP schema checks land
+with independent evaluation; some raw source images/manifests remain cache-only. Historical
+research files are a separate review slice, preserving original dates/assertions.
+
+Nam also approved a temporary review stack on 1 December: each dependent PR compares to
+its preceding feature branch, then is retargeted to `main` as dependencies merge. This is
+a session exception to the default main-target workflow; it does not authorize merging.
+Original source history and authors remain intact; integration commits are authored by Nam.
+
+### Operator source acquisition and refresh slice (1 December 2026)
+
+Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's
+authorized PR split. Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This
+implements the existing operator workflow without new observations, policy acceptance or
+product approvals.
+
+- Source acquisition selects exact IKEA Germany/JYSK Germany products and public HTTPS paths,
+  bounds requests/bytes/time/products and preserves immutable input/response/receipt evidence
+  in a new run directory. No retries or background scheduling; denial responses stop the batch.
+- Offline parsing verifies product/offer identity and assembled dimensions independently of
+  packaging. Package counts/components must reconcile; missing source facts remain missing.
+- Source refresh requires an aware actual acquisition time, rejects backward/future dates and
+  clears approval, image hashes, assembly/completeness, installation and reviewed bed profiles.
+  Failed acquisition/parsing leaves the prior input intact; successful candidates need review.
+- Postcode stock refresh changes availability and clears approval while retaining other facts.
+  Its provider response timestamp controls age, so a later capture cannot renew cached stock.
+  Stock does not prove a delivery fee, complete-basket fulfilment or quantity reservation.
+- Freshness thresholds remain explicit catalogue policy. Bounded acquisition configuration
+  stays in `AcquisitionLimits`; no model/provider configuration or schema expansion is required.
+  These are operator commands, not agent tools or implicit permission for recurring scraping.
+
+See [acquisition/refresh](../data/catalogue/refresh.md) and [availability](../data/catalogue/availability.md).
+Ordinary checks inject source fragments/transport and make no retailer or model calls.
+
+### Catalogue validation and immutable storage slice (1 December 2026)
+
+Extracted from engineering `4f4fa68` after the core slice, under Nam's authorized PR split.
+Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This retains existing schema
+and implementation choices rather than granting new retailer/product approvals.
+
+- Source records and policies remain separate from trusted solver snapshots. Content-bound
+  review, source dates/expiry, destination availability, complete recipe cost and installation/
+  motion evidence all gate eligibility. Imported but incomplete research records remain blocked.
+- Mechanical travel and provisional human-use allowances are distinct. Exact rational conversion
+  precedes outward rounding; missing motion cannot become zero or be filled by an ergonomic
+  heuristic. Bed-access profiles change only explicit reviewed approach sides.
+- Complete assemblies retain required purchase lines and review identities. Backend code
+  resolves validated exact-basket delivery options before every solve/revision; the unchanged
+  independent checker reconstructs the full total. Self-transport is an explicit user choice.
+- PostgreSQL stores immutable typed catalogue snapshots and an atomic current pointer.
+  Imports require the expected current identity, retain historical facts and never renew
+  source timestamps. Every current request rechecks freshness and destination.
+- This slice carries only the unchanged minimal three-selection catalogue and its historical
+  evidence. Existing accepted demo policy/approval assertions are preserved, not renewed.
+  Research archives, larger catalogues, retrieval and evaluation remain separate PRs.
+- Source parsing, acquisition and refresh follow separately. No public import/approval route
+  or new agent tool is introduced. Tests use authored source fixtures and an isolated `_test`
+  database; the artifact regression checks the dated real file without network acquisition.
+
+See [catalogue contract and storage](../data/catalogue/README.md). API collection now includes
+the repo root on Python's test path because existing integration fixtures import `api.tests`.
+Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
+
+### Core engine extraction and boundary (1 December 2026)
+
+Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
+Luis's PR #7 review requested separate core, catalogue, refresh, retrieval, evaluation and
+optional Feng Shui PRs. Nam authorized the split. The source is engineering commit
+`4f4fa68ec993deaef6888bbb4ed6904c78319389` (engine code last changed in `2d94178`); original
+history and contributor authors remain on `ROO-19/verified-engine`. The original schema tip
+`fbd6b80` and main's squash `8049ff2` have identical trees, so this branch starts from current
+main `18de075` without replaying the duplicate schema ancestry or removing Dennis's UI.
+
+The core retains current hard contracts together: polygon geometry, directional operation
+space, standing headroom, permanent wall anchoring, complete purchase lines, delivery rules,
+exact quotes and explicit self-transport. These are required by placement and independent
+verification. Catalogue source intake/approval, embeddings, research data and evaluation
+implementations follow separately. No provider, agent tool or product endpoint is added.
+Optional Feng Shui types/objectives/reports are deferred; unsupported optional input remains
+rejected by strict schema validation rather than silently ignored.
+
+- Coordinates and money retain the original schema conventions below. Room outlines may be
+  simple concave/diagonal polygons; furniture, obstacles and keep-free zones remain rectangular.
+  No curved walls or holes. Diagonal-wall slopes/anchors remain unsupported.
+- Code supplies `VerificationContext` with trusted budget/product facts, exact catalogue
+  identity, pins, required items, access sides, entrance and policy. The candidate cannot
+  authorize itself. The policy explicitly supplies walking width and a bounded 5 cm grid;
+  optional standing headroom applies to walking/use envelopes. No physical-use assumption
+  is promoted to a sourced measurement by this engine contract.
+- `SolveResult` distinguishes verified, infeasible, timeout, search limit, invalid input and
+  error. Only verified results release a plan after the independent checker passes and its
+  exact-input/context identity matches. A changed room, budget, pin, product or delivery
+  choice requires a new report. Frontend hash checks cannot authenticate product facts.
+- Recovery records initial attempt plus at most three revisions, tries deterministic optional
+  removal before substitution, and preserves owned/must-have/pinned identities and assemblies.
+  It cannot change the budget, delivery mode, store or destination. Current exact basket
+  quotation is required after each selection change. A timeout is not proof of infeasibility.
+- Solver and checker independently reconstruct hard geometry/access/costs. The checker may
+  share schema and raw input, never solver preprocessing/predicates. Complete assemblies
+  remain one plan item; required SKU quantities and purchase totals remain explicit.
+- Wall permissions are trusted user confirmations tied to exact products/owned items. They
+  do not certify wall strength/fixings. Permanent extra installed height is checked when
+  recorded; temporary assembly/raising/tool workspace is outside final-layout verification.
+- Source-bound explanation facts come from fresh checker results and trusted lookup. Model
+  prose cannot fabricate numbers or relax hard constraints. This implements engine feedback
+  support; B still owns production orchestration, model calls and the user flow.
+
+These implemented outcomes supersede the earlier open solver-outcome/revision implementation
+proposals above; broader B intake/persistence decisions and human boundary review remain open.
+See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
+and the held-out final evaluation are not supplied by this extraction.
 
 ### Branch naming (whole repo)
 

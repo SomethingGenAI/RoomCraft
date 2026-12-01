@@ -1,0 +1,401 @@
+"""Synthetic recovery cases; adapters here are explicit test doubles, never product mocks."""
+
+from __future__ import annotations
+
+import pytest
+
+from roomcraft_schema import (
+    CatalogueItem,
+    Plan,
+    Preference,
+    RecoveryFeedback,
+    Room,
+    SolveLimits,
+    SolveResult,
+    VerificationContext,
+)
+from roomcraft_schema.commerce import DeliveryContext, DeliveryRule, FulfilmentMode
+from roomcraft_solver.checker import verify_plan
+from roomcraft_solver.recovery import solve_with_recovery
+
+
+@pytest.fixture
+def limits() -> SolveLimits:
+    return SolveLimits(time_limit_s=5, max_candidates=30)
+
+
+def _add_optional(
+    plan: Plan, context: VerificationContext, name: str, priority: int, price: int = 1000
+) -> None:
+    snapshot = context.products["test_product"].model_copy(
+        update={
+            "w_cm": 20,
+            "d_cm": 20,
+            "front_clearance_cm": 0,
+            "price_cents": price,
+            "delivery_fee_cents": 0,
+        }
+    )
+    context.products[name] = snapshot
+    context.access_sides[name] = ["front"]
+    plan.items.append(
+        CatalogueItem(
+            id=name,
+            source="catalogue",
+            product_id=name,
+            snapshot=snapshot,
+            role="optional",
+            priority=priority,
+        )
+    )
+
+
+def _oversize(plan: Plan, context: VerificationContext) -> None:
+    context.products["small"] = context.products["test_product"].model_copy(deep=True)
+    large = context.products["test_product"].model_copy(update={"w_cm": 400, "d_cm": 400})
+    context.products["test_product"] = large
+    plan.items[0].snapshot = large
+
+
+def test_drops_lowest_priority_optional_first(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _add_optional(plan, context, "lamp", 2, 2000)
+    _add_optional(plan, context, "extra", 3)
+    context.budget_cents = plan.budget_cents = 13000
+    plan.preferences = [Preference(type="near", item="cabinet", target="extra", weight=1)]
+    before = plan.model_dump()
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == "verified", result
+    assert [a.resolved_by for a in result.attempts] == ["initial", "rule"]
+    assert result.attempts[1].removed_item_id == "extra"
+    final = result.attempts[-1].result.plan
+    assert {i.id for i in final.items} == {"cabinet", "lamp"}
+    assert final.preferences == []
+    assert verify_plan(room, final, context).passed
+    assert plan.model_dump() == before
+
+
+def test_no_adapter_returns_structured_substitution_need(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _oversize(plan, context)
+    _add_optional(plan, context, "extra", 2, 0)
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == "needs_substitution"
+    assert [a.resolved_by for a in result.attempts] == ["initial", "rule"]
+    assert result.feedback.protected_item_ids == ["cabinet"]
+    assert result.feedback.removable_item_ids == []
+    assert result.feedback.revision_round == 1
+    assert result.attempts[-1].result.plan is None
+
+
+def test_rule_precedes_substitution_and_substitute_is_verified(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _oversize(plan, context)
+    _add_optional(plan, context, "extra", 2, 0)
+    called = []
+
+    def substitute(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        called.append(feedback)
+        assert [i.id for i in proposal.items] == ["cabinet"]
+        assert feedback.revision_round == 1
+        proposal.items[0].product_id = "small"
+        proposal.items[0].snapshot = context.products["small"]
+        return proposal
+
+    result = solve_with_recovery(room, plan, context, limits, substitute=substitute)
+    assert result.status == "verified", result
+    assert len(called) == 1
+    assert [a.resolved_by for a in result.attempts] == ["initial", "rule", "agent"]
+    assert result.attempts[-1].result.plan.items[0].product_id == "small"
+
+
+@pytest.mark.parametrize("mutation", ["remove", "demote", "budget", "fake_product"])
+def test_adapter_cannot_relax_requirements(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits, mutation: str
+) -> None:
+    _oversize(plan, context)
+
+    def substitute(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        if mutation == "remove":
+            proposal.items = []
+        elif mutation == "demote":
+            proposal.items[0].role = "optional"
+        elif mutation == "budget":
+            proposal.budget_cents += 1
+        else:
+            proposal.items[0].snapshot = context.products["small"]
+        return proposal
+
+    result = solve_with_recovery(room, plan, context, limits, substitute=substitute)
+    assert result.status == "stopped"
+    assert result.attempts[-1].result.status == "invalid_input"
+    assert all(a.result.plan is None for a in result.attempts)
+
+
+def test_three_revision_rounds_are_enforced_in_code(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _oversize(plan, context)
+    calls = []
+
+    def unchanged(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        calls.append(feedback.revision_round)
+        return proposal
+
+    result = solve_with_recovery(room, plan, context, limits, substitute=unchanged)
+    assert result.status == "revision_limit"
+    assert calls == [0, 1, 2]
+    assert [a.revision_round for a in result.attempts] == [0, 1, 2, 3]
+    assert all(a.result.plan is None for a in result.attempts)
+
+
+def test_required_optional_is_not_dropped(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _add_optional(plan, context, "extra", 2)
+    context.required_item_ids.append("extra")
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == "needs_substitution"
+    assert len(result.attempts) == 1
+    assert result.feedback.removable_item_ids == []
+
+
+def test_timeout_does_not_drop_optional_or_call_adapter(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _add_optional(plan, context, "extra", 2, 0)
+    limits.time_limit_s = 1e-9
+
+    def forbidden(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        pytest.fail("resource exhaustion must not invoke the adapter")
+
+    result = solve_with_recovery(room, plan, context, limits, substitute=forbidden)
+    assert result.status == "stopped"
+    assert len(result.attempts) == 1
+    assert result.attempts[0].result.status == "timeout"
+
+
+def test_late_substitution_cannot_reset_time_budget(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _oversize(plan, context)
+    clock = [0.0]
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def late(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        clock[0] = limits.time_limit_s + 1
+        proposal.items[0].product_id = "small"
+        proposal.items[0].snapshot = context.products["small"]
+        return proposal
+
+    result = solve_with_recovery(room, plan, context, limits, substitute=late)
+    assert result.status == "stopped"
+    assert result.attempts[-1].result.status == "timeout"
+    assert result.attempts[-1].result.plan is None
+
+
+@pytest.mark.parametrize(
+    "mode,status",
+    [
+        ("unavailable", "invalid_input"),
+        ("missing", "invalid_input"),
+        ("whole_context", "invalid_input"),
+        ("invalid_context", "invalid_input"),
+        ("destination", "invalid_input"),
+        ("exception", "error"),
+        ("mutate", "error"),
+    ],
+)
+def test_delivery_callback_failure_stops_safely_before_solver(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    mode: str,
+    status: str,
+) -> None:
+    if mode == "destination":
+        context.delivery = DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+    original = room.model_dump_json(), plan.model_dump_json(), context.model_dump_json()
+    calls = []
+
+    def resolve(proposal: Plan, remaining: float) -> object:
+        calls.append(remaining)
+        if mode == "unavailable":
+            raise ValueError("untrusted quotation text 999")
+        if mode == "exception":
+            raise RuntimeError("untrusted provider text 999")
+        if mode == "whole_context":
+            return context.model_copy(update={"budget_cents": 999999})
+        if mode == "missing":
+            return None
+        returned = DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+        if mode == "invalid_context":
+            returned.product_rule_ids["test_product"] = "unknown_rule"
+        elif mode == "destination":
+            returned.postal_code = "99999"
+        else:
+            proposal.budget_cents += 10000
+        return returned
+
+    def forbidden(*_: object) -> SolveResult:
+        pytest.fail("invalid delivery callback must stop before solving or substitution")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", forbidden)
+    result = solve_with_recovery(
+        room, plan, context, limits, substitute=forbidden, delivery_resolver=resolve
+    )
+    assert result.status == "stopped" and len(result.attempts) == len(calls) == 1
+    assert result.attempts[0].resolved_by == "initial"
+    assert result.attempts[0].result.status == status
+    assert result.attempts[0].result.plan is None and result.attempts[0].result.attempts == 0
+    assert "untrusted" not in result.model_dump_json()
+    assert original == (room.model_dump_json(), plan.model_dump_json(), context.model_dump_json())
+
+
+@pytest.mark.parametrize(
+    "original_mode,original_store,resolved_mode,resolved_store",
+    [
+        ("delivery", None, "self_transport", None),
+        ("self_transport", None, "delivery", None),
+        ("self_transport", "store_a", "self_transport", "store_b"),
+        ("self_transport", "store_a", "self_transport", None),
+        ("self_transport", None, "self_transport", "store_a"),
+        ("delivery", None, "delivery", None),
+        ("self_transport", None, "self_transport", None),
+        ("self_transport", "store_a", "self_transport", "store_a"),
+    ],
+)
+def test_recovery_preserves_user_fulfilment_choice(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    original_mode: FulfilmentMode,
+    original_store: str | None,
+    resolved_mode: FulfilmentMode,
+    resolved_store: str | None,
+) -> None:
+    def delivery(mode: FulfilmentMode, store: str | None) -> DeliveryContext:
+        rule = DeliveryRule(
+            id="tariff",
+            retailer_id="synthetic_shop",
+            postal_codes=["80331"],
+            mode="per_order",
+            fee_cents=1000,
+        )
+        return DeliveryContext(
+            postal_code="80331",
+            rules={rule.id: rule} if mode == "delivery" else {},
+            product_rule_ids={"test_product": rule.id} if mode == "delivery" else {},
+            fulfilment_mode=mode,
+            pickup_store_id=store,
+        )
+
+    context.products["test_product"].delivery_mode = "order"
+    context.products["test_product"].delivery_fee_cents = 0
+    plan.items[0].snapshot = context.products["test_product"].model_copy(deep=True)
+    context.delivery = delivery(original_mode, original_store)
+    before = room.model_dump_json(), plan.model_dump_json(), context.model_dump_json()
+    result = solve_with_recovery(
+        room,
+        plan,
+        context,
+        limits,
+        delivery_resolver=lambda _, remaining: delivery(resolved_mode, resolved_store),
+    )
+    unchanged = (original_mode, original_store) == (resolved_mode, resolved_store)
+    if unchanged:
+        assert result.status == "verified"
+        assert verify_plan(room, result.attempts[-1].result.plan, context).passed
+    else:
+        assert result.status == "stopped"
+        assert result.attempts[0].result.status == "invalid_input"
+        assert result.attempts[0].result.plan is None
+        assert result.attempts[0].result.attempts == 0
+    assert before == (room.model_dump_json(), plan.model_dump_json(), context.model_dump_json())
+
+
+@pytest.mark.parametrize("raises", [False, True])
+def test_late_delivery_cannot_release_plan_or_reset_deadline(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    raises: bool,
+) -> None:
+    clock = [0.0]
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def resolve(proposal: Plan, remaining: float) -> DeliveryContext:
+        assert remaining == limits.time_limit_s
+        clock[0] = limits.time_limit_s
+        if raises:
+            raise ValueError("expired quotation")
+        return DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+
+    def forbidden(*_: object) -> SolveResult:
+        pytest.fail("late callback must stop before solver")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", forbidden)
+    result = solve_with_recovery(room, plan, context, limits, delivery_resolver=resolve)
+    assert result.status == "stopped" and len(result.attempts) == 1
+    assert result.attempts[0].result.status == "timeout"
+    assert result.attempts[0].result.elapsed_s == limits.time_limit_s
+    assert result.feedback.remaining_time_s == 0
+
+
+def test_delivery_time_and_candidate_budget_are_shared_across_attempts(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clock, callbacks, solves = [0.0], [], []
+    limits.max_candidates = 3
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def resolve(proposal: Plan, remaining: float) -> DeliveryContext:
+        callbacks.append(remaining)
+        clock[0] += 0.5
+        return DeliveryContext(postal_code="80331", rules={}, product_rule_ids={})
+
+    def solve(
+        room: Room, selection: Plan, trusted: VerificationContext, current_limits: SolveLimits
+    ) -> SolveResult:
+        solves.append(current_limits)
+        assert trusted.model_dump(exclude={"delivery"}) == context.model_dump(exclude={"delivery"})
+        clock[0] += 0.1
+        return SolveResult(
+            status="infeasible",
+            reason="Authored resource test",
+            elapsed_s=0.1,
+            attempts=min(2, current_limits.max_candidates),
+        )
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", solve)
+    result = solve_with_recovery(
+        room,
+        plan,
+        context,
+        limits,
+        delivery_resolver=resolve,
+        substitute=lambda proposal, _: proposal,
+    )
+    assert result.status == "stopped"
+    assert result.feedback.reason == "Request resource budget exhausted before substitution."
+    assert len(callbacks) == len(solves) == 2
+    assert [s.time_limit_s for s in solves] == pytest.approx([4.5, 3.9])
+    assert [s.max_candidates for s in solves] == [3, 1]
+    assert sum(a.result.attempts for a in result.attempts) == 3
+    assert [a.revision_round for a in result.attempts] == [0, 1]

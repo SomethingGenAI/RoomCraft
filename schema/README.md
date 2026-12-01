@@ -12,6 +12,11 @@ roomcraft_schema/   Pydantic models (edit these)
   room.py           Room, openings, obstacles, sloped zones, keep-free zones, owned items
   plan.py           Plan, selection, preferences, placements, verification,
                     check_plan_against_room(), compute_input_hash(), can_show_plan()
+  checking.py       trusted verification context, policy and independent reports
+  solving.py        bounded placement/recovery outcomes and structured feedback
+  commerce.py       trusted purchase lines, delivery rules and order summaries
+  installation.py   quantified wall anchors and user-confirmed permitted wall spans
+  catalogue.py      source evidence, review policy, eligibility and complete assembly recipes
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
 examples/           a valid room, a verified plan and a rejected plan
@@ -25,15 +30,15 @@ tests/              structural rules; run on every PR
 | Lengths | whole centimetres, `*_cm`; floats are rejected |
 | Money | whole euro cents, `*_cents`; EUR only |
 | Origin | top-left of the room's bounding box; x right, y down (SVG) |
-| Outline | corners clockwise on screen, every wall horizontal or vertical; wall `i` = `outline[i]` → `outline[i+1]` |
-| Openings | placed by wall index + `offset_cm` from the wall's start corner |
+| Outline | simple polygon corners clockwise on screen, including diagonal walls; wall `i` = `outline[i]` → `outline[i+1]` |
+| Openings | wall index + physical `offset_cm` and `width_cm` along that wall |
 | Rotation | direction the front faces: 0 = down, 90 = left, 180 = up, 270 = right; only these four in v1 |
 | Placement | `x_cm`, `y_cm` = top-left of the footprint **after** rotation; see `footprint()` |
 | IDs | stable lowercase strings (`door_1`, `own_bed`, `it_desk`), unique within a room / plan |
 
 ## What the schema checks and what it doesn't
 
-The models check structure: units, IDs and references, right-angle outline,
+The models check structure: units, IDs and references, simple polygon outline,
 openings fit on their wall, obstacles and fixed owned items lie inside the
 outline, unique item priorities, `passed` matches the violations, a passed plan
 has every item placed, and `total_cents` equals price plus delivery of the items.
@@ -47,7 +52,51 @@ room and everything in the plan except preferences, so any later change makes th
 verification outdated.
 
 **Whether furniture fits is not checked here.** That is the solver and the
-independent checker (ROO-19).
+[independent checker](../solver/README.md) (ROO-19). Before backend release, also require
+`report_is_current(report, room, plan, context)`: the context binds the exact budget,
+trusted catalogue snapshot, access policy, delivery choice, required items and pins.
+The browser's structural display gate cannot authenticate trusted product facts.
+
+## Core engine contract
+
+`VerificationContext` is assembled by trusted backend code from validated catalogue facts
+and user intake. It is never supplied by a model as evidence that its own selection fits.
+`SolveResult` releases a plan only with an independently passed report; timeout, exhausted
+search and errors release no plan. `RecoveryResult` records at most three revisions.
+
+Product snapshots and owned furniture carry four local directional clearances, rotated with
+the footprint. Each access side is explicit. Optional standing headroom applies to the entire
+walking/use envelope. Required wall anchoring needs quantified gaps and matching user-confirmed
+permission spans; an omitted extra installed-headroom value is distinct from a sourced zero.
+Polygons may be concave, but cannot self-intersect, contain holes or curves. Sloped zones and
+full-side anchors currently require horizontal/vertical walls even inside diagonal rooms.
+
+Purchase lines keep complete assemblies indivisible. Trusted delivery rules support order
+pricing, package limits and exact basket quotes; explicit self-transport is a separate mode.
+Missing delivery evidence never means free shipping. Changes to source facts, mode/store or
+protected assemblies invalidate verification. Source acquisition is separate work; these
+contract types do not approve retailer data.
+
+Boundary owners: Nam/Luis (A), Ishani (B); human boundary review remains pending.
+
+## Catalogue intake
+
+`CatalogueFile` contains typed source records, policy and delivery evidence. Missing/unverified
+required facts remain ineligible research data. `CatalogueValidation` releases trusted snapshots
+only after content-bound review, expiry, destination, assembly and clearance checks. A record
+can be structurally valid while releasing no solver product. See [intake and local
+storage](../data/catalogue/README.md).
+
+Mechanical motion and provisional human-use allowances remain distinct. `motion_with_allowance`
+requires an explicit supported extension bound plus a category-matched fixed allowance; exact
+rational conversion precedes outward rounding. Neither the source depth nor a drawer stop alone
+establishes travel. Accepted one-person bed profiles change only reviewed approach-side use
+space; they do not erase moving/installation facts or renew source timestamps.
+
+Complete assemblies charge every required component and keep original purchase identities.
+Several exact basket quotes remain separate validated options until backend selection resolves
+one complete basket. All resulting plans still require the independent engine checks. No
+new agent-facing catalogue approval or policy tool is introduced.
 
 ## Commands
 
@@ -63,3 +112,13 @@ npm ci && npm run gen:ts
 
 Frontend: `import type { Room, Plan } from "../schema/ts/roomcraft";`
 Python: `from roomcraft_schema import Room, Plan`
+
+## Catalogue retrieval contracts (ROO-34)
+
+The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
+model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds
+its complete replacement plan to independent verification and delivered savings. These are
+validated backend results; a model may propose IDs/preferences but cannot supply fit or budget
+acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
+Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
+Ishani (B); human integration review is pending.
