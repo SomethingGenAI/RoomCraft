@@ -47,7 +47,7 @@ test('rejects unsupported, oversized and excessive photo selections', () => {
   Object.defineProperty(oversized, 'size', { value: 10 * 1024 * 1024 + 1 })
   fireEvent.change(input, { target: { files: [oversized] } })
   expect(screen.getByRole('alert')).toHaveTextContent('10 MB or smaller')
-  fireEvent.change(input, { target: { files: Array.from({ length: 11 }, () => new File(['x'], 'photo.jpg', { type: 'image/jpeg' })) } })
+  fireEvent.change(input, { target: { files: Array.from({ length: 11 }, (_, index) => new File(['x'], `photo-${index}.jpg`, { type: 'image/jpeg' })) } })
   expect(screen.getByRole('alert')).toHaveTextContent('Choose up to 10 photos.')
   expect(screen.queryByRole('button', { name: 'Remove photo' })).not.toBeInTheDocument()
   fireEvent.change(input, { target: { files: Array.from({ length: 10 }, (_, index) => new File(['x'], `photo-${index}.jpg`, { type: 'image/jpeg' })) } })
