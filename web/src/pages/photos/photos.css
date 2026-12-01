@@ -1,0 +1,14 @@
+/* Photos-step rules from prototype 1b3010d, including its final overrides. */
+.stage-photos { display:grid; gap:16px; grid-template-columns:minmax(235px,.65fr) minmax(0,1.6fr); align-items:start; }
+.photo-intake { display:grid; gap:12px; background:transparent; border:0; padding:0; }
+.photo-intake p { color:var(--muted); font-size:.88rem; }
+.photo-intake-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.photo-drop { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 10px; border:1px dashed #b7a89a; border-radius:10px; padding:11px; position:relative; color:#424348; cursor:pointer; background:#fff; min-height:88px; }
+.photo-drop .section-icon { grid-row:span 2; width:36px; background:var(--accent-soft); color:var(--accent); }
+.photo-drop>span:not(.section-icon) { font-size:.8rem; color:var(--muted); }
+.photo-drop strong { font-size:.89rem; }
+.photo-drop input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+.photo-drop:focus-within,.photo-drop.is-over { background:var(--accent-soft); outline:2px solid var(--accent); }
+#photo-drop .upload-cta { padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--accent-dark); font-weight:680; margin-top:5px; }
+#intake-message { font-size:.82rem; color:var(--accent-dark); overflow-wrap:anywhere; }
+@media(max-width:750px) { .stage-photos { grid-template-columns:1fr; } }

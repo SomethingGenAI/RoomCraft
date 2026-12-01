@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Welcome from './pages/welcome/Welcome'
 import PlanPage from './pages/plan/PlanPage'
+import PhotosPage from './pages/photos/PhotosPage'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
 import { ConfirmDialog } from './components/ConfirmDialog'
@@ -108,11 +109,13 @@ export default function App() {
             </header>
             {step === 0 && room ? (
               <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
-            ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
+            ) : <>
+              {step === 1 && <PhotosPage />}
+              <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
               <p>No furnishing plan has been verified.</p>
-            </section>}
+            </section></>}
           </>
         )}
       </main>
