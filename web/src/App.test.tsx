@@ -34,6 +34,22 @@ test('starts empty and confirms Reset before replacing it with the existing samp
   expect(screen.getByRole('img', { name: /340 by 500 cm.*6 owned items/ })).toBeInTheDocument()
 })
 
+test('edits all four room walls and keeps opposite lengths synchronized', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  for (const [wall, opposite, value] of [
+    ['Top wall', 'Bottom wall', 400], ['Bottom wall', 'Top wall', 420],
+    ['Left wall', 'Right wall', 330], ['Right wall', 'Left wall', 350],
+  ] as const) {
+    fireEvent.change(screen.getByLabelText(`${wall} (cm)`), { target: { value: String(value) } })
+    expect(screen.getByLabelText(`${opposite} (cm)`)).toHaveValue(value)
+  }
+  expect(screen.getByRole('img', { name: /Floor plan: 420 by 350 cm/ })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+  expect(screen.getByLabelText('Left wall (cm)')).toHaveValue(330)
+  expect(screen.getByLabelText('Right wall (cm)')).toHaveValue(330)
+})
+
 test('keeps the example choice through every step and revisits steps from navigation', () => {
   render(<App />)
   openSample()

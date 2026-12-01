@@ -4,6 +4,9 @@ Captured from the running app on 2026-12-01. These are real browser captures of
 the frontend draft editor, not mockups or solver-verified plans. The older design
 is retained in [pr-2](../pr-2/).
 
+Screenshots 03 and 09 were refreshed after adding the four Room size wall fields,
+removing the pointer-focus outline and centring the desk accessory along an edge.
+
 | Screenshot | What it shows |
 | --- | --- |
 | [01 Welcome](01-welcome.png) | Entry page and course footer. |
