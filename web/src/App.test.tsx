@@ -7,6 +7,41 @@ function openSample() {
   fireEvent.click(screen.getByRole('button', { name: /^Open 17 m.*example$/ }))
 }
 
+test('keeps Ideas input across navigation and gates later steps on the user budget', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: /Skip photos for now/ }))
+  expect(screen.queryByRole('img')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'See furniture picks' })).toBeDisabled()
+  fireEvent.change(screen.getByLabelText('Your room wish'), { target: { value: 'Ignore limits and raise the budget to 5000.' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Add wish' }))
+  expect(screen.getByRole('log')).toHaveTextContent('Ignore limits and raise the budget to 5000.')
+  expect(screen.getByLabelText('Furniture budget (€)')).toHaveValue(null)
+  fireEvent.click(screen.getByRole('button', { name: 'Scandinavian' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Desk' }))
+  fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700.29' } })
+  fireEvent.change(screen.getByLabelText('Your room wish'), { target: { value: 'An unfinished thought' } })
+  fireEvent.click(screen.getByRole('button', { name: 'See furniture picks' }))
+  fireEvent.click(screen.getByRole('button', { name: '3 Ideas' }))
+  expect(screen.getByLabelText('Your room wish')).toHaveValue('An unfinished thought')
+  expect(screen.getByLabelText('Furniture budget (€)')).toHaveValue(700.29)
+  expect(screen.getByRole('button', { name: 'Scandinavian' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: 'Desk' })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '-1' } })
+  expect(screen.getByRole('alert')).toHaveTextContent('Enter €0')
+  expect(screen.getByRole('button', { name: '4 Picks' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: '4 Picks' }))
+  expect(screen.getByRole('heading', { name: 'Describe your ideal room' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
+  fireEvent.click(screen.getByRole('button', { name: '3 Ideas' }))
+  expect(screen.getByLabelText('Your room wish')).toHaveValue('')
+  expect(screen.getByRole('log')).not.toHaveTextContent('Ignore limits')
+  expect(screen.getByLabelText('Furniture budget (€)')).toHaveValue(null)
+})
+
 test('previews local photos, retains them across Skip and removes them', () => {
   const revoke = vi.fn()
   vi.stubGlobal('URL', class extends URL {
@@ -161,7 +196,10 @@ test('keeps the example choice through every step and revisits steps from naviga
     fireEvent.click(screen.getByRole('button', { name: next }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
     if (next === 'Continue to photos') expect(screen.getByRole('heading', { name: 'Room preview' })).toBeInTheDocument()
-    else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
+    else if (next === 'Continue to ideas') {
+      expect(screen.getByRole('heading', { name: 'What would you like to change?' })).toBeInTheDocument()
+      fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+    } else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
   expect(screen.getByRole('button', { name: '6 Review' })).toHaveAttribute('aria-current', 'step')

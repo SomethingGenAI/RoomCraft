@@ -70,6 +70,18 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Ideas intake (2026-12-01, Dennis request)
+
+PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above style,
+budget and must-have controls, without the static original-room photo. Inputs live in
+the React flow state and clear when replacing/resetting the room; there is no persistence.
+Only the explicit budget input sets the limit (EUR, up to two decimals, €0–100,000 as in
+the prototype). Invalid or missing budgets block Picks and later steps, including visited tabs.
+Free text is retained as text and cannot change money, geometry or owned items.
+This is local UI intake, not an AI conversation or a verified planning result. Shared wish
+schema/API mapping, model replies and mandatory solver verification remain integration work;
+no schema or backend contract changes are introduced here.
+
 ### Branch naming (whole repo)
 
 **Status:** decided by Luis, 25 Nov 2026.
