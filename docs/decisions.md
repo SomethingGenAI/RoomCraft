@@ -70,6 +70,34 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Reviewed catalogue and retrieval slice (1 December 2026)
+
+Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
+while splitting PR #7 for review. These are the existing source bytes from `4f4fa68`,
+not new product approvals, model runs or stock observations. Boundary owners: Nam/Luis (A),
+Ishani (B); human source/use and integration review remain pending.
+
+`CatalogueVectorIndex` ranks eligible source/image/model-bound candidates. Unit-price
+filters do not establish cheaper delivered fit; `find_similar_for_less` re-solves and
+independently checks the complete basket while retaining required, owned and pinned items.
+Code owns budget and release, including assembly purchases and delivery/self-transport.
+
+The embedded catalogue policy retains the accepted 30-day demo tolerance, actual source
+dates, complete lamp packs and stationary cart configurations. All 80 support self-transport
+planning with unconfirmed store stock; 78 have dated delivery availability at 80331.
+Unknown drawer travel or installed wall gaps stay excluded. Source hashes cannot substitute
+for human/physical validation or guarantee checkout/store availability.
+
+The current portable checks bind catalogue approvals, recorded eligibility and expiry,
+purchase-pack arithmetic, Gemini vectors and store identities. Full CLIP schema checks land
+with independent evaluation; some raw source images/manifests remain cache-only. Historical
+research files are a separate review slice, preserving original dates/assertions.
+
+Nam also approved a temporary review stack on 1 December: each dependent PR compares to
+its preceding feature branch, then is retargeted to `main` as dependencies merge. This is
+a session exception to the default main-target workflow; it does not authorize merging.
+Original source history and authors remain intact; integration commits are authored by Nam.
+
 ### Operator source acquisition and refresh slice (1 December 2026)
 
 Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's

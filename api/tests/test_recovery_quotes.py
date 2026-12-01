@@ -2,7 +2,7 @@
 
 import pytest
 from catalogue_fixtures import NOW, approve_record
-from catalogue_scenario import make_scenario
+from test_alternatives import _setup
 from test_catalogue_quotes import _catalogue, _quote
 
 from roomcraft_api.catalogue import validate_catalogue
@@ -24,7 +24,7 @@ def _residual_catalogue() -> CatalogueFile:
 
 @pytest.mark.parametrize("owned", [False, True])
 def test_separately_quoted_optional_removal_resolves_and_rechecks(owned: bool) -> None:
-    scenario = make_scenario(_residual_catalogue())
+    scenario = _setup(_residual_catalogue())
     source, context = scenario.source, scenario.context
     context.budget_cents = source.budget_cents = 10000
     source.items[1].pinned = False
@@ -45,7 +45,7 @@ def test_separately_quoted_optional_removal_resolves_and_rechecks(owned: bool) -
         context.access_sides["owned"] = ["front"]
     before = source.model_dump_json(), context.model_dump_json(), scenario.room.model_dump_json()
     # Reproduce the previous static-context limitation: valid residual quote is not selected.
-    legacy = solve_with_recovery(scenario.room, source, context, scenario.limits)
+    legacy = solve_with_recovery(scenario.room, source, context, scenario.limits.solve)
     assert legacy.status == "stopped"
     assert [a.result.status for a in legacy.attempts] == ["infeasible", "invalid_input"]
     checked = validate_catalogue(scenario.catalogue, postal_code="80331", as_of=NOW)
@@ -62,7 +62,7 @@ def test_separately_quoted_optional_removal_resolves_and_rechecks(owned: bool) -
         scenario.room,
         source,
         context,
-        scenario.limits,
+        scenario.limits.solve,
         substitute=forbidden,
         delivery_resolver=resolve,
     )
@@ -72,7 +72,7 @@ def test_separately_quoted_optional_removal_resolves_and_rechecks(owned: bool) -
     assert result.attempts[0].result.report.total_cents == 10998
     final = result.attempts[-1].result
     assert final.report.total_cents == 5999
-    assert len(calls) == 2 and 0 < calls[1][1] <= calls[0][1] <= scenario.limits.time_limit_s
+    assert len(calls) == 2 and 0 < calls[1][1] <= calls[0][1] <= scenario.limits.solve.time_limit_s
     assert {i.id for i in final.plan.items} == ({"target", "owned"} if owned else {"target"})
     # Release reconstructs authority from current catalogue facts for the final basket.
     current = validate_catalogue(scenario.catalogue, postal_code="80331", as_of=NOW)
@@ -89,7 +89,7 @@ def test_separately_quoted_optional_removal_resolves_and_rechecks(owned: bool) -
 
 
 def test_unquoted_removal_stops_without_substitution_or_plan() -> None:
-    scenario = make_scenario(_catalogue())
+    scenario = _setup(_catalogue())
     scenario.source.items[1].pinned = False
     scenario.context.pinned_placements, scenario.context.pinned_product_ids = [], {}
     scenario.context.budget_cents = scenario.source.budget_cents = 10000
@@ -102,7 +102,7 @@ def test_unquoted_removal_stops_without_substitution_or_plan() -> None:
         scenario.room,
         scenario.source,
         scenario.context,
-        scenario.limits,
+        scenario.limits.solve,
         substitute=forbidden,
         delivery_resolver=lambda plan, _: resolve_delivery(plan, checked),
     )
@@ -120,7 +120,7 @@ def test_substitution_requotes_and_cannot_hide_higher_shipping(
     catalogue = _catalogue()
     catalogue.delivery_rules[1].rule.fee_cents = shipping
     approve_record(catalogue.delivery_rules[1])
-    scenario = make_scenario(catalogue)
+    scenario = _setup(catalogue)
     scenario.context.budget_cents = scenario.source.budget_cents = 10300
     original = scenario.source.model_dump_json(), scenario.context.model_dump_json()
     checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
@@ -137,7 +137,7 @@ def test_substitution_requotes_and_cannot_hide_higher_shipping(
         scenario.room,
         scenario.source,
         scenario.context,
-        scenario.limits,
+        scenario.limits.solve,
         substitute=substitute,
         delivery_resolver=lambda plan, _: resolve_delivery(plan, checked),
     )
@@ -161,7 +161,7 @@ def test_substitution_requotes_and_cannot_hide_higher_shipping(
 
 @pytest.mark.parametrize("protection", ["pinned", "must_have", "required"])
 def test_reviewed_residual_quote_cannot_authorize_protected_removal(protection: str) -> None:
-    scenario = make_scenario(_residual_catalogue())
+    scenario = _setup(_residual_catalogue())
     scenario.context.budget_cents = scenario.source.budget_cents = 10000
     if protection != "pinned":
         scenario.source.items[1].pinned = False
@@ -174,7 +174,7 @@ def test_reviewed_residual_quote_cannot_authorize_protected_removal(protection: 
         scenario.room,
         scenario.source,
         scenario.context,
-        scenario.limits,
+        scenario.limits.solve,
         delivery_resolver=lambda plan, _: resolve_delivery(plan, checked),
     )
     assert result.status == "needs_substitution"

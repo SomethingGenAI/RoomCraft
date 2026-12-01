@@ -11,10 +11,11 @@ The LLM selects products and preferences; a solver places them and code verifies
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
 [schema](schema/README.md) and [planning engine](solver/README.md) implement placement,
 independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
-is present; the HTTP application still exposes health checks. Production planning integration,
-embeddings and evaluation tooling are separate follow-up work.
+is present; the HTTP application still exposes health checks. Production planning integration
+and evaluation tooling are separate follow-up work.
 [Catalogue validation/storage](data/catalogue/README.md) includes a dated three-selection real
-input. [Operator source refresh](data/catalogue/refresh.md) produces unapproved review candidates
+input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable
+image vectors, style retrieval and checked cheaper alternatives. [Operator source refresh](data/catalogue/refresh.md) produces unapproved review candidates
 with bounded acquisition and immutable evidence. Engine/source tests need no credentials or
 retailer access; store integration tests require an explicit local disposable database. Software
 checks do not establish physical fit or UAT.
