@@ -70,6 +70,35 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Catalogue validation and immutable storage slice (1 December 2026)
+
+Extracted from engineering `4f4fa68` after the core slice, under Nam's authorized PR split.
+Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This retains existing schema
+and implementation choices rather than granting new retailer/product approvals.
+
+- Source records and policies remain separate from trusted solver snapshots. Content-bound
+  review, source dates/expiry, destination availability, complete recipe cost and installation/
+  motion evidence all gate eligibility. Imported but incomplete research records remain blocked.
+- Mechanical travel and provisional human-use allowances are distinct. Exact rational conversion
+  precedes outward rounding; missing motion cannot become zero or be filled by an ergonomic
+  heuristic. Bed-access profiles change only explicit reviewed approach sides.
+- Complete assemblies retain required purchase lines and review identities. Backend code
+  resolves validated exact-basket delivery options before every solve/revision; the unchanged
+  independent checker reconstructs the full total. Self-transport is an explicit user choice.
+- PostgreSQL stores immutable typed catalogue snapshots and an atomic current pointer.
+  Imports require the expected current identity, retain historical facts and never renew
+  source timestamps. Every current request rechecks freshness and destination.
+- This slice carries only the unchanged minimal three-selection catalogue and its historical
+  evidence. Existing accepted demo policy/approval assertions are preserved, not renewed.
+  Research archives, larger catalogues, retrieval and evaluation remain separate PRs.
+- Source parsing, acquisition and refresh follow separately. No public import/approval route
+  or new agent tool is introduced. Tests use authored source fixtures and an isolated `_test`
+  database; the artifact regression checks the dated real file without network acquisition.
+
+See [catalogue contract and storage](../data/catalogue/README.md). API collection now includes
+the repo root on Python's test path because existing integration fixtures import `api.tests`.
+Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
+
 ### Core engine extraction and boundary (1 December 2026)
 
 Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.

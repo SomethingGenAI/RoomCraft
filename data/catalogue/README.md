@@ -1,0 +1,57 @@
+# Catalogue validation and local storage
+
+The library validates source evidence, complete purchase recipes, directional clearances,
+review assertions, freshness and destination-specific delivery. It stores immutable catalogue
+snapshots in PostgreSQL and recompiles eligibility at request time. It adds no public
+approval/import endpoint. Source acquisition/refresh and retrieval follow separately.
+
+Only [the minimal three-selection input](minimal-beta.md) is included here. Its original facts
+and approvals are retained from engineering commit `4f4fa68`; this split performs no new
+retailer review or approval. Larger catalogues and research remain on the original branch.
+
+## Trust and eligibility
+
+`roomcraft_api.catalogue.validate_catalogue` takes a `CatalogueFile`, explicit aware `as_of`,
+postcode and optional reviewed bed-access/fulfilment choices. The caller is trusted backend
+code. Missing required facts, stale observations, wrong destination, changed review hashes,
+incomplete components, unknown mechanical travel or unsupported wall installation block
+solver eligibility. Successful parsing/import does not approve a research record.
+
+Assembled dimensions are distinct from packaging. Length conversion is exact and conservative;
+prices become integer EUR cents. Human-use allowances stay marked assumed and category/policy
+bound. Zero mechanical motion needs positive source support; a heuristic cannot replace
+unknown moving geometry. Complete recipes retain required SKUs, quantities and source dates.
+
+`roomcraft_api.catalogue_quotes.resolve_delivery` chooses a validated complete-basket option.
+Changed selections need new resolution and engine verification. Delivery and explicit
+self-transport remain separate modes; self-transport establishes neither store stock nor
+personal transport cost. Models cannot supply approval assertions or raise the budget.
+
+## PostgreSQL
+
+Use the existing application database settings, then apply the catalogue migration:
+
+```bash
+(cd api && uv run alembic upgrade head)
+uv run python -m roomcraft_api.catalogue_store current
+uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-beta-catalogue.json --expected-current none
+uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
+```
+
+`none` is valid only for the initial import. Later imports require the actual current snapshot
+ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be
+edited/deleted through the store. Assessment checks request-time eligibility and can reject
+a correctly stored snapshot.
+
+Store tests create/drop isolated schemas only in an explicitly selected loopback database
+whose name ends in `_test`. They never inherit the application database URL. For local Docker:
+
+```bash
+docker compose exec db createdb -U roomcraft roomcraft_catalogue_test
+ROOMCRAFT_TEST_DATABASE_URL=postgresql://roomcraft:roomcraft@127.0.0.1:5432/roomcraft_catalogue_test uv run pytest
+```
+
+Create that disposable database once. Tests skip explicitly without the variable; CI supplies
+its own PostgreSQL service. No model key or retailer network access is needed. The committed
+catalogue is tested at a fixed recorded review period and after expiry. These checks never
+rewrite timestamps or substitute for fresh source validation.

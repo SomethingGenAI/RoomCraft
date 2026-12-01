@@ -1,5 +1,6 @@
 """RoomCraft shared room/plan schema (v1). Pydantic models are the source of truth."""
 
+from .catalogue import CatalogueFile, CatalogueValidation
 from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
 from .commerce import (
     DeliveryBasketLine,
@@ -38,6 +39,8 @@ from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLim
 __all__ = [
     "SCHEMA_VERSION",
     "CatalogueItem",
+    "CatalogueFile",
+    "CatalogueValidation",
     "CheckPolicy",
     "CheckReport",
     "DoorOpening",

@@ -4,6 +4,473 @@ export interface RoomCraftSchema {
   [k: string]: unknown;
 }
 /**
+ * An assertion from the catalogue review process, not an agent tool argument.
+ *
+ * A hash binds the assertion to the exact content reviewed. It is not a signature;
+ * the import/API boundary must control who can supply approval records.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Approval".
+ */
+export interface Approval {
+  content_hash: string;
+  reviewed_by: string;
+  reviewed_at: string;
+  rationale: string;
+}
+/**
+ * One reviewed use configuration, including the base product and all required parts.
+ *
+ * Dimensions describe the complete usable assembly in the base product's axes. Source
+ * evidence must establish compatibility and the complete envelope; frame height alone
+ * or the sum of unrelated component heights does not establish it.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AssemblyEvidence".
+ */
+export interface AssemblyEvidence {
+  configuration: string;
+  dimensions: DimensionsEvidence;
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  parts: [AssemblyPart, ...AssemblyPart[]];
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  compatibility_evidence: [Evidence, ...Evidence[]];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DimensionsEvidence".
+ */
+export interface DimensionsEvidence {
+  width: SourceLength;
+  depth: SourceLength;
+  height: SourceLength;
+  kind: "assembled" | "packaging";
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceLength".
+ */
+export interface SourceLength {
+  value: string;
+  unit: "mm" | "cm" | "m";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Evidence".
+ */
+export interface Evidence {
+  url: string;
+  observed_at: string;
+  locator: string;
+  /**
+   * Untrusted source text; never executable instructions.
+   */
+  excerpt: string;
+}
+/**
+ * Additional purchase, embedded in the parent product's content-bound review.
+ *
+ * This is not a standalone solver item. All facts, quantity and compatibility must be
+ * reviewed with the complete assembly. Parts cannot contain further assemblies.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AssemblyPart".
+ */
+export interface AssemblyPart {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  quantity: number;
+  identity_evidence: Evidence;
+  dimensions: DimensionsEvidence;
+  price: PriceEvidence;
+  availability: AvailabilityEvidence;
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  use_evidence: [Evidence, ...Evidence[]];
+  fulfilment?: FulfilmentEvidence | null;
+  /**
+   * Unknown delivery may be retained in research; it blocks assembly eligibility.
+   */
+  delivery_rule_id?: string | null;
+  /**
+   * @maxItems 100
+   */
+  delivery_rule_ids?: string[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PriceEvidence".
+ */
+export interface PriceEvidence {
+  amount: string;
+  currency: string;
+  evidence: Evidence;
+  valid_from?: string | null;
+  /**
+   * Exclusive end of a sourced price validity interval.
+   */
+  valid_until?: string | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AvailabilityEvidence".
+ */
+export interface AvailabilityEvidence {
+  state: "available" | "unavailable" | "unknown";
+  postal_codes?: string[];
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FulfilmentEvidence".
+ */
+export interface FulfilmentEvidence {
+  reference_price?: PriceEvidence | null;
+  surcharge?: PriceEvidence | null;
+  /**
+   * @maxItems 100
+   */
+  packages?: PackageEvidence[];
+  /**
+   * Source package enumeration is complete; product approval is still required.
+   */
+  packages_complete?: boolean;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PackageEvidence".
+ */
+export interface PackageEvidence {
+  dimensions: DimensionsEvidence;
+  weight: SourceMass;
+  quantity?: number;
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceMass".
+ */
+export interface SourceMass {
+  value: string;
+  unit: "g" | "kg";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueDelivery".
+ */
+export interface CatalogueDelivery {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  rule?: DeliveryRule | null;
+  evidence: Evidence;
+  approval?: Approval | null;
+}
+/**
+ * One validated fulfilment group; unsupported conditional tariffs remain ineligible.
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryRule".
+ */
+export interface DeliveryRule {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  country?: "DE";
+  /**
+   * Listed destinations; empty only with country_scope.
+   */
+  postal_codes?: string[];
+  /**
+   * Explicit Germany-wide tariff scope instead of listed postcodes.
+   */
+  country_scope?: "DE" | null;
+  /**
+   * Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.
+   */
+  postal_code_surcharges?: {
+    /**
+     * Amount in whole euro cents.
+     *
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[0-9]{5}$".
+     */
+    [k: string]: number;
+  };
+  mode: "per_order" | "per_item";
+  fee_cents?: number | null;
+  free_at_subtotal_cents?: number | null;
+  /**
+   * @maxItems 100
+   */
+  subtotal_bands?: DeliveryBand[];
+  subtotal_basis?: "purchase" | "reference";
+  /**
+   * Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.
+   */
+  regular_price_only?: boolean;
+  product_surcharges?: boolean;
+  limits?: DeliveryLimits | null;
+  /**
+   * Exact purchased SKU quantities and unit prices for this retailer's entire selected basket, after expanding assemblies. None means a general sourced tariff. An exact quote cannot cover subsets, supersets, changed prices or split service groups.
+   */
+  exact_basket?: [DeliveryBasketLine, ...DeliveryBasketLine[]] | null;
+}
+/**
+ * An explicit half-open price interval; a gap means no supported quote.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryBand".
+ */
+export interface DeliveryBand {
+  /**
+   * Amount in whole euro cents.
+   */
+  min_subtotal_cents: number;
+  max_subtotal_cents?: number | null;
+  /**
+   * Amount in whole euro cents.
+   */
+  fee_cents: number;
+}
+/**
+ * Inclusive ceilings, all enforced simultaneously against packed goods.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryLimits".
+ */
+export interface DeliveryLimits {
+  max_order_weight_g?: number | null;
+  max_order_volume_cm3?: number | null;
+  max_package_weight_g?: number | null;
+  max_package_volume_cm3?: number | null;
+  max_package_length_cm?: number | null;
+  max_package_dimensions_cm?: [unknown, unknown, unknown] | null;
+}
+/**
+ * One purchased SKU in an exact retailer basket quote; money is EUR cents.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryBasketLine".
+ */
+export interface DeliveryBasketLine {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  quantity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueFile".
+ */
+export interface CatalogueFile {
+  schema_version: "1.0";
+  policy: CataloguePolicy;
+  products: CatalogueProduct[];
+  delivery_rules: CatalogueDelivery[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CataloguePolicy".
+ */
+export interface CataloguePolicy {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  max_price_age_hours: number;
+  max_availability_age_hours: number;
+  max_delivery_age_hours: number;
+  /**
+   * @minItems 1
+   */
+  style_tags: [string, ...string[]];
+  heuristics?: {
+    [k: string]: ClearanceHeuristic;
+  };
+  allowed_bed_access_profiles?: ("single_left" | "single_right")[];
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ClearanceHeuristic".
+ */
+export interface ClearanceHeuristic {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  method: "equal_leaves" | "depth_ratio" | "fixed_allowance";
+  /**
+   * @minItems 1
+   */
+  categories: [string, ...string[]];
+  numerator?: number | null;
+  denominator?: number | null;
+  /**
+   * Explicit policy minimum for a depth-derived use allowance.
+   */
+  minimum_cm?: number;
+  /**
+   * Explicit assumed human-use space on a source-reviewed mechanically fixed side, or the human term of motion_with_allowance. Only fixed_allowance rules use this field; unknown movement remains unknown.
+   */
+  allowance_cm?: number | null;
+  rationale: string;
+  /**
+   * @minItems 1
+   */
+  validation_evidence: [string, ...string[]];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueProduct".
+ */
+export interface CatalogueProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  /**
+   * Reviewed use configuration or a material difference from the retailer image.
+   */
+  configuration_note?: string | null;
+  category?: string | null;
+  style_tags?: string[];
+  image_url?: string | null;
+  image_sha256?: string | null;
+  identity_evidence?: Evidence | null;
+  dimensions?: DimensionsEvidence | null;
+  price?: PriceEvidence | null;
+  availability?: AvailabilityEvidence | null;
+  clearance?: ClearanceEvidence | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
+  /**
+   * Reviewed one-person access choices for this exact complete fixed bed. Only the unused human-use allowance may be removed; source mechanics stay enforced.
+   */
+  allowed_bed_access_profiles?: ("single_left" | "single_right")[];
+  access_evidence?: Evidence | null;
+  complete_for_use?: boolean | null;
+  required_component_ids?: string[];
+  assembly?: AssemblyEvidence | null;
+  installation?: ("freestanding" | "wall_anchored" | "wall_mounted" | "other") | null;
+  wall_anchoring?: WallAnchoringEvidence | null;
+  /**
+   * Source notes for component and installation review; not approval.
+   *
+   * @maxItems 32
+   */
+  use_evidence?: Evidence[];
+  fulfilment?: FulfilmentEvidence | null;
+  delivery_rule_id?: string | null;
+  /**
+   * Explicit alternative exact-basket quote references. Use this list or the legacy single reference, never both. Selection must resolve a complete current quote.
+   *
+   * @maxItems 100
+   */
+  delivery_rule_ids?: string[];
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ClearanceEvidence".
+ */
+export interface ClearanceEvidence {
+  /**
+   * fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; motion_with_allowance adds an explicit source-reviewed mechanical upper bound to that policy's fixed human-use allowance. Neither method bounds unknown mechanism movement.
+   */
+  method:
+    | "measured"
+    | "no_motion"
+    | "door_leaf"
+    | "equal_leaves"
+    | "depth_ratio"
+    | "fixed_allowance"
+    | "motion_with_allowance";
+  /**
+   * For motion_with_allowance, the reviewed upper bound on mechanical extension beyond the complete closed assembly, distinct from human-use space. Explicit zero requires review establishing internally sliding motion with no external extension; missing or unknown motion is not zero.
+   */
+  extent?: SourceLength | null;
+  leaf_count?: number | null;
+  equal_leaves_confirmed?: boolean;
+  heuristic_id?: string | null;
+  other_sides_cm?: {
+    /**
+     * Length in whole centimetres.
+     */
+    [k: string]: number;
+  };
+  /**
+   * Policy use allowance for a side without a direct measurement. A fixed allowance requires source-reviewed no-motion construction on that side.
+   */
+  side_heuristic_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     */
+    [k: string]: string;
+  };
+  evidence: Evidence;
+}
+/**
+ * Sourced final wall gaps and any additional permanent installed headroom.
+ *
+ * clearance_above preserves a known manufacturer minimum-ceiling requirement as
+ * its excess above assembled height. None records no additional installed limit;
+ * temporary assembly/tool workspace is outside the final-layout contract.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "WallAnchoringEvidence".
+ */
+export interface WallAnchoringEvidence {
+  side: "front" | "left" | "back" | "right";
+  min_gap: SourceLength;
+  max_gap: SourceLength;
+  clearance_above?: SourceLength | null;
+  evidence: Evidence;
+}
+/**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "CatalogueItem".
  */
@@ -152,6 +619,139 @@ export interface DeliveryPackage {
   quantity?: number;
 }
 /**
+ * Current approved quote choices, deliberately not a resolved DeliveryContext.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueQuoteOptions".
+ */
+export interface CatalogueQuoteOptions {
+  rules: {
+    [k: string]: DeliveryRule;
+  };
+  product_rule_ids: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string[];
+  };
+  rejected?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: {
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+       */
+      [k: string]: EligibilityIssue[];
+    };
+  };
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EligibilityIssue".
+ */
+export interface EligibilityIssue {
+  field: string;
+  code:
+    | "MISSING"
+    | "UNREVIEWED"
+    | "REVIEW_OUTDATED"
+    | "FUTURE_EVIDENCE"
+    | "STALE"
+    | "UNSUPPORTED"
+    | "UNAVAILABLE"
+    | "DESTINATION"
+    | "INCOMPLETE_PRODUCT"
+    | "INVALID_VALUE";
+  detail: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueValidation".
+ */
+export interface CatalogueValidation {
+  snapshot_id: string;
+  validated_at: string;
+  assessments: ProductAssessment[];
+  delivery: DeliveryContext;
+  quote_options?: CatalogueQuoteOptions | null;
+  bed_access_profile?: "catalogue_default" | "single_left" | "single_right";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductAssessment".
+ */
+export interface ProductAssessment {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  eligible: boolean;
+  issues: EligibilityIssue[];
+  clearance?: DerivedClearance | null;
+  snapshot?: ProductSnapshot | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DerivedClearance".
+ */
+export interface DerivedClearance {
+  /**
+   * Length in whole centimetres.
+   */
+  front_cm: number;
+  other_sides_cm?: {
+    /**
+     * Length in whole centimetres.
+     */
+    [k: string]: number;
+  };
+  side_heuristic_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     */
+    [k: string]: string;
+  };
+  method: string;
+  assumed: boolean;
+  heuristic_id: string | null;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  policy_id: string;
+  source_url: string;
+}
+/**
+ * Backend-owned tariffs and product grouping, never supplied by an agent.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryContext".
+ */
+export interface DeliveryContext {
+  postal_code: string;
+  rules: {
+    [k: string]: DeliveryRule;
+  };
+  product_rule_ids: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     *
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string;
+  };
+  product_terms?: {
+    [k: string]: DeliveryProductTerms;
+  };
+  fulfilment_mode?: "delivery" | "self_transport";
+  pickup_store_id?: string | null;
+}
+/**
  * Explicit, versioned domain choices; no implicit production defaults.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -262,138 +862,6 @@ export interface Violation {
    * E.g. how far the plan is over budget.
    */
   amount_cents?: number | null;
-}
-/**
- * An explicit half-open price interval; a gap means no supported quote.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryBand".
- */
-export interface DeliveryBand {
-  /**
-   * Amount in whole euro cents.
-   */
-  min_subtotal_cents: number;
-  max_subtotal_cents?: number | null;
-  /**
-   * Amount in whole euro cents.
-   */
-  fee_cents: number;
-}
-/**
- * One purchased SKU in an exact retailer basket quote; money is EUR cents.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryBasketLine".
- */
-export interface DeliveryBasketLine {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  product_id: string;
-  quantity: number;
-  /**
-   * Amount in whole euro cents.
-   */
-  unit_price_cents: number;
-}
-/**
- * Backend-owned tariffs and product grouping, never supplied by an agent.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryContext".
- */
-export interface DeliveryContext {
-  postal_code: string;
-  rules: {
-    [k: string]: DeliveryRule;
-  };
-  product_rule_ids: {
-    /**
-     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-     *
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
-     */
-    [k: string]: string;
-  };
-  product_terms?: {
-    [k: string]: DeliveryProductTerms;
-  };
-  fulfilment_mode?: "delivery" | "self_transport";
-  pickup_store_id?: string | null;
-}
-/**
- * One validated fulfilment group; unsupported conditional tariffs remain ineligible.
- *
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryRule".
- */
-export interface DeliveryRule {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  id: string;
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  retailer_id: string;
-  country?: "DE";
-  /**
-   * Listed destinations; empty only with country_scope.
-   */
-  postal_codes?: string[];
-  /**
-   * Explicit Germany-wide tariff scope instead of listed postcodes.
-   */
-  country_scope?: "DE" | null;
-  /**
-   * Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.
-   */
-  postal_code_surcharges?: {
-    /**
-     * Amount in whole euro cents.
-     *
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^[0-9]{5}$".
-     */
-    [k: string]: number;
-  };
-  mode: "per_order" | "per_item";
-  fee_cents?: number | null;
-  free_at_subtotal_cents?: number | null;
-  /**
-   * @maxItems 100
-   */
-  subtotal_bands?: DeliveryBand[];
-  subtotal_basis?: "purchase" | "reference";
-  /**
-   * Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.
-   */
-  regular_price_only?: boolean;
-  product_surcharges?: boolean;
-  limits?: DeliveryLimits | null;
-  /**
-   * Exact purchased SKU quantities and unit prices for this retailer's entire selected basket, after expanding assemblies. None means a general sourced tariff. An exact quote cannot cover subsets, supersets, changed prices or split service groups.
-   */
-  exact_basket?: [DeliveryBasketLine, ...DeliveryBasketLine[]] | null;
-}
-/**
- * Inclusive ceilings, all enforced simultaneously against packed goods.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryLimits".
- */
-export interface DeliveryLimits {
-  max_order_weight_g?: number | null;
-  max_order_volume_cm3?: number | null;
-  max_package_weight_g?: number | null;
-  max_package_volume_cm3?: number | null;
-  max_package_length_cm?: number | null;
-  max_package_dimensions_cm?: [unknown, unknown, unknown] | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
