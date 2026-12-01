@@ -82,6 +82,19 @@ New review PRs are stacked on #15 with A #16–19 as prerequisites; they ultimat
 sequentially into main. Teammate branches retain their ownership. PR #23 registers the
 seven new catalogue artifacts as optional, complete integration stages.
 
+| PR | Review base | Scope |
+| --- | --- | --- |
+| [#26](https://github.com/SomethingGenAI/RoomCraft/pull/26) | #15, with A #16–19 prerequisites | Dependency integration and the one empty wall-permission default. |
+| [#27](https://github.com/SomethingGenAI/RoomCraft/pull/27) | #26 branch | Exact variant media/source/rights contracts. |
+| [#28](https://github.com/SomethingGenAI/RoomCraft/pull/28) | #27 branch | Proposed themes and reproducible coverage. |
+| [#29](https://github.com/SomethingGenAI/RoomCraft/pull/29) | #28 branch | Shared retrieval/feedback and RAG context. |
+
+All four are draft review PRs. CI on the tested implementation head passed **1,903 Python
+tests**, including 20 PostgreSQL cases; local web build/lint/91 tests and Chrome regressions
+passed. ROO-101/102 remain In Progress with existing owners; ROO-103/55 retain their previous
+owners/states, with backend handoff comments. No ticket's full visual/live acceptance is
+claimed complete.
+
 Run the focused checks with `uv run pytest api/tests/test_catalogue_media.py api/tests/test_picks_media_artifact.py api/tests/test_catalogue_themes.py api/tests/test_catalogue_recommendations.py api/tests/test_catalogue_rag_flow.py`.
 Four actual authored Gemini query calls are retained in the [development receipt](../data/catalogue/picks-rag-dev-queries.json),
 accounted at USD 0.0000248 using configured rates. The headless result is schema/source-bound
