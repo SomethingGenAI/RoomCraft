@@ -7,6 +7,28 @@ function openSample() {
   fireEvent.click(screen.getByRole('button', { name: /^Open 17 m.*example$/ }))
 }
 
+test('retains liked Picks and variants across navigation and clears them on room reset', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: /Skip photos for now/ }))
+  fireEvent.click(screen.getByRole('button', { name: 'See furniture picks' }))
+  let card = within(screen.getByRole('article', { name: 'Lounge chair' }))
+  fireEvent.click(card.getByRole('radio', { name: 'Charcoal' }))
+  fireEvent.click(card.getByRole('button', { name: 'Like · Lounge chair' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Start furnishing' }))
+  fireEvent.click(screen.getByRole('button', { name: '4 Picks' }))
+  card = within(screen.getByRole('article', { name: 'Lounge chair' }))
+  expect(card.getByRole('radio', { name: 'Charcoal' })).toBeChecked()
+  expect(card.getByRole('status')).toHaveTextContent('Added to your picks · Charcoal')
+  fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
+  fireEvent.click(screen.getByRole('button', { name: '4 Picks' }))
+  expect(screen.getByText('0 of 2 liked')).toBeInTheDocument()
+  expect(within(screen.getByRole('article', { name: 'Lounge chair' })).getByRole('radio', { name: 'Off-white' })).toBeChecked()
+})
+
 test('previews local photos, retains them across Skip and removes them', () => {
   const revoke = vi.fn()
   vi.stubGlobal('URL', class extends URL {
@@ -161,6 +183,7 @@ test('keeps the example choice through every step and revisits steps from naviga
     fireEvent.click(screen.getByRole('button', { name: next }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
     if (next === 'Continue to photos') expect(screen.getByRole('heading', { name: 'Room preview' })).toBeInTheDocument()
+    else if (next === 'See furniture picks') expect(screen.getAllByRole('article')).toHaveLength(2)
     else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
