@@ -216,7 +216,9 @@ optional Feng Shui PRs. Nam authorized the split. The source is engineering comm
 `4f4fa68ec993deaef6888bbb4ed6904c78319389` (engine code last changed in `2d94178`); original
 history and contributor authors remain on `ROO-19/verified-engine`. The original schema tip
 `fbd6b80` and main's squash `8049ff2` have identical trees, so this branch starts from current
-main `18de075` without replaying the duplicate schema ancestry or removing Dennis's UI.
+main `5850794` (including Dennis's merged room editor) without replaying the duplicate schema
+ancestry or removing Dennis's UI. The editor's room factory explicitly initializes the new
+optional wall-anchor-permissions list as empty; no permission is inferred.
 
 The core retains current hard contracts together: polygon geometry, directional operation
 space, standing headroom, permanent wall anchoring, complete purchase lines, delivery rules,
