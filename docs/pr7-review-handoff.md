@@ -77,7 +77,8 @@ Boundary reviewers: Nam/Luis/Akshat (A), Ishani (B), with Dennis for editor inte
   protected edits to the shared contracts and mandatory release checks. Agree the door and
   reservation differences above. No direct teammate message or B-branch rewrite was made.
 
-Linear ownership is being rebalanced for **remaining review/follow-up work**. Nam's actual
+Linear ownership is rebalanced for **remaining review/follow-up work**: Akshat 6, Nam 5,
+Luis 4 across the 15 A tickets. Nam's actual
 implementation with AI assistance remains recorded separately. Thanh has no discoverable
 Linear account; Nam holds the prospective catalogue handoff until that account exists.
 Assignment counts are not effort estimates or proof of individual contribution/grades.
