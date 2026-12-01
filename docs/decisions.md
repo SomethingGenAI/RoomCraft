@@ -70,6 +70,24 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Isolated baseline and final-reporting slice (1 December 2026)
+
+This slice restores the existing LLM-only baseline, independent CLIP, physical/human scoring,
+registered final runners and report tools from `4f4fa68`. Baseline coordinates remain outside
+the verified product path. No model run, measurement, participant, held-out evaluation or
+source observation is created by this split. The optional paired Feng Shui reporting is
+temporarily absent and is restored with its own feature slice.
+
+The original prompt/model/API/thinking/token/spend limits, raw failures, frozen digest
+and final authorization gates remain intact. Both optional evaluation dependencies and
+all locked package versions are preserved. Ordinary tests need no model key or weights.
+Portable CLIP vectors now have their actual independent model/schema validation.
+
+Reports validate captured inputs, hashes, denominators and authorization without rerunning
+the solver/model. Software checks and reported historical development outcomes do not
+establish physical acceptance, UAT or final K1–K6. A+B human review and final-run authorization
+remain required; the real-room/held-out inventory is still unprepared.
+
 ### Development and freeze tooling slice (1 December 2026)
 
 This slice restores original allocated development rooms, attribution/source split, authored

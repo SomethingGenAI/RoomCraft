@@ -1,17 +1,80 @@
 # Development data and engine evaluation
 
-This slice adds the pinned source adapter, 20 imported development rooms, a three-budget
-benchmark and independent rechecks, original-layout comparison, [freeze tooling](freeze.md),
-[adversarial geometry checks](adversarial.md), and [20 wishes/20 edits with saved-response grading](language.md).
-Labels and use assumptions still need human review. The measured-room held-out inventory is
-not prepared or frozen; source allocation and checksums do not complete that commitment.
+This evaluation slice omits optional Feng Shui until P7. Historical observations retain their
+original full-source branch and policy context; this extraction supplies no new final KPI result.
 
-The LLM-only baseline, final runners, human scoring and report exporter belong to the next
-slice. Optional Feng Shui comparison belongs to its separate feature slice. Historical
-observations below retain their original policies, source identity and denominator; they are
-not final KPIs or a new measurement of this extracted stage.
+Implemented: a pinned dataset adapter, 20 imported development rooms, source-level
+development/held-out allocation, a three-budget engine benchmark, independent rechecks and
+[test-set sealing/integrity tooling](freeze.md), and the original-layout comparison below.
+An [isolated LLM-only dev baseline and replay tool](baseline.md) is also implemented.
+Gemini 3.8 generation now works: a first live run returned three layouts for one development
+room at three budgets. All three failed independent geometry/access checks; all three code
+references passed. Raw failures and a matching offline replay are retained. This small sample
+does not establish general model quality or a final KPI.
+An [independent local CLIP evaluator](style.md) now scores comparable development selections;
+all 106 acquired catalogue images have actual CLIP vectors. Only connectivity/identical-selection
+smoke checks have run, so no style superiority or human-rating claim is made.
+Optional Feng Shui comparison belongs to a later feature slice and is not included here.
+The [final engine runner](final.md) now executes exact sealed room requests after the explicit
+final-evaluation gate, preserving failures and all three budget slots. Only authored temporary
+fixtures have tested it; the actual held-out set is not frozen. A [human collection kit](human-evaluation.md)
+and [scorer](human-scores.md) prepare K3/K4/K5 arithmetic without supplying human results.
+[Development language data and grading](language.md) now supplies 20 authored wishes and
+20 edits, initial contexts and a strict saved-response scorer. Labels are provisional and
+human-review-pending; no actual B/model predictions or extraction accuracy have been measured.
+This contract belongs to evaluation, not the production API. Missing outputs remain explicit.
+The [gated final language scorer](final-language.md) reuses these graders for saved responses
+bound to exact frozen inputs and labels. It preserves invalid/missing case denominators and
+does not generate predictions or execute edits. Only authored temporary seals have tested it.
+The [gated final internal checks](final-internal.md) similarly consume sealed engine requests
+and settings, then exercise the actual numeric renderer and cheaper-alternative service.
+Failed sources and invalid target registrations remain explicit. These library checks do
+not evaluate arbitrary B prose or supply human ratings.
+The [offline report exporter](report.md) turns captured engine-dev
+and gated final-engine runs into reproducible Markdown/HTML tables and rate charts. It
+checks saved registrations and summaries, retains failed and missing slots, and suppresses
+positive rates when recorded evidence changed. Final export reads only captured sealed
+copies after its explicit authorization/digest gate. It does not rerun geometry or certify KPIs.
+The [cheaper-alternatives evaluator](alternatives.md) runs the actual service and independently
+checks every offered replacement, retaining failed targets and missing human ratings. Only
+authored synthetic cases have run; the real 20-product study is pending. The
+[gated final alternative-rating scorer](final-alternative-ratings.md) binds saved ratings
+to exact offers, frozen purposes and registered targets without rerunning the service.
+Missing raters, failed targets and unknown registrations remain explicit; invented tests
+cannot be relabelled as provided observations by changing only the captured output. The
+[physical measurement scorer](physical.md) compares registered observations with explicit
+uncertainty/tolerance and preserves missing checks. No real measurements have been supplied.
+The [numeric explanation renderer and auditor](explanations.md) now bind code-owned fact
+packets to fresh exact-input checker results. Unsupported/stale amounts stay unavailable;
+arbitrary model prose and B application integration are outside this component's coverage.
+The latest local development run, with explicit **200 cm standing headroom**, found
+**49/60 plans**, all independently valid. Eleven requests remain recorded as search-limited.
+Independent doorway calculations show nine have no possible 60 cm-wide, 200 cm-high entrance
+under their authored slope; the other two radiator search limits existed under the prior policy.
+All requests remain in the denominator. This is not held-out KPI or real buyable-plan evidence.
+The separate [authored geometry stress suite](adversarial.md) now covers eight further
+development scenarios: L-shaped rooms, inner/opposing slopes, directional use space and
+60/59 cm entrance/divider routes. All 18 intended capability requests independently passed;
+six deliberately undersized passages stayed blocked. These are 24 authored requests,
+kept separate from the dataset benchmark and its denominator.
+The [registered K4 development pairing](k4-pairing.md) preserves raw baseline failures
+while separately verifying presentation layouts for the exact selections. Its current
+smoke uses authored source/model evidence; live B/baseline comparisons remain pending.
+The [gated final comparison adapter](final-comparison.md) now reuses these grading and
+presentation paths with honest held-out labels and exact captured frozen inputs. Baseline
+generation settings must be fully sealed; missing/invalid source evidence retains every
+registered budget row. Only authored temporary freezes have exercised it. The latest full
+integration run on 29 November passed **2,486 Python tests**, including 20 actual local
+PostgreSQL tests, in 73.47 seconds, after installed/standing headroom and bed-use
+integration. Registered baseline/K4 reconstructs each arm's exact quote from captured
+catalogue authority while preserving raw geometry failures. Web build/lint/two tests and
+schema regeneration passed for the shared-schema changes; final repository Ruff/format
+(193 files), settings and whitespace checks also passed. These checks cover authored fixtures
+and development behavior; they do not establish real catalogue eligibility or final KPIs. Live
+generation has separate evidence above. Historical
+test results, including the previously corrected flaky assertion, remain in the AI usage log.
 
-Recorded standing-policy development run (29 November source revision): `artifacts/evaluation/dev-20261129T142620227051Z`, with
+Current standing-policy run: `artifacts/evaluation/dev-20261129T142620227051Z`, with
 `synthetic_benchmark_v2`, 60 cm walkway and 200 cm standing height. It retained 49/60 released
 and 49/49 independent passes; median engine time 0.0472 s, p95 1.3931 s, zero model calls.
 The nine newly blocked requests are the three budgets for gen003203, gen001172 and gen001282.
@@ -32,7 +95,8 @@ Earlier directional-clearance regression:
 `artifacts/evaluation/dev-20261128T211503614697Z`: 58/60 released, 58/58 independent passes,
 median 0.0405 s, p95 0.1350 s; 18 requests used grid fallback and 269 NO_WALKWAY violation
 occurrences were retained. Current search limits are hf_gen003715_radiator_50000 and
-hf_gen003715_radiator_90000; the previously limited gen001198 cases pass. The separate optional-mode run belongs to its later feature slice. These runs use synthetic products
+hf_gen003715_radiator_90000; the previously limited gen001198 cases pass. The paired run
+is artifacts/evaluation/feng-shui-dev-20261128T211819421531Z. Both runs use synthetic products
 whose side/rear clearances remain zero; dedicated boundary tests cover non-front geometry.
 
 This directory is offline evaluation code. The product API/agent/solver do not import it.
