@@ -29,6 +29,13 @@ class SolveResult(StrictModel):
     attempts: Annotated[StrictInt, Field(ge=0)]
     elapsed_s: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     reason: str
+    conflicts: list[Violation] = Field(
+        default_factory=list,
+        description=(
+            "Proven selection or fixed-placement conflicts, independent of an arbitrary trial. "
+            "Empty when no measured cause was established; report describes checked placements."
+        ),
+    )
     grid_search_attempted: bool = Field(
         default=False,
         description="A bounded grid-aligned feasibility search followed a failed walkway check.",
@@ -41,6 +48,8 @@ class SolveResult(StrictModel):
 
     @model_validator(mode="after")
     def _only_release_verified_plan(self) -> SolveResult:
+        if self.conflicts and self.status != "infeasible":
+            raise ValueError("proven conflicts require an infeasible result")
         if bool(self.rejected_candidates) != (self.first_candidate_rejection is not None):
             raise ValueError("candidate rejection count and first report must agree")
         if self.first_candidate_rejection is not None and self.first_candidate_rejection.passed:

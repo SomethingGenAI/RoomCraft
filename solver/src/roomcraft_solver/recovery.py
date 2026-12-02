@@ -70,7 +70,7 @@ def solve_with_recovery(
         return RecoveryFeedback(
             revision_round=len(attempts) - 1,
             reason=result.reason,
-            violations=report.violations if report else [],
+            violations=result.conflicts or (report.violations if report else []),
             input_issues=report.input_issues if report else [],
             protected_item_ids=sorted(protected),
             removable_item_ids=[i.id for i in _optional(selection, protected)],
