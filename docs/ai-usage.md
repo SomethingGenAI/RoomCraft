@@ -184,3 +184,6 @@ remain on ROO-19/verified-engine at 4f4fa68; copied implementation is not new hu
 
 
 | 2026-12-02 (ROO-35 setup feedback) | Nam Tran; Codex gpt-6.1-sol | Isolated POSIX acquisition locking, added clear unsupported-platform CLI result, LF attributes and supported backend/WSL2 setup; added Windows native solver/import CI smoke | 75 acquisition/platform tests passed; scoped Ruff/format and whitespace passed. Windows CI execution pending | Human review pending; Dennis’s specific local native DLL failure remains unknown |
+
+
+| 2026-12-02 (catalogue locale regression) | Nam Tran; Codex gpt-6.1-sol | Windows integrity CI reproduced CP1252 decoding of UTF-8 catalogue text; CLI now validates raw JSON bytes without changing facts or approval hashes | Reproduced the exact Windows e0818… hash under CP1252 versus correct 5e35a… UTF-8 identity; new locale/approval CLI regression passed; scoped Ruff/format/whitespace passed | Human review pending; the expanded Windows integrity rerun follows in downstream slices |
