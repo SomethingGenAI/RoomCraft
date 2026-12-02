@@ -48,7 +48,11 @@ function PickCard({ pick, onChange }: { pick: Pick; onChange: (pick: Pick) => vo
       <img src={product.image} alt={`${product.name} illustration; colours are selected below`} />
       <span className="pick-demo">Illustration</span>
       {displayedVote && <div className={`pick-feedback ${displayedVote}`} aria-hidden="true">
-        <span>{displayedVote === 'like' ? '✓' : '×'}</span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={displayedVote === 'like' ? 'Liked' : 'Passed'}>
+            <path d={displayedVote === 'like' ? 'M5 12l5 5L19 7' : 'M6 6l12 12M18 6L6 18'} />
+          </svg>
+        </span>
       </div>}
     </div>
     <div className="pick-details">
