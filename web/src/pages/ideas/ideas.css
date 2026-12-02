@@ -1,6 +1,8 @@
-.ideas-layout { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(330px, 1fr); grid-template-rows: minmax(0, 1fr); height: clamp(480px, calc(100svh - 285px), 900px); background: #fff; border: 1px solid #d9d4cd; border-radius: 10px; overflow: hidden; }
+.ideas-layout { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(330px, 1fr); min-height: clamp(480px, calc(100svh - 285px), 900px); background: #fff; border: 1px solid #d9d4cd; border-radius: 10px; overflow: hidden; }
 .ideas-chat, .ideas-preferences { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.ideas-preferences { border-left: 1px solid var(--line); overflow-y: auto; }
+/* Wishes scroll within the height set by the preferences, without growing the grid. */
+.ideas-chat { contain: size; }
+.ideas-preferences { border-left: 1px solid var(--line); }
 .ideas-panel-head, .ideas-brief, .ideas-composer { flex-shrink: 0; }
 .ideas-icon { width: 17px; height: 17px; flex-shrink: 0; }
 .ideas-panel-head { min-height: 56px; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -63,8 +65,8 @@
   .ideas-compose-box textarea { min-height: 80px; }
 }
 @media (max-width: 740px) {
-  .ideas-layout { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; }
-  .ideas-chat { height: clamp(480px, 70svh, 600px); }
+  .ideas-layout { grid-template-columns: 1fr; min-height: 0; }
+  .ideas-chat { contain: none; height: clamp(480px, 70svh, 600px); }
   .ideas-preferences { border-left: 0; border-top: 1px solid var(--line); }
   .ideas-panel-head, .ideas-brief, .ideas-composer, .ideas-preferences > fieldset, .ideas-budget { padding-inline: 18px; }
   .ideas-messages { padding-inline: 18px; }
