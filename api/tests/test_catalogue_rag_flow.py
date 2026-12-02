@@ -45,16 +45,16 @@ def load_real_inputs() -> tuple[
     CatalogueFile, CatalogueMedia, CatalogueRecommender, dict[str, EmbeddingVector], datetime
 ]:
     catalogue = CatalogueFile.model_validate_json(
-        (DATA / "expanded-beta-catalogue.json").read_text()
+        (DATA / "expanded-beta-catalogue.json").read_bytes()
     )
-    media = CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_text())
-    export = json.loads((DATA / "expanded-image-vectors-2026-11-30.json").read_text())
+    media = CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_bytes())
+    export = json.loads((DATA / "expanded-image-vectors-2026-11-30.json").read_bytes())
     space = EmbeddingSpace.model_validate(export["gemini_space"])
     vectors = {
         item["product_id"]: EmbeddingVector.model_validate(item["gemini"])
         for item in export["products"]
     }
-    queries = json.loads((DATA / "picks-rag-dev-queries.json").read_text())
+    queries = json.loads((DATA / "picks-rag-dev-queries.json").read_bytes())
     query_vectors = {
         item["id"]: EmbeddingVector.model_validate(item["vector"]) for item in queries["queries"]
     }
@@ -67,7 +67,7 @@ def load_real_inputs() -> tuple[
 
 def test_authored_query_vectors_are_real_compatible_and_bound_to_the_versioned_template() -> None:
     _, _, _, vectors, _ = load_real_inputs()
-    data = json.loads((DATA / "picks-rag-dev-queries.json").read_text())
+    data = json.loads((DATA / "picks-rag-dev-queries.json").read_bytes())
     assert set(vectors) == {"scandinavian", "minimal", "cosy", "industrial"}
     assert len(data["calls"]) == 4
     for query in data["queries"]:
@@ -260,7 +260,7 @@ def test_retrieval_cannot_authorise_an_over_budget_plan(budget: int) -> None:
 
 
 def test_committed_example_matches_source_facts_and_fresh_independent_checks() -> None:
-    artifact = json.loads((DATA / "picks-rag-flow-example.json").read_text())
+    artifact = json.loads((DATA / "picks-rag-flow-example.json").read_bytes())
     catalogue, _, _, _, _ = load_real_inputs()
     room = Room.model_validate(artifact["room"])
     context = VerificationContext.model_validate(artifact["context"])
