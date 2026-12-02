@@ -68,6 +68,11 @@ what the solver can verify.
 
 ## Rights review and remaining owners
 
+The [2 December source follow-up](../../docs/catalogue-source-gaps.md) rechecked the official
+pages and records precise storage/permission requests. All current photo rights remain
+unconfirmed. Nam selected backend/catalogue work only for this follow-up; B owns rendering
+and the desktop/mobile card acceptance. The source mapping alone does not complete the tickets.
+
 Official browser sources checked on 1 December:
 
 - [IKEA Germany terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/)
