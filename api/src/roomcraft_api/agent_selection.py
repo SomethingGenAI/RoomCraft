@@ -81,8 +81,9 @@ def selection_from_agent(
                 source="catalogue",
                 product_id=proposed.product_id,
                 snapshot=eligible[proposed.product_id],
-                # Agent 1 = highest importance; solver drops the lowest numeric priority.
-                priority=len(ranked) - rank,
+                # Same convention as the schema and the agent tool: 1 = most important,
+                # the revision rule drops the highest number first.
+                priority=rank + 1,
                 role="must_have" if proposed.product_id in required else "optional",
                 pinned=old.pinned if old else False,
             )

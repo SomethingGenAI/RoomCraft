@@ -96,7 +96,8 @@ def test_existing_agent_proposal_reaches_independent_solver() -> None:
     candidate = selection_from_agent(state, original, catalogue, validation)
     assert candidate.budget_cents == original.budget_cents
     assert candidate.verification is None and not candidate.placements
-    assert candidate.items[0].priority > candidate.items[-1].priority
+    # Agent priority 1 stays 1: the revision rule drops the highest number first.
+    assert candidate.items[0].priority < candidate.items[-1].priority
     assert candidate.preferences[0].item == original.items[0].id
     result = solve_layout(room, candidate, context, SolveLimits(time_limit_s=15, max_candidates=20))
     assert result.status == "verified", result.reason

@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
     agent_max_steps: int = Field(default=6, ge=1, le=20)
     agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
+    # One planning request (orchestrator): solve, checks and agent substitutions share these.
+    plan_time_limit_s: float = Field(default=25, gt=0, le=120, allow_inf_nan=False)
+    plan_max_candidates: int = Field(default=20, ge=1, le=200)
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2

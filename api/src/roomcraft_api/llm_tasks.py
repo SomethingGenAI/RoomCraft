@@ -240,9 +240,14 @@ class ConflictFacts:
         if self.amount_cm is not None:
             values["amount_cm"] = f"{self.amount_cm} cm"
         if self.amount_cents is not None:
-            euros, cents = divmod(self.amount_cents, 100)
-            values["amount_cents"] = f"{euros:,}".replace(",", ".") + f",{cents:02d}\u00a0€"
+            values["amount_cents"] = format_eur(self.amount_cents)
         return values
+
+
+def format_eur(cents: int) -> str:
+    """Money as on the Review page (PR #30): de-DE, e.g. "1.234,50 €"."""
+    euros, rest = divmod(cents, 100)
+    return f"{euros:,}".replace(",", ".") + f",{rest:02d}\u00a0€"
 
 
 def fill_explanation(draft: str, facts: ConflictFacts) -> str:
