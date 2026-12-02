@@ -33,14 +33,35 @@ WishText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1,
 MAX_REPLY_CHARS = 400
 
 
+def _label_to_id(label: str) -> str:
+    """Ideas page label to ID, e.g. "No preference" -> "no_preference". Unknown IDs still fail."""
+    return "_".join(label.strip().lower().split())
+
+
 class IntakeRequest(BaseModel):
     """One intake turn: all wishes so far plus the current Ideas selections."""
 
     model_config = ConfigDict(extra="forbid")  # e.g. a smuggled "budget" field is rejected
 
-    wishes: list[WishText] = Field(min_length=1, max_length=20)
+    wishes: list[WishText] = Field(min_length=1, max_length=20)  # Ideas page MAX_WISHES
     style: Style | None = None
     must_have: list[Category] = Field(default_factory=list, max_length=7)
+
+    @field_validator("style", mode="before")
+    @classmethod
+    def _style_label(cls, value: object) -> object:
+        """Accept the Ideas page label ("No preference"); its empty string means not chosen."""
+        if isinstance(value, str):
+            return _label_to_id(value) or None
+        return value
+
+    @field_validator("must_have", mode="before")
+    @classmethod
+    def _category_labels(cls, value: object) -> object:
+        """Accept the Ideas page labels ("Bed", "Shelving")."""
+        if isinstance(value, list):
+            return [_label_to_id(item) if isinstance(item, str) else item for item in value]
+        return value
 
 
 class WishProfile(BaseModel):

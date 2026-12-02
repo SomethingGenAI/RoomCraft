@@ -16,7 +16,7 @@ from roomcraft_api.intake.catalogue_terms import (
     DISLIKE_TO_ATTRIBUTE_TAGS,
     catalogue_terms,
 )
-from roomcraft_api.intake.models import Category, StyleTag, WishProfile
+from roomcraft_api.intake.models import Category, IntakeRequest, Style, StyleTag, WishProfile
 from roomcraft_api.intake.service import FALLBACK_REPLY, response_schema
 from roomcraft_api.llm import LLMError, LLMResult, get_llm
 from roomcraft_api.main import app
@@ -243,3 +243,29 @@ def test_mapping_covers_every_category_with_valid_catalogue_ids() -> None:
         assert targets and all(re.fullmatch(r"[a-z][a-z_ ]*", target) for target in targets)
     for tags in DISLIKE_TO_ATTRIBUTE_TAGS.values():
         assert tags and all(re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", tag) for tag in tags)
+
+
+# Exact option labels of the Ideas page (PR #13, web/src/pages/ideas/IdeasPage.tsx).
+IDEAS_STYLES = ["Scandinavian", "Minimal", "Industrial", "Cosy", "No preference"]
+IDEAS_CATEGORIES = ["Bed", "Desk", "Chair", "Wardrobe", "Shelving", "Sofa", "Lighting"]
+
+
+def test_accepts_every_ideas_page_label() -> None:
+    for style in IDEAS_STYLES:
+        request = IntakeRequest(wishes=["hi"], style=style, must_have=IDEAS_CATEGORIES)
+        assert request.style in get_args(Style)
+        assert request.must_have == [label.lower() for label in IDEAS_CATEGORIES]
+    assert IntakeRequest(wishes=["hi"], style="No preference").style == "no_preference"
+
+
+def test_ideas_page_payload_end_to_end(use: Use) -> None:
+    llm = FakeLLM(extraction())
+    body = post(use(llm), style="", must_have=["Bed", "Lighting"]).json()
+    assert "Style: not chosen" in llm.prompts[0]
+    assert body["profile"]["must_haves"] == ["bed", "lighting"]
+    assert body["catalogue"]["categories"] == ["bed", "floor_lamp"]
+
+
+@pytest.mark.parametrize("body", [{"style": "Baroque"}, {"must_have": ["Spaceship"]}])
+def test_unknown_labels_are_rejected(use: Use, body: dict[str, Any]) -> None:
+    assert post(use(FakeLLM()), **body).status_code == 422
