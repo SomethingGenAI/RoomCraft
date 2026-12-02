@@ -165,6 +165,37 @@ def test_agent_that_does_not_finish_releases_nothing() -> None:
     assert outcome.recovery is None  # nothing was solved, nothing can be shown
 
 
+def test_pin_and_pass_on_the_same_product_needs_the_user() -> None:
+    # The model cannot unpin or undo a Pass: no model call, no plan, the IDs go to the caller.
+    dispatcher, inputs, products = setup()
+    dispatcher.state.pinned_product_ids = frozenset({products[2]})
+    dispatcher.state.excluded_product_ids = frozenset({products[2]})
+    model = ScriptedModel(proposal(products))
+    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    assert outcome.status == "user_action_required" and outcome.plan is None
+    assert outcome.reason == "pin_pass_conflict" and outcome.recovery is None
+    assert outcome.rejection is not None
+    assert outcome.rejection["product_ids"] == [products[2]]
+    assert outcome.rejection["recovery"] == "resolve_pin_or_pass"
+    assert model.histories == []
+
+
+def test_pass_on_a_product_pinned_only_in_the_trusted_plan_needs_the_user(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    # The turn state misses the pin, so the agent finishes; conversion finds the conflict.
+    dispatcher, inputs, products = setup()
+    inputs.original.items[2].pinned = True
+    dispatcher.state.excluded_product_ids = frozenset({products[2]})
+    others = [p for p in products if p != products[2]]
+    with caplog.at_level(logging.INFO, logger="roomcraft_api.orchestrator"):
+        outcome = plan_room(ScriptedModel(proposal(others)), dispatcher, inputs, settings=SETTINGS)
+    assert outcome.status == "user_action_required" and outcome.plan is None
+    assert outcome.rejection is not None
+    assert outcome.rejection["product_ids"] == [products[2]]
+    assert "input_rejection=pin_pass_conflict" in caplog.text
+
+
 def test_failed_substitution_stops_without_a_plan() -> None:
     # Over budget even for bed and desk, and the agent gives up: no partial plan is released.
     dispatcher, inputs, products = setup(budget_cents=15000)

@@ -17,6 +17,8 @@ everything after that is code:
    no plan.
 
 Running the solver and the checks is not an agent tool, so the model cannot skip them.
+A pinned product that the user also passed on stops planning with ``user_action_required``
+and the safe ``TurnStateError`` result; only the user can unpin or undo the Pass.
 Limits come from settings (``PLAN_TIME_LIMIT_S``, ``PLAN_MAX_CANDIDATES``, agent limits).
 Each request logs timing, revision rounds, who resolved each rejection (rule or agent), tool
 rejection reasons and token usage (K2, K6). No wish text or other personal data is logged.
@@ -40,7 +42,7 @@ from roomcraft_solver.recovery import solve_with_recovery
 
 from .agent_loop import AgentRoundResult, run_agent_round
 from .agent_selection import selection_from_agent
-from .agent_tools import ToolDispatcher
+from .agent_tools import ToolDispatcher, TurnStateError
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
 from .llm_client import LLMConfigError, LLMRequestError, LLMUnavailableError
@@ -56,6 +58,7 @@ MAX_REVISION_ROUNDS = 3  # AGENTS.md; enforced by solve_with_recovery
 PlanningStatus = Literal[
     "verified",  # released: every check passed for this exact room, selection and context
     "agent_incomplete",  # the agent did not finish a proposal within its step limits
+    "user_action_required",  # conflicting user input (pin + Pass); the user must resolve it
     "agent_unavailable",  # no Gemini model could be reached: outcome unknown, not infeasible
     "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
     "invalid_input",  # trusted input is inconsistent (e.g. a pin without a position)
@@ -95,6 +98,8 @@ class PlanningOutcome:
     recovery: RecoveryResult | None = None
     agent_rounds: list[AgentRoundResult] = field(default_factory=list)
     elapsed_s: float = 0.0
+    # Safe structured rejection (reason, IDs, recovery) for the caller; never raw user text.
+    rejection: dict[str, object] | None = None
 
     @property
     def released(self) -> bool:
@@ -272,11 +277,18 @@ def plan_room(
 
     try:
         candidate = planner.agent_round(inputs.original, 0, None)
+    except TurnStateError as exc:
+        status: PlanningStatus = (
+            "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
+        )
+        return done(status, exc.reason, rejection=exc.as_result())
     except ValueError as exc:
         return done("selection_rejected", str(exc))
     except _LLM_ERRORS as exc:
         return done("agent_unavailable", type(exc).__name__)
     if candidate is None:
+        if rejection := dispatcher.input_rejection():
+            return done("user_action_required", str(rejection["reason"]), rejection=rejection)
         return done("agent_incomplete", planner.rounds[-1].stop_reason)
     try:
         context = build_context(inputs, candidate)
@@ -331,8 +343,8 @@ def _log(outcome: PlanningOutcome) -> None:
     llm = [r for a in outcome.agent_rounds for r in a.llm_results]
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
-        "solve_statuses=%s tool_rejections=%s llm_calls=%d fallback_calls=%d prompt_tokens=%d "
-        "output_tokens=%d thinking_tokens=%d",
+        "solve_statuses=%s tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
+        "prompt_tokens=%d output_tokens=%d thinking_tokens=%d",
         outcome.status,
         outcome.elapsed_s,
         len(outcome.agent_rounds),
@@ -340,6 +352,7 @@ def _log(outcome: PlanningOutcome) -> None:
         [a.resolved_by for a in attempts],
         [a.result.status for a in attempts],
         [reason for a in outcome.agent_rounds for reason in a.rejections],
+        outcome.rejection["reason"] if outcome.rejection else None,
         len(llm),
         sum(r.used_fallback for r in llm),
         sum(r.usage.prompt_tokens for r in llm),
