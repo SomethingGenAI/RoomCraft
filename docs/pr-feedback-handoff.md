@@ -54,10 +54,7 @@ propagate as unknown/error outcomes and clear the previous search result.
 Use search.turn_state_for(profile, room, ...) to include current Pass and explicit exclusions
 in the existing TurnState; measured ownership needs a caller-owned mapping to retained room
 IDs. Pass/attribute exclusions are checked again at proposal/conversion, even for earlier hits.
-The [owned-item and pin/Pass follow-up](owned-pin-recovery.md) gives the exact category
-provenance, structured recovery responses and B's user/session responsibilities. Known
-pin/Pass conflicts stop the existing agent before another model call; only an explicit
-user change can resolve them. Trusted original-plan pins are rechecked at conversion.
+See [owned-item and pin/Pass recovery](owned-pin-recovery.md) for that follow-up's contract.
 ToolDispatcher(state, search=search) uses the existing four tools. search.last_result supplies
 the full copied recommendation/media metadata for B’s cards; agent hits include exact variant,
 configuration and trusted complete cost. Delivery-mode hit fees are None because order pricing

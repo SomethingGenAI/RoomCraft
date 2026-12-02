@@ -187,6 +187,7 @@ def test_pin_pass_conflict_arriving_during_search_stops_without_model_retry() ->
 
     def search(_: object) -> list[CatalogHit]:
         searches.append(1)
+        # Simulate a mid-round edit; production search callbacks must not mutate turn state.
         state.excluded_product_ids = frozenset({"desk-1"})
         return [CatalogHit("desk-1", "desk", (), 5000, delivery_fee_cents=0)]
 

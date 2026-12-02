@@ -13,6 +13,10 @@ measured room items. B's caller/session owns that metadata. Use canonical catalo
 category IDs, for example `bed`, `desk`, `shelf`, `wardrobe` or `floor_lamp`; an owned
 wardrobe may satisfy a wardrobe requirement even when no purchasable wardrobe is eligible.
 Labels such as “Shelving” and “Lighting” are not those IDs. Do not derive them from size.
+Validation uses the existing intake-to-catalogue vocabulary plus current source catalogue
+categories, independent of stock eligibility. The adapter supplies its actual vocabulary;
+direct callers may supply trusted catalogue_categories or use the configured catalogue.
+A typo such as wardobe returns invalid_owned_category_mapping; it is not silently ignored.
 
 An item without confirmed category metadata remains a retained owned item; it simply
 does not satisfy a category requirement. Do not guess or silently delete it. This work
@@ -70,7 +74,7 @@ Do not catch-and-ignore it and continue with the old state or old verification.
 | Reason | Meaning | Recovery |
 | --- | --- | --- |
 | `owned_item_not_retained` | Mapping refers to IDs absent from the measured room or marked `replace`. `owned_item_ids` lists those IDs. | Rebuild confirmed metadata against the current room; recheck the remaining requirements. |
-| `invalid_owned_category_mapping` | Item/category IDs fail shared Pydantic validation. Raw values and tracebacks are absent from the safe response. | Correct the caller's metadata; request confirmation if the category is unknown. |
+| `invalid_owned_category_mapping` | Item/category IDs fail shared validation or the category is outside the supported vocabulary. Raw values and tracebacks are absent from the safe response. | Correct the caller's metadata; request confirmation if the category is unknown. |
 
 Both responses have `status: rejected` and
 `recovery: rebuild_owned_categories_from_current_room`. Neither changes furniture,
@@ -96,9 +100,9 @@ original plan**, even if caller turn state accidentally omits a pin. It raises t
 `TurnStateError`; no candidate or acceptance is returned.
 
 The user may explicitly unpin the item and retain Pass, or undo Pass and keep the pin.
-B owns that interaction and must record a fresh trusted state/revision. An explicit
-combined Pass/unpin action may be implemented by B; the backend cannot infer it from
-two sets with no event order. Unpinning does not remove a must-have role or authorize
+B owns that interaction and must record a fresh trusted state/revision. Whether to offer
+one combined Pass/unpin action remains an open product decision; the backend cannot infer
+it from two sets with no event order. Unpinning does not remove a must-have role or authorize
 removal of owned furniture. Those protections still apply.
 
 After the user resolves the conflict, rebuild the turn and selection from current
@@ -123,35 +127,11 @@ and current verification display. Humans still supply actual measurements, catal
 installation evidence, image-use permission, style review and UAT. ROO-101/102/103's
 photo/live-flow acceptance remains open; no source fact, product approval or UI was changed.
 
-The advanced Furnish #15 (`66e730f`) was checked against #35 (`2c362cb`) with a read-only
-merge-tree: only `docs/ai-usage.md` conflicts, with no source-code conflict. Its product
-fixtures and fictional prices stay outside validated catalogue/solver input. This narrow
-follow-up stays based on #35; when the prerequisite branches are combined, retain both
-AI-log contributions. It does not claim testing of B's newer browser flow.
-
-Historical failed Actions runs remain as evidence. Current backend and Windows smoke
-checks had passed before this follow-up; the UTF-8 and formatting failures were already
-fixed. New commits must pass their own checks. Green smoke tests cover only their named
-scope and do not establish universal Windows support or a course KPI.
-
-## Recorded local checks
-
-Final combined Python run: **2,125 passed**, including all 20 actual disposable
-PostgreSQL cases. The ownership/agent subset passes 36 cases; the real-catalogue flow
-passes 11, including priority recovery. The documented ownership example runs successfully. JSON schema regeneration
-is unchanged; Ruff/check/format, settings JSON and whitespace pass.
-
-No frontend source or generated contract changed, so frontend/browser checks were not
-repeated. No paid model call, physical/UAT test or held-out evaluation ran. The updated
-Windows workflow runs these 47 ownership/agent/catalogue flow cases in addition to the existing native
-solve and catalogue integrity smoke checks; its actual result is recorded on the PR.
-
-[CI at code head 41a2a57](https://github.com/SomethingGenAI/RoomCraft/actions/runs/46916527463)
-passed Linux tests and actual Windows native solve, all 47 recovery cases and all nine
-catalogue integrity cases. A temporary combination with B's #36 at `0e1525f` passed
-**2,135 Python tests**, including all 20 PostgreSQL cases, with clean Ruff/format. The
-source changes combine without conflicts; the AI-log conflict was resolved only in that
-disposable checkout by retaining both contributions. No feature/main merge was published.
+Reproduce the focused checks with the command above plus
+api/tests/test_catalogue_agent.py. Historical full-suite and integration results are retained
+in [the AI usage log](ai-usage.md) and [PR #37](https://github.com/SomethingGenAI/RoomCraft/pull/37).
+New commits need their own current CI results; prior approval or green checks do not transfer.
+No frontend acceptance, paid model run, physical/UAT test or held-out evaluation is claimed.
 
 In current #36, a pin/Pass conflict safely produces no plan and no model calls, through
 `agent_incomplete` with reason `user_action_required`. B's eventual HTTP/session boundary

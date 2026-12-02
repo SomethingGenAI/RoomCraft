@@ -2,20 +2,16 @@
 
 ## 2 December 2026 — owned-item and pin/Pass backend follow-up
 
-Nam resumed the approved backend-only review plan. Zishan approved #33 at e9b61cb;
-that approval does not cover subsequent code. The existing explicit owned-category
-mapping remains caller/session metadata tied to measured retained IDs; no category is
-inferred and no shared-schema field is added. Missing/replaced or malformed mappings
-block with structured recovery metadata. A simultaneous pin and Pass/exclusion is
-reported for user resolution and stops the bounded agent round; code cannot infer
-event order or silently unpin. An explicit user edit must rebuild current trusted state
-and undergo normal solve/independent verification. B retains the interaction, including
-whether Pass should explicitly perform an unpin. See [the handoff](owned-pin-recovery.md).
+Owners: Nam/Luis (A), Zishan/Ishani (B).
 
-Zishan's subsequently opened #36 exposed the adapter's mistaken priority inversion.
-The schema and solver already agree that 1 is most important and the highest optional
-priority number is removed first. Conversion now preserves that relative order; this
-corrects the implementation to the existing convention, without changing solver policy.
+- Owned categories are confirmed caller metadata keyed by retained measured item IDs, never
+  inferred. Validate canonical requirement categories plus current catalogue categories;
+  no new shared-schema field. Uncategorised owned items remain without requirement credit.
+- A simultaneous pin and Pass needs explicit user resolution and stops the agent round.
+  **Open product decision:** whether a future combined Pass action should explicitly unpin.
+- Priority 1 is most important; conversion preserves that ordering.
+
+[Caller contract and recovery](owned-pin-recovery.md). Review history stays in the PR.
 
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.

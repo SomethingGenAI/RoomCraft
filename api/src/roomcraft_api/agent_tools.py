@@ -25,7 +25,7 @@ code maps to catalogue categories (``intake.catalogue_terms``).
 from __future__ import annotations
 
 import copy
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Self
 
@@ -37,7 +37,11 @@ from roomcraft_schema.plan import Preference
 from roomcraft_schema.recommendations import GroundedCatalogueProduct
 from roomcraft_schema.room import Room
 
-from .intake.catalogue_terms import CATEGORY_TO_CATALOGUE
+from .intake.catalogue_terms import (
+    CATEGORY_ALTERNATIVES,
+    CATEGORY_TO_CATALOGUE,
+    read_catalogue_categories,
+)
 from .intake.models import CatalogueTerms, WishProfile
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
@@ -323,6 +327,7 @@ def turn_state_for(
     pinned_product_ids: frozenset[str] = frozenset(),
     excluded_product_ids: frozenset[str] = frozenset(),
     owned_item_categories: Mapping[str, str] | None = None,
+    catalogue_categories: Collection[str] | None = None,
 ) -> TurnState:
     """Turn state from the checked wish intake and the measured room (shared schema).
 
@@ -340,6 +345,16 @@ def turn_state_for(
         raise TurnStateError("invalid_owned_category_mapping") from exc
     if invalid_ids := sorted(set(categories) - owned_ids):
         raise TurnStateError("owned_item_not_retained", ids=tuple(invalid_ids))
+    if categories:
+        # Owned furniture may satisfy a supported need even when the shop has none.
+        known = {c for values in CATEGORY_TO_CATALOGUE.values() for c in values}
+        known.update(c for values in CATEGORY_ALTERNATIVES.values() for c in values)
+        if not set(categories.values()).issubset(known):
+            if catalogue_categories is None:
+                catalogue_categories = read_catalogue_categories()
+            known.update(catalogue_categories)
+        if not set(categories.values()).issubset(known):
+            raise TurnStateError("invalid_owned_category_mapping")
     owned = frozenset(categories.values())
     return TurnState(
         pinned_product_ids=pinned_product_ids,

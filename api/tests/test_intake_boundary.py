@@ -169,6 +169,7 @@ def test_stale_owned_mapping_has_recovery_and_can_be_rebuilt(changed: str) -> No
     "mapping",
     [
         {"own_bed": "Bed"},
+        {"own_bed": "wardobe"},
         {"Own_Bed": "bed"},
         {"own_bed": 123},
         {"own_bed": None},
@@ -185,6 +186,34 @@ def test_malformed_owned_metadata_is_rejected_without_echoing_text(mapping: dict
     assert result["reason"] == "invalid_owned_category_mapping"
     assert result["owned_item_ids"] == []
     assert "ignore the budget" not in str(result)
+
+
+def test_owned_vocabulary_includes_supported_needs_and_current_catalogue() -> None:
+    profile = WishProfile(must_haves=["wardrobe"])
+    terms = catalogue_terms(profile, available={"storage_trolley"})
+    for category in ("wardrobe", "shelf", "storage_trolley"):
+        state = turn_state_for(
+            profile,
+            terms,
+            room(),
+            owned_item_categories={"own_bed": category},
+            catalogue_categories={"storage_trolley"},
+        )
+        assert state.owned_categories == frozenset({category})
+        assert bool(state.unsupported_must_have_categories) == (category != "wardrobe")
+
+
+def test_uncategorised_custom_owned_item_is_retained_without_requirement_credit() -> None:
+    profile = WishProfile(must_haves=["wardrobe"])
+    state = turn_state_for(
+        profile,
+        catalogue_terms(profile, available=set()),
+        room(),
+        catalogue_categories=set(),
+    )
+    assert state.owned_item_ids == frozenset({"own_bed"})
+    assert not state.owned_categories
+    assert state.unsupported_must_have_categories == frozenset({"wardrobe"})
 
 
 @pytest.mark.parametrize("include_pin", [True, False])
