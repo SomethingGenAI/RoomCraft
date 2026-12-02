@@ -12,7 +12,11 @@ offline parser. No crawler expansion is needed. For a saved UTF-8 page and its *
 capture timestamp, the command is:
 
 ~~~sh
-uv run python -m roomcraft_api.catalogue_refresh +  data/catalogue/minimal-beta-catalogue.json ikea_90493955 +  .roomcraft-cache/captured-item.html +  --observed-at "$ROOMCRAFT_CAPTURED_AT" +  --output .roomcraft-cache/refreshed-candidate.json
+uv run python -m roomcraft_api.catalogue_refresh \
+  data/catalogue/minimal-beta-catalogue.json ikea_90493955 \
+  .roomcraft-cache/captured-item.html \
+  --observed-at "$ROOMCRAFT_CAPTURED_AT" \
+  --output .roomcraft-cache/refreshed-candidate.json
 ~~~
 
 This is an example input, not the eventual full demo catalogue. The output is unapproved.
