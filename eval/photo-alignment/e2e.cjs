@@ -64,17 +64,21 @@ function projectPoint(camera, [x, y, z]) {
   // G7: depth runs in a worker the first time a photo is shown; the page must stay responsive.
   await page.evaluate(() => {
     window.__depthLong = []
-    new PerformanceObserver(list => { for (const e of list.getEntries()) window.__depthLong.push(Math.round(e.duration)) }).observe({ type: 'longtask' })
+    new PerformanceObserver(list => { for (const e of list.getEntries()) window.__depthLong.push([e.startTime, Math.round(e.duration)]) }).observe({ type: 'longtask' })
   })
   const depthStart = Date.now()
   await page.getByRole('button', { name: 'Side by side' }).click()
   const status = page.locator('#photo-status')
   await page.waitForFunction(() => document.querySelector('#photo-status')?.textContent?.includes('fit good'))
   check('G12 sample photo aligned in the Furnish studio', (await status.textContent()).includes('fit good'), await status.textContent())
+  // Opening the view costs one layout task with or without depth (measured with the model blocked);
+  // G7 is about what depth adds once the photo is on screen.
+  const photoShown = await page.evaluate(() => performance.now())
   await page.waitForFunction(() => /Depth (ready|unavailable|too uncertain)/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
-  const depthMs = Date.now() - depthStart, depthLong = await page.evaluate(() => window.__depthLong)
-  results.measurements.depth = { readyAfterMs: depthMs, longTasks: depthLong, status: await status.textContent() }
-  check('G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)', /Depth ready/.test(await status.textContent()) && depthMs < 10000 && !depthLong.some(t => t > 100), results.measurements.depth)
+  const depthMs = Date.now() - depthStart, allLong = await page.evaluate(() => window.__depthLong)
+  const openingLong = allLong.filter(([start]) => start < photoShown).map(([, d]) => d), depthLong = allLong.filter(([start]) => start >= photoShown).map(([, d]) => d)
+  results.measurements.depth = { readyAfterMs: depthMs, longTasksWhileDepthRuns: depthLong, longTasksOpeningTheView: openingLong, status: await status.textContent() }
+  check('G7 depth ready in the background (< 10 s, no main-thread task > 50 ms while it runs)', /Depth ready/.test(await status.textContent()) && depthMs < 10000 && !depthLong.some(t => t > 50), results.measurements.depth)
   await page.screenshot({ path: path.join(SHOTS, 'side-by-side.png') })
 
   const photo = n => page.getByRole('img', { name: new RegExp(`^Room photo ${n}`) })
@@ -207,6 +211,36 @@ function projectPoint(camera, [x, y, z]) {
   check('Product dropped on the photo lands at the floor point under the pointer', micke && Math.abs(micke.at[0] - 270) <= 1 && Math.abs(micke.at[1] - 180) <= 1, { at: micke?.at })
   await page.screenshot({ path: path.join(SHOTS, 'depth-behind-chair.png') })
   check('G8 real chair (not confirmed by the plan) hides the dropped desk behind it', micke?.depthHidden > 0, { depthHiddenCells: micke?.depthHidden })
+
+  // G8: Luis's shelf (2 Dec): a TRAPPEDAL dropped beside the bed in the window photo (200, 230 cm), with
+  // the bed in front of its lower right corner. The photo's own pixels (the bed) must show there. The
+  // sample points lie on the shelf where the camera's ray first passes through the bed at mattress height.
+  await page.getByRole('button', { name: 'Previous room photo' }).click()
+  await page.waitForFunction(() => /Depth ready/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
+  await page.waitForTimeout(300)
+  const before1 = new Set((await pieces(1)).map(p => p.id))
+  const window1 = JSON.parse(await photo(1).getAttribute('data-camera'))
+  const spot = projectPoint(window1, [235, 245, 0]) // clear of the bed and the MICKE desk, also after rounding
+  const [shelfX, shelfY] = await toScreen(1, spot.u, spot.v)
+  const shelfData = await page.evaluateHandle(payload => { const data = new DataTransfer(); data.setData('application/roomcraft-product', payload); return data }, JSON.stringify({ productId: 'trappedal-shelf', finish: 'oak' }))
+  await photo(1).dispatchEvent('dragover', { dataTransfer: shelfData, clientX: shelfX, clientY: shelfY })
+  await photo(1).dispatchEvent('drop', { dataTransfer: shelfData, clientX: shelfX, clientY: shelfY })
+  await page.waitForTimeout(400)
+  const shelf = (await pieces(1)).find(p => p.added && !before1.has(p.id))
+  const covered = await page.evaluate(async ({ points }) => {
+    const c = document.querySelector('canvas[aria-label^="Room photo 1"]'), ctx = c.getContext('2d')
+    const img = new Image(); img.src = '/sample-room/window.webp'; await img.decode()
+    const ref = document.createElement('canvas'); ref.width = 623; ref.height = 830; ref.getContext('2d').drawImage(img, 0, 0)
+    const dpr = devicePixelRatio, scale = Math.min(c.clientWidth / 623, c.clientHeight / 830)
+    const left = (c.clientWidth - 623 * scale) / 2, top = (c.clientHeight - 830 * scale) / 2
+    return points.map(([u, v]) => {
+      const a = ctx.getImageData(Math.round((left + u * scale) * dpr), Math.round((top + v * scale) * dpr), 1, 1).data
+      const b = ref.getContext('2d').getImageData(u, v, 1, 1).data
+      return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]))
+    })
+  }, { points: [[265, 259, 20], [262, 258, 30]].map(p => projectPoint(window1, p)).map(q => [Math.round(q.u), Math.round(q.v)]) })
+  await page.screenshot({ path: path.join(SHOTS, 'shelf-behind-bed.png') })
+  check('G8 the bed in the photo covers a shelf standing behind it (photo pixels shown, within 20 levels)', shelf?.depthHidden > 0 && covered.every(d => d <= 20), { at: shelf?.at, depthHidden: shelf?.depthHidden, pixelDifference: covered })
 
   // G9: no photo data leaves the browser. Only the app's own static files are fetched.
   const origin = new URL(BASE).origin

@@ -13,3 +13,5 @@ furniture without prices or verification.
   releasing keeps it where it was.
 - `depth-behind-chair.png`: entry photo after dropping a MICKE desk onto the floor behind the real desk
   chair, which is not confirmed by the plan; depth makes the chair cover the desk.
+- `shelf-behind-bed.png`: a TRAPPEDAL shelf dropped beside the bed in the window photo; the bed, which
+  stands in front, covers the shelf's lower right corner.

@@ -3,7 +3,7 @@ import { createRoom } from '../../plan/model/sample'
 import { lookAt, pixelToPlane, rotationMatrix, toCamera } from './camera'
 import { fitDepth, photoDepth, photoInFront } from './depth'
 import type { DepthMap } from './depth'
-import { boxes, depthMask, nearestHit, paintPhoto } from './render'
+import { boxes, depthMask, hiddenAt, nearestHit, paintPhoto } from './render'
 import { modelParts } from './models'
 
 const W = 623, H = 830
@@ -72,6 +72,27 @@ describe('hiding new furniture behind nearer things', () => {
     const mask = depthMask(camera, m, parts, silhouette, { map, fit }, box)!
     expect(mask.hidden).toBeGreaterThan(20)
     expect(photoDepth(map, fit, 10, 10)).toBeCloseTo(60, 0)
+  })
+
+  it('hides exactly the depth cells that are in front, also where rows and columns differ in size', () => {
+    // Depth cells are 623/98 px wide but 830/130 px tall here: mixing the two up shifts everything.
+    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0 }
+    const full = depthMask(camera, m, parts, silhouette, { map: syntheticMap({ i0: 0, i1: 97, j0: 0, j1: 129, depth: 60 }), fit }, { ...box, id: 'mock_full' })!
+    const rows = Array.from({ length: full.height }, (_, y) => full.j0 + y).filter((_, y) => full.alpha.slice(y * full.width, (y + 1) * full.width).some(Boolean))
+    const band = [rows[Math.floor(rows.length / 3)], rows[Math.floor(rows.length / 3)] + 6]
+    const map = syntheticMap({ i0: 0, i1: 97, j0: band[0], j1: band[1], depth: 60 })
+    const mask = depthMask(camera, m, parts, silhouette, { map, fit }, { ...box, id: 'mock_band' })!
+    expect(mask.hidden).toBeGreaterThan(10)
+    const entry = { id: 'mock_band', added: true, hull: silhouette, mask }
+    for (let y = 0; y < mask.height; y++) {
+      for (let x = 0; x < mask.width; x++) {
+        const j = mask.j0 + y, i = mask.i0 + x
+        const hidden = mask.alpha[y * mask.width + x] > 0
+        if (hidden) expect(j >= band[0] && j <= band[1]).toBe(true)
+        // The same cell, found again from photo pixels, as drawing and clicks do.
+        expect(hiddenAt(entry, (i + .5) * W / map.width, (j + .5) * H / map.height)).toBe(hidden)
+      }
+    }
   })
 
   it('keeps the piece visible when the photo behind it is just floor and walls', () => {

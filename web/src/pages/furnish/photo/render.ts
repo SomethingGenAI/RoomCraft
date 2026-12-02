@@ -258,7 +258,9 @@ export function rayHit(camera: Camera, box: Box, u: number, v: number): Vec3 | n
 // ---- Hiding new furniture behind what the photo shows nearer -----------------------------
 
 /** Cells of the depth map (one cell = one model pixel) where the photo is in front of a piece. */
-export type Mask = { i0: number; j0: number; width: number; height: number; alpha: Uint8ClampedArray; cell: number; hidden: number }
+/** cellU and cellV are the size of one depth cell in photo pixels; they differ when the photo's
+ * aspect ratio and the model's rounded resolution differ. */
+export type Mask = { i0: number; j0: number; width: number; height: number; alpha: Uint8ClampedArray; cellU: number; cellV: number; hidden: number }
 const masks = new WeakMap<object, Map<string, Mask | null>>()
 
 /** Nearest hit of a ray (origin + t · dir) with any part; t is the camera-axis depth. */
@@ -292,22 +294,24 @@ export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, 
   if (!byKey) { byKey = new Map(); masks.set(depth.fit, byKey) }
   if (byKey.has(key)) return byKey.get(key)!
   const { map, fit } = depth
-  const cell = camera.width / map.width
+  const cellU = camera.width / map.width, cellV = camera.height / map.height
   const area = bounds(silhouette)
-  const i0 = Math.max(0, Math.floor(area.u0 / cell)), i1 = Math.min(map.width - 1, Math.ceil(area.u1 / cell))
-  const j0 = Math.max(0, Math.floor(area.v0 / (camera.height / map.height))), j1 = Math.min(map.height - 1, Math.ceil(area.v1 / (camera.height / map.height)))
+  // Two cells of margin so the photo can also be redrawn over the outline drawn on the piece's border.
+  const i0 = Math.max(0, Math.floor(area.u0 / cellU) - 2), i1 = Math.min(map.width - 1, Math.ceil(area.u1 / cellU) + 2)
+  const j0 = Math.max(0, Math.floor(area.v0 / cellV) - 2), j1 = Math.min(map.height - 1, Math.ceil(area.v1 / cellV) + 2)
   let mask: Mask | null = null
   if (i1 >= i0 && j1 >= j0) {
-    const width = i1 - i0 + 1, height = j1 - j0 + 1, front = new Uint8Array(width * height)
+    const width = i1 - i0 + 1, height = j1 - j0 + 1, front = new Uint8Array(width * height), onPiece = new Uint8Array(width * height)
     const origin = camera.centre
     for (let j = j0; j <= j1; j++) {
       for (let i = i0; i <= i1; i++) {
-        const u = (i + .5) * cell, v = (j + .5) * camera.height / map.height
+        const u = (i + .5) * cellU, v = (j + .5) * cellV
         const lx = (u - camera.width / 2) / camera.f, ly = (v - camera.height / 2) / camera.f
         // World direction Rᵀ·local in the right-handed frame, then y flipped back to plan axes.
         const dir: Vec3 = [m[0] * lx + m[3] * ly + m[6], -(m[1] * lx + m[4] * ly + m[7]), m[2] * lx + m[5] * ly + m[8]]
         const item = nearestHit(origin, dir, parts)
         if (item === Infinity) continue
+        onPiece[(j - j0) * width + (i - i0)] = 1
         if (photoInFront(photoDepth(map, fit, i, j), item)) front[(j - j0) * width + (i - i0)] = 1
       }
     }
@@ -323,7 +327,21 @@ export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, 
         if (agree >= 2) { alpha[k] = 255; hidden++ }
       }
     }
-    mask = hidden ? { i0, j0, width, height, alpha, cell, hidden } : null
+    // The outline and contact shadow reach just past the piece. Next to a hidden cell, also redraw
+    // the photo where the piece itself is not drawn: there the photo is all there is, so nothing
+    // visible is lost, and the outline no longer shows across the object in front.
+    if (hidden) {
+      const grown = alpha.slice()
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const k = y * width + x
+          if (alpha[k] || onPiece[k]) continue
+          if ((x > 0 && alpha[k - 1]) || (x < width - 1 && alpha[k + 1]) || (y > 0 && alpha[k - width]) || (y < height - 1 && alpha[k + width])) grown[k] = 255
+        }
+      }
+      alpha.set(grown)
+    }
+    mask = hidden ? { i0, j0, width, height, alpha, cellU, cellV, hidden } : null
   }
   if (byKey.size > 200) byKey.clear()
   byKey.set(key, mask)
@@ -341,8 +359,7 @@ function drawThroughMask(ctx: CanvasRenderingContext2D, image: CanvasImageSource
   const pixels = smallCtx.createImageData(mask.width, mask.height)
   for (let k = 0; k < mask.alpha.length; k++) pixels.data[k * 4 + 3] = mask.alpha[k]
   smallCtx.putImageData(pixels, 0, 0)
-  const cellV = camera.height * mask.cell / camera.width
-  const u0 = mask.i0 * mask.cell, v0 = mask.j0 * cellV, uw = mask.width * mask.cell, vh = mask.height * cellV
+  const u0 = mask.i0 * mask.cellU, v0 = mask.j0 * mask.cellV, uw = mask.width * mask.cellU, vh = mask.height * mask.cellV
   const transform = ctx.getTransform(), dpr = transform.a || 1
   const width = Math.max(1, Math.round(uw * scale * dpr)), height = Math.max(1, Math.round(vh * scale * dpr))
   layer.width = width; layer.height = height
@@ -358,9 +375,9 @@ function drawThroughMask(ctx: CanvasRenderingContext2D, image: CanvasImageSource
 }
 
 /** Whether a photo pixel of a new piece is covered by something the photo shows nearer. */
-export function hiddenAt(entry: Painted, camera: Camera, u: number, v: number): boolean {
+export function hiddenAt(entry: Painted, u: number, v: number): boolean {
   const mask = entry.mask
   if (!mask) return false
-  const i = Math.floor(u / mask.cell) - mask.i0, j = Math.floor(v / (mask.cell * camera.height / camera.width)) - mask.j0
+  const i = Math.floor(u / mask.cellU) - mask.i0, j = Math.floor(v / mask.cellV) - mask.j0
   return i >= 0 && j >= 0 && i < mask.width && j < mask.height && mask.alpha[j * mask.width + i] > 0
 }

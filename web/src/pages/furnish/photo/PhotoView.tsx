@@ -256,7 +256,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     // Nearest painted first: existing furniture in front hides new pieces behind it.
     // Nearest painted first; a new piece is only hit where it is visible, not where the photo covers it.
     const hit = [...painted.current].reverse().find(entry => (entry.shapes ? entry.shapes.some(shape => inside(shape, point.u, point.v)) : inside(entry.hull, point.u, point.v))
-      && !(camera && hiddenAt(entry, camera, point.u, point.v)))
+      && !hiddenAt(entry, point.u, point.v))
     if (!hit) { onSelect(''); return }
     onSelect(hit.id)
     if (!hit.added) { setNotice('Furniture you own stays where the photo shows it. Move it in 2D.'); return }

@@ -92,15 +92,17 @@ measures every camera; floor errors compare where a round-2 floor click lands wi
 
 `e2e.cjs` drives the production build in headless Chromium through the Furnish studio and writes
 `results/e2e.json` (screenshots: `docs/screenshots/photo-alignment/`). Last run (after merging the
-studio), all 15 checks passed: the sample photo aligned (1.8 px); a photo drag moved the desk in the
+studio), all 16 checks passed: the sample photo aligned (1.8 px); a photo drag moved the desk in the
 plan; arrow keys in 2D moved it 40 cm and the photo followed; dropping it on the bed was outlined in
 red with a live warning and refused on release with the 2D message, and the photo kept exactly its size
 and position while the warning came and went (the pushed version before this fix changed height from 466
 to 400 px in the same drag); the plan's unmarked desk chair
 did not cover new furniture; a kept-in-place piece did not move; eight hand marks gave a good
 alignment (1.6 px); dragging side by side at 4× CPU slowdown with depth on ran at p95 16.7 ms with no
-task over 50 ms; a MICKE desk dropped onto the entry photo landed within 1 cm of the floor point under
-the pointer, and the real chair hid 781 of its depth cells; no request left the app's own origin and
+task over 50 ms; a shelf dropped beside the bed showed the bed's own photo pixels where the bed stands in front
+of it (checked pixel by pixel; before the fix of 2 Dec, depth was right but the photo was redrawn about
+a third lower than intended, because depth cells are not square); a MICKE desk dropped onto the entry
+photo landed within 1 cm of the floor point under the pointer, and the real chair hid 781 of its depth cells; no request left the app's own origin and
 nothing was uploaded (the depth model and its runtime come from the app's own server).
 
 Headless Chromium renders without a GPU, so frame times on a laptop should be lower; a run on a team
@@ -117,8 +119,8 @@ refused, and that isolated noisy cells do not punch holes into new furniture.
 
 In the browser (headless Chromium, no GPU), depth was ready 2.8 s after the first photo was shown,
 including the first model download from the app's own server (about 3 s in the latest run), and the fit
-held on all four sample photos. The one main-thread task over 50 ms in that window (73 ms) also occurs with the model
-blocked: it is the first layout of the side-by-side view, not depth. In the entry photo, a new side
+held on all four sample photos. Opening the side-by-side view costs one layout task of 70–120 ms with or without the model (measured with
+the model blocked); while depth runs after that, there was no main-thread task over 50 ms. In the entry photo, a new side
 table at 270, 180 cm behind the real desk chair (not confirmed by the plan) had 704 depth cells
 hidden by the chair (`docs/screenshots/photo-alignment/depth-behind-chair.png`). Dragging with depth
 on at 4× CPU slowdown: p95 16.8 ms, no long tasks.
