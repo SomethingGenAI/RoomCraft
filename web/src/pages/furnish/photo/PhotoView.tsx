@@ -159,6 +159,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     const { scale, left, top } = fit(element, size)
     if (camera && !aligning) {
       painted.current = paintPhoto({ ctx, image: size.source, camera, scale, left, top, boxes: boxes(room), selected, occluders, invalid,
+        moving: room !== saved ? selected : undefined,
         depth: depthMap && depthFit ? { map: depthMap, fit: depthFit } : undefined })
     } else {
       ctx.drawImage(size.source, left, top, size.width * scale, size.height * scale)

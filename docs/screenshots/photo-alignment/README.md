@@ -15,3 +15,5 @@ furniture without prices or verification.
   chair, which is not confirmed by the plan; depth makes the chair cover the desk.
 - `shelf-behind-bed.png`: a TRAPPEDAL shelf dropped beside the bed in the window photo; the bed, which
   stands in front, covers the shelf's lower right corner.
+- `table-behind-dresser.png`: a LINNMON table dropped behind the dresser in the window photo; the dresser
+  hides the table and its contact shadow.

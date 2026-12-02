@@ -92,7 +92,7 @@ measures every camera; floor errors compare where a round-2 floor click lands wi
 
 `e2e.cjs` drives the production build in headless Chromium through the Furnish studio and writes
 `results/e2e.json` (screenshots: `docs/screenshots/photo-alignment/`). Last run (after merging the
-studio), all 16 checks passed: the sample photo aligned (1.8 px); a photo drag moved the desk in the
+studio), all 17 checks passed: the sample photo aligned (1.8 px); a photo drag moved the desk in the
 plan; arrow keys in 2D moved it 40 cm and the photo followed; dropping it on the bed was outlined in
 red with a live warning and refused on release with the 2D message, and the photo kept exactly its size
 and position while the warning came and went (the pushed version before this fix changed height from 466
@@ -101,7 +101,10 @@ did not cover new furniture; a kept-in-place piece did not move; eight hand mark
 alignment (1.6 px); dragging side by side at 4× CPU slowdown with depth on ran at p95 16.7 ms with no
 task over 50 ms; a shelf dropped beside the bed showed the bed's own photo pixels where the bed stands in front
 of it (checked pixel by pixel; before the fix of 2 Dec, depth was right but the photo was redrawn about
-a third lower than intended, because depth cells are not square); a MICKE desk dropped onto the entry
+a third lower than intended, because depth cells are not square); a table dropped behind the dresser left
+the dresser's photo pixels untouched by its contact shadow (median difference 1 level over ten points
+whose camera ray passes through the dresser; the previous build darkened them by a median of 14); a
+MICKE desk dropped onto the entry
 photo landed within 1 cm of the floor point under the pointer, and the real chair hid 781 of its depth cells; no request left the app's own origin and
 nothing was uploaded (the depth model and its runtime come from the app's own server).
 

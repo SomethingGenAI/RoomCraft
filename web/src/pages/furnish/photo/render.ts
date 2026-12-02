@@ -123,6 +123,8 @@ type Paint = {
   invalid: Set<string>
   /** Depth of the photo with its fitted scale: hides new pieces behind anything nearer. */
   depth?: { map: DepthMap; fit: DepthFit }
+  /** The piece being dragged right now: its depth mask is computed at half resolution to stay smooth. */
+  moving?: string
 }
 
 const outline = (ctx: CanvasRenderingContext2D, poly: Point[], toCanvas: (p: Point) => [number, number]) => {
@@ -153,7 +155,7 @@ function paintParts(ctx: CanvasRenderingContext2D, camera: Camera, m: ReturnType
  * already in the photo: where it stands in front of a new piece, the photo's own pixels are
  * drawn again on top, so the new piece appears behind it. Far boxes are painted first.
  */
-export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, selected, occluders, invalid, depth }: Paint): Painted[] {
+export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, selected, occluders, invalid, depth, moving }: Paint): Painted[] {
   const toCanvas = (p: Point): [number, number] => [left + p.u * scale, top + p.v * scale]
   const width = camera.width * scale, height = camera.height * scale
   ctx.drawImage(image, left, top, width, height)
@@ -197,7 +199,7 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
       painted.push({ id: box.id, added: false, hull: silhouette, shapes })
     } else {
       // Soft contact shadow, then the faces.
-      for (const [grow, alpha] of [[6, .1], [3, .14], [0, .18]] as const) {
+      for (const [grow, alpha] of [[SHADOW_GROW_CM, .1], [3, .14], [0, .18]] as const) {
         const floor = projectPolygon(camera, [[box.x0 - grow, box.y0 - grow, 0], [box.x1 + grow, box.y0 - grow, 0], [box.x1 + grow, box.y1 + grow, 0], [box.x0 - grow, box.y1 + grow, 0]], m)
         if (floor.length < 3) continue
         outline(ctx, floor, toCanvas)
@@ -214,7 +216,9 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
       // Anything the photo shows nearer (a chair, a plant, people) covers the piece and its outline.
       let depthHidden = 0, mask: Mask | null = null
       if (depth) {
-        mask = depthMask(camera, m, parts, silhouette, depth, box)
+        // The mask also covers the contact shadow, which lies on the floor around the piece.
+        const shadow = projectPolygon(camera, shadowFootprint(box).map(([x, y]) => [x, y, 0] as Vec3), m)
+        mask = depthMask(camera, m, parts, [...silhouette, ...shadow], depth, box, box.id === moving ? 2 : 1)
         if (mask) { drawThroughMask(ctx, image, camera, mask, scale, left, top); depthHidden = mask.hidden }
       }
       painted.push({ id: box.id, added: true, hull: silhouette, depthHidden, mask })
@@ -257,7 +261,15 @@ export function rayHit(camera: Camera, box: Box, u: number, v: number): Vec3 | n
 
 // ---- Hiding new furniture behind what the photo shows nearer -----------------------------
 
-/** Cells of the depth map (one cell = one model pixel) where the photo is in front of a piece. */
+/** How far the soft contact shadow reaches beyond a new piece's footprint, in cm. */
+export const SHADOW_GROW_CM = 6
+/** Floor corners of the contact shadow around a box. */
+export function shadowFootprint(box: Box): [number, number][] {
+  const g = SHADOW_GROW_CM
+  return [[box.x0 - g, box.y0 - g], [box.x1 + g, box.y0 - g], [box.x1 + g, box.y1 + g], [box.x0 - g, box.y1 + g]]
+}
+
+/** Cells of the depth map (one cell = one model pixel) where the photo is in front of a piece or its shadow. */
 /** cellU and cellV are the size of one depth cell in photo pixels; they differ when the photo's
  * aspect ratio and the model's rounded resolution differ. */
 export type Mask = { i0: number; j0: number; width: number; height: number; alpha: Uint8ClampedArray; cellU: number; cellV: number; hidden: number }
@@ -288,14 +300,15 @@ export function nearestHit(origin: Vec3, dir: Vec3, parts: Part[]): number {
  * and compare it with the photo's fitted depth. Cached per piece position and depth fit, so a
  * drag only recomputes the piece being dragged.
  */
-export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, parts: Part[], silhouette: Point[], depth: { map: DepthMap; fit: DepthFit }, box: Box): Mask | null {
-  const key = [box.id, box.x0, box.y0, box.x1, box.y1, box.h, box.rotation, ...camera.centre, ...camera.rotation, camera.f].join()
+/** `outline`: photo points around the piece and its shadow; only cells within their bounds are tested. */
+export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, parts: Part[], outline: Point[], depth: { map: DepthMap; fit: DepthFit }, box: Box, step = 1): Mask | null {
+  const key = [step, box.id, box.x0, box.y0, box.x1, box.y1, box.h, box.rotation, ...camera.centre, ...camera.rotation, camera.f].join()
   let byKey = masks.get(depth.fit)
   if (!byKey) { byKey = new Map(); masks.set(depth.fit, byKey) }
   if (byKey.has(key)) return byKey.get(key)!
   const { map, fit } = depth
   const cellU = camera.width / map.width, cellV = camera.height / map.height
-  const area = bounds(silhouette)
+  const area = bounds(outline)
   // Two cells of margin so the photo can also be redrawn over the outline drawn on the piece's border.
   const i0 = Math.max(0, Math.floor(area.u0 / cellU) - 2), i1 = Math.min(map.width - 1, Math.ceil(area.u1 / cellU) + 2)
   const j0 = Math.max(0, Math.floor(area.v0 / cellV) - 2), j1 = Math.min(map.height - 1, Math.ceil(area.v1 / cellV) + 2)
@@ -303,16 +316,27 @@ export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, 
   if (i1 >= i0 && j1 >= j0) {
     const width = i1 - i0 + 1, height = j1 - j0 + 1, front = new Uint8Array(width * height), onPiece = new Uint8Array(width * height)
     const origin = camera.centre
-    for (let j = j0; j <= j1; j++) {
-      for (let i = i0; i <= i1; i++) {
-        const u = (i + .5) * cellU, v = (j + .5) * cellV
+    // With step 2 (while dragging), test every other cell and let it stand for its 2 x 2 block.
+    for (let j = j0; j <= j1; j += step) {
+      for (let i = i0; i <= i1; i += step) {
+        const u = (i + step / 2) * cellU, v = (j + step / 2) * cellV
         const lx = (u - camera.width / 2) / camera.f, ly = (v - camera.height / 2) / camera.f
         // World direction Rᵀ·local in the right-handed frame, then y flipped back to plan axes.
         const dir: Vec3 = [m[0] * lx + m[3] * ly + m[6], -(m[1] * lx + m[4] * ly + m[7]), m[2] * lx + m[5] * ly + m[8]]
-        const item = nearestHit(origin, dir, parts)
+        let item = nearestHit(origin, dir, parts)
+        // Not on the piece: maybe on its contact shadow, which lies on the floor around it.
+        if (item === Infinity && dir[2] < 0) {
+          const t = -origin[2] / dir[2], x = origin[0] + t * dir[0], y = origin[1] + t * dir[1]
+          if (x >= box.x0 - SHADOW_GROW_CM && x <= box.x1 + SHADOW_GROW_CM && y >= box.y0 - SHADOW_GROW_CM && y <= box.y1 + SHADOW_GROW_CM) item = t
+        }
         if (item === Infinity) continue
-        onPiece[(j - j0) * width + (i - i0)] = 1
-        if (photoInFront(photoDepth(map, fit, i, j), item)) front[(j - j0) * width + (i - i0)] = 1
+        const isFront = photoInFront(photoDepth(map, fit, i, j), item) ? 1 : 0
+        for (let y = j; y < Math.min(j + step, j1 + 1); y++) {
+          for (let x = i; x < Math.min(i + step, i1 + 1); x++) {
+            onPiece[(y - j0) * width + (x - i0)] = 1
+            front[(y - j0) * width + (x - i0)] = isFront
+          }
+        }
       }
     }
     // A single cell that disagrees with its neighbours is model noise (a reflection, a speck),

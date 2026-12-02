@@ -3,7 +3,7 @@ import { createRoom } from '../../plan/model/sample'
 import { lookAt, pixelToPlane, rotationMatrix, toCamera } from './camera'
 import { fitDepth, photoDepth, photoInFront } from './depth'
 import type { DepthMap } from './depth'
-import { boxes, depthMask, hiddenAt, nearestHit, paintPhoto } from './render'
+import { boxes, depthMask, hiddenAt, nearestHit, paintPhoto, SHADOW_GROW_CM } from './render'
 import { modelParts } from './models'
 
 const W = 623, H = 830
@@ -12,8 +12,8 @@ const camera = lookAt([150, 440, 150], [200, 60, 40], 340, W, H)
 const SCALE = 900, OFFSET = .4
 
 /** A depth map that is exact on the floor (value = SCALE / depth + OFFSET) and noisy elsewhere. */
-function syntheticMap(near?: { i0: number; i1: number; j0: number; j1: number; depth: number }): DepthMap {
-  const width = 98, height = 130, data = new Float32Array(width * height)
+function syntheticMap(near?: { i0: number; i1: number; j0: number; j1: number; depth: number }, width = 98, height = 130): DepthMap {
+  const data = new Float32Array(width * height)
   const m = rotationMatrix(camera.rotation)
   let seed = 5
   const noise = () => ((seed = seed * 16807 % 2147483647) / 2147483647 - .5)
@@ -60,6 +60,11 @@ describe('hiding new furniture behind nearer things', () => {
   const parts = modelParts(box.label, box.x0, box.y0, box.w, box.d, box.h, box.rotation)
   const silhouette = [{ u: 0, v: 0 }, { u: W, v: 0 }, { u: W, v: H }, { u: 0, v: H }]
   const m = rotationMatrix(camera.rotation)
+  /** Plan-axes direction of the ray through photo pixel (u, v), as the renderer computes it. */
+  const rayDirection = (u: number, v: number): [number, number, number] => {
+    const lx = (u - W / 2) / camera.f, ly = (v - H / 2) / camera.f
+    return [m[0] * lx + m[3] * ly + m[6], -(m[1] * lx + m[4] * ly + m[7]), m[2] * lx + m[5] * ly + m[8]]
+  }
 
   it('finds the nearest surface of a part along a ray', () => {
     expect(nearestHit([0, 0, 50], [1, 0, 0], [{ x0: 100, x1: 120, y0: -10, y1: 10, z0: 0, z1: 100, colour: [0, 0, 0] }])).toBeCloseTo(100)
@@ -93,6 +98,27 @@ describe('hiding new furniture behind nearer things', () => {
         expect(hiddenAt(entry, (i + .5) * W / map.width, (j + .5) * H / map.height)).toBe(hidden)
       }
     }
+  })
+
+  it('also hides the contact shadow where something stands in front of it', () => {
+    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0 }
+    // The model's real resolution: there the shadow ring is several cells wide.
+    const map = syntheticMap({ i0: 0, i1: 293, j0: 0, j1: 391, depth: 60 }, 294, 392)
+    const mask = depthMask(camera, m, parts, silhouette, { map, fit }, { ...box, id: 'mock_shadow' })!
+    let shadowCells = 0, shadowHidden = 0
+    for (let y = 0; y < mask.height; y++) {
+      for (let x = 0; x < mask.width; x++) {
+        const u = (mask.i0 + x + .5) * W / map.width, v = (mask.j0 + y + .5) * H / map.height
+        const floor = pixelToPlane(camera, u, v)
+        const onShadow = floor && floor.x >= box.x0 - SHADOW_GROW_CM && floor.x <= box.x1 + SHADOW_GROW_CM && floor.y >= box.y0 - SHADOW_GROW_CM && floor.y <= box.y1 + SHADOW_GROW_CM
+        const onPiece = nearestHit(camera.centre, rayDirection(u, v), parts) < Infinity
+        if (!onShadow || onPiece) continue
+        shadowCells++
+        if (mask.alpha[y * mask.width + x]) shadowHidden++
+      }
+    }
+    expect(shadowCells).toBeGreaterThan(30)
+    expect(shadowHidden / shadowCells).toBeGreaterThan(.9)
   })
 
   it('keeps the piece visible when the photo behind it is just floor and walls', () => {

@@ -242,6 +242,71 @@ function projectPoint(camera, [x, y, z]) {
   await page.screenshot({ path: path.join(SHOTS, 'shelf-behind-bed.png') })
   check('G8 the bed in the photo covers a shelf standing behind it (photo pixels shown, within 20 levels)', shelf?.depthHidden > 0 && covered.every(d => d <= 20), { at: shelf?.at, depthHidden: shelf?.depthHidden, pixelDifference: covered })
 
+  // G8: a table's contact shadow must not darken furniture in front of it (Luis, 2 Dec). In a fresh
+  // page, so no earlier test piece stands in front: a LINNMON table behind the dresser in the window
+  // photo; the sample points lie on its shadow, on the floor just in front of the table, where the
+  // camera's ray first passes through the dresser.
+  {
+    const fresh = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    fresh.on('request', r => requests.push({ method: r.method(), url: r.url(), body: (r.postDataBuffer() || Buffer.alloc(0)).length }))
+    fresh.on('pageerror', e => errors.push(e.message))
+    await fresh.goto(BASE)
+    await fresh.getByRole('button', { name: 'Create my room' }).click()
+    await fresh.getByRole('button', { name: /Open 17 m/ }).click()
+    await fresh.getByRole('button', { name: 'Continue to photos' }).click()
+    await fresh.getByRole('button', { name: 'Use sample photos' }).click()
+    await fresh.getByRole('button', { name: 'Sample photos added' }).waitFor()
+    for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) await fresh.getByRole('button', { name }).click()
+    await fresh.getByRole('button', { name: 'Photos', exact: true }).click()
+    await fresh.waitForFunction(() => /Depth ready/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
+    const canvas = fresh.getByRole('img', { name: /^Room photo 1/ })
+    const cam = JSON.parse(await canvas.getAttribute('data-camera'))
+    const box = await canvas.boundingBox(), scale = Math.min(box.width / W, box.height / H)
+    const screen = q => [box.x + (box.width - W * scale) / 2 + q.u * scale, box.y + (box.height - H * scale) / 2 + q.v * scale]
+    const [dropX, dropY] = screen(projectPoint(cam, [70, 145, 0]))
+    const data = await fresh.evaluateHandle(payload => { const d = new DataTransfer(); d.setData('application/roomcraft-product', payload); return d }, JSON.stringify({ productId: 'linnmon', finish: 'white' }))
+    await canvas.dispatchEvent('dragover', { dataTransfer: data, clientX: dropX, clientY: dropY })
+    await canvas.dispatchEvent('drop', { dataTransfer: data, clientX: dropX, clientY: dropY })
+    await fresh.waitForTimeout(400)
+    // Click empty floor near the window so the table is not selected and no outline is drawn.
+    await fresh.mouse.click(...screen(projectPoint(cam, [300, 40, 0])))
+    await fresh.waitForTimeout(200)
+    const table = JSON.parse(await canvas.getAttribute('data-pieces')).find(p => p.added)
+    // Points on the shadow in front of the table whose camera ray passes through the dresser (plan box
+    // 0..46 x 179..259 cm, 76 cm high, shrunk by 4 cm so edges do not count) before reaching the floor.
+    const behindDresser = ([x, y]) => {
+      const o = cam.centre, d = [x - o[0], y - o[1], -o[2]]
+      const lo = [4, 183, 0], hi = [42, 255, 72]
+      let near = 0, far = 1
+      for (let k = 0; k < 3; k++) {
+        if (Math.abs(d[k]) < 1e-9) { if (o[k] < lo[k] || o[k] > hi[k]) return false; continue }
+        let t0 = (lo[k] - o[k]) / d[k], t1 = (hi[k] - o[k]) / d[k]
+        if (t0 > t1) [t0, t1] = [t1, t0]
+        near = Math.max(near, t0); far = Math.min(far, t1)
+      }
+      return near <= far
+    }
+    const candidates = [4, 8, 12, 16, 20, 24, 28, 32, 36].flatMap(dx => [2, 4].map(dy => [table?.at?.[0] + dx, table?.at?.[1] + 60 + dy, 0]))
+    const points = candidates.filter(behindDresser).map(p => projectPoint(cam, p)).map(q => [Math.round(q.u), Math.round(q.v)])
+    const diff = await fresh.evaluate(async ({ points }) => {
+      const c = document.querySelector('canvas[aria-label^="Room photo 1"]'), ctx = c.getContext('2d')
+      const img = new Image(); img.src = '/sample-room/window.webp'; await img.decode()
+      const ref = document.createElement('canvas'); ref.width = 623; ref.height = 830; ref.getContext('2d').drawImage(img, 0, 0)
+      const dpr = devicePixelRatio, scale = Math.min(c.clientWidth / 623, c.clientHeight / 830)
+      const left = (c.clientWidth - 623 * scale) / 2, top = (c.clientHeight - 830 * scale) / 2
+      return points.map(([u, v]) => {
+        const a = ctx.getImageData(Math.round((left + u * scale) * dpr), Math.round((top + v * scale) * dpr), 1, 1).data
+        const b = ref.getContext('2d').getImageData(u, v, 1, 1).data
+        return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]))
+      })
+    }, { points })
+    await fresh.screenshot({ path: path.join(SHOTS, 'table-behind-dresser.png') })
+    // Median, because a point right on the dresser's outline can fall on either side at depth resolution.
+    const medianDiff = [...diff].sort((a, b) => a - b)[Math.floor(diff.length / 2)]
+    check('G8 a shadow does not darken the furniture in front of it (photo pixels shown, median difference <= 4 levels)', table && points.length >= 4 && medianDiff <= 4, { at: table?.at, medianDifference: medianDiff, pixelDifference: diff })
+    await fresh.close()
+  }
+
   // G9: no photo data leaves the browser. Only the app's own static files are fetched.
   const origin = new URL(BASE).origin
   const outside = requests.filter(r => !r.url.startsWith(origin) && !r.url.startsWith('data:') && !r.url.startsWith('blob:'))

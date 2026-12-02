@@ -101,8 +101,9 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
   quantized export, 27 MB, in `web/public/models/` with its licence and hash) runs once per photo in a
   Web Worker through ONNX Runtime Web (`onnxruntime-web` 1.31.1, single-threaded WASM, loaded only when
   a photo is shown). Its relative depth gets a scale from the visible floor, whose distance the solved
-  camera knows; where the photo is clearly nearer than a new piece (a chair, a plant, a person), the
-  photo's pixels are drawn over it. Isolated cells are ignored as noise. If depth fails or its fit
+  camera knows; where the photo is clearly nearer than a new piece or its contact shadow (a chair, a
+  plant, a person, a dresser), the photo's pixels are drawn over it. While a piece is dragged, its
+  depth test runs at half resolution to stay smooth; on release it is redone in full. Isolated cells are ignored as noise. If depth fails or its fit
   does not hold, the view says so and only confirmed plan furniture hides new pieces.
 - **Privacy.** Photos, marks, depth and cameras stay in the browser tab's memory; nothing is uploaded
   or stored. The model and runtime are served by the app itself.

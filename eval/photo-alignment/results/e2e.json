@@ -8,10 +8,10 @@
   "G7 depth ready in the background (< 10 s, no main-thread task > 50 ms while it runs)": {
    "ok": true,
    "detail": {
-    "readyAfterMs": 3315,
+    "readyAfterMs": 3685,
     "longTasksWhileDepthRuns": [],
     "longTasksOpeningTheView": [
-     98
+     114
     ],
     "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
    }
@@ -55,7 +55,7 @@
   "G8 with depth, no plan box covers new furniture (not the unmarked chair, not the tall bed box)": {
    "ok": true,
    "detail": [
-    "mock_desk_f803ac78002a4061beba3c4f674fdb95"
+    "mock_desk_de23e8ae8053466fba0f6f24b7b8c74c"
    ]
   },
   "G6 photo keeps its size and position while the warning comes and goes": {
@@ -93,13 +93,13 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 703
+    "ms": 718
    }
   },
   "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)": {
    "ok": true,
    "detail": {
-    "frames": 176,
+    "frames": 151,
     "p50": 16.7,
     "p95": 16.8,
     "max": 33.4,
@@ -118,7 +118,7 @@
   "G8 real chair (not confirmed by the plan) hides the dropped desk behind it": {
    "ok": true,
    "detail": {
-    "depthHiddenCells": 781
+    "depthHiddenCells": 4288
    }
   },
   "G8 the bed in the photo covers a shelf standing behind it (photo pixels shown, within 20 levels)": {
@@ -128,17 +128,39 @@
      201,
      228
     ],
-    "depthHidden": 1070,
+    "depthHidden": 1251,
     "pixelDifference": [
      4,
-     6
+     7
+    ]
+   }
+  },
+  "G8 a shadow does not darken the furniture in front of it (photo pixels shown, median difference <= 4 levels)": {
+   "ok": true,
+   "detail": {
+    "at": [
+     18,
+     112
+    ],
+    "medianDifference": 1,
+    "pixelDifference": [
+     9,
+     1,
+     33,
+     17,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1
     ]
    }
   },
   "G9 no uploads and no requests to other hosts": {
    "ok": true,
    "detail": {
-    "total": 45,
+    "total": 85,
     "outside": [],
     "uploads": []
    }
@@ -150,22 +172,22 @@
  },
  "measurements": {
   "depth": {
-   "readyAfterMs": 3315,
+   "readyAfterMs": 3685,
    "longTasksWhileDepthRuns": [],
    "longTasksOpeningTheView": [
-    98
+    114
    ],
    "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
   },
   "dragFrames4x": {
-   "frames": 176,
+   "frames": 151,
    "p50": 16.7,
    "p95": 16.8,
    "max": 33.4,
    "longTasks": []
   },
   "requests": {
-   "total": 45,
+   "total": 85,
    "outside": [],
    "uploads": []
   }
