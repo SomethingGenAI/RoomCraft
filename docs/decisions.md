@@ -276,3 +276,11 @@ Remove Before you order and its preview warning, the new-pieces-to-buy caption a
 inline budget editor. Budget is plain text from the budget prop or verified Plan; this
 stack still defaults to EUR 450 until Ideas supplies its budget. Real Plan freshness and
 verification checks remain unchanged; mock estimates remain review-only.
+
+Review/Furnish integration (2026-12-03): merge Furnish base 66e730f and preserve both
+AI-log histories. Furnish now supplies fictional demoPriceCents on its existing mock
+products. Review reuses those same prices instead of its older separate lookup; only
+sample delivery estimates remain review-local. This supersedes the reference-price
+lookup above and prevents a product changing price between Furnish and Review. No mock
+price enters production catalogue/solver input. The three-product example now totals
+EUR 313.70 (EUR 288.80 furniture plus EUR 24.90 delivery).

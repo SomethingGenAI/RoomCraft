@@ -10,6 +10,8 @@ VADEHAVET and TRAPPEDAL. These are development screenshots, not user-test eviden
   inside its panel. No horizontal page overflow.
 
 Both PDF actions produced direct downloads. Independently parsed each downloaded PDF:
-one A4 page, all three products and dimensions, subtotal EUR 268.99, delivery EUR 24.90,
-total EUR 293.89. Inspected the rendered page, including furniture art and product images.
+one A4 page, all three products and dimensions, subtotal EUR 288.80, delivery EUR 24.90,
+total EUR 313.70. Inspected the rendered page, including furniture art and product images.
 PDFs use review-only sample estimates and do not establish verified fit or live prices.
+
+Final captures include Furnish base 66e730f and its shared fictional product prices.
