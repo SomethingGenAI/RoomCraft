@@ -71,8 +71,9 @@ and a reference to that actual request:
 uv run python -m evaluation.freeze verify --root docs/private/held-out --manifest docs/private/held-out/freeze-manifest.json --expected-sha256 'sha256:<recorded digest>' --final-evaluation-request '<reference to the actual team request>'
 ```
 
-The request guard runs before file access. The string records the caller's assertion; typing
-one does not itself grant permission. A changed manifest or held-out artifact fails. The
+The request guard runs before file access. It is a procedural convention, not authentication:
+any nonempty string passes this guard. The string records the caller's assertion; typing one
+does not itself grant permission. A changed manifest or held-out artifact fails. The
 current development files are not reopened: their freeze-time hashes remain in the manifest.
 Verification prints no case contents and does not run a benchmark or produce a KPI result.
 

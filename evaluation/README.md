@@ -1,44 +1,44 @@
 # Development data and engine evaluation
 
-This slice adds the pinned source adapter, 20 imported development rooms, a three-budget
-benchmark and independent rechecks, original-layout comparison, [freeze tooling](freeze.md),
-[adversarial geometry checks](adversarial.md), and [20 wishes/20 edits with saved-response grading](language.md).
-Labels and use assumptions still need human review. The measured-room held-out inventory is
-not prepared or frozen; source allocation and checksums do not complete that commitment.
+The corrected development benchmark releases **58/60 plans**;
+all released plans pass a repeat of the release checker. This is a consistency check,
+**not an additional independent K1 experiment**. The checker itself is separate from
+CP-SAT. The source-rule audit below is a separate implementation of the source rules,
+not evidence that RoomCraft passes every original layout or every product constraint.
 
-The LLM-only baseline, final runners, human scoring and report exporter belong to the next
-slice. Optional Feng Shui comparison belongs to its separate feature slice. Historical
-observations below retain their original policies, source identity and denominator; they are
-not final KPIs or a new measurement of this extracted stage.
+| Current run: 2 December 2026 | Measured result |
+| --- | --- |
+| Inputs | 20 development rooms × 3 budgets; four authored test products |
+| Plans released / requests | 58/60 |
+| Repeat release-check passes / released | 58/58 |
+| Requests with no verified plan | 2; gen003715 radiator at EUR500/EUR900 |
+| Median / p95 engine time | 0.0412 s / 0.2219 s |
+| Limits | 3 seconds, 40 candidates, one worker, seed 0 |
+| Environment | Python 3.13.13, OR-Tools 9.15.6755, arm64, 12 logical CPUs |
+| Model calls / engine-only API cost | 0 / EUR0; excludes the live application |
 
-Recorded standing-policy development run (29 November source revision): `artifacts/evaluation/dev-20261129T142620227051Z`, with
-`synthetic_benchmark_v2`, 60 cm walkway and 200 cm standing height. It retained 49/60 released
-and 49/49 independent passes; median engine time 0.0472 s, p95 1.3931 s, zero model calls.
-The nine newly blocked requests are the three budgets for gen003203, gen001172 and gen001282.
-Their best possible 60 cm doorway envelopes have minimum heights of 100 cm, 191.45 cm and
-194.3583 cm respectively, calculated independently of placement. Empty-room diagnostic targets
-were reachable without the new rule and unreachable with it. The two gen003715 radiator
-search limits are unchanged. This explains a changed-policy result; it does not relabel the
-recorded search-limit outcomes or repair the authored rooms. Earlier results below did not
-include standing headroom and cannot establish compliance with the new rule.
+Recorded on macOS-26.7.3-arm64-arm-64bit-Mach-O, base commit 37c6195 with the benchmark fix uncommitted;
+the immutable local manifest records exact Python source and input hashes. Raw requests,
+manifest and summary: artifacts/evaluation/review-20261202-door-safe (ignored local evidence).
+Reproduce with the benchmark command below; timings and timeout/search-limit labels vary
+with machine load. The two unresolved cases are not proven infeasible.
 
-The earlier recovery regression `artifacts/evaluation/dev-20261129T140357982215Z` retained
-58/60 released and 58/58 independent passes, with the same two search limits below. Median
-engine time was 0.0413 s and p95 0.1390 s; 18 requests used grid fallback and 269 NO_WALKWAY
-candidate violations were retained. This uses the same synthetic development facts, with zero
-model calls; the actual exact-basket recovery path has separate real-catalogue integration checks.
+The slope augmentation now selects a non-door wall only when the entire doorway and walking
+approach stay outside the low-roof band. If no such wall exists it retains the room with an
+explicit slope_skipped_no_safe_wall variant; no case leaves the denominator. All five current
+slope rooms receive safe slopes. The nine formerly obstructed doorway requests now release
+plans; original imported rooms and historical failed runs remain unchanged. This change
+repairs synthetic test construction, not real room measurements.
 
-Earlier directional-clearance regression:
-`artifacts/evaluation/dev-20261128T211503614697Z`: 58/60 released, 58/58 independent passes,
-median 0.0405 s, p95 0.1350 s; 18 requests used grid fallback and 269 NO_WALKWAY violation
-occurrences were retained. Current search limits are hf_gen003715_radiator_50000 and
-hf_gen003715_radiator_90000; the previously limited gen001198 cases pass. The separate optional-mode run belongs to its later feature slice. These runs use synthetic products
-whose side/rear clearances remain zero; dedicated boundary tests cover non-front geometry.
+This slice includes the source adapter, development benchmark, [freeze tooling](freeze.md),
+[adversarial geometry checks](adversarial.md) and [language grading](language.md). Language
+labels remain AI-authored and human-review-pending. Ten real rooms and the held-out wishes/
+edits are still missing; tooling is not a freeze. No held-out, physical, style or UAT results
+are claimed. The isolated baseline/final runners and optional Feng Shui belong to later slices.
 
-This directory is offline evaluation code. The product API/agent/solver do not import it.
-`data/synthetic-engine-profile.json` contains explicitly authored test products, prices,
-fees and policy. These are never seeded into the production catalogue. The cases call
-the actual solver/checker/recovery; no fake successful application or model response exists.
+The evidence pipeline is source → validated conversion → development variant → solver →
+independent release checker → repeated-check consistency log. Original-layout source-rule
+comparison is a separate path. Synthetic product facts never enter the production catalogue.
 
 ## Source and conversion
 
@@ -166,68 +166,37 @@ manifest records input/code hashes, git head/dirty state, Python/OR-Tools versio
 limits and case identities. A partial smoke run (`--max-cases N`) records its smaller
 denominator. There is no silent skipping or repair of failed requests.
 
-## Benchmark scope and measured development result
+## Benchmark interpretation
 
-Each of the 20 source rooms gets one explicit variant—flat, slope, radiator or keep-free zone—
-and EUR 250/500/900 budgets. The authored additions are in `benchmark.py`, separate from
-the original derivative. The profile requests a must-have bed, desk and chair plus an optional
-wardrobe. The low budget deliberately exercises deterministic optional removal. The source
-selection and required items remain intact unless the actual recovery rule removes that
-optional item. This is a stress scenario, not labelled human intent or ground-truth layout quality.
+Each source room has one flat/slope/radiator/keep-free variant and EUR250/500/900 budgets.
+The authored profile requests bed, desk and chair plus an optional wardrobe. The low budget
+exercises deterministic optional removal. Solver/checker/recovery are real; catalogue facts
+and language intents here are synthetic. Original failures stay in the denominator.
 
-Measured 28 Nov 2026, same 60 cases, 3 seconds/40 candidates per request, one worker, seed 0:
+Grid fallback searches for feasible positions after a candidate fails reachability, preserving
+hard constraints/pins but not optimizing soft preferences in that trial. Human layout-quality
+review remains necessary. Logs retain revision resolver, candidate rejection codes, errors and
+latency. Legacy JSON names independent_recheck and independently_passed mean the repeated
+release-check consistency observation; recheck_scope makes that explicit for new summaries.
 
-| Development observation | Before refinement | After refinement |
-| --- | ---: | ---: |
-| Plans found / all requests | 51/60 (85%) | 58/60 (96.7%) |
-| Independent passes / released plans | 51/51 | 58/58 |
-| Search-limited requests | 9 | 2 |
-| Median engine time | 0.061 s | 0.062 s |
-| P95 engine time, nearest rank | 1.624 s | 0.555 s |
+## Historical development runs
 
-Original run: `artifacts/evaluation/dev-20261128T170312673127Z`. After refinement:
-`artifacts/evaluation/dev-20261128T171248438934Z`. Raw failures and manifests are retained
-locally; both runs record a dirty worktree and exact source hashes. The unresolved cases are
-`hf_gen001198_radiator_50000` and `hf_gen001198_radiator_90000`. No infeasibility is claimed.
+Original artifacts remain under artifacts/evaluation/. These are observations under different
+policies/code and hardware conditions, not a controlled speed comparison or current KPI score.
+“Recheck” below always means the same release checker run again.
 
-The refinement tries grid-aligned movable positions after a weighted candidate fails
-reachability. It searches for feasibility without optimizing preferences in that trial,
-retains every hard constraint and original pin, and still requires independent acceptance.
-An infeasible grid trial falls back to the unrestricted model. The result records
-`grid_search_attempted`; 26 requests used it in the later run. Human layout-quality evaluation
-is still needed to assess this preference tradeoff.
+| Run suffix | Released / requested; recheck | Context |
+| --- | --- | --- |
+| dev-20261128T170312673127Z | 51/60; 51/51 | Before grid fallback; median 0.061 s, p95 1.624 s |
+| dev-20261128T171248438934Z | 58/60; 58/58 | Grid fallback; median 0.062 s, p95 0.555 s |
+| dev-20261128T172328372900Z | 58/60; 58/58 | Candidate rejection logging; 409 NO_WALKWAY occurrences |
+| dev-20261128T184809310593Z | 58/60; 58/58 | Anchoring-code regression; fixture has no anchored product |
+| dev-20261128T190614304717Z / dev-20261128T191917456719Z | 58/60; 58/58 | Component/pin regressions; fixture has no assembly recipe |
+| dev-20261128T211503614697Z | 58/60; 58/58 | Directional clearance; median 0.0405 s, p95 0.1350 s |
+| dev-20261129T140357982215Z | 58/60; 58/58 | Recovery; median 0.0413 s, p95 0.1390 s |
+| dev-20261129T142620227051Z | 49/60; 49/49 | 200 cm headroom exposed nine faulty slope requests; median 0.0472 s, p95 1.3931 s |
 
-Every request remains in the plan-found denominator; K1-like release checks use only released
-plans, and their rate is undefined when none were released. Logs retain each revision, actual
-rule/agent attribution, rejection codes, latency and errors. Solver results now also retain
-the first failed candidate report and aggregate candidate rejection counts, so a successful
-later placement does not erase its earlier failures. This runner makes zero model calls;
-its zero API cost is labelled **engine-only**, excluding precomputation and the future live agent.
-
-After adding candidate-rejection logging, run
-`artifacts/evaluation/dev-20261128T172328372900Z` reproduced 58/60 verified plans,
-58/58 independent passes and the same two search-limited cases. Median engine time was
-0.060 s; p95 was 0.540 s. Its raw records retain 409 `NO_WALKWAY` violation occurrences
-across rejected candidates, including attempts preceding successful layouts. These are
-violation occurrences, not 409 distinct requests. The two earlier runs predate this logging.
-
-Not yet covered: a real catalogue/agent/browser flow;
-actual held-out preparation/freeze; successful real-agent-paired baseline runs;
-real paired CLIP evidence; blind ratings, physical checks
-and UAT. The proposal's real rooms, human language sets and ratings cannot be manufactured here.
-
-The wall-anchoring/checker-0.4.0 regression run on 28 Nov,
-`artifacts/evaluation/dev-20261128T184809310593Z`, again released 58/60 plans, with 58/58
-independent passes and the same two search-limited requests. Its median engine time was
-0.039 s and p95 0.339 s; these are local observations, not a controlled speed comparison.
-The existing benchmark products do not require anchors: new anchoring boundaries are covered
-by synthetic unit/integration tests, not claimed as real installation evaluation.
-
-The complete-component-costing regression
-`artifacts/evaluation/dev-20261128T190614304717Z` likewise released 58/60 with 58/58 independent
-passes and the same two search limits. Existing benchmark selections have no assembly recipes;
-component quantities, conditional shipping, protected recovery and complete-price alternatives
-are covered by the new synthetic catalogue/engine integration tests. No assembled-bed KPI or
-real product approval follows from either result.
-The final run after preserving original pinned assembly purchases,
-`artifacts/evaluation/dev-20261128T191917456719Z`, reproduced the same counts and search limits.
+The faulty slope run put a 100 cm low roof over/near the doorway: gen003203's best
+60 cm approach had only 100 cm headroom, gen001172 about 191.45 cm, gen001282 about
+194.3583 cm. These were authored augmentation defects. The 2 December corrected run does
+not replace those historical records or change their original search-limit/timeout labels.

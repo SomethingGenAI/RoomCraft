@@ -6,9 +6,25 @@ initial context, expected interpretations and label notes. All labels are AI-aut
 language set is supplied. This addresses the development-data gap in [proposal §8](../docs/proposal.md);
 it does not satisfy the 40-wish final check or two-rater K3 execution assessment.
 
-The offline contract in [language.py](language.py) belongs to evaluation. There is no shared
-production Wish/Edit schema yet. B contract review remains pending; these models introduce no
-agent tool, endpoint, production default or permission to execute an interpretation.
+The offline WishAnswer/EditAnswer formats are **scoring projections**, not production
+request contracts. B now has shared roomcraft_schema.intake.WishProfile (#33), while
+EditCommand remains in api/llm_tasks.py (#32). This comparison used the current #35/#37
+sources; the evaluation branch does not add those B prerequisites or redefine them.
+
+| Evaluation field | Current B field / gap |
+| --- | --- |
+| room_uses, required_categories, optional_categories | WishProfile.room_use, must_haves, nice_to_haves; normalize reviewed vocabulary |
+| style_tags, disliked_tags | WishProfile.style_tags, dislikes; synonyms require a recorded mapping |
+| owned_item_ids | B extracts category-level owned_items; actual IDs require confirmed room/session metadata |
+| requested_budget_cents | Not in WishProfile; trusted user budget input remains outside the model |
+| EditAnswer single operation | EditCommand permits up to three ordered operations or a clarification question |
+| Outcome/issues and broader edit types | Not interchangeable with B's response; missing/unsupported fields must stay unscored or explicit failures |
+
+Keep shared IDs/cents/Preference imports. Do not turn these projection types into a second
+application schema, invent budget/owned-ID outputs, or collapse multiple edits to make a
+score pass. Before evaluating B's actual outputs, Ishani/Zishan and A must agree a versioned
+adapter and scoring scope, retain raw responses and review labels. No adapter is needed for
+this defect-fix pass and no product-flow compatibility is claimed.
 
 ## Data and scope
 
