@@ -25,6 +25,7 @@ Awaiting review; move to Accepted when approved.
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
+- 2 December, Luis review #16 / Nam implementation: expose proven selection/fixed-placement conflicts through `SolveResult.conflicts` and recovery feedback. Numeric facts remain in code; unresolved searches and arbitrary rejected candidates cannot establish a measured global cause. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review of this extension is pending.
 
 ## Settle with implementation
 

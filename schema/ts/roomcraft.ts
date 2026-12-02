@@ -1265,6 +1265,10 @@ export interface SolveResult {
   elapsed_s: number;
   reason: string;
   /**
+   * Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.
+   */
+  conflicts?: Violation[];
+  /**
    * A bounded grid-aligned feasibility search followed a failed walkway check.
    */
   grid_search_attempted?: boolean;

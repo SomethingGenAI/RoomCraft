@@ -17,6 +17,7 @@ from roomcraft_schema import (
     SolveResult,
     Verification,
     VerificationContext,
+    Violation,
     check_plan_against_room,
 )
 from roomcraft_schema.solving import SolveStatus
@@ -24,6 +25,7 @@ from roomcraft_schema.solving import SolveStatus
 from .checker import report_is_current, verify_plan
 from .costing import DeliveryConstraintError, quote_delivery
 from .placement_model import PlacementModel
+from .placement_precheck import entrance_conflict
 
 
 def solve_layout(
@@ -43,11 +45,13 @@ def solve_layout(
     rejected_candidates = 0
     first_rejection = None
     rejection_codes: Counter[str] = Counter()
+    conflicts: list[Violation] = []
 
     def outcome(status: SolveStatus, reason: str, plan: Plan | None = None) -> SolveResult:
         return SolveResult(
             status=status,
             reason=reason,
+            conflicts=conflicts if status == "infeasible" else [],
             plan=plan,
             report=report,
             attempts=attempts,
@@ -92,8 +96,34 @@ def solve_layout(
         if all(issue.code == "GRID_LIMIT" for issue in report.input_issues):
             return outcome("search_limit", "Verification grid exceeds the configured limit.")
         return outcome("invalid_input", "Selection conflicts with trusted requirements.")
-    if any(v.code == "OVER_BUDGET" for v in report.violations):
+    conflicts = [v for v in report.violations if v.code == "OVER_BUDGET"]
+    if conflicts:
         return outcome("infeasible", "Selection exceeds the trusted budget, including delivery.")
+    fixed = set(positions)
+    conflicts = [
+        v
+        for v in report.violations
+        if v.code not in {"UNPLACED_ITEM", "NO_WALKWAY", "MISSING_MUST_HAVE"}
+        and v.items
+        and set(v.items) <= fixed
+        and (v.target not in known or v.target in fixed)
+    ]
+    if conflicts:
+        first = conflicts[0]
+        detail = f"Fixed placement violates {first.code}"
+        if first.amount_cm is not None:
+            detail += f" by {first.amount_cm} cm"
+        return outcome("infeasible", detail + ".")
+    if selection.items and (entrance := entrance_conflict(room, context)) is not None:
+        conflicts = [entrance]
+        if entrance.code == "NO_WALKWAY":
+            return outcome(
+                "infeasible", f"Entrance is {entrance.amount_cm} cm narrower than required access."
+            )
+        return outcome(
+            "infeasible",
+            f"Entrance headroom is insufficient; rounded-up shortfall {entrance.amount_cm} cm.",
+        )
     width = max(p.x_cm for p in room.outline)
     depth = max(p.y_cm for p in room.outline)
     if (width // 5 + 1) * (depth // 5 + 1) > context.policy.max_grid_nodes:
@@ -112,10 +142,22 @@ def solve_layout(
             (local_depth, local_width) if angle in (90, 270) else (local_width, local_depth)
             for angle in context.policy.allowed_rotations
         ]
-        if facts.height_cm > room.ceiling_height_cm or not any(
-            w <= width and d <= depth for w, d in extents
-        ):
-            return outcome("infeasible", f"Item {item.id} exceeds the room bounds or ceiling.")
+        if facts.height_cm > room.ceiling_height_cm:
+            conflicts = [
+                Violation(
+                    code="CEILING_TOO_LOW",
+                    items=[item.id],
+                    amount_cm=facts.height_cm - room.ceiling_height_cm,
+                )
+            ]
+            return outcome("infeasible", f"Item {item.id} exceeds the ceiling height.")
+        if not any(w <= width and d <= depth for w, d in extents):
+            # A bounding box gives a necessary condition, not a placement in the room.
+            shortage = min(max(w - width, d - depth) for w, d in extents)
+            conflicts = [Violation(code="OUT_OF_ROOM", items=[item.id], amount_cm=shortage)]
+            return outcome(
+                "infeasible", f"Item {item.id} and its clearances exceed the room bounds."
+            )
     if selection.items and any(o.kind == "radiator" for o in room.obstacles):
         if context.policy.radiator_clearance_cm > max(width, depth):
             return outcome("infeasible", "Radiator clearance covers the entire room.")
