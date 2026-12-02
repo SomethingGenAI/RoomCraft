@@ -23,6 +23,15 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 Awaiting review; move to Accepted when approved.
 
 - Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
+- 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
+  flow as the implementation priority. The active catalogue uses the normal German
+  subtotal tariff; ordinary-price checks enforce its actual conditions. Exact-basket
+  support remains for the dated illustrative snapshot and compatibility, not a second
+  default shopping flow. Retain wall-anchor validation where products require it; missing
+  evidence keeps those products out. No new acquisition framework, delivery settings,
+  optional Feng Shui or evaluation framework in this review pass. Existing backend fields
+  do not commit B to exposing every setting. Nam/Luis (A) and Zishan/Ishani (B) still need
+  to agree the application-supported subset; do not silently change shared contracts.
 
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
