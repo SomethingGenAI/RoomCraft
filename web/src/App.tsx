@@ -33,6 +33,7 @@ export default function App() {
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
+  const [stageActions, setStageActions] = useState<HTMLDivElement | null>(null)
   const current = steps[step]
   const roomError = room ? roomIssue(room) : 'Create a room first.'
 
@@ -112,7 +113,7 @@ export default function App() {
                 <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
                 <p>{current.description}</p>
               </div>
-              <div className="stage-actions">
+              <div className="stage-actions" ref={setStageActions}>
                 <button type="button" className="secondary" onClick={() => step === 0 ? setReset(true) : goToStep(step - 1)}>{step === 0 ? 'Reset' : 'Back'}</button>
                 {current.next && (
                   <button type="button" className="primary" disabled={!!roomError}
@@ -130,7 +131,7 @@ export default function App() {
             ) : step === 4 && room ? (
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
             ) : step === 5 && room ? (
-              <ReviewPage room={room} mocks={mocks} photos={photos} onBack={() => goToStep(4)} />
+              <ReviewPage room={room} mocks={mocks} photos={photos} actionsContainer={stageActions} onBack={() => goToStep(4)} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>

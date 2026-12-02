@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { Plan } from '../../../../schema/ts/roomcraft'
 import type { RoomDraft } from '../plan/model/room'
 import type { MockFurniture } from '../furnish/mocks'
@@ -15,12 +16,13 @@ import './review.css'
 type Props = {
   room: RoomDraft; plan?: Plan | null; onBack: () => void
   mocks?: MockFurniture; photos?: File[]; budgetCents?: number
+  actionsContainer?: HTMLElement | null
 }
 const Ai = () => <small className="review-ai">(AI)</small>
 const views = [{ label: '2D', icon: 'floorplan' }, { label: '3D', icon: 'cube' }, { label: 'Photos', icon: 'photo' }] as const
 
 /** A requested mock preview can be exported, but never becomes a verified plan. */
-export default function ReviewPage({ room, plan = null, mocks, photos = [], budgetCents = 45000, onBack }: Props) {
+export default function ReviewPage({ room, plan = null, mocks, photos = [], budgetCents = 45000, actionsContainer, onBack }: Props) {
   const [check, setCheck] = useState<{ room: RoomDraft; plan: Plan | null; issue: string } | null>(null)
   const [view, setView] = useState('2D')
   const [exporting, setExporting] = useState(false)
@@ -68,9 +70,7 @@ export default function ReviewPage({ room, plan = null, mocks, photos = [], budg
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>{exporting ? 'Creating PDF…' : 'Export PDF'}
   </button>
   return <section ref={page} className="review-page" aria-label="Room review">
-    <div className="review-actions">
-      {exportButton}
-    </div>
+    {actionsContainer ? createPortal(exportButton, actionsContainer) : <div className="review-actions">{exportButton}</div>}
     {exportError && <p className="review-export-error" role="alert">{exportError}</p>}
     {!printable ? <div className="review-blocked" role="status"><h2>Your plan is not ready to export</h2><p>{issue}</p><button className="secondary" type="button" onClick={onBack}>Return to Furnish</button></div> : <article className="review-document">
       <section className="review-overview" aria-label="Room summary">

@@ -194,6 +194,7 @@ test('keeps the example choice through every step and revisits steps from naviga
   expect(screen.getByRole('region', { name: 'Room review' })).toBeInTheDocument()
   expect(screen.queryByText('Before you order')).not.toBeInTheDocument()
   expect(screen.getAllByRole('button', { name: 'Back' })).toHaveLength(1)
+  expect(screen.getAllByRole('button', { name: 'Export PDF' })[0].parentElement).toBe(screen.getByRole('button', { name: 'Back' }).parentElement)
   expect(screen.getByRole('table')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Review my room' })).not.toBeInTheDocument()
 
