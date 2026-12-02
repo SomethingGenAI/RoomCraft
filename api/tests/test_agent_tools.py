@@ -349,7 +349,7 @@ def test_search_gets_intake_filters_and_code_enforces_them() -> None:
     "must,hit",
     [
         ("lighting", CatalogHit("lamp-1", "floor_lamp", (), 3000, delivery_fee_cents=0)),
-        ("wardrobe", CatalogHit("rail-1", "clothes_rail", (), 2000, delivery_fee_cents=0)),
+        ("wardrobe", CatalogHit("wardrobe-1", "wardrobe", (), 2000, delivery_fee_cents=0)),
     ],
 )
 def test_intake_must_have_is_covered_through_the_catalogue_mapping(
@@ -367,7 +367,9 @@ def test_turn_state_from_intake_and_schema_room() -> None:
         must_haves=["desk", "shelving"], owned_items=["bed"], dislikes=["dark_colours"]
     )
     state = turn_state_for(profile, catalogue_terms(profile), room)
-    assert state.must_have_categories == {"desk"}  # shelving has no catalogue products
+    assert state.must_have_categories == {"desk", "shelving"}
+    assert state.unsupported_must_have_categories == {"shelving"}
+    assert state.owned_categories == frozenset()  # model prose is not measured ownership
     assert state.owned_item_ids == {"own_bed"}
     assert state.room_feature_ids == {"door_1", "win_1", "rad_1"}
     assert "colour_black" in state.disliked_attribute_tags

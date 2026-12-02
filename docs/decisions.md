@@ -175,3 +175,7 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 ### Design V2 merge with main (2026-12-01)
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
+
+### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
+
+Intake request/response shapes move into schema with backward-compatible API imports. Wardrobe remains a distinct requirement; a clothes rail is an explicitly reported alternative. Unsupported must-haves cannot be silently dropped. Only a caller-supplied category mapping to measured retained owned IDs may satisfy ownership; model-extracted categories alone do not. Budget/geometry remain outside the intake model request. Proposed boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review pending. See [boundary handoff](intake-catalogue-boundary.md).

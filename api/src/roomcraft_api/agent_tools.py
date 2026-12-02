@@ -25,6 +25,7 @@ code maps to catalogue categories (``intake.catalogue_terms``).
 from __future__ import annotations
 
 import copy
+import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Self
@@ -211,6 +212,7 @@ class TurnState:
     pinned_product_ids: frozenset[str] = frozenset()
     violation_codes: frozenset[str] = frozenset()
     must_have_categories: frozenset[str] = frozenset()
+    unsupported_must_have_categories: frozenset[str] = frozenset()
     owned_categories: frozenset[str] = frozenset()
     owned_item_ids: frozenset[str] = frozenset()
     room_feature_ids: frozenset[str] = frozenset()  # door, window and obstacle ids
@@ -278,19 +280,30 @@ def turn_state_for(
     *,
     pinned_product_ids: frozenset[str] = frozenset(),
     excluded_product_ids: frozenset[str] = frozenset(),
+    owned_item_categories: Mapping[str, str] | None = None,
 ) -> TurnState:
     """Turn state from the checked wish intake and the measured room (shared schema).
 
-    Must-haves the catalogue cannot serve (``terms.unsupported_categories``) are not required:
-    the UI already told the user, and the agent cannot select a product that does not exist.
-    Owned items marked "replace" are not part of the plan.
+    Unsupported must-haves block proposals until the user changes the requirement. Owned
+    category credit comes only from a caller-supplied mapping to measured, retained room items,
+    never from model-extracted owned categories or a guessed label. The caller owns that mapping.
     """
     unsupported = set(terms.unsupported_categories)
+    owned_ids = frozenset(i.id for i in room.owned_items if i.mode != "replace")
+    categories = owned_item_categories or {}
+    if not set(categories) <= owned_ids:
+        raise ValueError("owned categories must reference measured retained room items")
+    if any(not isinstance(c, str) or not re.fullmatch(_ID_PATTERN, c) for c in categories.values()):
+        raise ValueError("owned categories must use stable catalogue category IDs")
+    owned = frozenset(categories.values())
     return TurnState(
         pinned_product_ids=pinned_product_ids,
-        must_have_categories=frozenset(c for c in profile.must_haves if c not in unsupported),
-        owned_categories=frozenset(profile.owned_items),
-        owned_item_ids=frozenset(i.id for i in room.owned_items if i.mode != "replace"),
+        must_have_categories=frozenset(profile.must_haves),
+        unsupported_must_have_categories=frozenset(
+            c for c in profile.must_haves if c in unsupported and not set(_serves(c)) & owned
+        ),
+        owned_categories=owned,
+        owned_item_ids=owned_ids,
         room_feature_ids=frozenset([o.id for o in room.openings] + [o.id for o in room.obstacles]),
         disliked_attribute_tags=frozenset(terms.disliked_attribute_tags),
         excluded_product_ids=excluded_product_ids,
@@ -385,6 +398,12 @@ class ToolDispatcher:
         }
 
     def _propose_selection(self, args: ProposeSelectionArgs) -> dict[str, object]:
+        if self.state.unsupported_must_have_categories:
+            return _rejected(
+                "propose_selection",
+                "unsupported_must_have",
+                categories=sorted(self.state.unsupported_must_have_categories),
+            )
         ids = [i.product_id for i in args.items]
         unknown = sorted(set(ids) - self.state.seen_product_ids - self.state.pinned_product_ids)
         if unknown:
@@ -401,7 +420,8 @@ class ToolDispatcher:
         missing_must = sorted(
             must
             for must in self.state.must_have_categories
-            if must not in self.state.owned_categories and not selected & set(_serves(must))
+            if not self.state.owned_categories & set(_serves(must))
+            and not selected & set(_serves(must))
         )
         if missing_must:
             return _rejected("propose_selection", "must_have_missing", categories=missing_must)

@@ -219,8 +219,9 @@ def test_response_maps_wishes_to_catalogue_terms(use: Use) -> None:
         )
     )
     catalogue = post(use(llm)).json()["catalogue"]
-    assert catalogue["categories"] == ["floor_lamp", "clothes_rail"]
-    assert catalogue["unsupported_categories"] == ["shelving"]
+    assert catalogue["categories"] == ["floor_lamp"]
+    assert catalogue["unsupported_categories"] == ["shelving", "wardrobe"]
+    assert catalogue["alternative_categories"] == {"wardrobe": ["clothes_rail"]}
     assert "colour_black" in catalogue["disliked_attribute_tags"]
     assert not any("vintage" in tag for tag in catalogue["disliked_attribute_tags"])
 
@@ -228,7 +229,7 @@ def test_response_maps_wishes_to_catalogue_terms(use: Use) -> None:
 def test_catalogue_terms_use_the_given_snapshot_categories() -> None:
     profile = WishProfile(must_haves=["wardrobe", "shelving"], nice_to_haves=["desk"])
     terms = catalogue_terms(profile, available={"wardrobe", "clothes_rail", "shelf"})
-    assert terms.categories == ["wardrobe", "clothes_rail", "shelf"]
+    assert terms.categories == ["wardrobe", "shelf"]
     assert terms.unsupported_categories == ["desk"]
     empty = catalogue_terms(WishProfile())
     assert (empty.categories, empty.unsupported_categories, empty.disliked_attribute_tags) == (

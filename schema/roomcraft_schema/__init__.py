@@ -1,6 +1,7 @@
 """RoomCraft shared room/plan schema (v1). Pydantic models are the source of truth."""
 
 from .common import SCHEMA_VERSION, Placement, Point, footprint
+from .intake import CatalogueTerms, IntakeRequest, IntakeResponse, WishProfile
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -28,6 +29,10 @@ from .room import (
 __all__ = [
     "SCHEMA_VERSION",
     "CatalogueItem",
+    "CatalogueTerms",
+    "IntakeRequest",
+    "IntakeResponse",
+    "WishProfile",
     "DoorOpening",
     "ItemPlacement",
     "KeepFreeZone",
