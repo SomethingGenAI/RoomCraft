@@ -65,7 +65,7 @@
   .studio-empty { color: var(--muted); font-size: 12px; line-height: 1.7; padding: 20px 0; }
   .studio-plan-item { display: grid; grid-template-columns: 65px minmax(0,1fr); gap: 10px; padding: 15px 0; border-bottom: 1px solid var(--line); }
   .studio-plan-item { cursor: pointer; padding-inline: 8px; border-radius: 5px; }
-  .studio-plan-item[aria-current=true] { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+  .studio-plan-item[aria-current=true] { background: #faf8f4; box-shadow: inset 0 0 0 1px #d9cbbb; }
   .studio-plan-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .studio-plan-item > img { width: 65px; height: 78px; object-fit: contain; }
   .studio-plan-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 4px; }

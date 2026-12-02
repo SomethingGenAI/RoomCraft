@@ -81,8 +81,12 @@ test('a product drops onto 2D with its finish; overlapping additions are rejecte
   }
   drop()
   expect(canvas).toHaveAccessibleName(/1 mock items/)
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('article', { name: 'LINNMON / ADILS' })).toHaveAttribute('aria-current', 'true')
+  fireEvent.click(within(screen.getByRole('group', { name: 'Furniture views' })).getByRole('button', { name: 'Add to plan' }))
   drop()
   expect(screen.getByRole('alert')).toHaveTextContent('overlaps another piece')
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toHaveAttribute('aria-pressed', 'false')
   expect(canvas).toHaveAccessibleName(/1 mock items/)
   fireEvent.click(screen.getByRole('button', { name: /^In plan/ }))
   expect(within(screen.getByRole('region', { name: 'Furniture in plan' })).getByRole('radio', { name: 'Oak' })).toBeChecked()

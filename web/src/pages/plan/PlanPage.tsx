@@ -122,7 +122,10 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
       }
       next = added.room; last = added.id; count++
     }
-    if (count && save(next)) select({ kind: 'furniture', id: last })
+    if (count && save(next)) {
+      select({ kind: 'furniture', id: last })
+      setFurnitureTab('plan')
+    }
     return count
   }
 
