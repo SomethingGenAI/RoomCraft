@@ -57,7 +57,7 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
       pinch.current = { distance: touchDistance(), zoom: view.zoom }
       return
     }
-    const layout = layoutFor(Math.max(300, event.currentTarget.clientWidth), event.currentTarget.clientHeight)
+    const layout = layoutFor(Math.max(120, event.currentTarget.clientWidth), event.currentTarget.clientHeight)
     const at = point(event, layout)
     if (panMode) {
       drag.current = { room, layout, start: { x: event.clientX, y: event.clientY }, origin, pan: { x: view.x, y: view.y } }

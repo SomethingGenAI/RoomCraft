@@ -15,12 +15,14 @@ import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
 import { RoomPhotos } from '../../furnish/RoomPhotos'
 import { isMockFurniture } from '../../furnish/mocks'
+import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
 
 type Props = {
   furnitureOnly?: boolean
   locked?: string[]
   photos?: File[]
-  inspectOnly?: boolean
+  highlighted?: string[]
+  onProductDrop?: (choice: ProductChoice, point: { x: number; y: number }) => void
   room: RoomDraft; saved: RoomDraft; selected?: string; error: string
   measurements: boolean; onMeasurements: () => void
   onSelect: (id: string) => void; onPreview: (room: RoomDraft) => void; onCommit: (room: RoomDraft) => void
@@ -31,8 +33,8 @@ type Props = {
 }
 
 /** Use the display's pixel density without changing room coordinates. */
-function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>, furnitureOnly: boolean) {
-  const width = Math.max(300, canvas.clientWidth)
+function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>, furnitureOnly: boolean, highlighted: string[]) {
+  const width = Math.max(120, canvas.clientWidth)
   const dpr = window.devicePixelRatio || 1
   const { height } = layout
   canvas.width = width * dpr
@@ -41,14 +43,15 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
   const ctx = canvas.getContext('2d')
   if (ctx) {
     ctx.scale(dpr, dpr)
-    drawFloor(ctx, room, width, selected, layout, grid, furnitureOnly)
+    drawFloor(ctx, room, width, selected, layout, grid, furnitureOnly, highlighted)
     if (measurements) drawMeasurements(ctx, room, selected, layout)
   }
 }
 
-export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
-  const [photoView, setPhotoView] = useState(false)
-  const showingPhotos = photoView && photos.length > 0
+export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], highlighted = [], onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
+  const [viewMode, setViewMode] = useState('plan')
+  const showingPhotos = viewMode !== 'plan' && photos.length > 0
+  const photoOnly = viewMode === 'photo' && showingPhotos
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
@@ -59,9 +62,9 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], roo
   useEffect(() => {
     const element = canvas.current!
     const draw = () => {
-      const next = layoutFor(Math.max(300, element.clientWidth), element.parentElement!.clientHeight || 420)
+      const next = layoutFor(Math.max(120, element.clientWidth), element.parentElement!.clientHeight || 420)
       setLayout(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next)
-      paint(element, room, selected, measurements, grid, next, furnitureOnly)
+      paint(element, room, selected, measurements, grid, next, furnitureOnly, highlighted)
     }
     draw()
     let active = true
@@ -69,7 +72,7 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], roo
     const observer = new ResizeObserver(draw)
     observer.observe(element.parentElement!)
     return () => { active = false; observer.disconnect() }
-  }, [room, saved, selected, measurements, grid, layoutFor, furnitureOnly])
+  }, [room, saved, selected, measurements, grid, layoutFor, furnitureOnly, highlighted])
 
   useCanvasZoom(canvas, zoom, zoomTo, zoomBy)
 
@@ -94,18 +97,21 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], roo
 
   function drop(event: React.DragEvent<HTMLCanvasElement>) {
     event.preventDefault()
+    const product = readProductDrop(event.dataTransfer)
     const preset = droppedFurniture(event.dataTransfer)
-    if (furnitureOnly && !preset) return
+    if (furnitureOnly && !preset && !product) return
     const element = droppedElement(event.dataTransfer)
-    if (!preset && !element) return
+    if (!preset && !element && !product) return
     const bounds = event.currentTarget.getBoundingClientRect()
-    const layout = layoutFor(Math.max(300, bounds.width), bounds.height)
+    const layout = layoutFor(Math.max(120, bounds.width), bounds.height)
     const point = canvasPoint(event.clientX, event.clientY, bounds, layout)
-    if (preset) onAdd(preset, point)
+    if (product && onProductDrop) onProductDrop(product, point)
+    else if (preset) onAdd(preset, point)
     else if (element) onAddElement(element, point)
   }
 
   function allowDrop(event: React.DragEvent<HTMLCanvasElement>) {
+    if (onProductDrop && event.dataTransfer.types.includes(productDragType)) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; return }
     if (furnitureOnly && !event.dataTransfer.types.includes('application/roomcraft-furniture')) return
     if (!event.dataTransfer.types.some(type => type === 'application/roomcraft-furniture' || type === 'application/roomcraft-element')) return
     event.preventDefault()
@@ -114,16 +120,19 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], roo
 
   return <div className="drawing-column">
     <PlanToolbar zoom={zoom} panMode={panMode} grid={grid} measurements={measurements}
-      photoView={showingPhotos} onPhotoView={photos.length ? setPhotoView : undefined}
+      photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
+      splitView={showingPhotos && viewMode === 'split'} onSplitView={photos.length ? () => setViewMode('split') : undefined}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
       onZoom={zoomTo} onPan={setPanMode} onFit={fit}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
-    <div className="surface" hidden={showingPhotos}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
+    <div className="surface" hidden={photoOnly}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !isMockFurniture(item.id)).length} owned items. ${room.owned_items.filter(item => isMockFurniture(item.id)).length} mock items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
       {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {showingPhotos && <RoomPhotos files={photos} />}
-    <div className="drawing-status"><p className="plan-help">{showingPhotos ? 'Use the arrows to browse your room photos.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
+    </div>
+    <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state">Unverified draft</span></div>
   </div>
 }
