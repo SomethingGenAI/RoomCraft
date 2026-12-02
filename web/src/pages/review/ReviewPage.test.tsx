@@ -6,6 +6,9 @@ import type { Plan } from '../../../../schema/ts/roomcraft'
 import { createRoom } from '../plan/model/sample'
 import { reviewInputHash, reviewIssue } from './review'
 import ReviewPage from './ReviewPage'
+import { createReviewPdf } from './pdf'
+const { savePdf } = vi.hoisted(() => ({ savePdf: vi.fn() }))
+vi.mock('./pdf', () => ({ createReviewPdf: vi.fn(async () => ({ save: savePdf })) }))
 import { studioProducts } from '../furnish/products'
 import { draftItems, floorArea } from './preview'
 import type { MockItem } from '../furnish/mocks'
@@ -26,6 +29,9 @@ function fixture(): Plan {
 }
 
 beforeEach(() => {
+  savePdf.mockClear()
+  vi.mocked(createReviewPdf).mockClear()
+  vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/png;base64,test')
   vi.stubGlobal('crypto', webcrypto)
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
 })
@@ -37,7 +43,7 @@ test('matches the independent Python schema hash, including omitted defaults', a
   expect(await reviewIssue(plan, room)).toBe('')
 })
 
-test('displays and prints the same snapshot with unrotated product dimensions and exact cents', async () => {
+test('downloads the same snapshot with unrotated product dimensions and exact cents', async () => {
   const print = vi.spyOn(window, 'print').mockImplementation(() => {})
   render(<ReviewPage room={room} plan={fixture()} onBack={vi.fn()} />)
   const button = screen.getByRole('button', { name: 'Export PDF' })
@@ -52,7 +58,9 @@ test('displays and prints the same snapshot with unrotated product dimensions an
   expect(screen.getByText(/500,00/)).toBeInTheDocument()
   expect(screen.getByText('x 20, y 30 cm · 90°')).toBeInTheDocument()
   fireEvent.click(button)
-  expect(print).toHaveBeenCalledOnce()
+  await waitFor(() => expect(savePdf).toHaveBeenCalledOnce())
+  expect(createReviewPdf).toHaveBeenCalledWith(expect.objectContaining({ total: 20498, budget: 50000, draft: false }))
+  expect(print).not.toHaveBeenCalled()
 })
 
 test.each(['missing', 'failed', 'stale', 'total', 'placement'])('blocks final content and PDF for a %s result', async kind => {
@@ -130,12 +138,13 @@ test('adapts the requested draft, shopping list and over-budget total to current
   expect(screen.getByText('93,89 € over budget')).toBeInTheDocument()
   expect(screen.getByText('147% of budget')).toBeInTheDocument()
   expect(screen.getByText('12.68 m²')).toBeInTheDocument()
-  expect(screen.getByText('3 new pieces to buy')).toBeInTheDocument()
+  expect(screen.queryByText(/new pieces to buy/)).not.toBeInTheDocument()
+  expect(screen.getAllByRole('row')).toHaveLength(4)
   expect(screen.getAllByRole('link', { name: /View product/ })).toHaveLength(3)
-  expect(screen.getByRole('button', { name: 'Export PDF' })).toBeEnabled()
+  expect(screen.getAllByRole('button', { name: 'Export PDF' }).every(button => !button.hasAttribute('disabled'))).toBe(true)
   expect(screen.queryByText(/Checks passed/)).not.toBeInTheDocument()
   rerender(<ReviewPage room={room} mocks={{ items: [items[0]], pins: [] }} budgetCents={50000} onBack={vi.fn()} />)
-  expect(screen.getByText('1 new piece to buy')).toBeInTheDocument()
+  expect(screen.getAllByRole('row')).toHaveLength(2)
   expect(screen.queryByText('VADEHAVET')).not.toBeInTheDocument()
   expect(screen.getAllByText('49,89 €')).toHaveLength(2)
   rerender(<ReviewPage room={room} mocks={{ items: ['brimnes', 'vadehavet', 'ellinge'].map(mockItem), pins: [] }} budgetCents={45000} onBack={vi.fn()} />)
@@ -143,15 +152,30 @@ test('adapts the requested draft, shopping list and over-budget total to current
   expect(screen.getByText('106,88 € over budget')).toBeInTheDocument()
 })
 
-test('draft budget edits are validated and zero budget never produces an invalid meter', () => {
-  const change = vi.fn()
-  render(<ReviewPage room={room} mocks={{ items: [mockItem('lagkapten')], pins: [] }} budgetCents={0} onBudgetChange={change} onBack={vi.fn()} />)
+test('shows a plain budget and a valid meter for zero budget', () => {
+  render(<ReviewPage room={room} mocks={{ items: [mockItem('lagkapten')], pins: [] }} budgetCents={0} onBack={vi.fn()} />)
   expect(screen.getByRole('meter')).toHaveAttribute('aria-valuemax', '4989')
   expect(screen.getByText('No budget set')).toBeInTheDocument()
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Budget in euros' }), { target: { value: '612.34' } })
-  expect(change).toHaveBeenLastCalledWith(61234)
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Budget in euros' }), { target: { value: '-1' } })
-  expect(change).toHaveBeenCalledOnce()
+  expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+  expect(screen.getByRole('columnheader', { name: 'Seller' })).toBeInTheDocument()
+  expect(screen.queryByText('Before you order')).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Back to Furnish' })).not.toBeInTheDocument()
+})
+
+test('both PDF buttons download directly, and a failed export can be retried', async () => {
+  const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+  render(<ReviewPage room={room} mocks={{ items: [mockItem('lagkapten')], pins: [] }} onBack={vi.fn()} />)
+  const buttons = screen.getAllByRole('button', { name: 'Export PDF' })
+  expect(buttons).toHaveLength(2)
+  vi.mocked(createReviewPdf).mockRejectedValueOnce(new Error('failed'))
+  fireEvent.click(buttons[1])
+  await screen.findByRole('alert')
+  expect(savePdf).not.toHaveBeenCalled()
+  fireEvent.click(buttons[1])
+  await waitFor(() => expect(savePdf).toHaveBeenCalledOnce())
+  fireEvent.click(buttons[0])
+  await waitFor(() => expect(savePdf).toHaveBeenCalledTimes(2))
+  expect(print).not.toHaveBeenCalled()
 })
 
 test('draft access never bypasses a supplied failed verification', async () => {
@@ -160,6 +184,21 @@ test('draft access never bypasses a supplied failed verification', async () => {
   await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('did not pass'))
   expect(screen.queryByRole('table')).not.toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Export PDF' })).toBeDisabled()
+})
+
+test('changing the selection during PDF generation prevents saving the old snapshot', async () => {
+  let release = () => {}
+  vi.mocked(createReviewPdf).mockImplementationOnce(() => new Promise(resolve => {
+    release = () => resolve({ save: savePdf } as unknown as Awaited<ReturnType<typeof createReviewPdf>>)
+  }))
+  const props = { room, onBack: vi.fn(), mocks: { items: [mockItem('lagkapten')], pins: [] } }
+  const { rerender } = render(<ReviewPage {...props} />)
+  fireEvent.click(screen.getAllByRole('button', { name: 'Export PDF' })[0])
+  await waitFor(() => expect(createReviewPdf).toHaveBeenCalledOnce())
+  rerender(<ReviewPage {...props} mocks={{ items: [], pins: [] }} />)
+  await act(async () => { release() })
+  expect(savePdf).not.toHaveBeenCalled()
+  expect(screen.getByRole('alert')).toHaveTextContent('could not be downloaded')
 })
 
 test('unknown mock prices stay unknown and owned furniture stays out of shopping totals', () => {

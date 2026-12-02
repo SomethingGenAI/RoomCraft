@@ -260,3 +260,19 @@ is editable in Review, retained across steps and cleared on room reset/replaceme
 budget prop is ready for the Ideas integration. Amounts may exceed the budget; show the
 excess and percentage without clipping the amount. Real verified plans retain their own
 budget and totals. No persistent saving, personal-data storage or purchases are added.
+### Review download and controls follow-up (2026-12-03, Dennis request)
+
+Replace browser printing with direct, local PDF generation using lazy-loaded jsPDF and
+jsPDF-AutoTable. This concrete download requirement warrants the two dependencies; no
+server, remote conversion or persistent storage is added. Reuse shared Review data/copy
+and the 2D canvas. Three reference products and totals fit on one A4 page; longer lists
+paginate with repeated headers rather than dropping products. Disable both export
+controls while generating and reject a download if its inputs change during generation.
+
+Integrate the lower PDF action into the shopping-list footer beside the totals, with the
+existing warm palette and a document icon. Keep the top PDF action, only the shared Back
+button, and the existing Plan icons in 2D/3D/Photos order. Rename Retailer to Seller.
+Remove Before you order and its preview warning, the new-pieces-to-buy caption and the
+inline budget editor. Budget is plain text from the budget prop or verified Plan; this
+stack still defaults to EUR 450 until Ideas supplies its budget. Real Plan freshness and
+verification checks remain unchanged; mock estimates remain review-only.
