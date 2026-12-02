@@ -1,7 +1,8 @@
 import { intersects, ownedRects, type RoomDraft } from '../plan/model/room'
 import { roomIssue } from '../plan/model/validation'
 
-export type MockFurniture = { items: RoomDraft['owned_items']; pins: string[] }
+export type MockItem = RoomDraft['owned_items'][number] & { product_id?: string; finish?: string }
+export type MockFurniture = { items: MockItem[]; pins: string[] }
 export const isMockFurniture = (id: string) => id.startsWith('mock_')
 
 /** Additional draft rules for mock additions; this is not solver verification. */

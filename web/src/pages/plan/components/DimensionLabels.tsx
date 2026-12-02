@@ -12,7 +12,7 @@ type Props = { room: RoomDraft; selected?: string; layout: ReturnType<typeof flo
 export function DimensionLabels({ room, selected, layout, onSave, furnitureOnly = false }: Props) {
   const [editing, setEditing] = useState('')
   const [width, depth] = roomSize(room)
-  const targets = dimensionTargets(room, selected, layout).filter(target => !furnitureOnly || !target.id.startsWith('wall-'))
+  const targets = dimensionTargets(room, selected, layout)
   const selection = roomElementList(room).find(item => item.id === selected)
   const details = selection ? pieceDetails(room, selection) : null
 
@@ -37,6 +37,7 @@ export function DimensionLabels({ room, selected, layout, onSave, furnitureOnly 
     const piece = !target.id.startsWith('wall-')
     const second = piece && selection?.kind !== 'door' ? details?.depth : undefined
     const style = { left: target.x, top: target.y, transform: `translate(-50%,-50%)${target.vertical && editing !== target.id ? ' rotate(-90deg)' : ''}` }
+    if (furnitureOnly) return <span key={target.id} className="dimension-label" style={style}>{target.text}</span>
     return editing === target.id ? <form key={target.id} className="dimension-editor" style={style}
       onChange={event => save(event.currentTarget, target.id)}
       onSubmit={event => { event.preventDefault(); setEditing('') }}
