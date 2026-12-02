@@ -65,6 +65,13 @@ totals and session readback passed. This is software integration evidence, not p
 
 ## Handoff
 
+“Find similar for less” ranks within the same category, then compares the complete delivered
+basket before spending a placement attempt. More-expensive or unquotable replacements do
+not consume the product limit; one shared time and solver-candidate budget still bounds
+the search. An isolated failed candidate leaves earlier independently verified options
+available with a limited result. Trusted-input mismatches, incomplete checking and geometry
+disagreement block the result. Accepting an option still requires current-state verification.
+
 | Owner | Next work |
 | --- | --- |
 | A with agents | Maintain and review sources, refresh observations, extend catalogue/geometry with meaningful boundary tests, and consume portable vectors. Keep unsupported facts excluded. |
