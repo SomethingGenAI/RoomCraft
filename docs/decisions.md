@@ -22,9 +22,12 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 Awaiting review; move to Accepted when approved.
 
+- Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
+
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
+- 2 December, Luis review #16 / Nam implementation: expose proven selection/fixed-placement conflicts through `SolveResult.conflicts` and recovery feedback. Numeric facts remain in code; unresolved searches and arbitrary rejected candidates cannot establish a measured global cause. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review of this extension is pending.
 
 ## Settle with implementation
 
@@ -55,7 +58,7 @@ reserved zones remain clear. These are frontend draft rules awaiting backend rec
 | When / owners | Open choice |
 | --- | --- |
 | First running flow — architects | Package/test/deployment tools; reproducible DB migrations/seed and isolated test data. An API importing a solver package is a candidate; no separate solver service is required. |
-| Catalogue/verification — A+B | Clearance assumptions, freshness/availability, delivery aggregation, embedding invalidation, geometry tolerances and failure statuses. Timeout must remain distinct from infeasibility. |
+| Catalogue/verification — A+B | Review the provisional beta rules in Proposed above; decide production freshness, destination-stock coverage and delivery aggregation. Existing code enforces explicit snapshots and assumed/sourced clearances; this does not imply A+B approval or measured usability. |
 | LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers are not approved replacements. |
 | Persistence/UAT — B and report owners | Consent/deletion lifecycle and participant-data handling; confirm UAT owner and official dates. |
 | Solver outcome — A, before the orchestrator | ROO-16 review item 5: how "no layout found" is represented. Today only `UNPLACED_ITEM` can express it. Proposal: `solver_status: solved \| infeasible \| timeout` next to the verification, and a structured hint for the agent on `infeasible` (e.g. the area/budget pre-check, or items that fail when solved one at a time). |
@@ -326,3 +329,25 @@ The editor imports the official generated schema from main unchanged. Its unveri
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### Retailer access review (2 December 2026)
+
+An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
+[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
+[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
+[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
+groups do not disallow the simple product URL paths used by the adapters, but disallow
+search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
+Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
+
+The inspected terms concern purchases/services and privacy; no observed grant establishes
+RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
+ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
+the team still needs to agree the permitted operating method under ROO-35/106. No retailer
+contact or rights approval occurred. Use existing evidence and permitted sources; do not
+extend automated acquisition or turn robots access into an approval claim.
+
+A saved successful 28 November HTTPS acquisition is linked from
+[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
+This is historical access evidence, distinct from live source freshness and human review.
+Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.

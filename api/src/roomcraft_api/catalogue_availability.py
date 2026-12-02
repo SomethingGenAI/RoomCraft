@@ -220,7 +220,7 @@ def main() -> int:
             observed_at=datetime.fromisoformat(args.observed_at),
             item_type=args.item_type,
         )
-        with args.output.open("x") as handle:
+        with args.output.open("x", encoding="utf-8", newline="\n") as handle:
             handle.write(result.model_dump_json(indent=2) + chr(10))
         print(json.dumps({"status": "needs_review", "product_id": result.id}))
         return 0
