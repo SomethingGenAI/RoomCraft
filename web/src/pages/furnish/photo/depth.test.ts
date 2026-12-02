@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createRoom } from '../../plan/model/sample'
 import { lookAt, pixelToPlane, rotationMatrix, toCamera } from './camera'
-import { fitDepth, photoDepth, photoInFront } from './depth'
+import type { Vec3 } from './camera'
+import { fitDepth, photoDepth, photoInFront, rayDirection as planRay, shellExit } from './depth'
 import type { DepthMap } from './depth'
 import { boxes, depthMask, hiddenAt, nearestHit, paintPhoto, SHADOW_GROW_CM } from './render'
 import { modelParts } from './models'
@@ -10,6 +11,7 @@ const W = 623, H = 830
 const room = createRoom(true)
 const camera = lookAt([150, 440, 150], [200, 60, 40], 340, W, H)
 const SCALE = 900, OFFSET = .4
+const SHELL: Vec3 = [386, 464, room.ceiling_height_cm], FLAT = [1, 1, 1, 1, 1, 1]
 
 /** A depth map that is exact on the floor (value = SCALE / depth + OFFSET) and noisy elsewhere. */
 function syntheticMap(near?: { i0: number; i1: number; j0: number; j1: number; depth: number }, width = 98, height = 130): DepthMap {
@@ -73,7 +75,7 @@ describe('hiding new furniture behind nearer things', () => {
 
   it('hides cells where the photo shows something nearer than the piece, and only those', () => {
     const map = syntheticMap({ i0: 0, i1: 97, j0: 0, j1: 129, depth: 60 })
-    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0 }
+    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0, shell: SHELL, surfaces: FLAT }
     const mask = depthMask(camera, m, parts, silhouette, { map, fit }, box)!
     expect(mask.hidden).toBeGreaterThan(20)
     expect(photoDepth(map, fit, 10, 10)).toBeCloseTo(60, 0)
@@ -81,7 +83,7 @@ describe('hiding new furniture behind nearer things', () => {
 
   it('hides exactly the depth cells that are in front, also where rows and columns differ in size', () => {
     // Depth cells are 623/98 px wide but 830/130 px tall here: mixing the two up shifts everything.
-    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0 }
+    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0, shell: SHELL, surfaces: FLAT }
     const full = depthMask(camera, m, parts, silhouette, { map: syntheticMap({ i0: 0, i1: 97, j0: 0, j1: 129, depth: 60 }), fit }, { ...box, id: 'mock_full' })!
     const rows = Array.from({ length: full.height }, (_, y) => full.j0 + y).filter((_, y) => full.alpha.slice(y * full.width, (y + 1) * full.width).some(Boolean))
     const band = [rows[Math.floor(rows.length / 3)], rows[Math.floor(rows.length / 3)] + 6]
@@ -101,7 +103,7 @@ describe('hiding new furniture behind nearer things', () => {
   })
 
   it('also hides the contact shadow where something stands in front of it', () => {
-    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0 }
+    const fit = { scale: SCALE, offset: OFFSET, samples: 1, spread: 0, shell: SHELL, surfaces: FLAT }
     // The model's real resolution: there the shadow ring is several cells wide.
     const map = syntheticMap({ i0: 0, i1: 293, j0: 0, j1: 391, depth: 60 }, 294, 392)
     const mask = depthMask(camera, m, parts, silhouette, { map, fit }, { ...box, id: 'mock_shadow' })!
@@ -119,6 +121,29 @@ describe('hiding new furniture behind nearer things', () => {
     }
     expect(shadowCells).toBeGreaterThan(30)
     expect(shadowHidden / shadowCells).toBeGreaterThan(.9)
+  })
+
+  it('keeps a piece at a wall visible although the model reads walls nearer than they are', () => {
+    // The empty-room test photos (2 Dec): floor-fitted depth put walls ~13 % too near, which erased
+    // a desk's front legs and its shadow. Here the floor is exact and every wall and the ceiling
+    // read 15 % too near; nothing real stands in the room.
+    const width = 98, height = 130, data = new Float32Array(width * height)
+    for (let j = 0; j < height; j++) {
+      for (let i = 0; i < width; i++) {
+        const exit = shellExit(camera.centre, planRay(camera, m, (i + .5) * W / width, (j + .5) * H / height), SHELL)
+        data[j * width + i] = SCALE / (exit.t * (exit.surface === 0 ? 1 : .85)) + OFFSET
+      }
+    }
+    const map = { width, height, data, ms: 0 }
+    const fit = fitDepth(map, camera, room)!
+    expect(fit.surfaces[0]).toBeCloseTo(1, 2)
+    expect(fit.surfaces[1]).toBeCloseTo(.85, 2) // the top wall the camera looks at
+    const atWall = { ...desk, id: 'mock_desk_wall', placement: { x_cm: 60, y_cm: 0, rotation: 0 as const } }
+    const wallBox = boxes({ ...room, owned_items: [...room.owned_items, atWall] }).find(b => b.id === 'mock_desk_wall')!
+    const wallParts = modelParts(wallBox.label, wallBox.x0, wallBox.y0, wallBox.w, wallBox.d, wallBox.h, wallBox.rotation)
+    expect(depthMask(camera, m, wallParts, silhouette, { map, fit }, wallBox)).toBeNull()
+    // Without the per-surface calibration, the same photo would hide part of the desk.
+    expect(depthMask(camera, m, wallParts, silhouette, { map, fit: { ...fit, surfaces: FLAT } }, { ...wallBox, id: 'mock_desk_wall_2' })).not.toBeNull()
   })
 
   it('keeps the piece visible when the photo behind it is just floor and walls', () => {

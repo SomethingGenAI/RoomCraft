@@ -105,6 +105,21 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
   plant, a person, a dresser), the photo's pixels are drawn over it. While a piece is dragged, its
   depth test runs at half resolution to stay smooth; on release it is redone in full. Isolated cells are ignored as noise. If depth fails or its fit
   does not hold, the view says so and only confirmed plan furniture hides new pieces.
+- **Where a camera can stand (2 Dec, empty-room test).** When every mark lies on the far wall,
+  marks cannot tell a wide lens close by from a narrow lens far away. The camera then drifted
+  81 cm into the hallway or behind the window wall while still rating "good", and pieces in the
+  near half of the room were drawn up to about 45 cm off. The solver now keeps the camera where a
+  photographer can have stood: inside the room, or up to 30 cm outside a door opening, between
+  20 cm and ceiling height (a soft penalty of 2 px per cm, so marks still decide wherever they can).
+  When the marked points lie at nearly one distance from the camera (depth spread under 0.3; the
+  sample photos spread 0.39–0.76), the photo says that positions near the photographer are
+  uncertain and asks for a nearer mark. The rating itself stays the mark error.
+- **Depth against the empty room (2 Dec).** The depth model, fitted on the floor, reads walls and
+  the ceiling about 13 % nearer than they are, which erased the legs and shadow of a desk standing
+  at a wall in an empty room. The fit now also records, per room surface (floor, four walls,
+  ceiling), how the photo's depth compares with the empty room box on rays that meet no planned
+  furniture. A new piece is hidden only where the photo is nearer than the piece and more than 12 %
+  nearer than that calibrated room surface, so "only wall here" no longer counts as an object.
 - **Privacy.** Photos, marks, depth and cameras stay in the browser tab's memory; nothing is uploaded
   or stored. The model and runtime are served by the app itself.
 - **Sample plan.** The sketched 17 m² example did not match its photos (one camera would have stood

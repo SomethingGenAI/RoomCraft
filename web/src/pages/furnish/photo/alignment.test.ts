@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { createRoom } from '../../plan/model/sample'
 import { moveItem } from '../../plan/model/room'
-import { confirmedElements, solveAlignment } from './alignment'
+import type { RoomDraft } from '../../plan/model/room'
+import { standGap } from './camera'
+import { confirmedElements, DOORWAY_CM, solveAlignment, standArea } from './alignment'
 import { references } from './references'
 import { sampleAlignment, SAMPLE_IMAGE } from './sampleAlignment'
 
@@ -58,5 +60,58 @@ describe('sample photo alignment', () => {
     const confirmed = confirmedElements(solveAlignment(moved, sample('entry')))
     expect(confirmed).not.toContain('sample_dresser')
     expect(confirmed).toContain('sample_wardrobe')
+  })
+})
+
+/**
+ * An empty 4.27 x 3.43 m room photographed from the door and from the window (user test, 2 Dec).
+ * Only far-wall points can be marked: the photos cannot tell a wide lens close by from a narrow
+ * one far away, and the camera used to end up 81 cm into the hallway and behind the window wall.
+ * Plan entered from the user's measurements; window, door, pillar, radiator and the 258 cm
+ * ceiling estimated from the photos. Marks read from 5x crops of the photos (1024 x 1365 px).
+ */
+const emptyRoom: RoomDraft = {
+  schema_version: '1.0', id: 'my_room', revision: 1, name: 'My room', ceiling_height_cm: 258,
+  outline: [{ x_cm: 0, y_cm: 0 }, { x_cm: 343, y_cm: 0 }, { x_cm: 343, y_cm: 427 }, { x_cm: 0, y_cm: 427 }],
+  openings: [
+    { id: 'door', kind: 'door', wall: 2, offset_cm: 127, width_cm: 80, hinge: 'start', swing: 'inward' },
+    { id: 'window', kind: 'window', wall: 0, offset_cm: 11, width_cm: 130, sill_height_cm: 90 },
+  ],
+  obstacles: [
+    { id: 'radiator', kind: 'radiator', label: 'Radiator', x_cm: 21, y_cm: 0, w_cm: 121, d_cm: 10, height_cm: 69 },
+    { id: 'pillar', kind: 'radiator', label: 'Pillar', x_cm: 0, y_cm: 406, w_cm: 66, d_cm: 21, height_cm: 258 },
+  ],
+  keep_free_zones: [], sloped_zones: [], owned_items: [],
+}
+const emptyMarks: Record<string, Record<string, [number, number]>> = {
+  window: { 'room:floor:0': [370, 710], 'room:floor:1': [766, 707], 'room:ceiling:0': [325, 393], 'room:ceiling:1': [787, 358], 'obstacle:radiator:top:3': [377, 636], 'obstacle:radiator:top:2': [519, 634] },
+  door: { 'room:floor:2': [262, 897], 'room:ceiling:2': [252, 502], 'opening:door:start': [455, 897], 'opening:door:end': [576, 894], 'obstacle:pillar:top:1': [693, 492], 'obstacle:pillar:top:0': [798, 492] },
+}
+const empty = (photo: string) => ({
+  marks: Object.fromEntries(Object.entries(emptyMarks[photo]).map(([id, [u, v]]) => [id, { u, v }])), source: 'user' as const, width: 1024, height: 1365,
+})
+
+describe('photos whose marks are all far away', () => {
+  it('lets the camera stand in the room or just outside a door, nowhere else', () => {
+    const stand = standArea(emptyRoom)
+    expect(standGap(stand, 170, 200)).toEqual([0, 0])
+    expect(standGap(stand, 170, 427 + DOORWAY_CM)).toEqual([0, 0]) // in the doorway
+    expect(standGap(stand, 170, 427 + DOORWAY_CM + 20)).toEqual([0, 20]) // in the hallway
+    expect(standGap(stand, 300, 450)).toEqual([0, 23]) // behind the wall beside the door
+    expect(standGap(stand, 170, -15)).toEqual([0, 15]) // behind the window wall
+  })
+
+  it.each(['window', 'door'])('keeps the %s-view camera where the photographer can have stood', photo => {
+    const result = solveAlignment(emptyRoom, empty(photo))!
+    expect(result.quality).toBe('good')
+    const [x, y, z] = result.camera.centre, [gx, gy] = standGap(standArea(emptyRoom), x, y)
+    expect(Math.hypot(gx, gy)).toBeLessThan(2)
+    expect(z).toBeGreaterThan(100)
+    expect(z).toBeLessThan(200)
+  })
+
+  it('says when the marks cannot pin down the lens, and not for the sample photos', () => {
+    for (const photo of ['window', 'door']) expect(solveAlignment(emptyRoom, empty(photo))!.farOnly).toBe(true)
+    for (const photo of ['window', 'entry', 'bed', 'desk']) expect(solveAlignment(createRoom(true), sample(photo))!.farOnly).toBe(false)
   })
 })

@@ -1,7 +1,7 @@
-import { roomSize } from '../../plan/model/room'
+import { roomSize, wallRect } from '../../plan/model/room'
 import type { RoomDraft } from '../../plan/model/room'
-import { MIN_POINTS, pixelToPlane, project, solveCamera } from './camera'
-import type { Camera, Solution } from './camera'
+import { MIN_POINTS, pixelToPlane, project, rotationMatrix, solveCamera, toCamera } from './camera'
+import type { Camera, Solution, Stand, Vec3 } from './camera'
 import { references } from './references'
 import type { Reference } from './references'
 
@@ -21,6 +21,12 @@ export type AlignmentResult = {
   used: Array<{ reference: Reference; mark: Mark; error: number }>
   quality: Quality
   hints: Hint[]
+  /**
+   * The marks lie at nearly one distance from the camera (all on a far wall, say). They fix the
+   * camera's view of that distance but hardly its lens and position, so positions near the
+   * photographer are uncertain however small the mark error is.
+   */
+  farOnly: boolean
 }
 
 /** Fewer marks than this solve, but a typo in one of them is hard to detect. */
@@ -28,6 +34,26 @@ export const RECOMMENDED_POINTS = 6
 /** Good alignment: median mark error within 1 % of the image diagonal (goal G3). */
 export const GOOD_FRACTION = .01
 const FAIR_FRACTION = .02
+
+/** A doorway shot can be taken from just outside the room; no photo is taken from behind a wall. */
+export const DOORWAY_CM = 30
+
+/** Where a photo of this room can have been taken from: inside it, or just outside a door. */
+export function standArea(room: RoomDraft): Stand {
+  const [w, d] = roomSize(room)
+  const doors = room.openings.filter(opening => opening.kind === 'door').map(opening => {
+    const r = wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, -DOORWAY_CM)
+    return [Math.min(r.x_cm, r.x_cm + r.w_cm), Math.min(r.y_cm, r.y_cm + r.d_cm), Math.max(r.x_cm, r.x_cm + r.w_cm), Math.max(r.y_cm, r.y_cm + r.d_cm)] as [number, number, number, number]
+  })
+  return { areas: [[0, 0, w, d], ...doors], z: [20, room.ceiling_height_cm] }
+}
+
+/** How far apart the marked points are in distance from the camera: 1 - nearest / farthest. */
+export function depthSpread(camera: Camera, worlds: Vec3[]): number {
+  const m = rotationMatrix(camera.rotation)
+  const depths = worlds.map(world => toCamera(camera, world, m)[2])
+  return 1 - Math.min(...depths) / Math.max(...depths)
+}
 
 export function quality(medianPx: number, width: number, height: number): Quality {
   const fraction = medianPx / Math.hypot(width, height)
@@ -47,9 +73,10 @@ export function solveAlignment(room: RoomDraft, alignment: Alignment, previous?:
   if (used.length < MIN_POINTS) return null
   const [w, d] = roomSize(room)
   const bounds: [number, number, number] = [w, d, room.ceiling_height_cm]
+  const stand = standArea(room)
   const solve = (entries: typeof used, seed?: Camera, starts?: number) =>
     solveCamera(entries.map(({ reference, mark }) => ({ world: reference.world, ...mark })), alignment.width, alignment.height,
-      { room: bounds, previous: seed, starts })
+      { room: bounds, previous: seed, starts, stand })
   let solution = solve(used, previous)
   if (!solution) return null
   const limit = (s: Solution) => Math.max(GOOD_FRACTION * Math.hypot(alignment.width, alignment.height), 3 * s.median)
@@ -81,8 +108,18 @@ export function solveAlignment(room: RoomDraft, alignment: Alignment, previous?:
     camera, solution, used: withErrors,
     quality: quality(solution.median, alignment.width, alignment.height),
     hints: disagreementHints(camera, withErrors, solution.median),
+    farOnly: depthSpread(camera, used.map(entry => entry.reference.world)) < FAR_ONLY_SPREAD,
   }
 }
+
+/**
+ * Below this depth spread the marks cannot fix the lens; see AlignmentResult.farOnly. Chosen from
+ * the dev data: the four sample photos with their sample marks spread 0.39-0.76; the empty-room
+ * test photos (all marks on the far wall) spread 0.07 and 0.21.
+ */
+export const FAR_ONLY_SPREAD = .3
+/** Shown when AlignmentResult.farOnly is set. */
+export const FAR_ONLY_NOTE = 'All your marks are about equally far away, so this photo cannot pin down the lens: pieces near where you stood may look shifted. Add a mark closer to you if the photo shows one.'
 
 /** Floor offsets below this are within marking accuracy and produce no hint. */
 export const MIN_HINT_CM = 10

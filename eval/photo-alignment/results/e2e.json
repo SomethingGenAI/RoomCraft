@@ -8,10 +8,10 @@
   "G7 depth ready in the background (< 10 s, no main-thread task > 50 ms while it runs)": {
    "ok": true,
    "detail": {
-    "readyAfterMs": 3685,
+    "readyAfterMs": 4399,
     "longTasksWhileDepthRuns": [],
     "longTasksOpeningTheView": [
-     114
+     128
     ],
     "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
    }
@@ -55,7 +55,7 @@
   "G8 with depth, no plan box covers new furniture (not the unmarked chair, not the tall bed box)": {
    "ok": true,
    "detail": [
-    "mock_desk_de23e8ae8053466fba0f6f24b7b8c74c"
+    "mock_desk_e35f64d17e5d4f7f985dad341403ed7a"
    ]
   },
   "G6 photo keeps its size and position while the warning comes and goes": {
@@ -93,15 +93,15 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 718
+    "ms": 859
    }
   },
   "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)": {
-   "ok": true,
+   "ok": false,
    "detail": {
-    "frames": 151,
+    "frames": 200,
     "p50": 16.7,
-    "p95": 16.8,
+    "p95": 33.3,
     "max": 33.4,
     "longTasks": []
    }
@@ -118,7 +118,7 @@
   "G8 real chair (not confirmed by the plan) hides the dropped desk behind it": {
    "ok": true,
    "detail": {
-    "depthHiddenCells": 4288
+    "depthHiddenCells": 4280
    }
   },
   "G8 the bed in the photo covers a shelf standing behind it (photo pixels shown, within 20 levels)": {
@@ -152,7 +152,7 @@
      1,
      1,
      1,
-     2,
+     5,
      1
     ]
    }
@@ -172,17 +172,17 @@
  },
  "measurements": {
   "depth": {
-   "readyAfterMs": 3685,
+   "readyAfterMs": 4399,
    "longTasksWhileDepthRuns": [],
    "longTasksOpeningTheView": [
-    114
+    128
    ],
    "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
   },
   "dragFrames4x": {
-   "frames": 151,
+   "frames": 200,
    "p50": 16.7,
-   "p95": 16.8,
+   "p95": 33.3,
    "max": 33.4,
    "longTasks": []
   },

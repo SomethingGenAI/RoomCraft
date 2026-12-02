@@ -24,6 +24,7 @@
 .photo-overlay-message.is-warning { border: 1px solid #e3b7a8; background: #fff3effa; color: #934a35; }
 .photo-footer > p { font-size: 12px; color: var(--muted); margin: 0; }
 .photo-hints { flex-basis: 100%; margin: 0; padding: 8px 10px 8px 26px; border: 1px solid #ecd9b8; border-radius: 8px; background: #fff8eb; font-size: 12px; line-height: 1.5; color: #6b4b1f; }
+.photo-far-only { padding-left: 10px; }
 @media (max-width: 900px) {
   .photo-layout { flex-direction: column; }
   .photo-marks { width: auto; max-height: 45vh; border-left: 0; border-top: 1px solid var(--line); }

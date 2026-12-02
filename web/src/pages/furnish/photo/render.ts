@@ -6,7 +6,7 @@ import { imageOf, NEAR_CM, rotationMatrix, toCamera } from './camera'
 import type { Camera, Vec3 } from './camera'
 import { modelParts, occluderParts } from './models'
 import type { Part } from './models'
-import { photoDepth, photoInFront } from './depth'
+import { photoAboveShell, photoDepth, photoInFront, rayDirection, shellExit } from './depth'
 import type { DepthFit, DepthMap } from './depth'
 
 /** One piece of furniture as an axis-aligned box in plan cm. */
@@ -320,9 +320,7 @@ export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, 
     for (let j = j0; j <= j1; j += step) {
       for (let i = i0; i <= i1; i += step) {
         const u = (i + step / 2) * cellU, v = (j + step / 2) * cellV
-        const lx = (u - camera.width / 2) / camera.f, ly = (v - camera.height / 2) / camera.f
-        // World direction Rᵀ·local in the right-handed frame, then y flipped back to plan axes.
-        const dir: Vec3 = [m[0] * lx + m[3] * ly + m[6], -(m[1] * lx + m[4] * ly + m[7]), m[2] * lx + m[5] * ly + m[8]]
+        const dir = rayDirection(camera, m, u, v)
         let item = nearestHit(origin, dir, parts)
         // Not on the piece: maybe on its contact shadow, which lies on the floor around it.
         if (item === Infinity && dir[2] < 0) {
@@ -330,7 +328,10 @@ export function depthMask(camera: Camera, m: ReturnType<typeof rotationMatrix>, 
           if (x >= box.x0 - SHADOW_GROW_CM && x <= box.x1 + SHADOW_GROW_CM && y >= box.y0 - SHADOW_GROW_CM && y <= box.y1 + SHADOW_GROW_CM) item = t
         }
         if (item === Infinity) continue
-        const isFront = photoInFront(photoDepth(map, fit, i, j), item) ? 1 : 0
+        // Hidden only where the photo is nearer than the piece AND shows more than the empty room:
+        // the model reads walls nearer than they are, which once erased pieces standing at a wall.
+        const photo = photoDepth(map, fit, i, j)
+        const isFront = photoInFront(photo, item) && photoAboveShell(photo, shellExit(origin, dir, fit.shell), fit) ? 1 : 0
         for (let y = j; y < Math.min(j + step, j1 + 1); y++) {
           for (let x = i; x < Math.min(i + step, i1 + 1); x++) {
             onPiece[(y - j0) * width + (x - i0)] = 1

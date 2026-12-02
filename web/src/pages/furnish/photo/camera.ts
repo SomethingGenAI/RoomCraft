@@ -117,8 +117,28 @@ const pack = (c: Camera) => [c.f, ...c.rotation, ...c.centre]
 const unpack = (p: number[], width: number, height: number): Camera =>
   ({ f: p[0], rotation: [p[1], p[2], p[3]], centre: [p[4], p[5], p[6]], width, height })
 
+/**
+ * Where the photographer can have stood: plan rectangles [x0, y0, x1, y1] in cm (the room, and a
+ * strip outside each door) and a camera height range. Marks that all lie on far walls cannot tell
+ * a wide lens close by from a narrow lens far away; without this, such a camera drifts behind a
+ * wall and pieces near the photographer are drawn tens of cm off (empty-room test, 2 Dec).
+ */
+export type Stand = { areas: Array<[number, number, number, number]>; z: [number, number] }
+/** Pixels of residual per cm the camera stands outside its `Stand`: firm, but only where marks cannot decide. */
+const STAND_PX_PER_CM = 2
+
+/** Cm from (x, y) to the nearest stand area, as an [x, y] gap (0 inside). */
+export function standGap(stand: Stand, x: number, y: number): [number, number] {
+  let best: [number, number] = [Infinity, Infinity]
+  for (const [x0, y0, x1, y1] of stand.areas) {
+    const gap: [number, number] = [Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1)]
+    if (Math.hypot(...gap) < Math.hypot(...best)) best = gap
+  }
+  return best
+}
+
 /** Pixel errors, made robust: beyond `huber` px an error counts linearly, not squared. */
-function residuals(p: number[], points: Correspondence[], width: number, height: number, huber: number, out: Float64Array) {
+function residuals(p: number[], points: Correspondence[], width: number, height: number, huber: number, out: Float64Array, stand?: Stand) {
   const camera = unpack(p, width, height), m = rotationMatrix(camera.rotation)
   for (let i = 0; i < points.length; i++) {
     const local = toCamera(camera, points[i].world, m)
@@ -126,6 +146,12 @@ function residuals(p: number[], points: Correspondence[], width: number, height:
     const { u, v } = imageOf(camera, local)
     out[2 * i] = robust(u - points[i].u, huber)
     out[2 * i + 1] = robust(v - points[i].v, huber)
+  }
+  if (stand) {
+    const [x, y, z] = camera.centre, [gx, gy] = standGap(stand, x, y), n = 2 * points.length
+    out[n] = STAND_PX_PER_CM * gx
+    out[n + 1] = STAND_PX_PER_CM * gy
+    out[n + 2] = STAND_PX_PER_CM * Math.max(stand.z[0] - z, 0, z - stand.z[1])
   }
   if (p[0] <= 0) out.fill(1e3) // keep the focal length positive
 }
@@ -136,18 +162,18 @@ function robust(r: number, delta: number): number {
 const sumSquares = (r: Float64Array) => { let s = 0; for (const v of r) s += v * v; return s }
 
 /** Damped Gauss–Newton (Levenberg–Marquardt) with a forward-difference Jacobian. */
-function refine(start: number[], points: Correspondence[], width: number, height: number, huber: number, iterations: number): { p: number[]; cost: number } {
-  const n = points.length * 2
+function refine(start: number[], points: Correspondence[], width: number, height: number, huber: number, iterations: number, stand?: Stand): { p: number[]; cost: number } {
+  const n = points.length * 2 + (stand ? 3 : 0)
   let p = start.slice(), lambda = 1e-3
   const r = new Float64Array(n), trial = new Float64Array(n), shifted = new Float64Array(n)
   const jac = new Float64Array(n * PARAMS)
-  residuals(p, points, width, height, huber, r)
+  residuals(p, points, width, height, huber, r, stand)
   let cost = sumSquares(r)
   for (let iteration = 0; iteration < iterations; iteration++) {
     for (let j = 0; j < PARAMS; j++) {
       const step = 1e-6 * Math.max(1, Math.abs(p[j]))
       const q = p.slice(); q[j] += step
-      residuals(q, points, width, height, huber, shifted)
+      residuals(q, points, width, height, huber, shifted, stand)
       for (let i = 0; i < n; i++) jac[i * PARAMS + j] = (shifted[i] - r[i]) / step
     }
     const a = new Float64Array(PARAMS * PARAMS), g = new Float64Array(PARAMS)
@@ -166,7 +192,7 @@ function refine(start: number[], points: Correspondence[], width: number, height
       const delta = solveLinear(damped, Array.from(g, v => -v))
       if (!delta) { lambda *= 4; continue }
       const q = p.map((v, j) => v + delta[j])
-      residuals(q, points, width, height, huber, trial)
+      residuals(q, points, width, height, huber, trial, stand)
       const next = sumSquares(trial)
       if (next < cost) {
         const change = Math.max(...delta.map(Math.abs))
@@ -224,6 +250,8 @@ export type SolveOptions = {
   starts?: number
   /** A previous camera for the same photo, tried first. */
   previous?: Camera
+  /** Where the photographer can have stood; keeps an undecided camera out of the walls. */
+  stand?: Stand
 }
 
 /** Minimum marked points for a camera: 7 unknowns need at least 4 points (8 equations). */
@@ -252,10 +280,10 @@ export function solveCamera(points: Correspondence[], width: number, height: num
   }
   let best: { p: number[]; cost: number } | null = null
   for (const seed of seeds) {
-    const trial = refine(pack(seed), points, width, height, huber, 25)
+    const trial = refine(pack(seed), points, width, height, huber, 25, options.stand)
     if (!best || trial.cost < best.cost) best = trial
   }
-  const final = refine(best!.p, points, width, height, huber, 200)
+  const final = refine(best!.p, points, width, height, huber, 200, options.stand)
   const camera = unpack(final.p, width, height)
   const errors = points.map(point => {
     const q = project(camera, point.world)

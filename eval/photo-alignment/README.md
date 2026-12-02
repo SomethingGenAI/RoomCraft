@@ -131,6 +131,34 @@ on at 4× CPU slowdown: p95 16.8 ms, no long tasks.
 How well depth separates objects was judged on these screenshots only; there is no pixel-level
 ground truth for occlusion.
 
+## Empty room photographed from the door and the window (2 Dec, measured)
+
+Luis supplied two listing photos of an empty room (4.27 × 3.43 m, about 14 m², window about
+1.30 m wide). The test went through the real app with Playwright: the room was entered in Plan
+(343 × 427 cm, window and radiator on the top wall, door on the bottom wall, and a 66 × 21 cm wall
+pillar entered as an obstacle reaching the ceiling), the photos were uploaded and each was aligned
+with six marks read from 5× crops. Plan positions and the 258 cm ceiling are estimates from a joint
+fit of both photos, not tape measurements. The photos are not in the repository. The marks and plan
+are in `alignment.test.ts` as a regression case.
+
+| | before | after |
+|---|---|---|
+| Window view camera (photographer in the doorway, both jambs visible) | 81 cm behind the door wall, 182 cm high, "good" (2.6 px) | in the doorway (30 cm out), 151 cm high, "good" (3.1 px) + far-marks note |
+| Door view camera (photographer at the window) | 18 cm behind the window wall, "good" (1.0 px) | at the window wall, "good" (0.9 px) + far-marks note |
+| Floor points vs a fit that also matches the side-wall floor lines, window view | up to 43 cm apart | up to 26 cm apart |
+| Same, door view | up to 21 cm | up to 12 cm |
+| Desk at the window wall with depth on | front legs and contact shadow erased (307 px differ from the no-depth render) | drawn as without depth (1 px differs) |
+
+The comparison fit is not ground truth either: in a view straight down a box-shaped room, the lens
+and the camera distance are poorly determined by any of the visible points and lines, which is why
+the photo now says so. Supporting marks along wall–floor edges, or a focal-length hint, would be the
+next step. Moving the KALLAX shelf in the window view moved it to the same plan position in the door
+view and in 2D; no page errors.
+
+The G6 drag check (p95 ≤ 16.7 ms at 4× CPU slowdown) passed in 1 of 3 runs both on the previous
+commit and with these changes (p95 16.8–50 ms) on the same container, so it is load-sensitive there;
+`results/e2e.json` keeps the latest run as it came out.
+
 ## Not covered
 
 - **G4 automatic calibration** (no marks at all) is not implemented. Photos are aligned with marks:
@@ -138,7 +166,8 @@ ground truth for occlusion.
 - **Without depth**, existing furniture hides new pieces only through simplified plan shapes (beds up
   to 50 cm, tables as top and legs), so a headboard does not hide what stands behind it.
 - **Occlusion accuracy.** Depth edges follow the model at 294 × 392 cells, so thin parts (chair legs)
-  and objects within about 10 cm (or 8 %) of a new piece's depth do not hide it.
+  objects within about 10 cm (or 8 %) of a new piece's depth, and objects less than 12 % nearer than the
+  wall or floor right behind them, do not hide it.
 - **G3c real-world accuracy** needs a room measured with a tape and photographed by the team. It
   should become the held-out test set.
 - Real users have not tried alignment yet.

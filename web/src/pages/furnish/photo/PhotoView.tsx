@@ -5,7 +5,7 @@ import { furnishIssue, isMockFurniture } from '../mocks'
 import { roomIssues } from '../../plan/model/validation'
 import { pixelToPlane, project } from './camera'
 import type { Camera } from './camera'
-import { confirmedElements, RECOMMENDED_POINTS, solveAlignment } from './alignment'
+import { confirmedElements, FAR_ONLY_NOTE, RECOMMENDED_POINTS, solveAlignment } from './alignment'
 import type { Alignment } from './alignment'
 import { setAlignment, useAlignment } from './alignmentStore'
 import { estimateDepth, fitDepth } from './depth'
@@ -348,7 +348,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   const marked = Object.keys(marks).length
   const added = boxes(room).filter(box => box.added).length
   const status = current?.failed ? '' : !current?.loaded ? 'Loading photo…'
-    : aligning ? `${marked} of at least ${RECOMMENDED_POINTS} points marked.${result ? ` Typical mark error ${result.solution.median.toFixed(1)} px (${result.quality}).` : ''}`
+    : aligning ? `${marked} of at least ${RECOMMENDED_POINTS} points marked.${result ? ` Typical mark error ${result.solution.median.toFixed(1)} px (${result.quality}).${result.farOnly ? ' All marks are far away: add one closer to you if you can.' : ''}` : ''}`
       : !result ? 'This photo is not aligned with your plan yet. Align it to see new furniture here.'
         : `${alignment?.source === 'sample' ? 'Aligned with sample marks' : 'Aligned with your marks'} · fit ${result.quality} (${result.solution.median.toFixed(1)} px). ${depthStatus}${added ? ' Drag a new piece to move it; the 2D plan follows.' : ' Add furniture to see it here.'}`
   const groups = useMemo(() => {
@@ -421,6 +421,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
       {!aligning && result?.hints.length ? <ul className="photo-hints" aria-label="Plan and photo disagree">
         {result.hints.slice(0, 3).map(hint => <li key={hint.element}>{hint.text}</li>)}
       </ul> : null}
+      {!aligning && result?.farOnly ? <p className="photo-hints photo-far-only" role="note">{FAR_ONLY_NOTE}</p> : null}
       {current?.loaded && <button type="button" className="secondary" onClick={() => { setAligning(!aligning); setActiveMark(null); setNotice('') }}>
         {aligning ? 'Close alignment' : result ? 'Adjust alignment' : 'Align photo'}
       </button>}
