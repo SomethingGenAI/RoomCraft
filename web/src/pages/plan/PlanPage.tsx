@@ -29,6 +29,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   const [rejection, setRejection] = useState({ message: '', version: 0 })
   const [discuss, setDiscuss] = useState<ChatAttachment | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
+  const [furnitureTab, setFurnitureTab] = useState<'suggestions' | 'plan'>('suggestions')
   const [preview, setPreview] = useState<RoomDraft | null>(null)
   const [measurements, setMeasurements] = useState(false)
   const history = useRoomHistory(room, onChange, () => select(null))
@@ -40,7 +41,10 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
 
   function selectElement(id: string) {
     const element = elements.find(item => item.id === id || `${item.id}_clearance` === id)
-    if (element && element.id !== selection?.id) select(element)
+    if (element) {
+      if (furnishing && isMockFurniture(element.id)) setFurnitureTab('plan')
+      if (element.id !== selection?.id) select(element)
+    }
   }
 
   function select(next: Selection | null) {
@@ -153,7 +157,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
           {furnishing ? <div className="studio-center">{floor}
             {(rejection.message || error) && <p role="alert" className="furnish-error">{rejection.message ? `${rejection.message} Your last edit was not applied.` : error}</p>}
           </div> : floor}
-          {furnishing ? <FurnishPanels items={room.owned_items} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={setDiscuss}
+          {furnishing ? <FurnishPanels selected={selection?.id} onSelect={selectElement} tab={furnitureTab} onTab={setFurnitureTab} items={room.owned_items} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={setDiscuss}
             onFinish={(id, finish) => save({ ...room, owned_items: room.owned_items.map(item => item.id === id ? { ...item, finish } : item) })}
             onRemove={id => { const element = elements.find(item => item.id === id); if (element && isMockFurniture(id)) setConfirmation(element) }} /> : <section className="plan-inspector" aria-label="Properties">
             <div className="panel-head"><h2>{furnishing ? 'Furniture in your room' : 'Properties'}</h2></div>

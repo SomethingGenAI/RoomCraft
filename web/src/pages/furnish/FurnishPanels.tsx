@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { PlanIcon } from '../plan/components/PlanIcon'
 import type { RoomDraft } from '../plan/model/room'
 import { isMockFurniture, type MockItem } from './mocks'
@@ -6,6 +6,8 @@ import { finishes, productDragType, studioProducts, type ProductChoice, type Stu
 import './furnish.css'
 
 type Props = {
+  selected?: string; onSelect: (id: string) => void
+  tab: 'suggestions' | 'plan'; onTab: (tab: 'suggestions' | 'plan') => void
   items: RoomDraft['owned_items']; onAdd: (choice: ProductChoice) => number
   onAsk: (choice: ProductChoice) => void
   pins: string[]; onPin?: (id: string) => void; onRotate: (id: string, direction: -1 | 1) => void
@@ -13,8 +15,16 @@ type Props = {
 }
 
 /** Product examples are deliberately separate from the production catalogue. */
-export function FurnishPanels({ items, onAdd, onAsk, pins, onPin, onRotate, onFinish, onRemove }: Props) {
-  const [tab, setTab] = useState('suggestions')
+export function FurnishPanels({ selected, onSelect, tab, onTab, items, onAdd, onAsk, pins, onPin, onRotate, onFinish, onRemove }: Props) {
+  const list = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const container = list.current
+    const active = container?.querySelector<HTMLElement>('[aria-current="true"]')
+    if (!container || !active) return
+    const bounds = container.getBoundingClientRect(), item = active.getBoundingClientRect()
+    if (item.top < bounds.top) container.scrollTop += item.top - bounds.top
+    else if (item.bottom > bounds.bottom) container.scrollTop += item.bottom - bounds.bottom
+  }, [selected, tab])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [store, setStore] = useState('All stores')
@@ -25,8 +35,8 @@ export function FurnishPanels({ items, onAdd, onAsk, pins, onPin, onRotate, onFi
   return <aside className="studio-products" aria-label="Furniture">
     <div className="panel-head"><h2>Furniture</h2></div>
     <div className="studio-tabs" role="group" aria-label="Furniture views">
-      <button type="button" aria-pressed={tab === 'suggestions'} onClick={() => setTab('suggestions')}>Add to plan</button>
-      <button type="button" aria-pressed={tab === 'plan'} onClick={() => setTab('plan')}>In plan <span>{added.length}</span></button>
+      <button type="button" aria-pressed={tab === 'suggestions'} onClick={() => onTab('suggestions')}>Add to plan</button>
+      <button type="button" aria-pressed={tab === 'plan'} onClick={() => onTab('plan')}>In plan <span>{added.length}</span></button>
     </div>
     {tab === 'suggestions' ? <>
       <div className="studio-filters">
@@ -39,14 +49,19 @@ export function FurnishPanels({ items, onAdd, onAsk, pins, onPin, onRotate, onFi
         <p>{products.length} ideas for your room</p>
       </div>
       <div className="studio-product-list" aria-label="Furniture suggestions">
-        {products.map(product => <ProductCard key={product.id} product={product} onAdd={choice => { const count = onAdd(choice); if (count) setTab('plan'); return count }} onAsk={onAsk} />)}
+        {products.map(product => <ProductCard key={product.id} product={product} onAdd={choice => { const count = onAdd(choice); if (count) onTab('plan'); return count }} onAsk={onAsk} />)}
         {!products.length && <p className="studio-empty">No matches. Try another store or category.</p>}
       </div>
-    </> : <section className="studio-product-list" aria-label="Furniture in plan">
+    </> : <section ref={list} className="studio-product-list" aria-label="Furniture in plan">
       {!added.length && <p className="studio-empty">Your new furniture will appear here. Find a piece in Add to plan.</p>}
       {added.map(item => {
         const product = studioProducts.find(product => product.id === item.product_id)
-        return <article className="studio-plan-item" key={item.id}>
+        return <article className="studio-plan-item" key={item.id} tabIndex={0} aria-label={item.label} aria-current={selected === item.id ? 'true' : undefined}
+          onClick={() => onSelect(item.id)} onKeyDown={event => {
+            if (event.target === event.currentTarget && ['Enter', ' '].includes(event.key)) {
+              event.preventDefault(); onSelect(item.id)
+            }
+          }}>
           {product && <img src={product.image} alt="" />}
           <div>{product ? <a href={product.url} target="_blank" rel="noreferrer">{item.label}<span aria-hidden="true"> ↗</span></a> : <strong>{item.label}</strong>}
             <p>{product?.store ?? 'Mock furniture'} · {item.w_cm} × {item.d_cm} cm</p>

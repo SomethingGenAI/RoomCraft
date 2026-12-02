@@ -2,6 +2,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import App from '../../App'
 import PlanPage from '../plan/PlanPage'
+import { floorLayout } from '../plan/drawing/floor'
+import type { MockItem } from './mocks'
 import { createRoom } from '../plan/model/sample'
 import { RoomPhotos } from './RoomPhotos'
 import { productDragType, readProductDrop } from './products'
@@ -226,4 +228,40 @@ test('a rejected addition keeps the product selection open', () => {
   expect(screen.getByRole('article', { name: 'LINNMON / ADILS' })).toBeVisible()
   expect(screen.getByRole('alert')).toHaveTextContent('Your last edit was not applied.')
   expect(onChange).not.toHaveBeenCalled()
+})
+
+test('In plan and canvas share one selection, including repeated canvas selection and keyboard rows', () => {
+  Object.defineProperty(document, 'elementsFromPoint', { configurable: true, value: () => [] })
+  const room = createRoom(false)
+  const items: MockItem[] = [
+    { id: 'mock_first', label: 'First desk', product_id: 'linnmon', w_cm: 100, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 20, y_cm: 20, rotation: 0 } },
+    { id: 'mock_second', label: 'Second desk', product_id: 'linnmon', w_cm: 100, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 200, y_cm: 20, rotation: 0 } },
+  ]
+  room.owned_items = items
+  render(<PlanPage room={room} onChange={vi.fn()} picks={[]} />)
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ }) as HTMLCanvasElement
+  vi.stubGlobal('PointerEvent', MouseEvent)
+  canvas.setPointerCapture = vi.fn()
+  canvas.releasePointerCapture = vi.fn()
+  Object.defineProperties(canvas, { clientWidth: { configurable: true, value: 500 }, clientHeight: { configurable: true, value: 500 } })
+  vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({ x: 0, y: 0, left: 0, top: 0, width: 500, height: 500, right: 500, bottom: 500, toJSON() {} })
+  const layout = floorLayout(room, 500, 500)
+  function clickRoom(x: number, y: number) {
+    fireEvent.pointerDown(canvas, { button: 0, clientX: layout.left + x * layout.scale, clientY: layout.top + y * layout.scale })
+    fireEvent.pointerUp(canvas)
+  }
+  clickRoom(250, 50)
+  expect(screen.getByRole('button', { name: 'In plan 2' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('article', { name: 'Second desk' })).toHaveAttribute('aria-current', 'true')
+  fireEvent.click(screen.getByRole('article', { name: 'First desk' }))
+  expect(canvas).toHaveAccessibleName(/First desk: 100 by 60 cm/)
+  expect(screen.getByRole('article', { name: 'Second desk' })).not.toHaveAttribute('aria-current')
+  expect(screen.getByRole('article', { name: 'First desk' })).toHaveAttribute('aria-current', 'true')
+  fireEvent.keyDown(screen.getByRole('article', { name: 'Second desk' }), { key: 'Enter' })
+  expect(canvas).toHaveAccessibleName(/Second desk: 100 by 60 cm/)
+  fireEvent.click(within(screen.getByRole('group', { name: 'Furniture views' })).getByRole('button', { name: 'Add to plan' }))
+  clickRoom(250, 50)
+  expect(screen.getByRole('article', { name: 'Second desk' })).toHaveAttribute('aria-current', 'true')
+  clickRoom(350, 250)
+  expect(screen.getByRole('article', { name: 'Second desk' })).not.toHaveAttribute('aria-current')
 })
