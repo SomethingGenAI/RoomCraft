@@ -33,7 +33,7 @@ CONTRACTS = {
 
 
 def _read(name: str) -> dict[str, Any]:
-    return json.loads((ROOT / name).read_text())
+    return json.loads((ROOT / name).read_bytes())
 
 
 def _sha256(name: str) -> str:
@@ -41,7 +41,7 @@ def _sha256(name: str) -> str:
 
 
 def _load_catalogue(name: str) -> CatalogueFile:
-    return CatalogueFile.model_validate_json((ROOT / name).read_text())
+    return CatalogueFile.model_validate_json((ROOT / name).read_bytes())
 
 
 def _validate(
