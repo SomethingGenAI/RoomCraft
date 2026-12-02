@@ -12,6 +12,11 @@ event order or silently unpin. An explicit user edit must rebuild current truste
 and undergo normal solve/independent verification. B retains the interaction, including
 whether Pass should explicitly perform an unpin. See [the handoff](owned-pin-recovery.md).
 
+Zishan's subsequently opened #36 exposed the adapter's mistaken priority inversion.
+The schema and solver already agree that 1 is most important and the highest optional
+priority number is removed first. Conversion now preserves that relative order; this
+corrects the implementation to the existing convention, without changing solver policy.
+
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 

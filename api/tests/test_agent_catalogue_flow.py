@@ -35,6 +35,7 @@ from roomcraft_schema.intake import WishProfile
 from roomcraft_schema.plan import Verification
 from roomcraft_solver.checker import report_is_current, verify_plan
 from roomcraft_solver.placement import solve_layout
+from roomcraft_solver.recovery import solve_with_recovery
 
 
 def flow() -> tuple[Room, Plan, VerificationContext, TurnState, CatalogueFile, CatalogueValidation]:
@@ -107,7 +108,8 @@ def test_existing_agent_proposal_reaches_independent_solver() -> None:
     candidate = selection_from_agent(state, original, catalogue, validation)
     assert candidate.budget_cents == original.budget_cents
     assert candidate.verification is None and not candidate.placements
-    assert candidate.items[0].priority > candidate.items[-1].priority
+    # Agent priority 1 stays 1: the revision rule drops the highest number first.
+    assert candidate.items[0].priority < candidate.items[-1].priority
     assert candidate.preferences[0].item == original.items[0].id
     result = solve_layout(room, candidate, context, SolveLimits(time_limit_s=15, max_candidates=20))
     assert result.status == "verified", result.reason
@@ -260,3 +262,31 @@ def test_unpinning_does_not_allow_model_to_drop_original_must_have() -> None:
     )
     with pytest.raises(ValueError, match="pinned or must-have"):
         selection_from_agent(state, original, catalogue, validation)
+
+
+def test_rule_recovery_drops_agents_least_important_optional_item_first() -> None:
+    room, original, context, state, catalogue, validation = flow()
+    original.budget_cents = context.budget_cents = 25000
+    candidate = selection_from_agent(state, original, catalogue, validation)
+
+    def no_agent_substitution(*_: object) -> None:
+        raise AssertionError("Rule must resolve this case without another agent round")
+
+    recovery = solve_with_recovery(
+        room,
+        candidate,
+        context,
+        SolveLimits(time_limit_s=15, max_candidates=20),
+        substitute=no_agent_substitution,
+        delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, validation),
+    )
+    assert recovery.status == "verified"
+    assert [a.resolved_by for a in recovery.attempts] == ["initial", "rule"]
+    assert recovery.attempts[1].removed_item_id == "item_floor_lamp"
+    result = recovery.attempts[-1].result
+    assert result.plan.budget_cents == 25000 and result.plan.total_cents() == 23996
+    assert {i.id for i in result.plan.items if i.role == "must_have"} == {"item_bed", "item_desk"}
+    final_context = context.model_copy(deep=True)
+    final_context.delivery = resolve_delivery(result.plan, validation)
+    assert report_is_current(result.report, room, result.plan, final_context)
+    assert verify_plan(room, result.plan, final_context).passed

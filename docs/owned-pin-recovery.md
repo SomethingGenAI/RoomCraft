@@ -110,6 +110,13 @@ fresh solve/check. This is authored software evidence, not live model, browser o
 
 ## Handoff and limits
 
+Zishan's new #36 review exposed an adapter priority bug: the agent and shared plan both
+use 1 as most important, but conversion inverted that order. The follow-up now preserves
+relative order (`rank + 1`). A real recovery regression gives the six-item authored plan
+a EUR250 budget: the rule removes the least-important optional floor lamp first, preserves
+bed and desk, and independently verifies EUR239.96 without asking the agent again. This
+matches the same narrow correction in #36; B's orchestrator is left to B.
+
 A can maintain these guards, error contracts and regressions with agents. B supplies
 confirmed category/session metadata, unsupported-requirement choices, pin/Pass interactions
 and current verification display. Humans still supply actual measurements, catalogue
@@ -129,12 +136,12 @@ scope and do not establish universal Windows support or a course KPI.
 
 ## Recorded local checks
 
-Final combined Python run: **2,124 passed**, including all 20 actual disposable
+Final combined Python run: **2,125 passed**, including all 20 actual disposable
 PostgreSQL cases. The ownership/agent subset passes 36 cases; the real-catalogue flow
-passes 10. The documented ownership example runs successfully. JSON schema regeneration
+passes 11, including priority recovery. The documented ownership example runs successfully. JSON schema regeneration
 is unchanged; Ruff/check/format, settings JSON and whitespace pass.
 
 No frontend source or generated contract changed, so frontend/browser checks were not
 repeated. No paid model call, physical/UAT test or held-out evaluation ran. The updated
-Windows workflow runs the same 36 ownership/agent cases in addition to the existing native
+Windows workflow runs these 47 ownership/agent/catalogue flow cases in addition to the existing native
 solve and catalogue integrity smoke checks; its actual result is recorded on the PR.

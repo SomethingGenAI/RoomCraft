@@ -23,7 +23,7 @@ become invented products. B renders the result’s exact variant/media identity 
 The existing agent proposes IDs and preferences. selection_from_agent inserts only current
 eligible snapshots, preserves the original budget/owned references/must-have products/pins,
 rechecks current Pass/attribute exclusions, maps product IDs to stable plan item IDs and
-inverts the agent’s priority order into the solver’s convention. It clears old placements,
+preserves the agent’s priority order (1 is most important). It clears old placements,
 delivery and verification. B then builds the current verification context, resolves trusted
 whole-order delivery, and calls the existing solve/check/recovery path. Only its exact current
 passed result can be shown as verified; a retrieval/agent proposal is not acceptance.
