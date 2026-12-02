@@ -81,6 +81,7 @@ class AgentCatalogueSearch:
             pinned_product_ids=pinned_product_ids,
             excluded_product_ids=frozenset(excluded),
             owned_item_categories=owned_item_categories,
+            catalogue_categories=self._recommender.catalogue_categories,
         )
         state.disliked_attribute_tags |= frozenset(self._request.disliked_attribute_tags)
         return state

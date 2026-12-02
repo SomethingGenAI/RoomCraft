@@ -1,5 +1,18 @@
 # Decisions
 
+## 2 December 2026 — owned-item and pin/Pass backend follow-up
+
+Owners: Nam/Luis (A), Zishan/Ishani (B).
+
+- Owned categories are confirmed caller metadata keyed by retained measured item IDs, never
+  inferred. Validate canonical requirement categories plus current catalogue categories;
+  no new shared-schema field. Uncategorised owned items remain without requirement credit.
+- A simultaneous pin and Pass needs explicit user resolution and stops the agent round.
+  **Open product decision:** whether a future combined Pass action should explicitly unpin.
+- Priority 1 is most important; conversion preserves that ordering.
+
+[Caller contract and recovery](owned-pin-recovery.md). Review history stays in the PR.
+
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 
