@@ -1,7 +1,8 @@
 ﻿import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from '../../App'
-import { RoomPhotos } from './RoomPhotos'
+import { PhotoView } from './photo/PhotoView'
+import { createRoom } from '../plan/model/sample'
 import { productDragType, readProductDrop } from './products'
 
 beforeEach(() => {
@@ -81,16 +82,15 @@ test('a product drops onto 2D with its finish; overlapping additions are rejecte
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
 
-test('photo drops emit only the selected product/file request and never create an overlay', () => {
+test('a product dropped on a photo that is not aligned yet is not placed and the user is told why', () => {
   const file = new File(['a'], 'room.jpg', { type: 'image/jpeg' })
-  const onProductRequest = vi.fn()
-  render(<RoomPhotos files={[file]} onProductRequest={onProductRequest} />)
-  const before = screen.getByRole('region', { name: 'Room photos' }).innerHTML
+  const room = createRoom(true)
+  const onProductDrop = vi.fn()
+  render(<PhotoView photos={[file]} room={room} saved={room} locked={[]} onSelect={() => {}} onPreview={() => {}} onCommit={() => {}} onProductDrop={onProductDrop} />)
   fireEvent.drop(screen.getByRole('region', { name: 'Room photos' }), { dataTransfer: productData() })
-  expect(onProductRequest).toHaveBeenCalledWith({ file, choice: expect.objectContaining({ product: expect.objectContaining({ id: 'linnmon' }), finish: 'oak' }) })
+  expect(onProductDrop).not.toHaveBeenCalled()
+  expect(screen.getByText('Align this photo first to place furniture in it.')).toBeInTheDocument()
   expect(screen.getAllByRole('img')).toHaveLength(1)
-  expect(screen.queryByText(/Original photo|selected for this photo|not connected yet/)).not.toBeInTheDocument()
-  expect(screen.getByRole('region', { name: 'Room photos' }).innerHTML).toBe(before)
 })
 
 test('side by side keeps the editable Plan preview and original photo visible', () => {
@@ -116,21 +116,23 @@ test('photo tools stay visible and zoom/pan the image independently of the room'
   }
   fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
   expect(screen.getByLabelText('Zoom')).toHaveValue('115%')
+  // The photo is drawn on a canvas; its view state is exposed for checks like this one.
   const image = screen.getByRole('img', { name: /Room photo 1:/ })
-  expect(image.parentElement).toHaveStyle({ transform: 'translate(0px, 0px) scale(1.15)' })
+  expect(image).toHaveAttribute('data-zoom', '1.15')
+  expect(image).toHaveAttribute('data-pan', '0,0')
   fireEvent.wheel(image, { deltaY: -100 })
   expect(screen.getByLabelText('Zoom')).toHaveValue('155%')
   vi.stubGlobal('PointerEvent', MouseEvent)
-  const viewport = image.parentElement!.parentElement!
-  viewport.setPointerCapture = vi.fn()
+  image.setPointerCapture = vi.fn()
   fireEvent.click(screen.getByRole('button', { name: 'Pan canvas' }))
-  fireEvent.pointerDown(viewport, { button: 0, clientX: 100, clientY: 100 })
-  fireEvent.pointerMove(viewport, { clientX: 130, clientY: 120 })
-  fireEvent.pointerUp(viewport)
-  expect(image.parentElement!.style.transform).toContain('translate(30px, 20px)')
+  fireEvent.pointerDown(image, { button: 0, clientX: 100, clientY: 100 })
+  fireEvent.pointerMove(image, { clientX: 130, clientY: 120 })
+  fireEvent.pointerUp(image)
+  expect(image).toHaveAttribute('data-pan', '30,20')
   fireEvent.click(screen.getByRole('button', { name: 'Fit to view' }))
   expect(screen.getByLabelText('Zoom')).toHaveValue('100%')
-  expect(screen.getByRole('img', { name: /Room photo 1:/ }).parentElement).toHaveStyle({ transform: 'translate(0px, 0px) scale(1)' })
+  expect(screen.getByRole('img', { name: /Room photo 1:/ })).toHaveAttribute('data-zoom', '1')
+  expect(screen.getByRole('img', { name: /Room photo 1:/ })).toHaveAttribute('data-pan', '0,0')
   fireEvent.click(screen.getByRole('button', { name: '2D' }))
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAttribute('aria-label', room)
 })

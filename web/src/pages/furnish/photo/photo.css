@@ -1,0 +1,30 @@
+.photo-view { position: relative; }
+.photo-layout { display: flex; flex: 1; min-height: 0; }
+.photo-stage { flex: 1; min-width: 0; }
+.photo-viewport { position: absolute; inset: 12px; overflow: hidden; }
+.photo-viewport > canvas { display: block; width: 100%; height: 100%; touch-action: none; outline-offset: -2px; }
+.photo-viewport > canvas.is-aligning { cursor: crosshair; }
+.photo-viewport > p[role="alert"] { padding: 24px; text-align: center; }
+.photo-marks { width: 290px; flex-shrink: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: white; min-height: 0; }
+.photo-marks-help { padding: 12px 14px; font-size: 12px; line-height: 1.5; color: var(--muted); border-bottom: 1px solid var(--line); }
+.photo-marks-list { overflow: auto; flex: 1; padding: 4px 8px 12px; }
+.photo-marks-list h3 { font-size: 11px; color: var(--muted); margin: 12px 6px 4px; font-weight: 600; }
+.photo-marks-list button { display: grid; grid-template-columns: 14px 1fr auto; gap: 6px; align-items: start; width: 100%; padding: 6px; border: 1px solid transparent; border-radius: 6px; background: none; text-align: left; font-size: 12px; line-height: 1.35; }
+.photo-marks-list button:hover { background: var(--accent-soft); }
+.photo-marks-list button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.photo-marks-list button.is-marked span { color: var(--accent); }
+.photo-marks-list small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.photo-marks-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.photo-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; background: white; border-top: 1px solid var(--line); }
+/* One line, whatever the status says, so status changes never resize the photo; full text on hover. */
+.photo-footer #photo-status { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.photo-footer > button { flex: none; }
+.photo-overlay-messages { position: absolute; left: 24px; right: 24px; bottom: 44px; z-index: 2; display: grid; gap: 6px; justify-items: center; pointer-events: none; }
+.photo-overlay-message { margin: 0; max-width: 100%; padding: 7px 12px; border-radius: 8px; background: #fffffff0; box-shadow: 0 2px 8px #26231f26; font-size: 12px; line-height: 1.4; color: var(--ink, #26231f); }
+.photo-overlay-message.is-warning { border: 1px solid #e3b7a8; background: #fff3effa; color: #934a35; }
+.photo-footer > p { font-size: 12px; color: var(--muted); margin: 0; }
+.photo-hints { flex-basis: 100%; margin: 0; padding: 8px 10px 8px 26px; border: 1px solid #ecd9b8; border-radius: 8px; background: #fff8eb; font-size: 12px; line-height: 1.5; color: #6b4b1f; }
+@media (max-width: 900px) {
+  .photo-layout { flex-direction: column; }
+  .photo-marks { width: auto; max-height: 45vh; border-left: 0; border-top: 1px solid var(--line); }
+}

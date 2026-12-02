@@ -157,7 +157,7 @@ test('starts empty and confirms Reset before replacing it with the existing samp
   expect(screen.getByRole('img', { name: /390 by 325 cm/ })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
   fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
-  expect(screen.getByRole('img', { name: /340 by 500 cm.*6 owned items/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /386 by 464 cm.*6 owned items/ })).toBeInTheDocument()
 })
 
 test('edits all four room walls and keeps opposite lengths synchronized', () => {
@@ -199,7 +199,7 @@ test('keeps the example choice through every step and revisits steps from naviga
   fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
   expect(screen.getByRole('heading', { name: 'Create your room' })).toHaveFocus()
   expect(screen.getByRole('button', { name: '6 Review' })).toBeEnabled()
-  expect(screen.getByRole('img', { name: /Floor plan: 340 by 500 cm/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /Floor plan: 386 by 464 cm/ })).toBeInTheDocument()
 })
 
 test('Furnish reuses Plan tools, rejects invalid movement and confirms owned deletion', () => {
@@ -254,6 +254,25 @@ test('Furnish shows uploaded photos beside 2D and browses them with buttons and 
   fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
   fireEvent.click(screen.getByRole('button', { name: '5 Furnish' }))
   expect(screen.queryByRole('button', { name: 'Photos' })).not.toBeInTheDocument()
+})
+
+test('Side by side shows the floor plan and the photos together', () => {
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL() { return 'blob:room' }
+    static revokeObjectURL() {}
+  })
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files: [new File(['a'], 'first.jpg', { type: 'image/jpeg' })] } })
+  for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) fireEvent.click(screen.getByRole('button', { name }))
+  fireEvent.click(screen.getByRole('button', { name: 'Side by side' }))
+  expect(screen.getByRole('button', { name: 'Side by side' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('img', { name: /Floor plan:/ })).toBeVisible()
+  expect(screen.getByRole('img', { name: 'Room photo 1: first.jpg' })).toBeInTheDocument()
+  expect(screen.getByRole('status')).toHaveTextContent('Loading photo')
+  fireEvent.click(screen.getByRole('button', { name: '2D' }))
+  expect(screen.queryByRole('region', { name: 'Room photos' })).not.toBeInTheDocument()
 })
 
 test('mock products stay separate from owned furniture and retain pins and finishes', () => {
@@ -320,7 +339,7 @@ test('room conflicts block Continue and previously visited steps until corrected
     fireEvent.click(screen.getByRole('button', { name }))
     expect(screen.getByRole('heading', { name: 'Create your room' })).toBeInTheDocument()
   }
-  fireEvent.change(screen.getByLabelText('Depth (cm)'), { target: { value: '209' } })
+  fireEvent.change(screen.getByLabelText('Depth (cm)'), { target: { value: '202' } })
   expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeEnabled()
   expect(screen.getByRole('button', { name: '2 Photos' })).toBeEnabled()
   fireEvent.change(screen.getByLabelText('Depth (cm)'), { target: { value: '250' } })
@@ -333,7 +352,7 @@ test('room conflicts block Continue and previously visited steps until corrected
 test('loads the sample furniture and preserves an edited ceiling across navigation', () => {
   render(<App />)
   openSample()
-  expect(screen.getByRole('img', { name: /340 by 500 cm, ceiling 250 cm, 6 owned items/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /386 by 464 cm, ceiling 248 cm, 6 owned items/ })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Edit Existing bed' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Room preview' })).not.toBeInTheDocument()
   fireEvent.change(screen.getByLabelText('Room height (cm)'), { target: { value: '270' } })
@@ -373,7 +392,7 @@ test('keeps edited measurements when changing selection or navigating without Up
   expect(screen.queryByLabelText('From left wall (cm)')).not.toBeInTheDocument()
   expect(screen.queryByRole('combobox', { name: 'Edit measurements' })).not.toBeInTheDocument()
   fireEvent.change(screen.getByLabelText('Width (cm)'), { target: { value: '130' } })
-  expect(screen.getByRole('img', { name: /Existing bed: 130 by 209 cm/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /Existing bed: 130 by 202 cm/ })).toBeInTheDocument()
   expect(screen.getByText('Unverified draft')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Update' })).not.toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing wardrobe' }))
@@ -390,11 +409,11 @@ test('out-of-room edits remain visible with a warning and can be undone', () => 
   openSample()
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
   fireEvent.change(screen.getByLabelText('Depth (cm)'), { target: { value: '250' } })
-  expect(screen.getByRole('img', { name: /Existing bed: 144 by 250 cm/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /Existing bed: 146 by 250 cm/ })).toBeInTheDocument()
   expect(screen.getAllByRole('alert')[0]).toHaveTextContent('inside the room')
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
-  expect(screen.getByLabelText('Depth (cm)')).toHaveValue(209)
+  expect(screen.getByLabelText('Depth (cm)')).toHaveValue(202)
 })
 
 test('windows default to 10 cm clearance and report furniture entering it', () => {
@@ -484,8 +503,8 @@ test('rotation applies immediately, Undo restores it and measurements toggle ind
   fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
   expect(screen.getByRole('button', { name: 'Measurements' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('group', { name: 'Distance to the nearest wall' })).toBeInTheDocument()
-  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(196)
-  expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(291)
+  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(240)
+  expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(262)
   expect(screen.getByLabelText('From right wall (cm)')).toHaveValue(0)
   expect(screen.getByLabelText('From bottom wall (cm)')).toHaveValue(0)
   expect(screen.queryByText(/Left: 2 cm/)).not.toBeInTheDocument()
@@ -504,18 +523,18 @@ test('right and bottom wall distances move the piece and account for rotation', 
   fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
   fireEvent.change(screen.getByLabelText('From right wall (cm)'), { target: { value: '20' } })
   fireEvent.change(screen.getByLabelText('From bottom wall (cm)'), { target: { value: '30' } })
-  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(176)
-  expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(261)
+  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(220)
+  expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(232)
   fireEvent.click(screen.getByRole('button', { name: 'Rotate right 90 degrees' }))
-  expect(screen.getByLabelText('From right wall (cm)')).toHaveValue(-13)
-  expect(screen.getByLabelText('From bottom wall (cm)')).toHaveValue(63)
+  expect(screen.getByLabelText('From right wall (cm)')).toHaveValue(-8)
+  expect(screen.getByLabelText('From bottom wall (cm)')).toHaveValue(58)
   fireEvent.change(screen.getByLabelText('From right wall (cm)'), { target: { value: '15' } })
-  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(116)
-  expect(screen.getByLabelText('Width (cm)')).toHaveValue(144)
-  expect(screen.getByLabelText('Depth (cm)')).toHaveValue(209)
+  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(169)
+  expect(screen.getByLabelText('Width (cm)')).toHaveValue(146)
+  expect(screen.getByLabelText('Depth (cm)')).toHaveValue(202)
 })
 
-test.each(['Radiator', 'Window · 310 cm', 'Door · 86 cm'])('confirms removal of %s just like furniture', name => {
+test.each(['Radiator', 'Window · 360 cm', 'Door · 83 cm'])('confirms removal of %s just like furniture', name => {
   render(<App />)
   openSample()
   fireEvent.click(screen.getByRole('button', { name: `Edit ${name}` }))
@@ -550,7 +569,7 @@ test('view controls leave measurements unchanged and Undo/Redo restores edits', 
   openSample()
   fireEvent.change(screen.getByLabelText('Room height (cm)'), { target: { value: '270' } })
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
-  expect(screen.getByLabelText('Room height (cm)')).toHaveValue(250)
+  expect(screen.getByLabelText('Room height (cm)')).toHaveValue(248)
   fireEvent.click(screen.getByRole('button', { name: 'Redo' }))
   expect(screen.getByLabelText('Room height (cm)')).toHaveValue(270)
   fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
@@ -561,7 +580,7 @@ test('view controls leave measurements unchanged and Undo/Redo restores edits', 
   expect(screen.getByRole('button', { name: 'Pan canvas' })).toHaveAttribute('aria-pressed', 'true')
   fireEvent.click(screen.getByRole('button', { name: 'Fit to view' }))
   expect(screen.getByLabelText('Zoom')).toHaveValue('100%')
-  expect(screen.getByRole('img', { name: /340 by 500 cm, ceiling 270 cm/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /386 by 464 cm, ceiling 270 cm/ })).toBeInTheDocument()
 })
 
 test('ordinary touchpad wheel zooms without changing geometry; 3D remains inactive', () => {

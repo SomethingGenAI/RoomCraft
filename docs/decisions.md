@@ -25,6 +25,7 @@ Awaiting review; move to Accepted when approved.
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
+- Photo ↔ 2D plan alignment in Furnish — see [Photo alignment](#photo-alignment-2026-12-01). Requested by Luis (Subgroup A architect) on 1 Dec 2026 after agreement with Group A's architect; owners Luis (A) and Dennis (B). Supersedes the Furnish workspace and Studio notes that photo mapping and drops onto photos are backend work. Needs Dennis's review, including the changed sample plan.
 
 ## Settle with implementation
 
@@ -69,6 +70,57 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Photo alignment (2026-12-01)
+
+**Status:** proposed by Luis; owners Luis (A) and Dennis (B). Stacked on the Furnish workspace PR.
+
+- **Ground truth.** The measured 2D plan stays the only source of positions. Each photo gets a
+  pinhole camera in plan centimetres (focal length, rotation, position; principal point at the image
+  centre). Every view reads and writes the same `placement`, so 2D and photos cannot disagree about
+  where a piece stands.
+- **How a camera is found.** From marks: a person clicks points they can find in both the photo and
+  the plan (room, door, radiator and furniture corners) in *Align photo*. The bundled sample photos
+  ship with marks from the reference clicks. Code solves the camera (robust least squares, many
+  seeded starts, about 10 ms). No language model is involved, so the LLM/solver split is unchanged.
+- **Plan and photo disagree.** When marks of one element cannot be explained together with the rest,
+  that element is set aside for the camera and the user gets a hint ("the dresser looks about 50 cm
+  closer to the top wall than in your plan"). Hints never change the plan; floor offsets under 10 cm
+  are not reported.
+- **Editing in photos.** New (mock) furniture is drawn as simple solid models and can be dragged in a
+  photo; the drag goes through the same preview/commit and draft checks as 2D. Owned furniture is
+  already in the photo and is only moved in 2D. What hides a new piece: with depth, only
+  the photo's own depth, which knows the real shapes of planned and unplanned objects alike. Plan
+  boxes are too coarse (the sample bed is stored 88 cm tall along its whole length because of its
+  headboard and erased shelves behind it). Without depth, only furniture this photo confirms (marked
+  here, no disagreement) hides new pieces, with a conservative shape: beds up to 50 cm, tables as top
+  and legs, so a moved chair or a tall box never pastes photo pixels over new furniture. A new piece on a spot the draft checks would refuse is outlined in red while it is
+  dragged, with a note floating over the photo; messages that appear during a drag never change the
+  photo's size, because a resize moves the piece under the pointer and made the view jump. Furnish offers 2D, Photos and Side by side.
+- **Depth for things not in the plan.** Depth Anything V2 Small (Apache 2.0; the ONNX Community
+  quantized export, 27 MB, in `web/public/models/` with its licence and hash) runs once per photo in a
+  Web Worker through ONNX Runtime Web (`onnxruntime-web` 1.31.1, single-threaded WASM, loaded only when
+  a photo is shown). Its relative depth gets a scale from the visible floor, whose distance the solved
+  camera knows; where the photo is clearly nearer than a new piece or its contact shadow (a chair, a
+  plant, a person, a dresser), the photo's pixels are drawn over it. While a piece is dragged, its
+  depth test runs at half resolution to stay smooth; on release it is redone in full. Isolated cells are ignored as noise. If depth fails or its fit
+  does not hold, the view says so and only confirmed plan furniture hides new pieces.
+- **Privacy.** Photos, marks, depth and cameras stay in the browser tab's memory; nothing is uploaded
+  or stored. The model and runtime are served by the app itself.
+- **Sample plan.** The sketched 17 m² example did not match its photos (one camera would have stood
+  2 m outside the room). It is replaced by a layout reconstructed from two rounds of reference clicks
+  ([evaluation](../eval/photo-alignment/README.md)): 386 × 464 cm, ceiling 248 cm, furniture moved by
+  up to 1.4 m. Window span, chair and window reserve remain estimates. Editor tests keep the old
+  sketch as a test fixture (`fixtures.ts`); UI tests use the new numbers. The "17 m²" name is kept
+  (listing size; the reconstruction gives 17.9 m²).
+- **With the Furnish Studio (merged 2 Dec 2026).** The Studio's Photos and Side by side views show
+  the aligned photo. A product dropped onto an aligned photo is placed at the floor point under the
+  pointer through the same code-checked path as a drop in 2D; on a photo that is not aligned yet it
+  is not placed and the user is asked to align it. The Studio's image zoom, pan and Fit apply to the
+  aligned photo and never change room coordinates. Following the Studio simplification, the photo
+  keeps only a compact line for alignment status, depth status and hints, plus *Align photo*.
+- **Not in this change.** Automatic calibration without marks (goal G4), a follow-up. The dev-set
+  results are in the evaluation README.
 
 ### Furnish workspace (2026-12-01, Dennis request)
 

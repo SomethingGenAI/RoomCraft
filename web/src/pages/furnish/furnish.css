@@ -4,7 +4,9 @@
   .canvas-workspace { grid-template-columns: 220px minmax(0,1fr) 320px; height: clamp(520px,calc(100svh - 260px),850px); }
   .studio-assistant, .studio-products, .studio-center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .studio-center { position: relative; }
-  .furnish-error { position: absolute; z-index: 3; bottom: 12px; left: 12px; right: 12px; margin: 0; }
+  .furnish-error { position: absolute; z-index: 3; bottom: 12px; left: 12px; right: 12px; margin: 0; pointer-events: none; }
+  /* With a photo shown, its footer holds alignment controls; keep the message below the toolbar instead. */
+  .studio-center:has(.photo-view) .furnish-error { bottom: auto; top: 56px; }
   .studio-assistant { border-right: 1px solid var(--line); }
   .studio-products { border-left: 1px solid var(--line); }
   .panel-head { height: 43px; padding: 0 14px; }

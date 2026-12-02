@@ -14,7 +14,7 @@ import { PlanToolbar } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
-import { RoomPhotos } from '../../furnish/RoomPhotos'
+import { PhotoView } from '../../furnish/photo/PhotoView'
 import { isMockFurniture } from '../../furnish/mocks'
 import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
 
@@ -141,7 +141,9 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], hig
       {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {viewMode === '3d' && <div className="studio-3d" role="status"><PlanIcon name="cube" /><p>Your 3D view will appear here.</p></div>}
-    {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
+    {showingPhotos && <PhotoView photos={photos} room={room} saved={saved} selected={selected} locked={locked}
+      onSelect={onSelect} onPreview={onPreview} onCommit={onCommit} onProductDrop={onProductDrop}
+      zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
     {!furnitureOnly && <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state">Unverified draft</span></div>}
   </div>

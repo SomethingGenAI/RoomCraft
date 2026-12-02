@@ -1,11 +1,14 @@
 import { expect, test } from 'vitest'
+import { sketchRoom } from './fixtures'
 import { blockedAreas, moveItem, resizeItem, resizeRoom, wallRect } from './room'
 import { createRoom } from './sample'
 import { roomIssue } from './validation'
 
 test('the prototype sample is a structurally valid draft', () => {
+  expect(roomIssue(sketchRoom())).toBe('')
   expect(roomIssue(createRoom(true))).toBe('')
   expect(blockedAreas(createRoom(true))).toHaveLength(3)
+  expect(blockedAreas(sketchRoom())).toHaveLength(3)
 })
 
 test('rejects fractional and invalid heights; accepts whole centimetres at the limit', () => {
@@ -17,7 +20,7 @@ test('rejects fractional and invalid heights; accepts whole centimetres at the l
 })
 
 test('wall offsets follow all four clockwise wall directions', () => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   expect(wallRect(room, 0, 10, 80, 20)).toMatchObject({ x_cm: 10, y_cm: 0, w_cm: 80, d_cm: 20 })
   expect(wallRect(room, 1, 10, 80, 20)).toMatchObject({ x_cm: 320, y_cm: 10, w_cm: 20, d_cm: 80 })
   expect(wallRect(room, 2, 10, 80, 20)).toMatchObject({ x_cm: 250, y_cm: 480, w_cm: 80, d_cm: 20 })
@@ -134,7 +137,7 @@ test('window clearance rejects even low furniture; touching its edge is allowed'
 })
 
 test('radiator pointer edits snap to each wall without mutating saved geometry', () => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   for (const [x, y, expected] of [[100, -5, { y_cm: 0, w_cm: 133, d_cm: 17 }], [330, 200, { x_cm: 323, w_cm: 17, d_cm: 133 }], [100, 490, { y_cm: 483, w_cm: 133, d_cm: 17 }], [-60, 200, { x_cm: 0, w_cm: 17, d_cm: 133 }]] as const) {
     expect(moveItem(room, 'sample_radiator', x, y).obstacles[0]).toMatchObject(expected)
   }
@@ -142,17 +145,17 @@ test('radiator pointer edits snap to each wall without mutating saved geometry',
 })
 
 test('resizing preserves rotation and rejects a room that cuts through existing furniture', () => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   const bed = room.owned_items[0]
   bed.placement!.rotation = 90
   const next = resizeItem(room, bed.id, { id: bed.id, x_cm: 20, y_cm: 100, w_cm: 200, d_cm: 140 })
   expect(next.owned_items[0]).toMatchObject({ w_cm: 140, d_cm: 200, placement: { x_cm: 20, y_cm: 100, rotation: 90 } })
   expect(bed.w_cm).toBe(144)
-  expect(roomIssue(resizeRoom(createRoom(true), 330, 500))).toContain('inside the room')
+  expect(roomIssue(resizeRoom(sketchRoom(), 330, 500))).toContain('inside the room')
 })
 
 test('wall resizing preserves opening positions and keeps mounted heaters attached', () => {
-  const room = createRoom(true)
+  const room = sketchRoom()
   const next = resizeRoom(room, 390, 550)
   const door = next.openings.find(opening => opening.kind === 'door')!
   expect(wallRect(next, door.wall, door.offset_cm, door.width_cm, 0).x_cm).toBe(66)

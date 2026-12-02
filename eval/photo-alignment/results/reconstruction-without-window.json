@@ -1,0 +1,169 @@
+{
+ "exclude": "window",
+ "parameters": {
+  "room_w": 385.3,
+  "room_d": 460.0,
+  "ceiling": 251.1,
+  "bed_w": 139.2,
+  "bed_d": 199.5,
+  "ns_w": 40.6,
+  "ns_d": 44.6,
+  "ns_h": 54.8,
+  "ns_gap_bed": 17.0,
+  "ns_gap_wall": -0.5,
+  "wr_w": 51.7,
+  "wr_d": 114.3,
+  "wr_h": 190.4,
+  "dr_y": 168.3,
+  "dr_w": 47.9,
+  "dr_d": 80.9,
+  "dr_h": 78.2,
+  "dk_y": 51.0,
+  "dk_w": 58.1,
+  "dk_d": 118.3,
+  "dk_h": 76.2,
+  "door_x": 62.6,
+  "door_w": 85.3,
+  "rad_x0": 186.0,
+  "rad_x1": 393.4,
+  "rad_y": 19.3,
+  "rad_h": 79.5
+ },
+ "photos": {
+  "entry": {
+   "focal_px": 341.4,
+   "camera_cm": [
+    342.1,
+    28.4,
+    161.8
+   ],
+   "points": 35,
+   "median_px_sketch": 28.09,
+   "median_px": 0.87,
+   "max_px": 6.59,
+   "worst": [
+    {
+     "id": "nightstand_top_194_453",
+     "px": 6.6
+    },
+    {
+     "id": "dresser_top_0_415",
+     "px": 1.9
+    },
+    {
+     "id": "bed_floor_196_291",
+     "px": 1.7
+    }
+   ]
+  },
+  "bed": {
+   "focal_px": 640.1,
+   "camera_cm": [
+    62.0,
+    139.8,
+    125.9
+   ],
+   "points": 18,
+   "median_px_sketch": 2.59,
+   "median_px": 0.72,
+   "max_px": 1.51,
+   "worst": [
+    {
+     "id": "nightstand_top_154_497",
+     "px": 1.5
+    },
+    {
+     "id": "nightstand_top_154_497",
+     "px": 1.4
+    },
+    {
+     "id": "nightstand_top_194_453",
+     "px": 1.3
+    }
+   ]
+  },
+  "desk": {
+   "focal_px": 328.7,
+   "camera_cm": [
+    39.0,
+    192.3,
+    149.7
+   ],
+   "points": 24,
+   "median_px_sketch": 7.78,
+   "median_px": 2.13,
+   "max_px": 8.27,
+   "worst": [
+    {
+     "id": "desk_top_281_38",
+     "px": 8.3
+    },
+    {
+     "id": "desk_top_281_38",
+     "px": 8.2
+    },
+    {
+     "id": "desk_floor_340_153",
+     "px": 5.6
+    }
+   ]
+  }
+ },
+ "plan": {
+  "room_w": 385,
+  "room_d": 460,
+  "ceiling_height_cm": 251,
+  "door": {
+   "x0": 63,
+   "width": 85
+  },
+  "radiator": {
+   "x0": 186,
+   "x1": 393,
+   "depth": 19,
+   "height": 80
+  },
+  "items": {
+   "bed": {
+    "label": "Existing bed",
+    "x": 246,
+    "y": 260,
+    "w": 139,
+    "d": 200,
+    "h": 88
+   },
+   "nightstand": {
+    "label": "Existing nightstand",
+    "x": 189,
+    "y": 416,
+    "w": 41,
+    "d": 45,
+    "h": 55
+   },
+   "wardrobe": {
+    "label": "Existing wardrobe",
+    "x": 0,
+    "y": 346,
+    "w": 52,
+    "d": 114,
+    "h": 190
+   },
+   "dresser": {
+    "label": "Existing dresser",
+    "x": 0,
+    "y": 168,
+    "w": 48,
+    "d": 81,
+    "h": 78
+   },
+   "desk": {
+    "label": "Existing desk",
+    "x": 327,
+    "y": 51,
+    "w": 58,
+    "d": 118,
+    "h": 76
+   }
+  }
+ }
+}
