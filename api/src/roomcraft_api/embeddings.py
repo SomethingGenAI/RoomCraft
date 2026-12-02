@@ -60,7 +60,7 @@ class ImageEmbeddingCache:
             return None
         if path.stat().st_size > 1_000_000:
             raise ValueError("embedding cache entry exceeds its size limit")
-        vector = EmbeddingVector.model_validate_json(path.read_text())
+        vector = EmbeddingVector.model_validate_json(path.read_bytes())
         if (
             vector.space != space
             or vector.source_hash != image_hash
