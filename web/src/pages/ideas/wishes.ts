@@ -25,11 +25,11 @@ export function emptyWishes(): WishesDraft {
 }
 
 export const MAX_WISHES = 20
+export const MAX_WISH_LENGTH = 2000
 
-/** Parse user-entered euros exactly, without floating-point money arithmetic. */
+/** Accept whole euros from the user; domain money remains integer cents. */
 export function budgetCents(value: string): number | null {
-  if (!/^\d{1,6}(\.\d{1,2})?$/.test(value)) return null
-  const [euros, cents = ''] = value.split('.')
-  const amount = Number(euros) * 100 + Number(cents.padEnd(2, '0'))
+  if (!/^\d{1,6}$/.test(value)) return null
+  const amount = Number(value) * 100
   return amount <= 10_000_000 ? amount : null
 }

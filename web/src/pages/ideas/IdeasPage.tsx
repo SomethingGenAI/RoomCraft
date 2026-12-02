@@ -1,19 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { budgetCents, MAX_WISHES, wishCategories, type WishCategory, type WishesDraft } from './wishes'
+import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, wishCategories, type WishCategory, type WishesDraft } from './wishes'
 import './ideas.css'
 
 const styles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference']
 
 // Small line icons from the supplied Ideas reference.
-function IdeasIcon({ name }: { name: 'note' | 'close' | 'plus' | 'check' | 'sliders' }) {
-  const paths = {
-    note: 'M4 3h16v18H4zM8 8h8m-8 4h8m-8 4h5',
-    close: 'm6 6 12 12M18 6 6 18',
-    plus: 'M12 5v14m-7-7h14',
-    check: 'm5 12 4 4L19 6',
-    sliders: 'M4 6h16M4 12h16M4 18h16M9 3v6m6 0v6m-4 0v6',
-  }
-  return <svg className="ideas-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
+const icons = {
+  note: 'M4 3h16v18H4zM8 8h8m-8 4h8m-8 4h5',
+  close: 'm6 6 12 12M18 6 6 18',
+  plus: 'M12 5v14m-7-7h14',
+  check: 'm5 12 4 4L19 6',
+}
+
+function IdeasIcon({ name }: { name: keyof typeof icons }) {
+  return <svg className="ideas-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]} /></svg>
 }
 
 export default function IdeasPage({ wishes, onChange }: {
@@ -21,10 +21,17 @@ export default function IdeasPage({ wishes, onChange }: {
   onChange: (wishes: WishesDraft) => void
 }) {
   const wishList = useRef<HTMLDivElement>(null)
+  const composer = useRef<HTMLTextAreaElement>(null)
   const previousWishCount = useRef(wishes.messages.length)
-  const budgetInvalid = budgetCents(wishes.budget) === null
-  const showBudgetError = wishes.budgetTouched && budgetInvalid
+  const showBudgetError = wishes.budgetTouched && budgetCents(wishes.budget) === null
+  const text = wishes.message.trim()
   const wishLimit = wishes.messages.length >= MAX_WISHES
+  const wishTooLong = text.length > MAX_WISH_LENGTH
+  const canAddWish = !!text && !wishLimit && !wishTooLong
+
+  let wishHelp = 'Describe it in your own words.'
+  if (wishLimit) wishHelp = `Limit of ${MAX_WISHES} wishes reached. Remove one to add another.`
+  if (wishTooLong) wishHelp = `Use up to ${MAX_WISH_LENGTH} characters.`
 
   useEffect(() => {
     const list = wishList.current
@@ -34,16 +41,24 @@ export default function IdeasPage({ wishes, onChange }: {
 
   function addWish(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    const text = wishes.message.trim()
-    if (!text || wishLimit) return
+    if (!canAddWish) return
     onChange({ ...wishes, messages: [...wishes.messages, { id: crypto.randomUUID(), text }], message: '' })
+    composer.current?.focus()
+  }
+
+  /** Keep keyboard focus near the removed row, or return to the composer. */
+  function removeWish(id: string, index: number) {
+    const buttons = wishList.current?.querySelectorAll<HTMLButtonElement>('button')
+    const nextFocus = buttons?.[index + 1] ?? buttons?.[index - 1] ?? composer.current
+    nextFocus?.focus()
+    onChange({ ...wishes, messages: wishes.messages.filter(wish => wish.id !== id) })
   }
 
   function toggleCategory(category: WishCategory) {
-    const selected = wishes.mustHave.includes(category)
-    onChange({ ...wishes, mustHave: selected
+    const mustHave = wishes.mustHave.includes(category)
       ? wishes.mustHave.filter(item => item !== category)
-      : [...wishes.mustHave, category] })
+      : [...wishes.mustHave, category]
+    onChange({ ...wishes, mustHave })
   }
 
   return (
@@ -63,24 +78,25 @@ export default function IdeasPage({ wishes, onChange }: {
             <div className="ideas-message" key={id}>
               <IdeasIcon name="note" /><p>{text}</p>
               <button type="button" className="ideas-remove" aria-label={`Remove wish ${index + 1}`}
-                onClick={() => onChange({ ...wishes, messages: wishes.messages.filter(wish => wish.id !== id) })}><IdeasIcon name="close" /></button>
+                onClick={() => removeWish(id, index)}><IdeasIcon name="close" /></button>
             </div>
           ))}
         </div>
         <form className="ideas-composer" onSubmit={addWish}>
           <label htmlFor="room-wish">Your room wish</label>
           <div className="ideas-compose-box">
-            <textarea id="room-wish" rows={3} maxLength={2000} value={wishes.message}
+            <textarea ref={composer} id="room-wish" rows={3} maxLength={MAX_WISH_LENGTH} value={wishes.message}
+              aria-invalid={wishTooLong} aria-describedby="wish-help"
               onChange={event => onChange({ ...wishes, message: event.target.value })} placeholder="A calm place to study, warm wood, and room for friends…" />
-            <div className="ideas-compose-actions"><span role="status">{wishLimit ? `Limit of ${MAX_WISHES} wishes reached. Remove one to add another.` : 'Describe it in your own words.'}</span>
-              <button type="submit" className="primary" disabled={!wishes.message.trim() || wishLimit}><IdeasIcon name="plus" />Add wish</button>
+            <div className="ideas-compose-actions"><span id="wish-help" role="status">{wishHelp}</span>
+              <button type="submit" className="primary" disabled={!canAddWish}><IdeasIcon name="plus" />Add wish</button>
             </div>
           </div>
         </form>
       </section>
 
       <section className="ideas-preferences" aria-label="Planning preferences">
-        <div className="ideas-panel-head"><strong>Room preferences</strong><IdeasIcon name="sliders" /></div>
+        <div className="ideas-panel-head"><strong>Room preferences</strong></div>
         <fieldset>
           <legend>How should it feel? <small>Choose one</small></legend>
           <p>Pick the direction that feels most like you.</p>
@@ -92,15 +108,15 @@ export default function IdeasPage({ wishes, onChange }: {
         <div className="ideas-budget">
           <label htmlFor="furniture-budget">Furniture budget (€)</label>
           <div className="ideas-money"><span aria-hidden="true">€</span>
-            <input id="furniture-budget" type="number" inputMode="decimal" min="0" max="100000" step="0.01" required
+            <input id="furniture-budget" type="number" inputMode="numeric" min="0" max="100000" step="1" required
               value={wishes.budget} placeholder="e.g. 700" aria-describedby="budget-help"
               aria-invalid={showBudgetError}
               onBlur={() => onChange({ ...wishes, budgetTouched: true })}
               onChange={event => onChange({ ...wishes, budgetTouched: true, budget: event.target.value })} />
           </div>
           <p id="budget-help">
-            <span role="alert" aria-atomic="true">{showBudgetError ? 'Enter €0–€100,000 with up to two decimal places.' : ''}</span>
-            {!showBudgetError && 'Your total limit, including delivery.'}
+            <span role="alert" aria-atomic="true">{showBudgetError ? 'Enter €0–€100,000 in whole euros.' : ''}</span>
+            {!showBudgetError && 'Your total limit.'}
           </p>
         </div>
         <fieldset>

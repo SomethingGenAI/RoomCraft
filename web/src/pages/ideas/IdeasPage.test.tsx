@@ -1,7 +1,22 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { expect, test, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { useState } from 'react'
+import { afterEach, expect, test, vi } from 'vitest'
 import IdeasPage from './IdeasPage'
-import { emptyWishes } from './wishes'
+import { emptyWishes, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from './wishes'
+
+afterEach(cleanup)
+
+function Editor({ initial = emptyWishes() }: { initial?: WishesDraft }) {
+  const [wishes, setWishes] = useState(initial)
+  return <IdeasPage wishes={wishes} onChange={setWishes} />
+}
+
+function addWish(text: string) {
+  fireEvent.change(screen.getByLabelText('Your room wish'), { target: { value: text } })
+  const button = screen.getByRole('button', { name: 'Add wish' })
+  button.focus()
+  fireEvent.click(button)
+}
 
 test('emits stable category IDs when their display labels are selected', () => {
   const onChange = vi.fn()
@@ -12,7 +27,84 @@ test('emits stable category IDs when their display labels are selected', () => {
   expect(withShelf.mustHave).toEqual(['shelf'])
   rerender(<IdeasPage wishes={withShelf} onChange={onChange} />)
   fireEvent.click(screen.getByRole('button', { name: 'Lighting' }))
-  expect(onChange.mock.lastCall![0].mustHave).toEqual(['shelf', 'lamp'])
+  const withBoth = onChange.mock.lastCall![0]
+  expect(withBoth.mustHave).toEqual(['shelf', 'lamp'])
+  rerender(<IdeasPage wishes={withBoth} onChange={onChange} />)
   fireEvent.click(screen.getByRole('button', { name: 'Shelving' }))
-  expect(onChange.mock.lastCall![0].mustHave).toEqual([])
+  expect(onChange.mock.lastCall![0].mustHave).toEqual(['lamp'])
+})
+
+test('returns focus to the composer after adding a wish', () => {
+  render(<Editor />)
+  addWish('A quiet desk')
+  expect(screen.getByLabelText('Your room wish')).toHaveFocus()
+  expect(screen.getByLabelText('Your room wish')).toHaveValue('')
+  expect(screen.getByRole('log')).toHaveTextContent('A quiet desk')
+})
+
+test('removing a wish moves focus to a neighbour, or the composer when none remain', () => {
+  render(<Editor initial={{ ...emptyWishes(), messages: [
+    { id: 'one', text: 'First' }, { id: 'two', text: 'Second' }, { id: 'three', text: 'Third' },
+  ] }} />)
+  const remove = (name: string) => {
+    const button = screen.getByRole('button', { name })
+    button.focus()
+    fireEvent.click(button)
+  }
+  remove('Remove wish 2')
+  expect(within(screen.getByRole('log')).getByText('Third').parentElement).toContainElement(document.activeElement as HTMLElement)
+  remove('Remove wish 2')
+  expect(screen.getByRole('button', { name: 'Remove wish 1' })).toHaveFocus()
+  remove('Remove wish 1')
+  expect(screen.getByLabelText('Your room wish')).toHaveFocus()
+})
+
+test('enforces wish length when a form is submitted, not only when typing', () => {
+  const initial = { ...emptyWishes(), message: 'x'.repeat(MAX_WISH_LENGTH + 1) }
+  render(<Editor initial={initial} />)
+  fireEvent.submit(screen.getByRole('button', { name: 'Add wish' }).closest('form')!)
+  expect(screen.queryByRole('button', { name: 'Remove wish 1' })).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Your room wish')).toHaveValue(initial.message)
+  expect(screen.getByRole('status')).toHaveTextContent('Use up to 2000 characters.')
+  const boundaryText = 'x'.repeat(MAX_WISH_LENGTH)
+  addWish(boundaryText)
+  expect(screen.getByRole('log').querySelector('p')?.textContent).toBe(boundaryText)
+})
+
+test('a direct form submission cannot bypass the full-list guard', () => {
+  const messages = Array.from({ length: MAX_WISHES }, (_, index) => ({ id: String(index), text: `Wish ${index}` }))
+  render(<Editor initial={{ ...emptyWishes(), messages, message: 'Keep this draft' }} />)
+  fireEvent.submit(screen.getByRole('button', { name: 'Add wish' }).closest('form')!)
+  expect(screen.getAllByRole('button', { name: /^Remove wish/ })).toHaveLength(MAX_WISHES)
+  expect(screen.getByLabelText('Your room wish')).toHaveValue('Keep this draft')
+  fireEvent.click(screen.getByRole('button', { name: 'Remove wish 10' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Add wish' }))
+  expect(screen.getAllByRole('button', { name: /^Remove wish/ })).toHaveLength(MAX_WISHES)
+  expect(screen.getByRole('log')).toHaveTextContent('Keep this draft')
+})
+
+test('style choice is exclusive while must-haves toggle independently', () => {
+  render(<Editor />)
+  fireEvent.click(screen.getByRole('button', { name: 'Minimal' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Cosy' }))
+  expect(screen.getByRole('button', { name: 'Minimal' })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('button', { name: 'Cosy' })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(screen.getByRole('button', { name: 'Shelving' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Lighting' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Shelving' }))
+  expect(screen.getByRole('button', { name: 'Shelving' })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('button', { name: 'Lighting' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: 'Cosy' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('ignores whitespace-only wishes and keeps text literal, including markup and line breaks', () => {
+  render(<Editor />)
+  const input = screen.getByLabelText('Your room wish')
+  fireEvent.change(input, { target: { value: ' \n\t ' } })
+  fireEvent.submit(screen.getByRole('button', { name: 'Add wish' }).closest('form')!)
+  expect(screen.queryByRole('button', { name: 'Remove wish 1' })).not.toBeInTheDocument()
+  addWish('  <img src=x onerror=alert(1)>\nWarm wood  ')
+  const log = screen.getByRole('log')
+  expect(log.querySelector('img')).toBeNull()
+  expect(log.querySelector('p')?.textContent).toBe('<img src=x onerror=alert(1)>\nWarm wood')
 })

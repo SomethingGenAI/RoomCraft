@@ -79,8 +79,10 @@ PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above styl
 budget and must-have controls, without the static original-room photo. Inputs live in
 the React flow state; there is no durable persistence. Following ani-ib's review, all
 Ideas inputs survive room replacement and Reset; only photos are cleared by those actions.
-Only the explicit budget input sets the limit (EUR, up to two decimals, €0–100,000 as in
-the prototype). Invalid or missing budgets block Picks and later steps, including visited tabs.
+Only the explicit budget input sets the limit (whole euros, €0–100,000, following Dennis's
+2026-12-02 feedback). Spinner steps are €1; fractional inputs are rejected rather than
+rounded. Domain money remains integer cents. Invalid or missing budgets block Picks and
+later steps, including visited tabs.
 Free text is retained as text and cannot change money, geometry or owned items.
 This is local UI intake, not an AI conversation or a verified planning result. Shared wish
 schema/API mapping, model replies and mandatory solver verification remain integration work;
@@ -104,6 +106,16 @@ display labels (`shelf` / Shelving, `lamp` / Lighting, as requested in review).
 The newer, unmerged ROO-94 intake branch uses `shelving` / `lighting` profile terms and
 maps them to catalogue IDs; reconciling those terms remains part of API integration.
 No backend contract is changed here. Budget errors use an always-mounted alert region.
+
+Selection layout (2026-12-02, Dennis feedback): reserve the checkmark space in every
+style/category chip and keep its font weight unchanged, so selecting options never
+changes their widths or row wrapping.
+
+Ideas robustness follow-up (2026-12-02): after adding a wish, keyboard focus returns to
+the composer. Removing a focused wish sends focus to its next neighbour, previous neighbour
+or the composer. The shared 2,000-character limit is enforced in the submit handler as well
+as the textarea; overlong input is retained for correction. The budget helper now reads
+"Your total limit." following Dennis's text-removal request.
 
 ### Branch naming (whole repo)
 
