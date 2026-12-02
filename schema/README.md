@@ -62,6 +62,10 @@ The browser's structural display gate cannot authenticate trusted product facts.
 and user intake. It is never supplied by a model as evidence that its own selection fits.
 `SolveResult` releases a plan only with an independently passed report; timeout, exhausted
 search and errors release no plan. `RecoveryResult` records at most three revisions.
+`SolveResult.conflicts` is optional for existing callers and holds proven selection/fixed
+placement violations only on an infeasible outcome. Its `report` instead describes the
+particular checked placements; unplaced items are not proof of a geometric conflict.
+Recovery prefers proven conflict facts when assembling `feedback.violations`.
 
 Product snapshots and owned furniture carry four local directional clearances, rotated with
 the footprint. Each access side is explicit. Optional standing headroom applies to the entire
