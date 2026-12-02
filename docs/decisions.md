@@ -33,6 +33,13 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 2 December, ROO-109 / Luis's PR19 review: one sequential EUR ledger covers generation and
+  embedding attempts across a planning operation; reserve before calls and retain estimates
+  when usage is missing. USD conversion is explicit operator configuration, with no default
+  parity or live-rate service. A's embedding hook is implemented; B attachment to its existing
+  generation/orchestrator lifecycle remains pending. Owners Nam/Luis (A), Zishan/Ishani (B).
+  See [accounting contract and limits](api-cost-accounting.md).
+
 Awaiting review; move to Accepted when approved.
 
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
