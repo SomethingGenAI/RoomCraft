@@ -48,7 +48,9 @@ claimed from a macOS run.
 with core.autocrlf=true. Source/vector hashes are based on exact bytes. Do not edit a hashed
 artifact to make an integrity test pass; preserve its source and regenerate bound evidence
 through the review workflow. New raw binary/source bodies need attributes that preserve their
-original bytes, rather than text normalization. After updating attributes, use a fresh checkout
+original bytes, rather than text normalization. Catalogue JSON is parsed from raw UTF-8
+bytes; source HTML/prompt text is read explicitly as UTF-8, avoiding the native Windows
+CP1252 default that changes content and approval hashes. After updating attributes, use a fresh checkout
 to avoid retained older CRLF copies. Windows without symlink support can read .agents/skills.
 
 The full suite uses ROOMCRAFT_TEST_DATABASE_URL only when explicitly configured. Point it at

@@ -103,10 +103,10 @@ def main() -> int:
     for name, text in render().items():
         path = OUT / name
         if check:
-            if not path.exists() or path.read_text() != text:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(name)
         else:
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8", newline="\n")
     if stale:
         print(
             f"Out of date: {', '.join(stale)}. Run: python scripts/export_json_schema.py",
