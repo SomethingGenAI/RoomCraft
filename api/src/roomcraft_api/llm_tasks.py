@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal, Protocol, Self
 
 from google.genai import types
@@ -30,7 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from roomcraft_schema.plan import Violation, ViolationCode
 
 from .agent_tools import _inline_refs
-from .intake.catalogue_terms import KNOWN_CATALOGUE_CATEGORIES
+from .intake.catalogue_terms import read_catalogue_categories
 from .llm_client import LLMResult
 from .prompts import PromptValue, load_prompt
 
@@ -146,7 +146,7 @@ class PlanContext:
     owned_items: Mapping[str, str]  # owned item ID -> category
     pinned_item_ids: frozenset[str] = frozenset()
     # Catalogue categories with products (live snapshot's available_categories once on main).
-    addable_categories: frozenset[str] = KNOWN_CATALOGUE_CATEGORIES
+    addable_categories: frozenset[str] = field(default_factory=read_catalogue_categories)
 
 
 @dataclass(frozen=True)

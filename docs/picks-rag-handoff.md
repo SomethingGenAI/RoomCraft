@@ -3,6 +3,11 @@
 ROO-101/102 data/backend implementation, 1 December 2026. ROO-103 and Zishan's ROO-55
 consume this work; their live application integration remains open.
 
+The [2 December backend follow-up](pr-feedback-handoff.md) repairs setup/checkout issues and
+connects the existing #31/#32 intake/agent to this retrieval path. Nam explicitly chose
+backend/catalogue work only. B retains real card/variant rendering, complete navigation state
+and Furnish wiring; ROO-101/102/103 remain open against their visible/live criteria.
+
 ## One flow
 
 B maps the user's wishes and embeds the style query with the confirmed Gemini producer.

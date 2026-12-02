@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     embedding_reservation_tokens: int = Field(default=8192, ge=8192)
     catalogue_like_weight: float = Field(default=0.5, ge=0, le=5, allow_inf_nan=False)
     catalogue_pass_weight: float = Field(default=0.25, ge=0, le=5, allow_inf_nan=False)
+    catalogue_path: Path = Path("data/catalogue/expanded-beta-catalogue.json")
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).

@@ -8,6 +8,7 @@ import html
 import json
 import logging
 import re
+from collections.abc import Collection
 from importlib import resources
 from string import Template
 from typing import Any
@@ -91,6 +92,7 @@ def check_extraction(
     reasons: list[str],
     version: str,
     selected: list[Category] | None = None,
+    available_categories: Collection[str] | None = None,
 ) -> IntakeResponse:
     """Code-side rules; each correction is recorded as a rejection reason for the logs.
 
@@ -111,29 +113,37 @@ def check_extraction(
         reasons.append("selected_must_have_kept")
     if set(chosen) & set(extraction.owned_items):
         reasons.append("selected_removed_from_owned")
-    owned = set(extraction.owned_items) - set(chosen)
-    if owned & set(extraction.must_haves + extraction.nice_to_haves):
+    must_haves = _unique(chosen + extraction.must_haves)
+    if (set(extraction.must_haves) & set(extraction.owned_items)) - set(chosen):
+        reasons.append("must_have_kept_over_unmeasured_owned")
+    owned = set(extraction.owned_items) - set(must_haves)
+    if owned & set(extraction.nice_to_haves):
         reasons.append("owned_removed_from_wanted")
-    must_haves = _unique(chosen + extraction.must_haves, owned)
     data = extraction.model_dump(include=set(WishProfile.model_fields))
     profile = WishProfile.model_validate(
         {
             **{key: _unique(value) for key, value in data.items()},
             "must_haves": must_haves,
             "nice_to_haves": _unique(extraction.nice_to_haves, owned | set(must_haves)),
-            "owned_items": _unique(extraction.owned_items, set(chosen)),
+            "owned_items": _unique(extraction.owned_items, set(must_haves)),
         }
     )
     return IntakeResponse(
         reply=reply,
         follow_up_question=question,
         profile=profile,
-        catalogue=catalogue_terms(profile),
+        catalogue=catalogue_terms(profile, available=available_categories),
         prompt_version=version,
     )
 
 
-def run_intake(request: IntakeRequest, llm: JsonLLM, settings: Settings) -> IntakeResponse:
+def run_intake(
+    request: IntakeRequest,
+    llm: JsonLLM,
+    settings: Settings,
+    *,
+    available_categories: Collection[str] | None = None,
+) -> IntakeResponse:
     version = settings.wish_intake_prompt_version
     prompt = render_prompt(request, load_prompt(version))
     schema = response_schema()
@@ -149,7 +159,9 @@ def run_intake(request: IntakeRequest, llm: JsonLLM, settings: Settings) -> Inta
                 reasons.append("malformed_output")
         else:
             raise IntakeFailed
-        return check_extraction(extraction, reasons, version, request.must_have)
+        return check_extraction(
+            extraction, reasons, version, request.must_have, available_categories
+        )
     finally:
         _log(version, calls, reasons, settings)
 

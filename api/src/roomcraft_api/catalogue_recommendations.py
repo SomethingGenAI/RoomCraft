@@ -243,6 +243,11 @@ class CatalogueRecommender:
             assessed_at=as_of,
         )
 
+    @property
+    def catalogue_categories(self) -> frozenset[str]:
+        """Source categories; per-request eligible categories remain in the result."""
+        return frozenset(product.category for product in self._products.values())
+
 
 def build_rag_context(result: CatalogueRecommendations) -> CatalogueRAGContext:
     """Give B's existing agent only the retrieved facts, with retailer text marked untrusted.
