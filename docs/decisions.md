@@ -25,7 +25,7 @@ Awaiting review; move to Accepted when approved.
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
-- Photo ↔ 2D plan alignment in Furnish — see [Photo alignment](#photo-alignment-2026-12-01). Requested by Luis (Subgroup A architect) on 1 Dec 2026 after agreement with Group A's architect; owners Luis (A) and Dennis (B). Supersedes PR 6's note that photo mapping is backend work. Needs Dennis's review, including the changed sample plan.
+- Photo ↔ 2D plan alignment in Furnish — see [Photo alignment](#photo-alignment-2026-12-01). Requested by Luis (Subgroup A architect) on 1 Dec 2026 after agreement with Group A's architect; owners Luis (A) and Dennis (B). Supersedes the Furnish workspace and Studio notes that photo mapping and drops onto photos are backend work. Needs Dennis's review, including the changed sample plan.
 
 ## Settle with implementation
 
@@ -109,6 +109,12 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
   up to 1.4 m. Window span, chair and window reserve remain estimates. Editor tests keep the old
   sketch as a test fixture (`fixtures.ts`); UI tests use the new numbers. The "17 m²" name is kept
   (listing size; the reconstruction gives 17.9 m²).
+- **With the Furnish Studio (merged 2 Dec 2026).** The Studio's Photos and Side by side views show
+  the aligned photo. A product dropped onto an aligned photo is placed at the floor point under the
+  pointer through the same code-checked path as a drop in 2D; on a photo that is not aligned yet it
+  is not placed and the user is asked to align it. The Studio's image zoom, pan and Fit apply to the
+  aligned photo and never change room coordinates. Following the Studio simplification, the photo
+  keeps only a compact line for alignment status, depth status and hints, plus *Align photo*.
 - **Not in this change.** Automatic calibration without marks (goal G4), a follow-up. The dev-set
   results are in the evaluation README.
 
@@ -249,3 +255,13 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 ### Design V2 merge with main (2026-12-01)
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
+
+### Furnish Studio refinement (2026-12-01, Dennis request)
+
+Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
+
+The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
+
+The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
+
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.

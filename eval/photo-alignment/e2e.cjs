@@ -1,10 +1,11 @@
-// End-to-end check of photo alignment in the real app (goals G1, G2, G5, G6, G9, G12).
+// End-to-end check of photo alignment in the real app (goals G1, G2, G5–G9, G12, and product drops).
 //
 // Needs Node Playwright with Chromium (not a repository dependency). Build and serve the web app,
 // then run, for example:
 //   npm --prefix web run build
 //   python3 .agents/skills/webapp-testing/scripts/with_server.py --server "npm --prefix web run preview -- --port 4173 --strictPort" --port 4173 -- node eval/photo-alignment/e2e.cjs http://localhost:4173
 // Writes eval/photo-alignment/results/e2e.json and screenshots to docs/screenshots/photo-alignment/.
+// Positions are read from the photo canvas's data-pieces (plan cm) and data-camera test hooks.
 const { chromium } = require('playwright')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -32,6 +33,16 @@ function referenceId(name) {
   return `item:sample_${p[0]}:${p[1]}:${corner(Number(p[2]) !== sx, Number(p[3]) !== sy)}`
 }
 
+/** Same pinhole model as web/src/pages/furnish/photo/camera.ts: plan cm to photo pixels. */
+function projectPoint(camera, [x, y, z]) {
+  const [a, b, c] = camera.rotation, t = Math.hypot(a, b, c)
+  const [kx, ky, kz] = t ? [a / t, b / t, c / t] : [0, 0, 0], s = Math.sin(t), k = 1 - Math.cos(t)
+  const m = [1 - k * (ky * ky + kz * kz), -s * kz + k * kx * ky, s * ky + k * kx * kz, s * kz + k * kx * ky, 1 - k * (kx * kx + kz * kz), -s * kx + k * ky * kz, -s * ky + k * kx * kz, s * kx + k * ky * kz, 1 - k * (kx * kx + ky * ky)]
+  const d = [x - camera.centre[0], -(y - camera.centre[1]), z - camera.centre[2]]
+  const l = [m[0] * d[0] + m[1] * d[1] + m[2] * d[2], m[3] * d[0] + m[4] * d[1] + m[5] * d[2], m[6] * d[0] + m[7] * d[1] + m[8] * d[2]]
+  return { u: camera.width / 2 + camera.f * l[0] / l[2], v: camera.height / 2 + camera.f * l[1] / l[2] }
+}
+
 ;(async () => {
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
@@ -40,7 +51,7 @@ function referenceId(name) {
   page.on('console', m => m.type() === 'error' && errors.push(m.text()))
   page.on('request', r => requests.push({ method: r.method(), url: r.url(), body: (r.postDataBuffer() || Buffer.alloc(0)).length }))
 
-  // G12: the whole flow, from the sample room to Furnish with the sample photos.
+  // G12: the whole flow, from the sample room to the Furnish studio with the sample photos.
   await page.goto(BASE)
   await page.getByRole('button', { name: 'Create my room' }).click()
   await page.getByRole('button', { name: /Open 17 m/ }).click()
@@ -48,8 +59,8 @@ function referenceId(name) {
   await page.getByRole('button', { name: 'Use sample photos' }).click()
   await page.getByRole('button', { name: 'Sample photos added' }).waitFor()
   for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) await page.getByRole('button', { name }).click()
-  await page.getByRole('region', { name: 'Add mock furniture' }).getByRole('button', { name: /^Desk/ }).click()
-  await page.getByRole('button', { name: 'Measurements' }).click()
+  await page.getByRole('article', { name: 'LINNMON / ADILS' }).getByRole('button', { name: 'Add to plan' }).click()
+
   // G7: depth runs in a worker the first time a photo is shown; the page must stay responsive.
   await page.evaluate(() => {
     window.__depthLong = []
@@ -59,38 +70,38 @@ function referenceId(name) {
   await page.getByRole('button', { name: 'Side by side' }).click()
   const status = page.locator('#photo-status')
   await page.waitForFunction(() => document.querySelector('#photo-status')?.textContent?.includes('fit good'))
-  check('G12 sample photo aligned in Furnish', (await status.textContent()).includes('fit good'), await status.textContent())
+  check('G12 sample photo aligned in the Furnish studio', (await status.textContent()).includes('fit good'), await status.textContent())
   await page.waitForFunction(() => /Depth (ready|unavailable|too uncertain)/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
   const depthMs = Date.now() - depthStart, depthLong = await page.evaluate(() => window.__depthLong)
   results.measurements.depth = { readyAfterMs: depthMs, longTasks: depthLong, status: await status.textContent() }
   check('G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)', /Depth ready/.test(await status.textContent()) && depthMs < 10000 && !depthLong.some(t => t > 100), results.measurements.depth)
   await page.screenshot({ path: path.join(SHOTS, 'side-by-side.png') })
 
-  const canvas = page.getByRole('img', { name: /^Room photo 1/ })
-  const position = async () => [Number(await page.getByLabel('From left wall (cm)').inputValue()), Number(await page.getByLabel('From top wall (cm)').inputValue())]
-  const pieces = async () => {
-    const box = await canvas.boundingBox()
+  const photo = n => page.getByRole('img', { name: new RegExp(`^Room photo ${n}`) })
+  const pieces = async (n = 1) => {
+    const canvas = photo(n), box = await canvas.boundingBox()
     return JSON.parse(await canvas.getAttribute('data-pieces')).map(p => ({ ...p, x: box.x + p.x, y: box.y + p.y }))
   }
-  const desk = async () => (await pieces()).find(p => p.added)
+  let deskId = null // pieces are named after their preset (mock_desk_…), so remember the first one added
+  const desk = async () => { const all = await pieces(); deskId ??= all.find(p => p.added)?.id; return all.find(p => p.id === deskId) }
+  const at = async () => (await desk()).at
 
-  // G1: a drag in the photo moves the one shared placement; the 2D fields follow.
-  const before = await position(), start = await desk()
+  // G1: a drag in the photo moves the one shared placement.
+  const before = await at(), start = await desk()
   await page.mouse.move(start.x, start.y); await page.mouse.down()
   for (let i = 1; i <= 20; i++) await page.mouse.move(start.x + i * 1.5, start.y + i * 4)
-  await page.mouse.up(); await page.waitForTimeout(200)
-  const after = await position()
-  check('G1 photo drag updates the 2D placement', after[0] !== before[0] || after[1] !== before[1], { before, after })
+  await page.mouse.up(); await page.waitForTimeout(250)
+  const after = await at()
+  check('G1 photo drag moves the shared placement', after[0] !== before[0] || after[1] !== before[1], { before, after })
 
-  // G1: an edit in 2D moves the piece in the photo.
-  // Move it towards the window by 55 cm through the 2D fields; the target spot is free.
-  await page.waitForTimeout(300)
-  const inPhoto = await desk(), target = after[1] - 55
-  await page.getByLabel('From top wall (cm)').fill(String(target))
-  await page.waitForTimeout(300)
-  const moved = await desk(), now = await position()
-  check('G1 2D edit moves the piece in the photo', now[1] === target && Math.hypot(moved.x - inPhoto.x, moved.y - inPhoto.y) > 5,
-    { plan: now, photoFrom: inPhoto, photoTo: moved })
+  // G1: a 2D edit (arrow keys on the floor plan, 1 cm per press) moves the piece in the photo.
+  const inPhoto = await desk()
+  await page.getByRole('img', { name: /Floor plan:/ }).focus()
+  for (let i = 0; i < 40; i++) await page.keyboard.press('ArrowUp')
+  await page.waitForTimeout(250)
+  const moved = await desk()
+  check('G1 2D edit moves the piece in the photo', moved.at[1] === after[1] - 40 && Math.hypot(moved.x - inPhoto.x, moved.y - inPhoto.y) > 5,
+    { plan: [after, moved.at], photoFrom: [inPhoto.x, inPhoto.y], photoTo: [moved.x, moved.y] })
   await page.screenshot({ path: path.join(SHOTS, 'after-drag.png') })
 
   // G8: only furniture this photo confirms may hide new pieces. The plan's desk chair is an estimate
@@ -100,22 +111,24 @@ function referenceId(name) {
 
   // G2: the photo applies the same draft rules as 2D. Dropping the desk onto the bed is refused,
   // and while it hovers there the piece is outlined in red with a live warning.
-  const placed = await position(), bed = (await pieces()).find(p => p.id === 'sample_bed'), from = await desk()
+  const placed = await at(), bed = (await pieces()).find(p => p.id === 'sample_bed'), from = await desk()
   await page.mouse.move(from.x, from.y); await page.mouse.down()
   for (let i = 1; i <= 20; i++) await page.mouse.move(from.x + (bed.x - from.x) * i / 20, from.y + (bed.y - from.y) * i / 20)
   await page.waitForTimeout(150)
   const live = await page.locator('.photo-footer [role=alert]').textContent().catch(() => '')
   await page.screenshot({ path: path.join(SHOTS, 'invalid-drag.png') })
   check('G2 invalid spot warned while dragging', /Releasing here keeps the piece where it was/.test(live), { live })
-  await page.mouse.up(); await page.waitForTimeout(200)
+  await page.mouse.up(); await page.waitForTimeout(250)
   const alert = await page.locator('.furnish-error').textContent().catch(() => '')
-  check('G2 overlap rejected in the photo like in 2D', /not applied/.test(alert) && JSON.stringify(await position()) === JSON.stringify(placed), { alert })
+  check('G2 overlap rejected in the photo like in 2D', /not applied/.test(alert) && JSON.stringify(await at()) === JSON.stringify(placed), { alert })
 
   // G2: a piece kept in place does not move when dragged in the photo.
+  await page.getByRole('button', { name: /^In plan/ }).click()
   await page.getByRole('button', { name: 'Keep in place' }).click()
-  const pinned = await position(), pin = await desk()
+  const pinned = await at(), pin = await desk()
   await page.mouse.move(pin.x, pin.y); await page.mouse.down(); await page.mouse.move(pin.x + 40, pin.y + 40, { steps: 8 }); await page.mouse.up()
-  check('G2 kept-in-place piece stays put in the photo', JSON.stringify(await position()) === JSON.stringify(pinned), { pinned, now: await position() })
+  await page.waitForTimeout(150)
+  check('G2 kept-in-place piece stays put in the photo', JSON.stringify(await at()) === JSON.stringify(pinned), { pinned, now: await at() })
   await page.getByRole('button', { name: 'Allow moving' }).click()
 
   // G5: clear the sample marks and align the window photo by hand with 8 points.
@@ -124,20 +137,22 @@ function referenceId(name) {
   await page.getByRole('button', { name: 'Clear all' }).click()
   const clicks = JSON.parse(fs.readFileSync(path.join(__dirname, 'clicks/round1.json'), 'utf8')).photos.window.points
   const chosen = ['floor_0_0', 'dresser_floor_45_316', 'dresser_floor_45_415', 'desk_floor_281_153', 'desk_top_281_38', 'dresser_top_0_415', 'ceiling_340_0', 'radiator_top_186']
-  const box = await canvas.boundingBox(), scale = Math.min(box.width / W, box.height / H)
-  const left = box.x + (box.width - W * scale) / 2, top = box.y + (box.height - H * scale) / 2
+  const toScreen = async (n, u, v) => {
+    const box = await photo(n).boundingBox(), scale = Math.min(box.width / W, box.height / H)
+    return [box.x + (box.width - W * scale) / 2 + u * scale, box.y + (box.height - H * scale) / 2 + v * scale]
+  }
   const started = Date.now()
   for (const name of chosen) {
     await page.locator(`[data-reference="${referenceId(name)}"]`).click()
-    await page.mouse.click(left + clicks[name].u * scale, top + clicks[name].v * scale)
+    await page.mouse.click(...await toScreen(1, clicks[name].u, clicks[name].v))
   }
   await page.waitForTimeout(200)
   const aligned = await status.textContent()
   check('G5 eight hand marks give a good alignment', /\(good\)/.test(aligned), { status: aligned, ms: Date.now() - started })
   await page.screenshot({ path: path.join(SHOTS, 'align-photo.png') })
-  await page.getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('button', { name: 'Close alignment' }).click()
 
-  // G6: frame times while dragging in side by side, CPU slowed down 4x.
+  // G6: frame times while dragging in side by side, CPU slowed down 4x, depth on.
   await page.getByRole('button', { name: 'Side by side' }).click(); await page.waitForTimeout(300)
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
@@ -161,25 +176,23 @@ function referenceId(name) {
   results.measurements.dragFrames4x = frames
   check('G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)', frames.p95 <= 16.8 && !frames.longTasks.some(t => t > 50), frames)
 
-  // G8: something that is not confirmed by the plan (the real desk chair) hides a new piece behind it.
-  await page.getByRole('region', { name: 'Add mock furniture' }).getByRole('button', { name: /^Side table/ }).click()
-  const moveTo = async (x, y) => {
-    for (const [a, b] of [['From left wall (cm)', 'From top wall (cm)'], ['From top wall (cm)', 'From left wall (cm)']]) {
-      await page.getByLabel('From left wall (cm)').fill('130'); await page.getByLabel('From top wall (cm)').fill('300')
-      await page.getByLabel(a).fill(String(a.includes('left') ? x : y)); await page.getByLabel(b).fill(String(b.includes('left') ? x : y))
-      await page.waitForTimeout(100)
-      if (JSON.stringify(await position()) === JSON.stringify([x, y])) return true
-    }
-    return false
-  }
-  const placedTable = await moveTo(270, 180)
+  // Drop a product onto an aligned photo: it lands at the floor point under the pointer (its centre).
+  // G8: placed behind the real desk chair in the entry photo, depth makes the chair cover it.
   await page.getByRole('button', { name: 'Next room photo' }).click()
   await page.waitForFunction(() => /Depth ready/.test(document.querySelector('#photo-status')?.textContent || ''), null, { timeout: 120000 })
   await page.waitForTimeout(300)
-  const entry = page.getByRole('img', { name: /^Room photo 2/ })
-  const table = JSON.parse(await entry.getAttribute('data-pieces')).find(p => p.added && p.id.startsWith('mock_side_table'))
+  const known = new Set((await pieces(2)).map(p => p.id))
+  const camera = JSON.parse(await photo(2).getAttribute('data-camera'))
+  const target = projectPoint(camera, [270 + 73 / 2, 180 + 50 / 2, 0])
+  const [dropX, dropY] = await toScreen(2, target.u, target.v)
+  const transfer = await page.evaluateHandle(payload => { const data = new DataTransfer(); data.setData('application/roomcraft-product', payload); return data }, JSON.stringify({ productId: 'micke', finish: 'white' }))
+  await photo(2).dispatchEvent('dragover', { dataTransfer: transfer, clientX: dropX, clientY: dropY })
+  await photo(2).dispatchEvent('drop', { dataTransfer: transfer, clientX: dropX, clientY: dropY })
+  await page.waitForTimeout(400)
+  const micke = (await pieces(2)).find(p => p.added && !known.has(p.id))
+  check('Product dropped on the photo lands at the floor point under the pointer', micke && Math.abs(micke.at[0] - 270) <= 1 && Math.abs(micke.at[1] - 180) <= 1, { at: micke?.at })
   await page.screenshot({ path: path.join(SHOTS, 'depth-behind-chair.png') })
-  check('G8 real chair (not confirmed by the plan) hides a new side table behind it', placedTable && table?.depthHidden > 0, { placedTable, depthHiddenCells: table?.depthHidden })
+  check('G8 real chair (not confirmed by the plan) hides the dropped desk behind it', micke?.depthHidden > 0, { depthHiddenCells: micke?.depthHidden })
 
   // G9: no photo data leaves the browser. Only the app's own static files are fetched.
   const origin = new URL(BASE).origin

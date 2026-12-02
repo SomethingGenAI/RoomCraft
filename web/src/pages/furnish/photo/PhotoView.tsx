@@ -14,6 +14,9 @@ import { boxes, inside, paintPhoto, projectPolygon, rayHit } from './render'
 import type { Painted } from './render'
 import { references } from './references'
 import { SAMPLE_IMAGE, sampleAlignment } from './sampleAlignment'
+import { productDragType, readProductDrop } from '../products'
+import type { ProductChoice } from '../products'
+import { useCanvasZoom } from '../../plan/interaction/useCanvasZoom'
 import './photo.css'
 
 type Props = {
@@ -27,6 +30,14 @@ type Props = {
   onSelect: (id: string) => void
   onPreview: (room: RoomDraft) => void
   onCommit: (room: RoomDraft) => void
+  /** A product dropped on the photo, placed at the floor point under the pointer (plan cm). */
+  onProductDrop?: (choice: ProductChoice, point: { x: number; y: number }) => void
+  /** Image-only view: zoom and pan change how the photo is shown, never room coordinates. */
+  zoom?: number
+  onZoom?: (zoom: number) => void
+  panMode?: boolean
+  /** Changes when "Fit to view" is pressed; resets panning. */
+  resetKey?: number
 }
 
 type Loaded = { source: HTMLCanvasElement | HTMLImageElement; width: number; height: number }
@@ -60,7 +71,7 @@ function loadPhoto(file: File): Promise<Loaded> {
 const SAMPLE_NAME = /^sample-(window|entry|bed|desk)\.webp$/
 type Drag = { id: string; z: number; dx: number; dy: number; last?: { x: number; y: number }; next?: RoomDraft }
 
-export function PhotoView({ photos, room, saved, selected, locked, onSelect, onPreview, onCommit }: Props) {
+export function PhotoView({ photos, room, saved, selected, locked, onSelect, onPreview, onCommit, onProductDrop, zoom = 1, onZoom, panMode = false, resetKey = 0 }: Props) {
   const [chosen, setChosen] = useState<File | null>(null)
   const file = photos.find(photo => photo === chosen) ?? photos[0]
   const index = photos.indexOf(file)
@@ -71,6 +82,12 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   const [activeMark, setActiveMark] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
   const canvas = useRef<HTMLCanvasElement>(null)
+  const viewport = useRef<HTMLDivElement>(null)
+  const [offset, setOffset] = useState({ x: 0, y: 0, key: '' })
+  const view = `${resetKey}:${photos.indexOf(file)}`
+  const pan = offset.key === view ? offset : { x: 0, y: 0 }
+  const panDrag = useRef<{ x: number; y: number; left: number; top: number } | null>(null)
+  useCanvasZoom(viewport, zoom, value => onZoom?.(value), factor => onZoom?.(zoom * factor))
   const painted = useRef<Painted[]>([])
   const drag = useRef<Drag | null>(null)
   const markDrag = useRef<string | null>(null)
@@ -123,8 +140,8 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
 
   /** Canvas pixels per photo pixel and the photo's offset, fitted into the canvas. */
   function fit(element: HTMLCanvasElement, size: Loaded) {
-    const scale = Math.min(element.clientWidth / size.width, element.clientHeight / size.height)
-    return { scale, left: (element.clientWidth - size.width * scale) / 2, top: (element.clientHeight - size.height * scale) / 2 }
+    const scale = Math.min(element.clientWidth / size.width, element.clientHeight / size.height) * zoom
+    return { scale, left: (element.clientWidth - size.width * scale) / 2 + pan.x, top: (element.clientHeight - size.height * scale) / 2 + pan.y }
   }
 
   function paint() {
@@ -149,8 +166,11 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     }
     if (aligning && alignment) paintMarks(ctx, scale, left, top)
     // Where each piece appears, in CSS pixels of the canvas: lets end-to-end tests find furniture.
+    // The solved camera and each piece's plan position, for the same purpose.
+    element.dataset.camera = camera ? JSON.stringify(camera) : ''
+    const planAt = new Map(boxes(room).map(box => [box.id, [box.x0, box.y0]]))
     element.dataset.pieces = JSON.stringify(painted.current.map(({ id, added, hull, depthHidden }) => ({
-      id, added, depthHidden,
+      id, added, depthHidden, at: planAt.get(id),
       x: Math.round(left + scale * hull.reduce((sum, p) => sum + p.u, 0) / hull.length),
       y: Math.round(top + scale * hull.reduce((sum, p) => sum + p.v, 0) / hull.length),
     })))
@@ -207,15 +227,20 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   })
 
   /** Pointer position in photo pixels. */
-  function photoPoint(event: React.PointerEvent<HTMLCanvasElement>) {
-    const element = event.currentTarget, size = current?.loaded
-    if (!size) return null
+  function photoPoint(event: { clientX: number; clientY: number }) {
+    const element = canvas.current, size = current?.loaded
+    if (!size || !element) return null
     const bounds = element.getBoundingClientRect(), { scale, left, top } = fit(element, size)
     return { u: (event.clientX - bounds.left - left) / scale, v: (event.clientY - bounds.top - top) / scale, scale }
   }
 
   function down(event: React.PointerEvent<HTMLCanvasElement>) {
     if (event.button !== 0) return
+    if (panMode) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+      panDrag.current = { x: event.clientX, y: event.clientY, left: pan.x, top: pan.y }
+      return
+    }
     const point = photoPoint(event)
     if (!point || !current?.loaded) return
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -251,6 +276,8 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   const pending = useRef<{ u: number; v: number } | null>(null)
   const moveFrame = useRef(0)
   function move(event: React.PointerEvent<HTMLCanvasElement>) {
+    const start = panDrag.current
+    if (start) { setOffset({ x: start.left + event.clientX - start.x, y: start.top + event.clientY - start.y, key: view }); return }
     const point = photoPoint(event)
     if (!point || (!markDrag.current && !drag.current)) return
     pending.current = point
@@ -279,6 +306,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   }
 
   function up() {
+    panDrag.current = null
     if (moveFrame.current) { cancelAnimationFrame(moveFrame.current); flushMove() }
     markDrag.current = null
     const active = drag.current
@@ -287,6 +315,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
   }
 
   function cancel() {
+    panDrag.current = null
     cancelAnimationFrame(moveFrame.current); moveFrame.current = 0; pending.current = null
     markDrag.current = null
     if (drag.current?.next) onPreview(saved)
@@ -325,17 +354,32 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     return [...out]
   }, [refs])
 
-  return <section className="furnish-photos photo-view" aria-label="Room photos" onKeyDown={event => {
+  /** Drop a product on the photo: it goes where the floor under the pointer is, as in 2D. */
+  function dropProduct(event: React.DragEvent<HTMLElement>) {
+    const choice = readProductDrop(event.dataTransfer)
+    if (!choice) return
+    event.preventDefault()
+    const point = photoPoint(event)
+    const floor = point && camera && !aligning ? pixelToPlane(camera, point.u, point.v) : null
+    const [w, d] = roomSize(saved)
+    if (floor && floor.x >= 0 && floor.y >= 0 && floor.x <= w && floor.y <= d) onProductDrop?.(choice, { x: Math.round(floor.x), y: Math.round(floor.y) })
+    else setNotice(camera ? 'Drop furniture onto the floor of the room.' : 'Align this photo first to place furniture in it.')
+  }
+
+  return <section className="furnish-photos photo-view" aria-label="Room photos" onDragOver={event => {
+    if (event.dataTransfer.types.includes(productDragType)) event.preventDefault()
+  }} onDrop={dropProduct} onKeyDown={event => {
     if (aligning || event.target !== event.currentTarget && !(event.target as HTMLElement).classList.contains('photo-arrow')) return
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); browse(event.key === 'ArrowLeft' ? -1 : 1) }
   }}>
     <div className="photo-layout">
       <div className="furnish-photo-stage photo-stage">
-        {current?.failed
+        <div ref={viewport} className="photo-viewport">{current?.failed
           ? <p role="alert">This photo could not be displayed. Choose another photo.</p>
           : <canvas ref={canvas} tabIndex={0} role="img" aria-label={`Room photo ${index + 1}: ${file.name}`} aria-describedby="photo-status"
             className={aligning ? 'is-aligning' : ''}
-            onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onKeyDown={keys} />}
+            style={{ cursor: panMode ? 'grab' : undefined }} data-zoom={zoom} data-pan={`${pan.x},${pan.y}`}
+            onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onKeyDown={keys} />}</div>
         <button type="button" className="photos-arrow photos-previous photo-arrow" aria-label="Previous room photo" disabled={index === 0} onClick={() => browse(-1)}>‹</button>
         <button type="button" className="photos-arrow photos-next photo-arrow" aria-label="Next room photo" disabled={index === photos.length - 1} onClick={() => browse(1)}>›</button>
         <span className="photos-count">{index + 1} / {photos.length}</span>
@@ -374,7 +418,6 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
       {current?.loaded && <button type="button" className="secondary" onClick={() => { setAligning(!aligning); setActiveMark(null); setNotice('') }}>
         {aligning ? 'Close alignment' : result ? 'Adjust alignment' : 'Align photo'}
       </button>}
-      <p className="photo-caveat">Photo previews are drawn from your plan. Fit, walkway and budget checks are still pending.</p>
     </div>
   </section>
 }

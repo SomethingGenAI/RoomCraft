@@ -8,13 +8,14 @@ import type { ElementSelection as Selection } from '../model/elements'
 
 type Props = {
   mock?: boolean
+  compact?: boolean
   room: RoomDraft; selection: Selection; measurements: boolean
   onSave: (room: RoomDraft) => void; onClose: () => void
   onRotate: (direction: -1 | 1) => void
 }
 
 /** Properties update immediately; dragging keeps the same fields in sync. */
-export function PieceForm({ mock = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
+export function PieceForm({ mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
   const { opening, owned, label, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
@@ -37,10 +38,10 @@ export function PieceForm({ mock = false, room, selection, measurements, onSave,
   }
 
   return <form ref={form} onSubmit={event => event.preventDefault()} onChange={applyEdit}>
-    <div className="selected-head">
+    {!compact && <div className="selected-head">
       <span className="selected-thumb">{owned ? <FurniturePreview name={label} width={width} depth={depth} height={height} shape={shape} /> : <PlanIcon name={kind} />}</span>
       <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
-    </div>
+    </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
@@ -53,7 +54,7 @@ export function PieceForm({ mock = false, room, selection, measurements, onSave,
       {(owned || kind === 'radiator') && <Measurement name="height" label="Height" min={1} value={height} />}
       {kind === 'window' && <Measurement name="sill" label="Sill height" value={opening?.kind === 'window' ? opening.sill_height_cm : 90} />}
     </div></fieldset>
-    {!onWall && measurements && <fieldset className="property-section"><legend>Distance to the nearest wall</legend>
+    {!onWall && measurements && <fieldset className="property-section"><legend>{compact ? 'Wall distances' : 'Distance to the nearest wall'}</legend>
       <div className="feature-fields">
         <Measurement name="x" label="From left wall" value={x} />
         <Measurement name="y" label="From top wall" value={y} />
@@ -61,7 +62,7 @@ export function PieceForm({ mock = false, room, selection, measurements, onSave,
         <Measurement name="bottom" label="From bottom wall" value={bottom} min={-850} />
       </div>
     </fieldset>}
-    {owned && <div className="field"><span>Rotation</span><div className="rotation-controls" role="group" aria-label="Rotation">
+    {owned && !compact && <div className="field"><span>Rotation</span><div className="rotation-controls" role="group" aria-label="Rotation">
         <button type="button" aria-label="Rotate left 90 degrees" onClick={() => onRotate(-1)}><PlanIcon name="rotateLeft" /></button>
         <output aria-label="Current rotation">{owned.placement?.rotation ?? 0}°</output>
         <button type="button" aria-label="Rotate right 90 degrees" onClick={() => onRotate(1)}><PlanIcon name="rotateRight" /></button>

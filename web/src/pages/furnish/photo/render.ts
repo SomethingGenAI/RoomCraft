@@ -1,6 +1,7 @@
 import { ownedRects } from '../../plan/model/room'
 import type { RoomDraft } from '../../plan/model/room'
 import { isMockFurniture } from '../mocks'
+import { studioProducts } from '../products'
 import { imageOf, NEAR_CM, rotationMatrix, toCamera } from './camera'
 import type { Camera, Vec3 } from './camera'
 import { modelParts } from './models'
@@ -23,9 +24,15 @@ export function boxes(room: RoomDraft): Box[] {
     const item = room.owned_items.find(owned => owned.id === rect.id)!
     return {
       id: rect.id, x0: rect.x_cm, y0: rect.y_cm, x1: rect.x_cm + rect.w_cm, y1: rect.y_cm + rect.d_cm, h: item.height_cm,
-      added: isMockFurniture(rect.id), label: item.label ?? '', w: item.w_cm, d: item.d_cm, rotation: item.placement?.rotation ?? 0,
+      added: isMockFurniture(rect.id), label: kindLabel(item), w: item.w_cm, d: item.d_cm, rotation: item.placement?.rotation ?? 0,
     }
   })
+}
+
+/** Products are named after the product (e.g. LINNMON); their preset says what kind of piece it is. */
+function kindLabel(item: RoomDraft['owned_items'][number]): string {
+  const product = studioProducts.find(product => product.id === (item as { product_id?: string }).product_id)
+  return product?.preset.name ?? item.label ?? ''
 }
 
 type Face = { corners: Vec3[]; normal: Vec3; shade: number }

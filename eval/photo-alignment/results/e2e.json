@@ -1,21 +1,21 @@
 {
  "base": "http://localhost:4173",
  "checks": {
-  "G12 sample photo aligned in Furnish": {
+  "G12 sample photo aligned in the Furnish studio": {
    "ok": true,
    "detail": "Aligned with sample marks · fit good (1.8 px). Measuring depth… Drag a new piece to move it; the 2D plan follows."
   },
   "G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)": {
    "ok": true,
    "detail": {
-    "readyAfterMs": 2775,
+    "readyAfterMs": 3388,
     "longTasks": [
-     73
+     81
     ],
     "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
    }
   },
-  "G1 photo drag updates the 2D placement": {
+  "G1 photo drag moves the shared placement": {
    "ok": true,
    "detail": {
     "before": [
@@ -23,8 +23,8 @@
      10
     ],
     "after": [
-     74,
-     255
+     79,
+     259
     ]
    }
   },
@@ -32,23 +32,23 @@
    "ok": true,
    "detail": {
     "plan": [
-     74,
-     200
+     [
+      79,
+      259
+     ],
+     [
+      79,
+      219
+     ]
     ],
-    "photoFrom": {
-     "id": "mock_desk_93b603b4838443a8b950db63224b440d",
-     "added": true,
-     "depthHidden": 0,
-     "x": 839.5,
-     "y": 535.171875
-    },
-    "photoTo": {
-     "id": "mock_desk_93b603b4838443a8b950db63224b440d",
-     "added": true,
-     "depthHidden": 0,
-     "x": 842.5,
-     "y": 505.171875
-    }
+    "photoFrom": [
+     802.5,
+     563.171875
+    ],
+    "photoTo": [
+     804.5,
+     539.171875
+    ]
    }
   },
   "G8 unconfirmed plan chair does not cover new furniture": {
@@ -56,7 +56,7 @@
    "detail": [
     "sample_desk",
     "sample_dresser",
-    "mock_desk_93b603b4838443a8b950db63224b440d",
+    "mock_desk_46028e71dac64e01a6f82c0616cc1aa0",
     "sample_bed"
    ]
   },
@@ -76,12 +76,12 @@
    "ok": true,
    "detail": {
     "pinned": [
-     74,
-     200
+     79,
+     219
     ],
     "now": [
-     74,
-     200
+     79,
+     219
     ]
    }
   },
@@ -89,30 +89,38 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 584
+    "ms": 661
    }
   },
   "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)": {
    "ok": true,
    "detail": {
-    "frames": 204,
+    "frames": 147,
     "p50": 16.7,
-    "p95": 16.8,
-    "max": 33.4,
+    "p95": 16.7,
+    "max": 33.3,
     "longTasks": []
    }
   },
-  "G8 real chair (not confirmed by the plan) hides a new side table behind it": {
+  "Product dropped on the photo lands at the floor point under the pointer": {
    "ok": true,
    "detail": {
-    "placedTable": true,
-    "depthHiddenCells": 704
+    "at": [
+     271,
+     181
+    ]
+   }
+  },
+  "G8 real chair (not confirmed by the plan) hides the dropped desk behind it": {
+   "ok": true,
+   "detail": {
+    "depthHiddenCells": 781
    }
   },
   "G9 no uploads and no requests to other hosts": {
    "ok": true,
    "detail": {
-    "total": 26,
+    "total": 42,
     "outside": [],
     "uploads": []
    }
@@ -124,21 +132,21 @@
  },
  "measurements": {
   "depth": {
-   "readyAfterMs": 2775,
+   "readyAfterMs": 3388,
    "longTasks": [
-    73
+    81
    ],
    "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
   },
   "dragFrames4x": {
-   "frames": 204,
+   "frames": 147,
    "p50": 16.7,
-   "p95": 16.8,
-   "max": 33.4,
+   "p95": 16.7,
+   "max": 33.3,
    "longTasks": []
   },
   "requests": {
-   "total": 26,
+   "total": 42,
    "outside": [],
    "uploads": []
   }
