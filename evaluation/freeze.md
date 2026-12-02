@@ -8,6 +8,23 @@ language cases in an ignored/private directory. Do not include names, addresses 
 identifiers. Preserve source attribution and anonymous measurement/label provenance. The
 existing development runner still rejects allocated held-out sources before opening them.
 
+## Human preparation handoff (proposed, 2 December)
+
+ROO-22 is assigned to Nam and currently targets **8 December** in Linear; this is a tracker
+target, not a confirmed official midterm date. Confirm collectors, reviewers and dates before
+promising a completed freeze. No held-out content was opened for this planning update.
+
+| Required work | Coordination / acceptance | Timing |
+| --- | --- | --- |
+| At least 10 real measured rooms, anonymous provenance and three budgets each | Nam coordinates A; individual collectors and access remain unconfirmed | Before the agreed freeze; confirm against the 8 December tracker target |
+| 40 held-out wishes and 40 edits with expected results | Proposed B coordination: Zishan/Ishani; team/pilot authors and two label reviewers still need confirmation | Author and review before sealing; keep separate from tuning data |
+| Review AI-authored development labels and align scoring projections with B's real contracts | Nam with Ishani/Zishan; two human reviewers, no AI approval substituted | Before using these labels as an approved tuning reference |
+| Curate the 20 allocated held-out synthetic rooms and seal the complete inventory | Nam coordinates the authorized preparation; record source groups, manifest digest and actual freeze date | After measurements/labels are ready, at the team-agreed midterm freeze |
+
+Agents can validate supplied formats and prepare tooling. They cannot supply real measurements,
+human ratings or evidence of participant consent. ROO-38's five-room physical checks and the
+UAT with at least five target users remain separate from preparing this inventory.
+
 ## Index and input contract
 
 `FreezeIndex` in `freeze.py` defines the offline inventory. It embeds the existing `SourceSplit`,

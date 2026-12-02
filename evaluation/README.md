@@ -36,9 +36,19 @@ labels remain AI-authored and human-review-pending. Ten real rooms and the held-
 edits are still missing; tooling is not a freeze. No held-out, physical, style or UAT results
 are claimed. The isolated baseline/final runners and optional Feng Shui belong to later slices.
 
-The evidence pipeline is source → validated conversion → development variant → solver →
-independent release checker → repeated-check consistency log. Original-layout source-rule
-comparison is a separate path. Synthetic product facts never enter the production catalogue.
+```mermaid
+flowchart LR
+  S[Development source archives] --> C[Validated conversion]
+  C --> V[Authored room variants]
+  V --> P[CP-SAT placement]
+  P --> K[Independent release checker]
+  K --> R[Repeat-check consistency log]
+  S --> A[Separate source-rule audit]
+  A --> E[Original-layout results]
+```
+
+The source audit implements the dataset's rules separately; the repeated release check is
+not another independent K1 experiment. Synthetic product facts never enter the production catalogue.
 
 ## Source and conversion
 
