@@ -60,6 +60,7 @@ export function reviewItems(plan: Plan, room: Room) {
       price: item.source === 'catalogue' ? item.snapshot.price_cents : 0,
       delivery: item.source === 'catalogue' ? item.snapshot.delivery_fee_cents : 0,
       checked: item.source === 'catalogue' ? item.snapshot.price_checked_at : null,
+      image: '', description: '', store: '', url: '', unpriced: false,
     }
   })
 }

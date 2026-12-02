@@ -1,13 +1,29 @@
 import { useEffect, useState } from 'react'
-import type { Plan, Room } from '../../../../schema/ts/roomcraft'
+import type { Plan } from '../../../../schema/ts/roomcraft'
+import type { RoomDraft } from '../plan/model/room'
+import type { MockFurniture } from '../furnish/mocks'
+import { RoomPhotos } from '../furnish/RoomPhotos'
 import { dimensions, euro, reviewIssue, reviewItems } from './review'
+import { draftItems, floorArea } from './preview'
+import { ReviewPlan } from './ReviewPlan'
 import './review.css'
 
-type Props = { room: Room; plan?: Plan | null; onBack: () => void }
+type Props = {
+  room: RoomDraft; plan?: Plan | null; onBack: () => void
+  mocks?: MockFurniture; photos?: File[]; budgetCents?: number
+  onBudgetChange?: (cents: number) => void
+}
+const Ai = () => <small className="review-ai">(AI)</small>
+const concepts = [
+  ['A dedicated place to focus', 'A defined study area brings a little more focus to your daily routine.'],
+  ['A corner to slow down', 'Soft textures and warm wood create a welcoming place to unwind.'],
+  ['More space, less clutter', 'Thoughtful storage helps make room for the things you love.'],
+]
 
-/** Screen and PDF use the same document. No plan is stored or uploaded here. */
-export default function ReviewPage({ room, plan = null, onBack }: Props) {
-  const [check, setCheck] = useState<{ room: Room; plan: Plan | null; issue: string } | null>(null)
+/** A requested mock preview can be exported, but never becomes a verified plan. */
+export default function ReviewPage({ room, plan = null, mocks, photos = [], budgetCents = 45000, onBudgetChange, onBack }: Props) {
+  const [check, setCheck] = useState<{ room: RoomDraft; plan: Plan | null; issue: string } | null>(null)
+  const [view, setView] = useState('2D')
   useEffect(() => {
     let active = true
     void reviewIssue(plan, room).catch(() => 'The plan could not be checked. Try again before exporting.').then(issue => {
@@ -15,52 +31,55 @@ export default function ReviewPage({ room, plan = null, onBack }: Props) {
     })
     return () => { active = false }
   }, [room, plan])
-  // Hide old content immediately, including while a newer input is being checked.
   const issue = check && check.room === room && check.plan === plan ? check.issue : 'Checking the plan…'
-  const ready = issue === '' && plan?.verification
-  return <section className="review-page" aria-label="Room review" data-review-ready={ready ? 'true' : 'false'}>
-    <div className="review-actions">
-      <p>{ready ? 'Keep a copy of your room and shopping list.' : 'Review and PDF export unlock after a successful plan check.'}</p>
-      <button className="primary" type="button" disabled={!ready} onClick={() => { if (ready) window.print() }}>Export PDF</button>
-    </div>
-    {!ready ? <div className="review-blocked" role="status"><h2>Your plan is not ready to export</h2><p>{issue}</p><button className="secondary" type="button" onClick={onBack}>Return to Furnish</button></div> : <>
-      <p className="review-print-help">Choose Save as PDF in the print dialog. Your project stays in this session.</p>
-      <ReviewDocument room={room} plan={plan} />
-    </>}
-  </section>
-}
-
-function ReviewDocument({ room, plan }: { room: Room; plan: Plan }) {
-  const items = reviewItems(plan, room), verification = plan.verification!
+  const draft = !plan && mocks !== undefined
+  const printable = draft || issue === ''
+  const rows = draft ? draftItems(room, mocks.items) : printable && plan ? reviewItems(plan, room) : []
+  const added = rows.filter(item => !item.owned)
+  const subtotal = added.reduce((sum, item) => sum + item.price, 0)
+  const delivery = added.reduce((sum, item) => sum + item.delivery, 0)
+  const total = plan?.verification?.total_cents ?? subtotal + delivery
+  const budget = plan?.budget_cents ?? budgetCents
+  const remaining = budget - total
+  const percent = budget > 0 ? Math.round(total / budget * 100) : null
   const width = Math.max(...room.outline.map(point => point.x_cm))
   const depth = Math.max(...room.outline.map(point => point.y_cm))
-  const delivery = items.reduce((sum, item) => sum + item.delivery, 0)
-  return <article className="review-document">
-    <header className="review-document-head"><div><p className="review-brand">RoomCraft</p><h2>{room.name || 'Your room'}</h2><p>Verified against your entered measurements</p></div><p className="review-status">Checks passed</p></header>
-    <section className="review-room" aria-labelledby="review-measurements">
-      <div><h3 id="review-measurements">Your measured room</h3><dl>
-        <div><dt>Bounding size</dt><dd>{width} × {depth} cm</dd></div>
-        <div><dt>Ceiling height</dt><dd>{room.ceiling_height_cm} cm</dd></div>
-        <div><dt>Room revision</dt><dd>{room.revision}</dd></div>
-      </dl><p>Wall lengths, clockwise from the first corner:</p><ol>{room.outline.map((point, index) => {
-        const next = room.outline[(index + 1) % room.outline.length]
-        return <li key={index}>Wall {index + 1}: {Math.abs(next.x_cm - point.x_cm) + Math.abs(next.y_cm - point.y_cm)} cm</li>
-      })}</ol></div>
-      <figure><svg className="review-plan" viewBox={`-20 -20 ${width + 40} ${depth + 40}`} role="img" aria-label="Verified furniture footprints in the measured room">
-        <polygon points={room.outline.map(point => `${point.x_cm},${point.y_cm}`).join(' ')} fill="#fffefd" stroke="#67482f" strokeWidth="3" />
-        {(room.obstacles ?? []).map(item => <rect key={item.id} x={item.x_cm} y={item.y_cm} width={item.w_cm} height={item.d_cm} fill="#f5dcc8"><title>{item.label || item.kind}</title></rect>)}
-        {items.map((item, index) => {
-          const { x_cm, y_cm, rotation } = item.placement, turned = rotation === 90 || rotation === 270
-          const w = turned ? item.d_cm : item.w_cm, d = turned ? item.w_cm : item.d_cm
-          return <g key={item.id}><rect x={x_cm} y={y_cm} width={w} height={d} fill={item.owned ? '#ece8e1' : '#dcc7af'} stroke="#67482f"><title>{item.name}: {dimensions(item)}</title></rect><text x={x_cm + w / 2} y={y_cm + d / 2} textAnchor="middle" dominantBaseline="central" fontSize="12">{index + 1}</text></g>
-        })}
-      </svg><figcaption>Furniture footprints; numbers match the list. Use the centimetre values when measuring.</figcaption></figure>
-    </section>
-    <section aria-labelledby="review-furniture"><h3 id="review-furniture">Furniture and shopping list</h3><div className="review-table-scroll"><table>
-      <thead><tr><th scope="col">Piece</th><th scope="col">Width × depth × height</th><th scope="col">Price</th><th scope="col">Delivery</th></tr></thead>
-      <tbody>{items.map((item, index) => <tr key={item.id}><th scope="row">{index + 1}. {item.name}<small>{item.owned ? 'Already owned' : `Price checked: ${item.checked}`}</small><small>x {item.placement.x_cm}, y {item.placement.y_cm} cm · {item.placement.rotation}°</small></th><td>{dimensions(item)}</td><td>{euro(item.price)}</td><td>{euro(item.delivery)}</td></tr>)}</tbody>
-    </table></div>{!items.length && <p>No furniture in this plan.</p>}</section>
-    <dl className="review-totals"><div><dt>Furniture</dt><dd>{euro(verification.total_cents - delivery)}</dd></div><div><dt>Delivery (per item)</dt><dd>{euro(delivery)}</dd></div><div className="review-total"><dt>Total including delivery</dt><dd>{euro(verification.total_cents)}</dd></div><div><dt>Your budget</dt><dd>{euro(plan.budget_cents)}</dd></div></dl>
-    <footer className="review-evidence"><p>Plan {plan.id} · Checked {verification.checked_at} · Checker {verification.checker_version}</p><p>Catalogue snapshot: {plan.catalogue_snapshot}</p><p>Verification: {verification.input_hash}</p><p>Prices are the recorded snapshot, not a live quote. No order has been placed.</p></footer>
-  </article>
+  return <section className="review-page" aria-label="Room review" data-review-printable={printable}>
+    <div className="review-actions">
+      <button className="secondary" type="button" onClick={onBack}>Back to Furnish</button>
+      <button className="primary" type="button" disabled={!printable} onClick={() => { if (printable) window.print() }}>Export PDF</button>
+    </div>
+    {!printable ? <div className="review-blocked" role="status"><h2>Your plan is not ready to export</h2><p>{issue}</p><button className="secondary" type="button" onClick={onBack}>Return to Furnish</button></div> : <article className="review-document">
+      <header className="review-report-head"><strong>RoomCraft</strong><h2>{room.name || 'My room'}</h2><p>Your ideas, brought together in one plan.</p></header>
+      <aside className="review-order-note"><strong>Before you order</strong><p>Confirm dimensions, current prices, availability and delivery with the retailer. {draft ? 'Design preview: prices are sample estimates; fit and clearance have not been verified.' : 'Verified against your entered measurements. Prices include the recorded delivery estimate.'}</p>{added.some(item => item.unpriced) && <p>Some pieces are not priced; totals include priced pieces only.</p>}</aside>
+      <section className="review-overview" aria-label="Room summary">
+        <div className="review-story"><div><p className="review-kicker">Your room concept <Ai /></p><h2>A calmer space for everyday life. <Ai /></h2><p>A comfortable place to work, a corner to unwind, and a little more room for the things you love. Warm wood, soft neutrals and an open feel bring your ideas together. <Ai /></p>
+          <div className="review-style"><span className="review-palette" aria-hidden="true">{['#d8b992', '#e8dfd3', '#f8f6f1', '#77756f'].map(color => <i key={color} style={{ background: color }} />)}</span><span>Scandinavian · Warm wood · Soft neutrals <Ai /></span></div>
+        </div><div className={`review-budget${remaining < 0 ? ' over-budget' : ''}`}>
+          <p>Estimated total incl. delivery</p><div className="review-budget-main"><strong>{euro(total)}</strong><span>of {onBudgetChange && draft ? <><label className="review-budget-editor"><span className="sr-only">Budget in euros</span>€ <input aria-label="Budget in euros" type="number" min="0" max="100000" step="0.01" value={budget / 100} onChange={event => {
+            const value = event.currentTarget.valueAsNumber
+            if (Number.isFinite(value) && value >= 0 && value <= 100000) onBudgetChange(Math.round(value * 100))
+          }} /></label><span className="review-budget-print">{euro(budget)}</span></> : euro(budget)} budget</span></div>
+          <div className="review-budget-track" role="meter" aria-label="Budget used" aria-valuemin={0} aria-valuemax={Math.max(budget, total, 1)} aria-valuenow={total} aria-valuetext={percent === null ? 'No budget set' : `${percent}% of budget`}><span style={{ width: `${budget > 0 ? Math.min(100, total / budget * 100) : total ? 100 : 0}%` }} /></div>
+          <div className="review-budget-bottom"><span>{percent === null ? 'No budget set' : `${percent}% of budget`}</span><strong>{euro(Math.abs(remaining))} {remaining < 0 ? 'over budget' : 'remaining'}</strong></div>
+        </div></div>
+        <div className="review-stats"><div><strong>{floorArea(room).toFixed(2)} m²</strong><span>Floor area</span></div><div><strong>{added.length}</strong><span>New furniture pieces</span></div><div><strong>Scandinavian</strong><span>Room style</span></div></div>
+      </section>
+      <div className="review-grid"><section className="review-panel" aria-label="Your final room plan">
+        <header className="review-panel-head"><h2>Your final room plan</h2><div className="review-view-tabs" role="group" aria-label="Room views">{['2D', 'Photos', '3D'].map(tab => <button key={tab} type="button" aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>)}</div></header>
+        <div className="review-plan-area"><div className={`review-floorplan${view !== '2D' ? ' review-view-hidden' : ''}`}><ReviewPlan room={room} rows={rows} /></div>
+          {view === 'Photos' && <div className="review-other-view"><RoomPhotos files={photos} /></div>}
+          {view === '3D' && <p className="review-other-view review-3d" role="status">Your 3D view will appear here.</p>}
+        </div><div className="review-plan-key"><span><i>1</i> New furniture</span><span>Numbers match the shopping list</span></div>
+      </section><section className="review-panel"><header className="review-panel-head"><h2>From ideas to your room <Ai /></h2></header><div className="review-outcomes"><p>Here is how your room concept comes together. <Ai /></p>{concepts.map(([title, text], index) => <div className="review-outcome" key={title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title} <Ai /></h3><p>{text} <Ai /></p></div></div>)}
+        <dl className="review-room-facts"><div><dt>Room dimensions</dt><dd>{width} × {depth} cm</dd></div><div><dt>Ceiling height</dt><dd>{room.ceiling_height_cm} cm</dd></div></dl>
+      </div></section></div>
+      <section className="review-panel review-shopping"><header className="review-panel-head"><h2>Your shopping list</h2><span>{added.length} new {added.length === 1 ? 'piece' : 'pieces'} to buy</span></header>
+        <div className="review-table-scroll"><table><thead><tr><th scope="col">Furniture</th><th scope="col">Retailer</th><th scope="col">Width × depth × height</th><th scope="col" className="review-price">Price</th></tr></thead><tbody>
+          {added.map((item, index) => <tr key={item.id}><th scope="row"><div className="review-product"><span>{String(index + 1).padStart(2, '0')}</span>{item.image && <img src={item.image} alt="" />}<div><strong>{item.name}</strong>{item.description && <small>{item.description}</small>}{!draft && <small>x {item.placement.x_cm}, y {item.placement.y_cm} cm · {item.placement.rotation}°</small>}</div></div></th><td>{item.store || '—'}{item.url && <a href={item.url} target="_blank" rel="noreferrer">View product ↗</a>}</td><td>{dimensions(item)}</td><td className="review-price">{item.unpriced ? 'Not priced' : euro(item.price)}</td></tr>)}
+        </tbody></table></div>{!added.length && <p className="review-empty">No new furniture yet. Add pieces in Furnish to build your shopping list.</p>}
+        <dl className="review-totals"><div><dt>Furniture subtotal</dt><dd>{euro(subtotal)}</dd></div><div><dt>Estimated delivery</dt><dd>{euro(delivery)}</dd></div><div className="review-total"><dt>Estimated total</dt><dd>{euro(total)}</dd></div></dl>
+      </section>
+    </article>}
+  </section>
 }

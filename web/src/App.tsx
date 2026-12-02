@@ -18,7 +18,7 @@ const steps = [
   { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
   { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
   { label: 'Furnish', title: 'Furnish your room', description: 'Arrange your existing furniture and explore your room in 2D.', next: 'Review my room' },
-  { label: 'Review', title: 'Your room at a glance', description: 'Review your checked plan and export a PDF with measurements and costs.', next: '' },
+  { label: 'Review', title: 'My room', description: 'Your ideas, brought together in one plan.', next: '' },
 ]
 
 export default function App() {
@@ -29,6 +29,7 @@ export default function App() {
   const [photos, setPhotos] = useState<File[]>([])
   const [picks, setPicks] = useState(createPicks)
   const [mocks, setMocks] = useState<MockFurniture>({ items: [], pins: [] })
+  const [budgetCents, setBudgetCents] = useState(45000)
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
@@ -60,6 +61,7 @@ export default function App() {
       setPhotos([])
       setPicks(createPicks())
       setMocks({ items: [], pins: [] })
+      setBudgetCents(45000)
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -71,6 +73,7 @@ export default function App() {
     setPhotos([])
     setPicks(createPicks())
     setMocks({ items: [], pins: [] })
+    setBudgetCents(45000)
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -130,7 +133,7 @@ export default function App() {
             ) : step === 4 && room ? (
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
             ) : step === 5 && room ? (
-              <ReviewPage room={room} onBack={() => goToStep(4)} />
+              <ReviewPage room={room} mocks={mocks} photos={photos} budgetCents={budgetCents} onBudgetChange={setBudgetCents} onBack={() => goToStep(4)} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>

@@ -233,3 +233,30 @@ The product panel contains 16 explicit mock fixtures with copied reference image
 The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
 
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
+
+
+### Review visual follow-up (2026-12-01, Dennis request)
+
+Use Dennis's supplied roomcraft-review-final.html and one-page My Room sample PDF as
+visual references. This supersedes the earlier blocked-only mock UI: Dennis explicitly
+requests an exportable design preview of the current dummy furnishings. Real Plan results
+still require the existing verification/freshness gate; a supplied failed or stale Plan
+cannot fall back to the mock preview. The preview never claims verified fit or budget.
+
+Room area, piece counts, dimensions, product links and the shopping list follow session
+state. Reuse Plan furniture art and number only new items. Original photos can be browsed;
+3D remains a placeholder. PDF always prints the 2D plan, including when another view is open.
+Keep Scandinavian, Warm wood and Soft neutrals as requested. Concept and ideas copy use
+small (AI) markers for future output; no AI request is made by this UI.
+
+Review-only mock estimates stay outside catalogue and solver input. Three products retain
+the supplied HTML's prices and combined delivery; the other known fixtures have explicit
+illustrative estimates. Unknown fixtures show Not priced and a partial-total note. Before
+you order moves above the overview and identifies the unverified sample estimates. Remove
+the example-project/catalogue closing copy. No current retailer-price claim is made.
+
+The current stack has no Ideas budget state, so the preview budget starts at EUR 450 and
+is editable in Review, retained across steps and cleared on room reset/replacement. A
+budget prop is ready for the Ideas integration. Amounts may exceed the budget; show the
+excess and percentage without clipping the amount. Real verified plans retain their own
+budget and totals. No persistent saving, personal-data storage or purchases are added.
