@@ -15,9 +15,9 @@ DATA = Path(__file__).resolve().parents[2] / "data" / "catalogue"
 
 def test_all_current_product_photos_match_their_exact_variant() -> None:
     catalogue = CatalogueFile.model_validate_json(
-        (DATA / "expanded-beta-catalogue.json").read_text()
+        (DATA / "expanded-beta-catalogue.json").read_bytes()
     )
-    media = CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_text())
+    media = CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_bytes())
     index = CatalogueMediaIndex(catalogue, media)
     assert media.catalogue_snapshot == catalogue_snapshot_id(catalogue)
     assert {record.product_id for record in media.products} == {
@@ -44,9 +44,9 @@ def test_all_current_product_photos_match_their_exact_variant() -> None:
 
 def test_same_family_size_or_category_changes_do_not_become_colour_choices() -> None:
     catalogue = CatalogueFile.model_validate_json(
-        (DATA / "expanded-beta-catalogue.json").read_text()
+        (DATA / "expanded-beta-catalogue.json").read_bytes()
     )
-    media = CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_text())
+    media = CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_bytes())
     index = CatalogueMediaIndex(catalogue, media)
     assert "ikea_59417252" not in index.variant_ids("ikea_69416884")
     assert "ikea_80449901" not in index.variant_ids("ikea_90449905")
