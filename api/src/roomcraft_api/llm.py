@@ -1,15 +1,14 @@
-"""Thin Gemini client for JSON-schema outputs. Settings hold model ID, timeout and retries."""
+"""JSON-schema calls for the wish intake, on top of the shared GeminiClient (llm_client.py)."""
 
-import time
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Annotated, Any, Protocol
 
 from fastapi import Depends, HTTPException
-from google import genai
 from google.genai import types
 
 from .config import Settings, get_settings
+from .llm_client import GeminiClient, LLMConfigError, LLMRequestError, LLMUnavailableError
 
 
 @dataclass(frozen=True)
@@ -30,44 +29,35 @@ class JsonLLM(Protocol):
 
 
 class GeminiJsonLLM:
-    def __init__(self, settings: Settings) -> None:
+    """JSON calls through the shared GeminiClient, so intake gets its retries and fallback."""
+
+    def __init__(self, settings: Settings, client: GeminiClient | None = None) -> None:
         if settings.gemini_api_key is None:
             raise ValueError("GEMINI_API_KEY is not set")
         self._settings = settings
-        self._client = genai.Client(
-            api_key=settings.gemini_api_key.get_secret_value(),
-            http_options=types.HttpOptions(
-                timeout=int(settings.llm_timeout_s * 1000),
-                retry_options=types.HttpRetryOptions(attempts=settings.llm_max_retries + 1),
-            ),
-        )
+        self._client = client or GeminiClient(settings)
 
     def generate_json(self, prompt: str, schema: dict[str, Any]) -> LLMResult:
         s = self._settings
-        start = time.monotonic()
+        config = types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_json_schema=schema,
+            temperature=s.llm_temperature,
+            max_output_tokens=s.llm_max_output_tokens,
+        )
         try:
-            response = self._client.models.generate_content(
-                model=s.llm_model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_json_schema=schema,
-                    temperature=s.llm_temperature,
-                    max_output_tokens=s.llm_max_output_tokens,
-                ),
-            )
-        except Exception as error:  # SDK raises several error types; callers only need one
+            result = self._client.generate(prompt, purpose="wish_intake", config=config)
+        except (LLMConfigError, LLMRequestError, LLMUnavailableError) as error:
             raise LLMError(type(error).__name__) from error
-        usage = response.usage_metadata
-        output = None
-        if usage and usage.candidates_token_count is not None:
-            output = usage.candidates_token_count + (usage.thoughts_token_count or 0)
+        usage = result.usage
+        # GeminiClient reports 0 when Gemini sent no usage; that is unknown, not free.
+        output = usage.output_tokens + usage.thinking_tokens
         return LLMResult(
-            text=response.text or "",
-            model=s.llm_model,
-            latency_ms=round((time.monotonic() - start) * 1000),
-            prompt_tokens=usage.prompt_token_count if usage else None,
-            output_tokens=output,
+            text=result.text or "",
+            model=result.model,  # the fallback model when it answered
+            latency_ms=round(result.latency_s * 1000),
+            prompt_tokens=usage.prompt_tokens or None,
+            output_tokens=output or None,
         )
 
 
