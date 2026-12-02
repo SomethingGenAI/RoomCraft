@@ -12,7 +12,7 @@ import type { FurniturePreset } from './model/furniture'
 import { addRoomElement, removeRoomElement, roomElementList } from './model/elements'
 import type { ElementKind } from './model/elements'
 import { createRoom } from './model/sample'
-import { roomIssue, roomIssues } from './model/validation'
+import { roomIssue } from './model/validation'
 import { rotateItem } from './model/room'
 import type { RoomDraft } from './model/room'
 import './plan.css'
@@ -26,7 +26,7 @@ type Props = { room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pic
 
 export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin }: Props) {
   const furnishing = picks !== undefined
-  const [rejection, setRejection] = useState({ message: '', version: 0, ids: [] as string[] })
+  const [rejection, setRejection] = useState({ message: '', version: 0 })
   const [discuss, setDiscuss] = useState<ChatAttachment | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [preview, setPreview] = useState<RoomDraft | null>(null)
@@ -52,7 +52,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   function save(next: RoomDraft) {
     setPreview(null)
     const issue = furnishing ? furnishIssue(room, next, pins) : ''
-    setRejection(previous => ({ message: issue, version: previous.version + (issue ? 1 : 0), ids: roomIssues(next).flatMap(issue => issue.ids) }))
+    setRejection(previous => ({ message: issue, version: previous.version + (issue ? 1 : 0) }))
     if (issue) return false
     history.save(next)
     return true
@@ -123,7 +123,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   }
 
   const floor = <FloorPlan furnitureOnly={furnishing} locked={pins} photos={photos} room={view} saved={room} selected={selection?.id} error={furnishing ? '' : error}
-    highlighted={rejection.ids} onDiscuss={furnishing ? id => {
+    onDiscuss={furnishing ? id => {
       const item = room.owned_items.find(item => item.id === id)
       if (!item) return
       const product = studioProducts.find(product => product.id === (item as { product_id?: string }).product_id)

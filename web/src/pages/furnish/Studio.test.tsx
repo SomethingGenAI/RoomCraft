@@ -81,6 +81,29 @@ test('a product drops onto 2D with its finish; overlapping additions are rejecte
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
 
+test('a rejected move restores the valid room without keeping its conflict tint', () => {
+  const strokes: string[] = []
+  const context = new Proxy({ strokeStyle: '' }, {
+    get(target, key) {
+      if (key === 'clearRect') return () => { strokes.length = 0 }
+      if (key === 'stroke') return () => { strokes.push(target.strokeStyle) }
+      if (key === 'measureText') return () => ({ width: 30 })
+      return Reflect.get(target, key) ?? (() => {})
+    },
+  }) as unknown as CanvasRenderingContext2D
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  openStudio()
+  fireEvent.click(within(screen.getByRole('article', { name: 'KALLAX' })).getByRole('button', { name: 'Add to plan' }))
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  fireEvent.keyDown(canvas, { key: 'ArrowLeft' })
+  expect(screen.getByRole('alert')).toHaveTextContent('Your last edit was not applied.')
+  expect(canvas).toHaveAccessibleName(/1 mock items/)
+  expect(strokes).not.toContain('#b43f3f')
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(strokes).not.toContain('#b43f3f')
+})
+
 test('photo drops emit only the selected product/file request and never create an overlay', () => {
   const file = new File(['a'], 'room.jpg', { type: 'image/jpeg' })
   const onProductRequest = vi.fn()
