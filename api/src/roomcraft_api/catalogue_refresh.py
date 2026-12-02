@@ -141,7 +141,7 @@ def main() -> int:
             raw.decode("utf-8"),
             observed_at=datetime.fromisoformat(args.observed_at),
         )
-        with args.output.open("x") as handle:
+        with args.output.open("x", encoding="utf-8", newline="\n") as handle:
             handle.write(refreshed.model_dump_json(indent=2) + "\n")
         print(json.dumps({"status": "needs_review", "product_id": args.product_id}))
         return 0

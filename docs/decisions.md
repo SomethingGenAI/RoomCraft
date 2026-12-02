@@ -282,3 +282,25 @@ The editor imports the official generated schema from main unchanged. Its unveri
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### Retailer access review (2 December 2026)
+
+An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
+[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
+[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
+[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
+groups do not disallow the simple product URL paths used by the adapters, but disallow
+search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
+Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
+
+The inspected terms concern purchases/services and privacy; no observed grant establishes
+RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
+ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
+the team still needs to agree the permitted operating method under ROO-35/106. No retailer
+contact or rights approval occurred. Use existing evidence and permitted sources; do not
+extend automated acquisition or turn robots access into an approval claim.
+
+A saved successful 28 November HTTPS acquisition is linked from
+[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
+This is historical access evidence, distinct from live source freshness and human review.
+Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
