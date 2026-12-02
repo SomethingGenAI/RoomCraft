@@ -118,8 +118,10 @@ export default function PhotosPage({ files, onChange, onSkip }: Props) {
           <PhotoIcon />{loadingSamples ? 'Loading sample photos…' : !missingSamples.length ? 'Sample photos added' : 'Use sample photos'}
         </button>
         {visibleError && <p className="photos-error" role="alert">{visibleError}</p>}
-        <div className="photos-tips"><h3>For a useful photo</h3><ul><li>Stand in a corner to show more of the room.</li><li>Keep the floor and wall edges in view.</li><li>Use daylight and avoid blurry shots.</li></ul></div>
-        <p className="photos-privacy">Photos stay in this tab and are cleared when you reload.</p>
+        <div className="photos-help">
+          <p>For a clear view, shoot from a corner in daylight with the floor in frame.</p>
+          <p className="photos-privacy">Photos stay in this tab until you reload.</p>
+        </div>
         <button type="button" className="text-button photos-skip" onClick={onSkip}>Skip photos for now <span aria-hidden="true">→</span></button>
       </section>
       <section className="photos-preview" aria-labelledby="photos-preview-title">
