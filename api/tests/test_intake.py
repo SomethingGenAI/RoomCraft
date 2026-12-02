@@ -75,7 +75,7 @@ def test_returns_profile_and_reply(use: Use) -> None:
     assert body["reply"] == "Sounds like a calm study room."
     assert body["profile"]["must_haves"] == ["bed", "desk"]  # ticked bed is kept
     assert body["catalogue"]["categories"] == ["bed", "desk"]
-    assert body["prompt_version"] == "v1"
+    assert body["prompt_version"] == "v2"
     assert "Style: cosy" in llm.prompts[0] and "Must-have furniture: bed" in llm.prompts[0]
 
 

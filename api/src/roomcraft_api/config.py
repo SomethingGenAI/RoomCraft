@@ -59,7 +59,7 @@ class Settings(BaseSettings):
     # Prices for cost logging (K6); cost is logged as unknown while these are unset.
     llm_price_input_eur_per_mtok: float | None = None
     llm_price_output_eur_per_mtok: float | None = None
-    wish_intake_prompt_version: str = "v1"
+    wish_intake_prompt_version: str = "v2"
     session_spend_cap_eur: float = 0.50
     cors_origins: list[str] = ["http://localhost:5173"]
 
