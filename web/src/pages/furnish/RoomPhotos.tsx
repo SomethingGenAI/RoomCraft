@@ -11,7 +11,6 @@ export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode 
   const active = files.find(file => file === selected) ?? files[0]
   const index = files.indexOf(active)
   const [failed, setFailed] = useState<File | null>(null)
-  const [requested, setRequested] = useState<PhotoProductRequest | null>(null)
   if (!active) return <p>Add room photos in Photos to see them here.</p>
   function move(direction: -1 | 1) {
     setSelected(files[Math.max(0, Math.min(files.length - 1, index + direction))])
@@ -20,7 +19,7 @@ export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode 
     if (event.dataTransfer.types.includes(productDragType)) event.preventDefault()
   }} onDrop={event => {
     event.preventDefault(); const choice = readProductDrop(event.dataTransfer)
-    if (choice) { const request = { file: active, choice }; setRequested(request); onProductRequest?.(request) }
+    if (choice) onProductRequest?.({ file: active, choice })
   }} onKeyDown={event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowLeft' ? -1 : 1) }
   }}>
@@ -30,7 +29,6 @@ export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode 
       <button type="button" className="photos-arrow photos-next" aria-label="Next room photo" disabled={index === files.length - 1} onClick={() => move(1)}>›</button>
       <span className="photos-count" role="status">{index + 1} / {files.length}</span>
     </div>
-    <p role={requested?.file === active ? 'status' : undefined}>{requested?.file === active ? `${requested.choice.product.name} selected for this photo. Furnished image preview is not connected yet.` : 'Original photo'}</p>
   </section>
 }
 

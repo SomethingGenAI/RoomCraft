@@ -85,10 +85,12 @@ test('photo drops emit only the selected product/file request and never create a
   const file = new File(['a'], 'room.jpg', { type: 'image/jpeg' })
   const onProductRequest = vi.fn()
   render(<RoomPhotos files={[file]} onProductRequest={onProductRequest} />)
+  const before = screen.getByRole('region', { name: 'Room photos' }).innerHTML
   fireEvent.drop(screen.getByRole('region', { name: 'Room photos' }), { dataTransfer: productData() })
   expect(onProductRequest).toHaveBeenCalledWith({ file, choice: expect.objectContaining({ product: expect.objectContaining({ id: 'linnmon' }), finish: 'oak' }) })
   expect(screen.getAllByRole('img')).toHaveLength(1)
-  expect(screen.getByText(/selected for this photo/)).toBeInTheDocument()
+  expect(screen.queryByText(/Original photo|selected for this photo|not connected yet/)).not.toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Room photos' }).innerHTML).toBe(before)
 })
 
 test('side by side keeps the editable Plan preview and original photo visible', () => {
