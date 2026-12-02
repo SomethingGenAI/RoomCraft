@@ -805,7 +805,7 @@ def main() -> int:
         "--at", help="ISO timestamp for reproducible checks; default: current UTC time"
     )
     args = parser.parse_args()
-    catalogue = CatalogueFile.model_validate_json(args.file.read_text())
+    catalogue = CatalogueFile.model_validate_json(args.file.read_bytes())
     as_of = datetime.fromisoformat(args.at) if args.at else datetime.now(UTC)
     result = validate_catalogue(catalogue, postal_code=args.postal_code, as_of=as_of)
     print(result.model_dump_json(indent=2))
