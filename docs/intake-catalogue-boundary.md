@@ -32,3 +32,9 @@ and delivery facts, solve and independently verify each exact candidate before s
 verified. ROO-101/102/103 photo/visible/live criteria remain open. B retains cards, complete
 Like/Pass/variant state across navigation and Furnish wiring. See the later integration handoff
 for the actual adapter; this slice alone does not connect the live application.
+
+Independent review also found and fixed an upstream contradiction: if extraction reports
+both a must-have and unmeasured ownership of that category, the must-have remains. A previous
+search hit is rechecked against current Pass and sourced-attribute exclusions at proposal
+acceptance. Invalid search context returns a structured rejection. These checks do not remove
+a protected piece to resolve a conflict; the request stays unresolved.
