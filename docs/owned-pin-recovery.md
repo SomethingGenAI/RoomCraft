@@ -145,3 +145,17 @@ No frontend source or generated contract changed, so frontend/browser checks wer
 repeated. No paid model call, physical/UAT test or held-out evaluation ran. The updated
 Windows workflow runs these 47 ownership/agent/catalogue flow cases in addition to the existing native
 solve and catalogue integrity smoke checks; its actual result is recorded on the PR.
+
+[CI at code head 41a2a57](https://github.com/SomethingGenAI/RoomCraft/actions/runs/46916527463)
+passed Linux tests and actual Windows native solve, all 47 recovery cases and all nine
+catalogue integrity cases. A temporary combination with B's #36 at `0e1525f` passed
+**2,135 Python tests**, including all 20 PostgreSQL cases, with clean Ruff/format. The
+source changes combine without conflicts; the AI-log conflict was resolved only in that
+disposable checkout by retaining both contributions. No feature/main merge was published.
+
+In current #36, a pin/Pass conflict safely produces no plan and no model calls, through
+`agent_incomplete` with reason `user_action_required`. B's eventual HTTP/session boundary
+must propagate `dispatcher.input_rejection()` or `TurnStateError.as_result()` so users
+receive the specific resolution rather than a generic retry. `owned_item_categories`
+uses measured `OwnedItem.id`; #36's `owned_access_sides` uses the plan's `OwnedRef.id`.
+Both remain caller-confirmed metadata, without new shared fields in this follow-up.
