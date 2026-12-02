@@ -7,6 +7,123 @@ function openSample() {
   fireEvent.click(screen.getByRole('button', { name: /^Open 17 m.*example$/ }))
 }
 
+function addRoomPhoto() {
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL() { return 'blob:room' }
+    static revokeObjectURL() {}
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files: [new File(['photo'], 'room.jpg', { type: 'image/jpeg' })] } })
+}
+
+test('warns about photos on Reset, preserves them on Cancel and clears them after confirmation', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  addRoomPhoto()
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+  expect(screen.getByRole('dialog')).toHaveAccessibleDescription(/removes all added photos/)
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  expect(screen.getByRole('img', { name: 'Room photo: room.jpg' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  expect(screen.queryByRole('img', { name: 'Room photo: room.jpg' })).not.toBeInTheDocument()
+})
+
+test('requires confirmation when replacing a room with photos even after all furniture is removed', () => {
+  render(<App />)
+  openSample()
+  for (const name of ['Existing bed', 'Existing nightstand', 'Existing wardrobe', 'Existing dresser', 'Existing desk', 'Existing desk chair']) {
+    fireEvent.click(screen.getByRole('button', { name: `Edit ${name}` }))
+    fireEvent.click(screen.getByRole('button', { name: `Remove ${name}` }))
+    fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
+  }
+  expect(screen.getByRole('img', { name: /Floor plan:.*0 owned items/ })).toBeInTheDocument()
+  addRoomPhoto()
+  fireEvent.click(screen.getByRole('link', { name: 'RoomCraft' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  expect(screen.getByRole('dialog', { name: 'Start a new room?' })).toHaveAccessibleDescription(/removes all added photos/)
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  expect(screen.getByRole('dialog', { name: 'Start a new room?' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Replace room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  expect(screen.queryByRole('img', { name: 'Room photo: room.jpg' })).not.toBeInTheDocument()
+})
+
+test('previews local photos, retains them across Skip and removes them', () => {
+  const revoke = vi.fn()
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL(file: Blob) { return `blob:${(file as File).name}` }
+    static revokeObjectURL = revoke
+  })
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  const files = [new File(['photo'], 'corner.jpg', { type: 'image/jpeg' }), new File(['photo'], 'window.png', { type: 'image/png' })]
+  fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files } })
+  expect(screen.getByRole('img', { name: 'Room photo: corner.jpg' })).toHaveAttribute('src', 'blob:corner.jpg')
+  fireEvent.click(screen.getByRole('button', { name: 'View photo 2: window.png' }))
+  expect(screen.getByRole('img', { name: 'Room photo: window.png' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /Skip photos for now/ }))
+  expect(screen.getByRole('heading', { name: 'Describe your ideal room' })).toHaveFocus()
+  expect(revoke).toHaveBeenCalledWith('blob:window.png')
+  fireEvent.click(screen.getByRole('button', { name: '2 Photos' }))
+  expect(screen.getByRole('img', { name: 'Room photo: corner.jpg' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  expect(screen.getByRole('img', { name: 'Room photo: window.png' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  expect(screen.getByText('A little perspective on your space')).toBeInTheDocument()
+})
+
+test('rejects unsupported, oversized and excessive photo selections', () => {
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL() { return 'blob:photo' }
+    static revokeObjectURL() {}
+  })
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  const input = screen.getByLabelText('Upload room photos')
+  fireEvent.change(input, { target: { files: [new File(['x'], 'image.svg', { type: 'image/svg+xml' })] } })
+  expect(screen.getByRole('alert')).toHaveTextContent('Choose JPG, PNG or WebP images.')
+  const oversized = new File(['x'], 'large.jpg', { type: 'image/jpeg' })
+  Object.defineProperty(oversized, 'size', { value: 10 * 1024 * 1024 + 1 })
+  fireEvent.change(input, { target: { files: [oversized] } })
+  expect(screen.getByRole('alert')).toHaveTextContent('10 MB or smaller')
+  fireEvent.change(input, { target: { files: Array.from({ length: 11 }, (_, index) => new File(['x'], `photo-${index}.jpg`, { type: 'image/jpeg' })) } })
+  expect(screen.getByRole('alert')).toHaveTextContent('Choose up to 10 photos.')
+  expect(screen.queryByRole('button', { name: 'Remove photo' })).not.toBeInTheDocument()
+  fireEvent.change(input, { target: { files: Array.from({ length: 10 }, (_, index) => new File(['x'], `photo-${index}.jpg`, { type: 'image/jpeg' })) } })
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: /^View photo/ })).toHaveLength(10)
+})
+
+test('adds the four prototype sample photos once and restores only a removed sample', async () => {
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL(file: Blob) { return `blob:${(file as File).name}` }
+    static revokeObjectURL() {}
+  })
+  const fetchSamples = vi.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(['sample']) })
+  vi.stubGlobal('fetch', fetchSamples)
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Use sample photos' }))
+  expect(await screen.findByRole('img', { name: 'Room photo: sample-window.webp' })).toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: /^View photo/ })).toHaveLength(4)
+  expect(screen.getByRole('button', { name: 'Sample photos added' })).toBeDisabled()
+  expect(fetchSamples).toHaveBeenCalledTimes(4)
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Use sample photos' }))
+  expect(await screen.findByRole('button', { name: 'Sample photos added' })).toBeDisabled()
+  expect(screen.getAllByRole('button', { name: /^View photo/ })).toHaveLength(4)
+  expect(fetchSamples).toHaveBeenCalledTimes(5)
+})
+
 test('edits room lengths directly from each canvas label in centimetres', () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
@@ -90,7 +207,8 @@ test('keeps the example choice through every step and revisits steps from naviga
   for (const next of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing', 'Review my room']) {
     fireEvent.click(screen.getByRole('button', { name: next }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
-    expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
+    if (next === 'Continue to photos') expect(screen.getByRole('heading', { name: 'Room preview' })).toBeInTheDocument()
+    else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
   expect(screen.getByRole('button', { name: '6 Review' })).toHaveAttribute('aria-current', 'step')
