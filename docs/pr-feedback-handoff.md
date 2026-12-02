@@ -108,7 +108,7 @@ software checks do not establish K4 human ratings, K5 UAT or full K6 medians. No
 
 All three are draft review PRs and ultimately merge sequentially into main after prerequisites.
 The existing A #18–23 and #26–29 branches carry the setup/LF fixes; B’s branches were not pushed.
-Final local combined checks passed: 2,104 Python tests including all 20 PostgreSQL cases,
+Final local combined checks passed: 2,105 Python tests including all 20 PostgreSQL cases,
 web build/lint/98 tests under Node22.22.2, generated schema freshness, Ruff/format, settings
 JSON and whitespace. The standalone boundary has 87 focused passing regressions. The A
 historical registry/acquisition checks pass 320 cases. A disposable core.autocrlf=true
@@ -116,3 +116,12 @@ checkout retained exact Git bytes for 51 catalogue/source files. Windows CI addi
 loads OR-Tools, solves a real CP-SAT case and tests portable schema/acquisition; the reviewed
 catalogue integrity step runs when that artifact slice is present. Current CI results remain
 on each PR; human review is separate from green automation.
+
+Windows integrity initially exposed locale-dependent CP1252 decoding, which reproduced the
+exact incorrect catalogue hash. Catalogue/vector/media JSON readers now parse UTF-8 bytes;
+source/prompt text and schema exports use explicit UTF-8. Existing catalogue facts/hashes
+remain unchanged. All nine reviewed-catalogue integrity tests passed on actual Windows with
+core.autocrlf=true; see [Windows run](https://github.com/SomethingGenAI/RoomCraft/actions/runs/46897474825/job/143517721155).
+The final code head a1c2787 and all updated A/dependency PRs have successful CI checks.
+ROO-101/102 remain In Progress; ROO-103 is In Progress with Akshat retained and Nam’s
+implementation credited. ROO-18/55 comments record remaining source/B work.
