@@ -1,5 +1,46 @@
 # Operator-run catalogue refresh
 
+## Recommended maintenance route (proposed, ROO-35)
+
+Luis owns operation and Neon import; Nam owns A's validation fixes. Keep the current
+30-day demo tolerance. Review eligibility weekly and 24–48 hours before demo/UAT; start
+renewal at least seven days before the earliest required fact expires. These intervals
+are proposed for team confirmation, not an implemented scheduler or live-stock guarantee.
+
+Use an approved API/feed or permitted capture of an exact product page, then the existing
+offline parser. No crawler expansion is needed. For a saved UTF-8 page and its **actual**
+capture timestamp, the command is:
+
+~~~sh
+uv run python -m roomcraft_api.catalogue_refresh +  data/catalogue/minimal-beta-catalogue.json ikea_90493955 +  .roomcraft-cache/captured-item.html +  --observed-at "$ROOMCRAFT_CAPTURED_AT" +  --output .roomcraft-cache/refreshed-candidate.json
+~~~
+
+This is an example input, not the eventual full demo catalogue. The output is unapproved.
+A reviewer must resolve changed dimensions/components, use assumptions, installation facts,
+stock/delivery evidence and image identity, then record content-bound review assertions in
+the reviewed CatalogueFile. A page refresh cannot renew separate component, delivery or
+destination-stock observations. Failed requests never advance dates; unknown facts stay out.
+
+After review, use the existing current → import --expected-current → assess commands in
+[the storage guide](README.md#postgresql). Reimporting unchanged content is idempotent;
+changed facts produce a new immutable snapshot. Keep the old snapshot ID and reviewed file
+for rollback: import the prior file against the actual current ID, then assess again.
+Rollback does not make expired data current. Never use expected-current none on a populated
+database. Luis rehearses migration/import on Neon dev before any authorised production step.
+
+Refresh the actual demo basket first, then other active products. If renewal fails, plan
+only with eligible products and report missing coverage. A fixed-date historical replay
+must be labelled as old facts and remain outside the live current-date release path; do
+not restamp observations or silently extend the tolerance. B displays prices-last-checked
+and eligibility failures. Germany-wide delivery tariffs do not prove stock outside 80331;
+self-transport remains an explicit choice with unconfirmed store stock.
+
+Physical review, permitted source/image use, B display and Neon deployment remain human/B
+work. The process above is a proposed runbook; no recurring operation or new source review
+is claimed. Automated refresh/import/expiry regressions exercise authored data separately.
+
+## Existing bounded acquisition command
+
 The acquisition command fetches explicitly selected IKEA Germany or JYSK Germany product
 pages and writes **new, unapproved review candidates**. It does not import a snapshot,
 approve products, update the database, schedule requests or change the input files.
