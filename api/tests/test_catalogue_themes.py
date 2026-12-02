@@ -18,9 +18,9 @@ AS_OF = datetime.fromisoformat("2026-11-30T18:44:53.926427+00:00")
 
 def _load() -> tuple[CatalogueFile, CatalogueMedia, CatalogueThemeHints]:
     return (
-        CatalogueFile.model_validate_json((DATA / "expanded-beta-catalogue.json").read_text()),
-        CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_text()),
-        CatalogueThemeHints.model_validate_json((DATA / "picks-theme-hints.json").read_text()),
+        CatalogueFile.model_validate_json((DATA / "expanded-beta-catalogue.json").read_bytes()),
+        CatalogueMedia.model_validate_json((DATA / "picks-media.json").read_bytes()),
+        CatalogueThemeHints.model_validate_json((DATA / "picks-theme-hints.json").read_bytes()),
     )
 
 

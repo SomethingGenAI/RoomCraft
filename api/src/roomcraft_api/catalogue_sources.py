@@ -607,7 +607,7 @@ def main() -> int:
         raise ValueError("observation cannot be in the future")
     extractor = extract_ikea_candidate if args.retailer == "ikea_de" else extract_jysk_candidate
     candidate = extractor(
-        args.html.read_text(),
+        args.html.read_text(encoding="utf-8"),
         url=args.url,
         variant_id=args.variant,
         observed_at=observed,
