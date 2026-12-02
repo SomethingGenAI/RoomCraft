@@ -1,17 +1,36 @@
 # Subgroup A review split and UI handoff
 
-The original implementation remains on `ROO-19/verified-engine` at `4f4fa68`. Its original
-commits/authors and dated contribution rows are preserved. The review stack starts from
-`main` at `5850794`, which includes Dennis's welcome/navigation and room editor work; it does not replay
+Updated 3 December 2026. The original implementation remains on `ROO-19/verified-engine`
+at `4f4fa68`; commits/authors and dated contribution rows are preserved. The original
+review split started from `main` at `5850794`, including Dennis's editor; it does not replay
 the original ROO-16 commits already squashed into `8049ff2`. Integration commits use Nam
 Tran's configured identity and cite the original implementation rather than reassigning
 its authorship.
 
 Nam approved temporary stacked PR bases on 1 December; PRs #16–23 are published for review. Review/merge in the order below,
 retargeting the next branch to `main` after its prerequisite merges. The original PR #7
-is the source/history and review index. No merge or deployment is part of this work.
+is the source/history and review index. The split has not reached main.
 
-| Order | PR | Branch | Scope | Cumulative Python checks |
+## Current state and review order
+
+Main is `8040f28`, including Dennis's merged Photos #12. The engine/catalogue review
+stack remains #16 → #17 → #18 → #19 → #20 → #21 → #22 → #23. Use each PR's current head,
+review and CI evidence; the extraction counts below do not describe every later head.
+
+The application prerequisites are Dennis's #14 → #15, then A's #26 → #27 → #28 → #29.
+The existing agent/intake follows #31 → #32 → #33, with #34 combining those prerequisites
+and #35 connecting the catalogue. Approved #37 is **merged into #35 at 8970851**. Draft
+#39 now targets #35 and supplies the shared EUR accounting contract. Zishan's #36/#38
+follow that base; his local structured-recovery follow-up has not yet been published.
+
+Dennis owns the current Photos/Picks conflicts in #14/#15 before the application stack
+can reach main. A does not choose UI behaviour while resolving those conflicts. B still
+owns live HTTP/session/navigation, exact feedback/variant rendering and generation-cost
+attachment. Backend and mock-demo checks do not establish those live acceptance criteria.
+
+## Historical extraction evidence (1 December)
+
+| Order | PR | Branch | Scope | Original extraction checks |
 | --- | --- | --- | --- | ---: |
 | 1 | [#16](https://github.com/SomethingGenAI/RoomCraft/pull/16) | `ROO-19/schema-core-split` | Hard schema, placement, independent checks, protected recovery | 990 |
 | 2 | [#17](https://github.com/SomethingGenAI/RoomCraft/pull/17) | `ROO-18/schema-catalogue-split` | Catalogue validation, exact quotes, immutable storage, minimal input | 1,482 |
@@ -22,8 +41,8 @@ is the source/history and review index. No merge or deployment is part of this w
 | 7 | [#22](https://github.com/SomethingGenAI/RoomCraft/pull/22) | `ROO-100/schema-feng-shui-split` | Existing optional room/bed profiles and paired reporting | 2,882 |
 | 8 | [#23](https://github.com/SomethingGenAI/RoomCraft/pull/23) | `ROO-18/catalogue-evidence-split` | Historical records, artifact index, source/contribution preservation | 3,126 |
 
-Every applicable stage used actual PostgreSQL tests (20, from stage 2). The final tree
-matches all original Python/generated contracts and catalogue/evidence bytes; the old
+Every applicable extraction stage used actual PostgreSQL tests (20, from stage 2). At that
+stage, the extracted tree matched the original Python/generated contracts and dated bytes; the old
 detailed catalogue README is preserved as `HISTORY.md`. New checks do not turn historical
 untyped research prose into validated source truth. See [artifact scope](../data/catalogue/ARTIFACTS.md).
 
@@ -52,9 +71,9 @@ an informal teammate observation, not a complete-flow K6 median.
 
 ## Integrating with Dennis's UI
 
-[Merged PR #11](https://github.com/SomethingGenAI/RoomCraft/pull/11) supplies the draft editor and
-general workflow; A supplies the verified planner. The demo remains a test harness.
-Boundary reviewers: Nam/Luis/Akshat (A), Ishani (B), with Dennis for editor interaction.
+[Merged PR #11](https://github.com/SomethingGenAI/RoomCraft/pull/11) supplies the editor and
+general workflow; #12 adds Photos. A supplies the verified planner and the demo test harness.
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B), with Dennis for editor interaction.
 
 | Boundary | Required agreement/behaviour |
 | --- | --- |
@@ -77,8 +96,17 @@ Boundary reviewers: Nam/Luis/Akshat (A), Ishani (B), with Dennis for editor inte
   protected edits to the shared contracts and mandatory release checks. Agree the door and
   reservation differences above. No direct teammate message or B-branch rewrite was made.
 
-Linear ownership is rebalanced for **remaining review/follow-up work**: Nam 8, Luis 5,
-Akshat 2 across the 15 A tickets, following Nam's revised allocation request. Nam's actual
-implementation with AI assistance remains recorded separately. Thanh has no discoverable
-Linear account; Nam holds the prospective catalogue handoff until that account exists.
-Assignment counts are not effort estimates or proof of individual contribution/grades.
+Linear is authoritative for current assignments; earlier reassignment comments retain the
+history. Nam's actual implementation with AI assistance remains credited separately. Thanh
+is the confirmed account ge42xag@mytum.de and owns ROO-32/100 review plus ROO-106 second
+retailer and ROO-108 physical-product checks. Luis owns refresh/Neon and evaluation follow-up;
+Akshat retains his current preference/physical/optional and photo/live-flow tasks. Fixed
+ticket counts are not effort estimates or proof of individual contribution/grades.
+
+The current catalogue remains 80 IKEA selections; real wardrobe/bookcase/chest motion and
+installation facts, a second retailer, human style/rights/use review and Neon operation are
+still open. ROO-104–109 and ROO-35 record the exact work and owners. The proposed 100-item
+mix and four-theme vocabulary are not completed data or human-approved labels. The 30-day
+tolerance retains source dates; refresh is required before expiry. ROO-22's real rooms,
+reviewed language labels and actual freeze, ROO-38's physical rooms and real-user UAT remain
+separate from synthetic/software evidence. The official midterm date is still unconfirmed.
