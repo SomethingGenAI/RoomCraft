@@ -1,9 +1,15 @@
 ﻿import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import App from '../../App'
+import PlanPage from '../plan/PlanPage'
+import { createRoom } from '../plan/model/sample'
 import { RoomPhotos } from './RoomPhotos'
 import { productDragType, readProductDrop } from './products'
 
+beforeAll(() => Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+  configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute('open', '') },
+}))
+afterAll(() => { Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal') })
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
@@ -182,10 +188,42 @@ test('dragging a room piece into chat attaches it and keeps its saved placement'
   expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
   fireEvent.keyDown(canvas, { key: '-' })
   expect(canvas).toHaveAccessibleName(/1 mock items/)
-  fireEvent.click(within(screen.getByRole('region', { name: 'Confirm furniture removal' })).getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
   expect(canvas).toHaveAccessibleName(/1 mock items/)
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
-  expect(screen.getByRole('region', { name: 'Confirm furniture removal' })).toBeVisible()
-  fireEvent.click(within(screen.getByRole('region', { name: 'Confirm furniture removal' })).getByRole('button', { name: 'Remove' }))
+  expect(screen.getByRole('dialog')).toBeVisible()
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Continue' }))
   expect(canvas).toHaveAccessibleName(/0 mock items/)
+})
+
+test('adding shows its demo price and switches to In plan; both removal paths use Plan confirmation', () => {
+  openStudio()
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('radio', { name: 'Oak' }))
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('button', { name: 'Add to plan' }))
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toHaveAttribute('aria-pressed', 'true')
+  const list = screen.getByRole('region', { name: 'Furniture in plan' })
+  expect(list).toHaveTextContent('39,90')
+  expect(list).toHaveTextContent('Demo')
+  expect(within(list).getByRole('radio', { name: 'Oak' })).toBeChecked()
+  fireEvent.keyDown(screen.getByRole('textbox', { name: 'Message' }), { key: 'Delete' })
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Keep in place' }), { key: 'Delete' })
+  expect(screen.getByRole('dialog', { name: 'Remove LINNMON / ADILS?' })).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Remove LINNMON / ADILS from plan' }))
+  expect(screen.getByRole('dialog', { name: 'Remove LINNMON / ADILS?' })).toBeVisible()
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
+  expect(screen.getByRole('button', { name: 'In plan 0' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('a rejected addition keeps the product selection open', () => {
+  const room = createRoom(false)
+  room.outline = [{ x_cm: 0, y_cm: 0 }, { x_cm: 40, y_cm: 0 }, { x_cm: 40, y_cm: 40 }, { x_cm: 0, y_cm: 40 }]
+  const onChange = vi.fn()
+  render(<PlanPage room={room} onChange={onChange} picks={[]} />)
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('button', { name: 'Add to plan' }))
+  expect(screen.getByRole('button', { name: 'In plan 0' })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('article', { name: 'LINNMON / ADILS' })).toBeVisible()
+  expect(screen.getByRole('alert')).toHaveTextContent('Your last edit was not applied.')
+  expect(onChange).not.toHaveBeenCalled()
 })

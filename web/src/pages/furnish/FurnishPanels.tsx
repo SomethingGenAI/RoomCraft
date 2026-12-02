@@ -6,7 +6,7 @@ import { finishes, productDragType, studioProducts, type ProductChoice, type Stu
 import './furnish.css'
 
 type Props = {
-  items: RoomDraft['owned_items']; onAdd: (choice: ProductChoice) => void
+  items: RoomDraft['owned_items']; onAdd: (choice: ProductChoice) => number
   onAsk: (choice: ProductChoice) => void
   pins: string[]; onPin?: (id: string) => void; onRotate: (id: string, direction: -1 | 1) => void
   onFinish: (id: string, finish: string) => void; onRemove: (id: string) => void
@@ -39,7 +39,7 @@ export function FurnishPanels({ items, onAdd, onAsk, pins, onPin, onRotate, onFi
         <p>{products.length} ideas for your room</p>
       </div>
       <div className="studio-product-list" aria-label="Furniture suggestions">
-        {products.map(product => <ProductCard key={product.id} product={product} onAdd={onAdd} onAsk={onAsk} />)}
+        {products.map(product => <ProductCard key={product.id} product={product} onAdd={choice => { const count = onAdd(choice); if (count) setTab('plan'); return count }} onAsk={onAsk} />)}
         {!products.length && <p className="studio-empty">No matches. Try another store or category.</p>}
       </div>
     </> : <section className="studio-product-list" aria-label="Furniture in plan">
@@ -50,13 +50,14 @@ export function FurnishPanels({ items, onAdd, onAsk, pins, onPin, onRotate, onFi
           {product && <img src={product.image} alt="" />}
           <div>{product ? <a href={product.url} target="_blank" rel="noreferrer">{item.label}<span aria-hidden="true"> ↗</span></a> : <strong>{item.label}</strong>}
             <p>{product?.store ?? 'Mock furniture'} · {item.w_cm} × {item.d_cm} cm</p>
+            {product && <p className="studio-price"><strong>{new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(product.demoPriceCents / 100)}</strong> <small>Demo</small></p>}
             <FinishPicker name={item.id} value={item.finish ?? 'white'} onChange={finish => onFinish(item.id, finish)} />
           </div>
           <div className="studio-plan-actions"><div className="studio-rotation" role="group" aria-label={`Rotation for ${item.label}`}>
             <button type="button" aria-label={`Rotate ${item.label} left`} onClick={() => onRotate(item.id, -1)}><PlanIcon name="rotateLeft" /></button>
             <output aria-label={`Rotation of ${item.label}`}>{item.placement?.rotation ?? 0}°</output>
             <button type="button" aria-label={`Rotate ${item.label} right`} onClick={() => onRotate(item.id, 1)}><PlanIcon name="rotateRight" /></button>
-          </div><button type="button" aria-pressed={pins.includes(item.id)} onClick={() => onPin?.(item.id)}>{pins.includes(item.id) ? 'Allow moving' : 'Keep in place'}</button><button type="button" aria-label={`Remove ${item.label} from plan`} onClick={() => onRemove(item.id)}><PlanIcon name="minus" /></button></div>
+          </div><button type="button" aria-pressed={pins.includes(item.id)} onClick={() => onPin?.(item.id)}>{pins.includes(item.id) ? 'Allow moving' : 'Keep in place'}</button><button type="button" aria-label={`Remove ${item.label} from plan`} onClick={() => onRemove(item.id)}><PlanIcon name="trash" /></button></div>
         </article>
       })}
     </section>}

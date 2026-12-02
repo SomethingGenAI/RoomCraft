@@ -139,7 +139,11 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
     onClose={() => select(null)} onRotate={rotateSelection} />
 
   return (
-    <div className={`room-editor${furnishing ? ' furnish-editor' : ''}`}>
+    <div className={`room-editor${furnishing ? ' furnish-editor' : ''}`} onKeyDown={event => {
+      if (!furnishing || event.defaultPrevented || confirmation || history.pending || !['Delete', 'Backspace'].includes(event.key)) return
+      if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return
+      if (selectedElement) { event.preventDefault(); requestRemove() }
+    }}>
       {!furnishing && <div className="sample-actions">
         <button type="button" className="secondary" onClick={loadSample}>Open 17 m² example</button>
       </div>}
@@ -174,12 +178,11 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
           ))}
         </div>
       </section>
-      {furnishing && (history.pending || confirmation) && <div className="studio-confirmation" role="region" aria-label="Confirm furniture removal"><p>Remove {confirmation && confirmation !== 'sample' ? confirmation.label : 'furniture'} from your room?</p><button type="button" onClick={history.pending ? history.confirm : confirm}>Remove</button><button type="button" onClick={() => { history.cancel(); setConfirmation(null) }}>Cancel</button></div>}
-      {!furnishing && history.pending && (
+      {history.pending && (
         <ConfirmDialog title="Remove owned furniture?" description="This history change removes furniture from your room."
           action="Continue" onConfirm={history.confirm} onCancel={history.cancel} />
       )}
-      {!furnishing && confirmation && (
+      {confirmation && (
         <ConfirmDialog title={confirmation === 'sample' ? 'Replace this room?' : `Remove ${confirmation.label}?`}
           description={confirmation === 'sample' ? 'Your current room and its furniture will be replaced by the example.' : 'This removes the element from your room. You can add it again later.'}
           action={confirmation === 'sample' ? 'Replace room' : 'Remove'} onConfirm={confirm} onCancel={() => setConfirmation(null)} />
