@@ -97,3 +97,22 @@ The separate engineering demo stays stopped and unchanged; it is not this applic
 Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B), Dennis for later UI wiring; human review is
 pending. Implementation/test evidence and contributions support course documentation; synthetic
 software checks do not establish K4 human ratings, K5 UAT or full K6 medians. No held-out set was run.
+
+## Review stack and measured software checks
+
+| PR | Base | Scope |
+| --- | --- | --- |
+| [#33](https://github.com/SomethingGenAI/RoomCraft/pull/33) | Zishan’s #32 | Shared intake contracts and requirement/exclusion/ownership guards. |
+| [#34](https://github.com/SomethingGenAI/RoomCraft/pull/34) | A’s #29, incorporating #33/#31/#32 | Runtime prerequisites, combined schemas/settings and preserved request logging. |
+| [#35](https://github.com/SomethingGenAI/RoomCraft/pull/35) | #34 | Catalogue search/selection adapter, live intake capabilities and this handoff. |
+
+All three are draft review PRs and ultimately merge sequentially into main after prerequisites.
+The existing A #18–23 and #26–29 branches carry the setup/LF fixes; B’s branches were not pushed.
+Final local combined checks passed: 2,104 Python tests including all 20 PostgreSQL cases,
+web build/lint/98 tests under Node22.22.2, generated schema freshness, Ruff/format, settings
+JSON and whitespace. The standalone boundary has 87 focused passing regressions. The A
+historical registry/acquisition checks pass 320 cases. A disposable core.autocrlf=true
+checkout retained exact Git bytes for 51 catalogue/source files. Windows CI additionally
+loads OR-Tools, solves a real CP-SAT case and tests portable schema/acquisition; the reviewed
+catalogue integrity step runs when that artifact slice is present. Current CI results remain
+on each PR; human review is separate from green automation.

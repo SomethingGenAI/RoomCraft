@@ -382,3 +382,7 @@ Catalogue acquisition remains POSIX-only and must never run without advisory loc
 ### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
 
 Intake request/response shapes move into schema with backward-compatible API imports. Wardrobe remains a distinct requirement; a clothes rail is an explicitly reported alternative. Unsupported must-haves cannot be silently dropped. Only a caller-supplied category mapping to measured retained owned IDs may satisfy ownership; model-extracted categories alone do not. Budget/geometry remain outside the intake model request. Proposed boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review pending. See [boundary handoff](intake-catalogue-boundary.md).
+
+### Backend feedback completion boundary (2 December 2026, Nam)
+
+Nam chose backend/catalogue work only. The existing agent now has a real catalogue search/selection adapter; intake reads the configured source vocabulary, while request-time eligibility remains separate. Current exclusions and unmeasured ownership cannot silently remove requirements. The priority conversion preserves the established agent/solver conventions. No UI adaptation, new agent tool, catalogue approval without evidence or theme-assignment filtering was introduced. B owns live cards/state/Furnish wiring, and humans supply missing installed specifications/permission and UAT. See [review handoff](pr-feedback-handoff.md).
