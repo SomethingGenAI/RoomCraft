@@ -4,9 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from roomcraft_api.agent_tools import CatalogHit, ToolDispatcher, turn_state_for
+from roomcraft_api.agent_tools import CatalogHit, ToolDispatcher, TurnState, turn_state_for
 from roomcraft_api.intake.catalogue_terms import catalogue_terms
-from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishProfile
+from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction, WishProfile
+from roomcraft_api.intake.service import check_extraction
 from roomcraft_schema import Room
 from roomcraft_schema.intake import IntakeRequest as SharedRequest
 from roomcraft_schema.intake import IntakeResponse as SharedResponse
@@ -75,3 +76,38 @@ def test_replaced_owned_item_cannot_satisfy_requirement() -> None:
             measured,
             owned_item_categories={"own_bed": "bed"},
         )
+
+
+def test_model_owned_conflict_keeps_free_text_must_have() -> None:
+    reasons = []
+    result = check_extraction(
+        WishExtraction(reply="Okay.", must_haves=["bed"], owned_items=["bed"]), reasons, "v1"
+    )
+    assert result.profile.must_haves == ["bed"] and result.profile.owned_items == []
+    assert reasons == ["must_have_kept_over_unmeasured_owned"]
+
+
+def test_pass_and_dislike_recheck_previously_retrieved_product() -> None:
+    state = TurnState()
+    dispatcher = ToolDispatcher(
+        state,
+        search=lambda _: [
+            CatalogHit("desk-1", "desk", ("colour_black",), 5000, delivery_fee_cents=None)
+        ],
+    )
+    dispatcher.dispatch("search_catalog", {"category": "desk", "style": "minimal"})
+    proposal = {"items": [{"product_id": "desk-1", "priority": 1}]}
+    state.excluded_product_ids = frozenset({"desk-1"})
+    assert dispatcher.dispatch("propose_selection", proposal)["reason"] == "excluded_product"
+    state.excluded_product_ids = frozenset()
+    state.disliked_attribute_tags = frozenset({"colour_black"})
+    assert dispatcher.dispatch("propose_selection", proposal)["reason"] == "disliked_product"
+
+
+def test_rejected_catalogue_query_is_structured() -> None:
+    def rejected(_: object) -> list[CatalogHit]:
+        raise ValueError("Category cannot broaden the request")
+
+    dispatcher = ToolDispatcher(TurnState(), search=rejected)
+    result = dispatcher.dispatch("search_catalog", {"category": "bed", "style": "minimal"})
+    assert result["status"] == "rejected" and result["reason"] == "invalid_catalogue_query"

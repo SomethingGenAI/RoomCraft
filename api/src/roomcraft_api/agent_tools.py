@@ -220,6 +220,7 @@ class TurnState:
     excluded_product_ids: frozenset[str] = frozenset()  # e.g. Picks the user passed on
     seen_product_ids: set[str] = field(default_factory=set)
     product_categories: dict[str, str] = field(default_factory=dict)
+    product_style_tags: dict[str, frozenset[str]] = field(default_factory=dict)
     selection: ProposeSelectionArgs | None = None
     preferences: list[Preference] | None = None  # shared-schema preferences, once accepted
     conflicts: list[ExplainConflictArgs] = field(default_factory=list)
@@ -366,6 +367,8 @@ class ToolDispatcher:
                 "tool": "search_catalog",
                 "reason": "catalogue_unavailable",
             }
+        except ValueError:
+            return _rejected("search_catalog", "invalid_catalogue_query")
         # Code enforces the filters too, whatever the search backend returned.
         hits = [
             h
@@ -375,6 +378,7 @@ class ToolDispatcher:
         ][: args.limit]
         self.state.seen_product_ids.update(h.product_id for h in hits)
         self.state.product_categories.update({h.product_id: h.category for h in hits})
+        self.state.product_style_tags.update({h.product_id: frozenset(h.style_tags) for h in hits})
         return {
             "status": "ok",
             "tool": "search_catalog",
@@ -405,6 +409,17 @@ class ToolDispatcher:
                 categories=sorted(self.state.unsupported_must_have_categories),
             )
         ids = [i.product_id for i in args.items]
+        excluded = sorted(set(ids) & self.state.excluded_product_ids)
+        if excluded:
+            return _rejected("propose_selection", "excluded_product", product_ids=excluded)
+        disliked = sorted(
+            key
+            for key in ids
+            if self.state.product_style_tags.get(key, frozenset())
+            & self.state.disliked_attribute_tags
+        )
+        if disliked:
+            return _rejected("propose_selection", "disliked_product", product_ids=disliked)
         unknown = sorted(set(ids) - self.state.seen_product_ids - self.state.pinned_product_ids)
         if unknown:
             return _rejected("propose_selection", "unknown_product", product_ids=unknown)

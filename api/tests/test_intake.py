@@ -140,7 +140,7 @@ def test_model_errors_become_502(use: Use) -> None:
     assert post(use(FakeLLM(LLMError("timeout")))).status_code == 502
 
 
-def test_owned_items_are_not_wanted_items(use: Use) -> None:
+def test_unmeasured_owned_claim_cannot_remove_extracted_must_have(use: Use) -> None:
     llm = FakeLLM(
         extraction(
             must_haves=["bed", "desk", "desk"],
@@ -149,9 +149,9 @@ def test_owned_items_are_not_wanted_items(use: Use) -> None:
         )
     )
     profile = post(use(llm)).json()["profile"]
-    assert profile["must_haves"] == ["desk"]
+    assert profile["must_haves"] == ["bed", "desk"]
     assert profile["nice_to_haves"] == ["lighting"]
-    assert profile["owned_items"] == ["bed"]
+    assert profile["owned_items"] == []
 
 
 def test_logs_metrics_without_wish_text(use: Use, caplog: pytest.LogCaptureFixture) -> None:
