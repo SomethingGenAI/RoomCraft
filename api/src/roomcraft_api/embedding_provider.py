@@ -30,7 +30,10 @@ from .embeddings import ImageEmbeddingCache, content_hash
 # Changing preprocessing must change this identity to invalidate cached vectors.
 RECIPE_ID = "image-raw-text-retrieval-v1"
 QUERY_TEMPLATE = (
-    files("roomcraft_api").joinpath("prompts/embedding_query_v1.txt").read_text(encoding="utf-8").strip()
+    files("roomcraft_api")
+    .joinpath("prompts/embedding_query_v1.txt")
+    .read_text(encoding="utf-8")
+    .strip()
 )
 
 
