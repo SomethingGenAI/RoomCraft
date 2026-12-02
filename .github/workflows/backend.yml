@@ -37,6 +37,7 @@ jobs:
   windows-smoke:
     runs-on: windows-latest
     steps:
+      - run: git config --global core.autocrlf true
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
@@ -46,3 +47,6 @@ jobs:
           m=cp_model.CpModel(); x=m.new_int_var(0,1,'x'); m.add(x==1);
           s=cp_model.CpSolver(); assert s.solve(m)==cp_model.OPTIMAL and s.value(x)==1"
       - run: uv run pytest api/tests/test_catalogue_acquire_platform.py schema/tests
+      - name: Reviewed catalogue integrity on Windows
+        if: hashFiles('api/tests/test_expanded_catalogue_artifact.py') != ''
+        run: uv run pytest api/tests/test_expanded_catalogue_artifact.py
