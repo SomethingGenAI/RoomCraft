@@ -23,7 +23,7 @@ become invented products. B renders the result’s exact variant/media identity 
 The existing agent proposes IDs and preferences. selection_from_agent inserts only current
 eligible snapshots, preserves the original budget/owned references/must-have products/pins,
 rechecks current Pass/attribute exclusions, maps product IDs to stable plan item IDs and
-inverts the agent’s priority order into the solver’s convention. It clears old placements,
+preserves the agent’s priority order (1 is most important). It clears old placements,
 delivery and verification. B then builds the current verification context, resolves trusted
 whole-order delivery, and calls the existing solve/check/recovery path. Only its exact current
 passed result can be shown as verified; a retrieval/agent proposal is not acceptance.
@@ -54,6 +54,7 @@ propagate as unknown/error outcomes and clear the previous search result.
 Use search.turn_state_for(profile, room, ...) to include current Pass and explicit exclusions
 in the existing TurnState; measured ownership needs a caller-owned mapping to retained room
 IDs. Pass/attribute exclusions are checked again at proposal/conversion, even for earlier hits.
+See [owned-item and pin/Pass recovery](owned-pin-recovery.md) for that follow-up's contract.
 ToolDispatcher(state, search=search) uses the existing four tools. search.last_result supplies
 the full copied recommendation/media metadata for B’s cards; agent hits include exact variant,
 configuration and trusted complete cost. Delivery-mode hit fees are None because order pricing
@@ -122,6 +123,7 @@ exact incorrect catalogue hash. Catalogue/vector/media JSON readers now parse UT
 source/prompt text and schema exports use explicit UTF-8. Existing catalogue facts/hashes
 remain unchanged. All nine reviewed-catalogue integrity tests passed on actual Windows with
 core.autocrlf=true; see [Windows run](https://github.com/SomethingGenAI/RoomCraft/actions/runs/46897474825/job/143517721155).
-The final code head a1c2787 and all updated A/dependency PRs have successful CI checks.
+The completed first feedback publication at 2c362cb and its updated A/dependency PRs
+had successful CI checks. Later follow-ups have their own validation and review evidence.
 ROO-101/102 remain In Progress; ROO-103 is In Progress with Akshat retained and Nam’s
 implementation credited. ROO-18/55 comments record remaining source/B work.

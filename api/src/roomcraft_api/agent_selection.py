@@ -5,7 +5,7 @@ from __future__ import annotations
 from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Preference
 from roomcraft_schema.catalogue import CatalogueValidation
 
-from .agent_tools import ProposeSelectionArgs, TurnState
+from .agent_tools import ProposeSelectionArgs, TurnState, TurnStateError
 from .catalogue import catalogue_snapshot_id
 from .intake.catalogue_terms import CATEGORY_TO_CATALOGUE
 
@@ -25,6 +25,13 @@ def selection_from_agent(
     """
     original = Plan.model_validate(original.model_dump())
     validation = CatalogueValidation.model_validate(validation.model_dump())
+    trusted_pins = {
+        item.product_id
+        for item in original.items
+        if isinstance(item, CatalogueItem) and item.pinned
+    }
+    if conflicts := sorted((trusted_pins | state.pinned_product_ids) & state.excluded_product_ids):
+        raise TurnStateError("pin_pass_conflict", ids=tuple(conflicts))
     if state.selection is None or state.preferences is None:
         raise ValueError("Agent round has no complete selection and preferences")
     if state.unsupported_must_have_categories:
