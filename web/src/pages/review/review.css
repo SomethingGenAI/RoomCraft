@@ -47,8 +47,6 @@
 .review-view-hidden { display: none; }
 .review-other-view { display: flex; min-height: 345px; }
 .review-3d { align-items: center; justify-content: center; color: var(--muted); }
-.review-plan-key { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 11px 20px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
-.review-plan-key i { display: inline-flex; align-items: center; justify-content: center; background: #765037; color: white; font-style: normal; font-size: 9px; border-radius: 50%; width: 15px; height: 15px; margin-right: 5px; }
 .review-outcomes { padding: 18px 22px; }
 .review-outcomes > p { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
 .review-outcome { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eeeae5; }
@@ -89,7 +87,6 @@
   .review-stats strong { font-size: 15px; }
   .review-stats span { display: block; }
   .review-panel-head { padding: 10px 12px; }
-  .review-plan-key { padding-inline: 12px; }
   .review-document th, .review-document td { padding: 9px 12px; }
 }
 @page { size: A4; margin: 13mm 14mm 12mm; }
@@ -130,7 +127,6 @@
   .review-panel-head > span { font-size: 7pt; }
   .review-floorplan { display: block !important; padding: 6px 10px; }
   .review-floorplan canvas { height: 232px; width: 100%; object-fit: contain; }
-  .review-plan-key { padding: 6px 10px; font-size: 7pt; gap: 4px; }
   .review-outcomes { padding: 9px 11px; }
   .review-outcomes > p { font-size: 7.5pt; margin-bottom: 5px; }
   .review-outcome { padding: 7px 0; gap: 7px; }

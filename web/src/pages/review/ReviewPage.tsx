@@ -70,7 +70,7 @@ export default function ReviewPage({ room, plan = null, mocks, photos = [], budg
         <div className="review-plan-area"><div className={`review-floorplan${view !== '2D' ? ' review-view-hidden' : ''}`}><ReviewPlan room={room} rows={rows} /></div>
           {view === 'Photos' && <div className="review-other-view"><RoomPhotos files={photos} /></div>}
           {view === '3D' && <p className="review-other-view review-3d" role="status">Your 3D view will appear here.</p>}
-        </div><div className="review-plan-key"><span><i>1</i> New furniture</span><span>Numbers match the shopping list</span></div>
+        </div>
       </section><section className="review-panel"><header className="review-panel-head"><h2>From ideas to your room <Ai /></h2></header><div className="review-outcomes"><p>Here is how your room concept comes together. <Ai /></p>{concepts.map(([title, text], index) => <div className="review-outcome" key={title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title} <Ai /></h3><p>{text} <Ai /></p></div></div>)}
         <dl className="review-room-facts"><div><dt>Room dimensions</dt><dd>{width} × {depth} cm</dd></div><div><dt>Ceiling height</dt><dd>{room.ceiling_height_cm} cm</dd></div></dl>
       </div></section></div>
