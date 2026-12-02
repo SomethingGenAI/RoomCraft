@@ -186,12 +186,14 @@ test('keeps the example choice through every step and revisits steps from naviga
     if (next === 'Continue to photos') expect(screen.getByRole('heading', { name: 'Room preview' })).toBeInTheDocument()
     else if (next === 'See furniture picks') expect(screen.getAllByRole('article')).toHaveLength(2)
     else if (next === 'Start furnishing') expect(screen.getByRole('complementary', { name: 'AI Assistant' })).toBeInTheDocument()
+    else if (next === 'Review my room') expect(screen.getByRole('button', { name: 'Export PDF' })).toBeDisabled()
     else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
   expect(screen.getByRole('button', { name: '6 Review' })).toHaveAttribute('aria-current', 'step')
-  expect(within(screen.getByRole('region', { name: 'Review preview' })).getByText(/not available yet/)).toBeInTheDocument()
-  expect(screen.getByText('No furnishing plan has been verified.')).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Room review' })).toBeInTheDocument()
+  expect(screen.getByText('Your plan is not ready to export')).toBeInTheDocument()
+  expect(screen.queryByRole('table')).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Review my room' })).not.toBeInTheDocument()
 
   fireEvent.click(screen.getByRole('button', { name: 'Back' }))

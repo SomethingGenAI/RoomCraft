@@ -70,6 +70,22 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Review and PDF export (2026-12-01, Dennis request, UI PR 8)
+
+Review consumes the shared `Plan` and current `Room`; it does not plan or verify geometry.
+Only pass results admitted by the backend's Pydantic validation and `can_show_plan` gate.
+The browser additionally checks the schema input hash, room identity/revision, placements
+and totals before showing the document. Changing input hides the previous document immediately;
+late checks cannot restore it. Frontend hashing is a freshness check, never acceptance evidence.
+Review and PDF use the same read-only document in existing project colours. Export opens
+the browser print dialog; the user chooses Save as PDF. No PDF library or persistence is added.
+Product dimensions and integer-cent prices/delivery come from the plan snapshots; catalogue
+items use their product IDs because this schema has no display names or retailer URLs.
+The current Furnish branch has no admitted backend plan or planning API. App therefore shows
+the blocked state until that dependency is integrated; mock furniture is never promoted.
+The test-only 160 × 74 cm desk is fabricated unit data, not catalogue or evaluation evidence.
+Live room-to-solver-to-PDF acceptance and durable saving with consent/deletion remain pending.
+
 ### Furnish workspace (2026-12-01, Dennis request)
 
 UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its

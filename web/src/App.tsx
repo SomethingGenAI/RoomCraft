@@ -4,6 +4,7 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
+import ReviewPage from './pages/review/ReviewPage'
 import type { MockFurniture } from './pages/furnish/mocks'
 import { createPicks } from './pages/picks/picks'
 import { createRoom } from './pages/plan/model/sample'
@@ -17,7 +18,7 @@ const steps = [
   { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
   { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
   { label: 'Furnish', title: 'Furnish your room', description: 'Arrange your existing furniture and explore your room in 2D.', next: 'Review my room' },
-  { label: 'Review', title: 'Your room at a glance', description: 'See how everything comes together and save your project.', next: '' },
+  { label: 'Review', title: 'Your room at a glance', description: 'Review your checked plan and export a PDF with measurements and costs.', next: '' },
 ]
 
 export default function App() {
@@ -128,6 +129,8 @@ export default function App() {
               <PicksPage picks={picks} onChange={setPicks} />
             ) : step === 4 && room ? (
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
+            ) : step === 5 && room ? (
+              <ReviewPage room={room} onBack={() => goToStep(4)} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
