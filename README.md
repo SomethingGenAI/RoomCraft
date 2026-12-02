@@ -41,6 +41,9 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 
 ## Local setup
 
+See [supported backend setup](docs/backend-setup.md) for Windows/WSL2, native OR-Tools
+requirements, checkout integrity and the explicit disposable test database.
+
 Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. No accounts or keys are
 needed to run the scaffold: the defaults point at the local Docker database.
 

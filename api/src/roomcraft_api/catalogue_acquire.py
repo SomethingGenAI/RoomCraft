@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import fcntl
 import hashlib
 import http.client
 import json
@@ -36,6 +35,10 @@ MAX_INPUT_BYTES = 8_000_000
 MAX_TOTAL_INPUT_BYTES = 32_000_000
 STOP_STATUSES = {401, 403, 407, 429, 451, 503}
 REDIRECT_STATUSES = {301, 302, 303, 307, 308}
+
+
+class UnsupportedAcquisitionPlatform(ValueError):
+    """The operator command requires POSIX advisory locks and no-follow file opens."""
 
 
 class AcquisitionLimits(BaseModel):
@@ -267,6 +270,13 @@ def _prepare_output(output: Path) -> Path:
 
 @contextmanager
 def _operator_lock(output: Path) -> Iterator[None]:
+    # Importing the module (including --help) remains portable. Never run without a lock.
+    if os.name != "posix" or not hasattr(os, "O_NOFOLLOW"):
+        raise UnsupportedAcquisitionPlatform("Use Linux, macOS or WSL2 for catalogue refresh")
+    try:
+        import fcntl
+    except ImportError as exc:
+        raise UnsupportedAcquisitionPlatform("POSIX advisory locking is unavailable") from exc
     output = _prepare_output(output)
     fd = os.open(output.parent / ".acquire.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, "rb") as handle:
@@ -529,6 +539,9 @@ def main() -> int:
                 max_products=args.max_products, max_requests=args.max_requests
             ),
         )
+    except UnsupportedAcquisitionPlatform as exc:
+        print(json.dumps({"status": "error", "code": "UNSUPPORTED_PLATFORM", "detail": str(exc)}))
+        return 1
     except (ValueError, OSError) as exc:
         print(json.dumps({"status": "error", "code": type(exc).__name__}))
         return 1
