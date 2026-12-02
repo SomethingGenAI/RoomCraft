@@ -8,9 +8,9 @@
   "G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)": {
    "ok": true,
    "detail": {
-    "readyAfterMs": 3388,
+    "readyAfterMs": 3127,
     "longTasks": [
-     81
+     76
     ],
     "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
    }
@@ -43,11 +43,11 @@
     ],
     "photoFrom": [
      802.5,
-     563.171875
+     593.171875
     ],
     "photoTo": [
      804.5,
-     539.171875
+     569.171875
     ]
    }
   },
@@ -56,14 +56,20 @@
    "detail": [
     "sample_desk",
     "sample_dresser",
-    "mock_desk_46028e71dac64e01a6f82c0616cc1aa0",
+    "mock_desk_7678813ffeba4832a23114fb549ae23c",
     "sample_bed"
+   ]
+  },
+  "G6 photo keeps its size and position while the warning comes and goes": {
+   "ok": true,
+   "detail": [
+    "675,223,283,533"
    ]
   },
   "G2 invalid spot warned while dragging": {
    "ok": true,
    "detail": {
-    "live": "Existing bed overlaps another piece of furniture. Releasing here keeps the piece where it was."
+    "live": "Not a valid spot. Releasing here keeps the piece where it was."
    }
   },
   "G2 overlap rejected in the photo like in 2D": {
@@ -89,15 +95,15 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 661
+    "ms": 633
    }
   },
   "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)": {
    "ok": true,
    "detail": {
-    "frames": 147,
+    "frames": 134,
     "p50": 16.7,
-    "p95": 16.7,
+    "p95": 16.8,
     "max": 33.3,
     "longTasks": []
    }
@@ -120,7 +126,7 @@
   "G9 no uploads and no requests to other hosts": {
    "ok": true,
    "detail": {
-    "total": 42,
+    "total": 43,
     "outside": [],
     "uploads": []
    }
@@ -132,21 +138,21 @@
  },
  "measurements": {
   "depth": {
-   "readyAfterMs": 3388,
+   "readyAfterMs": 3127,
    "longTasks": [
-    81
+    76
    ],
    "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
   },
   "dragFrames4x": {
-   "frames": 147,
+   "frames": 134,
    "p50": 16.7,
-   "p95": 16.7,
+   "p95": 16.8,
    "max": 33.3,
    "longTasks": []
   },
   "requests": {
-   "total": 42,
+   "total": 43,
    "outside": [],
    "uploads": []
   }

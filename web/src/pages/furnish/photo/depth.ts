@@ -15,6 +15,16 @@ let worker: Worker | null = null
 let nextId = 0
 const waiting = new Map<number, (response: DepthResponse) => void>()
 const cache = new WeakMap<File, Promise<DepthMap>>()
+/** Long enough for the first model download on a slow connection; then depth counts as unavailable. */
+const TIMEOUT_MS = 90_000
+
+/** A worker that fails to load or crashes never answers; fail everything it owes instead of waiting forever. */
+function failAll(error: string) {
+  for (const [id, resolve] of waiting) resolve({ id, ok: false, error })
+  waiting.clear()
+  worker?.terminate()
+  worker = null
+}
 
 /** Depth for a photo, computed once per file in a worker. Rejects where workers are missing. */
 export function estimateDepth(file: File): Promise<DepthMap> {
@@ -25,11 +35,14 @@ export function estimateDepth(file: File): Promise<DepthMap> {
       if (!worker) {
         worker = new Worker(new URL('./depth.worker.ts', import.meta.url), { type: 'module' })
         worker.onmessage = ({ data }: MessageEvent<DepthResponse>) => { waiting.get(data.id)?.(data); waiting.delete(data.id) }
+        worker.onerror = event => { event.preventDefault(); failAll(event.message || 'The depth worker could not start.') }
+        worker.onmessageerror = () => failAll('The depth worker sent an unreadable answer.')
       }
       const image = await createImageBitmap(file, { resizeWidth: 1024, resizeQuality: 'high' })
       const id = nextId++
       const response = await new Promise<DepthResponse>(resolve => {
-        waiting.set(id, resolve)
+        const timer = setTimeout(() => { waiting.delete(id); resolve({ id, ok: false, error: 'Depth took too long.' }) }, TIMEOUT_MS)
+        waiting.set(id, answer => { clearTimeout(timer); resolve(answer) })
         worker!.postMessage({ id, image } satisfies DepthRequest, [image])
       })
       if (!response.ok) throw new Error(response.error)

@@ -92,9 +92,11 @@ measures every camera; floor errors compare where a round-2 floor click lands wi
 
 `e2e.cjs` drives the production build in headless Chromium through the Furnish studio and writes
 `results/e2e.json` (screenshots: `docs/screenshots/photo-alignment/`). Last run (after merging the
-studio), all 14 checks passed: the sample photo aligned (1.8 px); a photo drag moved the desk in the
+studio), all 15 checks passed: the sample photo aligned (1.8 px); a photo drag moved the desk in the
 plan; arrow keys in 2D moved it 40 cm and the photo followed; dropping it on the bed was outlined in
-red with a live warning and refused on release with the 2D message; the plan's unmarked desk chair
+red with a live warning and refused on release with the 2D message, and the photo kept exactly its size
+and position while the warning came and went (the pushed version before this fix changed height from 466
+to 400 px in the same drag); the plan's unmarked desk chair
 did not cover new furniture; a kept-in-place piece did not move; eight hand marks gave a good
 alignment (1.6 px); dragging side by side at 4× CPU slowdown with depth on ran at p95 16.7 ms with no
 task over 50 ms; a MICKE desk dropped onto the entry photo landed within 1 cm of the floor point under

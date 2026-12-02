@@ -93,7 +93,8 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
   using the plan's geometry, but only furniture this photo confirms (marked here, no disagreement);
   an unconfirmed piece such as a moved chair would otherwise paste the photo's floor over new
   furniture. A new piece on a spot the draft checks would refuse is outlined in red while it is
-  dragged, with the same message as in 2D. Furnish offers 2D, Photos and Side by side.
+  dragged, with a note floating over the photo; messages that appear during a drag never change the
+  photo's size, because a resize moves the piece under the pointer and made the view jump. Furnish offers 2D, Photos and Side by side.
 - **Depth for things not in the plan.** Depth Anything V2 Small (Apache 2.0; the ONNX Community
   quantized export, 27 MB, in `web/public/models/` with its licence and hash) runs once per photo in a
   Web Worker through ONNX Runtime Web (`onnxruntime-web` 1.31.1, single-threaded WASM, loaded only when

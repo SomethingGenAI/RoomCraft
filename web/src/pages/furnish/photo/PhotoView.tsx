@@ -383,6 +383,11 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
         <button type="button" className="photos-arrow photos-previous photo-arrow" aria-label="Previous room photo" disabled={index === 0} onClick={() => browse(-1)}>‹</button>
         <button type="button" className="photos-arrow photos-next photo-arrow" aria-label="Next room photo" disabled={index === photos.length - 1} onClick={() => browse(1)}>›</button>
         <span className="photos-count">{index + 1} / {photos.length}</span>
+        {/* Messages that come and go during a drag float over the photo so they never resize it. */}
+        {(issue && !aligning) || notice ? <div className="photo-overlay-messages">
+          {issue && !aligning && <p className="photo-overlay-message is-warning" role="alert" title={issue}>Not a valid spot. Releasing here keeps the piece where it was.</p>}
+          {notice && <p className="photo-overlay-message" role="status">{notice}</p>}
+        </div> : null}
       </div>
       {aligning && <aside className="photo-marks" aria-label="Alignment points">
         <p className="photo-marks-help">Pick a point, then click exactly where it is in the photo. Mark at least {RECOMMENDED_POINTS}, spread across the photo; floor corners help most.</p>
@@ -409,9 +414,7 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
       </aside>}
     </div>
     <div className="photo-footer">
-      <p id="photo-status" role="status">{status}</p>
-      {issue && !aligning && <p className="photo-notice" role="alert">{issue} Releasing here keeps the piece where it was.</p>}
-      {notice && <p className="photo-notice">{notice}</p>}
+      <p id="photo-status" role="status" title={status}>{status}</p>
       {!aligning && result?.hints.length ? <ul className="photo-hints" aria-label="Plan and photo disagree">
         {result.hints.slice(0, 3).map(hint => <li key={hint.element}>{hint.text}</li>)}
       </ul> : null}

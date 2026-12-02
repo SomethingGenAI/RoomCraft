@@ -111,11 +111,20 @@ function projectPoint(camera, [x, y, z]) {
 
   // G2: the photo applies the same draft rules as 2D. Dropping the desk onto the bed is refused,
   // and while it hovers there the piece is outlined in red with a live warning.
+  // The warning must not resize the photo: a resize moves the piece under the pointer and makes the
+  // warning flicker on and off (the "jumping" Luis recorded on 2 Dec).
   const placed = await at(), bed = (await pieces()).find(p => p.id === 'sample_bed'), from = await desk()
+  const frameOf = async () => { const b = await photo(1).boundingBox(); return [b.x, b.y, b.width, b.height].map(Math.round).join(',') }
+  const frames = new Set([await frameOf()])
   await page.mouse.move(from.x, from.y); await page.mouse.down()
-  for (let i = 1; i <= 20; i++) await page.mouse.move(from.x + (bed.x - from.x) * i / 20, from.y + (bed.y - from.y) * i / 20)
+  for (let i = 1; i <= 20; i++) {
+    await page.mouse.move(from.x + (bed.x - from.x) * i / 20, from.y + (bed.y - from.y) * i / 20)
+    frames.add(await frameOf())
+  }
   await page.waitForTimeout(150)
-  const live = await page.locator('.photo-footer [role=alert]').textContent().catch(() => '')
+  frames.add(await frameOf())
+  const live = await page.locator('.photo-overlay-message.is-warning').textContent().catch(() => '')
+  check('G6 photo keeps its size and position while the warning comes and goes', frames.size === 1, [...frames])
   await page.screenshot({ path: path.join(SHOTS, 'invalid-drag.png') })
   check('G2 invalid spot warned while dragging', /Releasing here keeps the piece where it was/.test(live), { live })
   await page.mouse.up(); await page.waitForTimeout(250)
@@ -167,14 +176,14 @@ function projectPoint(camera, [x, y, z]) {
   await page.mouse.move(d.x, d.y); await page.mouse.down()
   for (let i = 1; i <= 60; i++) await page.mouse.move(d.x + Math.sin(i / 6) * 40, d.y + i * .8)
   await page.mouse.up(); await page.waitForTimeout(300)
-  const frames = await page.evaluate(() => {
+  const frameTimes = await page.evaluate(() => {
     window.__run = false
     const f = window.__frames.slice(2).sort((a, b) => a - b)
     return { frames: f.length, p50: +f[f.length >> 1].toFixed(1), p95: +f[Math.floor(f.length * .95)].toFixed(1), max: +f.at(-1).toFixed(1), longTasks: window.__long }
   })
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 })
-  results.measurements.dragFrames4x = frames
-  check('G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)', frames.p95 <= 16.8 && !frames.longTasks.some(t => t > 50), frames)
+  results.measurements.dragFrames4x = frameTimes
+  check('G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)', frameTimes.p95 <= 16.8 && !frameTimes.longTasks.some(t => t > 50), frameTimes)
 
   // Drop a product onto an aligned photo: it lands at the floor point under the pointer (its centre).
   // G8: placed behind the real desk chair in the entry photo, depth makes the chair cover it.
