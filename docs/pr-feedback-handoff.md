@@ -54,6 +54,10 @@ propagate as unknown/error outcomes and clear the previous search result.
 Use search.turn_state_for(profile, room, ...) to include current Pass and explicit exclusions
 in the existing TurnState; measured ownership needs a caller-owned mapping to retained room
 IDs. Pass/attribute exclusions are checked again at proposal/conversion, even for earlier hits.
+The [owned-item and pin/Pass follow-up](owned-pin-recovery.md) gives the exact category
+provenance, structured recovery responses and B's user/session responsibilities. Known
+pin/Pass conflicts stop the existing agent before another model call; only an explicit
+user change can resolve them. Trusted original-plan pins are rechecked at conversion.
 ToolDispatcher(state, search=search) uses the existing four tools. search.last_result supplies
 the full copied recommendation/media metadata for B’s cards; agent hits include exact variant,
 configuration and trusted complete cost. Delivery-mode hit fees are None because order pricing
@@ -122,6 +126,7 @@ exact incorrect catalogue hash. Catalogue/vector/media JSON readers now parse UT
 source/prompt text and schema exports use explicit UTF-8. Existing catalogue facts/hashes
 remain unchanged. All nine reviewed-catalogue integrity tests passed on actual Windows with
 core.autocrlf=true; see [Windows run](https://github.com/SomethingGenAI/RoomCraft/actions/runs/46897474825/job/143517721155).
-The final code head a1c2787 and all updated A/dependency PRs have successful CI checks.
+The completed first feedback publication at 2c362cb and its updated A/dependency PRs
+had successful CI checks. Later follow-ups have their own validation and review evidence.
 ROO-101/102 remain In Progress; ROO-103 is In Progress with Akshat retained and Nam’s
 implementation credited. ROO-18/55 comments record remaining source/B work.

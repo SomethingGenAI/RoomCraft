@@ -8,10 +8,18 @@ from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
 
 from roomcraft_api.agent_loop import run_agent_round
 from roomcraft_api.agent_selection import selection_from_agent
-from roomcraft_api.agent_tools import ProposeSelectionArgs, ToolDispatcher, TurnState
+from roomcraft_api.agent_tools import (
+    ProposeSelectionArgs,
+    ToolDispatcher,
+    TurnState,
+    TurnStateError,
+    turn_state_for,
+)
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_agent import AgentCatalogueSearch
+from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.config import Settings
+from roomcraft_api.intake.catalogue_terms import catalogue_terms
 from roomcraft_schema import (
     CatalogueFile,
     CatalogueRecommendationRequest,
@@ -22,7 +30,10 @@ from roomcraft_schema import (
     VerificationContext,
 )
 from roomcraft_schema.catalogue import CatalogueValidation
-from roomcraft_solver.checker import report_is_current
+from roomcraft_schema.commerce import PurchaseIdentity
+from roomcraft_schema.intake import WishProfile
+from roomcraft_schema.plan import Verification
+from roomcraft_solver.checker import report_is_current, verify_plan
 from roomcraft_solver.placement import solve_layout
 
 
@@ -148,4 +159,104 @@ def test_previously_seen_then_disliked_attribute_is_rechecked() -> None:
     result = ToolDispatcher(state).dispatch("propose_selection", state.selection.model_dump())
     assert result["reason"] == "disliked_product"
     with pytest.raises(ValueError, match="currently disliked"):
+        selection_from_agent(state, original, catalogue, validation)
+
+
+@pytest.mark.parametrize("state_has_pin", [True, False])
+def test_conversion_rechecks_pass_against_trusted_original_pin(state_has_pin: bool) -> None:
+    _, original, _, state, catalogue, validation = flow()
+    item = original.items[-1]
+    item.pinned = True
+    state.pinned_product_ids = frozenset({item.product_id}) if state_has_pin else frozenset()
+    state.excluded_product_ids = frozenset({item.product_id})
+    with pytest.raises(TurnStateError) as caught:
+        selection_from_agent(state, original, catalogue, validation)
+    assert caught.value.as_result()["reason"] == "pin_pass_conflict"
+    assert caught.value.as_result()["product_ids"] == [item.product_id]
+    assert original.items[-1].pinned  # neither conversion nor the model can unpin
+
+
+def test_user_unpins_optional_item_then_passes_it_and_reverifies_remaining_plan() -> None:
+    room, original, context, state, catalogue, validation = flow()
+    solved = solve_layout(room, original, context, SolveLimits(time_limit_s=15, max_candidates=20))
+    assert solved.status == "verified"
+    original = solved.plan
+    item = original.items[-1]
+    assert item.role == "optional"
+    item.pinned = True
+    context.pinned_placements = [p for p in original.placements if p.item == item.id]
+    context.pinned_product_ids = {item.id: item.product_id}
+    context.pinned_assemblies = {
+        item.id: [
+            PurchaseIdentity(product_id=p.product_id, quantity=p.quantity)
+            for p in item.snapshot.purchase_lines
+        ]
+    }
+    old_report = verify_plan(room, original, context)
+    assert old_report.passed
+    original.verification = Verification(
+        passed=True,
+        checker_version=old_report.checker_version,
+        checked_at=old_report.checked_at,
+        input_hash=old_report.input_hash,
+        total_cents=old_report.total_cents,
+    )
+    assert report_is_current(old_report, room, original, context)
+
+    # Caller records an explicit user unpin. Pass alone must never perform this edit.
+    unpinned = original.model_copy(deep=True)
+    unpinned.items[-1].pinned = False
+    profile = WishProfile(must_haves=["bed", "desk"])
+    fresh = turn_state_for(
+        profile,
+        catalogue_terms(profile, available={p.category for p in catalogue.products}),
+        room,
+        excluded_product_ids=frozenset({item.product_id}),
+    )
+    fresh.seen_product_ids = state.seen_product_ids - {item.product_id}
+    fresh.product_categories = state.product_categories.copy()
+    proposal = {
+        "items": [p.model_dump() for p in state.selection.items if p.product_id != item.product_id]
+    }
+    dispatcher = ToolDispatcher(fresh)
+    assert dispatcher.dispatch("propose_selection", proposal)["status"] == "received"
+    assert (
+        dispatcher.dispatch(
+            "set_layout_preferences",
+            {
+                "preferences": [
+                    {"type": "against_wall", "item": unpinned.items[0].product_id, "weight": 1}
+                ]
+            },
+        )["status"]
+        == "received"
+    )
+    candidate = selection_from_agent(fresh, unpinned, catalogue, validation)
+    assert item.product_id not in [p.product_id for p in candidate.items]
+    assert (
+        candidate.verification is None and not candidate.placements and candidate.delivery is None
+    )
+    assert candidate.budget_cents == original.budget_cents
+    context.pinned_placements = []
+    context.pinned_product_ids = {}
+    context.pinned_assemblies = {}
+    context.access_sides.pop(item.id)
+    context.delivery = resolve_delivery(candidate, validation)
+    assert not report_is_current(old_report, room, candidate, context)
+    result = solve_layout(room, candidate, context, SolveLimits(time_limit_s=15, max_candidates=20))
+    assert result.status == "verified", result.reason
+    assert report_is_current(result.report, room, result.plan, context)
+    assert result.plan.total_cents() < original.total_cents()
+    assert original.items[-1].pinned  # the original trusted state was preserved
+
+
+def test_unpinning_does_not_allow_model_to_drop_original_must_have() -> None:
+    _, original, _, state, catalogue, validation = flow()
+    item = original.items[0]
+    assert item.role == "must_have"
+    item.pinned = False  # user unpin changes placement protection, not the must-have role
+    state.selection = ProposeSelectionArgs(
+        items=[i for i in state.selection.items if i.product_id != item.product_id]
+    )
+    with pytest.raises(ValueError, match="pinned or must-have"):
         selection_from_agent(state, original, catalogue, validation)

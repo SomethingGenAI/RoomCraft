@@ -1,5 +1,17 @@
 # Decisions
 
+## 2 December 2026 — owned-item and pin/Pass backend follow-up
+
+Nam resumed the approved backend-only review plan. Zishan approved #33 at e9b61cb;
+that approval does not cover subsequent code. The existing explicit owned-category
+mapping remains caller/session metadata tied to measured retained IDs; no category is
+inferred and no shared-schema field is added. Missing/replaced or malformed mappings
+block with structured recovery metadata. A simultaneous pin and Pass/exclusion is
+reported for user resolution and stops the bounded agent round; code cannot infer
+event order or silently unpin. An explicit user edit must rebuild current trusted state
+and undergo normal solve/independent verification. B retains the interaction, including
+whether Pass should explicitly perform an unpin. See [the handoff](owned-pin-recovery.md).
+
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 

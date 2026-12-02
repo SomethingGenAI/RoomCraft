@@ -16,6 +16,9 @@ Shelving maps to shelf; Lighting currently offers floor_lamp. Unsupported must-h
 in TurnState and reject a partial proposal with unsupported_must_have. Model-extracted
 owned categories do not prove an owned piece exists. The caller may supply an explicit
 owned_item_categories mapping only for measured retained item IDs; replaced/missing IDs fail.
+The shared owned-item shape has no category field: the caller supplies user-confirmed
+metadata, never an inferred label. The [recovery handoff](owned-pin-recovery.md) explains
+structured stale-mapping errors and the user decision needed for pin/Pass conflicts.
 
 Example: a desk and wardrobe request against the existing 80-product catalogue yields desk
 candidates, unsupported wardrobe, and a clothes_rail alternative. The agent cannot finish

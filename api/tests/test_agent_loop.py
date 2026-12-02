@@ -165,3 +165,51 @@ def test_round_keeps_the_full_transcript_and_prompt_version() -> None:
     assert result.history[1] is model.contents[0]
     assert result.prompt_id == "agent_system.v1"
     assert set(model.prompt_ids) == {"agent_system.v1"}
+
+
+def test_known_pin_pass_conflict_stops_before_any_model_or_search_call() -> None:
+    result, model, dispatcher, search = run(
+        [[SEARCH], [SELECT], [PREFS]],
+        pinned_product_ids=frozenset({"desk-1"}),
+        excluded_product_ids=frozenset({"desk-1"}),
+    )
+    assert result.stop_reason == "user_action_required" and not result.complete
+    assert result.steps == 0 and result.llm_results == []
+    assert result.rejections == ["pin_pass_conflict"]
+    assert not model.histories and search.calls == 0
+    assert dispatcher.state.pinned_product_ids == frozenset({"desk-1"})
+
+
+def test_pin_pass_conflict_arriving_during_search_stops_without_model_retry() -> None:
+    state = TurnState(pinned_product_ids=frozenset({"desk-1"}))
+    model = ScriptedModel([[SEARCH, SEARCH, SELECT, PREFS], [SELECT], [PREFS]])
+    searches = []
+
+    def search(_: object) -> list[CatalogHit]:
+        searches.append(1)
+        state.excluded_product_ids = frozenset({"desk-1"})
+        return [CatalogHit("desk-1", "desk", (), 5000, delivery_fee_cents=0)]
+
+    result = run_agent_round(
+        model, ToolDispatcher(state, search), "system prompt", settings=Settings(_env_file=None)
+    )
+    assert result.stop_reason == "user_action_required" and result.steps == 1
+    assert set(result.rejections) == {"pin_pass_conflict"}
+    assert searches == [1]  # remaining calls in the same model turn cannot pay for searches
+    assert state.selection is None
+    assert len(result.history) == 3  # the dispatched search still has its tool response
+
+
+def test_user_undoes_pass_and_the_existing_pin_can_be_kept() -> None:
+    state = TurnState(
+        pinned_product_ids=frozenset({"desk-1"}),
+        excluded_product_ids=frozenset({"desk-1"}),
+        product_categories={"desk-1": "desk"},
+    )
+    dispatcher = ToolDispatcher(state)
+    assert dispatcher.input_rejection()["reason"] == "pin_pass_conflict"
+    state.excluded_product_ids = frozenset()  # explicit caller-recorded user action
+    model = ScriptedModel([[SELECT], [PREFS]])
+    result = run_agent_round(model, dispatcher, "system prompt", settings=Settings(_env_file=None))
+    assert result.complete and not result.rejections
+    assert state.pinned_product_ids == frozenset({"desk-1"})

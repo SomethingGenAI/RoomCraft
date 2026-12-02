@@ -31,7 +31,7 @@ from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
 
-StopReason = Literal["complete", "step_limit", "no_tool_call", "incomplete"]
+StopReason = Literal["complete", "step_limit", "no_tool_call", "incomplete", "user_action_required"]
 
 
 @dataclass
@@ -84,6 +84,10 @@ def run_agent_round(
         stop_reason="step_limit", steps=0, history=history, prompt_id=prompt_id
     )
     for _ in range(limits.agent_max_steps):
+        if rejection := dispatcher.input_rejection():
+            result.stop_reason = "user_action_required"
+            result.rejections.append(str(rejection["reason"]))
+            break
         llm = client.generate(history, purpose="agent", config=config, prompt_id=prompt_id)
         result.llm_results.append(llm)
         result.steps += 1
@@ -107,6 +111,12 @@ def run_agent_round(
                 result.rejections.append(str(response_json.get("reason")))
             parts.append(part)
         history.append(types.Content(role="user", parts=parts))
+        if rejection := dispatcher.input_rejection():
+            result.stop_reason = "user_action_required"
+            reason = str(rejection["reason"])
+            if reason not in result.rejections:
+                result.rejections.append(reason)
+            break
         if dispatcher.state.selection is not None and dispatcher.state.preferences is not None:
             result.stop_reason = "complete"
             break

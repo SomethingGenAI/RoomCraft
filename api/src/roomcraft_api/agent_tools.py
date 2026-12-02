@@ -25,14 +25,14 @@ code maps to catalogue categories (``intake.catalogue_terms``).
 from __future__ import annotations
 
 import copy
-import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Self
 
 from google.genai import types
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 
+from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
 from roomcraft_schema.recommendations import GroundedCatalogueProduct
 from roomcraft_schema.room import Room
@@ -43,6 +43,45 @@ from .intake.models import CatalogueTerms, WishProfile
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
 # needs the plain pattern in the function declarations.
 _ID_PATTERN = r"^[a-z][a-z0-9_-]{0,63}$"
+_OWNED_CATEGORIES = TypeAdapter(dict[Id, Id])
+
+
+class TurnStateError(ValueError):
+    """Invalid caller-owned context, with a stable recovery result for the orchestrator."""
+
+    def __init__(
+        self,
+        reason: Literal[
+            "owned_item_not_retained", "invalid_owned_category_mapping", "pin_pass_conflict"
+        ],
+        *,
+        ids: tuple[str, ...] = (),
+    ) -> None:
+        messages = {
+            "owned_item_not_retained": "owned mapping must reference measured retained room items",
+            "invalid_owned_category_mapping": "owned mapping needs stable item and category IDs",
+            "pin_pass_conflict": "Pinned products also have current Pass/exclusion feedback",
+        }
+        super().__init__(messages[reason])
+        self.reason = reason
+        self.ids = ids
+
+    def as_result(self) -> dict[str, object]:
+        """Return safe metadata; never include raw user text or a validation traceback."""
+        if self.reason == "pin_pass_conflict":
+            return {
+                "status": "rejected",
+                "reason": self.reason,
+                "product_ids": list(self.ids),
+                "requires_user_action": True,
+                "recovery": "resolve_pin_or_pass",
+            }
+        return {
+            "status": "rejected",
+            "reason": self.reason,
+            "owned_item_ids": list(self.ids),
+            "recovery": "rebuild_owned_categories_from_current_room",
+        }
 
 
 def _product_id(description: str) -> object:
@@ -293,11 +332,14 @@ def turn_state_for(
     """
     unsupported = set(terms.unsupported_categories)
     owned_ids = frozenset(i.id for i in room.owned_items if i.mode != "replace")
-    categories = owned_item_categories or {}
-    if not set(categories) <= owned_ids:
-        raise ValueError("owned categories must reference measured retained room items")
-    if any(not isinstance(c, str) or not re.fullmatch(_ID_PATTERN, c) for c in categories.values()):
-        raise ValueError("owned categories must use stable catalogue category IDs")
+    try:
+        categories = _OWNED_CATEGORIES.validate_python(
+            owned_item_categories if owned_item_categories is not None else {}
+        )
+    except ValidationError as exc:
+        raise TurnStateError("invalid_owned_category_mapping") from exc
+    if invalid_ids := sorted(set(categories) - owned_ids):
+        raise TurnStateError("owned_item_not_retained", ids=tuple(invalid_ids))
     owned = frozenset(categories.values())
     return TurnState(
         pinned_product_ids=pinned_product_ids,
@@ -329,6 +371,16 @@ class ToolDispatcher:
         self.state = state
         self._search = search
 
+    def input_rejection(self) -> dict[str, object] | None:
+        """Known user-input conflicts must not be retried or resolved by the model."""
+        conflicts = sorted(self.state.pinned_product_ids & self.state.excluded_product_ids)
+        if conflicts:
+            return {
+                "tool": "propose_selection",
+                **TurnStateError("pin_pass_conflict", ids=tuple(conflicts)).as_result(),
+            }
+        return None
+
     def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
         tool = str(name or "")
         if tool not in TOOL_ARGS:
@@ -342,6 +394,8 @@ class ToolDispatcher:
                 {"field": ".".join(map(str, e["loc"])), "problem": e["msg"]} for e in exc.errors()
             ]
             return _rejected(tool, "invalid_arguments", errors=errors)
+        if rejection := self.input_rejection():
+            return {**rejection, "tool": tool}
         handler = getattr(self, f"_{tool}")
         return handler(parsed)
 
