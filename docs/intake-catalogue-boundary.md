@@ -1,0 +1,34 @@
+# Intake/catalogue boundary follow-up
+
+This backend/schema slice builds on Zishan’s PR #32. Nam implemented the boundary fixes
+with AI assistance; Zishan’s agent/intake work and authors remain in the ancestry. B owns
+frontend wiring. No existing page, prompt or styling was edited.
+
+IntakeRequest and IntakeResponse now live in schema/roomcraft_schema/intake.py and are
+exported as generated JSON/TypeScript contracts. Existing API imports still refer to those
+same classes. The Ideas labels and endpoint payload stay compatible; no budget or measured
+geometry field was added to the model request. The private WishExtraction response remains
+in the API. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human review is pending.
+
+An explicit wardrobe requirement maps only to wardrobe. A clothes rail can be offered in
+catalogue.alternative_categories, but does not satisfy that requirement without a user choice.
+Shelving maps to shelf; Lighting currently offers floor_lamp. Unsupported must-haves remain
+in TurnState and reject a partial proposal with unsupported_must_have. Model-extracted
+owned categories do not prove an owned piece exists. The caller may supply an explicit
+owned_item_categories mapping only for measured retained item IDs; replaced/missing IDs fail.
+
+Example: a desk and wardrobe request against the existing 80-product catalogue yields desk
+candidates, unsupported wardrobe, and a clothes_rail alternative. The agent cannot finish
+that plan by silently omitting the wardrobe. B can ask whether the user wants the alternative;
+until the user changes the requirement, it remains unmet.
+
+All observed dislike mappings currently refer to sourced tags. Cosy/Scandinavian style labels
+remain query/ranking input. Incomplete component material data cannot certify a universal
+material-free exclusion. The later adapter supplies the live catalogue capabilities, instead
+of treating a copied list as current stock/eligibility. No new wardrobe/shelf is approved here.
+
+The agent still proposes selections/preferences only. Code must resolve complete purchase
+and delivery facts, solve and independently verify each exact candidate before showing it as
+verified. ROO-101/102/103 photo/visible/live criteria remain open. B retains cards, complete
+Like/Pass/variant state across navigation and Furnish wiring. See the later integration handoff
+for the actual adapter; this slice alone does not connect the live application.

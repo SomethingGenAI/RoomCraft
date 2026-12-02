@@ -378,3 +378,7 @@ Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjus
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
+
+Intake request/response shapes move into schema with backward-compatible API imports. Wardrobe remains a distinct requirement; a clothes rail is an explicitly reported alternative. Unsupported must-haves cannot be silently dropped. Only a caller-supplied category mapping to measured retained owned IDs may satisfy ownership; model-extracted categories alone do not. Budget/geometry remain outside the intake model request. Proposed boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review pending. See [boundary handoff](intake-catalogue-boundary.md).
