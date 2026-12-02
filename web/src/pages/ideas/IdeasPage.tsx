@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { budgetCents, MAX_WISHES, type WishesDraft } from './wishes'
+import { budgetCents, MAX_WISHES, wishCategories, type WishCategory, type WishesDraft } from './wishes'
 import './ideas.css'
 
 const styles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference']
-const categories = ['Bed', 'Desk', 'Chair', 'Wardrobe', 'Shelving', 'Sofa', 'Lighting']
 
 // Small line icons from the supplied Ideas reference.
 function IdeasIcon({ name }: { name: 'note' | 'close' | 'plus' | 'check' | 'sliders' }) {
@@ -22,13 +21,15 @@ export default function IdeasPage({ wishes, onChange }: {
   onChange: (wishes: WishesDraft) => void
 }) {
   const wishList = useRef<HTMLDivElement>(null)
+  const previousWishCount = useRef(wishes.messages.length)
   const budgetInvalid = budgetCents(wishes.budget) === null
   const showBudgetError = wishes.budgetTouched && budgetInvalid
   const wishLimit = wishes.messages.length >= MAX_WISHES
 
   useEffect(() => {
     const list = wishList.current
-    if (list) list.scrollTop = list.scrollHeight
+    if (list && wishes.messages.length > previousWishCount.current) list.scrollTop = list.scrollHeight
+    previousWishCount.current = wishes.messages.length
   }, [wishes.messages.length])
 
   function addWish(event: React.SubmitEvent<HTMLFormElement>) {
@@ -38,7 +39,7 @@ export default function IdeasPage({ wishes, onChange }: {
     onChange({ ...wishes, messages: [...wishes.messages, { id: crypto.randomUUID(), text }], message: '' })
   }
 
-  function toggleCategory(category: string) {
+  function toggleCategory(category: WishCategory) {
     const selected = wishes.mustHave.includes(category)
     onChange({ ...wishes, mustHave: selected
       ? wishes.mustHave.filter(item => item !== category)
@@ -97,16 +98,17 @@ export default function IdeasPage({ wishes, onChange }: {
               onBlur={() => onChange({ ...wishes, budgetTouched: true })}
               onChange={event => onChange({ ...wishes, budgetTouched: true, budget: event.target.value })} />
           </div>
-          <p id="budget-help" role={showBudgetError ? 'alert' : undefined}>
-            {showBudgetError ? 'Enter €0–€100,000 with up to two decimal places.' : 'Your total limit, including delivery.'}
+          <p id="budget-help">
+            <span role="alert" aria-atomic="true">{showBudgetError ? 'Enter €0–€100,000 with up to two decimal places.' : ''}</span>
+            {!showBudgetError && 'Your total limit, including delivery.'}
           </p>
         </div>
         <fieldset>
           <legend>What do you need? <small>{wishes.mustHave.length} selected</small></legend>
           <p>Choose must-haves. Leave empty to keep your options open.</p>
-          <div className="ideas-options">{categories.map(category => (
-            <button type="button" key={category} aria-pressed={wishes.mustHave.includes(category)}
-              onClick={() => toggleCategory(category)}><IdeasIcon name="check" />{category}</button>
+          <div className="ideas-options">{wishCategories.map(({ id, label }) => (
+            <button type="button" key={id} aria-pressed={wishes.mustHave.includes(id)}
+              onClick={() => toggleCategory(id)}><IdeasIcon name="check" />{label}</button>
           ))}</div>
         </fieldset>
       </section>

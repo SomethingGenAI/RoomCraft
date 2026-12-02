@@ -45,9 +45,9 @@ export default function App() {
     setFurthestStep(previous => Math.max(previous, index))
   }
 
-  /** Preserve an existing draft; confirm before replacing owned furniture. */
+  /** Preserve an existing draft; confirm before replacing furniture or photos. */
   function startRoom(example: boolean) {
-    if (room && example !== useExample && room.owned_items.length) { setPendingStart(example); return }
+    if (room && example !== useExample && (room.owned_items.length || photos.length)) { setPendingStart(example); return }
     openRoom(example)
   }
 
@@ -56,7 +56,6 @@ export default function App() {
     if (!room || example !== useExample) {
       setRoom(createRoom(example))
       setPhotos([])
-      setWishes(emptyWishes())
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -66,7 +65,6 @@ export default function App() {
   function resetRoom() {
     setRoom(createRoom(true))
     setPhotos([])
-    setWishes(emptyWishes())
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -131,8 +129,8 @@ export default function App() {
           </>
         )}
       </main>
-      {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
-      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
+      {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture, and removes all added photos." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
+      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture, and removes all added photos." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <p><strong>RoomCraft</strong><span>Group 15 · Course project</span></p>

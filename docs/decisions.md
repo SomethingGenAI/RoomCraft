@@ -77,7 +77,8 @@ preview behaviour, not an accepted team decision or approval of a backend contra
 
 PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above style,
 budget and must-have controls, without the static original-room photo. Inputs live in
-the React flow state and clear when replacing/resetting the room; there is no persistence.
+the React flow state; there is no durable persistence. Following ani-ib's review, all
+Ideas inputs survive room replacement and Reset; only photos are cleared by those actions.
 Only the explicit budget input sets the limit (EUR, up to two decimals, €0–100,000 as in
 the prototype). Invalid or missing budgets block Picks and later steps, including visited tabs.
 Free text is retained as text and cannot change money, geometry or owned items.
@@ -92,11 +93,17 @@ be removed; counts and selection ticks reflect the same session state. Keep the 
 application header, navigation, footer and budget validation.
 
 PR #13 review fixes: each wish has a stable local ID; the local intake accepts up to
-20 wishes of 2,000 characters, with deletion freeing a slot. New wishes scroll into view;
+20 wishes of 2,000 characters, with deletion freeing a slot. Only additions scroll the list;
 mobile empty lists use only their content height. Budget interaction state persists across
 steps so invalid inputs keep their error message on return. The intake limit is a local
 preview safeguard pending team confirmation; backend prompt/input limits still need
 their own validation when the intake API is agreed.
+
+Review follow-up (2026-12-02): must-have choices store stable local IDs separately from
+display labels (`shelf` / Shelving, `lamp` / Lighting, as requested in review).
+The newer, unmerged ROO-94 intake branch uses `shelving` / `lighting` profile terms and
+maps them to catalogue IDs; reconciling those terms remains part of API integration.
+No backend contract is changed here. Budget errors use an always-mounted alert region.
 
 ### Branch naming (whole repo)
 

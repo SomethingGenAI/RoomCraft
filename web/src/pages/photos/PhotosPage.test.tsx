@@ -111,3 +111,33 @@ test('R6: photo styles are UTF-8 without a byte order mark', () => {
   const bytes = readFileSync('src/pages/photos/photos.css')
   expect([...bytes.subarray(0, 3)]).not.toEqual([0xef, 0xbb, 0xbf])
 })
+
+test('clears drag highlighting when a drop is ignored during sample loading', () => {
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+  renderPhotos()
+  fireEvent.click(screen.getByRole('button', { name: 'Use sample photos' }))
+  expect(screen.getByRole('button', { name: 'Loading sample photos…' })).toBeDisabled()
+  const dropZone = screen.getByLabelText('Upload room photos').closest('label')!
+  fireEvent.dragOver(dropZone)
+  expect(dropZone).toHaveClass('is-over')
+  fireEvent.drop(dropZone, { dataTransfer: { files: [jpg('ignored.jpg')] } })
+  expect(dropZone).not.toHaveClass('is-over')
+  expect(screen.queryByRole('img', { name: 'Room photo: ignored.jpg' })).not.toBeInTheDocument()
+})
+
+test('selects the next neighbour on removal, or the previous one at the end', () => {
+  renderPhotos([jpg('first.jpg'), jpg('second.jpg'), jpg('third.jpg')])
+  fireEvent.click(screen.getByRole('button', { name: 'View photo 2: second.jpg' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  expect(screen.getByRole('img', { name: 'Room photo: third.jpg' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  expect(screen.getByRole('img', { name: 'Room photo: first.jpg' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  expect(screen.getByText('A little perspective on your space')).toBeInTheDocument()
+})
+
+test('uses asynchronous decoding for the preview and thumbnails', () => {
+  renderPhotos([jpg('room.jpg')])
+  expect(screen.getByRole('img', { name: 'Room photo: room.jpg' })).toHaveAttribute('decoding', 'async')
+  expect(screen.getByRole('button', { name: 'View photo 1: room.jpg' }).querySelector('img')).toHaveAttribute('decoding', 'async')
+})

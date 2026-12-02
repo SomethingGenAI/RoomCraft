@@ -32,7 +32,7 @@ function PhotoImage({ file, alt, onError }: { file: File; alt: string; onError?:
     if (image.current) image.current.src = url
     return () => URL.revokeObjectURL(url)
   }, [file])
-  return <img ref={image} alt={alt} onError={onError} />
+  return <img ref={image} alt={alt} decoding="async" onError={onError} />
 }
 
 export default function PhotosPage({ files, onChange, onSkip }: Props) {
@@ -88,6 +88,7 @@ export default function PhotosPage({ files, onChange, onSkip }: Props) {
   }
 
   function removePhoto() {
+    setSelected(files[activeIndex + 1] ?? files[activeIndex - 1] ?? null)
     onChange(files.filter(file => file !== active))
     setBrokenFiles(previous => {
       const next = new Set(previous)
@@ -105,7 +106,7 @@ export default function PhotosPage({ files, onChange, onSkip }: Props) {
         <label className={`photos-drop${dragging ? ' is-over' : ''}`}
           onDragOver={event => { event.preventDefault(); setDragging(true) }}
           onDragLeave={() => setDragging(false)}
-          onDrop={event => { event.preventDefault(); if (!loadingSamples) addPhotos(Array.from(event.dataTransfer.files)) }}>
+          onDrop={event => { event.preventDefault(); setDragging(false); if (!loadingSamples) addPhotos(Array.from(event.dataTransfer.files)) }}>
           <span className="photos-upload-icon"><PhotoIcon upload /></span>
           <strong>Drop your photos here</strong><span>or choose them from your device</span>
           <span className="primary">Browse files</span>

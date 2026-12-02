@@ -1,3 +1,15 @@
+export const wishCategories = [
+  { id: 'bed', label: 'Bed' },
+  { id: 'desk', label: 'Desk' },
+  { id: 'chair', label: 'Chair' },
+  { id: 'wardrobe', label: 'Wardrobe' },
+  { id: 'shelf', label: 'Shelving' },
+  { id: 'sofa', label: 'Sofa' },
+  { id: 'lamp', label: 'Lighting' },
+] as const
+
+export type WishCategory = typeof wishCategories[number]['id']
+
 /** Local intake only; map to the shared API contract when wish intake is agreed. */
 export interface WishesDraft {
   messages: { id: string; text: string }[]
@@ -5,7 +17,7 @@ export interface WishesDraft {
   style: string
   budget: string
   budgetTouched: boolean
-  mustHave: string[]
+  mustHave: WishCategory[]
 }
 
 export function emptyWishes(): WishesDraft {
