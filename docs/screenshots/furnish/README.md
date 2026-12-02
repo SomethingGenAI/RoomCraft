@@ -46,3 +46,22 @@ wall snapping; rejected overlapping edits; source-photo browsing; and image
 loading. Photo drops display only a pending product request and retain the original
 image. No furnished-photo projection exists. All products/finishes and assistant
 replies are mocks, all room views remain unverified, and these checks are not UAT.
+## Chat and controls simplification
+
+Latest follow-up captures, 2026-12-01:
+
+- [Chat and In plan on laptop](studio-chat-mac.png): 1512 by 829 px iframe,
+  cropped to the frame and scaled to 62%. Plan 1 and Furnish both measured
+  1156 px wide with a 170.5 px left offset. Document scroll width was 1497 px;
+  page height matched the 829 px viewport. No adjustment form or draft footer.
+- [Photo toolbar](studio-photo-tools.png): native 1024 by 768 px view with the
+  complete toolbar retained above the original photo and chat bubbles beside it.
+
+At the native 1024 px viewport, Plan 1 and Furnish both measured 928.28 px wide
+with a 40.36 px left offset. Photo switching preserved the toolbar's exact
+431.28 by 79 px bounds. Browser verified image zoom to 115%, image panning by
+30/20 px, room-to-chat pointer transfer, and inline removal confirmation/cancel.
+The browser initially started a native canvas image drag; preventing that native
+drag preserves pointer capture and the room-to-chat handoff. Assistant replies
+remain scripted, photo mapping is absent, and no real-user UAT is claimed.
+At the native 1024 by 768 px viewport, after the final error-overlay change, the right rotation button retained exactly the same x/y position (755.64/354.17 px) before and after a rejected rotation.

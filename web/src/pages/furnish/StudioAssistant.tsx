@@ -1,8 +1,9 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { PlanIcon } from '../plan/components/PlanIcon'
-import { productDragType, readProductDrop, type ProductChoice } from './products'
+import { productDragType, readProductDrop } from './products'
 
-type Props = { attachment: ProductChoice | null; onAttach: (choice: ProductChoice | null) => void; onChoose: () => number }
+export type ChatAttachment = { product: { name: string; image?: string }; finish?: string }
+type Props = { attachment: ChatAttachment | null; onAttach: (choice: ChatAttachment | null) => void; onChoose: () => number }
 type Message = { role: 'user' | 'assistant'; text: string }
 
 /** Scripted design preview only. Chat text never edits room geometry or budget. */
@@ -23,23 +24,23 @@ export function StudioAssistant({ attachment, onAttach, onChoose }: Props) {
     setText(''); onAttach(null)
   }
 
-  return <aside className="studio-assistant" aria-label="AI Assistant" onDragOver={event => {
+  return <aside className="studio-assistant" data-furniture-chat aria-label="AI Assistant" onDragOver={event => {
     if (event.dataTransfer.types.includes(productDragType)) event.preventDefault()
   }} onDrop={event => { event.preventDefault(); const choice = readProductDrop(event.dataTransfer); if (choice) onAttach(choice) }}>
-    <div className="panel-head"><h2><PlanIcon name="chat" />AI Assistant</h2><span className="studio-badge">Preview</span></div>
-    <div className="studio-inspiration"><h3>Get inspired</h3><div>
-      {['A calmer corner to work in', 'Make room for a smaller desk'].map(prompt => <button key={prompt} type="button" onClick={() => { setText(prompt); input.current?.focus() }}>{prompt}</button>)}
+    <div className="panel-head"><h2><PlanIcon name="chat" />AI Assistant</h2></div>
+    <div className="studio-inspiration"><h3><PlanIcon name="spark" />Get inspired</h3><div>
+      {['What would make this room feel more like me?', 'Which pieces would work well together?'].map(prompt => <button key={prompt} type="button" onClick={() => { setText(prompt); input.current?.focus() }}>{prompt}</button>)}
     </div><button type="button" className="studio-choose" onClick={() => {
       const count = onChoose()
       setMessages(previous => [...previous, { role: 'user', text: 'Let AI choose' }, { role: 'assistant', text: count ? `I added ${count} example ${count === 1 ? 'piece' : 'pieces'} to explore. These are draft suggestions; review their placement in 2D.` : 'There isn’t a free draft position for these examples. Try a smaller piece or adjust your selection.' }])
     }}><PlanIcon name="spark" />Let AI choose</button></div>
     <div ref={conversation} className="studio-messages" role="log" aria-label="Conversation">
       {messages.map((message, index) => <div key={index} className={`studio-message ${message.role}`}>
-        {message.role === 'assistant' && <small>RoomCraft · Sample reply</small>}<p>{message.text}</p>
+        <small>{message.role === 'assistant' ? 'RoomCraft' : 'You'}</small><p>{message.text}</p>
       </div>)}
     </div>
     <form className="studio-composer" onSubmit={event => { event.preventDefault(); send() }}>
-      {attachment && <div className="studio-attachment"><img src={attachment.product.image} alt="" /><span>{attachment.product.name}</span><button type="button" aria-label="Remove product attachment" onClick={() => onAttach(null)}>×</button></div>}
+      {attachment && <div className="studio-attachment">{attachment.product.image && <img src={attachment.product.image} alt="" />}<span>{attachment.product.name}</span><button type="button" aria-label="Remove product attachment" onClick={() => onAttach(null)}>×</button></div>}
       <label className="sr-only" htmlFor="studio-message">Message</label>
       <textarea id="studio-message" ref={input} value={text} onChange={event => setText(event.target.value)} placeholder="What would you love to change?" maxLength={2000} onKeyDown={event => {
         if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send() }

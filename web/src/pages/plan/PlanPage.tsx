@@ -20,14 +20,14 @@ import { FurnishPanels } from '../furnish/FurnishPanels'
 import type { Pick } from '../picks/picks'
 import { furnishIssue, isMockFurniture } from '../furnish/mocks'
 import { studioProducts, type ProductChoice } from '../furnish/products'
-import { StudioAssistant } from '../furnish/StudioAssistant'
+import { StudioAssistant, type ChatAttachment } from '../furnish/StudioAssistant'
 
 type Props = { room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void }
 
 export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin }: Props) {
   const furnishing = picks !== undefined
   const [rejection, setRejection] = useState({ message: '', version: 0, ids: [] as string[] })
-  const [discuss, setDiscuss] = useState<ProductChoice | null>(null)
+  const [discuss, setDiscuss] = useState<ChatAttachment | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [preview, setPreview] = useState<RoomDraft | null>(null)
   const [measurements, setMeasurements] = useState(false)
@@ -84,8 +84,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
 
   function requestRemove() {
     if (selectedElement) {
-      if (furnishing && isMockFurniture(selectedElement.id)) remove(selectedElement)
-      else setConfirmation(selectedElement)
+      setConfirmation(selectedElement)
     }
   }
 
@@ -124,7 +123,13 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   }
 
   const floor = <FloorPlan furnitureOnly={furnishing} locked={pins} photos={photos} room={view} saved={room} selected={selection?.id} error={furnishing ? '' : error}
-    highlighted={rejection.ids} onProductDrop={furnishing ? (choice, point) => { addProducts([choice], point) } : undefined}
+    highlighted={rejection.ids} onDiscuss={furnishing ? id => {
+      const item = room.owned_items.find(item => item.id === id)
+      if (!item) return
+      const product = studioProducts.find(product => product.id === (item as { product_id?: string }).product_id)
+      select(null)
+      setDiscuss({ product: product ?? { name: item.label ?? 'Furniture' } })
+    } : undefined} onProductDrop={furnishing ? (choice, point) => { addProducts([choice], point) } : undefined}
     measurements={measurements} onMeasurements={() => setMeasurements(!measurements)}
     onSelect={id => id ? selectElement(id) : select(null)} onPreview={setPreview} onCommit={save}
     onAdd={addFurniture} onAddElement={addElement} onRemove={requestRemove}
@@ -135,7 +140,6 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
 
   return (
     <div className={`room-editor${furnishing ? ' furnish-editor' : ''}`}>
-      {furnishing && (rejection.message || error) && <p role="alert" className="furnish-error">{rejection.message ? `${rejection.message} Your last edit was not applied.` : error}</p>}
       {!furnishing && <div className="sample-actions">
         <button type="button" className="secondary" onClick={loadSample}>Open 17 m² example</button>
       </div>}
@@ -143,21 +147,11 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
         <div className="canvas-workspace">
           {furnishing ? <StudioAssistant attachment={discuss} onAttach={setDiscuss} onChoose={() => addProducts(studioProducts.filter(product => ['micke', 'felia'].includes(product.id)).map(product => ({ product, finish: 'oak' })))} /> : <PlanLibrary room={room} onFurniture={addFurniture} onElement={addElement} />}
           {furnishing ? <div className="studio-center">{floor}
-            <section className="furniture-adjustment" aria-label="Furniture adjustment">
-              <div className="adjustment-head"><div><h2>Furniture adjustment</h2><span>{selectedElement?.label ?? 'Select a piece in the room to adjust it.'}</span></div>
-                {selection?.id && <div className="adjustment-actions">
-                  <button type="button" aria-label="Rotate left 90 degrees" onClick={() => rotateSelection(-1)}><PlanIcon name="rotateLeft" /></button>
-                  <output aria-label="Current rotation">{room.owned_items.find(item => item.id === selection.id)?.placement?.rotation ?? 0}°</output>
-                  <button type="button" aria-label="Rotate right 90 degrees" onClick={() => rotateSelection(1)}><PlanIcon name="rotateRight" /></button>
-                  {isMockFurniture(selection.id) && <button type="button" aria-pressed={pins.includes(selection.id)} onClick={() => onPin?.(selection.id!)}>{pins.includes(selection.id) ? 'Allow moving' : 'Keep in place'}</button>}
-                  <button type="button" aria-label={`Remove ${selectedElement?.label}`} onClick={requestRemove}><PlanIcon name="trash" /></button>
-                </div>}
-              </div>{pieceForm}
-            </section>
+            {(rejection.message || error) && <p role="alert" className="furnish-error">{rejection.message ? `${rejection.message} Your last edit was not applied.` : error}</p>}
           </div> : floor}
-          {furnishing ? <FurnishPanels items={room.owned_items} onAdd={choice => addProducts([choice])} onAsk={setDiscuss} onSelect={selectElement}
+          {furnishing ? <FurnishPanels items={room.owned_items} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={setDiscuss}
             onFinish={(id, finish) => save({ ...room, owned_items: room.owned_items.map(item => item.id === id ? { ...item, finish } : item) })}
-            onRemove={id => { const element = elements.find(item => item.id === id); if (element && isMockFurniture(id)) remove(element) }} /> : <section className="plan-inspector" aria-label="Properties">
+            onRemove={id => { const element = elements.find(item => item.id === id); if (element && isMockFurniture(id)) setConfirmation(element) }} /> : <section className="plan-inspector" aria-label="Properties">
             <div className="panel-head"><h2>{furnishing ? 'Furniture in your room' : 'Properties'}</h2></div>
             <div className="panel-body">
               {pieceForm || <RoomMeasurements room={view} onSave={save} />}
