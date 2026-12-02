@@ -4,6 +4,11 @@
 
 The counts below are **AI-proposed coordination candidates**, based on exact literal source attributes and visual inspection of all 80 cached source images. They are not human ratings, retailer classifications or mandatory theme filters. A family collapses colour/size variants; a family count does not establish a selectable colour group.
 
+This is independent catalogue/theme coverage work. The shared recommendation path does not
+consume these hint assignments; it ranks compatible query/image vectors and applies sourced
+attribute exclusions. This audit does not complete ROO-101/102 photos or ROO-103 live integration,
+and must not block B’s photo wiring. No UI or workflow change is required by the theme audit.
+
 Cell format: **families / variants · complete product € range**. Prices use compiled complete purchases (beds/mattresses and lamp bulbs), before delivery.
 
 | Proposed theme | Sleeping | Working | Seating | Storage | Tables | Lighting |

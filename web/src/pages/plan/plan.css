@@ -1,4 +1,7 @@
 .room-editor {
+  .floor-media { display: flex; flex: 1; min-height: 0; min-width: 0; }
+  .floor-media > .surface { flex: 1; min-width: 0; }
+  .floor-media.split-view > * { width: 50%; flex-basis: 50%; }
   display: grid; gap: 12px; color: var(--ink); font-size: 13px;
   h2, h3 { margin: 0; font-size: 13px; font-weight: 650; }
   button, input, select { font: inherit; }

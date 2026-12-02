@@ -7,6 +7,11 @@ approve products, update the database, schedule requests or change the input fil
 Run from the repository root with the existing Python environment. Select exact IDs from
 one or more candidate JSON files, or from a complete catalogue JSON file:
 
+The acquisition command supports Linux, macOS and WSL2. Native Windows may import the
+module or show its help, but acquisition exits with UNSUPPORTED_PLATFORM before any
+output directory or request is created: it needs POSIX advisory locks and no-follow file
+opens. Run the command from a checkout inside WSL2, following the [backend setup](../../docs/backend-setup.md).
+
 ```sh
 uv run python -m roomcraft_api.catalogue_acquire \
   --input data/catalogue/minimal-beta-catalogue.json \
