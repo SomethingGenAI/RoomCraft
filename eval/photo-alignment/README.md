@@ -130,6 +130,8 @@ ground truth for occlusion.
 
 - **G4 automatic calibration** (no marks at all) is not implemented. Photos are aligned with marks:
   shipped marks for the sample photos, or the user's own via *Align photo*.
+- **Without depth**, existing furniture hides new pieces only through simplified plan shapes (beds up
+  to 50 cm, tables as top and legs), so a headboard does not hide what stands behind it.
 - **Occlusion accuracy.** Depth edges follow the model at 294 × 392 cells, so thin parts (chair legs)
   and objects within about 10 cm (or 8 %) of a new piece's depth do not hide it.
 - **G3c real-world accuracy** needs a room measured with a tape and photographed by the team. It

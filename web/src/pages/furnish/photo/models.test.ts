@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { modelParts } from './models'
+import { modelParts, occluderParts } from './models'
 
 const kinds = ['Desk', 'Chair', 'Armchair', 'Bed', 'Wardrobe', 'Shelf', 'Floor plant', 'Side table', 'Custom piece']
 
@@ -21,4 +21,15 @@ it('puts a chair back opposite the direction its front faces', () => {
   expect(back(180).y0).toBeGreaterThan(35) // front faces up, back at the bottom
   expect(back(90).x0).toBeGreaterThan(35) // front faces left, back at the right
   expect(back(270).x1).toBeLessThan(10) // front faces right, back at the left
+})
+
+it('hides behind existing furniture only with its likely shape: beds up to the mattress, desks as top and legs', () => {
+  const bed = occluderParts('Existing bed', 240, 262, 146, 202, 88, 0)
+  expect(bed).toHaveLength(1)
+  expect(bed[0].z1).toBe(50)
+  const desk = occluderParts('Existing desk', 319, 58, 67, 116, 73, 0)
+  expect(desk.length).toBeGreaterThan(1)
+  expect(desk.every(part => part.z1 <= 73)).toBe(true)
+  // Under the tabletop there is space: no part covers the middle of the desk at knee height.
+  expect(desk.some(part => part.x0 < 352 && part.x1 > 352 && part.y0 < 116 && part.y1 > 116 && part.z0 < 40 && part.z1 > 40)).toBe(false)
 })

@@ -89,10 +89,12 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
   are not reported.
 - **Editing in photos.** New (mock) furniture is drawn as simple solid models and can be dragged in a
   photo; the drag goes through the same preview/commit and draft checks as 2D. Owned furniture is
-  already in the photo and is only moved in 2D. Existing furniture in front of a new piece hides it,
-  using the plan's geometry, but only furniture this photo confirms (marked here, no disagreement);
-  an unconfirmed piece such as a moved chair would otherwise paste the photo's floor over new
-  furniture. A new piece on a spot the draft checks would refuse is outlined in red while it is
+  already in the photo and is only moved in 2D. What hides a new piece: with depth, only
+  the photo's own depth, which knows the real shapes of planned and unplanned objects alike. Plan
+  boxes are too coarse (the sample bed is stored 88 cm tall along its whole length because of its
+  headboard and erased shelves behind it). Without depth, only furniture this photo confirms (marked
+  here, no disagreement) hides new pieces, with a conservative shape: beds up to 50 cm, tables as top
+  and legs, so a moved chair or a tall box never pastes photo pixels over new furniture. A new piece on a spot the draft checks would refuse is outlined in red while it is
   dragged, with a note floating over the photo; messages that appear during a drag never change the
   photo's size, because a resize moves the piece under the pointer and made the view jump. Furnish offers 2D, Photos and Side by side.
 - **Depth for things not in the plan.** Depth Anything V2 Small (Apache 2.0; the ONNX Community

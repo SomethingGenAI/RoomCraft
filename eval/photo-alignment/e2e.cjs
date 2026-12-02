@@ -106,14 +106,23 @@ function projectPoint(camera, [x, y, z]) {
 
   // G8: only furniture this photo confirms may hide new pieces. The plan's desk chair is an estimate
   // without marks, so it must not be painted (it used to paste rug pixels over new furniture).
-  const painted = (await pieces()).map(p => p.id)
-  check('G8 unconfirmed plan chair does not cover new furniture', !painted.includes('sample_chair') && painted.includes('sample_bed'), painted)
+  // With depth, the photo alone decides what is in front: no plan box (e.g. a bed stored 88 cm tall
+  // along its whole length) may cover new pieces or catch clicks (Luis's shelf report, 2 Dec).
+  const painted = await pieces()
+  check('G8 with depth, no plan box covers new furniture (not the unmarked chair, not the tall bed box)', !painted.some(p => !p.added), painted.map(p => p.id))
 
   // G2: the photo applies the same draft rules as 2D. Dropping the desk onto the bed is refused,
   // and while it hovers there the piece is outlined in red with a live warning.
   // The warning must not resize the photo: a resize moves the piece under the pointer and makes the
   // warning flicker on and off (the "jumping" Luis recorded on 2 Dec).
-  const placed = await at(), bed = (await pieces()).find(p => p.id === 'sample_bed'), from = await desk()
+  // The bed is not painted with depth on, so find it on screen from the plan through the camera.
+  const toScreen = async (n, u, v) => {
+    const box = await photo(n).boundingBox(), scale = Math.min(box.width / W, box.height / H)
+    return [box.x + (box.width - W * scale) / 2 + u * scale, box.y + (box.height - H * scale) / 2 + v * scale]
+  }
+  const bedPixel = projectPoint(JSON.parse(await photo(1).getAttribute('data-camera')), [240 + 146 / 2, 262 + 202 / 2, 45])
+  const [bedX, bedY] = await toScreen(1, bedPixel.u, bedPixel.v)
+  const placed = await at(), bed = { x: bedX, y: bedY }, from = await desk()
   const frameOf = async () => { const b = await photo(1).boundingBox(); return [b.x, b.y, b.width, b.height].map(Math.round).join(',') }
   const frames = new Set([await frameOf()])
   await page.mouse.move(from.x, from.y); await page.mouse.down()
@@ -146,10 +155,6 @@ function projectPoint(camera, [x, y, z]) {
   await page.getByRole('button', { name: 'Clear all' }).click()
   const clicks = JSON.parse(fs.readFileSync(path.join(__dirname, 'clicks/round1.json'), 'utf8')).photos.window.points
   const chosen = ['floor_0_0', 'dresser_floor_45_316', 'dresser_floor_45_415', 'desk_floor_281_153', 'desk_top_281_38', 'dresser_top_0_415', 'ceiling_340_0', 'radiator_top_186']
-  const toScreen = async (n, u, v) => {
-    const box = await photo(n).boundingBox(), scale = Math.min(box.width / W, box.height / H)
-    return [box.x + (box.width - W * scale) / 2 + u * scale, box.y + (box.height - H * scale) / 2 + v * scale]
-  }
   const started = Date.now()
   for (const name of chosen) {
     await page.locator(`[data-reference="${referenceId(name)}"]`).click()

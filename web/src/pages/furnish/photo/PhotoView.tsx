@@ -10,7 +10,7 @@ import type { Alignment } from './alignment'
 import { setAlignment, useAlignment } from './alignmentStore'
 import { estimateDepth, fitDepth } from './depth'
 import type { DepthMap } from './depth'
-import { boxes, inside, paintPhoto, projectPolygon, rayHit } from './render'
+import { boxes, hiddenAt, inside, paintPhoto, projectPolygon, rayHit } from './render'
 import type { Painted } from './render'
 import { references } from './references'
 import { SAMPLE_IMAGE, sampleAlignment } from './sampleAlignment'
@@ -254,7 +254,9 @@ export function PhotoView({ photos, room, saved, selected, locked, onSelect, onP
     }
     setNotice('')
     // Nearest painted first: existing furniture in front hides new pieces behind it.
-    const hit = [...painted.current].reverse().find(entry => inside(entry.hull, point.u, point.v))
+    // Nearest painted first; a new piece is only hit where it is visible, not where the photo covers it.
+    const hit = [...painted.current].reverse().find(entry => (entry.shapes ? entry.shapes.some(shape => inside(shape, point.u, point.v)) : inside(entry.hull, point.u, point.v))
+      && !(camera && hiddenAt(entry, camera, point.u, point.v)))
     if (!hit) { onSelect(''); return }
     onSelect(hit.id)
     if (!hit.added) { setNotice('Furniture you own stays where the photo shows it. Move it in 2D.'); return }

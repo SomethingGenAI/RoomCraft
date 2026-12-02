@@ -4,7 +4,7 @@ import { isMockFurniture } from '../mocks'
 import { studioProducts } from '../products'
 import { imageOf, NEAR_CM, rotationMatrix, toCamera } from './camera'
 import type { Camera, Vec3 } from './camera'
-import { modelParts } from './models'
+import { modelParts, occluderParts } from './models'
 import type { Part } from './models'
 import { photoDepth, photoInFront } from './depth'
 import type { DepthFit, DepthMap } from './depth'
@@ -17,7 +17,7 @@ export type Box = {
 }
 type Point = { u: number; v: number }
 /** What a painted box covers in the photo, nearest last; used for hit tests. */
-export type Painted = { id: string; added: boolean; hull: Point[]; depthHidden?: number }
+export type Painted = { id: string; added: boolean; hull: Point[]; depthHidden?: number; mask?: Mask | null; shapes?: Point[][] }
 
 export function boxes(room: RoomDraft): Box[] {
   return ownedRects(room).map(rect => {
@@ -165,19 +165,28 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
   ctx.save()
   ctx.beginPath(); ctx.rect(left, top, width, height); ctx.clip()
   for (const { box } of ordered) {
-    // Unconfirmed existing furniture is neither drawn nor clickable: the photo shows what is really there.
-    if (!box.added && !occluders.has(box.id)) continue
+    // Existing furniture is already in the photo. With depth, the photo itself says what is in front,
+    // with its real shape: a plan box (a bed stored 88 cm tall along its whole length) would wrongly
+    // cover new pieces. Without depth, confirmed plan furniture is the best estimate; unconfirmed
+    // pieces (a chair that moved) are never used.
+    if (!box.added && (depth || !occluders.has(box.id))) continue
     const silhouette = hull(visibleFaces(camera, solid(box), m).flatMap(entry => entry.poly))
     if (silhouette.length < 3) continue
     if (!box.added) {
-      // Redraw the photo's own pixels only where this piece covers new furniture behind it.
-      const area = bounds(silhouette)
+      // Redraw the photo's own pixels only inside the piece's likely shape (see occluderParts) and
+      // only where it covers new furniture behind it.
+      const shapes = occluderParts(box.label, box.x0, box.y0, box.w, box.d, box.h, box.rotation)
+        .map(part => hull(visibleFaces(camera, part, m).flatMap(entry => entry.poly))).filter(shape => shape.length >= 3)
+      if (!shapes.length) continue
+      const area = bounds(shapes.flat())
       const behind = painted.filter(entry => entry.added).map(entry => overlap(area, bounds(entry.hull))).filter(Boolean) as Bounds[]
       if (behind.length) {
         const sw = image instanceof HTMLImageElement ? image.naturalWidth : (image as HTMLCanvasElement).width
         const ratio = sw / camera.width
         ctx.save()
-        outline(ctx, silhouette, toCanvas)
+        // All hulls wind the same way, so one path with several shapes clips to their union.
+        ctx.beginPath()
+        for (const shape of shapes) { shape.forEach((p, i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, ...toCanvas(p))); ctx.closePath() }
         ctx.clip()
         for (const r of behind) {
           ctx.drawImage(image, r.u0 * ratio, r.v0 * ratio, (r.u1 - r.u0) * ratio, (r.v1 - r.v0) * ratio,
@@ -185,6 +194,7 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
         }
         ctx.restore()
       }
+      painted.push({ id: box.id, added: false, hull: silhouette, shapes })
     } else {
       // Soft contact shadow, then the faces.
       for (const [grow, alpha] of [[6, .1], [3, .14], [0, .18]] as const) {
@@ -202,15 +212,13 @@ export function paintPhoto({ ctx, image, camera, scale, left, top, boxes, select
         ctx.strokeStyle = '#8a5a35'; ctx.lineWidth = 2; ctx.stroke()
       }
       // Anything the photo shows nearer (a chair, a plant, people) covers the piece and its outline.
-      let depthHidden = 0
+      let depthHidden = 0, mask: Mask | null = null
       if (depth) {
-        const mask = depthMask(camera, m, parts, silhouette, depth, box)
+        mask = depthMask(camera, m, parts, silhouette, depth, box)
         if (mask) { drawThroughMask(ctx, image, camera, mask, scale, left, top); depthHidden = mask.hidden }
       }
-      painted.push({ id: box.id, added: true, hull: silhouette, depthHidden })
-      continue
+      painted.push({ id: box.id, added: true, hull: silhouette, depthHidden, mask })
     }
-    painted.push({ id: box.id, added: box.added, hull: silhouette })
   }
   // Invalid spots are drawn last so furniture in front can never hide the warning.
   for (const entry of painted.filter(entry => entry.added && invalid.has(entry.id))) {
@@ -347,4 +355,12 @@ function drawThroughMask(ctx: CanvasRenderingContext2D, image: CanvasImageSource
   const ratio = sw / camera.width
   layerCtx.drawImage(image, u0 * ratio, v0 * ratio, uw * ratio, vh * ratio, 0, 0, width, height)
   ctx.drawImage(layer, left + u0 * scale, top + v0 * scale, uw * scale, vh * scale)
+}
+
+/** Whether a photo pixel of a new piece is covered by something the photo shows nearer. */
+export function hiddenAt(entry: Painted, camera: Camera, u: number, v: number): boolean {
+  const mask = entry.mask
+  if (!mask) return false
+  const i = Math.floor(u / mask.cell) - mask.i0, j = Math.floor(v / (mask.cell * camera.height / camera.width)) - mask.j0
+  return i >= 0 && j >= 0 && i < mask.width && j < mask.height && mask.alpha[j * mask.width + i] > 0
 }

@@ -70,3 +70,21 @@ export function modelParts(label: string, x: number, y: number, w: number, d: nu
     return { x0: Math.min(p[0], q[0]), x1: Math.max(p[0], q[0]), y0: Math.min(p[1], q[1]), y1: Math.max(p[1], q[1]), z0: z0 * h, z1: z1 * h, colour }
   })
 }
+
+/** Highest point of a bed that reliably blocks the view: the mattress, not the headboard. */
+const BED_OCCLUDING_CM = 50
+
+/**
+ * Conservative shapes of existing furniture for hiding new pieces when the photo has no depth.
+ * The plan only stores a box; drawing the photo over a whole box (a bed stored 88 cm tall because
+ * of its headboard) erases new pieces that stand visibly behind it. So beds count only up to the
+ * mattress and tables only as top and legs: when unsure, hide too little rather than too much.
+ */
+export function occluderParts(label: string, x: number, y: number, w: number, d: number, h: number, rotation: number): Part[] {
+  const kind = furnitureKind(label)
+  if (kind === 'bed') {
+    const [fw, fd] = rotation % 180 ? [d, w] : [w, d]
+    return [{ x0: x, y0: y, x1: x + fw, y1: y + fd, z0: 0, z1: Math.min(h, BED_OCCLUDING_CM), colour: GREY }]
+  }
+  return modelParts(label, x, y, w, d, h, rotation)
+}

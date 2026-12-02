@@ -8,9 +8,9 @@
   "G7 depth ready in the background (< 10 s, no main-thread task > 100 ms)": {
    "ok": true,
    "detail": {
-    "readyAfterMs": 3127,
+    "readyAfterMs": 3372,
     "longTasks": [
-     76
+     78
     ],
     "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
    }
@@ -51,13 +51,10 @@
     ]
    }
   },
-  "G8 unconfirmed plan chair does not cover new furniture": {
+  "G8 with depth, no plan box covers new furniture (not the unmarked chair, not the tall bed box)": {
    "ok": true,
    "detail": [
-    "sample_desk",
-    "sample_dresser",
-    "mock_desk_7678813ffeba4832a23114fb549ae23c",
-    "sample_bed"
+    "mock_desk_e41e44530c3647c7993ec5e9f341807c"
    ]
   },
   "G6 photo keeps its size and position while the warning comes and goes": {
@@ -95,13 +92,13 @@
    "ok": true,
    "detail": {
     "status": "8 of at least 6 points marked. Typical mark error 1.6 px (good).",
-    "ms": 633
+    "ms": 677
    }
   },
   "G6 p95 frame time <= 16.7 ms and no task > 50 ms (4x CPU slowdown, depth on)": {
    "ok": true,
    "detail": {
-    "frames": 134,
+    "frames": 156,
     "p50": 16.7,
     "p95": 16.8,
     "max": 33.3,
@@ -126,7 +123,7 @@
   "G9 no uploads and no requests to other hosts": {
    "ok": true,
    "detail": {
-    "total": 43,
+    "total": 42,
     "outside": [],
     "uploads": []
    }
@@ -138,21 +135,21 @@
  },
  "measurements": {
   "depth": {
-   "readyAfterMs": 3127,
+   "readyAfterMs": 3372,
    "longTasks": [
-    76
+    78
    ],
    "status": "Aligned with sample marks · fit good (1.8 px). Depth ready. Drag a new piece to move it; the 2D plan follows."
   },
   "dragFrames4x": {
-   "frames": 134,
+   "frames": 156,
    "p50": 16.7,
    "p95": 16.8,
    "max": 33.3,
    "longTasks": []
   },
   "requests": {
-   "total": 43,
+   "total": 42,
    "outside": [],
    "uploads": []
   }

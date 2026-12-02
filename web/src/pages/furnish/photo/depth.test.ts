@@ -3,7 +3,7 @@ import { createRoom } from '../../plan/model/sample'
 import { lookAt, pixelToPlane, rotationMatrix, toCamera } from './camera'
 import { fitDepth, photoDepth, photoInFront } from './depth'
 import type { DepthMap } from './depth'
-import { boxes, depthMask, nearestHit } from './render'
+import { boxes, depthMask, nearestHit, paintPhoto } from './render'
 import { modelParts } from './models'
 
 const W = 623, H = 830
@@ -78,5 +78,31 @@ describe('hiding new furniture behind nearer things', () => {
     const map = syntheticMap()
     const fit = fitDepth(map, camera, room)!
     expect(depthMask(camera, m, parts, silhouette, { map, fit }, { ...box, id: 'mock_desk_2' })).toBeNull()
+  })
+})
+
+describe('which existing furniture may hide new pieces', () => {
+  // A 2D context that records nothing: enough to run the painter without a real canvas.
+  const ctx = new Proxy({}, { get: (_, key) => key === 'getTransform' ? () => ({ a: 1 }) : () => undefined }) as unknown as CanvasRenderingContext2D
+  const shelf = { ...room.owned_items[0], id: 'mock_shelf', label: 'Shelf', w_cm: 70, d_cm: 30, height_cm: 109, placement: { x_cm: 170, y_cm: 229, rotation: 0 as const } }
+  const withShelf = { ...room, owned_items: [...room.owned_items, shelf] }
+  const paint = (depth?: Parameters<typeof paintPhoto>[0]['depth']) => paintPhoto({
+    ctx, image: {} as CanvasImageSource, camera, scale: 1, left: 0, top: 0, boxes: boxes(withShelf),
+    occluders: new Set(['sample_bed', 'sample_desk']), invalid: new Set(), depth,
+  })
+
+  it('with depth, the photo alone decides: plan boxes neither hide new pieces nor catch clicks', () => {
+    const map = syntheticMap()
+    const painted = paint({ map, fit: fitDepth(map, camera, room)! })
+    expect(painted.map(entry => entry.id)).toEqual(['mock_shelf'])
+  })
+
+  it('without depth, confirmed furniture hides with its likely shape, not its whole box', () => {
+    const painted = paint()
+    const bed = painted.find(entry => entry.id === 'sample_bed')!
+    expect(bed.shapes).toHaveLength(1)
+    // The 50 cm mattress shape is lower in the photo than the 88 cm box it came from.
+    const top = (points: { v: number }[]) => Math.min(...points.map(p => p.v))
+    expect(top(bed.shapes![0])).toBeGreaterThan(top(bed.hull) + 5)
   })
 })
