@@ -7,3 +7,5 @@ No prices, delivery fees or clearance claims were imported. Original image right
 
 The UI uses mock White/Oak/Charcoal preferences; these are not asserted retailer variants and do not recolour the original product photographs. The fixture height for FELIA is rounded from the reference's 92.5 cm to 93 cm for the whole-centimetre draft editor.
 All studio items stay outside measured-room/solver/catalogue input.
+
+In-plan prices are fictional EUR demo fixtures stored as integer cents. They are not imported retailer prices, verified catalogue data or budget inputs.

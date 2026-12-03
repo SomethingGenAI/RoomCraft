@@ -12,7 +12,7 @@ type Props = { room: RoomDraft; selected?: string; layout: ReturnType<typeof flo
 export function DimensionLabels({ room, selected, layout, onSave, furnitureOnly = false }: Props) {
   const [editing, setEditing] = useState('')
   const [width, depth] = roomSize(room)
-  const targets = dimensionTargets(room, selected, layout)
+  const targets = dimensionTargets(room, selected, layout, editing)
   const selection = roomElementList(room).find(item => item.id === selected)
   const details = selection ? pieceDetails(room, selection) : null
 
