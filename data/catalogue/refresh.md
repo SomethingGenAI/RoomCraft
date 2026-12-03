@@ -135,9 +135,28 @@ purports to be a completed human review. Re-run the same command with `--approva
 and a new `--output reviewed-renewal.json`. Never reuse the prior approval hash or invent dates.
 
 Run the current-date [expiry/eligibility command](README.md#current-date-expiry) before import.
-Use the existing catalogue store import with the emitted `expected_current` snapshot ID.
-For an active media/vector bundle, use the existing bundle validation/import with both
-current IDs; a changed catalogue requires matching sidecars and does not imply vector reuse.
+For the live catalogue, publish the catalogue and retrieval bundle **together**. A bare
+catalogue-store import leaves the old bundle bound to the old snapshot and the live API
+correctly refuses that inconsistent head. For a reviewed price/stock-only change, reuse
+unchanged media/vector evidence through the existing bundle command:
+
+```sh
+uv run python -m roomcraft_api.catalogue_bundle reviewed-renewal.json \
+  --rebind-from-bundle --expected-current CURRENT_CATALOGUE_SHA256 \
+  --expected-bundle CURRENT_BUNDLE_SHA256
+```
+
+Use the actual current IDs and the emitted original snapshot; do not guess them. Rebinding
+copies all media records, rights, observation dates and vectors unchanged, updates only the
+catalogue/media snapshot bindings, validates the new bundle and publishes both pointers
+atomically. Only product price, availability and approval may differ from the archived
+catalogue; product sets, structure/configuration, images, policy and delivery facts must
+stay identical. This prevents old media notes from hiding a new restriction. It neither
+approves source facts nor refreshes old image bytes. Where content really changed, use
+newly validated sidecars with `--media` and
+`--vectors` instead; these flags cannot be combined with rebinding.
+
+The catalogue-only store command remains available for isolated catalogue workflows.
 A concurrent replacement refuses import. Rebase the review on the actual head; do not
 blindly replace the expected ID. To roll back, import the original archived catalogue (and
 matching bundle where applicable) against the actual current IDs. This restores original

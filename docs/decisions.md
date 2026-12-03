@@ -551,3 +551,20 @@ field is omitted to preserve old media/bundle identities; no image delivery pipe
 See [the contract and human/B handoff](photo-permission-gate.md). Shared owners: Nam (A),
 Zishan/Ishani (B), Dennis rendering review. This is an enforcement decision under the existing
 scope, not a new permission grant or the still-needed team/source choice of permitted image use.
+
+## 3 December: live bundle rebinding after reviewed commercial renewal (Nam)
+
+The source-gate integration uses the existing immutable bundle importer for reviewed price/
+stock changes. --rebind-from-bundle copies archived media/rights/vectors, changes only the
+catalogue/media snapshot binding and validates against the new catalogue before atomically
+publishing both expected current pointers. Image/variant changes fail; profile-aware
+validation also requires unchanged descriptor input. It never renews observation dates,
+approvals or photo bytes. Changed source content requires reviewed matching sidecars.
+The catalogue-only store remains usable for isolated workflows, but is not the live API
+renewal path. Concurrent changes and publication failures retain the previous consistent
+head. Human/operator approval remains a separate content-bound source assertion.
+
+Independent agent review additionally reproduced an old-media configuration-note mismatch.
+Rebinding now requires identical product sets, structural/configuration/image fields,
+policy and delivery records; only product price, availability and approval may differ.
+This prevents a commercial renewal from becoming structural review.
