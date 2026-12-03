@@ -1,6 +1,6 @@
 # Sourced product embedding profiles
 
-Implemented offline; **not generated for the live catalogue or promoted**. Shared contract
+Implemented and generated for the 80-product development catalogue; **not promoted at this record**. Shared contract
 owners: Nam (A), Zishan/Ishani (B); their human review remains pending. The current immutable
 80-image bundle and all historical vectors/receipts retain their original identities.
 
@@ -43,8 +43,8 @@ advancing pointers atomically. Legacy vectors serialize without the new optional
 so old bundle hashes stay readable. Roll back by importing the preserved old bundle with
 expected-current catalogue/bundle IDs; no record deletion, relabelling or overwrite.
 The recommender uses profiles for ranking and exact Like/Pass feedback through its same
-filters. The separate checked-cheaper library still expects its existing image-only inputs;
-it is not promoted to profile mode by this change. The backend query producer must be
+filters. The checked-cheaper library now accepts either mode, requiring current profile/media
+provenance and the same independent fit and complete-basket savings checks. The backend query producer must be
 constructed with the selected bundle recipe; its default remains image-only.
 
 ## Development comparison registered before ranks
@@ -86,7 +86,8 @@ If coverage differs, report missing products and defer promotion instead of hidi
    before spending. Human/source/image-use reviews remain separate open gates.
 2. Share one ledger for Nam's EUR5 **total** pass allowance, including generation/UI smoke,
    product embeddings, queries, retries and unknown usage. Configure the documented explicit
-   USD-to-EUR conversion and configured producer USD/request bounds. No paid call ran here.
+   USD-to-EUR conversion and configured producer USD/request bounds. The initial subtask
+   made no paid calls; the subsequent live comparison is recorded below.
 3. Use `GeminiEmbeddingProducer(settings, existing_cache, ledger=shared_ledger,
    recipe_id=PROFILE_RECIPE_ID)` and `embed_product(image_bytes, exact_product, exact_media)`.
    Resolve only locally acquired image files matching the already recorded hashes; no
@@ -113,3 +114,35 @@ Content objects produce separate embeddings. Multimodal documents should omit a 
 prefix; text search queries retain the documented search-result prefix. JPEG/PNG and the
 shared 8,192-token bound are supported. The installed SDK's pure normalization is tested
 to produce one Content with both parts. Capability evidence does not establish ranking gains.
+
+## Operator command and actual development evidence
+
+The bounded command uses the existing producer/index/scorer; it imports no database
+data, changes no current pointer and never opens held-out inputs. Set reviewed model/pricing
+and API_USD_TO_EUR in local configuration. Prepare a private JSON mapping of recorded
+image hashes to already acquired local files. All 80 matching originals were found in
+existing local caches for this run; no image was fetched or rehosted.
+
+Run `uv run python -m roomcraft_api.profile_run --help` for the complete interface.
+For this pass the registered dev-set hash is
+`sha256:63805ba0bead36584c80c334e0ee7b075dada478d01710959d98dcb66a6e9d68`,
+the image-path manifest is `.roomcraft-cache/product-profile-image-paths.json`,
+cache `.roomcraft-cache/product-profile-vectors`, output
+`.roomcraft-cache/product-profile-run-2026-12-03`, and the **shared EUR5 ledger** is
+`.roomcraft-cache/nam-round7-api-allowance.json`.
+
+Reuse the same ledger for later pass operations. Reservations are atomically journalled
+before requests, so interrupted/unknown usage remains charged; changing the existing cap
+or conversion is rejected. This private POSIX operator journal is separate from B's web
+session design. It records no credentials, rooms or prompts. Source vectors and safe
+development receipts are retained as evidence, not a goal-resume checkpoint.
+
+On 3 December all 80 profile vectors and both 20-query runs completed. Aggregate labelled
+precision@5 was equal at 45.56%; category recall was 86.57% image-only and 88.43% profile.
+Accounted total EUR0.0155208245 is a conservative estimate, not an invoice. Labels remain
+provisional; this is not human style/K4 evidence. [Raw outputs, exact settings and limits](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+
+API query producers now use the selected bundle recipe and reject configured model/dimension
+mismatches before constructing a provider. Profile publication/legacy rollback is tested
+with PostgreSQL. Human review of labels, actual image permissions and beta-default choice
+remain distinct from generating/importing these vectors.

@@ -56,7 +56,9 @@ class EmbeddingCall:
     elapsed_s: float
     input_tokens: int | None
     accounted_usd: str
-    cost_basis: Literal["reported_tokens", "conservative_reservation"]
+    cost_basis: Literal[
+        "reported_tokens", "reported_tokens_upper_bound", "conservative_reservation"
+    ]
 
 
 class GeminiEmbeddingProducer:
@@ -270,6 +272,8 @@ class GeminiEmbeddingProducer:
                 tokens = None
             charge = Decimal(tokens) * rate / 1_000_000 if tokens is not None else reservation
             basis = "reported_tokens" if tokens is not None else "conservative_reservation"
+            if kind == "image_text" and tokens is not None:
+                basis = "reported_tokens_upper_bound"
             self.accounted_usd += charge - reservation
             try:
                 if tokens is not None and tokens > settings.embedding_reservation_tokens:
@@ -302,12 +306,18 @@ class GeminiEmbeddingProducer:
         start: float,
         tokens: int | None,
         charge: Decimal,
-        basis: Literal["reported_tokens", "conservative_reservation"],
+        basis: Literal[
+            "reported_tokens", "reported_tokens_upper_bound", "conservative_reservation"
+        ],
         ticket: CostReservation | None,
     ) -> None:
         overrun = False
         if self.ledger is not None and ticket is not None:
-            actual = self.ledger.euros_from_usd(charge) if basis == "reported_tokens" else None
+            actual = (
+                self.ledger.euros_from_usd(charge)
+                if basis in {"reported_tokens", "reported_tokens_upper_bound"}
+                else None
+            )
             try:
                 self.ledger.settle(ticket, actual)
             except ApiCostLimit:
