@@ -493,3 +493,18 @@ item and retry within at most three revisions, without inventing a geometric cau
 Time and candidates remain one total request allowance, apportioned across remaining
 rounds when revisions are possible. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+## 3 December: live catalogue storage and minimal UI integration (Nam)
+
+Nam authorized real catalogue data in the existing Picks/Furnish UI while preserving
+Dennis's design, with Neon development imported first and local PostgreSQL second.
+Reuse immutable JSONB catalogue storage and the existing in-memory cosine recommender;
+store snapshot-bound media/vectors in one immutable retrieval bundle, published atomically
+with expected-current pointers. No new vector database or fictional runtime fallback.
+Only current eligible variants supply display/solver facts. Unconfirmed image rights
+remain explicit and supply no display URL; database import does not grant permission.
+
+Shared owners: Nam (A), Zishan/Ishani (B), Dennis for UI review. Nam also authorized
+up to EUR5 total for image-plus-sourced-text embeddings, a development comparison and
+small live smoke tests. The image-only vectors stay intact; no paid call or promotion
+has occurred yet. This allowance excludes final held-out/KPI/baseline runs.

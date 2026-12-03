@@ -7,6 +7,10 @@ media rights and proposed aesthetics remain distinct; none replaces plan verific
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
 
+`CatalogueView` and `StyleRecommendationsRequest/Response` also define the database-backed
+HTTP boundary for Picks/Furnish. The browser sends style text, IDs and revisions; it never
+supplies vectors or approved facts. See [the import and HTTP runbook](../docs/live-catalogue.md).
+
 **Source of truth: the Pydantic models in `roomcraft_schema/`.** Everything in
 `json/` and `ts/` is generated. Don't edit it by hand; CI fails if it is out of date.
 

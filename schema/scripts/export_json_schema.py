@@ -24,6 +24,7 @@ from roomcraft_schema import (  # noqa: E402
     CatalogueRecommendations,
     CatalogueThemeHints,
     CatalogueValidation,
+    CatalogueView,
     CheckReport,
     EmbeddingVector,
     IntakeRequest,
@@ -34,6 +35,8 @@ from roomcraft_schema import (  # noqa: E402
     Room,
     SolveLimits,
     SolveResult,
+    StyleRecommendationsRequest,
+    StyleRecommendationsResponse,
     VerificationContext,
 )
 
@@ -52,6 +55,10 @@ def _strip_field_titles(node: object, keep: bool = True):
                 continue
             if key == "$defs":
                 out[key] = {name: _strip_field_titles(d, keep=True) for name, d in value.items()}
+            elif key == "properties":
+                # Property names are data, including a real field named "title". Only
+                # strip the metadata inside each property's schema descriptor.
+                out[key] = {name: _strip_field_titles(d, keep=False) for name, d in value.items()}
             else:
                 out[key] = _strip_field_titles(value, keep=False)
         return out
@@ -73,6 +80,9 @@ def render() -> dict[str, str]:
         (SolveResult, "solve-result"),
         (RecoveryResult, "recovery-result"),
         (CatalogueFile, "catalogue"),
+        (CatalogueView, "catalogue-view"),
+        (StyleRecommendationsRequest, "style-recommendations-request"),
+        (StyleRecommendationsResponse, "style-recommendations-response"),
         (CatalogueMedia, "catalogue-media"),
         (CatalogueThemeHints, "catalogue-theme-hints"),
         (CatalogueRecommendationRequest, "catalogue-recommendation-request"),

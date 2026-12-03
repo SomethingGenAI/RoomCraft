@@ -2,6 +2,12 @@
 
 from .alternatives import AlternativeSearchLimits, AlternativeSearchResult, CheaperAlternative
 from .catalogue import CatalogueFile, CatalogueValidation
+from .catalogue_api import (
+    CatalogueProductView,
+    CatalogueView,
+    StyleRecommendationsRequest,
+    StyleRecommendationsResponse,
+)
 from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
 from .commerce import (
     DeliveryBasketLine,
@@ -50,6 +56,10 @@ from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLim
 from .themes import CatalogueThemeHints, ProductThemeHints, ThemeAssignment, ThemeDefinition
 
 __all__ = [
+    "CatalogueProductView",
+    "CatalogueView",
+    "StyleRecommendationsRequest",
+    "StyleRecommendationsResponse",
     "SCHEMA_VERSION",
     "AlternativeSearchLimits",
     "AlternativeSearchResult",
