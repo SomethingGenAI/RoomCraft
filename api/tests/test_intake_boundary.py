@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from roomcraft_api.agent_tools import (
     CatalogHit,
@@ -37,6 +38,20 @@ def propose(profile: WishProfile, **kwargs: object) -> dict[str, object]:
 
 def test_api_uses_shared_contracts() -> None:
     assert IntakeRequest is SharedRequest and IntakeResponse is SharedResponse
+
+
+def test_ideas_aliases_are_input_only_in_generated_contracts() -> None:
+    request = SharedRequest.model_json_schema()["properties"]["must_have"]
+    assert request["maxItems"] == 7
+    accepted = {value for option in request["items"]["anyOf"] for value in option["enum"]}
+    assert {"shelf", "lamp", "shelving", "lighting"} <= accepted
+    response = SharedResponse.model_json_schema()["$defs"]["WishProfile"]
+    output_ids = response["properties"]["must_haves"]["items"]["enum"]
+    assert "shelving" in output_ids and "lighting" in output_ids
+    assert "shelf" not in output_ids and "lamp" not in output_ids
+    # The model-response/profile vocabulary does not silently expand with HTTP aliases.
+    with pytest.raises(ValidationError):
+        WishExtraction(reply="Okay.", must_haves=["shelf", "lamp"])
 
 
 def test_unsupported_shelf_must_have_blocks_partial_plan() -> None:
