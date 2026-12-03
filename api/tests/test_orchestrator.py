@@ -131,6 +131,7 @@ def test_agent_proposal_is_solved_verified_and_released(caplog: pytest.LogCaptur
     assert [a.resolved_by for a in outcome.recovery.attempts] == ["initial"]
     log = caplog.text
     assert "planning status=verified" in log and "resolved_by=['initial']" in log
+    assert "failed_llm_requests=0" in log
     assert "Lernen" not in log and "skandinavisch" not in log
 
 

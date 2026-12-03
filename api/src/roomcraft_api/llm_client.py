@@ -61,7 +61,15 @@ class LLMConfigError(RuntimeError):
 
 
 class LLMRequestError(RuntimeError):
-    """The request was rejected (e.g. 400 bad request, 403 key not allowed). No fallback."""
+    """The request was rejected (e.g. 400 bad request, 403 key not allowed). No fallback.
+
+    ``requests_sent`` counts every request of this call, busy retries before the rejection
+    included, for the K6 log.
+    """
+
+    def __init__(self, message: str, *, requests_sent: int = 1) -> None:
+        super().__init__(message)
+        self.requests_sent = requests_sent
 
 
 class LLMUnavailableError(RuntimeError):
@@ -72,6 +80,10 @@ class LLMUnavailableError(RuntimeError):
         summary = ", ".join(f"{a.model}: {a.error}" for a in attempts)
         super().__init__(f"No Gemini model reachable after {len(attempts)} attempts ({summary})")
 
+    @property
+    def requests_sent(self) -> int:
+        return len(self.attempts)  # every failed attempt was a request sent
+
 
 class LLMSpendLimitError(RuntimeError):
     """The operation's API spend allowance cannot cover another attempt; nothing was sent.
@@ -80,9 +92,11 @@ class LLMSpendLimitError(RuntimeError):
     answer is withheld, and the ledger blocks any further paid attempt.
     """
 
-    def __init__(self, message: str, *, sent: bool) -> None:
+    def __init__(self, message: str, *, sent: bool, requests_sent: int | None = None) -> None:
         super().__init__(message)
         self.sent = sent  # False: refused before the request, so this attempt cost nothing
+        # Requests this call sent, failed retries before the refusal included.
+        self.requests_sent = int(sent) if requests_sent is None else requests_sent
 
 
 def plan_cost_ledger(settings: Settings) -> PlanCostLedger:
@@ -338,7 +352,10 @@ class GeminiClient:
                             model_id,
                             _describe(exc),
                         )
-                        raise LLMRequestError(f"{model_id} rejected the request: {exc}") from exc
+                        raise LLMRequestError(
+                            f"{model_id} rejected the request: {exc}",
+                            requests_sent=len(failed) + 1,
+                        ) from exc
                     failed.append(Attempt(model=model_id, error=_describe(exc)))
                     logger.warning(
                         "llm_retryable purpose=%s model=%s attempt=%d error=%s",
@@ -360,7 +377,9 @@ class GeminiClient:
                             "llm_spend_limit purpose=%s model=%s stage=settle", purpose, model_id
                         )
                         raise LLMSpendLimitError(
-                            "The answered call exceeded the API spend allowance", sent=True
+                            "The answered call exceeded the API spend allowance",
+                            sent=True,
+                            requests_sent=len(failed) + 1,
                         ) from None
                 result = LLMResult(
                     text=_text_from(response),
@@ -418,7 +437,9 @@ class GeminiClient:
             logger.warning(
                 "llm_spend_limit purpose=%s stage=reserve failed_attempts=%d", purpose, len(failed)
             )
-            raise LLMSpendLimitError("The API spend allowance is used up", sent=False) from None
+            raise LLMSpendLimitError(
+                "The API spend allowance is used up", sent=False, requests_sent=len(failed)
+            ) from None
 
 
 class LedgerBoundClient:

@@ -153,19 +153,22 @@ def run_intake(
     schema = response_schema()
     reasons: list[str] = []
     calls: list[LLMResult] = []
-    attempts, failure, started = 0, None, time.monotonic()
+    # Requests sent to Gemini: the client's busy retries and fallback included, and failed
+    # calls too (their count comes with the error). A refused attempt sent nothing.
+    requests, failure, started = 0, None, time.monotonic()
     try:
         for _ in range(1 + settings.llm_max_malformed_retries):
-            attempts += 1  # counted before the call, so a failed attempt still shows up
             try:
                 calls.append(llm.generate_json(prompt, schema, ledger=ledger))
             except SpendLimitReached as error:
                 failure = "spend_limit"
-                attempts -= not error.sent  # a refused attempt sent no request
+                requests += error.requests_sent
                 raise
             except LLMError as error:
                 failure = f"llm_error:{type(error.__cause__ or error).__name__}"
+                requests += error.requests_sent
                 raise
+            requests += calls[-1].requests
             try:
                 extraction = WishExtraction.model_validate_json(calls[-1].text)
                 break
@@ -179,7 +182,7 @@ def run_intake(
         )
     finally:
         elapsed_ms = round((time.monotonic() - started) * 1000)
-        _log(version, calls, attempts, elapsed_ms, reasons, failure, settings, ledger)
+        _log(version, calls, requests, elapsed_ms, reasons, failure, settings, ledger)
 
 
 def _known_sum(values: list[int | None], complete: bool) -> int | None:
@@ -192,7 +195,7 @@ def _known_sum(values: list[int | None], complete: bool) -> int | None:
 def _log(
     version: str,
     calls: list[LLMResult],
-    attempts: int,
+    requests: int,
     elapsed_ms: int,
     reasons: list[str],
     failure: str | None,
@@ -201,16 +204,18 @@ def _log(
 ) -> None:
     """Per-request metrics for K6. No wish text or other personal data.
 
-    ``model_calls`` counts every attempt, including ones that failed before a response. Usage
-    and cost are None (unknown) when any attempt returned no usage, e.g. after a timeout.
+    ``model_calls`` counts every request sent, including the client's busy retries, the
+    fallback and calls that failed before a response. Usage and cost are None (unknown) when
+    any request returned no usage, e.g. a retried or timed-out one; ``ledger_eur`` still holds
+    the conservative reservation for it.
     """
-    complete = len(calls) == attempts
+    complete = len(calls) == requests
     costs = [cost_eur(call, settings) for call in calls]
     record = {
         "event": "wish_intake",
         "prompt_version": version,
         "model": calls[-1].model if calls else settings.llm_model,
-        "model_calls": attempts,
+        "model_calls": requests,
         "latency_ms": elapsed_ms,
         "model_latency_ms": sum(call.latency_ms for call in calls),
         "prompt_tokens": _known_sum([call.prompt_tokens for call in calls], complete),

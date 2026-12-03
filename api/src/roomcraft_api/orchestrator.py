@@ -397,7 +397,7 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
         "solve_statuses=%s tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
-        "prompt_tokens=%d output_tokens=%d thinking_tokens=%d ledger_eur=%s",
+        "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d ledger_eur=%s",
         outcome.status,
         outcome.elapsed_s,
         len(outcome.agent_rounds),
@@ -408,6 +408,9 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
         outcome.rejection["reason"] if outcome.rejection else None,
         len(llm),
         sum(r.used_fallback for r in llm),
+        # Busy retries and fallback attempts before an answer: sent, but without usage, so
+        # the token sums cover answered calls only (the ledger keeps their reservation).
+        sum(len(r.failed_attempts) for r in llm),
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),
