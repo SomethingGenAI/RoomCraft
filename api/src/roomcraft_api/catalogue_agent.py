@@ -15,7 +15,14 @@ from roomcraft_schema.commerce import FulfilmentMode
 from roomcraft_schema.intake import CatalogueTerms, WishProfile
 from roomcraft_schema.room import Room
 
-from .agent_tools import CatalogHit, CatalogQuery, SearchCatalogArgs, TurnState, turn_state_for
+from .agent_tools import (
+    CatalogHit,
+    CatalogQuery,
+    CatalogQueryError,
+    SearchCatalogArgs,
+    TurnState,
+    turn_state_for,
+)
 from .catalogue_recommendations import CatalogueRecommender
 from .intake.catalogue_terms import CATEGORY_TO_CATALOGUE, catalogue_terms
 
@@ -103,7 +110,7 @@ class AgentCatalogueSearch:
         categories = list(CATEGORY_TO_CATALOGUE.get(category, (category,)))
         allowed = {c.strip().replace(" ", "_") for c in self._request.categories}
         if allowed and not set(categories) <= allowed:
-            raise ValueError("Agent search cannot broaden the caller's category filter")
+            raise CatalogQueryError("Agent search cannot broaden the caller's category filter")
         data = self._request.model_dump()
         data.update(
             categories=categories,

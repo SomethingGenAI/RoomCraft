@@ -214,3 +214,17 @@ def test_user_undoes_pass_and_the_existing_pin_can_be_kept() -> None:
     result = run_agent_round(model, dispatcher, "system prompt", settings=Settings(_env_file=None))
     assert result.complete and not result.rejections
     assert state.pinned_product_ids == frozenset({"desk-1"})
+
+
+def test_known_unsupported_must_have_sends_no_model_or_search_request() -> None:
+    result, model, dispatcher, search = run(
+        [[SEARCH]],
+        must_have_categories=frozenset({"wardrobe"}),
+        unsupported_must_have_categories=frozenset({"wardrobe"}),
+    )
+    assert result.stop_reason == "user_action_required"
+    assert result.steps == 0 and model.histories == [] and search.calls == 0
+    assert result.rejections == ["unsupported_must_have"]
+    assert dispatcher.state.selection is None
+    assert dispatcher.input_rejection()["recovery"] == "remove_or_change_must_have"
+    assert dispatcher.input_rejection()["requires_user_action"] is True
