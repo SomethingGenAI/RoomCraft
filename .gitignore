@@ -18,3 +18,5 @@ __pycache__/
 .venv/
 node_modules/
 .neon
+.roomcraft-cache/
+artifacts/

@@ -14,7 +14,9 @@ from .solving import SolveLimits, SolveResult
 
 class AlternativeSearchLimits(StrictModel):
     max_results: Annotated[StrictInt, Field(ge=1, le=20)]
-    max_products: Annotated[StrictInt, Field(ge=1, le=500)]
+    max_products: Annotated[
+        StrictInt, Field(ge=1, le=500, description="Maximum products submitted to placement.")
+    ]
     solve: SolveLimits
 
 

@@ -5,10 +5,18 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from evaluation.benchmark import CaseResult, SyntheticProfile, build_cases, evaluate_case, summarize
+from evaluation.benchmark import (
+    CaseResult,
+    SyntheticProfile,
+    _augment,
+    build_cases,
+    evaluate_case,
+    summarize,
+)
 from evaluation.dataset import SourceSplit
 from evaluation.prepare_data import validate_development
-from roomcraft_schema import SolveLimits
+from roomcraft_schema import DoorOpening, Room, SolveLimits
+from roomcraft_solver.checker import _headroom_deficits, _wall_strip
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -43,6 +51,76 @@ def test_real_engine_smoke_preserves_recovery_and_rechecks_plan() -> None:
     assert result.recovery.attempts[0].result.status == "infeasible"
     assert result.independent_recheck.passed
     assert result.model_calls == 0 and result.cost_scope == "engine_only_no_model_calls"
+
+
+def test_all_development_slopes_leave_full_door_approaches_at_standing_height() -> None:
+    for case in _cases():
+        if case.variant != "slope":
+            continue
+        for door in case.room.openings:
+            if isinstance(door, DoorOpening):
+                approach = _wall_strip(
+                    case.room,
+                    door.wall,
+                    door.offset_cm,
+                    door.width_cm,
+                    case.context.policy.walkway_width_cm,
+                )
+                assert not _headroom_deficits(case.room, approach, 200), case.id
+
+
+@pytest.mark.parametrize("wall", range(4))
+@pytest.mark.parametrize("offset", [0, 210])
+def test_slope_augmentation_preserves_corner_doorways(wall: int, offset: int) -> None:
+    room = Room(
+        schema_version="1.0",
+        id="corner",
+        revision=1,
+        ceiling_height_cm=250,
+        outline=[{"x_cm": x, "y_cm": y} for x, y in [(0, 0), (300, 0), (300, 300), (0, 300)]],
+        openings=[
+            DoorOpening(
+                id="entry",
+                kind="door",
+                wall=wall,
+                offset_cm=offset,
+                width_cm=90,
+                hinge="start",
+                swing="inward",
+            )
+        ],
+    )
+    before = room.model_dump()
+    augmented, variant = _augment(room, 1)
+    assert variant == "slope"
+    assert augmented.sloped_zones[0].wall != wall
+    assert not _headroom_deficits(augmented, _wall_strip(room, wall, offset, 90, 60), 200)
+    assert room.model_dump() == before
+
+
+def test_no_safe_slope_wall_is_explicitly_labelled_without_changing_source() -> None:
+    room = Room(
+        schema_version="1.0",
+        id="four_doors",
+        revision=1,
+        ceiling_height_cm=250,
+        outline=[{"x_cm": x, "y_cm": y} for x, y in [(0, 0), (300, 0), (300, 300), (0, 300)]],
+        openings=[
+            DoorOpening(
+                id=f"entry_{wall}",
+                kind="door",
+                wall=wall,
+                offset_cm=100,
+                width_cm=90,
+                hinge="start",
+                swing="inward",
+            )
+            for wall in range(4)
+        ],
+    )
+    augmented, variant = _augment(room, 1)
+    assert variant == "slope_skipped_no_safe_wall"
+    assert augmented.model_dump() == room.model_dump()
 
 
 @pytest.mark.parametrize("room_id", ["hf_gen003715", "hf_gen001198", "hf_gen000840"])

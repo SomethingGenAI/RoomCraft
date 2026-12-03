@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import platform
 import statistics
 import subprocess
@@ -23,6 +24,7 @@ from roomcraft_schema import (
     CatalogueItem,
     CheckPolicy,
     CheckReport,
+    DoorOpening,
     KeepFreeZone,
     Obstacle,
     Plan,
@@ -98,7 +100,10 @@ class CaseResult(StrictModel):
     revision_rounds: Annotated[StrictInt, Field(ge=0, le=3)]
     resolved_by: Literal["initial", "rule", "agent"] | None
     recovery: RecoveryResult | None = None
-    independent_recheck: CheckReport | None = None
+    independent_recheck: CheckReport | None = Field(
+        default=None,
+        description="Legacy name: repeated release checker; consistency, not a new K1 audit.",
+    )
     released: bool
     recheck_passed: bool
     error_type: str | None = None
@@ -119,7 +124,7 @@ def build_cases(
     profile_id = "synthetic:" + sha256(profile.model_dump_json().encode())
     cases = []
     for index, record in enumerate(records):
-        room, variant = _augment(record.room, index)
+        room, variant = _augment(record.room, index, profile.policy.walkway_width_cm)
         for budget in profile.budgets_cents:
             context = VerificationContext(
                 policy=profile.policy.model_copy(deep=True),
@@ -165,15 +170,18 @@ def build_cases(
     return cases
 
 
-def _augment(original: Room, index: int) -> tuple[Room, str]:
+def _augment(original: Room, index: int, walkway_width_cm: int = 60) -> tuple[Room, str]:
     room = original.model_copy(deep=True)
     w, d = room.bounding_box()
     variant = ("flat", "slope", "radiator", "keep_free")[index % 4]
     if variant == "slope":
+        wall = _slope_wall(room, 120 + walkway_width_cm)
+        if wall is None:
+            return room, "slope_skipped_no_safe_wall"
         room.sloped_zones.append(
             SlopedZone(
                 id="authored_slope",
-                wall=2,
+                wall=wall,
                 low_height_cm=100,
                 full_height_at_cm=120,
             )
@@ -221,8 +229,32 @@ def _augment(original: Room, index: int) -> tuple[Room, str]:
     return Room.model_validate(room.model_dump()), variant
 
 
+def _slope_wall(room: Room, door_distance_cm: int) -> int | None:
+    """Keep the full doorway and walking approach outside the authored low-roof band."""
+    doors = [o for o in room.openings if isinstance(o, DoorOpening)]
+    endpoints = []
+    for door in doors:
+        start, end = room.outline[door.wall], room.outline[(door.wall + 1) % len(room.outline)]
+        dx, dy = end.x_cm - start.x_cm, end.y_cm - start.y_cm
+        length = math.hypot(dx, dy)
+        for offset in (door.offset_cm, door.offset_cm + door.width_cm):
+            endpoints.append((start.x_cm + dx * offset / length, start.y_cm + dy * offset / length))
+    for wall, start in enumerate(room.outline):
+        end = room.outline[(wall + 1) % len(room.outline)]
+        dx, dy = end.x_cm - start.x_cm, end.y_cm - start.y_cm
+        if (dx and dy) or any(door.wall == wall for door in doors):
+            continue
+        length = math.hypot(dx, dy)
+        if endpoints and all(
+            (-dy * (x - start.x_cm) + dx * (y - start.y_cm)) / length >= door_distance_cm
+            for x, y in endpoints
+        ):
+            return wall
+    return None
+
+
 def evaluate_case(case: BenchmarkCase) -> CaseResult:
-    """Keep every outcome, then recheck every released plan independently from raw case input."""
+    """Keep every outcome and repeat the release checker as a consistency check."""
     start = monotonic()
     recovery, recheck, error = None, None, None
     released, passed, resolved_by, rounds, outcome = False, False, None, 0, "error"
@@ -286,6 +318,7 @@ def summarize(results: list[CaseResult]) -> dict[str, object]:
         "source_rooms": len({r.source_group for r in results}),
         "released_plans": released,
         "independently_passed": passed,
+        "recheck_scope": "same_release_checker_consistency",
         "release_gate_failures": released - passed,
         "requests_using_grid_search": sum(
             bool(r.recovery and any(a.result.grid_search_attempted for a in r.recovery.attempts))
@@ -305,6 +338,7 @@ def summarize(results: list[CaseResult]) -> dict[str, object]:
         "model_calls": 0,
         "api_cost_eur_engine_only": 0,
         "limitations": [
+            "Repeated release checker is a consistency check, not an independent K1 experiment.",
             "Synthetic facts/policy; not a buyable-plan or production-catalogue result.",
             "Dev inputs only; not held-out K1/K2/K6, physical checks, style/layout ratings or UAT.",
             "No real agent; substitution-needed results remain unresolved and in the denominator.",
@@ -347,6 +381,9 @@ def main() -> int:
         "selected_case_count": len(cases),
         "limits": limits.model_dump(),
         "python": platform.python_version(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "logical_cpus": os.cpu_count(),
         "ortools": version("ortools"),
         "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT)
         .decode()
