@@ -282,3 +282,19 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 ### Design V2 merge with main (2026-12-01)
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
+
+
+## 3 December review correction: release context and bounded recovery
+
+Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
+Ishani must review the changed contract. Verification.context_hash binds the full
+trusted policy, products, access, delivery, required items and pins. Legacy records
+remain readable but cannot pass can_show_plan without a new context-bound check.
+The existing independent checker context serialization is moved into the shared
+schema, retaining its byte identity; solver predicates remain independent.
+
+Unresolved search is unknown feasibility. Recovery may remove an eligible optional
+item and retry within at most three revisions, without inventing a geometric cause.
+Time and candidates remain one total request allowance, apportioned across remaining
+rounds when revisions are possible. Invalid input and errors still stop. These code
+corrections do not establish human source validation, live integration or K2 results.

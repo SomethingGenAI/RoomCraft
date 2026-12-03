@@ -44,11 +44,12 @@ has every item placed, and `total_cents` equals price plus delivery of the items
 `check_plan_against_room()` checks that a plan matches its room (revision, owned
 items kept or replaced, fixed items not moved).
 
-**Before showing a plan**, call `can_show_plan(plan, room)`. It is true only if
-the plan matches the room (`check_plan_against_room()`), the verification's
-`input_hash` matches the current inputs and the check passed. The hash covers the
-room and everything in the plan except preferences, so any later change makes the
-verification outdated.
+**Before showing a plan**, server code calls can_show_plan(plan, room, context) with
+its current trusted VerificationContext. Both the input hash and context hash must
+match and verification must have passed. Missing context and legacy verifications
+without a context hash require a fresh check. is_verification_current(plan, room)
+is a structural identity helper, not a release gate. Hashes do not authenticate
+client/model-created results.
 
 **Whether furniture fits is not checked here.** That is the solver and the
 [independent checker](../solver/README.md) (ROO-19). Before backend release, also require

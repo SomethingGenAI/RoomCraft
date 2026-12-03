@@ -707,6 +707,10 @@ export interface Verification {
    */
   input_hash: string;
   /**
+   * Trusted verification context identity. Legacy records require rechecking.
+   */
+  context_hash?: string | null;
+  /**
    * Product prices plus order charges or legacy per-item delivery.
    */
   total_cents: number;
