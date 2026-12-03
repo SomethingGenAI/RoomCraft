@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { roomSize } from '../model/room'
-import type { RoomDraft } from '../model/room'
+import { editableRects, moveItem, roomSize } from '../model/room'
+import type { Rect, RoomDraft } from '../model/room'
+import { snapToWalls } from '../interaction/snapToWalls'
 import { roomSlopes, roomSolids } from '../model/scene3d'
 import type { Slope, Solid } from '../model/scene3d'
 
-type Props = { room: RoomDraft; selected?: string; onSelect: (id: string) => void }
+type Props = {
+  room: RoomDraft; saved: RoomDraft; selected?: string
+  onSelect: (id: string) => void; onPreview: (room: RoomDraft) => void; onCommit: (room: RoomDraft) => void
+}
+type Drag = { id: string; source: RoomDraft; item: Rect; start: { x: number; y: number }; next?: RoomDraft; moved: boolean }
+/** Pointer travel (px) before a press becomes a drag, and the wall-snap distance (cm), as in 2D. */
+const DRAG_PX = 4
+const SNAP_CM = 8
+const FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
 
 /** Plan cm (x right, y down, z up) to three.js metres (x right, y up, z towards the viewer). */
 const M = .01
@@ -67,18 +76,23 @@ function webglAvailable(): boolean {
 type View = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; controls: OrbitControls; content: THREE.Group; render: () => void }
 
 /**
- * Read-only 3D view of the same RoomDraft as the 2D plan. Edits still happen in 2D and in
- * Properties; clicking a piece here selects it there.
+ * 3D view of the same RoomDraft as the 2D plan. Clicking a piece selects it in Properties;
+ * dragging it moves it across the floor with the same model functions as the 2D plan
+ * (moveItem, snapToWalls), so walls, doors and windows snap exactly as they do in 2D.
  */
-export default function RoomView3D({ room, selected, onSelect }: Props) {
+export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<View | null>(null)
   const select = useRef(onSelect)
+  const latest = useRef({ room, saved, selected, onPreview, onCommit })
   const [failed, setFailed] = useState(() => !webglAvailable())
   const [w, d] = roomSize(room)
   const size = useRef({ w, d, h: room.ceiling_height_cm })
 
-  useEffect(() => { select.current = onSelect }, [onSelect])
+  useEffect(() => {
+    select.current = onSelect
+    latest.current = { room, saved, selected, onPreview, onCommit }
+  }, [onSelect, room, saved, selected, onPreview, onCommit])
 
   useEffect(() => {
     const element = host.current
@@ -133,19 +147,73 @@ export default function RoomView3D({ room, selected, onSelect }: Props) {
     const observer = new ResizeObserver(resize)
     observer.observe(element)
 
-    // A click (not a drag) selects the piece under the pointer.
-    let down: { x: number; y: number } | null = null
+    // Press on a piece to select it; drag to move it over the floor. Orbit pauses meanwhile.
     const ray = new THREE.Raycaster()
-    const onDown = (event: PointerEvent) => { down = { x: event.clientX, y: event.clientY } }
-    const onUp = (event: PointerEvent) => {
-      if (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 4) return
+    let press: { x: number; y: number } | null = null
+    let drag: Drag | null = null
+    const aim = (event: PointerEvent) => {
       const bounds = renderer.domElement.getBoundingClientRect()
       ray.setFromCamera(new THREE.Vector2((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1), camera)
+    }
+    const floorPoint = () => {
+      const hit = ray.ray.intersectPlane(FLOOR, new THREE.Vector3())
+      return hit ? { x: hit.x / M, y: hit.z / M } : null
+    }
+    const onDown = (event: PointerEvent) => {
+      if (event.button !== 0) return
+      press = { x: event.clientX, y: event.clientY }
+      aim(event)
       const hit = ray.intersectObjects(content.children).find(item => item.object.visible && SELECTABLE.has(item.object.userData.kind))
-      if (hit) select.current(hit.object.userData.id as string)
+      if (!hit) return
+      const id = hit.object.userData.id as string
+      const { room, saved, selected } = latest.current
+      // Continue from an unsaved preview only for the piece already being edited, as in 2D.
+      const source = id === selected ? room : saved
+      const item = editableRects(source).find(piece => piece.id === id || `${piece.id}_clearance` === id)
+      const start = floorPoint()
+      select.current(item?.id ?? id)
+      if (!item || !start) return
+      drag = { id: item.id, source, item, start, moved: false }
+      controls.enabled = false
+      renderer.domElement.setPointerCapture(event.pointerId)
+    }
+    const onMove = (event: PointerEvent) => {
+      if (!drag || !press) return
+      if (!drag.moved && Math.hypot(event.clientX - press.x, event.clientY - press.y) <= DRAG_PX) return
+      aim(event)
+      const at = floorPoint()
+      if (!at) return
+      drag.moved = true
+      renderer.domElement.style.cursor = 'grabbing'
+      const { item, source } = drag
+      const snapped = snapToWalls(source, item, item.x_cm + Math.round(at.x - drag.start.x), item.y_cm + Math.round(at.y - drag.start.y), SNAP_CM)
+      drag.next = moveItem(source, item.id, snapped.x, snapped.y)
+      latest.current.onPreview(drag.next)
+    }
+    const onUp = (event: PointerEvent) => {
+      const clicked = press && Math.hypot(event.clientX - press.x, event.clientY - press.y) <= DRAG_PX
+      if (drag?.next) latest.current.onCommit(drag.next)
+      else if (clicked && !drag) {
+        // A click on empty floor or a wall clears the selection, as in 2D.
+        aim(event)
+        if (!ray.intersectObjects(content.children).some(item => item.object.visible && SELECTABLE.has(item.object.userData.kind))) select.current('')
+      }
+      drag = null
+      press = null
+      controls.enabled = true
+      renderer.domElement.style.cursor = ''
+    }
+    const onCancel = () => {
+      if (drag?.moved) latest.current.onPreview(drag.source)
+      drag = null
+      press = null
+      controls.enabled = true
+      renderer.domElement.style.cursor = ''
     }
     renderer.domElement.addEventListener('pointerdown', onDown)
+    renderer.domElement.addEventListener('pointermove', onMove)
     renderer.domElement.addEventListener('pointerup', onUp)
+    renderer.domElement.addEventListener('pointercancel', onCancel)
 
     view.current = { renderer, scene, camera, controls, content, render }
     resetCamera()
@@ -190,7 +258,7 @@ export default function RoomView3D({ room, selected, onSelect }: Props) {
 
   return <div className="view-3d">
     <div ref={host} className="view-3d-canvas" role="img"
-      aria-label={`3D view of the room: ${w} by ${d} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} pieces of furniture. Drag to orbit, scroll to zoom, click a piece to select it.`} />
+      aria-label={`3D view of the room: ${w} by ${d} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} pieces of furniture. Drag empty space to orbit, scroll to zoom, drag a piece to move it.`} />
     <div className="view-3d-actions">
       <button type="button" className="secondary" onClick={() => resetCamera()}>Corner view</button>
       <button type="button" className="secondary" onClick={() => resetCamera(true)}>Top view</button>

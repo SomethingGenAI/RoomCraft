@@ -116,10 +116,10 @@ export function FloorPlan({ room, saved, selected, error, measurements, onMeasur
       onDragOver={allowDrop}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} owned items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
       {view === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
-        <RoomView3D room={room} selected={selected} onSelect={onSelect} />
+        <RoomView3D room={room} saved={saved} selected={selected} onSelect={onSelect} onPreview={onPreview} onCommit={onCommit} />
       </Suspense>}
       {view === '2d' && layout && <DimensionLabels room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
-    <div className="drawing-status"><p className="plan-help">{view === '3d' ? 'Drag to orbit, scroll to zoom. Click a piece to select it; edit it in 2D or Properties.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
+    <div className="drawing-status"><p className="plan-help">{view === '3d' ? 'Drag a piece to move it. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
   </div>
 }
