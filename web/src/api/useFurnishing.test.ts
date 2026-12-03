@@ -164,3 +164,29 @@ test.each(['Picks', 'draft'])('current exact colour IDs from %s travel to the pl
   expect(request.wishes).toContain('My current catalogue colour choices (exact product IDs): desk_grey')
   expect(request).not.toHaveProperty('products')
 })
+
+test('an initial incomplete must-have selection remains an unverified draft so users can finish it', async () => {
+  vi.mocked(checkPlan).mockResolvedValue({ status: 'selection_rejected', reason: 'missing_must_have', rejection_reason: 'missing_must_have', rejection_categories: ['chair'], plan: null })
+  const draftWishes = { ...wishes, messages: [], mustHave: ['desk', 'chair'] as typeof wishes.mustHave }
+  const { result } = renderHook(() => useFurnishing(roomFixture(), draftWishes, catalogue, [], 1))
+  const pieces = [{ id: 'catalogue_desk', product_id: white.facts.product_id, placement: { x_cm: 20, y_cm: 20, rotation: 0 as const } }]
+  act(() => result.current.draft(pieces))
+  await waitFor(() => expect(result.current.pending).toBe(false))
+  expect(result.current.pieces).toEqual(pieces)
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toContain('remaining must-have')
+  expect(interpretWishes).not.toHaveBeenCalled()
+  expect(planRoom).not.toHaveBeenCalled()
+})
+
+test('removing a must-have after a verified plan still reverts the edit', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  const before = result.current.pieces
+  vi.mocked(checkPlan).mockResolvedValue({ status: 'selection_rejected', reason: 'missing_must_have', rejection_reason: 'missing_must_have', rejection_categories: ['desk'], plan: null })
+  act(() => result.current.draft([]))
+  await waitFor(() => expect(result.current.pending).toBe(false))
+  expect(result.current.pieces).toEqual(before)
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toContain('not applied')
+})

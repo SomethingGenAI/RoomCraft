@@ -634,3 +634,18 @@ Independent agent review additionally reproduced an old-media configuration-note
 Rebinding now requires identical product sets, structural/configuration/image fields,
 policy and delivery records; only product price, availability and approval may differ.
 This prevents a commercial renewal from becoming structural review.
+
+## 3 December: catalogue manual-draft and identifier corrections (Nam)
+
+Real source/browser checks reproduced duplicate Picks SKUs after overlapping colour
+replacements, and IDs exceeding the shared ASCII/64-character contract for German titles.
+Occupied colour choices are disabled and state transitions preserve distinct cards/feedback.
+New element IDs retain bounded ASCII prefixes plus UUIDs; exact product IDs stay separate.
+Canvas captions omit variant suffixes; cards retain full source identities and descriptions.
+
+An initial manual basket missing must-haves remains visibly unverified so the user can add
+its remaining pieces. This exception applies only before any plan has verified and only to
+the explicit missing_must_have rejection. Once a plan has verified, required-item removal
+still reverts. Geometry/budget/source/pin failures never release a plan. The real Neon manual
+path passed desktop/mobile with synthetic entered dimensions; live generation encountered
+HTTP504 and remains incomplete. No source/physical/human approval is inferred from tests.

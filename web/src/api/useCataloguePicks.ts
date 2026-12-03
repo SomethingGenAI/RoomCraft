@@ -123,7 +123,8 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
 
   function change(picks: Pick[]) {
     const before = current.current
-    if (before.loading) return
+    // Replacement cards can overlap another card's previously loaded colour choices.
+    if (before.loading || new Set(picks.map(pick => pick.variantId)).size !== picks.length) return
     ++revision.current
     const votes = new Map(before.feedback.map(vote => [vote.product_id, vote]))
     const next = picks.map((pick, index) => {
@@ -144,6 +145,7 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
     const from = catalogue?.products.find(product => product.facts.product_id === fromId)
     const to = catalogue?.products.find(product => product.facts.product_id === toId)
     if (!from || !to || (fromId !== toId && !from.compatible_variant_product_ids.includes(toId))) return
+    if (fromId !== toId && before.picks.some(pick => pick.variantId === fromId) && before.picks.some(pick => pick.variantId === toId)) return
     pending.current?.abort(); ++revision.current
     const votes = new Map(before.feedback.map(vote => [vote.product_id, vote]))
     if (votes.get(fromId)?.vote === 'like' && fromId !== toId) {

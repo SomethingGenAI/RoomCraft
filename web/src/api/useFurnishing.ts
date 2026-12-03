@@ -85,6 +85,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
           lastVerified.current = { response, inputKey: key, request }
           update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: response.reason, inputKey: key })
+        } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
+          update({ ...current.current, pieces: queued.pieces, pins: queued.pins, response: null, pending: false, message: 'Unverified draft. Add the remaining must-have furniture before checking this draft.', inputKey: key })
         } else update({ ...current.current, ...queued.before, response: null, pending: false, message: (response.status === 'verified' ? 'The check response did not match this edit.' : response.reason) + ' Your last edit was not applied.', inputKey: key })
       } catch (error) {
         if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return

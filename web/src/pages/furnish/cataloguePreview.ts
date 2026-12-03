@@ -20,7 +20,7 @@ export function previewRoom(room: RoomDraft, pieces: CataloguePiece[], products:
     const snapshot = plan?.items.find(item => item.id === piece.id && item.source === 'catalogue')
     const size = snapshot?.source === 'catalogue' ? { w_cm: snapshot.snapshot.w_cm, d_cm: snapshot.snapshot.d_cm, height_cm: snapshot.snapshot.height_cm } :
       product ? { w_cm: product.facts.width_cm, d_cm: product.facts.depth_cm, height_cm: product.facts.height_cm } : null
-    return size ? [{ id: piece.id, product_id: piece.product_id, label: product?.title ?? piece.product_id, ...size, mode: 'fixed' as const, placement: piece.placement }] : []
+    return size ? [{ id: piece.id, product_id: piece.product_id, label: product?.title.split(' - ')[0] ?? piece.product_id, ...size, mode: 'fixed' as const, placement: piece.placement }] : []
   })
   return { ...room, owned_items: [...room.owned_items, ...catalogue] }
 }

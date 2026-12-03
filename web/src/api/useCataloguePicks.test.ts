@@ -163,3 +163,22 @@ it('Furnish colour swaps move the exact Like and cancel a pending ranking replac
   expect(result.current.picks[0].variantId).toBe('grey_chair')
   expect(result.current.picks[1].product.id).toBe('desk')
 })
+
+it('keeps distinct card SKUs and Like feedback when an old colour list overlaps a replacement', async () => {
+  vi.mocked(recommendFurniture).mockImplementationOnce(async request => ranked([white, desk], request.preference_revision))
+    .mockImplementationOnce(async request => ranked([grey], request.preference_revision))
+  const { result } = renderHook(() => useCataloguePicks(wishes, true))
+  await waitFor(() => expect(result.current.picks).toHaveLength(2))
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? pick : { ...pick, vote: 'like' })))
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? { ...pick, vote: 'pass' } : pick)))
+  await waitFor(() => expect(result.current.picks[1].variantId).toBe('grey_chair'))
+  const feedback = result.current.feedback
+  const revision = result.current.preferenceRevision
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? pick : { ...pick, variantId: 'grey_chair' })))
+  expect(result.current.picks.map(pick => pick.variantId)).toEqual(['white_chair', 'grey_chair'])
+  expect(result.current.feedback).toEqual(feedback)
+  expect(result.current.preferenceRevision).toBe(revision)
+  act(() => result.current.selectVariant('white_chair', 'grey_chair'))
+  expect(result.current.picks.map(pick => pick.variantId)).toEqual(['white_chair', 'grey_chair'])
+  expect(result.current.feedback).toEqual(feedback)
+})

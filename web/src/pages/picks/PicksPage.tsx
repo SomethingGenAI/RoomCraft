@@ -19,7 +19,8 @@ export default function PicksPage({ picks, onChange, loading = false, error = ''
       <p role="status">{picks.filter(pick => pick.vote === 'like').length} of {picks.length} liked</p>
     </div>
     <div className="picks-grid">
-      {picks.map((pick, index) => <PickCard key={index} pick={pick} disabled={loading} onChange={next => {
+      {picks.map((pick, index) => <PickCard key={index} pick={pick} disabled={loading}
+        inputGroup={`pick-colour-${index}`} usedVariantIds={picks.filter((_, position) => position !== index).map(other => other.variantId)} onChange={next => {
         onChange(picks.map((previous, position) => position === index ? next : previous))
       }} />)}
     </div>
@@ -28,7 +29,7 @@ export default function PicksPage({ picks, onChange, loading = false, error = ''
   </section>
 }
 
-function PickCard({ pick, onChange, disabled }: { pick: Pick; onChange: (pick: Pick) => void; disabled: boolean }) {
+function PickCard({ pick, onChange, disabled, inputGroup, usedVariantIds }: { pick: Pick; onChange: (pick: Pick) => void; disabled: boolean; inputGroup: string; usedVariantIds: string[] }) {
   const [feedback, setFeedback] = useState<{ vote: 'like' | 'pass'; previous: Pick } | null>(null)
   const [failedPhoto, setFailedPhoto] = useState<string | null>(null)
   const locked = useRef(false)
@@ -70,7 +71,8 @@ function PickCard({ pick, onChange, disabled }: { pick: Pick; onChange: (pick: P
         <legend>Colour{variant ? ` · ${variant.name}` : ''}</legend>
         <div className="pick-variants">
           {product.variants.map(option => <label key={option.id}>
-            <input type="radio" name={`colour-${product.id}`} value={option.id} checked={shown.variantId === option.id}
+            <input type="radio" name={inputGroup} value={option.id} checked={shown.variantId === option.id}
+              disabled={usedVariantIds.includes(option.id)} title={usedVariantIds.includes(option.id) ? 'Already shown in the other suggestion.' : undefined}
               onChange={() => onChange({ ...pick, variantId: option.id })} />
             <span className="pick-swatch" style={{ backgroundColor: option.color }} aria-hidden="true" />
             {option.name}

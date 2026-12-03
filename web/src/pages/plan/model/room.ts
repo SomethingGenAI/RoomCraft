@@ -8,7 +8,8 @@ export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
 
 export function newElementId(kind: string): string {
-  return `${kind}_${crypto.randomUUID().replaceAll('-', '')}`
+  const prefix = kind.toLowerCase().replace(/[^a-z0-9_-]/g, '_').replace(/^[^a-z]+/, '').slice(0, 31) || 'element'
+  return `${prefix}_${crypto.randomUUID().replaceAll('-', '')}`
 }
 
 /** Editing keeps the original list order; new elements go at the end. */
