@@ -4,8 +4,10 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
-# Categories and styles match the Ideas page options (PR #13), in lower case.
+# Canonical profile vocabulary; the Ideas page uses two different request IDs.
 Category = Literal["bed", "desk", "chair", "wardrobe", "shelving", "sofa", "lighting"]
+IdeasCategory = Category | Literal["shelf", "lamp"]
+_IDEAS_CATEGORY_ALIASES = {"shelf": "shelving", "lamp": "lighting"}
 Style = Literal["scandinavian", "minimal", "industrial", "cosy", "no_preference"]
 StyleTag = Literal[
     "scandinavian",
@@ -49,12 +51,20 @@ class IntakeRequest(BaseModel):
             return _label_to_id(value) or None
         return value
 
-    @field_validator("must_have", mode="before")
+    @field_validator(
+        "must_have",
+        mode="before",
+        json_schema_input_type=Annotated[list[IdeasCategory], Field(max_length=7)],
+    )
     @classmethod
     def _category_labels(cls, value: object) -> object:
-        """Accept the Ideas page labels ("Bed", "Shelving")."""
+        """Accept current Ideas IDs and legacy labels; profiles use canonical categories."""
         if isinstance(value, list):
-            return [_label_to_id(item) if isinstance(item, str) else item for item in value]
+            normalized = [_label_to_id(item) if isinstance(item, str) else item for item in value]
+            return [
+                _IDEAS_CATEGORY_ALIASES.get(item, item) if isinstance(item, str) else item
+                for item in normalized
+            ]
         return value
 
 
