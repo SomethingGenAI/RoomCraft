@@ -20,17 +20,21 @@ review and CI evidence; the extraction counts below do not describe every later 
 The application prerequisites are Dennis's #14 → #15, then A's #26 → #27 → #28 → #29.
 The existing agent/intake follows #31 → #32 → #33, with #34 combining those prerequisites
 and #35 connecting the catalogue. Approved #37 is **merged into #35 at 8970851**.
-#39 targets #35 and is ready for review at 70153d5, supplying the sequential EUR accounting
-contract and zero-cap no-spend behavior. Zishan published structured recovery in #36 at
-e732675 and metrics/dev-grading follow-ups in #38 at 2ba358b. Review evidence belongs to
-those specific heads; live HTTP/session and shared generation spend attachment remain open.
+Zishan approved #39 at 70153d5; it is **merged into #35 at adf38bd**, supplying the sequential
+EUR ledger/embedding hook and zero-cap rejection. B #36 is now 251ba05 and #38 is d84060a;
+published generation-ledger branch 7699631 implements request generation/retry/fallback
+accounting. Nam checked 2,150 Python tests on the A integration (including 20 PostgreSQL)
+and 193 focused tests on B's published branch. Shared-session concurrency and live HTTP/UI
+acceptance remain open, as do the three exact B metrics/scoring/provider-error cases in the
+[round-6 evidence](https://github.com/SomethingGenAI/RoomCraft/blob/adf38bd/docs/pr-review-integration-round6-2026-12-03.md).
+These checks are attributable software evidence, not new live prompt/K6/UAT measurements.
 
 Dennis published the Photos/Picks integration in #14 at 5ce64a5 and #15 at 897eb26. A's
 #26–29/#34–35/#39 now consume that upstream UI, retaining the earlier empty wall-anchor
 permission default without new UI authorship. #33 at 939ba3a accepts current Ideas shelf/lamp
 request IDs as aliases; output stays canonical shelving/lighting. B still
-owns live HTTP/session/navigation, exact feedback/variant rendering and generation-cost
-attachment. Backend and mock-demo checks do not establish those live acceptance criteria.
+owns live HTTP/session/navigation, exact feedback/variant rendering and shared-session
+generation/query spend enforcement. Backend and mock-demo checks do not establish those live acceptance criteria.
 
 ## Historical extraction evidence (1 December)
 
