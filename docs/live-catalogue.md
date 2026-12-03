@@ -1,7 +1,8 @@
 # Database catalogue integration
 
 Implemented so far: immutable catalogue/media/vector import and read-only browsing/style
-HTTP contracts. UI wiring, live style calls and product-profile embeddings are in progress.
+HTTP contracts. Picks uses those APIs, with exact colour IDs and Like/Pass replacement.
+Furnish wiring, live style calls and product-profile embeddings are in progress.
 Boundary owners: Nam (A), Zishan/Ishani (B); Dennis reviews the existing UI integration.
 
 The source JSON remains reproducible import evidence. Runtime reads PostgreSQL, including
@@ -38,6 +39,13 @@ Rollback never renews expired product evidence.
   require independent plan verification.
 - Shared HTTP types live in `schema/roomcraft_schema/catalogue_api.py`; frontend consumers
   use the generated schema/ts types. No independent room or plan model is introduced.
+
+Picks sends the submitted Ideas style/wishes and budget, or browses real products when no
+style is requested. Like/Pass is transient for the current room. A colour change replaces
+the exact SKU, image, price and Like; it does not recolour a picture. Request cancellation
+and matching catalogue/preference revisions prevent stale results overwriting choices.
+Missing permission or failed images have a fallback; provider failure keeps the catalogue
+available for browsing, without inventing a recommendation. Furnish is not connected yet.
 
 ## Actual import — 3 December
 
