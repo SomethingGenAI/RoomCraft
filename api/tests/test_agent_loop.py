@@ -1,5 +1,6 @@
 """Bounded agent round (Tutorial 04: step limit and capped calls). Scripted model, no network."""
 
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -228,3 +229,39 @@ def test_known_unsupported_must_have_sends_no_model_or_search_request() -> None:
     assert dispatcher.state.selection is None
     assert dispatcher.input_rejection()["recovery"] == "remove_or_change_must_have"
     assert dispatcher.input_rejection()["requires_user_action"] is True
+
+
+def test_passed_deadline_starts_no_model_call() -> None:
+    # Ishani's #36 review: the agent shares the request's time budget with the solver.
+    model = ScriptedModel([[call("search_catalog", category="desk", style="oak")]])
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    result = run_agent_round(
+        model,
+        dispatcher,
+        "system prompt",
+        settings=Settings(_env_file=None),
+        deadline=time.monotonic() - 1,
+    )
+    assert result.stop_reason == "time_limit" and not result.complete
+    assert model.histories == []
+
+
+def test_deadline_reached_during_a_round_stops_before_the_next_call() -> None:
+    model = ScriptedModel([[call("search_catalog", category="desk", style="oak")]] * 6)
+    real = model.generate
+
+    def slow(contents: object, **kwargs: object) -> LLMResult:
+        time.sleep(0.05)
+        return real(contents, **kwargs)  # type: ignore[arg-type]
+
+    model.generate = slow  # type: ignore[method-assign]
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    result = run_agent_round(
+        model,
+        dispatcher,
+        "system prompt",
+        settings=Settings(_env_file=None),
+        deadline=time.monotonic() + 0.01,
+    )
+    assert result.stop_reason == "time_limit"
+    assert len(model.histories) == 1  # the call in flight finished; no new one started

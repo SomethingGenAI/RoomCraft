@@ -203,6 +203,12 @@ class _Planner:
         self.inputs = inputs
         self.settings = settings
         self.rounds: list[AgentRoundResult] = []
+        # time.monotonic() after which no agent model call starts (the request's time budget)
+        self.deadline: float | None = None
+        # Set when a substitution round failed for a reason that is not "nothing fits", so
+        # plan_room reports the real cause instead of not_verified.
+        self.llm_error: str | None = None
+        self.input_error: TurnStateError | None = None
 
     def agent_round(
         self, plan: Plan, revision_round: int, feedback: dict[str, object] | None
@@ -225,7 +231,12 @@ class _Planner:
             max_revision_rounds=MAX_REVISION_ROUNDS,
         )
         result = run_agent_round(
-            self.client, self.dispatcher, system, prompt_id=prompt.id, settings=self.settings
+            self.client,
+            self.dispatcher,
+            system,
+            prompt_id=prompt.id,
+            settings=self.settings,
+            deadline=self.deadline,
         )
         self.rounds.append(result)
         if not result.complete:
@@ -236,17 +247,24 @@ class _Planner:
         """Recovery adapter: the agent proposes a substitute; the solver decides again.
 
         Returns None (recovery stops with ``needs_substitution``) when the agent does not
-        finish or code rejects its proposal. Late answers are discarded by the solver.
+        finish or code rejects its proposal. Late answers are discarded by the solver. A
+        conflicting user input or an unreachable model is remembered, so plan_room reports
+        it instead of "no plan fits".
         """
         try:
             return self.agent_round(
                 selection, feedback.revision_round + 1, _feedback_for_agent(feedback)
             )
+        except TurnStateError as exc:
+            logger.info("planning_substitution_input_rejected reason=%s", exc.reason)
+            self.input_error = exc
+            return None
         except ValueError as exc:
             logger.info("planning_substitution_rejected reason=%s", exc)
             return None
         except _LLM_ERRORS as exc:
             logger.warning("planning_substitution_unavailable error=%s", type(exc).__name__)
+            self.llm_error = type(exc).__name__
             return None
 
 
@@ -265,6 +283,7 @@ def plan_room(
     settings = settings or get_settings()
     started = time.monotonic()
     planner = _Planner(client, dispatcher, inputs, settings)
+    planner.deadline = started + settings.plan_time_limit_s
 
     def done(status: PlanningStatus, reason: str, **values: object) -> PlanningOutcome:
         outcome = PlanningOutcome(
@@ -292,10 +311,7 @@ def plan_room(
     try:
         candidate = planner.agent_round(inputs.original, 0, None)
     except TurnStateError as exc:
-        status: PlanningStatus = (
-            "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
-        )
-        return done(status, exc.reason, rejection=exc.as_result())
+        return done(_input_status(exc), exc.reason, rejection=exc.as_result())
     except ValueError as exc:
         return done("selection_rejected", str(exc))
     except _LLM_ERRORS as exc:
@@ -322,6 +338,17 @@ def plan_room(
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:
+        if planner.input_error is not None:
+            return done(
+                _input_status(planner.input_error),
+                planner.input_error.reason,
+                rejection=planner.input_error.as_result(),
+                context=context,
+                recovery=recovery,
+            )
+        if planner.llm_error is not None:
+            # An outage is an unknown outcome, not proof that nothing fits.
+            return done("agent_unavailable", planner.llm_error, context=context, recovery=recovery)
         return done("not_verified", final.reason, context=context, recovery=recovery)
 
     # Release check: delivery rebuilt for this exact basket, fresh verification, current report.
@@ -349,6 +376,10 @@ def plan_room(
         context=release_context,
         recovery=recovery,
     )
+
+
+def _input_status(exc: TurnStateError) -> PlanningStatus:
+    return "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
 
 
 def _log(outcome: PlanningOutcome) -> None:
