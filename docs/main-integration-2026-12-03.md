@@ -1,5 +1,7 @@
 # Main integration evidence — 3 December 2026
 
+The initial b18cc8f round below is historical; the final section records the newer 3c590ed integration.
+
 Nam requested current main in the planning worktree and active A branches. Ordinary merges
 integrate main b18cc8f (including Ideas #13/be84c0d and the official midterm announcement)
 into the current planning branch and A PR16–23, PR26–29 and PR33–35. Original contributor
@@ -64,3 +66,41 @@ Human boundary approval remains separate from CI. B owns remaining metrics/scori
 error fixes, planning endpoint/session/concurrency and UI/API wiring. Source rights, real rooms
 and human UAT remain open. The official announcement is in midterm-announcement-2026-12.md;
 Garching is 10 December, deck submission 6 December at 18:00.
+
+
+## Continued integration: Picks merged during the pass
+
+Main advanced to 3c590ed (#14) while the first publication was running. A second ordinary
+merge round carries that commit through all 15 active A branches and the current planning
+worktree (5003be5). Dennis's published Furnish prerequisite b8c2af0 is consumed by PR26 and
+its A descendants. Its canonical App/Studio test versions retain all prior tests; no B branch
+was pushed. The app UI matches published B apart from the pre-existing empty wall-permission
+default required by A's schema.
+
+Updated merge heads before this addendum-only commit:
+
+| PR | Second integration head |
+| --- | --- |
+| #16 | 525a9f7c |
+| #17 | 350f851a |
+| #18 | 32959aca |
+| #19 | 9805efa9 |
+| #20 | 595673cd |
+| #21 | 6d55cb24 |
+| #22 | a41d0f04 |
+| #23 | 04b80afd |
+| #26 | cac61ea8 |
+| #27 | eb7621c2 |
+| #28 | 3863b2b5 |
+| #29 | 8b2e21aa |
+| #33 | 33ef64e2 |
+| #34 | 83523f2c |
+| #35 | 583fc652 |
+
+After this additional UI integration, Node22.22.2 build/lint/tests passed again: 108 tests
+on core PR23, 159 on app PR35, and 108 in the current planning worktree. Executable Python,
+generated schema inputs and raw catalogue/evaluation data are unchanged versus the earlier
+fully tested combinations, so their Python results remain applicable. Current-head CI is
+checked separately on the PRs. Original planning edits and seven untracked plans are verified
+again after restoration. The first-round 103-test UI results above are historical, not the
+latest combined UI count.
