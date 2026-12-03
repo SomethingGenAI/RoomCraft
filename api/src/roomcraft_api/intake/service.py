@@ -8,6 +8,7 @@ import html
 import json
 import logging
 import re
+import time
 from collections.abc import Collection
 from importlib import resources
 from string import Template
@@ -16,7 +17,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from ..config import Settings
-from ..llm import JsonLLM, LLMResult, cost_eur
+from ..llm import JsonLLM, LLMError, LLMResult, cost_eur
 from .catalogue_terms import catalogue_terms
 from .models import Category, IntakeRequest, IntakeResponse, WishExtraction, WishProfile
 
@@ -149,36 +150,68 @@ def run_intake(
     schema = response_schema()
     reasons: list[str] = []
     calls: list[LLMResult] = []
+    attempts, failure, started = 0, None, time.monotonic()
     try:
         for _ in range(1 + settings.llm_max_malformed_retries):
-            calls.append(llm.generate_json(prompt, schema))
+            attempts += 1  # counted before the call, so a failed attempt still shows up
+            try:
+                calls.append(llm.generate_json(prompt, schema))
+            except LLMError as error:
+                failure = f"llm_error:{type(error.__cause__ or error).__name__}"
+                raise
             try:
                 extraction = WishExtraction.model_validate_json(calls[-1].text)
                 break
             except ValidationError:
                 reasons.append("malformed_output")
         else:
+            failure = "malformed_output_exhausted"
             raise IntakeFailed
         return check_extraction(
             extraction, reasons, version, request.must_have, available_categories
         )
     finally:
-        _log(version, calls, reasons, settings)
+        elapsed_ms = round((time.monotonic() - started) * 1000)
+        _log(version, calls, attempts, elapsed_ms, reasons, failure, settings)
 
 
-def _log(version: str, calls: list[LLMResult], reasons: list[str], settings: Settings) -> None:
-    """Per-request metrics for K6. No wish text or other personal data."""
+def _known_sum(values: list[int | None], complete: bool) -> int | None:
+    """Sum of measured values, or None when any attempt's value is unknown (never a fake 0)."""
+    if not complete or not values or None in values:
+        return None
+    return sum(value for value in values if value is not None)
+
+
+def _log(
+    version: str,
+    calls: list[LLMResult],
+    attempts: int,
+    elapsed_ms: int,
+    reasons: list[str],
+    failure: str | None,
+    settings: Settings,
+) -> None:
+    """Per-request metrics for K6. No wish text or other personal data.
+
+    ``model_calls`` counts every attempt, including ones that failed before a response. Usage
+    and cost are None (unknown) when any attempt returned no usage, e.g. after a timeout.
+    """
+    complete = len(calls) == attempts
     costs = [cost_eur(call, settings) for call in calls]
     record = {
         "event": "wish_intake",
         "prompt_version": version,
         "model": calls[-1].model if calls else settings.llm_model,
-        "model_calls": len(calls),
-        "latency_ms": sum(call.latency_ms for call in calls),
-        "prompt_tokens": sum(call.prompt_tokens or 0 for call in calls),
-        "output_tokens": sum(call.output_tokens or 0 for call in calls),
-        "cost_eur": None if None in costs or not costs else round(sum(costs), 6),
+        "model_calls": attempts,
+        "latency_ms": elapsed_ms,
+        "model_latency_ms": sum(call.latency_ms for call in calls),
+        "prompt_tokens": _known_sum([call.prompt_tokens for call in calls], complete),
+        "output_tokens": _known_sum([call.output_tokens for call in calls], complete),
+        "cost_eur": None
+        if not complete or not costs or None in costs
+        else round(sum(c for c in costs if c is not None), 6),
         "rejection_reasons": reasons,
-        "resolved_by": "rule" if reasons else None,
+        "failure": failure,
+        "resolved_by": "rule" if reasons and failure is None else None,
     }
     log.info(json.dumps(record))

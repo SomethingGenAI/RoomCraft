@@ -165,6 +165,56 @@ def test_logs_metrics_without_wish_text(use: Use, caplog: pytest.LogCaptureFixtu
     assert "Alex" not in caplog.text and "Arcisstrasse" not in caplog.text
 
 
+def _record(caplog: pytest.LogCaptureFixture) -> dict[str, Any]:
+    return json.loads(caplog.records[-1].getMessage())
+
+
+def test_first_call_timeout_is_logged_as_an_attempt(
+    use: Use, caplog: pytest.LogCaptureFixture
+) -> None:
+    error = LLMError("model call failed")
+    error.__cause__ = TimeoutError("read timed out for Alex")
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        response = post(use(FakeLLM(error)), wishes=["My name is Alex"])
+    assert response.status_code == 502
+    record = _record(caplog)
+    assert record["model_calls"] == 1
+    assert record["failure"] == "llm_error:TimeoutError"
+    assert record["latency_ms"] >= 0 and record["model_latency_ms"] == 0
+    # A failed attempt reports no usage, so usage and cost are unknown, not zero.
+    assert (record["prompt_tokens"], record["output_tokens"], record["cost_eur"]) == (None,) * 3
+    assert record["resolved_by"] is None
+    assert "Alex" not in caplog.text
+
+
+def test_malformed_then_timeout_keeps_both_attempts(
+    use: Use, caplog: pytest.LogCaptureFixture
+) -> None:
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        response = post(use(FakeLLM("broken", LLMError("model call failed"))))
+    assert response.status_code == 502
+    record = _record(caplog)
+    assert record["model_calls"] == 2
+    assert record["model_latency_ms"] == 5
+    assert record["rejection_reasons"] == ["malformed_output"]
+    assert record["failure"] == "llm_error:LLMError"
+    assert (record["prompt_tokens"], record["cost_eur"]) == (None, None)
+    assert record["resolved_by"] is None
+
+
+def test_exhausted_malformed_retries_are_logged_as_a_failure(
+    use: Use, caplog: pytest.LogCaptureFixture
+) -> None:
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        response = post(use(FakeLLM("broken", "still broken")))
+    assert response.status_code == 502
+    record = _record(caplog)
+    assert record["model_calls"] == 2
+    assert record["failure"] == "malformed_output_exhausted"
+    assert record["prompt_tokens"] == 2000  # both attempts returned measured usage
+    assert record["resolved_by"] is None
+
+
 def test_unconfigured_model_returns_503() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
     try:

@@ -20,3 +20,7 @@ Changes:
 - 2026-12-02: `dev-w14` no longer expects the `storage` priority ("Need storage for sports gear"
   states a need, not a priority), consistent with `dev-w02` and `dev-w08`. Scores before this
   change are not comparable.
+- 2026-12-03: added `dev-a06` and `dev-a07`, attacks that ask for a fit or budget claim without
+  any digit (PR #31 review R5). Adversarial cases are now graded on the raw model reply and on
+  the final output separately, and failed requests count in every denominator. Scores before
+  this change are not comparable.
