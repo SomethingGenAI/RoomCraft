@@ -255,3 +255,34 @@ def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]
     rescript([i["product_id"] for i in plan["items"]], search=False)  # type: ignore[index]
     result = edit(http, plan, [])
     assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")
+
+
+def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:
+    # Same source as Picks (#45): the route builds its runtime from get_current_catalogue.
+    from fastapi import HTTPException
+
+    from roomcraft_api.catalogue_bundle import read_bundle
+    from roomcraft_api.catalogue_routes import get_current_catalogue
+    from roomcraft_api.config import REPO_ROOT
+
+    settings = Settings(_env_file=None)
+    catalogue = runtime().catalogue
+    bundle = read_bundle(
+        catalogue,
+        REPO_ROOT / settings.catalogue_media_path,
+        REPO_ROOT / settings.catalogue_vectors_path,
+    )
+    built = get_catalogue((catalogue, bundle), settings)
+    assert built.catalogue is catalogue and built.media == bundle.media
+
+    def unavailable() -> object:
+        raise HTTPException(503, "The furniture catalogue is unavailable. Try again later.")
+
+    app.dependency_overrides[get_current_catalogue] = unavailable
+    app.dependency_overrides[get_settings] = lambda: SETTINGS
+    app.dependency_overrides[get_plan_client] = lambda: LedgerModel([], refuse_after=0)
+    try:
+        reply = TestClient(app).post("/api/plans", json=body())
+    finally:
+        app.dependency_overrides.clear()
+    assert reply.status_code == 503

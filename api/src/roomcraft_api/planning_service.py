@@ -3,7 +3,8 @@
 The orchestrator (``plan_room``) only receives ready-made parts. This module builds them from
 trusted data for one request:
 
-- the catalogue, its Picks media and precomputed image vectors (loaded once per process);
+- the catalogue, its Picks media and image vectors: from the PostgreSQL bundle in the API
+  (``planning_routes.get_catalogue``), from the JSON files for offline evals;
 - the catalogue validated now for the user's destination;
 - one spend ledger shared by the agent's model calls and the style-search embeddings;
 - the style search (``AgentCatalogueSearch``) and the agent's turn state from the intake profile

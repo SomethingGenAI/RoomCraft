@@ -22,12 +22,13 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import ValidationError
 
 from roomcraft_schema import CatalogueItem, Plan, PlanRequest, PlanResponse
 from roomcraft_schema.checking import CheckPolicy
 from roomcraft_schema.planning import ExplanationFactOut, PlanExplanation, ShoppingLine
 
+from .catalogue_recommendations import CatalogueRecommender
+from .catalogue_routes import CatalogueData, get_current_catalogue
 from .config import Settings, get_settings
 from .llm_client import GeminiClient
 from .llm_tasks import TextGenerator
@@ -38,7 +39,6 @@ from .planning_service import (
     PlanRequestData,
     PreviousPlan,
     ProducerFactory,
-    default_catalogue_runtime,
     gemini_producer,
     run_planning,
 )
@@ -68,11 +68,17 @@ def get_plan_client(settings: Annotated[Settings, Depends(get_settings)]) -> Tex
     return _gemini(settings)
 
 
-def get_catalogue() -> CatalogueRuntime:
-    try:
-        return default_catalogue_runtime()
-    except (OSError, ValidationError, KeyError, ValueError) as error:
-        raise HTTPException(503, "The catalogue is unavailable. Try again later.") from error
+def get_catalogue(
+    data: Annotated[CatalogueData, Depends(get_current_catalogue)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> CatalogueRuntime:
+    """The current catalogue bundle from PostgreSQL (same source as Picks), with no file
+    fallback; an unavailable database is 503. Offline evals still use the JSON files."""
+    catalogue, bundle = data
+    recommender = CatalogueRecommender(
+        catalogue, bundle.media, bundle.space, bundle.vectors, settings=settings
+    )
+    return CatalogueRuntime(catalogue, bundle.media, recommender)
 
 
 def get_producer_factory() -> ProducerFactory:
