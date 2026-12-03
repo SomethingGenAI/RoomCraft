@@ -4,9 +4,12 @@ Thin HTTP layer over ``planning_service.run_planning``. Every answer has HTTP 20
 ``status``; only ``verified`` carries a plan. 503 means the server is not configured (model
 key, cost settings) or the catalogue is unavailable; 422 means the request is malformed.
 
-Stateless for now: one spend ledger per request (cap ``SESSION_SPEND_CAP_EUR``), nothing is
-stored. The planning session (shared allowance, 409 on a simultaneous request, the last
-verified plan for pins and edits) is a follow-up.
+Stateless: nothing is stored, so no consent step is needed. An edit sends the last verified
+plan back in ``previous``; the server trusts none of it (see ``PreviousPlan``) and verifies the
+new plan from scratch. A first plan gets ``PLAN_TIME_LIMIT_S``, an edit
+``PLAN_EDIT_TIME_LIMIT_S`` (K6). Each request has its own spend ledger
+(``SESSION_SPEND_CAP_EUR``); there is no allowance shared across requests and no 409 for
+simultaneous requests (recorded limitation).
 """
 
 from __future__ import annotations
@@ -21,7 +24,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import ValidationError
 
-from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse
+from roomcraft_schema import CatalogueItem, Plan, PlanRequest, PlanResponse
 from roomcraft_schema.checking import CheckPolicy
 from roomcraft_schema.planning import ExplanationFactOut, PlanExplanation, ShoppingLine
 
@@ -33,6 +36,7 @@ from .planning_service import (
     Destination,
     PlanningResult,
     PlanRequestData,
+    PreviousPlan,
     ProducerFactory,
     default_catalogue_runtime,
     gemini_producer,
@@ -83,13 +87,17 @@ def get_clock() -> Callable[[], datetime]:
 
 def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
     """Trusted planning input. The model later sees only the wishes, inside delimiters."""
+    previous = request.previous
+    wish = "\n".join(request.wishes)
+    if previous is not None and previous.change_request:
+        wish += "\nChange to the current plan: " + previous.change_request
     entrance = request.entrance_id or next(o.id for o in request.room.openings if o.kind == "door")
     style = request.style if request.style != "no_preference" else ""
     style_text = style or " ".join(request.profile.style_tags) or "simple furniture"
     return PlanRequestData(
         room=request.room,
         profile=request.profile,
-        user_wish="\n".join(request.wishes),
+        user_wish=wish,
         style_text=style_text,
         budget_cents=request.budget_cents,
         policy=policy,
@@ -103,7 +111,47 @@ def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
         feedback=list(request.feedback),
         owned_item_categories={k: v.category for k, v in request.owned_items.items()},
         owned_access_sides={k: list(v.access_sides) for k, v in request.owned_items.items()},
+        plan_id=previous.plan.id if previous is not None else "plan",
+        previous=(
+            PreviousPlan(previous.plan, frozenset(previous.pinned_item_ids))
+            if previous is not None
+            else None
+        ),
     )
+
+
+def shopping_list(plan: Plan, runtime: CatalogueRuntime) -> list[ShoppingLine]:
+    """Every purchase of the verified plan, from its trusted snapshots and the catalogue."""
+    products = {p.id: p for p in runtime.catalogue.products}
+    lines = []
+    for item in plan.items:
+        if not isinstance(item, CatalogueItem):
+            continue
+        if item.snapshot.purchase_lines:
+            lines += [
+                ShoppingLine(
+                    item_id=item.id,
+                    product_id=line.product_id,
+                    title=line.title,
+                    product_url=line.product_url,
+                    quantity=line.quantity,
+                    unit_price_cents=line.unit_price_cents,
+                )
+                for line in item.snapshot.purchase_lines
+            ]
+        else:
+            product = products[item.product_id]
+            lines.append(
+                ShoppingLine(
+                    item_id=item.id,
+                    product_id=item.product_id,
+                    title=product.title,
+                    product_url=product.product_url,
+                    quantity=1,
+                    unit_price_cents=item.snapshot.price_cents,
+                )
+            )
+    return lines
 
 
 def response(
@@ -112,21 +160,7 @@ def response(
     """Numbers come from the verified plan and catalogue data, never from the model."""
     outcome = result.outcome
     plan = outcome.plan if outcome.released else None
-    products = {p.id: p for p in runtime.catalogue.products}
-    shopping = []
-    if plan is not None:
-        for item in plan.items:
-            if isinstance(item, CatalogueItem):
-                product = products[item.product_id]
-                shopping.append(
-                    ShoppingLine(
-                        item_id=item.id,
-                        product_id=item.product_id,
-                        title=product.title,
-                        product_url=product.product_url,
-                        price_cents=item.snapshot.price_cents,
-                    )
-                )
+    shopping = shopping_list(plan, runtime) if plan is not None else []
     explanation = None
     if result.explanation is not None:
         explanation = PlanExplanation(
@@ -148,7 +182,11 @@ def response(
         plan=plan,
         verified_against=request.room if plan is not None else None,
         shopping_list=shopping,
-        delivery_cents=total - sum(s.price_cents for s in shopping) if total is not None else None,
+        delivery_cents=(
+            total - sum(line.quantity * line.unit_price_cents for line in shopping)
+            if total is not None
+            else None
+        ),
         total_cents=total,
         explanation=explanation,
         rejection_reason=str(rejection["reason"]) if "reason" in rejection else None,
@@ -174,6 +212,10 @@ def create_plan(
         settings=settings,
         producer_factory=producer_factory,
         now=clock,
-        time_limit_s=settings.plan_time_limit_s,
+        time_limit_s=(
+            settings.plan_edit_time_limit_s
+            if request.previous is not None
+            else settings.plan_time_limit_s
+        ),
     )
     return response(request, result, runtime)

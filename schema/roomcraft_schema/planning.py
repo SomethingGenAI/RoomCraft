@@ -64,6 +64,31 @@ class OwnedItemInfo(StrictModel):
     )
 
 
+class PreviousPlan(StrictModel):
+    """An edit: the last verified plan the browser holds, and what the user wants changed.
+
+    Nothing here is trusted. The server takes products, prices and sizes from the current
+    catalogue by ID, keeps only the pinned items' positions as solver constraints, and verifies
+    the new plan from scratch. A changed or forged plan can only fail verification.
+    """
+
+    plan: Plan
+    pinned_item_ids: list[Id] = Field(
+        default_factory=list, max_length=50, description="Plan items whose position stays."
+    )
+    change_request: WishText | None = Field(
+        default=None, description="The user's edit, e.g. 'a cheaper desk'."
+    )
+
+    @model_validator(mode="after")
+    def _pins_are_placed_products(self) -> PreviousPlan:
+        products = {i.id for i in self.plan.items if i.source == "catalogue"}
+        placed = {p.item for p in self.plan.placements}
+        if bad := sorted(set(self.pinned_item_ids) - (products & placed)):
+            raise ValueError(f"pinned items must be placed catalogue items of the plan: {bad}")
+        return self
+
+
 class PlanRequest(StrictModel):
     """One planning request. The budget is the user's; the model never sees or changes it."""
 
@@ -82,6 +107,9 @@ class PlanRequest(StrictModel):
     owned_items: dict[Id, OwnedItemInfo] = Field(
         default_factory=dict, description="Keyed by the room's owned item IDs."
     )
+    previous: PreviousPlan | None = Field(
+        default=None, description="Set for an edit; omitted for a first plan."
+    )
 
     @model_validator(mode="after")
     def _references(self) -> PlanRequest:
@@ -93,15 +121,25 @@ class PlanRequest(StrictModel):
         retained = {o.id for o in self.room.owned_items if o.mode != "replace"}
         if unknown := sorted(set(self.owned_items) - retained):
             raise ValueError(f"owned_items names items the room does not keep: {unknown}")
+        if self.previous is not None and (
+            self.previous.plan.room_id != self.room.id
+            or self.previous.plan.room_revision != self.room.revision
+        ):
+            # Pinned positions are only meaningful in the measurements they were verified in.
+            raise ValueError("the previous plan belongs to another room or room revision")
         return self
 
 
 class ShoppingLine(StrictModel):
+    """One thing to buy. A plan item sold as several parts (e.g. bed frame, slats, mattress)
+    has one line per part; ``item_id`` groups them."""
+
     item_id: Id
     product_id: Id
     title: str
     product_url: HttpUrl
-    price_cents: Cents
+    quantity: Annotated[StrictInt, Field(ge=1)]
+    unit_price_cents: Cents
 
 
 class ExplanationFactOut(StrictModel):

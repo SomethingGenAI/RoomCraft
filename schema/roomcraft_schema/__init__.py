@@ -35,6 +35,7 @@ from .planning import (
     PlanRequest,
     PlanResponse,
     PlanStatus,
+    PreviousPlan,
     ShoppingLine,
 )
 from .recommendations import (
@@ -63,6 +64,7 @@ __all__ = [
     "PlanRequest",
     "PlanResponse",
     "PlanStatus",
+    "PreviousPlan",
     "ShoppingLine",
     "SCHEMA_VERSION",
     "AlternativeSearchLimits",

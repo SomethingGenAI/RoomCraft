@@ -92,6 +92,8 @@ class PlanningInputs:
     entrance_id: str
     user_wish: str
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
+    # Edits: earlier unpinned products the agent may keep without searching (prompt data only).
+    earlier_products: list[dict[str, object]] = field(default_factory=list)
 
 
 @dataclass
@@ -244,7 +246,7 @@ class _Planner:
         prompt = load_prompt("agent_system", self.settings.agent_prompt_version)
         values: dict[str, object] = {
             "room": _room_summary(self.inputs.room),
-            "selection_state": _selection_state(plan),
+            "selection_state": _selection_state(plan) + self.inputs.earlier_products,
             "budget": format_eur(self.inputs.original.budget_cents),
             "user_wish": self.inputs.user_wish,
             "solver_feedback": feedback,

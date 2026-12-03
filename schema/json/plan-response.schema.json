@@ -1113,6 +1113,7 @@
     },
     "ShoppingLine": {
       "additionalProperties": false,
+      "description": "One thing to buy. A plan item sold as several parts (e.g. bed frame, slats, mattress)\nhas one line per part; ``item_id`` groups them.",
       "properties": {
         "item_id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -1130,7 +1131,11 @@
           "minLength": 1,
           "type": "string"
         },
-        "price_cents": {
+        "quantity": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_cents": {
           "description": "Amount in whole euro cents.",
           "minimum": 0,
           "type": "integer"
@@ -1141,7 +1146,8 @@
         "product_id",
         "title",
         "product_url",
-        "price_cents"
+        "quantity",
+        "unit_price_cents"
       ],
       "title": "ShoppingLine",
       "type": "object"

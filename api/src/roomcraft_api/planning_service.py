@@ -13,7 +13,9 @@ The model never sees this module's inputs except through the four agent tools. P
 and budget stay in the solver and checker. The result carries A's code-owned explanation facts
 (``render_solve_explanation``), never model prose.
 
-Not covered yet: pins from an earlier verified plan (needs the planning session) and chat edits.
+Edits are stateless: the caller passes the last verified plan back (``PreviousPlan``). Nothing
+in it is trusted. Pinned items keep their product and position, with a fresh catalogue snapshot;
+the other earlier products are offered to the agent again; the new plan is verified from scratch.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ from typing import Protocol
 
 from roomcraft_schema import (
     CatalogueFile,
+    CatalogueItem,
     CatalogueRecommendationRequest,
     OwnedRef,
     Plan,
@@ -45,7 +48,7 @@ from roomcraft_schema.intake import WishProfile
 from roomcraft_schema.media import CatalogueMedia
 from roomcraft_solver.explanations import Explanation, render_solve_explanation
 
-from .agent_tools import ToolDispatcher, TurnStateError
+from .agent_tools import ToolDispatcher, TurnState, TurnStateError
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
@@ -105,6 +108,24 @@ class Destination:
     bed_access_profile: BedAccessProfile = "catalogue_default"
 
 
+@dataclass(frozen=True)
+class PreviousPlan:
+    """An edit request's earlier plan (untrusted, from the caller) and the items to pin."""
+
+    plan: Plan
+    pinned_item_ids: frozenset[str] = frozenset()
+
+
+class EditRejected(ValueError):
+    """The earlier plan cannot be used as it is; the user must unpin or start again."""
+
+    def __init__(self, status: str, reason: str, ids: list[str]) -> None:
+        super().__init__(reason)
+        self.status = status
+        self.reason = reason
+        self.ids = ids
+
+
 @dataclass
 class PlanRequestData:
     """One planning request, from trusted backend data (validated room, intake profile).
@@ -128,6 +149,7 @@ class PlanRequestData:
     feedback: list[ProductFeedback] = field(default_factory=list)
     owned_item_categories: Mapping[str, str] = field(default_factory=dict)
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
+    previous: PreviousPlan | None = None
 
 
 @dataclass
@@ -158,15 +180,51 @@ def gemini_producer(settings: Settings, ledger: PlanCostLedger) -> EmbeddingProd
 
 
 def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
-    """The trusted starting plan: the user's budget and retained owned furniture, no products.
+    """The trusted starting plan: the user's budget, retained owned furniture and, for an edit,
+    the pinned products with their earlier positions. No other products.
 
     Owned plan items reuse the room's owned item IDs, so ``owned_access_sides`` keys match.
+    Pinned items get the current catalogue snapshot (price, size), never the caller's copy;
+    their positions only become solver constraints and are checked again.
     """
-    owned = [
+    items: list[OwnedRef | CatalogueItem] = [
         OwnedRef(id=item.id, source="owned", owned_item_id=item.id)
         for item in data.room.owned_items
         if item.mode != "replace"
     ]
+    placements = []
+    previous = data.previous
+    if previous is not None:
+        if (previous.plan.room_id, previous.plan.room_revision) != (
+            data.room.id,
+            data.room.revision,
+        ):
+            raise EditRejected("invalid_input", "previous_plan_other_room", [])
+        eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+        placed = {p.item: p for p in previous.plan.placements}
+        earlier = {i.id: i for i in previous.plan.items if isinstance(i, CatalogueItem)}
+        if bad := sorted(previous.pinned_item_ids - (earlier.keys() & placed.keys())):
+            raise EditRejected("invalid_input", "pinned_item_not_placed", bad)
+        pins = sorted(previous.pinned_item_ids, key=lambda key: earlier[key].priority)
+        if gone := [
+            earlier[key].product_id for key in pins if earlier[key].product_id not in eligible
+        ]:
+            # Sold out, expired price or no longer deliverable: only the user can unpin it.
+            raise EditRejected("user_action_required", "pinned_product_unavailable", gone)
+        for rank, key in enumerate(pins, start=1):
+            old = earlier[key]
+            items.append(
+                CatalogueItem(
+                    id=old.id,
+                    source="catalogue",
+                    product_id=old.product_id,
+                    snapshot=eligible[old.product_id],
+                    role=old.role,
+                    priority=rank,
+                    pinned=True,
+                )
+            )
+            placements.append(placed[key])
     return Plan(
         schema_version="1.0",
         id=data.plan_id,
@@ -174,8 +232,42 @@ def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
         room_revision=data.room.revision,
         budget_cents=data.budget_cents,
         catalogue_snapshot=validation.snapshot_id,
-        items=owned,
+        items=items,
+        placements=placements,
     )
+
+
+def offer_earlier_products(
+    state: TurnState, data: PlanRequestData, catalogue: CatalogueFile
+) -> list[dict[str, object]]:
+    """Let the agent keep earlier products without searching again (edits only).
+
+    Only product IDs of the current catalogue are offered; the agent's selection still goes
+    through every eligibility, budget and fit check. Returns the agent's view of them.
+    """
+    if data.previous is None:
+        return []
+    categories = {p.id: p.category for p in catalogue.products if p.category}
+    earlier = [
+        item
+        for item in data.previous.plan.items
+        if isinstance(item, CatalogueItem)
+        and item.id not in data.previous.pinned_item_ids
+        and item.product_id in categories
+        and item.product_id not in state.excluded_product_ids
+    ]
+    pinned = [
+        item
+        for item in data.previous.plan.items
+        if isinstance(item, CatalogueItem) and item.id in data.previous.pinned_item_ids
+    ]
+    for item in [*earlier, *pinned]:
+        state.seen_product_ids.add(item.product_id)
+        state.product_categories[item.product_id] = categories[item.product_id]
+    return [
+        {"product_id": item.product_id, "category": categories[item.product_id], "earlier": True}
+        for item in earlier
+    ]
 
 
 def run_planning(
@@ -231,18 +323,26 @@ def run_planning(
                 bed_access_profile=data.destination.bed_access_profile,
                 now=lambda: as_of,
             )
+            original = start_plan(data, validation)
             state = search.turn_state_for(
-                data.profile, data.room, owned_item_categories=data.owned_item_categories
+                data.profile,
+                data.room,
+                pinned_product_ids=frozenset(
+                    i.product_id for i in original.items if isinstance(i, CatalogueItem)
+                ),
+                owned_item_categories=data.owned_item_categories,
             )
+            earlier = offer_earlier_products(state, data, runtime.catalogue)
             inputs = PlanningInputs(
                 room=data.room,
-                original=start_plan(data, validation),
+                original=original,
                 catalogue=runtime.catalogue,
                 validation=validation,
                 policy=data.policy,
                 entrance_id=data.entrance_id,
                 user_wish=data.user_wish,
                 owned_access_sides=data.owned_access_sides,
+                earlier_products=earlier,
             )
             outcome = plan_room(
                 client,
@@ -254,6 +354,9 @@ def run_planning(
             )
     except TurnStateError as exc:
         return finish(PlanningOutcome(input_status(exc), exc.reason, rejection=exc.as_result()))
+    except EditRejected as exc:
+        rejection: dict[str, object] = {"reason": exc.reason, "product_ids": exc.ids}
+        return finish(PlanningOutcome(exc.status, exc.reason, rejection=rejection))  # type: ignore[arg-type]
     except EmbeddingFailure as exc:
         # Before the agent ran: the style query could not be embedded.
         if exc.code in _SPEND_CODES:

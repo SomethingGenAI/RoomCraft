@@ -12,6 +12,7 @@ from test_orchestrator import WISH, LedgerModel, proposal
 from test_planning_service import FakeProducer, runtime
 
 from roomcraft_api.config import Settings, get_settings
+from roomcraft_api.llm_tasks import LLMResult
 from roomcraft_api.main import app
 from roomcraft_api.planning_routes import (
     check_policy,
@@ -78,11 +79,11 @@ def test_verified_plan_comes_with_measurements_shopping_list_and_code_facts(
     assert result.plan is not None and result.plan.budget_cents == 100000
     assert result.verified_against is not None and result.total_cents is not None
     assert result.total_cents <= 100000
-    prices = sum(line.price_cents for line in result.shopping_list)
-    assert result.delivery_cents == result.total_cents - prices
-    assert {line.product_id for line in result.shopping_list} == {
-        i.product_id for i in result.plan.items
-    }
+    paid = sum(line.quantity * line.unit_price_cents for line in result.shopping_list)
+    assert result.delivery_cents == result.total_cents - paid
+    assert {line.item_id for line in result.shopping_list} == {i.id for i in result.plan.items}
+    # A bed sold as frame, slats and mattress lists every part to buy.
+    assert len(result.shopping_list) > len(result.plan.items)
     assert result.explanation is not None and result.explanation.state == "verified"
 
 
@@ -129,3 +130,128 @@ def test_missing_cost_settings_are_503_before_any_model_call() -> None:
 def test_server_check_policy_loads() -> None:
     policy = check_policy()
     assert policy.walkway_width_cm == 60 and policy.allowed_rotations == [0, 90, 180, 270]
+
+
+# --- Edits: the browser sends the last verified plan back; the server trusts none of it ----
+
+
+def first_plan(http: TestClient) -> dict[str, object]:
+    reply = http.post("/api/plans", json=body())
+    assert reply.json()["status"] == "verified", reply.json()["reason"]
+    return reply.json()["plan"]  # type: ignore[no-any-return]
+
+
+def edit(
+    http: TestClient, plan: dict[str, object], pinned: list[str], **changes: object
+) -> dict[str, object]:
+    previous = {"plan": plan, "pinned_item_ids": pinned, "change_request": "a calmer look"}
+    return http.post("/api/plans", json=body(previous=previous, **changes)).json()  # type: ignore[no-any-return]
+
+
+class RecordingLedgerModel(LedgerModel):
+    def __init__(self, turns: list[list[object]]) -> None:
+        super().__init__(turns, refuse_after=99)
+        self.system_prompts: list[str] = []
+
+    def generate(self, contents: object, **kwargs: object) -> LLMResult:
+        config = kwargs.get("config")
+        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        return super().generate(contents, **kwargs)
+
+
+def rescript(products: list[str], *, search: bool) -> RecordingLedgerModel:
+    model = RecordingLedgerModel(proposal(products, search=search))
+    app.dependency_overrides[get_plan_client] = lambda: model
+    return model
+
+
+def test_edit_keeps_the_pinned_position_and_reoffers_earlier_products(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    plan = first_plan(http)
+    products = [i["product_id"] for i in plan["items"]]  # type: ignore[index]
+    pin = plan["items"][0]["id"]  # type: ignore[index]
+    model = rescript(products, search=False)  # keeps earlier products without searching
+    result = PlanResponse.model_validate(edit(http, plan, [pin]))
+    assert result.status == "verified", result.reason
+    before = next(p for p in plan["placements"] if p["item"] == pin)  # type: ignore[union-attr]
+    after = next(p for p in result.plan.placements if p.item == pin)  # type: ignore[union-attr]
+    assert after.model_dump(mode="json") == before
+    assert next(i for i in result.plan.items if i.id == pin).pinned  # type: ignore[union-attr]
+    prompt = model.system_prompts[0]
+    assert "Change to the current plan: a calmer look" in prompt and '"earlier": true' in prompt
+
+
+def test_edit_takes_prices_from_the_catalogue_not_from_the_browser(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    plan = first_plan(http)
+    snapshot = plan["items"][0]["snapshot"]  # type: ignore[index]
+    real = snapshot["price_cents"]
+    # A consistent forgery (passes the schema): 50 € off the first part and the total.
+    snapshot["price_cents"] -= 5000
+    snapshot["purchase_lines"][0]["unit_price_cents"] -= 5000
+    plan["delivery"]["product_subtotal_cents"] -= 5000  # type: ignore[index]
+    plan["verification"]["total_cents"] -= 5000  # type: ignore[index]
+    rescript([i["product_id"] for i in plan["items"]], search=False)  # type: ignore[index]
+    result = PlanResponse.model_validate(edit(http, plan, [plan["items"][0]["id"]]))  # type: ignore[index]
+    assert result.status == "verified", result.reason
+    pinned = next(i for i in result.plan.items if i.id == plan["items"][0]["id"])  # type: ignore[union-attr,index]
+    assert pinned.snapshot.price_cents == real  # type: ignore[union-attr]
+
+
+def test_pinned_product_no_longer_offered_needs_the_user(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    plan = first_plan(http)
+    plan["items"][0]["product_id"] = "ikea_99999999"  # type: ignore[index]
+    model = client[1]
+    calls = len(model.histories)
+    result = edit(http, plan, [plan["items"][0]["id"]])  # type: ignore[index]
+    assert (result["status"], result["rejection_reason"]) == (
+        "user_action_required",
+        "pinned_product_unavailable",
+    )
+    assert result["rejection_ids"] == ["ikea_99999999"] and len(model.histories) == calls
+
+
+def test_passing_on_a_pinned_product_needs_the_user(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    plan = first_plan(http)
+    item = plan["items"][0]  # type: ignore[index]
+    vote = {"product_id": item["product_id"], "variant_id": item["product_id"][5:], "vote": "pass"}
+    result = edit(http, plan, [item["id"]], feedback=[vote])
+    assert result["status"] == "user_action_required" and result["plan"] is None
+
+
+@pytest.mark.parametrize(
+    "forge",
+    [
+        lambda p: p.update(room_revision=p["room_revision"] + 1),  # other measurements
+        lambda p: p.update(placements=[]),  # pin without a verified position
+    ],
+)
+def test_stale_or_forged_previous_plan_is_422(
+    client: tuple[TestClient, LedgerModel], forge: object
+) -> None:
+    http, _ = client
+    plan = first_plan(http)
+    forge(plan)  # type: ignore[operator]
+    previous = {"plan": plan, "pinned_item_ids": [plan["items"][0]["id"]]}  # type: ignore[index]
+    assert http.post("/api/plans", json=body(previous=previous)).status_code == 422
+
+
+def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]) -> None:
+    http, _ = client
+    plan = first_plan(http)
+    app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
+        update={"plan_edit_time_limit_s": 0.000001}
+    )
+    rescript([i["product_id"] for i in plan["items"]], search=False)  # type: ignore[index]
+    result = edit(http, plan, [])
+    assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")

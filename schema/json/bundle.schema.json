@@ -3716,6 +3716,18 @@
             "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
           },
           "type": "object"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreviousPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set for an edit; omitted for a first plan."
         }
       },
       "required": [
@@ -3914,6 +3926,44 @@
         "weight"
       ],
       "title": "Preference",
+      "type": "object"
+    },
+    "PreviousPlan": {
+      "additionalProperties": false,
+      "description": "An edit: the last verified plan the browser holds, and what the user wants changed.\n\nNothing here is trusted. The server takes products, prices and sizes from the current\ncatalogue by ID, keeps only the pinned items' positions as solver constraints, and verifies\nthe new plan from scratch. A changed or forged plan can only fail verification.",
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Plan"
+        },
+        "pinned_item_ids": {
+          "description": "Plan items whose position stays.",
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "change_request": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The user's edit, e.g. 'a cheaper desk'."
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "title": "PreviousPlan",
       "type": "object"
     },
     "PriceEvidence": {
@@ -4692,6 +4742,7 @@
     },
     "ShoppingLine": {
       "additionalProperties": false,
+      "description": "One thing to buy. A plan item sold as several parts (e.g. bed frame, slats, mattress)\nhas one line per part; ``item_id`` groups them.",
       "properties": {
         "item_id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -4709,7 +4760,11 @@
           "minLength": 1,
           "type": "string"
         },
-        "price_cents": {
+        "quantity": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_cents": {
           "description": "Amount in whole euro cents.",
           "minimum": 0,
           "type": "integer"
@@ -4720,7 +4775,8 @@
         "product_id",
         "title",
         "product_url",
-        "price_cents"
+        "quantity",
+        "unit_price_cents"
       ],
       "title": "ShoppingLine",
       "type": "object"

@@ -3709,6 +3709,10 @@ export interface PlanRequest {
   owned_items?: {
     [k: string]: OwnedItemInfo;
   };
+  /**
+   * Set for an edit; omitted for a first plan.
+   */
+  previous?: PreviousPlan | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4676,6 +4680,29 @@ export interface WishProfile1 {
       ];
 }
 /**
+ * An edit: the last verified plan the browser holds, and what the user wants changed.
+ *
+ * Nothing here is trusted. The server takes products, prices and sizes from the current
+ * catalogue by ID, keeps only the pinned items' positions as solver constraints, and verifies
+ * the new plan from scratch. A changed or forged plan can only fail verification.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PreviousPlan".
+ */
+export interface PreviousPlan {
+  plan: Plan;
+  /**
+   * Plan items whose position stays.
+   *
+   * @maxItems 50
+   */
+  pinned_item_ids?: string[];
+  /**
+   * The user's edit, e.g. 'a cheaper desk'.
+   */
+  change_request?: string | null;
+}
+/**
  * Show ``plan`` only when ``status == "verified"``; it is None for every other status.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4713,6 +4740,9 @@ export interface PlanResponse {
   rejection_categories?: string[];
 }
 /**
+ * One thing to buy. A plan item sold as several parts (e.g. bed frame, slats, mattress)
+ * has one line per part; ``item_id`` groups them.
+ *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "ShoppingLine".
  */
@@ -4726,10 +4756,11 @@ export interface ShoppingLine {
    */
   product_id: string;
   product_url: string;
+  quantity: number;
   /**
    * Amount in whole euro cents.
    */
-  price_cents: number;
+  unit_price_cents: number;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
