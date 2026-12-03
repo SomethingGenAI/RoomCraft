@@ -370,8 +370,8 @@ test('Furnish reuses Plan tools, rejects invalid movement and confirms owned del
   render(<App />)
   openSample()
   for (const name of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
     fireEvent.click(screen.getByRole('button', { name }))
-    if (name === 'Continue to ideas') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
   }
   expect(screen.queryByRole('button', { name: 'Make your own piece' })).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /Edit .*wall.*length/ })).not.toBeInTheDocument()
@@ -405,8 +405,8 @@ test('Furnish shows uploaded photos beside 2D and browses them with buttons and 
   fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
   fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files: [new File(['a'], 'first.jpg', { type: 'image/jpeg' }), new File(['b'], 'second.jpg', { type: 'image/jpeg' })] } })
   for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
     fireEvent.click(screen.getByRole('button', { name }))
-    if (name === 'Continue to ideas') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
   }
   fireEvent.click(screen.getByRole('button', { name: 'Photos' }))
   expect(screen.getByRole('img', { name: 'Room photo 1: first.jpg' })).toBeInTheDocument()
@@ -430,8 +430,8 @@ test('mock products stay separate from owned furniture and retain pins and finis
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   for (const name of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
     fireEvent.click(screen.getByRole('button', { name }))
-    if (name === 'Continue to ideas') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
   }
   expect(screen.getAllByRole('article')).toHaveLength(16)
   const card = within(screen.getByRole('article', { name: 'KALLAX' }))
