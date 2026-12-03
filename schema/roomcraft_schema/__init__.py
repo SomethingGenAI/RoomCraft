@@ -35,6 +35,15 @@ from .plan import (
     compute_input_hash,
     is_verification_current,
 )
+from .planning import (
+    OwnedItemInfo,
+    PlanDestination,
+    PlanRequest,
+    PlanResponse,
+    PlanStatus,
+    PreviousPlan,
+    ShoppingLine,
+)
 from .recommendations import (
     CatalogueRAGContext,
     CatalogueRecommendation,
@@ -60,6 +69,13 @@ __all__ = [
     "CatalogueView",
     "StyleRecommendationsRequest",
     "StyleRecommendationsResponse",
+    "OwnedItemInfo",
+    "PlanDestination",
+    "PlanRequest",
+    "PlanResponse",
+    "PlanStatus",
+    "PreviousPlan",
+    "ShoppingLine",
     "SCHEMA_VERSION",
     "AlternativeSearchLimits",
     "AlternativeSearchResult",

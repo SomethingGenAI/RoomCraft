@@ -482,3 +482,33 @@ def test_slow_agent_round_cannot_spend_more_than_the_request_time_budget() -> No
     assert outcome.status == "agent_incomplete" and outcome.plan is None
     assert outcome.reason == "time_limit"
     assert len(model.histories) == 1  # no model call started after the budget ran out
+
+
+def test_first_plan_and_edit_have_separate_time_limits() -> None:
+    # K6: a first plan may take up to 120 s, an edit up to 30 s.
+    defaults = Settings(_env_file=None)
+    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 25
+    with pytest.raises(ValueError):
+        Settings(_env_file=None, plan_edit_time_limit_s=31)
+
+
+def test_explicit_time_limit_overrides_the_first_plan_budget() -> None:
+    dispatcher, inputs, products = setup()
+    model = ScriptedModel(proposal(products))
+    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS, time_limit_s=0.000001)
+    assert outcome.status == "agent_incomplete" and outcome.reason == "time_limit"
+    assert model.histories == []
+
+
+def test_prompt_v2_gets_must_haves_and_catalogue_categories_from_code() -> None:
+    dispatcher, inputs, products = setup()
+    model = RecordingModel(proposal(products))
+    settings = Settings(
+        _env_file=None, plan_time_limit_s=60, plan_max_candidates=20, agent_prompt_version=2
+    )
+    outcome = plan_room(model, dispatcher, inputs, settings=settings)
+    assert outcome.status == "verified", outcome.reason
+    prompt = model.system_prompts[0]
+    assert "<requirements>" in prompt and '"bed": ["bed"]' in prompt
+    assert '"desk": ["desk"]' in prompt and '"floor_lamp"' in prompt  # an existing category
+    assert outcome.agent_rounds[0].prompt_id == "agent_system.v2"
