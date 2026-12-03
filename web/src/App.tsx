@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Welcome from './pages/welcome/Welcome'
 import PlanPage from './pages/plan/PlanPage'
+import PhotosPage from './pages/photos/PhotosPage'
+import IdeasPage from './pages/ideas/IdeasPage'
+import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
 import { ConfirmDialog } from './components/ConfirmDialog'
@@ -20,12 +23,15 @@ export default function App() {
   const [furthestStep, setFurthestStep] = useState(0)
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
+  const [photos, setPhotos] = useState<File[]>([])
+  const [wishes, setWishes] = useState(emptyWishes)
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
   const current = steps[step]
   const roomError = room ? roomIssue(room) : 'Create a room first.'
+  const wishesError = budgetCents(wishes.budget) === null
 
   useEffect(() => {
     heading.current?.focus()
@@ -34,13 +40,14 @@ export default function App() {
   /** Keep visited steps available and let the heading announce each page. */
   function goToStep(index: number) {
     if (index > 0 && roomError) return
+    if (index > 2 && wishesError) return
     setStep(index)
     setFurthestStep(previous => Math.max(previous, index))
   }
 
-  /** Preserve an existing draft; confirm before replacing owned furniture. */
+  /** Preserve an existing draft; confirm before replacing furniture or photos. */
   function startRoom(example: boolean) {
-    if (room && example !== useExample && room.owned_items.length) { setPendingStart(example); return }
+    if (room && example !== useExample && (room.owned_items.length || photos.length)) { setPendingStart(example); return }
     openRoom(example)
   }
 
@@ -48,6 +55,7 @@ export default function App() {
     setPendingStart(null)
     if (!room || example !== useExample) {
       setRoom(createRoom(example))
+      setPhotos([])
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -56,6 +64,7 @@ export default function App() {
 
   function resetRoom() {
     setRoom(createRoom(true))
+    setPhotos([])
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -86,7 +95,7 @@ export default function App() {
           <>
             <nav className="steps" aria-label="Planning steps">
               {steps.map(({ label }, index) => (
-                <button key={label} type="button" disabled={index > furthestStep || (index > 0 && !!roomError)}
+                <button key={label} type="button" disabled={index > furthestStep || (index > 0 && !!roomError) || (index > 2 && wishesError)}
                   aria-current={index === step ? 'step' : undefined} onClick={() => goToStep(index)}>
                   <span>{index + 1}</span> {label}
                 </button>
@@ -100,14 +109,18 @@ export default function App() {
               <div className="stage-actions">
                 <button type="button" className="secondary" onClick={() => step === 0 ? setReset(true) : goToStep(step - 1)}>{step === 0 ? 'Reset' : 'Back'}</button>
                 {current.next && (
-                  <button type="button" className="primary" disabled={!!roomError}
-                    title={roomError ? 'Fix room errors before continuing.' : undefined}
+                  <button type="button" className="primary" disabled={!!roomError || (step === 2 && wishesError)}
+                    title={roomError ? 'Fix room errors before continuing.' : step === 2 && wishesError ? 'Enter a valid furniture budget to continue.' : undefined}
                     onClick={() => goToStep(step + 1)}>{current.next}</button>
                 )}
               </div>
             </header>
             {step === 0 && room ? (
               <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
+            ) : step === 1 ? (
+              <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
+            ) : step === 2 ? (
+              <IdeasPage wishes={wishes} onChange={setWishes} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
@@ -116,8 +129,8 @@ export default function App() {
           </>
         )}
       </main>
-      {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
-      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
+      {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture, and removes all added photos." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
+      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture, and removes all added photos." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <p><strong>RoomCraft</strong><span>Group 15 · Course project</span></p>
