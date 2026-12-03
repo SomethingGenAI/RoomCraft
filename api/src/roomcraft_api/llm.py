@@ -31,7 +31,7 @@ class LLMResult:
 
 
 class LLMError(Exception):
-    """The model call failed (timeout, quota, server error); not a validation problem.
+    """The model call failed or did not complete; not a JSON validation problem.
 
     ``requests_sent`` counts the requests the failed call sent (retries and fallback included).
     """
@@ -96,6 +96,13 @@ class GeminiJsonLLM:
             raise ModelNotConfigured("model_not_configured") from error
         except (LLMRequestError, LLMUnavailableError) as error:
             raise LLMError(type(error).__name__, requests_sent=error.requests_sent) from error
+        if result.finish_reason != "STOP":
+            # The client has already settled every sent attempt. Withhold incomplete text
+            # without retrying it as malformed JSON or changing its charged cost/usage.
+            raise LLMError(
+                "Model response did not finish with STOP",
+                requests_sent=len(result.failed_attempts) + 1,
+            )
         usage = result.usage
         # GeminiClient reports 0 when Gemini sent no usage; that is unknown, not free.
         output = usage.output_tokens + usage.thinking_tokens
