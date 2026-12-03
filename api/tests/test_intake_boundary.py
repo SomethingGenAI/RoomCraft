@@ -127,7 +127,9 @@ def test_pass_and_dislike_recheck_previously_retrieved_product() -> None:
 
 def test_rejected_catalogue_query_is_structured() -> None:
     def rejected(_: object) -> list[CatalogHit]:
-        raise ValueError("Category cannot broaden the request")
+        from roomcraft_api.agent_tools import CatalogQueryError
+
+        raise CatalogQueryError("Category cannot broaden the request")
 
     dispatcher = ToolDispatcher(TurnState(), search=rejected)
     result = dispatcher.dispatch("search_catalog", {"category": "bed", "style": "minimal"})
