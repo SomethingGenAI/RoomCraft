@@ -24,7 +24,10 @@ function openStudio(photos = false) {
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
   if (photos) fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files: [new File(['a'], 'first.jpg', { type: 'image/jpeg' })] } })
-  for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) fireEvent.click(screen.getByRole('button', { name }))
+  for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    fireEvent.click(screen.getByRole('button', { name }))
+    if (name === 'Continue to ideas') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+  }
 }
 function productData(productId = 'linnmon', finish = 'oak') {
   return { types: [productDragType], getData: (type: string) => type === productDragType ? JSON.stringify({ productId, finish }) : '' } as unknown as DataTransfer
