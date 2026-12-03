@@ -19,12 +19,16 @@ review and CI evidence; the extraction counts below do not describe every later 
 
 The application prerequisites are Dennis's #14 → #15, then A's #26 → #27 → #28 → #29.
 The existing agent/intake follows #31 → #32 → #33, with #34 combining those prerequisites
-and #35 connecting the catalogue. Approved #37 is **merged into #35 at 8970851**. Draft
-#39 now targets #35 and supplies the shared EUR accounting contract. Zishan's #36/#38
-follow that base; his local structured-recovery follow-up has not yet been published.
+and #35 connecting the catalogue. Approved #37 is **merged into #35 at 8970851**.
+#39 targets #35 and is ready for review at 70153d5, supplying the sequential EUR accounting
+contract and zero-cap no-spend behavior. Zishan published structured recovery in #36 at
+e732675 and metrics/dev-grading follow-ups in #38 at 2ba358b. Review evidence belongs to
+those specific heads; live HTTP/session and shared generation spend attachment remain open.
 
-Dennis owns the current Photos/Picks conflicts in #14/#15 before the application stack
-can reach main. A does not choose UI behaviour while resolving those conflicts. B still
+Dennis published the Photos/Picks integration in #14 at 5ce64a5 and #15 at 897eb26. A's
+#26–29/#34–35/#39 now consume that upstream UI, retaining the earlier empty wall-anchor
+permission default without new UI authorship. #33 at 939ba3a accepts current Ideas shelf/lamp
+request IDs as aliases; output stays canonical shelving/lighting. B still
 owns live HTTP/session/navigation, exact feedback/variant rendering and generation-cost
 attachment. Backend and mock-demo checks do not establish those live acceptance criteria.
 
@@ -110,3 +114,11 @@ mix and four-theme vocabulary are not completed data or human-approved labels. T
 tolerance retains source dates; refresh is required before expiry. ROO-22's real rooms,
 reviewed language labels and actual freeze, ROO-38's physical rooms and real-user UAT remain
 separate from synthetic/software evidence. The official midterm date is still unconfirmed.
+Thanh's five-product JYSK pilot is linked from ROO-106; ROO-110/111 track image rights and
+exact-basket fulfilment and remain unassigned. It is reported source work, not an approved
+catalogue import or a replacement for the 80-product runtime catalogue.
+
+The #20 → #21 → #22 → #23 updates now carry the corrected development denominator and
+repeat-check interpretation. Original benchmark results and contribution rows remain
+historical. The LISABO receipt pair inherited from #18 is classified as historical JSON/prose
+in the artifact index; no retailer data, source timestamp or approval was changed.

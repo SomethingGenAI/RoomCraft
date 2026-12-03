@@ -110,6 +110,7 @@
       "validation": "JSON object only. No registered full schema; no semantic/source interpretation validation.",
       "files": [
         "acquisition-2026-11-28.json",
+        "acquisition-evidence/lisabo-20261128-receipt.json",
         "alternatives-beta-evidence-2026-11-29.json",
         "bed-use-integration-2026-11-29.json",
         "bed-use-review-2026-11-28.json",
@@ -146,6 +147,7 @@
       "role": "Historical narrative and policy proposals/acceptance; preserve dates and scope",
       "validation": "Indexed documentation only",
       "files": [
+        "acquisition-evidence/lisabo-20261128.md",
         "alternatives-beta.md",
         "bed-access-profiles-2026-11-29.md",
         "bed-use-integration-2026-11-29.md",

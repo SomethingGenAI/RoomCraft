@@ -12,6 +12,8 @@ plus **150 candidate JSON records**, **seven component JSON records** and a comp
 README. The split adds this guide/index, the retrieval guide and an unchanged historical
 README copy: **88 top-level files** in the combined tree. Source facts retain their original
 paths and bytes; the old detailed README is preserved in [HISTORY.md](HISTORY.md).
+The later `acquisition-evidence/` pair records the historical LISABO receipt and its
+scope note. It is classified below, without changing source bytes or product approvals.
 
 | Index group | Files | Role and checks |
 | --- | ---: | --- |
@@ -24,8 +26,8 @@ paths and bytes; the old detailed README is preserved in [HISTORY.md](HISTORY.md
 | `store-directory` | 1 | Dated source URL/time, unique IDs and valid links for 55 choices; no stock or service assertion. |
 | `typed-history` | 7 | Selected nested values use real domain schemas; explicit paths and expected counts are listed in the index. |
 | `historical-vector-receipts` | 3 | Cache/acquisition receipts, **not** portable vectors. JSON object checks only. |
-| `historical-json` | 30 | Earlier acquisitions, observations and revision notes; JSON object checks only. |
-| `historical-docs` | 30 | Earlier narrative, assumptions and policy decisions. Indexed, not semantically validated. |
+| `historical-json` | 31 | Earlier acquisitions, observations and revision notes; JSON object checks only. |
+| `historical-docs` | 31 | Earlier narrative, assumptions and policy decisions. Indexed, not semantically validated. |
 | `operational-docs` | 5 | README, expanded scope, availability, refresh and component guidance. Indexed. |
 | `index` | 2 | This guide and its explicit coverage registry. |
 | `split-documentation` | 2 | Current retrieval guide and unchanged historical README; file coverage only. |
@@ -77,7 +79,7 @@ complete research products and 17 clearance records. Nested schemas are validate
 of those values. Their surrounding research text, manual interpretation, revision-chain
 semantics and recorded test claims do **not** thereby become validated.
 
-The other 33 historical JSON records have no registered full research-manifest schema.
+The other 34 historical JSON records have no registered full research-manifest schema.
 Parsing them as JSON objects only catches syntax/envelope damage. Hash consistency detects
 changed bytes; neither hashes nor approvals authenticate the retailer, reviewer or
 correctness of an interpretation. Product approvals here are dated automated source-review
