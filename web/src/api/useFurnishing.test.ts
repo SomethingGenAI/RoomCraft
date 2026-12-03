@@ -156,8 +156,9 @@ test('a late manual rejection cannot revert a newer accepted move', async () => 
   expect(result.current.response?.status).toBe('verified')
 })
 
-test('current exact colour IDs travel to the planner as wishes, without product facts', async () => {
-  const { result } = renderHook(() => useFurnishing(roomFixture(), wishes, catalogue, [], 1, ['desk_grey']))
+test.each(['Picks', 'draft'])('current exact colour IDs from %s travel to the planner as wishes, without product facts', async source => {
+  const { result } = renderHook(() => useFurnishing(roomFixture(), wishes, catalogue, [], 1, source === 'Picks' ? ['desk_grey'] : []))
+  if (source === 'draft') act(() => result.current.draft([{ id: 'catalogue_new', product_id: 'desk_grey', placement: { x_cm: 20, y_cm: 20, rotation: 0 } }]))
   await act(() => result.current.generate())
   const request = vi.mocked(planRoom).mock.calls[0][0]
   expect(request.wishes).toContain('My current catalogue colour choices (exact product IDs): desk_grey')
