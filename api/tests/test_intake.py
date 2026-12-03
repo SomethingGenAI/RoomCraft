@@ -574,3 +574,8 @@ def test_spend_refusal_after_a_busy_retry_counts_the_sent_request(
     record = _record(caplog)
     assert (record["failure"], record["model_calls"]) == ("spend_limit", 1)
     assert record["cost_eur"] is None and record["ledger_eur"] == "0.01"
+
+
+def test_unmeasured_owned_claim_cannot_remove_an_optional_wish(use: Use) -> None:
+    profile = post(use(FakeLLM(extraction(nice_to_haves=["lighting"], owned_items=["lighting"]))))
+    assert profile.json()["profile"]["nice_to_haves"] == ["lighting"]
