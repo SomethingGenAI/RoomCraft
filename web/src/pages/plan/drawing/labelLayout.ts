@@ -1,4 +1,4 @@
-import { editableRects, roomSize, wallNames } from '../model/room'
+import { editableRects, resizeHandles, roomSize, wallNames } from '../model/room'
 import type { RoomDraft } from '../model/room'
 import { roomElementList } from '../model/elements'
 import { pieceDetails } from '../model/pieces'
@@ -18,42 +18,64 @@ export function labelsOverlap(a: LabelBox, b: LabelBox) {
   return Math.abs(a.x - b.x) * 2 < a.width + b.width + 8 && Math.abs(a.y - b.y) * 2 < a.height + b.height + 8
 }
 
-/** Use the nearest free row, keeping a four-pixel gap and staying on the canvas. */
-export function placeLabel(label: LabelBox, occupied: LabelBox[], width: number, height: number): LabelBox {
-  const x = Math.max(label.width / 2 + 4, Math.min(width - label.width / 2 - 4, label.x))
-  const y = Math.max(label.height / 2 + 4, Math.min(height - label.height / 2 - 4, label.y))
-  for (let offset = 0; offset < height; offset += label.height + 4) {
-    for (const shift of offset ? [-offset, offset] : [0]) {
-      const next = { ...label, x, y: y + shift }
-      if (next.y - next.height / 2 < 4 || next.y + next.height / 2 > height - 4) continue
-      if (occupied.every(other => !labelsOverlap(next, other))) return next
-    }
+/** Screen-space footprints include selection handles, keeping annotations off the artwork. */
+export function elementLabelObstacles(room: RoomDraft, layout: ReturnType<typeof floorLayout>, selected?: string): LabelBox[] {
+  const { left, top, scale } = layout
+  return [
+    ...editableRects(room).map(rect => ({ x: left + (rect.x_cm + rect.w_cm / 2) * scale,
+      y: top + (rect.y_cm + rect.d_cm / 2) * scale, width: Math.max(6, rect.w_cm * scale), height: Math.max(6, rect.d_cm * scale) })),
+    ...resizeHandles(room, selected).map(handle => ({ x: left + handle.x * scale, y: top + handle.y * scale, width: 10, height: 10 })),
+  ]
+}
+
+/** Prefer the nearest safe position. Omit an annotation when the viewport has no free space. */
+export function placeLabel(label: LabelBox, occupied: LabelBox[], width: number, height: number): LabelBox | null {
+  if (label.width > width - 8 || label.height > height - 8) return null
+  const clampX = (x: number) => Math.max(label.width / 2 + 4, Math.min(width - label.width / 2 - 4, x))
+  const clampY = (y: number) => Math.max(label.height / 2 + 4, Math.min(height - label.height / 2 - 4, y))
+  const x = clampX(label.x), y = clampY(label.y)
+  const xs = new Set([x, clampX(0), clampX(width)])
+  const ys = new Set([y, clampY(0), clampY(height)])
+  for (const other of occupied) {
+    xs.add(clampX(other.x - (other.width + label.width) / 2 - 4))
+    xs.add(clampX(other.x + (other.width + label.width) / 2 + 4))
+    ys.add(clampY(other.y - (other.height + label.height) / 2 - 4))
+    ys.add(clampY(other.y + (other.height + label.height) / 2 + 4))
   }
-  return { ...label, x, y }
+  const candidates = [...xs].flatMap(cx => [...ys].map(cy => ({ ...label, x: cx, y: cy })))
+  candidates.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y) || a.y - b.y)
+  return candidates.find(next => occupied.every(other => !labelsOverlap(next, other))) ?? null
 }
 
 /** Share label positions between HTML editors and canvas distance annotations. */
-export function dimensionTargets(room: RoomDraft, selected: string | undefined, layout: ReturnType<typeof floorLayout>) {
+export function dimensionTargets(room: RoomDraft, selected: string | undefined, layout: ReturnType<typeof floorLayout>, editing = '') {
   const [width, depth] = roomSize(room)
   const { left, top, scale } = layout
   const right = left + width * scale, bottom = top + depth * scale
-  const targets = [
+  const obstacles = elementLabelObstacles(room, layout, selected)
+  const targets: Array<{ id: string; name: string; x: number; y: number; value: number; vertical: boolean; text: string; box: LabelBox }> = []
+  const walls = [
     { id: 'wall-0', name: wallNames[0], x: (left + right) / 2, y: top - 30, value: width, vertical: false },
     { id: 'wall-1', name: wallNames[1], x: right + 30, y: (top + bottom) / 2, value: depth, vertical: true },
     { id: 'wall-2', name: wallNames[2], x: (left + right) / 2, y: bottom + 30, value: width, vertical: false },
     { id: 'wall-3', name: wallNames[3], x: left - 30, y: (top + bottom) / 2, value: depth, vertical: true },
-  ].map(target => ({ ...target, text: `${(target.value / 100).toFixed(2)} m`, box: {
-    x: target.x, y: target.y, width: target.vertical ? 20 : textWidth(`${(target.value / 100).toFixed(2)} m`) + 12,
-    height: target.vertical ? textWidth(`${(target.value / 100).toFixed(2)} m`) + 12 : 20,
-  } }))
+  ]
+  for (const target of walls) {
+    const text = `${(target.value / 100).toFixed(2)} m`
+    const box = placeLabel({ x: target.x, y: target.y,
+      width: editing === target.id ? 140 : target.vertical ? 20 : textWidth(text) + 12,
+      height: editing === target.id ? 40 : target.vertical ? textWidth(text) + 12 : 20,
+    }, [...obstacles, ...targets.map(target => target.box)], layout.width, layout.height)
+    if (box) targets.push({ ...target, x: box.x, y: box.y, text, box })
+  }
   const selection = roomElementList(room).find(item => item.id === selected)
   const rect = editableRects(room).find(item => item.id === selected)
   if (rect && selection) {
     const details = pieceDetails(room, selection)
     const text = `${details.label} · ${details.width}${selection.kind === 'door' ? '' : ` × ${details.depth}`} cm`
     const box = placeLabel({ x: left + (rect.x_cm + rect.w_cm / 2) * scale, y: top + rect.y_cm * scale - 14,
-      width: Math.min(textWidth(text) + 12, layout.width - 16), height: 20 }, targets.map(target => target.box), layout.width, layout.height)
-    targets.push({ id: selection.id, name: details.label, x: box.x, y: box.y, value: details.width, vertical: false, text, box })
+      width: editing === selection.id ? (selection.kind === 'door' ? 140 : 230) : Math.min(textWidth(text) + 12, layout.width - 16), height: editing === selection.id ? 40 : 20 }, [...obstacles, ...targets.map(target => target.box)], layout.width, layout.height)
+    if (box) targets.push({ id: selection.id, name: details.label, x: box.x, y: box.y, value: details.width, vertical: false, text, box })
   }
   return targets
 }

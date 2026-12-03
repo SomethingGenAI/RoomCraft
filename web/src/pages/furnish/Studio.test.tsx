@@ -1,9 +1,17 @@
 ﻿import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import App from '../../App'
+import PlanPage from '../plan/PlanPage'
+import { floorLayout } from '../plan/drawing/floor'
+import type { MockItem } from './mocks'
+import { createRoom } from '../plan/model/sample'
 import { RoomPhotos } from './RoomPhotos'
 import { productDragType, readProductDrop } from './products'
 
+beforeAll(() => Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+  configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute('open', '') },
+}))
+afterAll(() => { Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal') })
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
@@ -73,12 +81,39 @@ test('a product drops onto 2D with its finish; overlapping additions are rejecte
   }
   drop()
   expect(canvas).toHaveAccessibleName(/1 mock items/)
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('article', { name: 'LINNMON / ADILS' })).toHaveAttribute('aria-current', 'true')
+  fireEvent.click(within(screen.getByRole('group', { name: 'Furniture views' })).getByRole('button', { name: 'Add to plan' }))
   drop()
   expect(screen.getByRole('alert')).toHaveTextContent('overlaps another piece')
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toHaveAttribute('aria-pressed', 'false')
   expect(canvas).toHaveAccessibleName(/1 mock items/)
   fireEvent.click(screen.getByRole('button', { name: /^In plan/ }))
   expect(within(screen.getByRole('region', { name: 'Furniture in plan' })).getByRole('radio', { name: 'Oak' })).toBeChecked()
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+})
+
+test('a rejected move restores the valid room without keeping its conflict tint', () => {
+  const strokes: string[] = []
+  const context = new Proxy({ strokeStyle: '' }, {
+    get(target, key) {
+      if (key === 'clearRect') return () => { strokes.length = 0 }
+      if (key === 'stroke') return () => { strokes.push(target.strokeStyle) }
+      if (key === 'measureText') return () => ({ width: 30 })
+      return Reflect.get(target, key) ?? (() => {})
+    },
+  }) as unknown as CanvasRenderingContext2D
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  openStudio()
+  fireEvent.click(within(screen.getByRole('article', { name: 'KALLAX' })).getByRole('button', { name: 'Add to plan' }))
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  fireEvent.keyDown(canvas, { key: 'ArrowLeft' })
+  expect(screen.getByRole('alert')).toHaveTextContent('Your last edit was not applied.')
+  expect(canvas).toHaveAccessibleName(/1 mock items/)
+  expect(strokes).not.toContain('#b43f3f')
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(strokes).not.toContain('#b43f3f')
 })
 
 test('photo drops emit only the selected product/file request and never create an overlay', () => {
@@ -159,10 +194,78 @@ test('dragging a room piece into chat attaches it and keeps its saved placement'
   expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
   fireEvent.keyDown(canvas, { key: '-' })
   expect(canvas).toHaveAccessibleName(/1 mock items/)
-  fireEvent.click(within(screen.getByRole('region', { name: 'Confirm furniture removal' })).getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
   expect(canvas).toHaveAccessibleName(/1 mock items/)
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
-  expect(screen.getByRole('region', { name: 'Confirm furniture removal' })).toBeVisible()
-  fireEvent.click(within(screen.getByRole('region', { name: 'Confirm furniture removal' })).getByRole('button', { name: 'Remove' }))
+  expect(screen.getByRole('dialog')).toBeVisible()
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Continue' }))
   expect(canvas).toHaveAccessibleName(/0 mock items/)
+})
+
+test('adding shows its demo price and switches to In plan; both removal paths use Plan confirmation', () => {
+  openStudio()
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('radio', { name: 'Oak' }))
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('button', { name: 'Add to plan' }))
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toHaveAttribute('aria-pressed', 'true')
+  const list = screen.getByRole('region', { name: 'Furniture in plan' })
+  expect(list).toHaveTextContent('39,90')
+  expect(list).toHaveTextContent('Demo')
+  expect(within(list).getByRole('radio', { name: 'Oak' })).toBeChecked()
+  fireEvent.keyDown(screen.getByRole('textbox', { name: 'Message' }), { key: 'Delete' })
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Keep in place' }), { key: 'Delete' })
+  expect(screen.getByRole('dialog', { name: 'Remove LINNMON / ADILS?' })).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Remove LINNMON / ADILS from plan' }))
+  expect(screen.getByRole('dialog', { name: 'Remove LINNMON / ADILS?' })).toBeVisible()
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
+  expect(screen.getByRole('button', { name: 'In plan 0' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('a rejected addition keeps the product selection open', () => {
+  const room = createRoom(false)
+  room.outline = [{ x_cm: 0, y_cm: 0 }, { x_cm: 40, y_cm: 0 }, { x_cm: 40, y_cm: 40 }, { x_cm: 0, y_cm: 40 }]
+  const onChange = vi.fn()
+  render(<PlanPage room={room} onChange={onChange} picks={[]} />)
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('button', { name: 'Add to plan' }))
+  expect(screen.getByRole('button', { name: 'In plan 0' })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('article', { name: 'LINNMON / ADILS' })).toBeVisible()
+  expect(screen.getByRole('alert')).toHaveTextContent('Your last edit was not applied.')
+  expect(onChange).not.toHaveBeenCalled()
+})
+
+test('In plan and canvas share one selection, including repeated canvas selection and keyboard rows', () => {
+  Object.defineProperty(document, 'elementsFromPoint', { configurable: true, value: () => [] })
+  const room = createRoom(false)
+  const items: MockItem[] = [
+    { id: 'mock_first', label: 'First desk', product_id: 'linnmon', w_cm: 100, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 20, y_cm: 20, rotation: 0 } },
+    { id: 'mock_second', label: 'Second desk', product_id: 'linnmon', w_cm: 100, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 200, y_cm: 20, rotation: 0 } },
+  ]
+  room.owned_items = items
+  render(<PlanPage room={room} onChange={vi.fn()} picks={[]} />)
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ }) as HTMLCanvasElement
+  vi.stubGlobal('PointerEvent', MouseEvent)
+  canvas.setPointerCapture = vi.fn()
+  canvas.releasePointerCapture = vi.fn()
+  Object.defineProperties(canvas, { clientWidth: { configurable: true, value: 500 }, clientHeight: { configurable: true, value: 500 } })
+  vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({ x: 0, y: 0, left: 0, top: 0, width: 500, height: 500, right: 500, bottom: 500, toJSON() {} })
+  const layout = floorLayout(room, 500, 500)
+  function clickRoom(x: number, y: number) {
+    fireEvent.pointerDown(canvas, { button: 0, clientX: layout.left + x * layout.scale, clientY: layout.top + y * layout.scale })
+    fireEvent.pointerUp(canvas)
+  }
+  clickRoom(250, 50)
+  expect(screen.getByRole('button', { name: 'In plan 2' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('article', { name: 'Second desk' })).toHaveAttribute('aria-current', 'true')
+  fireEvent.click(screen.getByRole('article', { name: 'First desk' }))
+  expect(canvas).toHaveAccessibleName(/First desk: 100 by 60 cm/)
+  expect(screen.getByRole('article', { name: 'Second desk' })).not.toHaveAttribute('aria-current')
+  expect(screen.getByRole('article', { name: 'First desk' })).toHaveAttribute('aria-current', 'true')
+  fireEvent.keyDown(screen.getByRole('article', { name: 'Second desk' }), { key: 'Enter' })
+  expect(canvas).toHaveAccessibleName(/Second desk: 100 by 60 cm/)
+  fireEvent.click(within(screen.getByRole('group', { name: 'Furniture views' })).getByRole('button', { name: 'Add to plan' }))
+  clickRoom(250, 50)
+  expect(screen.getByRole('article', { name: 'Second desk' })).toHaveAttribute('aria-current', 'true')
+  clickRoom(350, 250)
+  expect(screen.getByRole('article', { name: 'Second desk' })).not.toHaveAttribute('aria-current')
 })

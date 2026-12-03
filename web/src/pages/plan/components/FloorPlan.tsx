@@ -22,7 +22,6 @@ type Props = {
   furnitureOnly?: boolean
   locked?: string[]
   photos?: File[]
-  highlighted?: string[]
   onDiscuss?: (id: string) => void
   onProductDrop?: (choice: ProductChoice, point: { x: number; y: number }) => void
   room: RoomDraft; saved: RoomDraft; selected?: string; error: string
@@ -35,7 +34,7 @@ type Props = {
 }
 
 /** Use the display's pixel density without changing room coordinates. */
-function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>, furnitureOnly: boolean, highlighted: string[]) {
+function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>, furnitureOnly: boolean) {
   const width = Math.max(120, canvas.clientWidth)
   const dpr = window.devicePixelRatio || 1
   const { height } = layout
@@ -45,12 +44,12 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
   const ctx = canvas.getContext('2d')
   if (ctx) {
     ctx.scale(dpr, dpr)
-    drawFloor(ctx, room, width, selected, layout, grid, furnitureOnly, highlighted)
+    drawFloor(ctx, room, width, selected, layout, grid, furnitureOnly)
     if (measurements) drawMeasurements(ctx, room, selected, layout)
   }
 }
 
-export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], highlighted = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
+export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
   const [viewMode, setViewMode] = useState('plan')
   const showingPhotos = (viewMode === 'photo' || viewMode === 'split') && photos.length > 0
   const [photoZoom, setPhotoZoom] = useState(1)
@@ -73,7 +72,7 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], hig
     const draw = () => {
       const next = layoutFor(Math.max(120, element.clientWidth), element.parentElement!.clientHeight || 420)
       setLayout(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next)
-      paint(element, room, selected, measurements, grid, next, furnitureOnly, highlighted)
+      paint(element, room, selected, measurements, grid, next, furnitureOnly)
     }
     draw()
     let active = true
@@ -81,7 +80,7 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], hig
     const observer = new ResizeObserver(draw)
     observer.observe(element.parentElement!)
     return () => { active = false; observer.disconnect() }
-  }, [room, saved, selected, measurements, grid, layoutFor, furnitureOnly, highlighted])
+  }, [room, saved, selected, measurements, grid, layoutFor, furnitureOnly])
 
   useCanvasZoom(canvas, zoom, zoomTo, zoomBy)
 

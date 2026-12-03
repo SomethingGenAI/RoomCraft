@@ -11,9 +11,9 @@ export function floorLayout(room: RoomDraft, width: number, availableHeight?: nu
 }
 
 /** Draw the draft in centimetres; canvas scaling is presentation only. */
-export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true, furnitureOnly = false, highlighted: string[] = []) {
+export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true, furnitureOnly = false) {
   const [w, d] = roomSize(room)
-  const invalid = new Set([...roomIssues(room).flatMap(issue => issue.ids), ...highlighted])
+  const invalid = new Set(roomIssues(room).flatMap(issue => issue.ids))
   const { height, scale: s, left, top } = layout
   const X = (x: number) => left + x * s, Y = (y: number) => top + y * s
   function line(x: number, y: number, endX: number, endY: number, color = '#d9dadc', weight = 1) {
