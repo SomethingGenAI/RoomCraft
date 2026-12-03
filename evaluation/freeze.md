@@ -1,6 +1,8 @@
 # Evaluation freeze workflow
 
-Implemented tooling; **the actual held-out set is not prepared or frozen**. Tests use authored
+Implemented tooling; **the full held-out set is not prepared or frozen**. On 3 December,
+[30 synthetic rooms and their 90 engine requests were prepared](prefreeze.md) privately;
+real measurements and reviewed human language are still missing. Tests use authored
 temporary files only. This workflow makes no model calls and does not run evaluation.
 
 Before the midterm freeze, the data owner curates the remaining measured rooms and labelled
@@ -9,6 +11,13 @@ identifiers. Preserve source attribution and anonymous measurement/label provena
 existing development runner still rejects allocated held-out sources before opening them.
 
 ## Human preparation handoff (proposed, 2 December)
+
+The following is the original 2 December planning snapshot. Nam subsequently expanded the
+synthetic target to 30 and confirmed coordination of room access/authors/two later raters;
+another person supplies the 40 edits, with name/date pending. The current
+[collection/input handoff](test-data-intake.md) and [preparation report](prefreeze.md)
+supersede the older synthetic count and unconfirmed coordination status below. Full freeze
+completion still requires actual human inputs, review and agreed private custody.
 
 ROO-22 is assigned to Nam and currently targets **8 December** in Linear; this is a tracker
 target, not a confirmed official midterm date. Confirm collectors, reviewers and dates before
@@ -94,6 +103,7 @@ does not itself grant permission. A changed manifest or held-out artifact fails.
 current development files are not reopened: their freeze-time hashes remain in the manifest.
 Verification prints no case contents and does not run a benchmark or produce a KPI result.
 
-Final-engine and human-observation tooling belong to the next evaluation slice. This slice
+Final-engine and human-observation tooling belong to the next evaluation slice. The original slice
 provides inventory integrity and an explicit access gate. No real held-out inventory has been
-prepared, frozen, read or evaluated by this extraction.
+prepared, frozen, read or evaluated by that original extraction. The separate 3 December
+pre-freeze preparation is documented above; it did not seal or evaluate any held-out case.

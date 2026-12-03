@@ -1,5 +1,12 @@
 # Development data and engine evaluation
 
+**3 December preparation update:** [30 distinct synthetic held-out rooms and 90 numeric
+engine requests are prepared privately](prefreeze.md), with source attribution and broad
+authored coverage. None has been scored, human-reviewed or frozen. Ten tape-measured rooms
+and the human language/label inputs remain missing; ROO-22 is not complete. Development
+readers continue to reject held-out IDs before access. The measured development results
+below are unchanged and are separate from this preparation.
+
 The corrected development benchmark releases **58/60 plans**;
 all released plans pass a repeat of the release checker. This is a consistency check,
 **not an additional independent K1 experiment**. The checker itself is separate from

@@ -83,9 +83,9 @@ class SourceItem(StrictModel):
     support: Literal["floor", "elevated"]
 
 
-class DevelopmentRoom(StrictModel):
+class SourceRoom(StrictModel):
     kind: Literal["dataset_derived_synthetic"] = "dataset_derived_synthetic"
-    partition: Literal["dev"] = "dev"
+    partition: Literal["dev", "held_out"]
     source_id: SourceId
     source_url: Literal[DATASET_URL] = DATASET_URL
     source_revision: Literal[REVISION] = REVISION
@@ -96,6 +96,10 @@ class DevelopmentRoom(StrictModel):
     source_items: list[SourceItem]
     source_dimensions_cm: tuple[Finite, Finite, Finite]
     transformations: list[str]
+
+
+class DevelopmentRoom(SourceRoom):
+    partition: Literal["dev"] = "dev"
 
 
 def sha256(data: bytes) -> str:
@@ -168,6 +172,14 @@ def adapt_development_room(
     split = SourceSplit.model_validate(split.model_dump())
     if source not in split.dev or source in split.held_out:
         raise ValueError("source is not allocated to development; held-out contents are not read")
+    record = _adapt_source_room(source, boxes_path, shell_path, partition="dev")
+    return DevelopmentRoom.model_validate(record.model_dump())
+
+
+def _adapt_source_room(
+    source: str, boxes_path: Path, shell_path: Path, *, partition: Literal["dev", "held_out"]
+) -> SourceRoom:
+    """Shared conversion after the caller has enforced its partition/access gate."""
     with boxes_path.open("rb") as handle:
         boxes_content = handle.read(2_000_001)
     with shell_path.open("rb") as handle:
@@ -241,7 +253,8 @@ def adapt_development_room(
         openings=openings,
     )
     items = _source_items(boxes)
-    return DevelopmentRoom(
+    return SourceRoom(
+        partition=partition,
         source_id=source,
         source_hashes={
             "boxes.npz": sha256(boxes_content),

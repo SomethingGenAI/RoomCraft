@@ -51,9 +51,21 @@ def fetch_source(source: str, filename: str, cache: Path, split: SourceSplit) ->
     split = SourceSplit.model_validate(split.model_dump())
     if source not in split.dev or filename not in {"boxes.npz", "shell.npz"}:
         raise ValueError("only allocated development source archives may be fetched")
+    return _fetch_allocated_source(source, filename, cache)
+
+
+def _fetch_allocated_source(source: str, filename: str, cache: Path) -> Path:
+    """Acquisition after a caller-specific partition gate; never called by evaluation."""
     url = f"{DATASET_URL}/resolve/{REVISION}/layouts/{source}/{filename}"
     path = cache / source / filename
+    return _fetch_receipted(url, path)
+
+
+def _fetch_receipted(url: str, path: Path) -> Path:
+    """Bound immutable remote data and retain URL, acquisition time and exact bytes digest."""
     receipt_path = path.with_suffix(".receipt.json")
+    if any(candidate.is_symlink() for candidate in (path, receipt_path, *path.parents)):
+        raise ValueError("source archive/receipt paths cannot use symlinks")
     receipt = json.loads(receipt_path.read_text()) if receipt_path.exists() else None
     if path.exists() and receipt is not None:
         if (
@@ -114,6 +126,7 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     allocate = commands.add_parser("allocate")
     allocate.add_argument("--seed", default="roomcraft-development-v1")
+    allocate.add_argument("--held-out-count", type=int, default=20)
     allocate.add_argument("--output", type=Path, default=Path("evaluation/data/source-split.json"))
     for command in ("import-dev", "validate-dev"):
         sub = commands.add_parser(command)
@@ -124,10 +137,11 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "allocate":
-            split = allocate_sources(args.seed)
+            split = allocate_sources(args.seed, held_out_count=args.held_out_count)
             write_immutable(args.output, split.model_dump_json(indent=2) + "\n")
             print(
-                "Allocated 20 dev and 20 held-out source IDs; no held-out contents read or frozen."
+                f"Allocated {len(split.dev)} dev and {len(split.held_out)} held-out source IDs; "
+                "no held-out contents read or frozen."
             )
             return 0
         split = SourceSplit.model_validate_json(args.split.read_text())
