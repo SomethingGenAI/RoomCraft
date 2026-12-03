@@ -294,20 +294,6 @@ def plan_room(
         _log(outcome)
         return outcome
 
-    # A must-have the catalogue cannot serve (e.g. shelving) makes every proposal fail, so
-    # stop before any model call and hand the unmet requirement back to the user.
-    if unsupported := sorted(dispatcher.state.unsupported_must_have_categories):
-        return done(
-            "user_action_required",
-            "unsupported_must_have",
-            rejection={
-                "status": "rejected",
-                "reason": "unsupported_must_have",
-                "categories": unsupported,
-                "requires_user_action": True,
-                "recovery": "remove_or_change_must_have",
-            },
-        )
     try:
         candidate = planner.agent_round(inputs.original, 0, None)
     except TurnStateError as exc:
