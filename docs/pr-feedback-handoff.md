@@ -1,8 +1,20 @@
-# Backend feedback handoff — 2 December 2026
+# Backend feedback handoff — updated 3 December 2026
 
 Nam implemented the independently actionable backend/catalogue review work with AI assistance.
 The frontend remains B-owned, following Nam’s explicit scope choice. The existing UI layout,
 cards, interactions and navigation were not edited. No main merge or deployment was performed.
+
+Dennis's published #14/#15 Photos/Furnish update (5ce64a5/897eb26) is now consumed through
+A's prerequisite branches. The pre-existing empty wall-anchor permission default is retained;
+no new UI source behavior was authored by A. Shared intake now accepts Ideas `shelf`/`lamp`
+as request aliases, keeping canonical `shelving`/`lighting` output and protected requirements.
+See the [request/response mapping](intake-catalogue-boundary.md). Changed-head review remains
+with Nam (A), Dennis/Zishan (B); earlier #33 approval does not approve this new correction.
+
+Zishan published structured recovery on #36 at e732675 and prompt #38 at 4b9bbe7. B owns
+the live HTTP/session/UI wiring. His [PR31 response](https://github.com/SomethingGenAI/RoomCraft/pull/31#issuecomment-7375143596)
+assigns R3–R5 to his #38 follow-up (failed-attempt metrics and honest dev scoring), and R2
+to the shared #39 ledger attachment. Those follow-ups are not claimed complete here.
 
 ## One flow
 
@@ -109,7 +121,7 @@ software checks do not establish K4 human ratings, K5 UAT or full K6 medians. No
 
 All three are draft review PRs and ultimately merge sequentially into main after prerequisites.
 The existing A #18–23 and #26–29 branches carry the setup/LF fixes; B’s branches were not pushed.
-Final local combined checks passed: 2,105 Python tests including all 20 PostgreSQL cases,
+Historical first-feedback local combined checks passed: 2,105 Python tests including all 20 PostgreSQL cases,
 web build/lint/98 tests under Node22.22.2, generated schema freshness, Ruff/format, settings
 JSON and whitespace. The standalone boundary has 87 focused passing regressions. The A
 historical registry/acquisition checks pass 320 cases. A disposable core.autocrlf=true
