@@ -84,6 +84,16 @@ a 60 cm square requires about 85 cm of opening on a 45-degree wall. Generic weig
 never establish fit or anchoring. Curved walls, multiple rooms, elevated/support-surface items,
 transforming furniture and physical usability are not validated by this model.
 
+A fixed desk's zero mechanical extension does not mean zero approach space: the declared
+front still needs the continuous walkway. It also does not verify a seated workstation.
+The engine currently has no hard desk–chair pairing, knee-space or shared-use-area constraint;
+a separately placed purchased or owned chair does not establish that relationship. In an
+authored 2 December check, a desk with a 60 cm front gap passed and the same 59 cm gap failed
+with NO_WALKWAY. This is access evidence only. A sitting/pull-back rule needs an explicit
+paired configuration and reviewed measurements; adding a full desk strip alone can double
+count the chair's use area. Physical product checks are tracked in ROO-108 and room checks
+in ROO-38. Neither has been performed by this software check.
+
 ## Local verification and provenance
 
 Run `uv sync` then `uv run pytest` from the repo root. Tests use authored synthetic room and
