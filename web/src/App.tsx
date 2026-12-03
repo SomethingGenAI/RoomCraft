@@ -4,6 +4,8 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import { createPicks } from './pages/picks/picks'
+import IdeasPage from './pages/ideas/IdeasPage'
+import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
 import { ConfirmDialog } from './components/ConfirmDialog'
@@ -25,12 +27,14 @@ export default function App() {
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
   const [picks, setPicks] = useState(createPicks)
+  const [wishes, setWishes] = useState(emptyWishes)
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
   const current = steps[step]
   const roomError = room ? roomIssue(room) : 'Create a room first.'
+  const wishesError = budgetCents(wishes.budget) === null
 
   useEffect(() => {
     heading.current?.focus()
@@ -39,6 +43,7 @@ export default function App() {
   /** Keep visited steps available and let the heading announce each page. */
   function goToStep(index: number) {
     if (index > 0 && roomError) return
+    if (index > 2 && wishesError) return
     setStep(index)
     setFurthestStep(previous => Math.max(previous, index))
   }
@@ -95,7 +100,7 @@ export default function App() {
           <>
             <nav className="steps" aria-label="Planning steps">
               {steps.map(({ label }, index) => (
-                <button key={label} type="button" disabled={index > furthestStep || (index > 0 && !!roomError)}
+                <button key={label} type="button" disabled={index > furthestStep || (index > 0 && !!roomError) || (index > 2 && wishesError)}
                   aria-current={index === step ? 'step' : undefined} onClick={() => goToStep(index)}>
                   <span>{index + 1}</span> {label}
                 </button>
@@ -109,8 +114,8 @@ export default function App() {
               <div className="stage-actions">
                 <button type="button" className="secondary" onClick={() => step === 0 ? setReset(true) : goToStep(step - 1)}>{step === 0 ? 'Reset' : 'Back'}</button>
                 {current.next && (
-                  <button type="button" className="primary" disabled={!!roomError}
-                    title={roomError ? 'Fix room errors before continuing.' : undefined}
+                  <button type="button" className="primary" disabled={!!roomError || (step === 2 && wishesError)}
+                    title={roomError ? 'Fix room errors before continuing.' : step === 2 && wishesError ? 'Enter a valid furniture budget to continue.' : undefined}
                     onClick={() => goToStep(step + 1)}>{current.next}</button>
                 )}
               </div>
@@ -119,6 +124,8 @@ export default function App() {
               <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
             ) : step === 1 ? (
               <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
+            ) : step === 2 ? (
+              <IdeasPage wishes={wishes} onChange={setWishes} />
             ) : step === 3 ? (
               <PicksPage picks={picks} onChange={setPicks} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
