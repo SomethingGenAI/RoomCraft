@@ -559,3 +559,20 @@ automatic rearrangement or storage are introduced. The existing agent solve/veri
 flow remains intact. See [the exact manual-check payload and rules](manual-planning-check.md).
 Boundary owners: Nam (A), Zishan/Ishani (B planning), Dennis (B frontend); human changed-head
 review and browser acceptance remain pending.
+
+### Bounded catalogue/Furnish frontend integration — 3 December 2026
+
+Nam's catalogue UI scope amendment authorizes source data and planning wiring while preserving
+Dennis's design. Furnish reuses CatalogueProductView and the existing renderer/panels; generic
+studio products/finishes remain isolated test fixtures. Catalogue visual overlays stay separate
+from Room.owned_items. The existing drawing-status band now remains visible in Furnish, and
+owned-piece controls accept explicit category/access-side confirmation without inference.
+
+Generation reuses shared intake and PlanRequest/PlanResponse; manual actions consume B's shared
+ManualPlanDraft/check endpoint. Exact colour changes transfer corresponding Likes, invalidate
+verification and check the new SKU. Only backend verified responses bound to current inputs
+supply acceptance, totals, facts and shopping lines. No backend implementation, model tool or
+new product schema was authored in this frontend slice. Runtime choices remain transient; no
+new plan storage or consent mechanism was introduced. Nam owns this integration (A); Dennis's
+frontend review and B's combined-boundary review remain pending. Evidence and remaining limits:
+[UI integration checks](testing/furnish-catalogue-ui-2026-12-03.md).

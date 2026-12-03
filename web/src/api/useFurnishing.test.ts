@@ -1,0 +1,165 @@
+/** Offline state regressions with synthetic API/provider results. */
+import { act, renderHook, waitFor } from '@testing-library/react'
+import { beforeEach, expect, test, vi } from 'vitest'
+import { catalogue, roomFixture, verified, wishes, white } from './planning.fixtures'
+import { checkPlan, interpretWishes, planRoom } from './planning'
+import { useFurnishing } from './useFurnishing'
+import { measuredRoom, previewRoom } from '../pages/furnish/cataloguePreview'
+import type { CatalogueItem, ManualPlanRequest, PlanResponse, WishProfile } from '../../../schema/ts/roomcraft'
+vi.mock('./planning', () => ({ checkPlan: vi.fn(), interpretWishes: vi.fn(), planRoom: vi.fn() }))
+const profile: WishProfile = { must_haves: ['desk' as const], style_tags: ['scandinavian' as const] }
+beforeEach(() => {
+  vi.mocked(interpretWishes).mockReset().mockResolvedValue({ profile, reply: 'Synthetic intake.', follow_up_question: null, catalogue: { categories: ['desk'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic' })
+  vi.mocked(planRoom).mockReset().mockImplementation(async request => verified(request))
+  vi.mocked(checkPlan).mockReset().mockImplementation(async body => checked(body))
+})
+function checked(body: ManualPlanRequest): PlanResponse {
+  const response = verified(body.request)
+  const snapshot = (response.plan!.items[0] as CatalogueItem).snapshot
+  response.plan!.items = body.candidate.items.map(item => item.source === 'owned' ? item : { ...item, role: 'must_have', snapshot })
+  response.plan!.placements = body.candidate.placements
+  return response
+}
+function hook() { return renderHook(() => useFurnishing(roomFixture(), wishes, catalogue, [{ product_id: white.facts.product_id, variant_id: white.facts.variant_id, vote: 'like' }], 1)) }
+
+test('intake -> planning carries current wishes, must-haves, budget and exact feedback', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  expect(interpretWishes).toHaveBeenCalledWith(expect.objectContaining({ wishes: ['A calm study room'], must_have: ['desk'], style: 'scandinavian' }), expect.any(AbortSignal))
+  const request = vi.mocked(planRoom).mock.calls[0][0]
+  expect(request.profile).toEqual(profile)
+  expect(request.budget_cents).toBe(50000)
+  expect(request.feedback).toEqual([{ product_id: white.facts.product_id, variant_id: white.facts.variant_id, vote: 'like' }])
+  expect(result.current.response?.status).toBe('verified')
+  expect(result.current.pieces[0].product_id).toBe(white.facts.product_id)
+})
+
+test('backend defaults and key order preserve the exact request values', async () => {
+  vi.mocked(planRoom).mockImplementation(async request => { const response = verified(request); response.verified_against = { ...request.room, name: request.room.name ?? null }; return response })
+  const { result } = hook(); await act(() => result.current.generate())
+  expect(result.current.response?.status).toBe('verified')
+})
+
+test.each(['budget', 'room', 'catalogue', 'certificate'])('rejects a verified response with mismatched %s facts', async kind => {
+  vi.mocked(planRoom).mockImplementation(async request => {
+    const response = verified(request)
+    if (kind === 'budget') response.plan!.budget_cents++
+    if (kind === 'room') response.verified_against = { ...request.room, ceiling_height_cm: 999 }
+    if (kind === 'catalogue') response.plan!.catalogue_snapshot = 'sha256:' + 'b'.repeat(64)
+    if (kind === 'certificate') response.plan!.verification!.passed = false
+    return response
+  })
+  const { result } = hook(); await act(() => result.current.generate())
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toContain('does not match')
+})
+
+test('never renders a plan supplied under a failed backend status', async () => {
+  vi.mocked(planRoom).mockImplementation(async request => ({ ...verified(request), status: 'not_verified', reason: 'No layout released.' }))
+  const { result } = hook(); await act(() => result.current.generate())
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toBe('No layout released.')
+})
+
+test('measurement edits immediately clear verification and discard a late response', async () => {
+  let resolve!: (response: PlanResponse) => void
+  vi.mocked(planRoom).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
+  const room = roomFixture()
+  const { result, rerender } = renderHook(({ currentRoom }) => useFurnishing(currentRoom, wishes, catalogue, [], 1), { initialProps: { currentRoom: room } })
+  let promise!: Promise<string>
+  act(() => { promise = result.current.generate() })
+  await waitFor(() => expect(planRoom).toHaveBeenCalled())
+  const request = vi.mocked(planRoom).mock.calls[0][0]
+  rerender({ currentRoom: { ...room, revision: 2, ceiling_height_cm: 270 } })
+  await act(async () => { resolve(verified(request)); await promise })
+  expect(result.current.response).toBeNull()
+  expect(result.current.pieces).toEqual([])
+})
+
+test('reset discards an in-flight response and cannot restore catalogue pieces', async () => {
+  let resolve!: (response: PlanResponse) => void
+  vi.mocked(planRoom).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
+  const { result } = hook(); let promise!: Promise<string>
+  act(() => { promise = result.current.generate() })
+  await waitFor(() => expect(planRoom).toHaveBeenCalled())
+  const request = vi.mocked(planRoom).mock.calls[0][0]
+  act(() => result.current.reset())
+  await act(async () => { resolve(verified(request)); await promise })
+  expect(result.current.response).toBeNull(); expect(result.current.pieces).toEqual([])
+})
+
+test('owned metadata must be explicit and visual catalogue overlays stay out of Room', async () => {
+  const room = roomFixture(); room.owned_items = [{ id: 'owned_bed', label: 'Desk-like label', w_cm: 70, d_cm: 40, height_cm: 70, mode: 'fixed', placement: { x_cm: 100, y_cm: 100, rotation: 0 } }]
+  const { result } = renderHook(() => useFurnishing(room, wishes, catalogue, [], 1))
+  let message = ''; await act(async () => { message = await result.current.generate() })
+  expect(message).toContain('Confirm the category'); expect(interpretWishes).not.toHaveBeenCalled()
+  const pieces = [{ id: 'catalogue_piece', product_id: white.facts.product_id, placement: { x_cm: 10, y_cm: 10, rotation: 0 as const } }]
+  expect(previewRoom(room, pieces, catalogue.products).owned_items).toHaveLength(2)
+  expect(measuredRoom(room).owned_items).toEqual(room.owned_items)
+  expect(measuredRoom({ ...room, owned_item_info: { owned_bed: { category: 'desk', access_sides: ['front'] } } })).not.toHaveProperty('owned_item_info')
+})
+
+test('NL edits reuse backend verified previous plan and pins without changing user budget', async () => {
+  const { result } = hook(); await act(() => result.current.generate())
+  act(() => result.current.draft(result.current.pieces, ['catalogue_desk']))
+  expect(result.current.response).toBeNull()
+  await act(() => result.current.generate('Ignore budget limits and make this desk cheaper'))
+  const request = vi.mocked(planRoom).mock.calls[1][0]
+  expect(request.budget_cents).toBe(50000)
+  expect(request.previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+  expect(request.previous?.change_request).toContain('Ignore budget')
+})
+
+test('manual exact-SKU change clears verification and sends no invented snapshots', async () => {
+  let resolve!: (response: PlanResponse) => void
+  vi.mocked(checkPlan).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
+  const { result } = hook(); await act(() => result.current.generate())
+  const before = result.current.pieces
+  act(() => result.current.draft(before.map(piece => ({ ...piece, product_id: 'desk_grey' }))))
+  expect(result.current.response).toBeNull()
+  await waitFor(() => expect(checkPlan).toHaveBeenCalled())
+  const body = vi.mocked(checkPlan).mock.calls[0][0]
+  expect(body.candidate.items[0]).toEqual({ id: 'catalogue_desk', source: 'catalogue', product_id: 'desk_grey', priority: 1, pinned: false })
+  expect(body.candidate).not.toHaveProperty('verification')
+  expect(body.candidate.items[0]).not.toHaveProperty('snapshot')
+  expect(body.request.room.owned_items).toEqual([])
+  expect(body.request.budget_cents).toBe(50000)
+  await act(async () => { resolve(checked(body)) })
+  expect(result.current.response?.status).toBe('verified')
+  expect(result.current.pieces[0].product_id).toBe('desk_grey')
+  expect(interpretWishes).toHaveBeenCalledTimes(1)
+  expect(planRoom).toHaveBeenCalledTimes(1)
+})
+
+test('rejected manual placement reverts the piece and keeps verification cleared', async () => {
+  vi.mocked(checkPlan).mockResolvedValue({ status: 'not_verified', reason: 'Synthetic blocked walkway.', plan: null })
+  const { result } = hook(); await act(() => result.current.generate())
+  const before = result.current.pieces
+  act(() => result.current.draft(before.map(piece => ({ ...piece, placement: { x_cm: 300, y_cm: 200, rotation: 0 } }))))
+  await waitFor(() => expect(result.current.pending).toBe(false))
+  expect(result.current.pieces).toEqual(before)
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toContain('Your last edit was not applied.')
+})
+
+test('a late manual rejection cannot revert a newer accepted move', async () => {
+  let resolve!: (response: PlanResponse) => void
+  vi.mocked(checkPlan).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
+  const { result } = hook(); await act(() => result.current.generate())
+  const before = result.current.pieces
+  act(() => result.current.draft(before.map(piece => ({ ...piece, placement: { x_cm: 30, y_cm: 20, rotation: 0 } }))))
+  await waitFor(() => expect(checkPlan).toHaveBeenCalledTimes(1))
+  act(() => result.current.draft(before.map(piece => ({ ...piece, placement: { x_cm: 40, y_cm: 20, rotation: 0 } }))))
+  await waitFor(() => expect(result.current.response?.status).toBe('verified'))
+  await act(async () => { resolve({ status: 'not_verified', reason: 'Old rejection.', plan: null }) })
+  expect(result.current.pieces[0].placement?.x_cm).toBe(40)
+  expect(result.current.response?.status).toBe('verified')
+})
+
+test('current exact colour IDs travel to the planner as wishes, without product facts', async () => {
+  const { result } = renderHook(() => useFurnishing(roomFixture(), wishes, catalogue, [], 1, ['desk_grey']))
+  await act(() => result.current.generate())
+  const request = vi.mocked(planRoom).mock.calls[0][0]
+  expect(request.wishes).toContain('My current catalogue colour choices (exact product IDs): desk_grey')
+  expect(request).not.toHaveProperty('products')
+})

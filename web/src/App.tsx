@@ -4,7 +4,7 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
-import type { MockFurniture } from './pages/furnish/mocks'
+import { useFurnishing } from './api/useFurnishing'
 import { useCataloguePicks } from './api/useCataloguePicks'
 import IdeasPage from './pages/ideas/IdeasPage'
 import { budgetCents, emptyWishes } from './pages/ideas/wishes'
@@ -28,10 +28,11 @@ export default function App() {
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
-  const [mocks, setMocks] = useState<MockFurniture>({ items: [], pins: [] })
+
   const [wishes, setWishes] = useState(emptyWishes)
   const catalogue = useCataloguePicks(wishes, step >= 3)
   const picks = catalogue.picks
+  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
@@ -64,7 +65,7 @@ export default function App() {
       setRoom(createRoom(example))
       setPhotos([])
       catalogue.reset()
-      setMocks({ items: [], pins: [] })
+      furnishing.reset()
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -75,7 +76,7 @@ export default function App() {
     setRoom(createRoom(true))
     setPhotos([])
     catalogue.reset()
-    setMocks({ items: [], pins: [] })
+    furnishing.reset()
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -135,11 +136,11 @@ export default function App() {
             ) : step === 3 ? (
               <PicksPage picks={picks} onChange={catalogue.change} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry} />
             ) : step === 4 && room ? (
-              <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
+              <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} catalogue={catalogue.catalogue} controller={furnishing} onColourChoice={catalogue.selectVariant} loading={catalogue.loading} error={catalogue.error} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
-              <p>No furnishing plan has been verified.</p>
+              <p>{furnishing.response?.status === 'verified' ? 'A plan is verified for the current inputs. Return to Furnish for its measurements and shopping list.' : 'No furnishing plan has been verified.'}</p>
             </section>}
           </>
         )}

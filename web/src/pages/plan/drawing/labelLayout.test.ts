@@ -5,7 +5,7 @@ import { floorLayout } from './floor'
 import { dimensionTargets, elementLabelObstacles, labelsOverlap, placeLabel } from './labelLayout'
 import { addRoomElement } from '../model/elements'
 import { addFurniture, furniturePresets, customPiece } from '../model/furniture'
-import { studioProducts } from '../../furnish/products'
+import { studioProducts } from '../../furnish/products.fixture'
 import { drawMeasurements } from './measurements'
 
 afterEach(() => vi.restoreAllMocks())

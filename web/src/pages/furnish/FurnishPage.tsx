@@ -1,22 +1,31 @@
 import PlanPage from '../plan/PlanPage'
 import type { RoomDraft } from '../plan/model/room'
 import type { Pick } from '../picks/picks'
-
-import { isMockFurniture, type MockFurniture } from './mocks'
+import type { CatalogueView } from '../../../../schema/ts/roomcraft'
+import type { FurnishingController } from '../../api/useFurnishing'
+import { previewRoom, type CataloguePiece } from './cataloguePreview'
 
 type Props = {
   room: RoomDraft; onChange: (room: RoomDraft) => void; picks: Pick[]; photos: File[]
-  mocks: MockFurniture; onMocksChange: (mocks: MockFurniture) => void
+  catalogue: CatalogueView | null; controller: FurnishingController; onColourChoice: (fromId: string, toId: string) => void; loading: boolean; error: string
 }
 
-/** Mock pieces exist only in this preview; never add them to the measured room. */
-export default function FurnishPage({ room, onChange, picks, photos, mocks, onMocksChange }: Props) {
-  const preview = { ...room, owned_items: [...room.owned_items, ...mocks.items] }
+/** Explicit visual overlays are split out before updating measured room input. */
+export default function FurnishPage({ room, onChange, picks, photos, catalogue, controller, onColourChoice, loading, error }: Props) {
+  const products = catalogue?.products ?? []
+  const preview = previewRoom(room, controller.pieces, products, controller.response?.plan)
   function save(next: RoomDraft) {
-    const items = next.owned_items.filter(item => isMockFurniture(item.id))
-    onMocksChange({ items, pins: mocks.pins.filter(id => items.some(item => item.id === id)) })
-    onChange({ ...next, owned_items: next.owned_items.filter(item => !isMockFurniture(item.id)) })
+    const overlays = next.owned_items.filter(item => 'product_id' in item) as (RoomDraft['owned_items'][number] & { product_id: string })[]
+    const pieces: CataloguePiece[] = overlays.map(item => ({ id: item.id, product_id: item.product_id, ...(item.placement ? { placement: item.placement } : {}) }))
+    for (const piece of pieces) {
+      const previous = controller.pieces.find(item => item.id === piece.id)
+      if (previous && previous.product_id !== piece.product_id) onColourChoice(previous.product_id, piece.product_id)
+    }
+    const measured = { ...next, revision: room.revision, owned_items: next.owned_items.filter(item => !('product_id' in item)) }
+    if (JSON.stringify(measured) !== JSON.stringify(room)) onChange({ ...measured, revision: room.revision + 1 })
+    controller.draft(pieces, controller.pins.filter(id => pieces.some(piece => piece.id === id)))
   }
-  return <PlanPage room={preview} onChange={save} picks={picks} photos={photos} pins={mocks.pins}
-    onPin={id => onMocksChange({ ...mocks, pins: mocks.pins.includes(id) ? mocks.pins.filter(pin => pin !== id) : [...mocks.pins, id] })} />
+  return <PlanPage room={preview} onChange={save} picks={picks} photos={photos} pins={controller.pins} products={products} pieces={controller.pieces}
+    loading={loading} catalogueError={error} pending={controller.pending} status={controller.message} response={controller.response} onGenerate={controller.generate} onDraftPreview={controller.invalidate} onColourChoice={onColourChoice}
+    onPin={id => controller.draft(controller.pieces, controller.pins.includes(id) ? controller.pins.filter(pin => pin !== id) : [...controller.pins, id])} />
 }
