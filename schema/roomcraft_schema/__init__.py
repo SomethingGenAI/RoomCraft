@@ -29,6 +29,14 @@ from .plan import (
     compute_input_hash,
     is_verification_current,
 )
+from .planning import (
+    OwnedItemInfo,
+    PlanDestination,
+    PlanRequest,
+    PlanResponse,
+    PlanStatus,
+    ShoppingLine,
+)
 from .recommendations import (
     CatalogueRAGContext,
     CatalogueRecommendation,
@@ -50,6 +58,12 @@ from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLim
 from .themes import CatalogueThemeHints, ProductThemeHints, ThemeAssignment, ThemeDefinition
 
 __all__ = [
+    "OwnedItemInfo",
+    "PlanDestination",
+    "PlanRequest",
+    "PlanResponse",
+    "PlanStatus",
+    "ShoppingLine",
     "SCHEMA_VERSION",
     "AlternativeSearchLimits",
     "AlternativeSearchResult",

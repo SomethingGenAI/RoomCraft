@@ -2620,6 +2620,65 @@
       "title": "Evidence",
       "type": "object"
     },
+    "ExplanationFactOut": {
+      "additionalProperties": false,
+      "description": "One code-written fact, e.g. a verified total or a blocked door swing.",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "items": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "cm",
+                "cents"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ExplanationFactOut",
+      "type": "object"
+    },
     "FulfilmentEvidence": {
       "additionalProperties": false,
       "properties": {
@@ -3211,6 +3270,37 @@
       "title": "OwnedItem",
       "type": "object"
     },
+    "OwnedItemInfo": {
+      "additionalProperties": false,
+      "description": "What the user confirmed about a piece of owned furniture the room keeps.",
+      "properties": {
+        "category": {
+          "description": "Confirmed catalogue category, e.g. 'bed'.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "access_sides": {
+          "description": "Sides the user needs to reach, e.g. ['front'].",
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "access_sides"
+      ],
+      "title": "OwnedItemInfo",
+      "type": "object"
+    },
     "OwnedRef": {
       "additionalProperties": false,
       "description": "Reference to an owned item in the room. Its size and position come from the room.",
@@ -3480,6 +3570,284 @@
         "items"
       ],
       "title": "Plan",
+      "type": "object"
+    },
+    "PlanDestination": {
+      "additionalProperties": false,
+      "description": "Where the products go. Decides delivery fees and which products are eligible.",
+      "properties": {
+        "postal_code": {
+          "description": "German postal code.",
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for self_transport (store pickup)."
+        },
+        "bed_access_profile": {
+          "default": "catalogue_default",
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "postal_code"
+      ],
+      "title": "PlanDestination",
+      "type": "object"
+    },
+    "PlanExplanation": {
+      "additionalProperties": false,
+      "description": "Code-owned facts panel for the final solve attempt; never model prose.",
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/ExplanationFactOut"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "state",
+        "message"
+      ],
+      "title": "PlanExplanation",
+      "type": "object"
+    },
+    "PlanRequest": {
+      "additionalProperties": false,
+      "description": "One planning request. The budget is the user's; the model never sees or changes it.",
+      "properties": {
+        "room": {
+          "$ref": "#/$defs/Room"
+        },
+        "profile": {
+          "$ref": "#/$defs/WishProfile",
+          "description": "The profile returned by the intake endpoint."
+        },
+        "wishes": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "style": {
+          "default": "no_preference",
+          "enum": [
+            "scandinavian",
+            "minimal",
+            "industrial",
+            "cosy",
+            "no_preference"
+          ],
+          "type": "string"
+        },
+        "budget_cents": {
+          "description": "Budget in whole euro cents.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "destination": {
+          "$ref": "#/$defs/PlanDestination"
+        },
+        "entrance_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The door walkways start from; may be omitted with one door."
+        },
+        "feedback": {
+          "description": "Like/Pass votes from Picks.",
+          "items": {
+            "$ref": "#/$defs/ProductFeedback"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "owned_items": {
+          "description": "Keyed by the room's owned item IDs.",
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/OwnedItemInfo"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "room",
+        "profile",
+        "wishes",
+        "budget_cents",
+        "destination"
+      ],
+      "title": "PlanRequest",
+      "type": "object"
+    },
+    "PlanResponse": {
+      "additionalProperties": false,
+      "description": "Show ``plan`` only when ``status == \"verified\"``; it is None for every other status.",
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "agent_incomplete",
+            "user_action_required",
+            "agent_unavailable",
+            "spend_limit",
+            "selection_rejected",
+            "invalid_input",
+            "not_verified",
+            "release_check_failed"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_against": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Room"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The measurements the released plan was verified against."
+        },
+        "shopping_list": {
+          "items": {
+            "$ref": "#/$defs/ShoppingLine"
+          },
+          "type": "array"
+        },
+        "delivery_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Delivery for the whole order: total minus product prices."
+        },
+        "total_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verified total incl. delivery."
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanExplanation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rejection_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rejection_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "title": "PlanResponse",
       "type": "object"
     },
     "Point": {
@@ -4320,6 +4688,41 @@
         "outline"
       ],
       "title": "Room",
+      "type": "object"
+    },
+    "ShoppingLine": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item_id",
+        "product_id",
+        "title",
+        "product_url",
+        "price_cents"
+      ],
+      "title": "ShoppingLine",
       "type": "object"
     },
     "SizeDifference": {

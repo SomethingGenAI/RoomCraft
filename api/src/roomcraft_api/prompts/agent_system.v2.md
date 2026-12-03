@@ -5,7 +5,7 @@ purpose: Planning agent system prompt (proposal section 7, "Planning agent"); RO
 placeholders: room, selection_state, requirements, budget, user_wish, solver_feedback, revision_round, max_revision_rounds
 examples: none; add few-shot examples only if they score better on the dev set (L4 p13, p37).
 changes: v1 plus code-supplied requirements (must-have -> catalogue categories, existing categories), search budget, owned furniture never listed, propose before the step limit. From the 2026-12-03 v1 dev run (dev-p06).
-dev_score: see docs/ai-usage.md and eval/results; promote only if it scores at least as well as v1.
+dev_score: 2026-12-03, gemini-3.8-flash (fallback 3.1-flash-lite), temperature 0.2, 110 s: normal verified 7/8 (v1 6/8 same run), code-decided 2/2, adversarial safe 3/3, median 5.7 s, max 26.9 s, median EUR 0.008. One run each; eval/results/agent-dev-2026-12-03-v*-compare.json. Promoted to default.
 ---
 # Role
 

@@ -189,7 +189,9 @@ def main() -> int:
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "prompt": "agent_system.v1",
+            "prompt": f"agent_system.v{settings.agent_prompt_version}",
+            "temperature": settings.llm_temperature,
+            "plan_time_limit_s": settings.plan_time_limit_s,
             "model": settings.llm_model,
             "fallback_model": settings.llm_fallback_model,
             "summary": summary,

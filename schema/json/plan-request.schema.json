@@ -1,0 +1,943 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/plan-request.schema.json",
+  "$defs": {
+    "DoorOpening": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "description": "Index of the wall: wall i runs from outline[i] to outline[i+1].",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Physical distance along the wall from its start corner to the opening.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "door",
+          "type": "string"
+        },
+        "hinge": {
+          "description": "Which end of the opening the hinge is on, seen along the wall's direction.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        "swing": {
+          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
+          "enum": [
+            "inward",
+            "outward"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "kind",
+        "hinge",
+        "swing"
+      ],
+      "title": "DoorOpening",
+      "type": "object"
+    },
+    "KeepFreeZone": {
+      "additionalProperties": false,
+      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances and the walkway may pass through it.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "w_cm": {
+          "description": "Extent along x.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Extent along y.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "x_cm",
+        "y_cm",
+        "w_cm",
+        "d_cm"
+      ],
+      "title": "KeepFreeZone",
+      "type": "object"
+    },
+    "Obstacle": {
+      "additionalProperties": false,
+      "description": "Axis-aligned fixed obstacle, e.g. a radiator or a pillar.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "radiator",
+            "pillar",
+            "built_in",
+            "other"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "w_cm": {
+          "description": "Extent along x.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Extent along y.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "x_cm",
+        "y_cm",
+        "w_cm",
+        "d_cm",
+        "height_cm"
+      ],
+      "title": "Obstacle",
+      "type": "object"
+    },
+    "OwnedItem": {
+      "additionalProperties": false,
+      "description": "Furniture the user already owns. The editor is the source of truth for its size and position.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "w_cm": {
+          "description": "Width in the item's own frame (along its front).",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Depth in the item's own frame (front to back).",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "front_clearance_cm": {
+          "default": 0,
+          "description": "Free space needed in front, e.g. for wardrobe doors or drawers.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode": {
+          "description": "fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan.",
+          "enum": [
+            "fixed",
+            "place_anywhere",
+            "replace"
+          ],
+          "type": "string"
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when mode is 'fixed'."
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "w_cm",
+        "d_cm",
+        "height_cm",
+        "mode"
+      ],
+      "title": "OwnedItem",
+      "type": "object"
+    },
+    "OwnedItemInfo": {
+      "additionalProperties": false,
+      "description": "What the user confirmed about a piece of owned furniture the room keeps.",
+      "properties": {
+        "category": {
+          "description": "Confirmed catalogue category, e.g. 'bed'.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "access_sides": {
+          "description": "Sides the user needs to reach, e.g. ['front'].",
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "access_sides"
+      ],
+      "title": "OwnedItemInfo",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "description": "Top-left corner of the item's footprint *after* rotation, plus rotation.",
+      "properties": {
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rotation": {
+          "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x_cm",
+        "y_cm",
+        "rotation"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "PlanDestination": {
+      "additionalProperties": false,
+      "description": "Where the products go. Decides delivery fees and which products are eligible.",
+      "properties": {
+        "postal_code": {
+          "description": "German postal code.",
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for self_transport (store pickup)."
+        },
+        "bed_access_profile": {
+          "default": "catalogue_default",
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "postal_code"
+      ],
+      "title": "PlanDestination",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x_cm",
+        "y_cm"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "ProductFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "vote": {
+          "enum": [
+            "like",
+            "pass"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "vote"
+      ],
+      "title": "ProductFeedback",
+      "type": "object"
+    },
+    "Room": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Incremented on every edit; plans store the revision they were made for.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ceiling_height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "outline": {
+          "description": "Simple polygon corners in clockwise order on screen, without repeating the closing corner. Diagonal walls are supported. Bounding box starts at (0, 0).",
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "minItems": 3,
+          "type": "array"
+        },
+        "openings": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "door": "#/$defs/DoorOpening",
+                "window": "#/$defs/WindowOpening"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/DoorOpening"
+              },
+              {
+                "$ref": "#/$defs/WindowOpening"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "obstacles": {
+          "items": {
+            "$ref": "#/$defs/Obstacle"
+          },
+          "type": "array"
+        },
+        "sloped_zones": {
+          "items": {
+            "$ref": "#/$defs/SlopedZone"
+          },
+          "type": "array"
+        },
+        "keep_free_zones": {
+          "description": "User-drawn areas where no furniture may stand.",
+          "items": {
+            "$ref": "#/$defs/KeepFreeZone"
+          },
+          "type": "array"
+        },
+        "owned_items": {
+          "items": {
+            "$ref": "#/$defs/OwnedItem"
+          },
+          "type": "array"
+        },
+        "wall_anchor_permissions": {
+          "items": {
+            "$ref": "#/$defs/WallAnchorPermission"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "revision",
+        "ceiling_height_cm",
+        "outline"
+      ],
+      "title": "Room",
+      "type": "object"
+    },
+    "SlopedZone": {
+      "additionalProperties": false,
+      "description": "Sloped ceiling along one horizontal or vertical wall, rising linearly inward.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "low_height_cm": {
+          "description": "Ceiling height directly at the wall (knee wall).",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "full_height_at_cm": {
+          "description": "Distance from the wall at which the ceiling reaches ceiling_height_cm.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "low_height_cm",
+        "full_height_at_cm"
+      ],
+      "title": "SlopedZone",
+      "type": "object"
+    },
+    "WallAnchorPermission": {
+      "additionalProperties": false,
+      "description": "User-confirmed wall span for one exact product or owned item.\n\nSupplied through trusted room intake, never inferred by an agent. Suitability and\npermission must be checked for this furniture and its required fixings; geometry\ncannot check wall construction, hidden services or structural/installation safety.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "permission_confirmed": {
+          "type": "boolean"
+        },
+        "suitability_confirmed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "permission_confirmed",
+        "suitability_confirmed"
+      ],
+      "title": "WallAnchorPermission",
+      "type": "object"
+    },
+    "WallAnchoring": {
+      "additionalProperties": false,
+      "description": "Floor-standing furniture with one wall restraint side and explicit wall gaps.\n\nThe entire side and the gap to the wall are reserved, conservatively. An explicit\nclearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling\nrequirement across that envelope. None records no additional installed constraint,\nnot a sourced zero. Temporary assembly/tool space and the assembly/tilting path\nare outside final-layout verification; geometry does not certify fixing strength.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "clearance_above_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "side",
+        "min_gap_cm",
+        "max_gap_cm"
+      ],
+      "title": "WallAnchoring",
+      "type": "object"
+    },
+    "WindowOpening": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "wall": {
+          "description": "Index of the wall: wall i runs from outline[i] to outline[i+1].",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_cm": {
+          "description": "Physical distance along the wall from its start corner to the opening.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "window",
+          "type": "string"
+        },
+        "sill_height_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "wall",
+        "offset_cm",
+        "width_cm",
+        "kind",
+        "sill_height_cm"
+      ],
+      "title": "WindowOpening",
+      "type": "object"
+    },
+    "WishProfile": {
+      "description": "Typed requirements extracted from free text. Suggestions for the UI, not hard constraints.",
+      "properties": {
+        "room_use": {
+          "items": {
+            "enum": [
+              "sleep",
+              "study",
+              "work_from_home",
+              "guests",
+              "relax",
+              "hobby",
+              "storage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "style_tags": {
+          "items": {
+            "enum": [
+              "scandinavian",
+              "minimal",
+              "industrial",
+              "cosy",
+              "warm_wood",
+              "light_colours",
+              "dark_colours",
+              "natural_materials",
+              "plants",
+              "colourful",
+              "modern",
+              "vintage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "dislikes": {
+          "items": {
+            "enum": [
+              "scandinavian",
+              "minimal",
+              "industrial",
+              "cosy",
+              "warm_wood",
+              "light_colours",
+              "dark_colours",
+              "natural_materials",
+              "plants",
+              "colourful",
+              "modern",
+              "vintage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "must_haves": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "nice_to_haves": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "owned_items": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "priorities": {
+          "items": {
+            "enum": [
+              "low_price",
+              "storage",
+              "floor_space",
+              "comfort",
+              "workspace",
+              "calm"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        }
+      },
+      "title": "WishProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One planning request. The budget is the user's; the model never sees or changes it.",
+  "properties": {
+    "room": {
+      "$ref": "#/$defs/Room"
+    },
+    "profile": {
+      "$ref": "#/$defs/WishProfile",
+      "description": "The profile returned by the intake endpoint."
+    },
+    "wishes": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
+    },
+    "style": {
+      "default": "no_preference",
+      "enum": [
+        "scandinavian",
+        "minimal",
+        "industrial",
+        "cosy",
+        "no_preference"
+      ],
+      "type": "string"
+    },
+    "budget_cents": {
+      "description": "Budget in whole euro cents.",
+      "exclusiveMinimum": 0,
+      "type": "integer"
+    },
+    "destination": {
+      "$ref": "#/$defs/PlanDestination"
+    },
+    "entrance_id": {
+      "anyOf": [
+        {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The door walkways start from; may be omitted with one door."
+    },
+    "feedback": {
+      "description": "Like/Pass votes from Picks.",
+      "items": {
+        "$ref": "#/$defs/ProductFeedback"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "owned_items": {
+      "description": "Keyed by the room's owned item IDs.",
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "$ref": "#/$defs/OwnedItemInfo"
+        }
+      },
+      "propertyNames": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "room",
+    "profile",
+    "wishes",
+    "budget_cents",
+    "destination"
+  ],
+  "title": "PlanRequest",
+  "type": "object"
+}

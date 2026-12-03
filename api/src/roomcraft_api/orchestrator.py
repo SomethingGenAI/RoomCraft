@@ -35,12 +35,12 @@ import logging
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Literal
 
 from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Room, SolveLimits
 from roomcraft_schema.catalogue import CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy, CheckReport, VerificationContext
 from roomcraft_schema.commerce import PurchaseIdentity
+from roomcraft_schema.planning import PlanStatus
 from roomcraft_schema.solving import RecoveryFeedback, RecoveryResult
 from roomcraft_solver.checker import report_is_current, verify_plan
 from roomcraft_solver.recovery import solve_with_recovery
@@ -69,17 +69,8 @@ _EMBEDDING_SPEND_REASONS = {
 
 MAX_REVISION_ROUNDS = 3  # AGENTS.md; enforced by solve_with_recovery
 
-PlanningStatus = Literal[
-    "verified",  # released: every check passed for this exact room, selection and context
-    "agent_incomplete",  # the agent did not finish a proposal within its step limits
-    "user_action_required",  # pin + Pass conflict or unsupported must-have: user must resolve
-    "agent_unavailable",  # a Gemini model (agent or style search) failed: outcome unknown
-    "spend_limit",  # the request's API spend allowance is used up; no further model call
-    "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
-    "invalid_input",  # trusted input is inconsistent (e.g. a pin without a position)
-    "not_verified",  # solve/recovery ended without a verified plan (infeasible, limit, error)
-    "release_check_failed",  # the solver said verified but the independent re-check did not
-]
+# Defined once in the shared schema (PlanResponse.status).
+PlanningStatus = PlanStatus
 
 
 @dataclass(frozen=True)

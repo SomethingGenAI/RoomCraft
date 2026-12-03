@@ -60,7 +60,7 @@ class Settings(BaseSettings):
     plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
     plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
-    agent_prompt_version: int = Field(default=1, ge=1)
+    agent_prompt_version: int = Field(default=2, ge=1)
     plan_max_candidates: int = Field(default=20, ge=1, le=200)
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1

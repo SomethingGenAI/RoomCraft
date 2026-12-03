@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import get_settings
 from .db import close_pool, get_pool
 from .intake.routes import router as intake_router
+from .planning_routes import router as planning_router
 
 
 @asynccontextmanager
@@ -36,4 +37,5 @@ def health() -> dict[str, str]:
 
 
 router.include_router(intake_router)
+router.include_router(planning_router)
 app.include_router(router)

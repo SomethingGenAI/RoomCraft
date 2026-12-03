@@ -1,0 +1,151 @@
+"""Planning request/response contract for ``POST /api/plans`` (ROO-94).
+
+The browser sends the measured room, the wish profile from ``POST /api/intake/messages``, the
+user's own wishes, budget and destination. The backend validates the catalogue, runs the
+agent, solver and independent checker, and answers with a status. Only ``status == "verified"``
+carries a plan; every other status explains why no plan was released.
+
+The check policy (walkway width, clearances) is not part of the request: the server sets it.
+Prices, sizes and every number in the response come from validated catalogue data and the
+verification result, never from the model.
+"""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal
+
+from pydantic import Field, HttpUrl, StrictInt, model_validator
+
+from .catalogue import BedAccessProfile
+from .checking import AccessSide
+from .commerce import FulfilmentMode
+from .common import Cents, Id, StrictModel
+from .intake import Style, WishProfile, WishText
+from .plan import Plan
+from .recommendations import ProductFeedback
+from .room import Room
+
+PlanStatus = Literal[
+    "verified",  # released: every check passed for this exact room, selection and context
+    "agent_incomplete",  # the agent did not finish a proposal within its step or time limit
+    "user_action_required",  # e.g. pin + Pass on one product, or an unsupported must-have
+    "agent_unavailable",  # a Gemini model (agent or style search) failed: outcome unknown
+    "spend_limit",  # the request's API spend allowance is used up
+    "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
+    "invalid_input",  # the request is inconsistent (e.g. owned furniture without access sides)
+    "not_verified",  # no verified layout (infeasible, over budget, time or search limit)
+    "release_check_failed",  # the solver said verified but the independent re-check did not
+]
+
+
+class PlanDestination(StrictModel):
+    """Where the products go. Decides delivery fees and which products are eligible."""
+
+    postal_code: str = Field(pattern=r"^[0-9]{5}$", description="German postal code.")
+    fulfilment_mode: FulfilmentMode = "delivery"
+    pickup_store_id: Id | None = Field(
+        default=None, description="Required for self_transport (store pickup)."
+    )
+    bed_access_profile: BedAccessProfile = "catalogue_default"
+
+    @model_validator(mode="after")
+    def _store_for_pickup(self) -> PlanDestination:
+        if (self.fulfilment_mode == "self_transport") != (self.pickup_store_id is not None):
+            raise ValueError("pickup_store_id is required for self_transport and only then")
+        return self
+
+
+class OwnedItemInfo(StrictModel):
+    """What the user confirmed about a piece of owned furniture the room keeps."""
+
+    category: Id = Field(description="Confirmed catalogue category, e.g. 'bed'.")
+    access_sides: list[AccessSide] = Field(
+        min_length=1, description="Sides the user needs to reach, e.g. ['front']."
+    )
+
+
+class PlanRequest(StrictModel):
+    """One planning request. The budget is the user's; the model never sees or changes it."""
+
+    room: Room
+    profile: WishProfile = Field(description="The profile returned by the intake endpoint.")
+    wishes: list[WishText] = Field(min_length=1, max_length=20)
+    style: Style = "no_preference"
+    budget_cents: Annotated[StrictInt, Field(gt=0, description="Budget in whole euro cents.")]
+    destination: PlanDestination
+    entrance_id: Id | None = Field(
+        default=None, description="The door walkways start from; may be omitted with one door."
+    )
+    feedback: list[ProductFeedback] = Field(
+        default_factory=list, max_length=500, description="Like/Pass votes from Picks."
+    )
+    owned_items: dict[Id, OwnedItemInfo] = Field(
+        default_factory=dict, description="Keyed by the room's owned item IDs."
+    )
+
+    @model_validator(mode="after")
+    def _references(self) -> PlanRequest:
+        doors = [o.id for o in self.room.openings if o.kind == "door"]
+        if self.entrance_id is None and len(doors) != 1:
+            raise ValueError("entrance_id is required unless the room has exactly one door")
+        if self.entrance_id is not None and self.entrance_id not in doors:
+            raise ValueError("entrance_id must be a door of the room")
+        retained = {o.id for o in self.room.owned_items if o.mode != "replace"}
+        if unknown := sorted(set(self.owned_items) - retained):
+            raise ValueError(f"owned_items names items the room does not keep: {unknown}")
+        return self
+
+
+class ShoppingLine(StrictModel):
+    item_id: Id
+    product_id: Id
+    title: str
+    product_url: HttpUrl
+    price_cents: Cents
+
+
+class ExplanationFactOut(StrictModel):
+    """One code-written fact, e.g. a verified total or a blocked door swing."""
+
+    text: str
+    code: str | None = None
+    items: list[Id] = Field(default_factory=list)
+    value: StrictInt | None = None
+    unit: Literal["cm", "cents"] | None = None
+
+
+class PlanExplanation(StrictModel):
+    """Code-owned facts panel for the final solve attempt; never model prose."""
+
+    state: str
+    message: str
+    facts: list[ExplanationFactOut] = Field(default_factory=list)
+
+
+class PlanResponse(StrictModel):
+    """Show ``plan`` only when ``status == "verified"``; it is None for every other status."""
+
+    status: PlanStatus
+    reason: str
+    plan: Plan | None = None
+    verified_against: Room | None = Field(
+        default=None, description="The measurements the released plan was verified against."
+    )
+    shopping_list: list[ShoppingLine] = Field(default_factory=list)
+    delivery_cents: Cents | None = Field(
+        default=None, description="Delivery for the whole order: total minus product prices."
+    )
+    total_cents: Cents | None = Field(default=None, description="Verified total incl. delivery.")
+    explanation: PlanExplanation | None = None
+    rejection_reason: str | None = None
+    rejection_ids: list[Id] = Field(default_factory=list)
+    rejection_categories: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _only_verified_carries_a_plan(self) -> PlanResponse:
+        released = self.plan is not None
+        if released != (self.status == "verified"):
+            raise ValueError("a plan is returned exactly when the status is verified")
+        if released and (self.verified_against is None or self.total_cents is None):
+            raise ValueError("a released plan needs its measurements and total")
+        return self
