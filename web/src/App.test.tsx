@@ -557,7 +557,7 @@ test('3D view toggles with the 2D plan and keeps the room unchanged', async () =
   expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument()
   // jsdom has no WebGL, so the view explains that instead of failing.
   expect(await screen.findByText(/The 3D view needs WebGL/)).toBeInTheDocument()
-  expect(screen.getByText(/Drag a piece to move it/)).toBeInTheDocument()
+  expect(screen.getByText(/Drag a piece to move it, or drop one from the library/)).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: '2D' }))
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAttribute('aria-label', geometry)
   expect(screen.queryByText(/The 3D view needs WebGL/)).not.toBeInTheDocument()

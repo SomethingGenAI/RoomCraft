@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRoom } from './sample'
 import { ownedRects, roomSize } from './room'
 import type { RoomDraft } from './room'
-import { DOOR_HEIGHT_CM, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
+import { conflictIds, DOOR_HEIGHT_CM, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
 import type { Solid } from './scene3d'
 
 const room = createRoom(true)
@@ -17,9 +17,8 @@ function covered(pieces: Solid[], along: (solid: Solid) => [number, number], t: 
 describe('roomSolids', () => {
   it('shows every element of the 2D plan, and nothing else', () => {
     const ids = new Set(solids.filter(solid => !['floor', 'wall'].includes(solid.kind)).map(solid => solid.id))
-    const outward = room.openings.filter(opening => opening.kind === 'door' && opening.swing === 'outward').map(opening => opening.id)
     expect(ids).toEqual(new Set([
-      ...room.openings.map(opening => opening.id).filter(id => !outward.includes(id)),
+      ...room.openings.map(opening => opening.id),
       ...room.obstacles.map(item => item.id),
       ...room.keep_free_zones.map(zone => zone.id),
       ...room.owned_items.filter(item => item.placement).map(item => item.id),
@@ -71,11 +70,46 @@ describe('roomSolids', () => {
     }
   })
 
-  it('shows an inward door open at 90° within its own swing area', () => {
+  it('shows an inward door open at 90° within its own swing area, with a frame and a handle', () => {
     const door = room.openings.find(opening => opening.kind === 'door')!
-    const leaf = solids.find(solid => solid.kind === 'door')!
-    expect(leaf.y1 - leaf.y0).toBeCloseTo(door.width_cm)
+    const pieces = solids.filter(solid => solid.kind === 'door' && solid.id === door.id)
+    const depth = (solid: Solid) => solid.y1 - solid.y0
+    const leaf = pieces.find(solid => Math.abs(depth(solid) - door.width_cm) < .01)!
     expect(leaf.y1).toBeCloseTo(roomSize(room)[1])
+    expect(leaf.z1).toBe(DOOR_HEIGHT_CM)
+    // The handle sits on both faces of the leaf, near its free edge, at handle height.
+    const handle = pieces.find(solid => solid.z1 - solid.z0 === 3)!
+    expect(handle.x0).toBeLessThan(leaf.x0)
+    expect(handle.x1).toBeGreaterThan(leaf.x1)
+    expect(handle.y0).toBeGreaterThan(leaf.y0)
+    expect(handle.y0 - leaf.y0).toBeLessThan(20)
+    expect(handle.z0).toBe(105)
+    // The frame: two jambs and a head, 2 cm deep on the room side of the opening.
+    const frame = pieces.filter(solid => solid !== leaf && solid !== handle)
+    expect(frame).toHaveLength(3)
+    for (const piece of frame) expect(depth(piece)).toBeCloseTo(2)
+    expect(Math.max(...frame.map(piece => piece.z1))).toBeGreaterThan(DOOR_HEIGHT_CM)
+  })
+
+  it('keeps an outward door as a framed opening without a leaf', () => {
+    const outward: RoomDraft = { ...room, openings: room.openings.map(opening => opening.kind === 'door' ? { ...opening, swing: 'outward' } : opening) }
+    const door = outward.openings.find(opening => opening.kind === 'door')!
+    expect(roomSolids(outward).filter(solid => solid.id === door.id)).toHaveLength(3)
+  })
+
+  it('marks only the pieces in conflict, and clears them once the draft is valid again', () => {
+    expect(conflictIds(room)).toEqual(new Set())
+    const bed = room.owned_items[0]
+    const outside: RoomDraft = { ...room, owned_items: room.owned_items.map(item => item.id === bed.id ? { ...item, placement: { ...item.placement!, x_cm: 600, y_cm: 0 } } : item) }
+    // Like a bed dragged out of the room: only the bed is in conflict, the selected door is not.
+    const conflicts = conflictIds(outside)
+    expect(conflicts).toEqual(new Set([bed.id]))
+    expect(conflicts.has(bed.id)).toBe(true)
+    expect(room.openings.every(opening => !conflicts.has(opening.id))).toBe(true)
+    // A window's access area counts for the window itself.
+    const window = room.openings.find(opening => opening.kind === 'window')!
+    const blocked: RoomDraft = { ...room, owned_items: room.owned_items.map(item => item.id === bed.id ? { ...item, placement: { x_cm: window.offset_cm, y_cm: 0, rotation: 0 } } : item) }
+    expect([...conflictIds(blocked)].every(id => !id.endsWith('_clearance'))).toBe(true)
   })
 
   it('lowers the knee wall of a sloped ceiling and adds the slope', () => {

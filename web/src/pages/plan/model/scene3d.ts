@@ -1,6 +1,7 @@
 import { modelParts } from './parts'
 import type { Colour } from './parts'
 import { roomSize, wallRect } from './room'
+import { roomIssues } from './validation'
 import type { RoomDraft } from './room'
 
 /**
@@ -32,11 +33,15 @@ export const WALL_CM = 10
 export const DOOR_HEIGHT_CM = 205
 const WINDOW_HEAD_CM = 220
 const LEAF_CM = 4
+const FRAME_CM = 6
+const HANDLE_HEIGHT_CM = 105
 const PANE_CM = 2
 
 const WALL: Colour = [245, 243, 239]
 const FLOOR: Colour = [214, 196, 170]
 const DOOR: Colour = [229, 222, 211]
+const FRAME: Colour = [214, 206, 194]
+const HANDLE: Colour = [92, 92, 96]
 const GLASS: Colour = [168, 204, 222]
 const RADIATOR: Colour = [236, 236, 236]
 const RESERVED: Colour = [222, 140, 102]
@@ -59,6 +64,19 @@ function wallBox(room: RoomDraft, wall: number, t0: number, t1: number, inset = 
   }
   const x = wall === 1 ? w : 0
   return { y0: line.y_cm, y1: line.y_cm + line.d_cm, x0: Math.min(x + out[0] * near, x + out[0] * far), x1: Math.max(x + out[0] * near, x + out[0] * far) }
+}
+
+/** Rect inside the room along a wall: span [t0, t1] along it, depth [s0, s1] from its inner face. */
+function band(room: RoomDraft, wall: number, t0: number, t1: number, s0: number, s1: number) {
+  const r = wallRect(room, wall, t0, t1 - t0, s1)
+  const depth = s1 - s0
+  const rect = [
+    { x0: r.x_cm, x1: r.x_cm + r.w_cm, y0: r.y_cm + s0, y1: r.y_cm + s0 + depth },
+    { x0: r.x_cm, x1: r.x_cm + depth, y0: r.y_cm, y1: r.y_cm + r.d_cm },
+    { x0: r.x_cm, x1: r.x_cm + r.w_cm, y0: r.y_cm, y1: r.y_cm + depth },
+    { x0: r.x_cm + s0, x1: r.x_cm + s0 + depth, y0: r.y_cm, y1: r.y_cm + r.d_cm },
+  ][wall]
+  return rect
 }
 
 /** Vertical span an opening takes out of its wall. */
@@ -112,12 +130,26 @@ function openings(room: RoomDraft): Solid[] {
         { id: opening.id, kind: 'sill', wall: opening.wall, ...sill, z0: z0 - 2, z1: z0, colour: WALL },
       ]
     }
-    if (opening.swing === 'outward') return []
-    // An inward door is shown open at 90°, its leaf standing on the hinge side of the opening.
+    // A frame (two jambs and a head) on the room side makes the doorway readable from any angle.
+    const frame: Solid[] = [
+      band(room, opening.wall, opening.offset_cm - FRAME_CM, opening.offset_cm, 0, 2),
+      band(room, opening.wall, opening.offset_cm + opening.width_cm, opening.offset_cm + opening.width_cm + FRAME_CM, 0, 2),
+      band(room, opening.wall, opening.offset_cm - FRAME_CM, opening.offset_cm + opening.width_cm + FRAME_CM, 0, 2),
+    ].map((rect, index) => ({ id: opening.id, kind: 'door' as const, ...rect, z0: index === 2 ? z1 : 0, z1: index === 2 ? Math.min(z1 + FRAME_CM, wallHeight(room, opening.wall)) : z1, colour: FRAME }))
+    if (opening.swing === 'outward') return frame
+    // An inward door is shown open at 90°, its leaf standing on the hinge side of the opening,
+    // with a handle on both faces near the free edge.
     const hingeStart = opening.hinge === 'start'
     const t0 = hingeStart ? opening.offset_cm : opening.offset_cm + opening.width_cm - LEAF_CM
-    const leaf = wallRect(room, opening.wall, t0, LEAF_CM, opening.width_cm)
-    return [{ id: opening.id, kind: 'door', x0: leaf.x_cm, x1: leaf.x_cm + leaf.w_cm, y0: leaf.y_cm, y1: leaf.y_cm + leaf.d_cm, z0, z1, colour: DOOR }]
+    const leaf = band(room, opening.wall, t0, t0 + LEAF_CM, 0, opening.width_cm)
+    const handleAt = opening.width_cm - 10
+    const handle = band(room, opening.wall, t0 - 3, t0 + LEAF_CM + 3, handleAt - 12, handleAt)
+    const handleZ = Math.min(HANDLE_HEIGHT_CM, z1 - 10)
+    return [
+      ...frame,
+      { id: opening.id, kind: 'door', ...leaf, z0, z1, colour: DOOR },
+      { id: opening.id, kind: 'door', ...handle, z0: handleZ, z1: handleZ + 3, colour: HANDLE },
+    ]
   })
 }
 
@@ -144,4 +176,12 @@ export function roomSolids(room: RoomDraft): Solid[] {
 
 export function roomSlopes(room: RoomDraft): Slope[] {
   return room.sloped_zones.map(zone => ({ id: zone.id, wall: zone.wall, low_cm: wallHeight(room, zone.wall), full_at_cm: zone.full_height_at_cm, ceiling_cm: room.ceiling_height_cm }))
+}
+
+/**
+ * IDs the draft check currently flags, mapped to the element they belong to (a window's access
+ * area counts for the window). Recomputed from the room each time, so a fixed conflict clears.
+ */
+export function conflictIds(room: RoomDraft): Set<string> {
+  return new Set(roomIssues(room).flatMap(issue => issue.ids).map(id => id.replace(/_clearance$/, '')))
 }

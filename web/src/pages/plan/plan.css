@@ -46,6 +46,7 @@
   .surface canvas[hidden] { display: none; }
   .view-3d, .view-3d-canvas { position: absolute; inset: 0; }
   .view-3d-canvas canvas { display: block; touch-action: none; }
+  .view-3d-canvas:focus-visible { outline: 2px solid #6f787b; outline-offset: -2px; }
   .view-3d-actions { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
   .view-3d-actions button { font-size: 11px; padding: 4px 9px; background: #fffffff0; }
   .view-3d-fallback { position: absolute; inset: auto 12px 12px 12px; padding: 8px 11px; color: var(--muted); background: white; border: 1px solid var(--line); border-radius: 5px; font-size: 12px; }
