@@ -72,7 +72,7 @@ MAX_REVISION_ROUNDS = 3  # AGENTS.md; enforced by solve_with_recovery
 PlanningStatus = Literal[
     "verified",  # released: every check passed for this exact room, selection and context
     "agent_incomplete",  # the agent did not finish a proposal within its step limits
-    "user_action_required",  # conflicting user input (pin + Pass); the user must resolve it
+    "user_action_required",  # pin + Pass conflict or unsupported must-have: user must resolve
     "agent_unavailable",  # a Gemini model (agent or style search) failed: outcome unknown
     "spend_limit",  # the request's API spend allowance is used up; no further model call
     "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
@@ -321,6 +321,20 @@ def plan_room(
         _log(outcome, ledger)
         return outcome
 
+    # A must-have the catalogue cannot serve (e.g. shelving) makes every proposal fail, so
+    # stop before any model call and hand the unmet requirement back to the user.
+    if unsupported := sorted(dispatcher.state.unsupported_must_have_categories):
+        return done(
+            "user_action_required",
+            "unsupported_must_have",
+            rejection={
+                "status": "rejected",
+                "reason": "unsupported_must_have",
+                "categories": unsupported,
+                "requires_user_action": True,
+                "recovery": "remove_or_change_must_have",
+            },
+        )
     try:
         candidate = planner.agent_round(inputs.original, 0, None)
     except TurnStateError as exc:
