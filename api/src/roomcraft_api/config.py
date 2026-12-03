@@ -61,6 +61,8 @@ class Settings(BaseSettings):
     llm_price_output_eur_per_mtok: float | None = None
     wish_intake_prompt_version: str = "v2"
     session_spend_cap_eur: float = 0.50
+    # Operator-reviewed conversion for shared embedding/generation accounting; no assumed rate.
+    api_usd_to_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     cors_origins: list[str] = ["http://localhost:5173"]
 
     @field_validator("embedding_dimensions")

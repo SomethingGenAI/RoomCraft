@@ -2,8 +2,8 @@
 
 One producer owns one sequential precomputation/query budget. The application must
 reuse its budget for the whole operation, not construct a fresh producer per retry.
-It returns estimates in USD; B must include all providers and a configured currency
-conversion in the plan-wide EUR ledger before enabling paid style queries in the UI.
+Attach the same PlanCostLedger used by generation before enabling live style queries.
+Offline precomputation may omit it and retains the separate producer USD ceiling.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ from google.genai import types
 
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 
+from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
 from .embeddings import ImageEmbeddingCache, content_hash
 
@@ -58,11 +59,18 @@ class EmbeddingCall:
 class GeminiEmbeddingProducer:
     """Context-managed, sequential producer. Text and style vectors are never persisted."""
 
-    def __init__(self, settings: Settings, cache: ImageEmbeddingCache) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        cache: ImageEmbeddingCache,
+        *,
+        ledger: PlanCostLedger | None = None,
+    ) -> None:
         if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
             raise EmbeddingFailure("MISSING_CREDENTIAL")
         self.settings = settings
         self.cache = cache
+        self.ledger = ledger
         self.calls: list[EmbeddingCall] = []
         self.accounted_usd = Decimal(0)
         self._terminal_error: str | None = None
@@ -162,6 +170,16 @@ class GeminiEmbeddingProducer:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise EmbeddingFailure("DEADLINE")
+            ticket = None
+            if self.ledger is not None:
+                try:
+                    ticket = self.ledger.reserve(
+                        "embedding", self.ledger.euros_from_usd(reservation)
+                    )
+                except ApiCostLimit:
+                    raise EmbeddingFailure("PLAN_API_SPEND_LIMIT") from None
+                except ValueError:
+                    raise EmbeddingFailure("COST_CONFIGURATION") from None
             self.accounted_usd += reservation
             start = time.monotonic()
             try:
@@ -176,7 +194,9 @@ class GeminiEmbeddingProducer:
                 )
             except Exception as exc:
                 code = _failure_code(exc)
-                self._record(kind, code, start, None, reservation, "conservative_reservation")
+                self._record(
+                    kind, code, start, None, reservation, "conservative_reservation", ticket
+                )
                 if code in {"CREDITS_EXHAUSTED", "AUTHENTICATION", "MODEL_UNAVAILABLE"}:
                     self._terminal_error = code
                 retryable = code in {"RATE_LIMIT", "PROVIDER_UNAVAILABLE"}
@@ -210,9 +230,9 @@ class GeminiEmbeddingProducer:
                 )
             except Exception as exc:
                 code = exc.code if isinstance(exc, EmbeddingFailure) else "INVALID_RESPONSE"
-                self._record(kind, code, start, tokens, charge, basis)
+                self._record(kind, code, start, tokens, charge, basis, ticket)
                 raise EmbeddingFailure(code) from None
-            self._record(kind, "ok", start, tokens, charge, basis)
+            self._record(kind, "ok", start, tokens, charge, basis, ticket)
             return vector
         raise EmbeddingFailure("RETRIES_EXHAUSTED")
 
@@ -224,10 +244,22 @@ class GeminiEmbeddingProducer:
         tokens: int | None,
         charge: Decimal,
         basis: Literal["reported_tokens", "conservative_reservation"],
+        ticket: CostReservation | None,
     ) -> None:
+        overrun = False
+        if self.ledger is not None and ticket is not None:
+            actual = self.ledger.euros_from_usd(charge) if basis == "reported_tokens" else None
+            try:
+                self.ledger.settle(ticket, actual)
+            except ApiCostLimit:
+                self._terminal_error = "PLAN_API_SPEND_LIMIT"
+                outcome = self._terminal_error
+                overrun = True
         self.calls.append(
             EmbeddingCall(kind, outcome, time.monotonic() - start, tokens, str(charge), basis)
         )
+        if overrun:
+            raise EmbeddingFailure("PLAN_API_SPEND_LIMIT") from None
 
 
 def _failure_code(exc: Exception) -> str:
