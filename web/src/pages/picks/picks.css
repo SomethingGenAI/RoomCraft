@@ -1,0 +1,35 @@
+.picks-page { display: grid; gap: 16px; }
+.picks-intro { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+.picks-intro [role=status] { white-space: nowrap; }
+.picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pick-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.pick-art { position: relative; display: grid; place-items: center; height: clamp(150px, 26vh, 280px); background: #efede8; }
+.pick-art img { position: absolute; inset: 12% 15%; width: 70%; height: 76%; object-fit: contain; }
+.pick-demo { position: absolute; bottom: 10px; right: 12px; color: var(--muted); font-size: 11px; }
+.pick-details { padding: 18px; }
+.pick-details h2 { margin: 0 0 12px; font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
+.pick-details fieldset { margin: 0; padding: 0; border: 0; }
+.pick-details legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--muted); }
+.pick-variants { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-variants label { display: flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; cursor: pointer; }
+.pick-variants label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.pick-variants label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick-variants input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pick-swatch { width: 15px; height: 15px; border: 1px solid #0002; border-radius: 50%; }
+.pick-status { min-height: 36px; margin-top: 14px; color: var(--muted); font-size: 12px; }
+.pick-actions { display: flex; gap: 8px; }
+.pick-actions button { flex: 1; }
+.pick-actions .secondary { border-color: var(--line); }
+.pick-actions button:disabled { opacity: .5; }
+.pick-feedback { position: absolute; inset: 0; display: grid; place-items: center; background: #ffffffc9; }
+.pick-feedback span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; animation: pick-confirm 180ms ease-out; }
+.pick-feedback svg { width: 48px; height: 48px; }
+.pick-feedback.like span { background: #e3efe2; color: #2f633a; }
+.pick-feedback.pass span { background: #f7e5e2; color: #a4352e; }
+.picks-note { color: var(--muted); font-size: 12px; }
+@keyframes pick-confirm { from { transform: scale(.8); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pick-feedback span { animation: none; } }
+@media (max-width: 650px) {
+  .picks-grid { grid-template-columns: 1fr; gap: 14px; }
+  .picks-intro { flex-direction: column; gap: 4px; }
+}
