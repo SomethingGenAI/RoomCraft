@@ -52,9 +52,20 @@ Awaiting review; move to Accepted when approved.
   generated contracts and fake-provider regressions; Nam (A), Dennis/Zishan (B) review
   the changed boundary. No frontend wiring or broader vocabulary approval is implied.
 
+- 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
+  flow as the implementation priority. The active catalogue uses the normal German
+  subtotal tariff; ordinary-price checks enforce its actual conditions. Exact-basket
+  support remains for the dated illustrative snapshot and compatibility, not a second
+  default shopping flow. Retain wall-anchor validation where products require it; missing
+  evidence keeps those products out. No new acquisition framework, delivery settings,
+  optional Feng Shui or evaluation framework in this review pass. Existing backend fields
+  do not commit B to exposing every setting. Nam/Luis (A) and Zishan/Ishani (B) still need
+  to agree the application-supported subset; do not silently change shared contracts.
+
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
+- 2 December, Luis review #16 / Nam implementation: expose proven selection/fixed-placement conflicts through `SolveResult.conflicts` and recovery feedback. Numeric facts remain in code; unresolved searches and arbitrary rejected candidates cannot establish a measured global cause. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review of this extension is pending.
 
 ## Settle with implementation
 
@@ -213,6 +224,7 @@ See [catalogue contract and storage](../data/catalogue/README.md). API collectio
 the repo root on Python's test path because existing integration fixtures import `api.tests`.
 Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
 
+
 ### Core engine extraction and boundary (1 December 2026)
 
 Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
@@ -261,6 +273,7 @@ These implemented outcomes supersede the earlier open solver-outcome/revision im
 proposals above; broader B intake/persistence decisions and human boundary review remain open.
 See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
 and the held-out final evaluation are not supplied by this extraction.
+
 
 
 ### Ideas intake (2026-12-01, Dennis request)
@@ -464,3 +477,34 @@ Intake request/response shapes move into schema with backward-compatible API imp
 ### Backend feedback completion boundary (2 December 2026, Nam)
 
 Nam chose backend/catalogue work only. The existing agent now has a real catalogue search/selection adapter; intake reads the configured source vocabulary, while request-time eligibility remains separate. Current exclusions and unmeasured ownership cannot silently remove requirements. The priority conversion preserves the established agent/solver conventions. No UI adaptation, new agent tool, catalogue approval without evidence or theme-assignment filtering was introduced. B owns live cards/state/Furnish wiring, and humans supply missing installed specifications/permission and UAT. See [review handoff](pr-feedback-handoff.md).
+
+
+## 3 December review correction: release context and bounded recovery
+
+Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
+Ishani must review the changed contract. Verification.context_hash binds the full
+trusted policy, products, access, delivery, required items and pins. Legacy records
+remain readable but cannot pass can_show_plan without a new context-bound check.
+The existing independent checker context serialization is moved into the shared
+schema, retaining its byte identity; solver predicates remain independent.
+
+Unresolved search is unknown feasibility. Recovery may remove an eligible optional
+item and retry within at most three revisions, without inventing a geometric cause.
+Time and candidates remain one total request allowance, apportioned across remaining
+rounds when revisions are possible. Invalid input and errors still stop. These code
+corrections do not establish human source validation, live integration or K2 results.
+
+## 3 December: live catalogue storage and minimal UI integration (Nam)
+
+Nam authorized real catalogue data in the existing Picks/Furnish UI while preserving
+Dennis's design, with Neon development imported first and local PostgreSQL second.
+Reuse immutable JSONB catalogue storage and the existing in-memory cosine recommender;
+store snapshot-bound media/vectors in one immutable retrieval bundle, published atomically
+with expected-current pointers. No new vector database or fictional runtime fallback.
+Only current eligible variants supply display/solver facts. Unconfirmed image rights
+remain explicit and supply no display URL; database import does not grant permission.
+
+Shared owners: Nam (A), Zishan/Ishani (B), Dennis for UI review. Nam also authorized
+up to EUR5 total for image-plus-sourced-text embeddings, a development comparison and
+small live smoke tests. The image-only vectors stay intact; no paid call or promotion
+has occurred yet. This allowance excludes final held-out/KPI/baseline runs.

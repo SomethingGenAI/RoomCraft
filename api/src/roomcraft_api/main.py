@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .catalogue_routes import router as catalogue_router
 from .config import get_settings
 from .db import close_pool, get_pool
 from .intake.routes import router as intake_router
@@ -38,4 +39,5 @@ def health() -> dict[str, str]:
 
 router.include_router(intake_router)
 router.include_router(planning_router)
+router.include_router(catalogue_router)
 app.include_router(router)

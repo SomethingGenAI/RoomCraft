@@ -154,6 +154,10 @@ export interface SolveResult {
   elapsed_s: number;
   reason: string;
   /**
+   * Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.
+   */
+  conflicts?: Violation[];
+  /**
    * A bounded grid-aligned feasibility search followed a failed walkway check.
    */
   grid_search_attempted?: boolean;
@@ -352,6 +356,7 @@ export interface PurchaseLine {
    */
   product_id: string;
   quantity: number;
+  title: string;
   product_url: string;
   /**
    * Amount in whole euro cents.
@@ -455,6 +460,10 @@ export interface Verification {
    * compute_input_hash() of the room and plan inputs this result was made for.
    */
   input_hash: string;
+  /**
+   * Trusted verification context identity. Legacy records require rechecking.
+   */
+  context_hash?: string | null;
   /**
    * Product prices plus order charges or legacy per-item delivery.
    */
@@ -784,6 +793,7 @@ export interface AssemblyPart {
    */
   retailer_id: string;
   variant_id: string;
+  title: string;
   product_url: string;
   quantity: number;
   identity_evidence: Evidence;
@@ -955,6 +965,7 @@ export interface CatalogueProduct {
   retailer_id: string;
   variant_id: string;
   product_url: string;
+  title: string;
   /**
    * Reviewed use configuration or a material difference from the retailer image.
    */
@@ -1165,6 +1176,64 @@ export interface VariantGroup {
    */
   evidence: [Evidence, ...Evidence[]];
   configuration: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueProductView".
+ */
+export interface CatalogueProductView {
+  facts: GroundedCatalogueProduct;
+  title: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  colour_label: string | null;
+  image_url: string | null;
+  image_alt: string;
+  photo_status: "ready" | "missing" | "rights_unconfirmed" | "restricted" | "permission_expired";
+  compatible_variant_product_ids: string[];
+  price_checked_at: string;
+}
+/**
+ * Code-selected trusted numbers plus explicitly untrusted text for the existing agent.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "GroundedCatalogueProduct".
+ */
+export interface GroundedCatalogueProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  variant_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  category: string;
+  /**
+   * Amount in whole euro cents.
+   */
+  merchandise_cents: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  width_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  depth_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  height_cm: number;
+  product_url: string;
+  /**
+   * @maxItems 100
+   */
+  source_attribute_tags: string[];
+  untrusted_retailer_text: string;
+  configuration_note?: string | null;
 }
 /**
  * Current approved quote choices, deliberately not a resolved DeliveryContext.
@@ -1472,46 +1541,6 @@ export interface CatalogueRAGContext {
   fulfilment_mode: "delivery" | "self_transport";
   requires_plan_verification?: true;
   delivery_cost_status: "complete_order_quote_required" | "self_transport_stock_unconfirmed";
-}
-/**
- * Code-selected trusted numbers plus explicitly untrusted text for the existing agent.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "GroundedCatalogueProduct".
- */
-export interface GroundedCatalogueProduct {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  product_id: string;
-  variant_id: string;
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  category: string;
-  /**
-   * Amount in whole euro cents.
-   */
-  merchandise_cents: number;
-  /**
-   * Length in whole centimetres, > 0.
-   */
-  width_cm: number;
-  /**
-   * Length in whole centimetres, > 0.
-   */
-  depth_cm: number;
-  /**
-   * Length in whole centimetres, > 0.
-   */
-  height_cm: number;
-  product_url: string;
-  /**
-   * @maxItems 100
-   */
-  source_attribute_tags: string[];
-  untrusted_retailer_text: string;
-  configuration_note?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -2268,6 +2297,24 @@ export interface DerivedClearance {
    */
   policy_id: string;
   source_url: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueView".
+ */
+export interface CatalogueView {
+  catalogue_snapshot: string;
+  bundle_id: string;
+  products: CatalogueProductView[];
+  available_categories: string[];
+  excluded: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string[];
+  };
+  assessed_at: string;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4755,6 +4802,7 @@ export interface ShoppingLine {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   product_id: string;
+  title: string;
   product_url: string;
   quantity: number;
   /**
@@ -4859,4 +4907,177 @@ export interface SolveLimits {
   max_candidates: number;
   random_seed?: number;
   num_workers?: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "StyleRecommendationsRequest".
+ */
+export interface StyleRecommendationsRequest {
+  catalogue_snapshot: string;
+  preference_revision: number;
+  style_text: string;
+  /**
+   * Amount in whole euro cents.
+   */
+  budget_cents: number;
+  /**
+   * @maxItems 20
+   */
+  categories?:
+    | []
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string]
+    | [string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ];
+  limit?: number;
+  /**
+   * @maxItems 500
+   */
+  feedback?: ProductFeedback[];
+  /**
+   * @maxItems 500
+   */
+  exclude_product_ids?: string[];
+  /**
+   * @maxItems 64
+   */
+  disliked_attribute_tags?: string[];
+  postal_code?: string;
+  fulfilment_mode?: "delivery" | "self_transport";
+  pickup_store_id?: string | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "StyleRecommendationsResponse".
+ */
+export interface StyleRecommendationsResponse {
+  ranking: CatalogueRecommendations;
+  products: CatalogueProductView[];
 }

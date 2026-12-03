@@ -7,6 +7,10 @@ media rights and proposed aesthetics remain distinct; none replaces plan verific
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
 
+`CatalogueView` and `StyleRecommendationsRequest/Response` also define the database-backed
+HTTP boundary for Picks/Furnish. The browser sends style text, IDs and revisions; it never
+supplies vectors or approved facts. See [the import and HTTP runbook](../docs/live-catalogue.md).
+
 **Source of truth: the Pydantic models in `roomcraft_schema/`.** Everything in
 `json/` and `ts/` is generated. Don't edit it by hand; CI fails if it is out of date.
 
@@ -49,11 +53,12 @@ has every item placed, and `total_cents` equals price plus delivery of the items
 `check_plan_against_room()` checks that a plan matches its room (revision, owned
 items kept or replaced, fixed items not moved).
 
-**Before showing a plan**, call `can_show_plan(plan, room)`. It is true only if
-the plan matches the room (`check_plan_against_room()`), the verification's
-`input_hash` matches the current inputs and the check passed. The hash covers the
-room and everything in the plan except preferences, so any later change makes the
-verification outdated.
+**Before showing a plan**, server code calls can_show_plan(plan, room, context) with
+its current trusted VerificationContext. Both the input hash and context hash must
+match and verification must have passed. Missing context and legacy verifications
+without a context hash require a fresh check. is_verification_current(plan, room)
+is a structural identity helper, not a release gate. Hashes do not authenticate
+client/model-created results.
 
 **Whether furniture fits is not checked here.** That is the solver and the
 [independent checker](../solver/README.md) (ROO-19). Before backend release, also require
@@ -67,6 +72,10 @@ The browser's structural display gate cannot authenticate trusted product facts.
 and user intake. It is never supplied by a model as evidence that its own selection fits.
 `SolveResult` releases a plan only with an independently passed report; timeout, exhausted
 search and errors release no plan. `RecoveryResult` records at most three revisions.
+`SolveResult.conflicts` is optional for existing callers and holds proven selection/fixed
+placement violations only on an infeasible outcome. Its `report` instead describes the
+particular checked placements; unplaced items are not proof of a geometric conflict.
+Recovery prefers proven conflict facts when assembling `feedback.violations`.
 
 Product snapshots and owned furniture carry four local directional clearances, rotated with
 the footprint. Each access side is explicit. Optional standing headroom applies to the entire

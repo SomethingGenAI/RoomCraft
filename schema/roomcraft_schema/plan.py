@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
-from typing import Annotated, Literal
+from typing import TYPE_CHECKING, Annotated, Literal
 
 from pydantic import AwareDatetime, Field, model_validator
 
@@ -17,6 +17,9 @@ from .commerce import DeliverySummary, PurchaseLine
 from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
 from .installation import WallAnchoring
 from .room import Room
+
+if TYPE_CHECKING:
+    from .checking import VerificationContext
 
 # --- Selection -----------------------------------------------------------------
 
@@ -180,6 +183,11 @@ class Verification(StrictModel):
     input_hash: str = Field(
         pattern=r"^sha256:[0-9a-f]{64}$",
         description="compute_input_hash() of the room and plan inputs this result was made for.",
+    )
+    context_hash: str | None = Field(
+        default=None,
+        pattern=r"^sha256:[0-9a-f]{64}$",
+        description="Trusted verification context identity. Legacy records require rechecking.",
     )
     total_cents: Cents = Field(
         description="Product prices plus order charges or legacy per-item delivery."
@@ -423,6 +431,17 @@ def is_verification_current(plan: Plan, room: Room) -> bool:
     )
 
 
-def can_show_plan(plan: Plan, room: Room) -> bool:
-    """The display gate: the verification is current for this room and it passed."""
-    return is_verification_current(plan, room) and plan.verification.passed
+def can_show_plan(plan: Plan, room: Room, context: VerificationContext | None = None) -> bool:
+    """Release/display gate for server-owned records and the exact trusted context.
+
+    Missing context or a legacy unbound verification requires a fresh backend check.
+    Hashes establish identity, not authenticity; never accept client-created checks.
+    """
+    from .checking import context_hash
+
+    return (
+        context is not None
+        and is_verification_current(plan, room)
+        and plan.verification.passed
+        and plan.verification.context_hash == context_hash(context)
+    )

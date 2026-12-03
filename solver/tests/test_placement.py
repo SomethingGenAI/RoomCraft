@@ -85,7 +85,7 @@ def test_places_and_verifies_without_mutating_proposal(
     assert result.attempts >= 1
     assert verify_plan(room, result.plan, context).passed
     assert report_is_current(result.report, room, result.plan, context)
-    assert can_show_plan(result.plan, room)
+    assert can_show_plan(result.plan, room, context)
     assert plan.model_dump() == original
 
 
@@ -416,3 +416,23 @@ def test_failed_independent_gate_never_releases_candidate(
     result = solve_layout(room, plan, context, limits)
     assert result.status == "error"
     assert result.plan is None
+
+
+@pytest.mark.parametrize("change", ["policy", "pins", "access", "products"])
+def test_display_gate_requires_the_exact_trusted_context(
+    room: Room, plan: Plan, context: VerificationContext, change: str
+) -> None:
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=5, max_candidates=30))
+    assert result.status == "verified"
+    assert not can_show_plan(result.plan, room)
+    assert can_show_plan(result.plan, room, context)
+    if change == "policy":
+        context.policy.walkway_width_cm += 1
+    elif change == "pins":
+        context.pinned_placements = [result.plan.placements[0]]
+        context.pinned_product_ids = {"cabinet": "test_product"}
+    elif change == "access":
+        context.access_sides["cabinet"] = ["back"]
+    else:
+        context.products["test_product"].price_cents += 1
+    assert not can_show_plan(result.plan, room, context)
