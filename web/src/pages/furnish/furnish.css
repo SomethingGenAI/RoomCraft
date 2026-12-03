@@ -45,6 +45,7 @@
   .studio-filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
   .studio-filters p { font-size: 10px; color: var(--muted); margin-top: 8px; }
   .studio-product-list { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 12px; }
+  .studio-plan-list { padding-block: 10px; }
   .studio-product { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); cursor: grab; }
   .studio-product > img { width: 96px; height: 120px; object-fit: contain; border-radius: 6px; background: #faf9f7; border: 1px solid #efebe5; }
   .studio-product-copy { min-width: 0; }
