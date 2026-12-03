@@ -22,6 +22,7 @@ the other earlier products are offered to the agent again; the new plan is verif
 from __future__ import annotations
 
 import json
+import logging
 import tempfile
 import time
 from collections.abc import Callable, Mapping
@@ -61,6 +62,8 @@ from .intake.catalogue_terms import catalogue_terms
 from .llm_client import plan_cost_ledger
 from .llm_tasks import TextGenerator
 from .orchestrator import PlanningInputs, PlanningOutcome, input_status, plan_room
+
+logger = logging.getLogger(__name__)
 
 _SPEND_CODES = {
     "PLAN_API_SPEND_LIMIT": "PLAN_API_SPEND_LIMIT",
@@ -326,9 +329,17 @@ def run_planning(
     as_of = now()
 
     def finish(outcome: PlanningOutcome, explanation: Explanation | None = None) -> PlanningResult:
-        return PlanningResult(
-            outcome, explanation, ledger.accounted_eur, time.monotonic() - started
+        elapsed = time.monotonic() - started
+        # Include preflight/initial embedding time and zero-call rejections. B's orchestrator
+        # still logs detailed model/recovery metrics for requests that reach its loop.
+        logger.info(
+            "planning_service status=%s elapsed_s=%.2f ledger_eur=%s input_rejection=%s",
+            outcome.status,
+            elapsed,
+            ledger.accounted_eur,
+            (outcome.rejection or {}).get("reason"),
         )
+        return PlanningResult(outcome, explanation, ledger.accounted_eur, elapsed)
 
     validation = validate_catalogue(
         runtime.catalogue,

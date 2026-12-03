@@ -65,3 +65,9 @@ schema generation/freshness passed. Web checks are left to the parent's combined
 no-database-mutations scope leaves those skipped. No UI files, database contents, external
 services or held-out evaluation were changed. Human A/B review, live provider output/latency
 and parent-owned browser planning/edit acceptance remain open. No human approval is inferred.
+
+A subsequent content-free service log records total request timing, accounted spend and the
+stable input rejection code, including early preflight and initial embedding time. B's detailed
+orchestrator/recovery metrics remain intact. This logging-only follow-up passed 31 focused
+service/boundary/limit cases and five strengthened zero-provider/logging assertions. The full
+2,332-pass result above precedes this follow-up; the full suite was not repeated for logging.
