@@ -373,3 +373,40 @@ def test_turn_state_from_intake_and_schema_room() -> None:
     assert state.owned_item_ids == {"own_bed"}
     assert state.room_feature_ids == {"door_1", "win_1", "rad_1"}
     assert "colour_black" in state.disliked_attribute_tags
+
+
+@pytest.mark.parametrize(
+    "error", [ValueError("private catalogue text"), json.JSONDecodeError("bad", "x", 0)]
+)
+def test_backend_corruption_is_unavailable_not_a_bad_model_query(
+    error: Exception,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    def broken(query: CatalogQuery) -> list[CatalogHit]:
+        raise error
+
+    d = ToolDispatcher(TurnState(), search=broken)
+    result = d.dispatch("search_catalog", {"category": "desk", "style": "oak"})
+    assert result["reason"] == "catalogue_unavailable"
+    assert "catalogue_search_failed" in caplog.text
+    assert "private catalogue text" not in caplog.text
+
+
+def test_successful_reselection_invalidates_previous_layout_preferences() -> None:
+    d = searched()
+    assert select(d, ("desk-1", 1))["status"] == "received"
+    assert prefs(d, {"type": "against_wall", "item": "desk-1", "weight": 1})["status"] == "received"
+    assert select(d, ("desk-2", 1))["status"] == "received"
+    assert d.state.preferences is None
+
+
+def test_only_typed_bad_query_is_reported_as_invalid() -> None:
+    from roomcraft_api.agent_tools import CatalogQueryError
+
+    def invalid(query: CatalogQuery) -> list[CatalogHit]:
+        raise CatalogQueryError("bad category")
+
+    result = ToolDispatcher(TurnState(), search=invalid).dispatch(
+        "search_catalog", {"category": "desk", "style": "oak"}
+    )
+    assert result["reason"] == "invalid_catalogue_query"

@@ -25,6 +25,7 @@ code maps to catalogue categories (``intake.catalogue_terms``).
 from __future__ import annotations
 
 import copy
+import logging
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -41,6 +42,13 @@ from .intake.models import CatalogueTerms, WishProfile
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
 # needs the plain pattern in the function declarations.
+logger = logging.getLogger(__name__)
+
+
+class CatalogQueryError(ValueError):
+    """An invalid caller query, distinct from catalogue corruption or provider failure."""
+
+
 _ID_PATTERN = r"^[a-z][a-z0-9_-]{0,63}$"
 
 
@@ -204,9 +212,10 @@ class TurnState:
 
     ``must_have_categories`` are intake categories (bed, desk, lighting, ...) from the wish
     intake plus the user's choices. A must-have is covered by a selected product whose catalogue
-    category serves it (``CATEGORY_TO_CATALOGUE``, e.g. lighting -> floor_lamp) or by owned
-    furniture of that category (AGENTS.md: never remove must-have items). Pinned products count
-    as known; the orchestrator puts their categories in ``product_categories``.
+    category serves it (``CATEGORY_TO_CATALOGUE``, e.g. lighting -> floor_lamp) or by a confirmed
+    category mapping for measured retained owned furniture (AGENTS.md: never remove must-have
+    items). Pinned products count as known; the orchestrator puts their categories
+    in ``product_categories``.
     """
 
     pinned_product_ids: frozenset[str] = frozenset()
@@ -327,6 +336,16 @@ class ToolDispatcher:
         self.state = state
         self._search = search
 
+    def input_rejection(self) -> dict[str, object] | None:
+        """Known unsupported requirements cannot be resolved by more model calls."""
+        if self.state.unsupported_must_have_categories:
+            return _rejected(
+                "propose_selection",
+                "unsupported_must_have",
+                categories=sorted(self.state.unsupported_must_have_categories),
+            )
+        return None
+
     def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
         tool = str(name or "")
         if tool not in TOOL_ARGS:
@@ -367,8 +386,16 @@ class ToolDispatcher:
                 "tool": "search_catalog",
                 "reason": "catalogue_unavailable",
             }
-        except ValueError:
+        except CatalogQueryError:
             return _rejected("search_catalog", "invalid_catalogue_query")
+        except Exception as exc:
+            # Log classification only: exception text may contain user or retailer data.
+            logger.warning("catalogue_search_failed error_type=%s", type(exc).__name__)
+            return {
+                "status": "unavailable",
+                "tool": "search_catalog",
+                "reason": "catalogue_unavailable",
+            }
         # Code enforces the filters too, whatever the search backend returned.
         hits = [
             h
@@ -441,6 +468,7 @@ class ToolDispatcher:
         if missing_must:
             return _rejected("propose_selection", "must_have_missing", categories=missing_must)
         self.state.selection = args
+        self.state.preferences = None
         return {
             "status": "received",
             "tool": "propose_selection",

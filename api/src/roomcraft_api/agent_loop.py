@@ -31,7 +31,7 @@ from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
 
-StopReason = Literal["complete", "step_limit", "no_tool_call", "incomplete"]
+StopReason = Literal["complete", "step_limit", "no_tool_call", "incomplete", "input_rejected"]
 
 
 @dataclass
@@ -84,6 +84,10 @@ def run_agent_round(
         stop_reason="step_limit", steps=0, history=history, prompt_id=prompt_id
     )
     for _ in range(limits.agent_max_steps):
+        if rejection := dispatcher.input_rejection():
+            result.stop_reason = "input_rejected"
+            result.rejections.append(str(rejection["reason"]))
+            break
         llm = client.generate(history, purpose="agent", config=config, prompt_id=prompt_id)
         result.llm_results.append(llm)
         result.steps += 1
