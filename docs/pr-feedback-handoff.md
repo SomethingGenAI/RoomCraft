@@ -11,10 +11,15 @@ as request aliases, keeping canonical `shelving`/`lighting` output and protected
 See the [request/response mapping](intake-catalogue-boundary.md). Changed-head review remains
 with Nam (A), Dennis/Zishan (B); earlier #33 approval does not approve this new correction.
 
-Zishan published structured recovery on #36 at e732675 and prompt #38 at 4b9bbe7. B owns
-the live HTTP/session/UI wiring. His [PR31 response](https://github.com/SomethingGenAI/RoomCraft/pull/31#issuecomment-7375143596)
-assigns R3–R5 to his #38 follow-up (failed-attempt metrics and honest dev scoring), and R2
-to the shared #39 ledger attachment. Those follow-ups are not claimed complete here.
+Approved #39 at 70153d5 is integrated into this #35 branch: one sequential EUR ledger
+and the embedding hook reserve before each paid attempt; zero allowance sends no embedding
+request. Zishan's published #36 integration is 251ba05; #38 is d84060a and his request-level
+generation/retry/fallback ledger branch is 7699631. His #39 approval is for 70153d5.
+B retains HTTP/session/UI wiring and cross-request concurrency. Nam's offline review of the
+published B branch passed 193 focused tests and found three remaining evidence/error cases:
+missing raw text counted raw-safe; nested generation retries absent from intake metrics; and
+embedding spend exhaustion escaping plan_room instead of returning a spend-limit outcome.
+See [round-6 evidence and B acceptance](pr-review-integration-round6-2026-12-03.md).
 
 ## One flow
 
@@ -119,7 +124,9 @@ software checks do not establish K4 human ratings, K5 UAT or full K6 medians. No
 | [#34](https://github.com/SomethingGenAI/RoomCraft/pull/34) | A’s #29, incorporating #33/#31/#32 | Runtime prerequisites, combined schemas/settings and preserved request logging. |
 | [#35](https://github.com/SomethingGenAI/RoomCraft/pull/35) | #34 | Catalogue search/selection adapter, live intake capabilities and this handoff. |
 
-All three are draft review PRs and ultimately merge sequentially into main after prerequisites.
+All three remain unmerged to main and ultimately land sequentially after prerequisites and review.
+#35 additionally contains the approved #39 accounting contract; B request/session attachment
+is separate. Current PR states and head-specific approvals remain authoritative.
 The existing A #18–23 and #26–29 branches carry the setup/LF fixes; B’s branches were not pushed.
 Historical first-feedback local combined checks passed: 2,105 Python tests including all 20 PostgreSQL cases,
 web build/lint/98 tests under Node22.22.2, generated schema freshness, Ruff/format, settings
