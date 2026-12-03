@@ -25,12 +25,44 @@ subsequently merged as `8049ff2`, and Nam accepted four furniture facings for th
 Current implementing sections below describe this review stack; A/B review of those additions
 remains pending.
 
+- 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
+  bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
+  desks 12, chairs 12, wardrobes 8, shelves/bookcases 10, drawers 8, bedside/side tables 12,
+  other seating 8, coffee/dining tables 6, lamps 6, rails/other 6. Nam owns the data work;
+  Luis reviews A coverage and Zishan/Ishani review category compatibility. Target before
+  the midterm freeze; the official date remains unconfirmed (ROO-22 currently targets
+  8 December). This is a proposed future mix, not 100 approved products or permission to
+  delete current useful entries before replacements are eligible. Prioritise new useful
+  families and affordable combinations over colour variants. Storage facts and a second
+  retailer remain ROO-104/106 dependencies.
+- 2 December, ROO-107: retain sourced colour/material exclusions and image/text embedding
+  ranking; PR28's Scandinavian/minimal/cosy/industrial themes remain proposed audit labels,
+  not runtime hard filters. Nam proposes this existing four-theme vocabulary for B's wish
+  examples, with subjective product labels requiring human review. No second taxonomy or
+  mandatory theme-tag gate; Zishan/Ishani alignment remains open.
+- 2 December, PR19 storage deviation: image vectors currently live in a versioned JSON
+  artifact plus local cache and are loaded for in-memory cosine ranking, instead of being
+  stored alongside products in PostgreSQL as proposed. Keep this bounded 80-product path
+  for the beta, pending team acceptance. Snapshot/model/image hashes prevent stale joins;
+  operators must deploy the compatible vector file with catalogue updates. Missing or
+  incompatible vectors exclude retrieval hits. A database move is not required for this
+  review pass. Owners Nam/Luis (A), Zishan/Ishani (B); Neon population remains ROO-35.
+
 Awaiting review; move to Accepted when approved.
 
 - 2 December, PR20 review — **proposed dataset-validation deviation**, owners Nam/Luis (A), Ishani (B): the proposal's zero product-checker violations on source layouts is unmet. The source-rule audit passed 20/20; only 9/20 layouts are representable after conversion, and 5/9 pass the stricter product checker. Preserve both denominators and failures; team acceptance is pending, not inferred from this documentation.
 - 2 December, PR20 review — **proposed language-data deviation**, owners Nam (A), Ishani/Zishan (B): the 20 dev wishes/20 edits and expected answers are AI-authored, unlike the proposal's team/pilot-user origin. Require two actual human label reviews before treating these as reference truth for prompt tuning. Align the evaluation projections with B's existing WishProfile/EditCommand through a reviewed adapter; do not add a competing application schema. ROO-22 tracks measured rooms, independent held-out authoring and the actual freeze; individual collectors/reviewers and the official date remain unconfirmed.
 
 - Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
+- 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
+  flow as the implementation priority. The active catalogue uses the normal German
+  subtotal tariff; ordinary-price checks enforce its actual conditions. Exact-basket
+  support remains for the dated illustrative snapshot and compatibility, not a second
+  default shopping flow. Retain wall-anchor validation where products require it; missing
+  evidence keeps those products out. No new acquisition framework, delivery settings,
+  optional Feng Shui or evaluation framework in this review pass. Existing backend fields
+  do not commit B to exposing every setting. Nam/Luis (A) and Zishan/Ishani (B) still need
+  to agree the application-supported subset; do not silently change shared contracts.
 
 - Shared room/plan schema v1 (ROO-16) — see [below](#shared-roomplan-schema-v1-roo-16). Replaces the open "shared schema" choice (JSON Schema/consumer generation, origin/axes, versioning, money precision).
 - Rotation 0°/90°/180°/270° (direction the front faces), axis-aligned, instead of the proposal's 0°/90° — see [Rotation and placement](#rotation-and-placement). Proposed by Luis on 25 Nov 2026; changes the solver/checker boundary, so it needs an owner from each subgroup. AGENTS and ROO-19 already describe it; revert both if it is rejected. Subgroup B's editor (ROO-44) depends on it, so Ishani's review is needed before the editor builds rotation.
@@ -264,6 +296,53 @@ These implemented outcomes supersede the earlier open solver-outcome/revision im
 proposals above; broader B intake/persistence decisions and human boundary review remain open.
 See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
 and the held-out final evaluation are not supplied by this extraction.
+
+### Ideas intake (2026-12-01, Dennis request)
+
+Status: implemented UI request, pending team confirmation. This records the requested
+preview behaviour, not an accepted team decision or approval of a backend contract.
+
+PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above style,
+budget and must-have controls, without the static original-room photo. Inputs live in
+the React flow state; there is no durable persistence. Following ani-ib's review, all
+Ideas inputs survive room replacement and Reset; only photos are cleared by those actions.
+Only the explicit budget input sets the limit (whole euros, €0–100,000, following Dennis's
+2026-12-02 feedback). Spinner steps are €1; fractional inputs are rejected rather than
+rounded. Domain money remains integer cents. Invalid or missing budgets block Picks and
+later steps, including visited tabs.
+Free text is retained as text and cannot change money, geometry or owned items.
+This is local UI intake, not an AI conversation or a verified planning result. Shared wish
+schema/API mapping, model replies and mandatory solver verification remain integration work;
+no schema or backend contract changes are introduced here.
+
+Ideas visual revision (2026-12-01, Dennis feedback): the supplied `roomcraft-ideas.html`
+supersedes the stacked panel layout above. Use one divided workspace with wishes on the
+left and vertically grouped preferences on the right, stacking on mobile. Wish rows can
+be removed; counts and selection ticks reflect the same session state. Keep the existing
+application header, navigation, footer and budget validation.
+
+PR #13 review fixes: each wish has a stable local ID; the local intake accepts up to
+20 wishes of 2,000 characters, with deletion freeing a slot. Only additions scroll the list;
+mobile empty lists use only their content height. Budget interaction state persists across
+steps so invalid inputs keep their error message on return. The intake limit is a local
+preview safeguard pending team confirmation; backend prompt/input limits still need
+their own validation when the intake API is agreed.
+
+Review follow-up (2026-12-02): must-have choices store stable local IDs separately from
+display labels (`shelf` / Shelving, `lamp` / Lighting, as requested in review).
+The newer, unmerged ROO-94 intake branch uses `shelving` / `lighting` profile terms and
+maps them to catalogue IDs; reconciling those terms remains part of API integration.
+No backend contract is changed here. Budget errors use an always-mounted alert region.
+
+Selection layout (2026-12-02, Dennis feedback): reserve the checkmark space in every
+style/category chip and keep its font weight unchanged, so selecting options never
+changes their widths or row wrapping.
+
+Ideas robustness follow-up (2026-12-02): after adding a wish, keyboard focus returns to
+the composer. Removing a focused wish sends focus to its next neighbour, previous neighbour
+or the composer. The shared 2,000-character limit is enforced in the submit handler as well
+as the textarea; overlong input is retained for correction. The budget helper now reads
+"Your total limit." following Dennis's text-removal request.
 
 ### Branch naming (whole repo)
 
