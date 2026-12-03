@@ -53,8 +53,14 @@ class Settings(BaseSettings):
     # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
     agent_max_steps: int = Field(default=6, ge=1, le=20)
     agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
-    # One planning request (orchestrator): solve, checks and agent substitutions share these.
-    plan_time_limit_s: float = Field(default=25, gt=0, le=120, allow_inf_nan=False)
+    # One planning request (orchestrator): agent rounds, solve, checks and substitutions share
+    # the time limit. K6: first plan <= 120 s, edit <= 30 s, so the two get separate limits.
+    # 110 s leaves room under 120 s for intake and the response; Vercel's function limit must
+    # be at least as long, or the platform cuts the request off first.
+    plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
+    plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
+    # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
+    agent_prompt_version: int = Field(default=1, ge=1)
     plan_max_candidates: int = Field(default=20, ge=1, le=200)
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1

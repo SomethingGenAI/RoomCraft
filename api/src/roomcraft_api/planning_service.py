@@ -187,6 +187,7 @@ def run_planning(
     ledger: PlanCostLedger | None = None,
     producer_factory: ProducerFactory = gemini_producer,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
+    time_limit_s: float | None = None,
 ) -> PlanningResult:
     """Run one planning request end to end. Only a verified outcome carries a plan.
 
@@ -249,6 +250,7 @@ def run_planning(
                 inputs,
                 settings=settings,
                 ledger=ledger,
+                time_limit_s=time_limit_s,
             )
     except TurnStateError as exc:
         return finish(PlanningOutcome(input_status(exc), exc.reason, rejection=exc.as_result()))

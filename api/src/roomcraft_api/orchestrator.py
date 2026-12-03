@@ -47,7 +47,7 @@ from roomcraft_solver.recovery import solve_with_recovery
 
 from .agent_loop import AgentRoundResult, run_agent_round
 from .agent_selection import selection_from_agent
-from .agent_tools import ToolDispatcher, TurnStateError
+from .agent_tools import ToolDispatcher, TurnState, TurnStateError, _serves
 from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
@@ -187,6 +187,19 @@ def _room_summary(room: Room) -> dict[str, object]:
     }
 
 
+def _requirements(state: TurnState, catalogue: CatalogueFile) -> dict[str, object]:
+    """Code-known facts the agent needs to search well: which catalogue categories cover each
+    must-have and which categories exist at all. Intake mapping, not model output."""
+    return {
+        "must_have": {
+            must: sorted(_serves(must))
+            for must in sorted(state.must_have_categories - state.unsupported_must_have_categories)
+            if not state.owned_categories & set(_serves(must))  # owned furniture covers it
+        },
+        "catalogue_categories": sorted({p.category for p in catalogue.products}),
+    }
+
+
 def _selection_state(plan: Plan) -> list[dict[str, object]]:
     return [
         {"item": i.id, "product_id": i.product_id, "role": i.role, "pinned": i.pinned}
@@ -237,15 +250,20 @@ class _Planner:
         if feedback is not None:
             codes = {str(v["code"]) for v in feedback["violations"]}  # type: ignore[union-attr]
             state.violation_codes = frozenset(codes)
-        prompt = load_prompt("agent_system", 1)
+        prompt = load_prompt("agent_system", self.settings.agent_prompt_version)
+        values: dict[str, object] = {
+            "room": _room_summary(self.inputs.room),
+            "selection_state": _selection_state(plan),
+            "budget": format_eur(self.inputs.original.budget_cents),
+            "user_wish": self.inputs.user_wish,
+            "solver_feedback": feedback,
+            "revision_round": revision_round,
+            "max_revision_rounds": MAX_REVISION_ROUNDS,
+            "requirements": _requirements(state, self.inputs.catalogue),
+        }
+        # Each prompt version declares the values it uses; older versions ignore newer ones.
         system = prompt.render(
-            room=_room_summary(self.inputs.room),
-            selection_state=_selection_state(plan),
-            budget=format_eur(self.inputs.original.budget_cents),
-            user_wish=self.inputs.user_wish,
-            solver_feedback=feedback,
-            revision_round=revision_round,
-            max_revision_rounds=MAX_REVISION_ROUNDS,
+            **{key: value for key, value in values.items() if key in prompt.placeholders}  # type: ignore[arg-type]
         )
         result = run_agent_round(
             self.client,
@@ -312,8 +330,12 @@ def plan_room(
     *,
     settings: Settings | None = None,
     ledger: PlanCostLedger | None = None,
+    time_limit_s: float | None = None,
 ) -> PlanningOutcome:
     """Run one planning request. Only a ``verified`` outcome carries a plan.
+
+    ``time_limit_s`` is the request's whole time budget (agent rounds, solve, checks); it
+    defaults to ``plan_time_limit_s`` (a first plan). Edits pass ``plan_edit_time_limit_s``.
 
     ``dispatcher`` must be built by the caller from the intake profile and the measured room
     (e.g. ``AgentCatalogueSearch.turn_state_for``), with its search adapter attached.
@@ -328,7 +350,8 @@ def plan_room(
             raise TypeError("plan_room: a ledger needs a client with with_ledger()")
         client = bind(ledger)
     planner = _Planner(client, dispatcher, inputs, settings)
-    planner.deadline = started + settings.plan_time_limit_s
+    limit = settings.plan_time_limit_s if time_limit_s is None else time_limit_s
+    planner.deadline = started + limit
 
     def done(status: PlanningStatus, reason: str, **values: object) -> PlanningOutcome:
         if planner.spend_limited and status != "verified":
@@ -365,7 +388,7 @@ def plan_room(
     except ValueError as exc:
         return done("invalid_input", str(exc))
 
-    remaining = settings.plan_time_limit_s - (time.monotonic() - started)
+    remaining = limit - (time.monotonic() - started)
     if remaining <= 0:
         return done("not_verified", "time budget used up by the agent round", context=context)
     recovery = solve_with_recovery(
