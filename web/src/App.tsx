@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import Welcome from './pages/welcome/Welcome'
 import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
+import PicksPage from './pages/picks/PicksPage'
+import { createPicks } from './pages/picks/picks'
 import IdeasPage from './pages/ideas/IdeasPage'
 import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
@@ -24,6 +26,7 @@ export default function App() {
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
+  const [picks, setPicks] = useState(createPicks)
   const [wishes, setWishes] = useState(emptyWishes)
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
@@ -56,6 +59,7 @@ export default function App() {
     if (!room || example !== useExample) {
       setRoom(createRoom(example))
       setPhotos([])
+      setPicks(createPicks())
       setFurthestStep(0)
     }
     setUseExample(example)
@@ -65,6 +69,7 @@ export default function App() {
   function resetRoom() {
     setRoom(createRoom(true))
     setPhotos([])
+    setPicks(createPicks())
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -121,6 +126,8 @@ export default function App() {
               <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
             ) : step === 2 ? (
               <IdeasPage wishes={wishes} onChange={setWishes} />
+            ) : step === 3 ? (
+              <PicksPage picks={picks} onChange={setPicks} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
