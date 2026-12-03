@@ -76,3 +76,18 @@ overruns and producer recreation without resetting the operation's ledger. These
 the backend accounting contract, not a measured K6 result or B's live per-plan enforcement.
 ROO-109 stays open until B attaches generation and request/session lifetime, including
 failure/cancellation paths, and verifies the complete flow before live paid style queries.
+
+
+## 3 December integration/review update
+
+Zishan approved A's contract at #39 70153d5, now integrated into #35. His published
+ROO-109/generation-ledger branch 7699631 attaches request generation/retry/fallback accounting.
+Nam reviewed that branch offline: 193 focused tests passed. This supersedes any interpretation
+that B request accounting is still wholly unimplemented; it is not a persistent session layer.
+The same-session concurrency and live endpoint acceptance remain open with Zishan/Ishani.
+
+Review found nested retry metrics lose failed attempts, and embedding PLAN_API_SPEND_LIMIT
+escapes plan_room rather than producing the declared spend_limit status. The ledger retained
+both attempts' charges in the metrics probe; this is a reporting gap, not evidence that the
+ledger forgot those charges. Keep those B acceptance cases open before claiming the full flow.
+See [the exact review evidence](pr-review-integration-round6-2026-12-03.md).
