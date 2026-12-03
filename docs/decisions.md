@@ -262,6 +262,7 @@ proposals above; broader B intake/persistence decisions and human boundary revie
 See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
 and the held-out final evaluation are not supplied by this extraction.
 
+
 ### Ideas intake (2026-12-01, Dennis request)
 
 Status: implemented UI request, pending team confirmation. This records the requested
