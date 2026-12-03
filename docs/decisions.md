@@ -33,6 +33,16 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 2 December, ROO-109 / Luis's PR19 review: one sequential EUR ledger covers generation and
+  embedding attempts across a planning operation; reserve before calls and retain estimates
+  when usage is missing. USD conversion is explicit operator configuration, with no default
+  parity or live-rate service. A's embedding hook is implemented; B attachment to its existing
+  generation/orchestrator lifecycle remains pending. Owners Nam/Luis (A), Zishan/Ishani (B).
+  See [accounting contract and limits](api-cost-accounting.md).
+  3 December, Dennis R2: zero allowance is a valid no-spend state, not a configuration
+  error. Every paid reservation fails before a call. The contract remains sequential;
+  B owns shared request/session allowance and concurrency before claiming live enforcement.
+
 Awaiting review; move to Accepted when approved.
 
 - 3 December, Dennis's PR31 R1 and Zishan's ownership confirmation: Nam's shared intake
