@@ -4,6 +4,12 @@ The acquisition command fetches explicitly selected IKEA Germany or JYSK Germany
 pages and writes **new, unapproved review candidates**. It does not import a snapshot,
 approve products, update the database, schedule requests or change the input files.
 
+The [historical live receipt](acquisition-evidence/lisabo-20261128.md) records one successful
+IKEA page fetch. It establishes that the command worked then, not current access or permission.
+The 80-product expansion used separately captured source evidence; it was not produced by
+this acquisition batch. Keep this operator workflow small; catalogue refresh/review/import
+and Neon deployment are tracked with Luis in ROO-35.
+
 Run from the repository root with the existing Python environment. Select exact IDs from
 one or more candidate JSON files, or from a complete catalogue JSON file:
 

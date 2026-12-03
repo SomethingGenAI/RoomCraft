@@ -1450,6 +1450,13 @@
     "reason": {
       "type": "string"
     },
+    "conflicts": {
+      "description": "Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.",
+      "items": {
+        "$ref": "#/$defs/Violation"
+      },
+      "type": "array"
+    },
     "grid_search_attempted": {
       "default": false,
       "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",

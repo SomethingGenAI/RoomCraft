@@ -51,7 +51,15 @@ def test_exact_width_route_releases_and_one_cm_reduction_blocks(variant: str) ->
     accepted, blocked = evaluate_case(valid), evaluate_case(invalid)
     assert accepted.released and accepted.recheck_passed
     assert not blocked.released and blocked.error_type is None
-    assert blocked.outcome in {"search_limit", "timeout", "infeasible"}
+    assert blocked.outcome in {"search_limit", "timeout", "infeasible", "needs_substitution"}
+    if variant == "door":
+        # The core precheck now proves the 1 cm deficit before search. Recovery exposes
+        # that fact to its caller; without an agent it still releases no replacement.
+        assert blocked.recovery.attempts[-1].result.status == "infeasible"
+        assert any(
+            v.code == "NO_WALKWAY" and v.amount_cm == 1
+            for v in blocked.recovery.feedback.violations
+        )
     solved = accepted.recovery.attempts[-1].result.plan
     if variant == "corridor":
         pin = next(p for p in solved.placements if p.item == "chair")
