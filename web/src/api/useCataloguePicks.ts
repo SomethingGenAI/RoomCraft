@@ -34,6 +34,13 @@ function responsePicks(response: StyleRecommendationsResponse, request: StyleRec
   })
 }
 
+function browseProducts(catalogue: CatalogueView, request: StyleRecommendationsRequest): CatalogueProductView[] {
+  const blocked = new Set([...(request.exclude_product_ids ?? []),
+    ...(request.feedback ?? []).filter(vote => vote.vote === 'pass').map(vote => vote.product_id)])
+  return catalogue.products.filter(product => !blocked.has(product.facts.product_id) &&
+    product.facts.merchandise_cents <= request.budget_cents)
+}
+
 /** One room's transient choices. Late responses cannot replace newer preferences or a reset. */
 export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
   const [state, setState] = useState<State>(initial)
@@ -72,8 +79,8 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
           picks = responsePicks(result, query)
         } else {
           // No style requested: browse real products without inventing a query embedding.
-          picks = catalogue.products.filter(product => product.facts.merchandise_cents <= query.budget_cents)
-            .slice(0, 2).map(product => makePick(product, catalogue.products, product.compatible_variant_product_ids))
+          const products = browseProducts(catalogue, query)
+          picks = products.slice(0, 2).map(product => makePick(product, products, product.compatible_variant_product_ids))
         }
         if (version !== revision.current || controller.signal.aborted) return
         loadedBrief.current = brief; loadedReload.current = reload
@@ -102,10 +109,9 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
         const result = await recommendFurniture(query, controller.signal)
         next = responsePicks(result, query)[0] ?? null
       } else {
-        const passed = new Set(query.feedback?.filter(vote => vote.vote === 'pass').map(vote => vote.product_id))
-        const record = catalogue.products.find(product => !passed.has(product.facts.product_id) &&
-          !query.exclude_product_ids?.includes(product.facts.product_id) && product.facts.merchandise_cents <= query.budget_cents)
-        if (record) next = makePick(record, catalogue.products, record.compatible_variant_product_ids.filter(id => !passed.has(id)))
+        const products = browseProducts(catalogue, query)
+        const record = products[0]
+        if (record) next = makePick(record, products, record.compatible_variant_product_ids)
       }
       if (version !== revision.current || controller.signal.aborted) return
       apply({ ...current.current, picks: current.current.picks.map((pick, position) => position === index && next ? next : pick), loading: false })

@@ -134,4 +134,14 @@ describe('catalogue Picks state', () => {
     expect(result.current.error).toContain('interrupted')
     expect(recommendFurniture).toHaveBeenCalledTimes(2)
   })
+
+  it('browse replacement colours cannot repeat the other card or a passed SKU', async () => {
+    vi.mocked(loadCatalogue).mockResolvedValue({ ...catalogue, products: [white, desk, grey, lamp] })
+    const { result } = renderHook(() => useCataloguePicks({ ...wishes, style: '' }, true))
+    await waitFor(() => expect(result.current.picks).toHaveLength(2))
+    act(() => result.current.change(result.current.picks.map((pick, index) => index ? { ...pick, vote: 'pass' } : { ...pick, vote: 'like' })))
+    await waitFor(() => expect(result.current.picks[1].product.id).toBe('grey_chair'))
+    expect(result.current.picks[1].product.variants.map(variant => variant.id)).toEqual(['grey_chair'])
+    expect(recommendFurniture).not.toHaveBeenCalled()
+  })
 })

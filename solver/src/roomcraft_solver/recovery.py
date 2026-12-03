@@ -18,6 +18,7 @@ from roomcraft_schema.solving import (
 
 Substitute = Callable[[Plan, RecoveryFeedback], Plan | None]
 DeliveryResolver = Callable[[Plan, float], DeliveryContext]
+MAX_REVISION_ROUNDS = 3  # Accepted product policy; initial attempt is round zero.
 
 
 def solve_with_recovery(
@@ -90,7 +91,7 @@ def solve_with_recovery(
     rule_due = True
     source = "initial"
     removed = None
-    for revision in range(4):
+    for revision in range(MAX_REVISION_ROUNDS + 1):
         remaining = limits.time_limit_s - (monotonic() - started)
         candidates = limits.max_candidates - used_candidates
         if remaining <= 0 or candidates <= 0:
@@ -135,7 +136,11 @@ def solve_with_recovery(
                 # Reserve work for later revisions instead of letting the initial
                 # crowded selection consume the entire request. If no revision is
                 # possible, spend the remaining allowance on this selection.
-                rounds_left = 4 - revision if _optional(selection, protected) or substitute else 1
+                rounds_left = (
+                    MAX_REVISION_ROUNDS + 1 - revision
+                    if _optional(selection, protected) or substitute
+                    else 1
+                )
                 per_attempt = SolveLimits.model_validate(
                     {
                         **limits.model_dump(),
@@ -156,7 +161,7 @@ def solve_with_recovery(
             return finish("stopped")
         if feedback().remaining_time_s <= 0 or feedback().remaining_candidates <= 0:
             return finish("stopped", "Request resource budget exhausted before revision.")
-        if revision == 3:
+        if revision == MAX_REVISION_ROUNDS:
             return finish("revision_limit")
         choices = _optional(selection, protected)
         if choices and (rule_due or result.status != "infeasible" or substitute is None):

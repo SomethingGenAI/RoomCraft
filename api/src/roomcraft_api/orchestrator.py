@@ -43,7 +43,7 @@ from roomcraft_schema.checking import AccessSide, CheckPolicy, CheckReport, Veri
 from roomcraft_schema.commerce import PurchaseIdentity
 from roomcraft_schema.solving import RecoveryFeedback, RecoveryResult
 from roomcraft_solver.checker import report_is_current, verify_plan
-from roomcraft_solver.recovery import solve_with_recovery
+from roomcraft_solver.recovery import MAX_REVISION_ROUNDS, solve_with_recovery
 
 from .agent_loop import AgentRoundResult, run_agent_round
 from .agent_selection import selection_from_agent
@@ -66,8 +66,6 @@ _EMBEDDING_SPEND_REASONS = {
     "PLAN_API_SPEND_LIMIT": "PLAN_API_SPEND_LIMIT",
     "SPEND_LIMIT": "EMBEDDING_SPEND_LIMIT",
 }
-
-MAX_REVISION_ROUNDS = 3  # AGENTS.md; enforced by solve_with_recovery
 
 PlanningStatus = Literal[
     "verified",  # released: every check passed for this exact room, selection and context

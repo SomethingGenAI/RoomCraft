@@ -13,7 +13,8 @@ interface Props {
 export default function PicksPage({ picks, onChange, loading = false, error = '', onRetry }: Props) {
   return <section className="picks-page" aria-label="Furniture picks">
     <div className="picks-intro">
-      <p>{loading ? 'Finding furniture for your ideas…' : 'Furniture selected for your ideas.'}</p>
+      <p>{loading ? 'Finding furniture for your ideas…' : error ? 'Furniture suggestions unavailable.'
+        : picks.length ? 'Furniture selected for your ideas.' : 'No furniture suggestions for these preferences.'}</p>
       {error && <p role="alert">{error} <button type="button" className="secondary" onClick={onRetry}>Try again</button></p>}
       <p role="status">{picks.filter(pick => pick.vote === 'like').length} of {picks.length} liked</p>
     </div>
