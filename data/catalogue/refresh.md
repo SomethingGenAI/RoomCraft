@@ -82,3 +82,67 @@ workflow explicitly before any refreshed product can become solver eligible.
 The isolated tests in `api/tests/test_catalogue_acquire.py` use authored source fragments
 and injected local transport only. A public smoke result is source/acquisition evidence,
 not a product approval, stock guarantee or permission for scheduled scraping.
+
+## Reviewed price/stock renewal
+
+The narrower offline renewal command emits a before/after price or stock diff and a new
+catalogue file with product approval cleared. It reuses the existing page/availability
+parsers and Approval type; it does not fetch, import, generate a reviewer, or change policy.
+
+For price, use the original catalogue supplied to acquisition and the successful retained
+body/receipt. The receipt must live in its unchanged completed run, beside the final manifest:
+
+```sh
+uv run python -m roomcraft_api.catalogue_renewal price old-catalogue.json PRODUCT_ID \
+  artifacts/catalogue-refresh/RUN/sources/000-0.body \
+  --receipt artifacts/catalogue-refresh/RUN/receipts/000.json --output pending-price.json
+```
+
+The receipt binds exact SKU, URL, original product hash, successful HTTP status, complete
+source bytes/hash and actual acquisition time. Missing/failed/incomplete/code-changing runs
+cannot renew dates. Parsed dimensions, title, image URL, use notes and packaging must match
+the archived source content apart from observation dates. Missing or changed structure, or
+a newly unavailable page, refuses this path: use general refresh and resolve its gaps.
+This strict comparison can refuse enriched records whose reviewed excerpts differ from the
+page parser; refusal requires full review, rather than weakening the comparison.
+
+Only the new price observation/date changes. Installation, mechanical clearance, access,
+assembly and component evidence retain their prior facts and dates; a base-page price cannot
+renew component prices/stock, delivery terms or separate structural sources. The retained
+image hash identifies previously acquired bytes; it does not assert that the current image
+bytes are unchanged or grant photo use. General refresh still clears image identity.
+
+For stock, use an actual separately captured response and acquisition time:
+
+```sh
+uv run python -m roomcraft_api.catalogue_renewal stock old-catalogue.json PRODUCT_ID response.json \
+  --source-url 'EXACT_PUBLIC_AVAILABILITY_URL' --postal-code 80331 \
+  --observed-at ACTUAL_ISO_ACQUISITION_TIME --output pending-stock.json
+```
+
+Stock uses the provider response timestamp, including when cached bytes were acquired later.
+Exact variant/postcode/type checks and source hash come from the existing adapter. Use
+`--item-type SPR` only for a source-confirmed combination. Other facts remain dated;
+new unavailable/unknown stock replaces the old state and blocks delivery eligibility.
+
+A real operator inspects the original and pending files, the printed diff, exact source
+bytes/receipt, retained assembly/installation/motion conclusions and any remaining issues.
+They supply an Approval JSON containing the printed **content_hash**, their actual
+**reviewed_by**, actual aware **reviewed_at**, and a truthful **rationale** explaining the
+scope and retained evidence. Code checks the hash and that review follows every observation;
+it cannot authenticate a human or establish the truth of their assertion. No sample here
+purports to be a completed human review. Re-run the same command with `--approval review.json`
+and a new `--output reviewed-renewal.json`. Never reuse the prior approval hash or invent dates.
+
+Run the current-date [expiry/eligibility command](README.md#current-date-expiry) before import.
+Use the existing catalogue store import with the emitted `expected_current` snapshot ID.
+For an active media/vector bundle, use the existing bundle validation/import with both
+current IDs; a changed catalogue requires matching sidecars and does not imply vector reuse.
+A concurrent replacement refuses import. Rebase the review on the actual head; do not
+blindly replace the expected ID. To roll back, import the original archived catalogue (and
+matching bundle where applicable) against the actual current IDs. This restores original
+dates, so expired evidence remains expired.
+
+Synthetic regression approvals and automated catalogue/source checks are software evidence.
+Actual operator approval, physical verification, licence review and team policy approval are
+separate; none was performed by this implementation.

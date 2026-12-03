@@ -172,6 +172,19 @@ Original source history and authors remain intact; integration commits are autho
 
 ### Operator source acquisition and refresh slice (1 December 2026)
 
+3 December review follow-up implements the requested narrow operator-reviewed renewal path
+without accepting new product facts or a new policy. It reuses acquisition receipts, source
+and postcode parsers, existing Approval records and immutable expected-current imports.
+Price renewal requires unchanged parsed structural evidence; missing/changed evidence refuses
+renewal and retains the general refresh invalidation path. Separately reviewed structural,
+assembly/component and image evidence retain their original dates. A real operator supplies
+the new exact-content approval; software cannot attest that a human reviewed it.
+The current-date expiry report keeps historical fixture tests reproducible and the existing
+30-day tolerance unchanged. No observation, human signoff, source fetch or database import
+was performed in this implementation. Boundary owners remain Nam/Luis (A), Ishani (B).
+
+Original slice record follows unchanged.
+
 Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's
 authorized PR split. Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This
 implements the existing operator workflow without new observations, policy acceptance or

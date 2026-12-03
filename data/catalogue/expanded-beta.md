@@ -1,10 +1,11 @@
-# Reviewed 80-product engineering catalogue
+# Source-checked 80-product engineering catalogue
 
 **30 November 2026:** 80 complete planning selections across 18 categories. All 80 pass
 explicit in-store shopping/self-transport planning; 78 pass home-delivery availability
 at 80331. EKENASET 60506898/40517906 remain unavailable for home delivery there.
-Self-transport store stock is **unconfirmed**. Reviews are automated and dated;
-physical measurements, human acceptance and final checkout remain pending.
+Self-transport store stock is **unconfirmed**. Source extraction, recorded review assertions
+and validation were automated and dated; these are not completed human source/use review.
+Physical measurements, human review/acceptance and final checkout remain pending.
 
 [Catalogue JSON](expanded-beta-catalogue.json) · [review evidence](expanded-beta-review-2026-11-30.json) ·
 [portable real image vectors](expanded-image-vectors-2026-11-30.json) · [solver support](../../docs/furniture-support.md).
@@ -27,6 +28,8 @@ and store bind verification identity; changing either requires fresh checks.
 The accepted local-demo freshness tolerance is 30 days for price, stock and delivery.
 Original observation dates and earlier explicit price expiry remain binding; cached
 output cannot renew them.
+Run the [current-date expiry report](README.md#current-date-expiry) for an operational
+assessment; the counts above describe 30 November, rather than ongoing availability.
 
 ## Product and use scope
 
