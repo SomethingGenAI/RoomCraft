@@ -545,3 +545,25 @@ test('Delete on the canvas confirms removal and the Properties action removes th
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
   expect(canvas).toHaveAccessibleName(/0 owned items/)
 })
+
+test('adds, checks, undoes and removes a sloped ceiling in Room properties', () => {
+  render(<App />)
+  openSample()
+  expect(screen.getByText(/For attic rooms/)).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Add sloped ceiling' }))
+  const slope = screen.getByRole('form', { name: 'Sloped ceiling on the top wall' })
+  expect(within(slope).getByLabelText('Height at the wall (cm)')).toHaveValue(125)
+  expect(within(slope).getByText(/rises from 125 cm at the wall to 250 cm, 150 cm into the room/)).toBeInTheDocument()
+  // A knee wall as high as the room is rejected with a message and blocks Continue.
+  fireEvent.change(within(slope).getByLabelText('Height at the wall (cm)'), { target: { value: '250' } })
+  expect(screen.getByText('The ceiling at the wall must be lower than the room height.')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+  expect(within(screen.getByRole('form', { name: 'Sloped ceiling on the top wall' })).getByLabelText('Height at the wall (cm)')).toHaveValue(125)
+  expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeEnabled()
+  // Moving the slope to another wall frees the top wall again.
+  fireEvent.change(within(screen.getByRole('form', { name: 'Sloped ceiling on the top wall' })).getByLabelText('Wall'), { target: { value: '1' } })
+  expect(screen.getByRole('form', { name: 'Sloped ceiling on the right wall' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Remove sloped ceiling' }))
+  expect(screen.queryByRole('form', { name: /Sloped ceiling on/ })).not.toBeInTheDocument()
+})

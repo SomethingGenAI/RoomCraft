@@ -2,6 +2,7 @@ import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '..
 import type { RoomDraft } from '../model/room'
 import { drawFurniture, furnitureKind } from './furniture'
 import { roomIssues } from '../model/validation'
+import { slopeArea } from '../model/slopes'
 
 export function floorLayout(room: RoomDraft, width: number, availableHeight?: number) {
   const [w, d] = roomSize(room)
@@ -25,6 +26,31 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   if (grid) {
     for (let x = 20; x < w; x += 20) line(x, 0, x, d, x % 100 ? '#e5dfd6' : '#d5cdc1', .7)
     for (let y = 20; y < d; y += 20) line(0, y, w, y, y % 100 ? '#e5dfd6' : '#d5cdc1', .7)
+  }
+  // Sloped ceilings: darker at the low knee wall, fading to where the ceiling is full height.
+  for (const zone of room.sloped_zones) {
+    const area = slopeArea(room, zone)
+    if (area.w_cm <= 0 || area.d_cm <= 0) continue
+    const [x0, y0, x1, y1] = [X(area.x_cm), Y(area.y_cm), X(area.x_cm + area.w_cm), Y(area.y_cm + area.d_cm)]
+    const [fromX, fromY, toX, toY] = [[x0, y0, x0, y1], [x1, y0, x0, y0], [x0, y1, x0, y0], [x0, y0, x1, y0]][zone.wall] ?? [x0, y0, x0, y1]
+    const shade = ctx.createLinearGradient(fromX, fromY, toX, toY)
+    const tint = invalid.has(zone.id) ? '216, 91, 91' : '120, 132, 150'
+    shade.addColorStop(0, `rgba(${tint}, .26)`); shade.addColorStop(1, `rgba(${tint}, .03)`)
+    ctx.fillStyle = shade; ctx.fillRect(x0, y0, x1 - x0, y1 - y0)
+    // Dashed line where the ceiling reaches full height (inner edge of the sloped area).
+    const edge = [[0, area.d_cm, area.w_cm, area.d_cm], [0, 0, 0, area.d_cm], [0, 0, area.w_cm, 0], [area.w_cm, 0, area.w_cm, area.d_cm]][zone.wall]
+    if (edge) {
+      ctx.save(); ctx.setLineDash([5, 4])
+      line(area.x_cm + edge[0], area.y_cm + edge[1], area.x_cm + edge[2], area.y_cm + edge[3], '#8a93a3', 1)
+      ctx.restore()
+    }
+    ctx.save()
+    ctx.font = '600 10px system-ui, sans-serif'; ctx.fillStyle = '#5d6673'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2
+    ctx.translate(cx, cy)
+    if (zone.wall % 2 === 1) ctx.rotate(-Math.PI / 2)
+    ctx.fillText(`Sloped ceiling · ${zone.low_height_cm} cm at wall`, 0, 0)
+    ctx.restore()
   }
   ctx.setLineDash([4, 4])
   for (const zone of room.keep_free_zones) {

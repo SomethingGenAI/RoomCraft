@@ -87,6 +87,10 @@
   .field-error { min-height: 18px; margin-top: 8px; font-size: 11px; color: #934a35; }
   .inspector-heading { margin-bottom: 16px; }
   .inspector-hint { color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .sloped-ceilings { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .slope-fields { margin-bottom: 12px; }
+  .slope-fields select { width: 100%; }
+  .slope-remove { font-size: 11px; padding: 4px 9px; }
   @media (min-width: 1000px) and (min-height: 600px) and (max-height: 900px) {
     & { flex: 1; min-height: 0; grid-template-rows: auto minmax(0,1fr); gap: 8px; }
     .canvas-workspace { height: 100%; }
