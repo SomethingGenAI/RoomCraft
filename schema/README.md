@@ -133,6 +133,13 @@ Python: `from roomcraft_schema import Room, Plan`
 
 ## Catalogue retrieval contracts (ROO-34)
 
+The optional `image_text` vector input carries `ProductEmbeddingInput`: actual bounded
+descriptor text, descriptor hash and image hash. Its combined source hash is validated;
+legacy vectors omit this optional field when serialized, preserving old immutable bundle
+IDs. The recipe binds query/document preprocessing. See
+[the sourced-profile protocol](../docs/product-profile-embeddings.md). New profile boundary
+owners: Nam (A), Zishan/Ishani (B); human review and live dev comparison remain pending.
+
 The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
 model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds
 its complete replacement plan to independent verification and delivered savings. These are

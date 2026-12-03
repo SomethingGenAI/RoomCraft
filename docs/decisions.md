@@ -508,3 +508,19 @@ Shared owners: Nam (A), Zishan/Ishani (B), Dennis for UI review. Nam also author
 up to EUR5 total for image-plus-sourced-text embeddings, a development comparison and
 small live smoke tests. The image-only vectors stay intact; no paid call or promotion
 has occurred yet. This allowance excludes final held-out/KPI/baseline runs.
+
+## 3 December: optional sourced image/text embedding profile (Nam)
+
+Nam's authorized amendment is implemented as the optional
+`image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
+actual descriptor/image hashes and content-bound cache reuse in the existing producer.
+Legacy image-only vectors/receipts/bundle identities remain intact. One immutable retrieval
+bundle holds one exact recipe; query/feedback/index compatibility fails closed. No second
+vector database or new agent tool. Shared owners: Nam (A), Zishan/Ishani (B); human review
+pending. Aggregate multimodal token accounting uses the higher modality tariff as a
+conservative upper bound when the SDK lacks a modality split.
+
+The [20-query provisional dev set and predeclared scorer/promotion rule](product-profile-embeddings.md)
+were authored before observing real ranks. No paid call, shared database mutation, enriched
+production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
+Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.

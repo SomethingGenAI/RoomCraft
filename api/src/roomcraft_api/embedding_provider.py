@@ -22,14 +22,17 @@ from typing import Literal
 from google import genai
 from google.genai import types
 
-from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
+from roomcraft_schema.catalogue import CatalogueProduct
+from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector, ProductEmbeddingInput
+from roomcraft_schema.media import ProductMedia
 
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
+from .embedding_profiles import IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, product_embedding_input
 from .embeddings import ImageEmbeddingCache, content_hash
 
 # Changing preprocessing must change this identity to invalidate cached vectors.
-RECIPE_ID = "image-raw-text-retrieval-v1"
+RECIPE_ID = IMAGE_RECIPE_ID
 QUERY_TEMPLATE = (
     files("roomcraft_api")
     .joinpath("prompts/embedding_query_v1.txt")
@@ -48,7 +51,7 @@ class EmbeddingFailure(Exception):
 
 @dataclass(frozen=True)
 class EmbeddingCall:
-    input_kind: Literal["image", "text"]
+    input_kind: Literal["image", "image_text", "text"]
     outcome: str
     elapsed_s: float
     input_tokens: int | None
@@ -65,7 +68,10 @@ class GeminiEmbeddingProducer:
         cache: ImageEmbeddingCache,
         *,
         ledger: PlanCostLedger | None = None,
+        recipe_id: str = IMAGE_RECIPE_ID,
     ) -> None:
+        if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID}:
+            raise EmbeddingFailure("UNSUPPORTED_RECIPE")
         if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
             raise EmbeddingFailure("MISSING_CREDENTIAL")
         self.settings = settings
@@ -79,7 +85,7 @@ class GeminiEmbeddingProducer:
             model=settings.embedding_model,
             model_revision=settings.embedding_model_revision,
             dimensions=settings.embedding_dimensions,
-            recipe_id=RECIPE_ID,
+            recipe_id=recipe_id,
         )
         self._client = genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
@@ -107,6 +113,45 @@ class GeminiEmbeddingProducer:
 
     def embed_image(self, data: bytes, *, expected_hash: str) -> EmbeddingVector:
         """Embed local catalogue bytes only when they match the recorded source hash."""
+        if self.space.recipe_id != IMAGE_RECIPE_ID:
+            raise EmbeddingFailure("PROFILE_REQUIRES_DOCUMENT")
+        mime_type = self._image_type(data, expected_hash)
+        cached = self.cache.get(self.space, expected_hash)
+        if cached is not None:
+            return cached
+        vector = self._embed("image", data, [types.Part.from_bytes(data=data, mime_type=mime_type)])
+        self.cache.put(vector)
+        return vector
+
+    def embed_product(
+        self, data: bytes, product: CatalogueProduct, media: ProductMedia | None = None
+    ) -> EmbeddingVector:
+        """Aggregate exactly one image and one sourced descriptor in one Content."""
+        if self.space.recipe_id != PROFILE_RECIPE_ID:
+            raise EmbeddingFailure("PROFILE_RECIPE_REQUIRED")
+        try:
+            provenance = product_embedding_input(product, media)
+        except ValueError:
+            raise EmbeddingFailure("INVALID_PRODUCT_DESCRIPTOR") from None
+        mime_type = self._image_type(data, provenance.image_hash)
+        if len(provenance.descriptor_text.encode("utf-8")) > self.settings.embedding_max_text_bytes:
+            raise EmbeddingFailure("DESCRIPTOR_SIZE")
+        cached = self.cache.get(self.space, provenance.source_hash)
+        if cached is not None:
+            if cached.product_input != provenance:
+                raise EmbeddingFailure("CACHE_PROVENANCE_MISMATCH")
+            return cached
+        # Direct parts use the documented aggregation path; separate Content objects
+        # would create separate vectors and are deliberately never constructed here.
+        contents = [
+            types.Part.from_text(text=provenance.descriptor_text),
+            types.Part.from_bytes(data=data, mime_type=mime_type),
+        ]
+        vector = self._embed("image_text", b"", contents, product_input=provenance)
+        self.cache.put(vector)
+        return vector
+
+    def _image_type(self, data: bytes, expected_hash: str) -> str:
         if (
             not isinstance(data, bytes)
             or not 0 < len(data) <= self.settings.embedding_max_image_bytes
@@ -123,12 +168,7 @@ class GeminiEmbeddingProducer:
         else:
             # This is a format gate, not a decoder; Gemini must also accept the image.
             raise EmbeddingFailure("IMAGE_FORMAT")
-        cached = self.cache.get(self.space, expected_hash)
-        if cached is not None:
-            return cached
-        vector = self._embed("image", data, [types.Part.from_bytes(data=data, mime_type=mime_type)])
-        self.cache.put(vector)
-        return vector
+        return mime_type
 
     def embed_text(self, text: str) -> EmbeddingVector:
         """Encode taste as delimited data; this cannot produce fit/budget decisions."""
@@ -150,7 +190,12 @@ class GeminiEmbeddingProducer:
         )
 
     def _embed(
-        self, kind: Literal["image", "text"], raw: bytes, contents: str | list[types.Part]
+        self,
+        kind: Literal["image", "image_text", "text"],
+        raw: bytes,
+        contents: str | list[types.Part] | types.Content,
+        *,
+        product_input: ProductEmbeddingInput | None = None,
     ) -> EmbeddingVector:
         settings = self.settings
         rate = (
@@ -158,6 +203,10 @@ class GeminiEmbeddingProducer:
             if kind == "image"
             else settings.embedding_text_usd_per_million_tokens
         )
+        if kind == "image_text":
+            # SDK reports aggregate tokens, not a modality split. Apply the higher tariff
+            # to all tokens rather than undercounting images at the cheaper text rate.
+            rate = max(rate, settings.embedding_image_usd_per_million_tokens)
         reservation = Decimal(settings.embedding_reservation_tokens) * rate / 1_000_000
         deadline = time.monotonic() + settings.embedding_timeout_s
         for attempt in range(settings.embedding_max_retries + 1):
@@ -224,7 +273,8 @@ class GeminiEmbeddingProducer:
                 vector = EmbeddingVector(
                     space=self.space,
                     input_kind=kind,
-                    source_hash=content_hash(raw),
+                    source_hash=product_input.source_hash if product_input else content_hash(raw),
+                    product_input=product_input,
                     values=result.embeddings[0].values,
                     created_at=datetime.now(UTC),
                 )
@@ -238,7 +288,7 @@ class GeminiEmbeddingProducer:
 
     def _record(
         self,
-        kind: Literal["image", "text"],
+        kind: Literal["image", "image_text", "text"],
         outcome: str,
         start: float,
         tokens: int | None,
