@@ -262,6 +262,54 @@ proposals above; broader B intake/persistence decisions and human boundary revie
 See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
 and the held-out final evaluation are not supplied by this extraction.
 
+
+### Ideas intake (2026-12-01, Dennis request)
+
+Status: implemented UI request, pending team confirmation. This records the requested
+preview behaviour, not an accepted team decision or approval of a backend contract.
+
+PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above style,
+budget and must-have controls, without the static original-room photo. Inputs live in
+the React flow state; there is no durable persistence. Following ani-ib's review, all
+Ideas inputs survive room replacement and Reset; only photos are cleared by those actions.
+Only the explicit budget input sets the limit (whole euros, €0–100,000, following Dennis's
+2026-12-02 feedback). Spinner steps are €1; fractional inputs are rejected rather than
+rounded. Domain money remains integer cents. Invalid or missing budgets block Picks and
+later steps, including visited tabs.
+Free text is retained as text and cannot change money, geometry or owned items.
+This is local UI intake, not an AI conversation or a verified planning result. Shared wish
+schema/API mapping, model replies and mandatory solver verification remain integration work;
+no schema or backend contract changes are introduced here.
+
+Ideas visual revision (2026-12-01, Dennis feedback): the supplied `roomcraft-ideas.html`
+supersedes the stacked panel layout above. Use one divided workspace with wishes on the
+left and vertically grouped preferences on the right, stacking on mobile. Wish rows can
+be removed; counts and selection ticks reflect the same session state. Keep the existing
+application header, navigation, footer and budget validation.
+
+PR #13 review fixes: each wish has a stable local ID; the local intake accepts up to
+20 wishes of 2,000 characters, with deletion freeing a slot. Only additions scroll the list;
+mobile empty lists use only their content height. Budget interaction state persists across
+steps so invalid inputs keep their error message on return. The intake limit is a local
+preview safeguard pending team confirmation; backend prompt/input limits still need
+their own validation when the intake API is agreed.
+
+Review follow-up (2026-12-02): must-have choices store stable local IDs separately from
+display labels (`shelf` / Shelving, `lamp` / Lighting, as requested in review).
+The newer, unmerged ROO-94 intake branch uses `shelving` / `lighting` profile terms and
+maps them to catalogue IDs; reconciling those terms remains part of API integration.
+No backend contract is changed here. Budget errors use an always-mounted alert region.
+
+Selection layout (2026-12-02, Dennis feedback): reserve the checkmark space in every
+style/category chip and keep its font weight unchanged, so selecting options never
+changes their widths or row wrapping.
+
+Ideas robustness follow-up (2026-12-02): after adding a wish, keyboard focus returns to
+the composer. Removing a focused wish sends focus to its next neighbour, previous neighbour
+or the composer. The shared 2,000-character limit is enforced in the submit handler as well
+as the textarea; overlong input is retained for correction. The budget helper now reads
+"Your total limit." following Dennis's text-removal request.
+
 ### Branch naming (whole repo)
 
 **Status:** decided by Luis, 25 Nov 2026.
