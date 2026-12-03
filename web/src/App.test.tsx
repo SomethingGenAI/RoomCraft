@@ -101,6 +101,8 @@ test('adds the four prototype sample photos once and restores only a removed sam
 })
 
 test('edits room lengths directly from each canvas label in centimetres', () => {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(700)
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   for (const [wall, opposite, value] of [
@@ -117,6 +119,8 @@ test('edits room lengths directly from each canvas label in centimetres', () => 
 })
 
 test('edits a rotated furniture label without changing its name or rotation', () => {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(700)
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
   render(<App />)
   openSample()
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
