@@ -1,5 +1,6 @@
 import { blockedAreas, intersects, overlapsBlockedArea, ownedRects, roomSize, wallNames } from './room'
 import type { RoomDraft } from './room'
+import { headroom } from './slopes'
 
 export type RoomIssue = { message: string; ids: string[] }
 
@@ -23,6 +24,26 @@ export function roomIssues(room: RoomDraft): RoomIssue[] {
   }
   for (const item of [...room.owned_items, ...room.obstacles]) {
     if (!positive(item.height_cm) || item.height_cm > room.ceiling_height_cm) add('Item height must not exceed the ceiling.', item.id)
+  }
+  const walls = new Set<number>()
+  const before = issues.length
+  for (const zone of room.sloped_zones) {
+    if (!Number.isInteger(zone.wall) || zone.wall < 0 || zone.wall > 3) add('Choose one of the four walls for the sloped ceiling.', zone.id)
+    else if (walls.has(zone.wall)) add(`The ${wallNames[zone.wall].toLowerCase()} already has a sloped ceiling.`, zone.id)
+    walls.add(zone.wall)
+    if (!positive(zone.low_height_cm) || zone.low_height_cm >= room.ceiling_height_cm) add('The ceiling at the wall must be lower than the room height.', zone.id)
+    if (!positive(zone.full_height_at_cm)) add('Enter where the ceiling reaches full height, in whole centimetres between 1 and 850.', zone.id)
+  }
+  // Only check headroom once the slopes themselves are valid, so one mistake gives one message.
+  if (room.sloped_zones.length && issues.length === before) {
+    const pieces = [
+      ...ownedRects(room).map(rect => ({ ...rect, height_cm: room.owned_items.find(item => item.id === rect.id)!.height_cm })),
+      ...room.obstacles.map(item => ({ ...item, label: item.label ?? (item.kind === 'radiator' ? 'Radiator' : 'Obstacle') })),
+    ]
+    for (const piece of pieces) {
+      const above = headroom(room, piece)
+      if (above.zone && piece.height_cm > above.height_cm) add(`${piece.label} is ${piece.height_cm} cm tall, but the sloped ceiling above it is only ${above.height_cm} cm. Move it further from the ${wallNames[above.zone.wall].toLowerCase()}.`, piece.id, above.zone.id)
+    }
   }
   for (const radiator of room.obstacles.filter(o => o.kind === 'radiator')) {
     if (radiator.x_cm !== 0 && radiator.y_cm !== 0 && radiator.x_cm + radiator.w_cm !== w && radiator.y_cm + radiator.d_cm !== d) add('Radiators must stay against a wall.', radiator.id)

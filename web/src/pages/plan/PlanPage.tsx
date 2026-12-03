@@ -3,6 +3,7 @@ import { FloorPlan } from './components/FloorPlan'
 import { PieceForm } from './components/PieceForm'
 import { PlanLibrary } from './components/PlanLibrary'
 import { RoomMeasurements } from './components/RoomMeasurements'
+import { SlopedCeilings } from './components/SlopedCeilings'
 import { PlanIcon } from './components/PlanIcon'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { useRoomHistory } from './interaction/useRoomHistory'
@@ -111,7 +112,7 @@ export default function PlanPage({ room, onChange }: Props) {
               {selection?.id ? (
                 <PieceForm key={selection.id} room={view} selection={selection} measurements={measurements} onSave={save}
                   onClose={() => select(null)} onRotate={rotateSelection} />
-              ) : <RoomMeasurements room={view} onSave={save} />}
+              ) : <><RoomMeasurements room={view} onSave={save} /><SlopedCeilings room={view} onSave={save} /></>}
             </div>
             {selection?.id && (
               <div className="property-actions">
