@@ -524,3 +524,19 @@ The [20-query provisional dev set and predeclared scorer/promotion rule](product
 were authored before observing real ranks. No paid call, shared database mutation, enriched
 production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
 Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
+
+## 3 December: actual image/text development run and shared allowance (Nam)
+
+The optional profile recipe now has 80 real image-plus-sourced-text Gemini vectors and
+two registered 20-query development runs. Labelled precision@5 is equal (41/90 slots,
+45.56%); required-category recall is 86.57% image-only versus 88.43% profile. The labels
+are provisional and AI-authored; this does not establish K4, human style preference or
+held-out performance. [Raw evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+
+Nam authorized EUR5 total for this pass. The same ignored POSIX operator journal persists
+reservations before calls and rejects allowance/configuration resets; interrupted usage
+remains charged. Accounted spend including the initial probe is EUR0.0155208245 at
+USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance excludes
+final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
+occurred in the run. The November image-only export stays intact. Human label review and
+Nam's beta-default preference remain pending; publication alone changes no current bundle.

@@ -72,6 +72,8 @@ def test_aggregated_sdk_request_actual_provenance_and_cache_reuse(
     # Aggregate reported tokens conservatively charged at the highest modality tariff.
     assert producer.accounted_usd == Decimal("0.000065")
     assert ledger.accounted_eur == Decimal("0.00006305")
+    assert producer.calls[0].cost_basis == "reported_tokens_upper_bound"
+    assert producer.calls[1].cost_basis == "reported_tokens"
     assert len(list(tmp_path.glob("*.json"))) == 1
 
 
