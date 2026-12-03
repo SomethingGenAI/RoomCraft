@@ -12,7 +12,7 @@ import type { FurniturePreset } from './model/furniture'
 import { addRoomElement, removeRoomElement, roomElementList } from './model/elements'
 import type { ElementKind } from './model/elements'
 import { createRoom } from './model/sample'
-import { roomIssue, roomIssues } from './model/validation'
+import { roomIssue } from './model/validation'
 import { rotateItem } from './model/room'
 import type { RoomDraft } from './model/room'
 import './plan.css'
@@ -26,9 +26,10 @@ type Props = { room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pic
 
 export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin }: Props) {
   const furnishing = picks !== undefined
-  const [rejection, setRejection] = useState({ message: '', version: 0, ids: [] as string[] })
+  const [rejection, setRejection] = useState({ message: '', version: 0 })
   const [discuss, setDiscuss] = useState<ChatAttachment | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
+  const [furnitureTab, setFurnitureTab] = useState<'suggestions' | 'plan'>('suggestions')
   const [preview, setPreview] = useState<RoomDraft | null>(null)
   const [measurements, setMeasurements] = useState(false)
   const history = useRoomHistory(room, onChange, () => select(null))
@@ -40,7 +41,10 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
 
   function selectElement(id: string) {
     const element = elements.find(item => item.id === id || `${item.id}_clearance` === id)
-    if (element && element.id !== selection?.id) select(element)
+    if (element) {
+      if (furnishing && isMockFurniture(element.id)) setFurnitureTab('plan')
+      if (element.id !== selection?.id) select(element)
+    }
   }
 
   function select(next: Selection | null) {
@@ -52,7 +56,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   function save(next: RoomDraft) {
     setPreview(null)
     const issue = furnishing ? furnishIssue(room, next, pins) : ''
-    setRejection(previous => ({ message: issue, version: previous.version + (issue ? 1 : 0), ids: roomIssues(next).flatMap(issue => issue.ids) }))
+    setRejection(previous => ({ message: issue, version: previous.version + (issue ? 1 : 0) }))
     if (issue) return false
     history.save(next)
     return true
@@ -118,12 +122,15 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
       }
       next = added.room; last = added.id; count++
     }
-    if (count && save(next)) select({ kind: 'furniture', id: last })
+    if (count && save(next)) {
+      select({ kind: 'furniture', id: last })
+      setFurnitureTab('plan')
+    }
     return count
   }
 
   const floor = <FloorPlan furnitureOnly={furnishing} locked={pins} photos={photos} room={view} saved={room} selected={selection?.id} error={furnishing ? '' : error}
-    highlighted={rejection.ids} onDiscuss={furnishing ? id => {
+    onDiscuss={furnishing ? id => {
       const item = room.owned_items.find(item => item.id === id)
       if (!item) return
       const product = studioProducts.find(product => product.id === (item as { product_id?: string }).product_id)
@@ -139,7 +146,11 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
     onClose={() => select(null)} onRotate={rotateSelection} />
 
   return (
-    <div className={`room-editor${furnishing ? ' furnish-editor' : ''}`}>
+    <div className={`room-editor${furnishing ? ' furnish-editor' : ''}`} onKeyDown={event => {
+      if (!furnishing || event.defaultPrevented || confirmation || history.pending || !['Delete', 'Backspace'].includes(event.key)) return
+      if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return
+      if (selectedElement) { event.preventDefault(); requestRemove() }
+    }}>
       {!furnishing && <div className="sample-actions">
         <button type="button" className="secondary" onClick={loadSample}>Open 17 m² example</button>
       </div>}
@@ -149,7 +160,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
           {furnishing ? <div className="studio-center">{floor}
             {(rejection.message || error) && <p role="alert" className="furnish-error">{rejection.message ? `${rejection.message} Your last edit was not applied.` : error}</p>}
           </div> : floor}
-          {furnishing ? <FurnishPanels items={room.owned_items} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={setDiscuss}
+          {furnishing ? <FurnishPanels selected={selection?.id} onSelect={selectElement} tab={furnitureTab} onTab={setFurnitureTab} items={room.owned_items} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={setDiscuss}
             onFinish={(id, finish) => save({ ...room, owned_items: room.owned_items.map(item => item.id === id ? { ...item, finish } : item) })}
             onRemove={id => { const element = elements.find(item => item.id === id); if (element && isMockFurniture(id)) setConfirmation(element) }} /> : <section className="plan-inspector" aria-label="Properties">
             <div className="panel-head"><h2>{furnishing ? 'Furniture in your room' : 'Properties'}</h2></div>
@@ -174,12 +185,11 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
           ))}
         </div>
       </section>
-      {furnishing && (history.pending || confirmation) && <div className="studio-confirmation" role="region" aria-label="Confirm furniture removal"><p>Remove {confirmation && confirmation !== 'sample' ? confirmation.label : 'furniture'} from your room?</p><button type="button" onClick={history.pending ? history.confirm : confirm}>Remove</button><button type="button" onClick={() => { history.cancel(); setConfirmation(null) }}>Cancel</button></div>}
-      {!furnishing && history.pending && (
+      {history.pending && (
         <ConfirmDialog title="Remove owned furniture?" description="This history change removes furniture from your room."
           action="Continue" onConfirm={history.confirm} onCancel={history.cancel} />
       )}
-      {!furnishing && confirmation && (
+      {confirmation && (
         <ConfirmDialog title={confirmation === 'sample' ? 'Replace this room?' : `Remove ${confirmation.label}?`}
           description={confirmation === 'sample' ? 'Your current room and its furniture will be replaced by the example.' : 'This removes the element from your room. You can add it again later.'}
           action={confirmation === 'sample' ? 'Replace room' : 'Remove'} onConfirm={confirm} onCancel={() => setConfirmation(null)} />
