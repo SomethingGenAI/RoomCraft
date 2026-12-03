@@ -55,8 +55,9 @@ def check_policy() -> CheckPolicy:
 
 
 @lru_cache(maxsize=1)
-def _gemini(settings: Settings) -> GeminiClient:
-    return GeminiClient(settings)
+def _gemini() -> GeminiClient:
+    # One client per process, like the intake's; Settings objects are not hashable.
+    return GeminiClient(get_settings())
 
 
 def get_plan_client(settings: Annotated[Settings, Depends(get_settings)]) -> TextGenerator:
@@ -65,7 +66,7 @@ def get_plan_client(settings: Annotated[Settings, Depends(get_settings)]) -> Tex
         raise HTTPException(503, "The language model is not configured.")
     if settings.llm_attempt_reserve_eur is None or settings.api_usd_to_eur is None:
         raise HTTPException(503, "API cost limits are not configured.")
-    return _gemini(settings)
+    return _gemini()
 
 
 def get_catalogue(

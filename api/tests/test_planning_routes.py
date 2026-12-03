@@ -286,3 +286,18 @@ def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:
     finally:
         app.dependency_overrides.clear()
     assert reply.status_code == 503
+
+
+def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Local HTTP run 2026-12-03: the route tests replaced this dependency, so a cache keyed on
+    # the unhashable Settings object reached production code and answered 500.
+    from roomcraft_api import planning_routes
+
+    settings = SETTINGS.model_copy(update={"gemini_api_key": "test-key"})
+    monkeypatch.setattr(planning_routes, "get_settings", lambda: settings)
+    monkeypatch.setattr(planning_routes, "GeminiClient", lambda s: ("client", s))
+    planning_routes._gemini.cache_clear()
+    try:
+        assert planning_routes.get_plan_client(settings) == ("client", settings)
+    finally:
+        planning_routes._gemini.cache_clear()
