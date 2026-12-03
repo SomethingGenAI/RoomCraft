@@ -185,7 +185,8 @@ def test_pin_and_pass_on_the_same_product_needs_the_user() -> None:
 def test_unsupported_must_have_stops_before_any_model_call(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    # Every proposal would be rejected, so the agent must not spend paid steps on it.
+    # Every proposal would be rejected, so the agent must not spend paid steps on it. The
+    # shared dispatcher check (Nam's #33) stops the round before its first model call.
     dispatcher, inputs, products = setup()
     dispatcher.state.unsupported_must_have_categories = frozenset({"shelving"})
     model = ScriptedModel(proposal(products))
@@ -196,7 +197,8 @@ def test_unsupported_must_have_stops_before_any_model_call(
     assert outcome.rejection is not None
     assert outcome.rejection["categories"] == ["shelving"]
     assert outcome.rejection["recovery"] == "remove_or_change_must_have"
-    assert model.histories == [] and outcome.agent_rounds == []
+    assert model.histories == []
+    assert [(r.stop_reason, r.steps) for r in outcome.agent_rounds] == [("user_action_required", 0)]
     assert "status=user_action_required" in caplog.text
 
 
