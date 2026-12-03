@@ -163,6 +163,30 @@ test('requires confirmation when replacing a room with photos even after all fur
   expect(screen.queryByRole('img', { name: 'Room photo: room.jpg' })).not.toBeInTheDocument()
 })
 
+test('retains liked Picks and variants across navigation and clears them on room reset', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: /Skip photos for now/ }))
+  fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+  fireEvent.click(screen.getByRole('button', { name: 'See furniture picks' }))
+  let card = within(screen.getByRole('article', { name: 'Lounge chair' }))
+  fireEvent.click(card.getByRole('radio', { name: 'Charcoal' }))
+  fireEvent.click(card.getByRole('button', { name: 'Like · Lounge chair' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Start furnishing' }))
+  fireEvent.click(screen.getByRole('button', { name: '4 Picks' }))
+  card = within(screen.getByRole('article', { name: 'Lounge chair' }))
+  expect(card.getByRole('radio', { name: 'Charcoal' })).toBeChecked()
+  expect(card.getByRole('status')).toHaveTextContent('Added to your picks · Charcoal')
+  expect(card.getByLabelText('Liked')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
+  fireEvent.click(screen.getByRole('button', { name: '4 Picks' }))
+  expect(screen.getByText('0 of 2 liked')).toBeInTheDocument()
+  expect(within(screen.getByRole('article', { name: 'Lounge chair' })).getByRole('radio', { name: 'Off-white' })).toBeChecked()
+})
+
 test('previews local photos, retains them across Skip and removes them', () => {
   const revoke = vi.fn()
   vi.stubGlobal('URL', class extends URL {
@@ -320,7 +344,8 @@ test('keeps the example choice through every step and revisits steps from naviga
     else if (next === 'Continue to ideas') {
       expect(screen.getByRole('heading', { name: 'What would you like to change?' })).toBeInTheDocument()
       fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
-    } else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
+    } else if (next === 'See furniture picks') expect(screen.getAllByRole('article')).toHaveLength(2)
+    else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
   expect(screen.getByRole('button', { name: '6 Review' })).toHaveAttribute('aria-current', 'step')
