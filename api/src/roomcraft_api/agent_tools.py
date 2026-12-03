@@ -25,6 +25,7 @@ code maps to catalogue categories (``intake.catalogue_terms``).
 from __future__ import annotations
 
 import copy
+import logging
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Self
@@ -37,6 +38,7 @@ from roomcraft_schema.plan import Preference
 from roomcraft_schema.recommendations import GroundedCatalogueProduct
 from roomcraft_schema.room import Room
 
+from .embedding_provider import EmbeddingFailure
 from .intake.catalogue_terms import (
     CATEGORY_ALTERNATIVES,
     CATEGORY_TO_CATALOGUE,
@@ -46,6 +48,13 @@ from .intake.models import CatalogueTerms, WishProfile
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
 # needs the plain pattern in the function declarations.
+logger = logging.getLogger(__name__)
+
+
+class CatalogQueryError(ValueError):
+    """An invalid caller query, distinct from catalogue corruption or provider failure."""
+
+
 _ID_PATTERN = r"^[a-z][a-z0-9_-]{0,63}$"
 _OWNED_CATEGORIES = TypeAdapter(dict[Id, Id])
 
@@ -249,9 +258,10 @@ class TurnState:
 
     ``must_have_categories`` are intake categories (bed, desk, lighting, ...) from the wish
     intake plus the user's choices. A must-have is covered by a selected product whose catalogue
-    category serves it (``CATEGORY_TO_CATALOGUE``, e.g. lighting -> floor_lamp) or by owned
-    furniture of that category (AGENTS.md: never remove must-have items). Pinned products count
-    as known; the orchestrator puts their categories in ``product_categories``.
+    category serves it (``CATEGORY_TO_CATALOGUE``, e.g. lighting -> floor_lamp) or by a confirmed
+    category mapping for measured retained owned furniture (AGENTS.md: never remove must-have
+    items). Pinned products count as known; the orchestrator puts their categories
+    in ``product_categories``.
     """
 
     pinned_product_ids: frozenset[str] = frozenset()
@@ -394,6 +404,14 @@ class ToolDispatcher:
                 "tool": "propose_selection",
                 **TurnStateError("pin_pass_conflict", ids=tuple(conflicts)).as_result(),
             }
+        if self.state.unsupported_must_have_categories:
+            return _rejected(
+                "propose_selection",
+                "unsupported_must_have",
+                categories=sorted(self.state.unsupported_must_have_categories),
+                requires_user_action=True,
+                recovery="remove_or_change_must_have",
+            )
         return None
 
     def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
@@ -438,8 +456,20 @@ class ToolDispatcher:
                 "tool": "search_catalog",
                 "reason": "catalogue_unavailable",
             }
-        except ValueError:
+        except CatalogQueryError:
             return _rejected("search_catalog", "invalid_catalogue_query")
+        except EmbeddingFailure:
+            # The orchestrator owns terminal provider/spend outcomes. Returning an ordinary
+            # tool failure here would let the agent retry a request whose allowance is gone.
+            raise
+        except Exception as exc:
+            # Log classification only: exception text may contain user or retailer data.
+            logger.warning("catalogue_search_failed error_type=%s", type(exc).__name__)
+            return {
+                "status": "unavailable",
+                "tool": "search_catalog",
+                "reason": "catalogue_unavailable",
+            }
         # Code enforces the filters too, whatever the search backend returned.
         hits = [
             h
@@ -521,11 +551,18 @@ class ToolDispatcher:
         if missing_must:
             return _rejected("propose_selection", "must_have_missing", categories=missing_must)
         self.state.selection = args
-        return {
+        result: dict[str, object] = {
             "status": "received",
             "tool": "propose_selection",
             "next": "code places and verifies this selection; it is not yet a valid plan",
         }
+        if self.state.preferences is not None:
+            # Preferences name the items of the previous selection, so they may point at
+            # products that are gone. Drop them; the round completes only once the agent
+            # sets preferences for this selection.
+            self.state.preferences = None
+            result["preferences"] = "cleared: call set_layout_preferences for this selection"
+        return result
 
     def _set_layout_preferences(self, args: SetLayoutPreferencesArgs) -> dict[str, object]:
         if self.state.selection is None:

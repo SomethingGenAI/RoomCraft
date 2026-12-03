@@ -119,13 +119,13 @@ def check_extraction(
         reasons.append("must_have_kept_over_unmeasured_owned")
     owned = set(extraction.owned_items) - set(must_haves)
     if owned & set(extraction.nice_to_haves):
-        reasons.append("owned_removed_from_wanted")
+        reasons.append("nice_to_have_kept_over_unmeasured_owned")
     data = extraction.model_dump(include=set(WishProfile.model_fields))
     profile = WishProfile.model_validate(
         {
             **{key: _unique(value) for key, value in data.items()},
             "must_haves": must_haves,
-            "nice_to_haves": _unique(extraction.nice_to_haves, owned | set(must_haves)),
+            "nice_to_haves": _unique(extraction.nice_to_haves, set(must_haves)),
             "owned_items": _unique(extraction.owned_items, set(must_haves)),
         }
     )

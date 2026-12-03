@@ -409,3 +409,8 @@ def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> Non
 def test_client_failures_become_intake_llm_errors(error: Exception) -> None:
     with pytest.raises(LLMError):
         gemini_json(error)[0].generate_json("prompt", {})
+
+
+def test_unmeasured_owned_claim_cannot_remove_an_optional_wish(use: Use) -> None:
+    profile = post(use(FakeLLM(extraction(nice_to_haves=["lighting"], owned_items=["lighting"]))))
+    assert profile.json()["profile"]["nice_to_haves"] == ["lighting"]

@@ -183,3 +183,20 @@ def test_incompatible_embedding_is_rejected(catalogue: CatalogueFile) -> None:
     )
     with pytest.raises(ValueError, match="exact current"):
         search(CatalogQuery("storage", "modern", 2))
+    dispatcher = ToolDispatcher(TurnState(), search=search)
+    result = dispatcher.dispatch("search_catalog", {"category": "storage", "style": "modern"})
+    assert result["reason"] == "catalogue_unavailable"
+
+
+@pytest.mark.parametrize("code", ["PLAN_API_SPEND_LIMIT", "SPEND_LIMIT", "DEADLINE"])
+def test_embedding_failure_reaches_orchestrator_without_agent_retry(code: str) -> None:
+    failure = EmbeddingFailure(code)
+
+    def unavailable(_: CatalogQuery) -> list:
+        raise failure
+
+    dispatcher = ToolDispatcher(TurnState(), search=unavailable)
+    with pytest.raises(EmbeddingFailure) as raised:
+        dispatcher.dispatch("search_catalog", {"category": "desk", "style": "modern"})
+    assert raised.value is failure
+    assert dispatcher.state.seen_product_ids == set()
