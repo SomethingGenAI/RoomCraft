@@ -27,13 +27,19 @@ from google.genai import types
 
 from .agent_tools import ToolDispatcher, agent_generate_config
 from .config import Settings, get_settings
-from .llm_client import LLMResult
+from .llm_client import LLMRequestError, LLMResult
 from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
 
 StopReason = Literal[
-    "complete", "step_limit", "no_tool_call", "incomplete", "user_action_required", "time_limit"
+    "complete",
+    "step_limit",
+    "no_tool_call",
+    "incomplete",
+    "user_action_required",
+    "time_limit",
+    "input_limit",
 ]
 
 
@@ -82,7 +88,7 @@ def run_agent_round(
 
     ``deadline`` is a ``time.monotonic()`` value: no new model call starts after it, so the
     agent shares the request's time budget with the solver. A call already in flight is
-    bounded only by ``LLM_TIMEOUT_S``.
+    bounded by the smaller of ``LLM_TIMEOUT_S`` and the remaining request time.
     """
     limits = settings or get_settings()  # AGENT_MAX_STEPS, AGENT_MAX_CALLS_PER_STEP
     config = agent_generate_config(system_prompt)
@@ -100,9 +106,32 @@ def run_agent_round(
             result.stop_reason = "user_action_required"
             result.rejections.append(str(rejection["reason"]))
             break
-        llm = client.generate(history, purpose="agent", config=config, prompt_id=prompt_id)
+        call_config = config
+        if deadline is not None:
+            remaining = min(limits.llm_timeout_s, deadline - time.monotonic())
+            call_config = config.model_copy(
+                update={
+                    "http_options": types.HttpOptions(
+                        timeout=max(1, int(remaining * 1000)),
+                        retry_options=types.HttpRetryOptions(attempts=1),
+                    )
+                }
+            )
+        try:
+            llm = client.generate(history, purpose="agent", config=call_config, prompt_id=prompt_id)
+        except LLMRequestError as exc:
+            if exc.requests_sent != 0:
+                raise
+            result.stop_reason = "input_limit"
+            break
         result.llm_results.append(llm)
         result.steps += 1
+        if deadline is not None and time.monotonic() >= deadline:
+            result.stop_reason = "time_limit"
+            break
+        if llm.finish_reason != "STOP":
+            result.stop_reason = "incomplete"
+            break
         response = llm.response
         candidates = getattr(response, "candidates", None) or []
         content = getattr(candidates[0], "content", None) if candidates else None

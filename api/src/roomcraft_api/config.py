@@ -46,8 +46,8 @@ class Settings(BaseSettings):
     # Relative paths resolve from the repository root, like catalogue_path.
     catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
     catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
-    llm_timeout_s: float = 30.0
-    llm_max_retries: int = 2
+    llm_timeout_s: float = Field(default=30, gt=0, le=120, allow_inf_nan=False)
+    llm_max_retries: int = Field(default=2, ge=0, le=2)
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
     llm_primary_cooldown_s: float = Field(default=60.0, ge=0)
     # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
@@ -65,7 +65,9 @@ class Settings(BaseSettings):
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
-    llm_max_output_tokens: int = 2048
+    llm_max_output_tokens: int = Field(default=2048, gt=0, le=8192)
+    # Bound the complete serialized generation input, including tools/history/system text.
+    llm_max_input_bytes: int = Field(default=32768, gt=0, le=131072)
     # Prices for cost logging (K6); cost is logged as unknown while these are unset.
     llm_price_input_eur_per_mtok: float | None = None
     llm_price_output_eur_per_mtok: float | None = None

@@ -22,6 +22,7 @@ the other earlier products are offered to the agent again; the new plan is verif
 from __future__ import annotations
 
 import json
+import logging
 import tempfile
 import time
 from collections.abc import Callable, Mapping
@@ -49,7 +50,7 @@ from roomcraft_schema.intake import WishProfile
 from roomcraft_schema.media import CatalogueMedia
 from roomcraft_solver.explanations import Explanation, render_solve_explanation
 
-from .agent_tools import ToolDispatcher, TurnState, TurnStateError
+from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_for
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
@@ -57,9 +58,12 @@ from .catalogue_recommendations import CatalogueRecommender
 from .config import REPO_ROOT, Settings, get_settings
 from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
 from .embeddings import ImageEmbeddingCache
+from .intake.catalogue_terms import catalogue_terms
 from .llm_client import plan_cost_ledger
 from .llm_tasks import TextGenerator
 from .orchestrator import PlanningInputs, PlanningOutcome, input_status, plan_room
+
+logger = logging.getLogger(__name__)
 
 _SPEND_CODES = {
     "PLAN_API_SPEND_LIMIT": "PLAN_API_SPEND_LIMIT",
@@ -174,10 +178,26 @@ class EmbeddingProducer(Protocol):
 ProducerFactory = Callable[[Settings, PlanCostLedger], EmbeddingProducer]
 
 
-def gemini_producer(settings: Settings, ledger: PlanCostLedger) -> EmbeddingProducer:
+def gemini_producer(
+    settings: Settings,
+    ledger: PlanCostLedger,
+    *,
+    space: EmbeddingSpace | None = None,
+    deadline: float | None = None,
+) -> EmbeddingProducer:
     # Style queries are never cached or stored; the image cache is unused on this path.
     cache = ImageEmbeddingCache(Path(tempfile.gettempdir()) / "roomcraft-unused-image-cache")
-    return GeminiEmbeddingProducer(settings, cache, ledger=ledger)
+    if space is not None:
+        settings = Settings.model_validate(
+            {
+                **settings.model_dump(),
+                "embedding_model": space.model,
+                "embedding_model_revision": space.model_revision,
+                "embedding_dimensions": space.dimensions,
+            }
+        )
+    options = {} if space is None else {"recipe_id": space.recipe_id}
+    return GeminiEmbeddingProducer(settings, cache, ledger=ledger, deadline=deadline, **options)
 
 
 def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
@@ -206,6 +226,8 @@ def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
         earlier = {i.id: i for i in previous.plan.items if isinstance(i, CatalogueItem)}
         if bad := sorted(previous.pinned_item_ids - (earlier.keys() & placed.keys())):
             raise EditRejected("invalid_input", "pinned_item_not_placed", bad)
+        if overlap := sorted(previous.pinned_item_ids & {item.id for item in items}):
+            raise EditRejected("invalid_input", "pinned_owned_id_conflict", overlap)
         pins = sorted(previous.pinned_item_ids, key=lambda key: earlier[key].priority)
         if gone := [
             earlier[key].product_id for key in pins if earlier[key].product_id not in eligible
@@ -303,12 +325,21 @@ def run_planning(
     runtime = runtime or default_catalogue_runtime()
     ledger = ledger or plan_cost_ledger(settings)
     started = time.monotonic()
+    deadline = started + (settings.plan_time_limit_s if time_limit_s is None else time_limit_s)
     as_of = now()
 
     def finish(outcome: PlanningOutcome, explanation: Explanation | None = None) -> PlanningResult:
-        return PlanningResult(
-            outcome, explanation, ledger.accounted_eur, time.monotonic() - started
+        elapsed = time.monotonic() - started
+        # Include preflight/initial embedding time and zero-call rejections. B's orchestrator
+        # still logs detailed model/recovery metrics for requests that reach its loop.
+        logger.info(
+            "planning_service status=%s elapsed_s=%.2f ledger_eur=%s input_rejection=%s",
+            outcome.status,
+            elapsed,
+            ledger.accounted_eur,
+            (outcome.rejection or {}).get("reason"),
         )
+        return PlanningResult(outcome, explanation, ledger.accounted_eur, elapsed)
 
     validation = validate_catalogue(
         runtime.catalogue,
@@ -319,8 +350,69 @@ def run_planning(
         bed_access_profile=data.destination.bed_access_profile,
     )
     try:
-        with producer_factory(settings, ledger) as producer:
+        original = start_plan(data, validation)
+        state = turn_state_for(
+            data.profile,
+            catalogue_terms(data.profile, available=runtime.recommender.catalogue_categories),
+            data.room,
+            pinned_product_ids=frozenset(
+                i.product_id for i in original.items if isinstance(i, CatalogueItem)
+            ),
+            excluded_product_ids=frozenset(v.product_id for v in data.feedback if v.vote == "pass"),
+            owned_item_categories=data.owned_item_categories,
+            catalogue_categories=runtime.recommender.catalogue_categories,
+        )
+        if rejection := ToolDispatcher(state).input_rejection():
+            return finish(
+                PlanningOutcome(
+                    "user_action_required", str(rejection["reason"]), rejection=rejection
+                )
+            )
+        try:
+            runtime.recommender.validate_feedback(
+                list(data.feedback),
+                eligible_product_ids={a.product_id for a in validation.assessments if a.eligible},
+            )
+        except ValueError:
+            return finish(
+                PlanningOutcome(
+                    "invalid_input",
+                    "invalid_catalogue_feedback",
+                    rejection={
+                        "reason": "invalid_catalogue_feedback",
+                        "product_ids": sorted({v.product_id for v in data.feedback}),
+                        "recovery": "refresh_catalogue_and_feedback",
+                    },
+                )
+            )
+        missing_access = sorted(state.owned_item_ids - data.owned_access_sides.keys())
+        if missing_access:
+            return finish(
+                PlanningOutcome(
+                    "invalid_input",
+                    "owned_access_sides_missing",
+                    rejection={
+                        "reason": "owned_access_sides_missing",
+                        "ids": missing_access,
+                        "recovery": "confirm_owned_access_sides",
+                    },
+                )
+            )
+        earlier = offer_earlier_products(state, data, runtime.catalogue, validation)
+        if time.monotonic() >= deadline:
+            return finish(PlanningOutcome("agent_incomplete", "time_limit"))
+        # Custom offline factories retain their existing two-argument interface.
+        producer_context = (
+            gemini_producer(
+                settings, ledger, space=runtime.recommender.embedding_space, deadline=deadline
+            )
+            if producer_factory is gemini_producer
+            else producer_factory(settings, ledger)
+        )
+        with producer_context as producer:
             query = producer.embed_text(data.style_text)
+            if query.input_kind != "text" or query.space != runtime.recommender.embedding_space:
+                raise EmbeddingFailure("MODEL_MISMATCH")
             search = AgentCatalogueSearch(
                 runtime.recommender,
                 CatalogueRecommendationRequest(
@@ -336,16 +428,6 @@ def run_planning(
                 bed_access_profile=data.destination.bed_access_profile,
                 now=lambda: as_of,
             )
-            original = start_plan(data, validation)
-            state = search.turn_state_for(
-                data.profile,
-                data.room,
-                pinned_product_ids=frozenset(
-                    i.product_id for i in original.items if isinstance(i, CatalogueItem)
-                ),
-                owned_item_categories=data.owned_item_categories,
-            )
-            earlier = offer_earlier_products(state, data, runtime.catalogue, validation)
             inputs = PlanningInputs(
                 room=data.room,
                 original=original,
@@ -363,7 +445,7 @@ def run_planning(
                 inputs,
                 settings=settings,
                 ledger=ledger,
-                time_limit_s=time_limit_s,
+                time_limit_s=max(0, deadline - time.monotonic()),
             )
     except TurnStateError as exc:
         return finish(PlanningOutcome(input_status(exc), exc.reason, rejection=exc.as_result()))
@@ -374,6 +456,8 @@ def run_planning(
         # Before the agent ran: the style query could not be embedded.
         if exc.code in _SPEND_CODES:
             return finish(PlanningOutcome("spend_limit", _SPEND_CODES[exc.code]))
+        if exc.code == "DEADLINE" and time.monotonic() >= deadline:
+            return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         return finish(PlanningOutcome("agent_unavailable", f"EmbeddingFailure:{exc.code}"))
     return finish(outcome, explain(data.room, outcome))
 

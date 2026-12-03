@@ -15,7 +15,7 @@ simultaneous requests (recorded limitation).
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -23,7 +23,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from roomcraft_schema import CatalogueItem, Plan, PlanRequest, PlanResponse
+from roomcraft_schema import CatalogueItem, ManualPlanRequest, Plan, PlanRequest, PlanResponse
 from roomcraft_schema.checking import CheckPolicy
 from roomcraft_schema.planning import ExplanationFactOut, PlanExplanation, ShoppingLine
 
@@ -32,6 +32,7 @@ from .catalogue_routes import CatalogueData, get_current_catalogue
 from .config import Settings, get_settings
 from .llm_client import GeminiClient
 from .llm_tasks import TextGenerator
+from .manual_planning import check_manual_plan
 from .planning_service import (
     CatalogueRuntime,
     Destination,
@@ -54,18 +55,19 @@ def check_policy() -> CheckPolicy:
     return CheckPolicy.model_validate(data)
 
 
-@lru_cache(maxsize=1)
-def _gemini(settings: Settings) -> GeminiClient:
-    return GeminiClient(settings)
-
-
-def get_plan_client(settings: Annotated[Settings, Depends(get_settings)]) -> TextGenerator:
-    """FastAPI dependency; tests override it with a scripted model."""
+def get_plan_client(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> Iterator[TextGenerator]:
+    """Request-scoped client; close its lazy transport even if planning fails."""
     if settings.gemini_api_key is None:
         raise HTTPException(503, "The language model is not configured.")
     if settings.llm_attempt_reserve_eur is None or settings.api_usd_to_eur is None:
         raise HTTPException(503, "API cost limits are not configured.")
-    return _gemini(settings)
+    client = GeminiClient(settings)
+    try:
+        yield client
+    finally:
+        client.close()
 
 
 def get_catalogue(
@@ -199,6 +201,19 @@ def response(
         rejection_ids=[str(i) for i in ids],  # type: ignore[union-attr]
         rejection_categories=[str(c) for c in rejection.get("categories") or []],  # type: ignore[union-attr]
     )
+
+
+@router.post("/check")
+def check_manual_candidate(
+    body: ManualPlanRequest,
+    runtime: Annotated[CatalogueRuntime, Depends(get_catalogue)],
+    clock: Annotated[Callable[[], datetime], Depends(get_clock)],
+) -> PlanResponse:
+    """Check exact manual positions against fresh source facts, with no model dependency."""
+    result = check_manual_plan(
+        request_data(body.request, check_policy()), body.candidate, runtime, now=clock
+    )
+    return response(body.request, result, runtime)
 
 
 @router.post("")

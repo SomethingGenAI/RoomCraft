@@ -20,6 +20,7 @@ from roomcraft_schema.recommendations import (
     CatalogueRecommendationRequest,
     CatalogueRecommendations,
     GroundedCatalogueProduct,
+    ProductFeedback,
 )
 
 from .catalogue import catalogue_snapshot_id, validate_catalogue
@@ -71,10 +72,7 @@ class CatalogueRecommender:
             raise ValueError("request refers to another catalogue snapshot")
         if request.query.space != self._space:
             raise ValueError("query must use the exact catalogue embedding space")
-        for feedback in request.feedback:
-            product = self._products.get(feedback.product_id)
-            if product is None or product.variant_id != feedback.variant_id:
-                raise ValueError("feedback must reference the exact known product and variant")
+        self.validate_feedback(request.feedback)
         if not set(request.exclude_product_ids) <= self._products.keys():
             raise ValueError("exclusions must reference known product IDs")
         known_tags = {tag for product in self._products.values() for tag in product.style_tags}
@@ -89,6 +87,7 @@ class CatalogueRecommender:
             bed_access_profile=bed_access_profile,
         )
         eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+        self.validate_feedback(request.feedback, eligible_product_ids=set(eligible))
         index = CatalogueVectorIndex(
             self._catalogue,
             validation,
@@ -100,16 +99,7 @@ class CatalogueRecommender:
         for feedback in request.feedback:
             if feedback.product_id not in eligible:
                 continue
-            vector = self._vectors.get(feedback.product_id)
-            product = self._products[feedback.product_id]
-            if (
-                vector is None
-                or product_vector_issue(
-                    product, vector, self._space, self._media_index.get(product.id)
-                )
-                is not None
-            ):
-                raise ValueError("feedback image vector is unavailable or stale")
+            vector = self._vectors[feedback.product_id]
             feedback_vectors[feedback.vote].append(vector)
         query = blend_style(
             request.query,
@@ -250,6 +240,31 @@ class CatalogueRecommender:
             bed_access_profile=bed_access_profile,
             assessed_at=as_of,
         )
+
+    @property
+    def embedding_space(self) -> EmbeddingSpace:
+        """Exact runtime model/recipe identity, copied so callers cannot alter it."""
+        return self._space.model_copy(deep=True)
+
+    def validate_feedback(
+        self, feedback: list[ProductFeedback], *, eligible_product_ids: set[str] | None = None
+    ) -> None:
+        """Cheap identity/provenance checks shared with planning before any embedding call."""
+        for vote in feedback:
+            product = self._products.get(vote.product_id)
+            if product is None or product.variant_id != vote.variant_id:
+                raise ValueError("feedback must reference the exact known product and variant")
+            if eligible_product_ids is None or vote.product_id not in eligible_product_ids:
+                continue
+            vector = self._vectors.get(vote.product_id)
+            if (
+                vector is None
+                or product_vector_issue(
+                    product, vector, self._space, self._media_index.get(product.id)
+                )
+                is not None
+            ):
+                raise ValueError("feedback image vector is unavailable or stale")
 
     @property
     def catalogue_categories(self) -> frozenset[str]:

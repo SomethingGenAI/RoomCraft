@@ -36,6 +36,9 @@ from .plan import (
     is_verification_current,
 )
 from .planning import (
+    ManualCatalogueItem,
+    ManualPlanDraft,
+    ManualPlanRequest,
     OwnedItemInfo,
     PlanDestination,
     PlanRequest,
@@ -65,6 +68,9 @@ from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLim
 from .themes import CatalogueThemeHints, ProductThemeHints, ThemeAssignment, ThemeDefinition
 
 __all__ = [
+    "ManualPlanRequest",
+    "ManualPlanDraft",
+    "ManualCatalogueItem",
     "CatalogueProductView",
     "CatalogueView",
     "StyleRecommendationsRequest",

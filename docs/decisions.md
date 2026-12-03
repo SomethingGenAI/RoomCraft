@@ -524,3 +524,38 @@ The [20-query provisional dev set and predeclared scorer/promotion rule](product
 were authored before observing real ranks. No paid call, shared database mutation, enriched
 production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
 Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
+
+## 3 December: planning backend integration hardening (Nam)
+
+The PR44 service remains the sole planning HTTP/backend loop. The request owns its lazy
+Gemini transport and closes it, while the existing shared generation/embedding ledger owns
+all attempts within that request. Cheap catalogue-feedback, owned/pin and unsupported-need
+checks precede producer construction. Query producer model/revision/dimensions/recipe come
+from the actual runtime embedding space, including optional image_text profiles.
+
+Generation has a configured complete input-byte/output/candidate bound, SDK retries are
+explicitly disabled, and generation/embedding attempts share remaining request time.
+Cut-off model output is incomplete. Stateless prior positions remain user constraints and
+never prior acceptance evidence; retained owned/pinned ID collisions are invalid input.
+Fit/budget/revision rules and the existing independent release check remain code-owned.
+See [backend review and sourced configuration](planning-boundary-review-2026-12-03.md).
+Boundary owners: Nam (A), Zishan/Ishani (B); changed-head human review and paid/live acceptance
+are pending. The parent-managed EUR5 authorization is separate from per-request accounting.
+
+## 3 December: deterministic manual Furnish checks (Nam)
+
+The user's necessary UI-integration authorization requires checking manual catalogue edits
+without paying for generation. Add POST /api/plans/check with the existing PlanResponse and
+ManualPlanRequest wrapper. The candidate accepts either an existing untrusted Plan or an
+ID-only ManualPlanDraft; catalogue cards do not contain complete solver snapshots and must
+not invent them. This small refinement preserves full-plan compatibility and permits initial
+manual drafts without depending on an agent-generated plan.
+
+Rebuild all catalogue/price/delivery/requirements/owned facts from the current request and
+validated runtime. Hold exact user geometry through the existing independent checker (the
+same path used for placement previews), preserving declared pins and binding fresh final
+verification to actual user pins. No temporary solver pins, model calls, competing agent loop,
+automatic rearrangement or storage are introduced. The existing agent solve/verification
+flow remains intact. See [the exact manual-check payload and rules](manual-planning-check.md).
+Boundary owners: Nam (A), Zishan/Ishani (B planning), Dennis (B frontend); human changed-head
+review and browser acceptance remain pending.

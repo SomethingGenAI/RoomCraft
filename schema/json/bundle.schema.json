@@ -3260,6 +3260,124 @@
       "title": "KeepFreeZone",
       "type": "object"
     },
+    "ManualCatalogueItem": {
+      "additionalProperties": false,
+      "description": "A user's product choice; catalogue facts are loaded by the server.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source": {
+          "const": "catalogue",
+          "type": "string"
+        },
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "priority": {
+          "maximum": 99,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pinned": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "product_id",
+        "priority"
+      ],
+      "title": "ManualCatalogueItem",
+      "type": "object"
+    },
+    "ManualPlanDraft": {
+      "additionalProperties": false,
+      "description": "Initial manual draft: stable IDs and exact geometry, with no fabricated snapshots.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "room_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "room_revision": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "catalogue": "#/$defs/ManualCatalogueItem",
+                "owned": "#/$defs/OwnedRef"
+              },
+              "propertyName": "source"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ManualCatalogueItem"
+              },
+              {
+                "$ref": "#/$defs/OwnedRef"
+              }
+            ]
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "placements": {
+          "items": {
+            "$ref": "#/$defs/ItemPlacement"
+          },
+          "maxItems": 50,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "room_id",
+        "room_revision",
+        "items"
+      ],
+      "title": "ManualPlanDraft",
+      "type": "object"
+    },
+    "ManualPlanRequest": {
+      "additionalProperties": false,
+      "description": "Check user-selected products and exact positions without calling a model.\n\nCandidate product facts, budget, delivery and verification are untrusted and rebuilt.\nClear candidate.delivery/verification after edits so stale totals cannot fail parsing.\nPrevious-plan pins constrain edits; candidate pins additionally declare new user pins.",
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/PlanRequest"
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "$ref": "#/$defs/ManualPlanDraft"
+            }
+          ]
+        }
+      },
+      "required": [
+        "request",
+        "candidate"
+      ],
+      "title": "ManualPlanRequest",
+      "type": "object"
+    },
     "Obstacle": {
       "additionalProperties": false,
       "description": "Axis-aligned fixed obstacle, e.g. a radiator or a pillar.",
