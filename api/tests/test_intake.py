@@ -269,6 +269,41 @@ def test_ideas_page_payload_end_to_end(use: Use) -> None:
     assert body["catalogue"]["categories"] == ["bed", "floor_lamp"]
 
 
+@pytest.mark.parametrize("shelving,lighting", [("shelf", "lamp"), ("shelving", "lighting")])
+def test_ideas_ids_preserve_all_selected_must_haves(use: Use, shelving: str, lighting: str) -> None:
+    # Exact IDs from Ideas #13 at 8362811, plus canonical-client compatibility.
+    # Even if extraction treats the selected categories as owned, they remain required.
+    llm = FakeLLM(extraction(owned_items=["shelving", "lighting"]))
+    response = post(
+        use(llm),
+        must_have=["bed", "desk", "chair", "wardrobe", shelving, "sofa", lighting],
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["profile"]["must_haves"] == [
+        "bed",
+        "desk",
+        "chair",
+        "wardrobe",
+        "shelving",
+        "sofa",
+        "lighting",
+    ]
+    assert body["profile"]["owned_items"] == []
+    assert "floor_lamp" in body["catalogue"]["categories"]
+    assert "shelving" in body["catalogue"]["unsupported_categories"]
+    assert "wardrobe" in body["catalogue"]["unsupported_categories"]
+    assert "clothes_rail" not in body["catalogue"]["categories"]
+    assert "shelving, sofa, lighting" in llm.prompts[0]
+
+
+@pytest.mark.parametrize("selection", [["shelf", "ceiling_lamp"], ["lamp", {}], ["lamp"] * 8])
+def test_aliases_do_not_broaden_request_validation(use: Use, selection: list[object]) -> None:
+    llm = FakeLLM()
+    assert post(use(llm), must_have=selection).status_code == 422
+    assert llm.prompts == []
+
+
 @pytest.mark.parametrize("body", [{"style": "Baroque"}, {"must_have": ["Spaceship"]}])
 def test_unknown_labels_are_rejected(use: Use, body: dict[str, Any]) -> None:
     assert post(use(FakeLLM()), **body).status_code == 422

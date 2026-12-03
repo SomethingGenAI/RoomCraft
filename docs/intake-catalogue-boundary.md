@@ -10,6 +10,15 @@ same classes. The Ideas labels and endpoint payload stay compatible; no budget o
 geometry field was added to the model request. The private WishExtraction response remains
 in the API. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human review is pending.
 
+The current Ideas IDs `shelf` and `lamp` are accepted as request-only aliases for
+`shelving` and `lighting`. Existing canonical IDs and display labels still work; unknown
+IDs and more than seven selections fail before a model call. Generated request types
+include both aliases, while responses and model extraction retain canonical IDs. B maps
+response `shelving` back to Ideas `shelf`, and `lighting` to `lamp`, when updating controls;
+all other IDs stay unchanged. This does not make unsupported shelving eligible or turn a
+wardrobe into a rail. Dennis/Zishan (B) review this R1 boundary with Nam (A); UI wiring
+remains separate.
+
 An explicit wardrobe requirement maps only to wardrobe. A clothes rail can be offered in
 catalogue.alternative_categories, but does not satisfy that requirement without a user choice.
 Shelving maps to shelf; Lighting currently offers floor_lamp. Unsupported must-haves remain

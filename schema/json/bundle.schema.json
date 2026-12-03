@@ -199,16 +199,27 @@
         },
         "must_have": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "anyOf": [
+              {
+                "enum": [
+                  "bed",
+                  "desk",
+                  "chair",
+                  "wardrobe",
+                  "shelving",
+                  "sofa",
+                  "lighting"
+                ],
+                "type": "string"
+              },
+              {
+                "enum": [
+                  "shelf",
+                  "lamp"
+                ],
+                "type": "string"
+              }
+            ]
           },
           "maxItems": 7,
           "type": "array"
