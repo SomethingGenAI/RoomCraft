@@ -20,7 +20,15 @@ from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
 from .installation import WallAnchoring, WallAnchorPermission
 from .intake import CatalogueTerms, IntakeRequest, IntakeResponse, WishProfile
-from .media import CatalogueMedia, ImageRights, PhotoReference, ProductMedia, VariantGroup
+from .media import (
+    CatalogueMedia,
+    ImageGrantSubject,
+    ImagePermissionGrant,
+    ImageRights,
+    PhotoReference,
+    ProductMedia,
+    VariantGroup,
+)
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -112,6 +120,8 @@ __all__ = [
     "ItemPlacement",
     "InputIssue",
     "ImageRights",
+    "ImageGrantSubject",
+    "ImagePermissionGrant",
     "GroundedCatalogueProduct",
     "KeepFreeZone",
     "Obstacle",
