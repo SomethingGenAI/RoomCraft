@@ -72,3 +72,9 @@ Free-text Ideas wishes must be interpreted through generation before a manual ch
 that profile; manual checks themselves make no model call. Trusted owned category/access facts
 must be confirmed in Plan. B's stateless previous-plan/session limitations remain as documented
 in manual-planning-check.md; no durable storage or new consent/session system was added.
+
+Final handoff follow-up: generation also carries exact source IDs from the current manual draft,
+including when ranking failed and Picks is empty. They remain soft wishes; explicit manual
+checks enforce exact selections. An added draft/Picks regression brings the frontend total to
+191 passed; build/lint and whitespace passed again. No new browser/provider/backend run was
+needed for this request-data-only correction.

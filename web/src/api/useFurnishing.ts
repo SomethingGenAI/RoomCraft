@@ -129,7 +129,12 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       profileCache.current = { key: profileKey, profile: intake.profile, wishes: text as PlanRequest['wishes'] }
       const planningWishes = [...text]
-      if (selectedVariantIds.length) planningWishes.push('My current catalogue colour choices (exact product IDs): ' + selectedVariantIds.join(', '))
+      const preferredIds = [...new Set([...selectedVariantIds, ...current.current.pieces.map(piece => piece.product_id)])]
+      if (preferredIds.length) {
+        const preference = 'My current catalogue colour choices (exact product IDs): ' + preferredIds.join(', ')
+        if (preference.length > 2000) throw new Error('Reduce the selected catalogue choices before generating.')
+        planningWishes.push(preference)
+      }
       if (planningWishes.length > 20) throw new Error('Keep room for colour choices within the twenty-wish limit. Edit Ideas before generating.')
       const request: PlanRequest = { room: measuredRoom(room), profile: intake.profile, wishes: planningWishes as PlanRequest['wishes'], style,
         budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
