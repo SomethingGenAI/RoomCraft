@@ -5,6 +5,7 @@ import json
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import BinaryIO, TextIO
 
 import pytest
 from catalogue_fixtures import NOW, approve_record
@@ -294,10 +295,19 @@ def test_cli_writes_separate_review_candidate_and_sanitizes_errors(
     original = tmp_path / "original.json"
     source = tmp_path / "source.json"
     output = tmp_path / "new.json"
+    product.title = "Synthetic shelf, weiß"
     before = product.model_dump_json()
-    original.write_text(before)
+    original.write_text(before, encoding="utf-8")
     response["availabilities"][1]["itemKey"]["itemType"] = item_type
-    source.write_text(json.dumps(response))
+    source.write_text(json.dumps(response), encoding="utf-8")
+    path_open = Path.open
+
+    def windows_open(path: Path, mode: str = "r", **kwargs: object) -> BinaryIO | TextIO:
+        if "b" not in mode:
+            kwargs.setdefault("encoding", "cp1252")
+        return path_open(path, mode, **kwargs)
+
+    monkeypatch.setattr(Path, "open", windows_open)
     monkeypatch.setattr(
         sys,
         "argv",
@@ -317,8 +327,10 @@ def test_cli_writes_separate_review_candidate_and_sanitizes_errors(
         + (["--item-type", "SPR"] if item_type == "SPR" else []),
     )
     assert main() == 0
-    assert original.read_text() == before
-    assert CatalogueProduct.model_validate_json(output.read_text()).approval is None
+    assert original.read_text(encoding="utf-8") == before
+    result = CatalogueProduct.model_validate_json(output.read_bytes())
+    assert result.approval is None
+    assert result.title == product.title
     assert main() == 1  # Refuses overwrite, even of its own earlier output.
     source.write_text('{"private_marker": "not-a-stock-response"}')
     assert main() == 1
