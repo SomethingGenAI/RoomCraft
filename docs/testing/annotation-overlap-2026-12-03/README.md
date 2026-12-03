@@ -36,3 +36,7 @@ Viewport widths: 1440, 1024 and 768 px. Browser selections use the existing acce
 - [Furnish](./furnish.png): new desk label and distance annotations clear of the furniture.
 
 Screenshots were opened and visually inspected. These are automated developer checks, not real-user UAT. No backend, solver or held-out evaluation was run. No claim is made about every possible room or browser; the no-free-space fallback prevents the old overlapping-label behavior in constrained viewports.
+
+## Integration before push
+
+Incoming PR update 286a3b4 (current Photos/Picks) was merged after local review. Only the AI usage log conflicted; all parent rows were preserved. The combined code passed build, lint and all 148 frontend tests, settings JSON parsing and whitespace checks. The browser evidence above was captured before this incoming merge.
