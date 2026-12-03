@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import { drawFloor, floorLayout } from '../drawing/floor'
 import { usePlanPointer } from '../interaction/usePlanPointer'
@@ -10,9 +10,13 @@ import type { ElementKind } from '../model/elements'
 import { loadFurniture } from '../drawing/furniture'
 import { drawMeasurements } from '../drawing/measurements'
 import { PlanToolbar } from './PlanToolbar'
+import type { PlanView } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
+
+// three.js only loads once someone opens the 3D view.
+const RoomView3D = lazy(() => import('./RoomView3D'))
 
 type Props = {
   room: RoomDraft; saved: RoomDraft; selected?: string; error: string
@@ -43,6 +47,7 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
 export function FloorPlan({ room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
+  const [view, setView] = useState<PlanView>('2d')
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
@@ -103,15 +108,18 @@ export function FloorPlan({ room, saved, selected, error, measurements, onMeasur
   }
 
   return <div className="drawing-column">
-    <PlanToolbar zoom={zoom} panMode={panMode} grid={grid} measurements={measurements}
+    <PlanToolbar view={view} onView={setView} zoom={zoom} panMode={panMode} grid={grid} measurements={measurements}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
       onZoom={zoomTo} onPan={setPanMode} onFit={fit}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
-    <div className="surface"><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className="surface"><canvas ref={canvas} {...pointer} hidden={view === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} owned items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
-      {layout && <DimensionLabels room={room} selected={selected} layout={layout} onSave={onCommit} />}
+      {view === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
+        <RoomView3D room={room} selected={selected} onSelect={onSelect} />
+      </Suspense>}
+      {view === '2d' && layout && <DimensionLabels room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
-    <div className="drawing-status"><p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
+    <div className="drawing-status"><p className="plan-help">{view === '3d' ? 'Drag to orbit, scroll to zoom. Click a piece to select it; edit it in 2D or Properties.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
   </div>
 }

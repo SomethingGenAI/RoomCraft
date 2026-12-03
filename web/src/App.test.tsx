@@ -497,7 +497,7 @@ test('view controls leave measurements unchanged and Undo/Redo restores edits', 
   expect(screen.getByRole('img', { name: /340 by 500 cm, ceiling 270 cm/ })).toBeInTheDocument()
 })
 
-test('ordinary touchpad wheel zooms without changing geometry; 3D remains inactive', () => {
+test('ordinary touchpad wheel zooms without changing geometry', () => {
   render(<App />)
   openSample()
   const canvas = screen.getByRole('img', { name: /Floor plan:/ })
@@ -506,7 +506,7 @@ test('ordinary touchpad wheel zooms without changing geometry; 3D remains inacti
   fireEvent.wheel(canvas, { deltaY: -100 })
   expect(screen.getByLabelText('Zoom')).toHaveValue('135%')
   expect(canvas).toHaveAttribute('aria-label', measurements)
-  expect(screen.getByRole('button', { name: '3D' })).toHaveAttribute('aria-disabled', 'true')
+  expect(screen.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'false')
   expect(screen.queryByText('In this room')).not.toBeInTheDocument()
   expect(screen.queryByText('About the example')).not.toBeInTheDocument()
   expect(screen.queryByText('Example sizes. Adjust to yours.')).not.toBeInTheDocument()
@@ -544,4 +544,21 @@ test('Delete on the canvas confirms removal and the Properties action removes th
   fireEvent.click(screen.getByRole('button', { name: 'Remove Custom piece' }))
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
   expect(canvas).toHaveAccessibleName(/0 owned items/)
+})
+
+test('3D view toggles with the 2D plan and keeps the room unchanged', async () => {
+  render(<App />)
+  openSample()
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  const geometry = canvas.getAttribute('aria-label')
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
+  expect(screen.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: 'Zoom in' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument()
+  // jsdom has no WebGL, so the view explains that instead of failing.
+  expect(await screen.findByText(/The 3D view needs WebGL/)).toBeInTheDocument()
+  expect(screen.getByText(/Drag to orbit/)).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '2D' }))
+  expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAttribute('aria-label', geometry)
+  expect(screen.queryByText(/The 3D view needs WebGL/)).not.toBeInTheDocument()
 })

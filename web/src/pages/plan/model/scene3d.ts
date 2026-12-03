@@ -1,0 +1,147 @@
+import { modelParts } from './parts'
+import type { Colour } from './parts'
+import { roomSize, wallRect } from './room'
+import type { RoomDraft } from './room'
+
+/**
+ * The 3D view as plain numbers: every wall piece, door leaf, window pane, radiator and
+ * furniture part is one axis-aligned box in plan cm. Nothing here is a 3D file or a model
+ * output; the boxes are computed from the same RoomDraft the 2D plan draws, so both views (and
+ * the photo overlay) always show the same objects.
+ *
+ * Axes follow the plan (docs/decisions.md): origin at the room's top-left inner corner, x right,
+ * y down (away from the top wall), z up from the floor. Walls are drawn outside the outline so
+ * the inner measurements stay exact.
+ */
+export type SolidKind = 'floor' | 'wall' | 'door' | 'glass' | 'sill' | 'obstacle' | 'reserved' | 'furniture'
+export type Solid = {
+  /** The RoomDraft element this box belongs to; several boxes can share an id. */
+  id: string
+  kind: SolidKind
+  x0: number; y0: number; x1: number; y1: number; z0: number; z1: number
+  colour: Colour
+  opacity?: number
+  /** For wall pieces: which wall (0 top, 1 right, 2 bottom, 3 left), so the viewer can cut it away. */
+  wall?: number
+}
+/** A sloped ceiling as a plane from the knee wall up to full height. */
+export type Slope = { id: string; wall: number; low_cm: number; full_at_cm: number; ceiling_cm: number }
+
+/** Illustration assumptions: the schema stores no wall thickness, door height or window head. */
+export const WALL_CM = 10
+export const DOOR_HEIGHT_CM = 205
+const WINDOW_HEAD_CM = 220
+const LEAF_CM = 4
+const PANE_CM = 2
+
+const WALL: Colour = [245, 243, 239]
+const FLOOR: Colour = [214, 196, 170]
+const DOOR: Colour = [229, 222, 211]
+const GLASS: Colour = [168, 204, 222]
+const RADIATOR: Colour = [236, 236, 236]
+const RESERVED: Colour = [222, 140, 102]
+
+/** Height of the top of a window; never above the ceiling. */
+export function windowHead(room: RoomDraft): number {
+  return Math.min(WINDOW_HEAD_CM, room.ceiling_height_cm - 15)
+}
+
+/** Box in the wall's thickness for the span [t0, t1] along the wall, measured clockwise. */
+function wallBox(room: RoomDraft, wall: number, t0: number, t1: number, inset = 0, thickness = WALL_CM) {
+  const [w, d] = roomSize(room)
+  const line = wallRect(room, wall, t0, t1 - t0, 0)
+  const out = [[0, -1], [1, 0], [0, 1], [-1, 0]][wall]
+  // Start at the inner face (plus inset) and grow outwards by the thickness.
+  const near = inset, far = inset + thickness
+  if (wall % 2 === 0) {
+    const y = wall === 0 ? 0 : d
+    return { x0: line.x_cm, x1: line.x_cm + line.w_cm, y0: Math.min(y + out[1] * near, y + out[1] * far), y1: Math.max(y + out[1] * near, y + out[1] * far) }
+  }
+  const x = wall === 1 ? w : 0
+  return { y0: line.y_cm, y1: line.y_cm + line.d_cm, x0: Math.min(x + out[0] * near, x + out[0] * far), x1: Math.max(x + out[0] * near, x + out[0] * far) }
+}
+
+/** Vertical span an opening takes out of its wall. */
+function openingSpan(room: RoomDraft, opening: RoomDraft['openings'][number]): [number, number] {
+  const top = Math.min(opening.kind === 'door' ? DOOR_HEIGHT_CM : windowHead(room), wallHeight(room, opening.wall))
+  return opening.kind === 'door' ? [0, top] : [Math.min(opening.sill_height_cm, top), top]
+}
+
+/** Height of a wall: a sloped zone's knee wall is lower than the ceiling. */
+export function wallHeight(room: RoomDraft, wall: number): number {
+  const slope = room.sloped_zones.find(zone => zone.wall === wall)
+  return slope ? Math.min(slope.low_height_cm, room.ceiling_height_cm) : room.ceiling_height_cm
+}
+
+function walls(room: RoomDraft): Solid[] {
+  const [w, d] = roomSize(room)
+  const solids: Solid[] = []
+  for (const wall of [0, 1, 2, 3]) {
+    const length = wall % 2 === 0 ? w : d
+    const height = wallHeight(room, wall)
+    const openings = room.openings.filter(opening => opening.wall === wall)
+    const cuts = [...new Set([0, length, ...openings.flatMap(o => [o.offset_cm, o.offset_cm + o.width_cm])
+      .map(t => Math.max(0, Math.min(length, t)))])].sort((a, b) => a - b)
+    // Each slice between opening edges keeps whatever height no opening takes out of it.
+    cuts.slice(1).forEach((t1, index) => {
+      const t0 = cuts[index]
+      if (t1 <= t0) return
+      const spans = openings.filter(o => o.offset_cm < t1 && o.offset_cm + o.width_cm > t0).map(o => openingSpan(room, o)).sort((a, b) => a[0] - b[0])
+      let z = 0
+      for (const [low, high] of [...spans, [height, height] as [number, number]]) {
+        if (Math.min(low, height) > z) solids.push({ id: `wall_${wall}`, kind: 'wall', wall, ...wallBox(room, wall, t0, t1), z0: z, z1: Math.min(low, height), colour: WALL })
+        z = Math.max(z, high)
+      }
+    })
+  }
+  // Corner posts close the gaps where two walls meet outside the outline.
+  for (const [x, y, wall] of [[-WALL_CM, -WALL_CM, 0], [w, -WALL_CM, 1], [w, d, 2], [-WALL_CM, d, 3]]) {
+    solids.push({ id: `wall_${wall}`, kind: 'wall', wall, x0: x, x1: x + WALL_CM, y0: y, y1: y + WALL_CM, z0: 0, z1: Math.min(wallHeight(room, wall), wallHeight(room, (wall + 3) % 4)), colour: WALL })
+  }
+  return solids
+}
+
+function openings(room: RoomDraft): Solid[] {
+  return room.openings.flatMap((opening): Solid[] => {
+    const [z0, z1] = openingSpan(room, opening)
+    if (opening.kind === 'window') {
+      const pane = wallBox(room, opening.wall, opening.offset_cm, opening.offset_cm + opening.width_cm, (WALL_CM - PANE_CM) / 2, PANE_CM)
+      const sill = wallBox(room, opening.wall, opening.offset_cm, opening.offset_cm + opening.width_cm, -3, WALL_CM + 3)
+      return [
+        { id: opening.id, kind: 'glass', wall: opening.wall, ...pane, z0, z1, colour: GLASS, opacity: .35 },
+        { id: opening.id, kind: 'sill', wall: opening.wall, ...sill, z0: z0 - 2, z1: z0, colour: WALL },
+      ]
+    }
+    if (opening.swing === 'outward') return []
+    // An inward door is shown open at 90°, its leaf standing on the hinge side of the opening.
+    const hingeStart = opening.hinge === 'start'
+    const t0 = hingeStart ? opening.offset_cm : opening.offset_cm + opening.width_cm - LEAF_CM
+    const leaf = wallRect(room, opening.wall, t0, LEAF_CM, opening.width_cm)
+    return [{ id: opening.id, kind: 'door', x0: leaf.x_cm, x1: leaf.x_cm + leaf.w_cm, y0: leaf.y_cm, y1: leaf.y_cm + leaf.d_cm, z0, z1, colour: DOOR }]
+  })
+}
+
+function furniture(room: RoomDraft): Solid[] {
+  return room.owned_items.filter(item => item.placement).flatMap(item => {
+    const { x_cm, y_cm, rotation } = item.placement!
+    return modelParts(item.label, x_cm, y_cm, item.w_cm, item.d_cm, item.height_cm, rotation)
+      .map(part => ({ id: item.id, kind: 'furniture' as const, ...part }))
+  })
+}
+
+export function roomSolids(room: RoomDraft): Solid[] {
+  const [w, d] = roomSize(room)
+  return [
+    { id: 'floor', kind: 'floor', x0: -WALL_CM, y0: -WALL_CM, x1: w + WALL_CM, y1: d + WALL_CM, z0: -2, z1: 0, colour: FLOOR },
+    ...walls(room),
+    ...openings(room),
+    ...room.obstacles.map(item => ({ id: item.id, kind: 'obstacle' as const, x0: item.x_cm, y0: item.y_cm, x1: item.x_cm + item.w_cm, y1: item.y_cm + item.d_cm, z0: 0, z1: item.height_cm, colour: RADIATOR })),
+    // Keep-free areas lie flat on the floor, as in the 2D plan.
+    ...room.keep_free_zones.map(zone => ({ id: zone.id, kind: 'reserved' as const, x0: zone.x_cm, y0: zone.y_cm, x1: zone.x_cm + zone.w_cm, y1: zone.y_cm + zone.d_cm, z0: 0, z1: .6, colour: RESERVED, opacity: .3 })),
+    ...furniture(room),
+  ]
+}
+
+export function roomSlopes(room: RoomDraft): Slope[] {
+  return room.sloped_zones.map(zone => ({ id: zone.id, wall: zone.wall, low_cm: wallHeight(room, zone.wall), full_at_cm: zone.full_height_at_cm, ceiling_cm: room.ceiling_height_cm }))
+}
