@@ -5,6 +5,8 @@ import logging
 import re
 from collections.abc import Callable, Iterator
 from dataclasses import replace
+from decimal import Decimal
+from types import SimpleNamespace
 from typing import Any, get_args
 
 import httpx
@@ -12,6 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from roomcraft_api import llm_client as client_module
+from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
@@ -19,8 +22,16 @@ from roomcraft_api.intake.catalogue_terms import (
     catalogue_terms,
 )
 from roomcraft_api.intake.models import Category, IntakeRequest, Style, StyleTag, WishProfile
-from roomcraft_api.intake.service import FALLBACK_REPLY, response_schema
-from roomcraft_api.llm import GeminiJsonLLM, LLMError, LLMResult, get_llm
+from roomcraft_api.intake.service import FALLBACK_REPLY, response_schema, run_intake
+from roomcraft_api.llm import (
+    GeminiJsonLLM,
+    LLMError,
+    LLMResult,
+    ModelNotConfigured,
+    SpendLimitReached,
+    get_llm,
+)
+from roomcraft_api.llm_client import GeminiClient
 from roomcraft_api.main import app
 
 
@@ -30,9 +41,13 @@ class FakeLLM:
     def __init__(self, *replies: str | Exception) -> None:
         self.replies = list(replies)
         self.prompts: list[str] = []
+        self.ledgers: list[object] = []
 
-    def generate_json(self, prompt: str, schema: dict[str, Any]) -> LLMResult:
+    def generate_json(
+        self, prompt: str, schema: dict[str, Any], *, ledger: object = None
+    ) -> LLMResult:
         self.prompts.append(prompt)
+        self.ledgers.append(ledger)
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
@@ -366,7 +381,9 @@ class FakeGeminiClient:
         self.outcome = outcome
         self.purposes: list[str] = []
 
-    def generate(self, contents: object, *, purpose: str, config: object = None) -> object:
+    def generate(
+        self, contents: object, *, purpose: str, config: object = None, ledger: object = None
+    ) -> object:
         self.purposes.append(purpose)
         if isinstance(self.outcome, Exception):
             raise self.outcome
@@ -409,3 +426,64 @@ def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> Non
 def test_client_failures_become_intake_llm_errors(error: Exception) -> None:
     with pytest.raises(LLMError):
         gemini_json(error)[0].generate_json("prompt", {})
+
+
+# --- API spend ledger (Dennis's PR31 R2) ------------------------------------------------
+
+
+def test_route_charges_one_ledger_per_request(use: Use) -> None:
+    llm = FakeLLM("broken", extraction())
+    assert post(use(llm)).status_code == 200
+    first, second = llm.ledgers
+    assert isinstance(first, PlanCostLedger) and first is second  # retry shares the ledger
+    llm.replies.append(extraction())
+    post(use(llm))
+    assert llm.ledgers[2] is not first  # a new request gets a new ledger
+
+
+def test_spend_limit_returns_503(use: Use, caplog: pytest.LogCaptureFixture) -> None:
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        response = post(use(FakeLLM(SpendLimitReached(sent=False))))
+    assert response.status_code == 503
+    assert "usage limit" in response.json()["detail"]
+    record = _record(caplog)
+    assert (record["failure"], record["model_calls"]) == ("spend_limit", 0)
+
+
+def test_missing_cost_configuration_returns_503(use: Use) -> None:
+    response = post(use(FakeLLM(ModelNotConfigured("model_not_configured"))))
+    assert response.status_code == 503
+    assert "not configured" in response.json()["detail"]
+
+
+def test_malformed_retry_cannot_bypass_the_allowance(caplog: pytest.LogCaptureFixture) -> None:
+    """Real GeminiJsonLLM and GeminiClient over a fake SDK: the retry is refused unsent."""
+    usage = SimpleNamespace(
+        prompt_token_count=None,
+        cached_content_token_count=None,
+        candidates_token_count=None,
+        thoughts_token_count=None,
+        tool_use_prompt_token_count=None,
+    )
+    part = SimpleNamespace(text="not json", thought=None)
+    candidate = SimpleNamespace(finish_reason="STOP", content=SimpleNamespace(parts=[part]))
+    sent: list[str] = []
+
+    def generate_content(*, model: str, contents: object, config: object = None) -> object:
+        sent.append(model)
+        return SimpleNamespace(usage_metadata=usage, candidates=[candidate])
+
+    settings = Settings(
+        _env_file=None, gemini_api_key="test-key", llm_attempt_reserve_eur=Decimal("0.01")
+    )
+    sdk = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    llm = GeminiJsonLLM(settings, client=GeminiClient(settings, client=sdk))  # type: ignore[arg-type]
+    spend = PlanCostLedger(Decimal("0.015"))  # one attempt fits, the retry does not
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        with pytest.raises(SpendLimitReached):
+            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+    assert len(sent) == 1
+    record = _record(caplog)
+    assert record["model_calls"] == 1  # the refused retry sent nothing
+    assert record["rejection_reasons"] == ["malformed_output"]
+    assert (record["failure"], record["ledger_eur"]) == ("spend_limit", "0.01")

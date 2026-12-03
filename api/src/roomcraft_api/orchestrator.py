@@ -20,6 +20,9 @@ Running the solver and the checks is not an agent tool, so the model cannot skip
 A pinned product that the user also passed on stops planning with ``user_action_required``
 and the safe ``TurnStateError`` result; only the user can unpin or undo the Pass.
 Limits come from settings (``PLAN_TIME_LIMIT_S``, ``PLAN_MAX_CANDIDATES``, agent limits).
+API spend: the caller passes one ``PlanCostLedger`` for the request (and gives the same ledger
+to the embedding producer); every agent model attempt reserves from it first. When it refuses,
+planning stops with ``spend_limit`` and releases no plan.
 Each request logs timing, revision rounds, who resolved each rejection (rule or agent), tool
 rejection reasons and token usage (K2, K6). No wish text or other personal data is logged.
 """
@@ -43,9 +46,10 @@ from roomcraft_solver.recovery import solve_with_recovery
 from .agent_loop import AgentRoundResult, run_agent_round
 from .agent_selection import selection_from_agent
 from .agent_tools import ToolDispatcher, TurnStateError
+from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
-from .llm_client import LLMConfigError, LLMRequestError, LLMUnavailableError
+from .llm_client import LLMConfigError, LLMRequestError, LLMSpendLimitError, LLMUnavailableError
 from .llm_tasks import TextGenerator, format_eur
 from .prompts import load_prompt
 
@@ -60,6 +64,7 @@ PlanningStatus = Literal[
     "agent_incomplete",  # the agent did not finish a proposal within its step limits
     "user_action_required",  # conflicting user input (pin + Pass); the user must resolve it
     "agent_unavailable",  # no Gemini model could be reached: outcome unknown, not infeasible
+    "spend_limit",  # the request's API spend allowance is used up; no further model call
     "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
     "invalid_input",  # trusted input is inconsistent (e.g. a pin without a position)
     "not_verified",  # solve/recovery ended without a verified plan (infeasible, limit, error)
@@ -203,6 +208,7 @@ class _Planner:
         self.inputs = inputs
         self.settings = settings
         self.rounds: list[AgentRoundResult] = []
+        self.spend_limited = False
 
     def agent_round(
         self, plan: Plan, revision_round: int, feedback: dict[str, object] | None
@@ -245,6 +251,9 @@ class _Planner:
         except ValueError as exc:
             logger.info("planning_substitution_rejected reason=%s", exc)
             return None
+        except LLMSpendLimitError:
+            self.spend_limited = True
+            return None
         except _LLM_ERRORS as exc:
             logger.warning("planning_substitution_unavailable error=%s", type(exc).__name__)
             return None
@@ -256,23 +265,33 @@ def plan_room(
     inputs: PlanningInputs,
     *,
     settings: Settings | None = None,
+    ledger: PlanCostLedger | None = None,
 ) -> PlanningOutcome:
     """Run one planning request. Only a ``verified`` outcome carries a plan.
 
     ``dispatcher`` must be built by the caller from the intake profile and the measured room
     (e.g. ``AgentCatalogueSearch.turn_state_for``), with its search adapter attached.
+    ``ledger`` is this request's API spend allowance (``plan_cost_ledger``); the caller gives
+    the same one to the embedding producer. ``client`` must then offer ``with_ledger``.
     """
     settings = settings or get_settings()
     started = time.monotonic()
+    if ledger is not None:
+        bind = getattr(client, "with_ledger", None)
+        if bind is None:
+            raise TypeError("plan_room: a ledger needs a client with with_ledger()")
+        client = bind(ledger)
     planner = _Planner(client, dispatcher, inputs, settings)
 
     def done(status: PlanningStatus, reason: str, **values: object) -> PlanningOutcome:
+        if planner.spend_limited and status != "verified":
+            status, reason = "spend_limit", "PLAN_API_SPEND_LIMIT"
         outcome = PlanningOutcome(
             status, reason, agent_rounds=planner.rounds, elapsed_s=time.monotonic() - started
         )
         for key, value in values.items():
             setattr(outcome, key, value)
-        _log(outcome)
+        _log(outcome, ledger)
         return outcome
 
     try:
@@ -284,6 +303,9 @@ def plan_room(
         return done(status, exc.reason, rejection=exc.as_result())
     except ValueError as exc:
         return done("selection_rejected", str(exc))
+    except LLMSpendLimitError:
+        planner.spend_limited = True
+        return done("spend_limit", "PLAN_API_SPEND_LIMIT")
     except _LLM_ERRORS as exc:
         return done("agent_unavailable", type(exc).__name__)
     if candidate is None:
@@ -337,14 +359,14 @@ def plan_room(
     )
 
 
-def _log(outcome: PlanningOutcome) -> None:
+def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
     """K2/K6 request log: timing, rounds, resolution source, rejections, tokens. No content."""
     attempts = outcome.recovery.attempts if outcome.recovery else []
     llm = [r for a in outcome.agent_rounds for r in a.llm_results]
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
         "solve_statuses=%s tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
-        "prompt_tokens=%d output_tokens=%d thinking_tokens=%d",
+        "prompt_tokens=%d output_tokens=%d thinking_tokens=%d ledger_eur=%s",
         outcome.status,
         outcome.elapsed_s,
         len(outcome.agent_rounds),
@@ -358,4 +380,5 @@ def _log(outcome: PlanningOutcome) -> None:
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),
+        None if ledger is None else ledger.accounted_eur,
     )

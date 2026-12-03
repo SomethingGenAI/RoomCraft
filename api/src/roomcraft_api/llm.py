@@ -7,8 +7,15 @@ from typing import Annotated, Any, Protocol
 from fastapi import Depends, HTTPException
 from google.genai import types
 
+from .api_cost import PlanCostLedger
 from .config import Settings, get_settings
-from .llm_client import GeminiClient, LLMConfigError, LLMRequestError, LLMUnavailableError
+from .llm_client import (
+    GeminiClient,
+    LLMConfigError,
+    LLMRequestError,
+    LLMSpendLimitError,
+    LLMUnavailableError,
+)
 
 
 @dataclass(frozen=True)
@@ -24,8 +31,25 @@ class LLMError(Exception):
     """The model call failed (timeout, quota, server error); not a validation problem."""
 
 
+class SpendLimitReached(LLMError):
+    """The request's API spend allowance is used up; no further model call is sent.
+
+    ``sent`` is False when this attempt was refused before any request was made.
+    """
+
+    def __init__(self, *, sent: bool) -> None:
+        super().__init__("spend_limit")
+        self.sent = sent
+
+
+class ModelNotConfigured(LLMError):
+    """Local configuration is missing (API key or the per-attempt cost bound); nothing sent."""
+
+
 class JsonLLM(Protocol):
-    def generate_json(self, prompt: str, schema: dict[str, Any]) -> LLMResult: ...
+    def generate_json(
+        self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
+    ) -> LLMResult: ...
 
 
 class GeminiJsonLLM:
@@ -37,7 +61,9 @@ class GeminiJsonLLM:
         self._settings = settings
         self._client = client or GeminiClient(settings)
 
-    def generate_json(self, prompt: str, schema: dict[str, Any]) -> LLMResult:
+    def generate_json(
+        self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
+    ) -> LLMResult:
         s = self._settings
         config = types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -46,8 +72,14 @@ class GeminiJsonLLM:
             max_output_tokens=s.llm_max_output_tokens,
         )
         try:
-            result = self._client.generate(prompt, purpose="wish_intake", config=config)
-        except (LLMConfigError, LLMRequestError, LLMUnavailableError) as error:
+            result = self._client.generate(
+                prompt, purpose="wish_intake", config=config, ledger=ledger
+            )
+        except LLMSpendLimitError as error:
+            raise SpendLimitReached(sent=error.sent) from error
+        except LLMConfigError as error:
+            raise ModelNotConfigured("model_not_configured") from error
+        except (LLMRequestError, LLMUnavailableError) as error:
             raise LLMError(type(error).__name__) from error
         usage = result.usage
         # GeminiClient reports 0 when Gemini sent no usage; that is unknown, not free.

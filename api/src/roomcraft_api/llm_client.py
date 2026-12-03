@@ -16,7 +16,11 @@ Each call returns which model answered, token usage and latency, for the cost sp
 and the K6 request log. Prompts, answers and the API key are never logged.
 
 Embeddings are not done here: the catalogue retrieval (PR #19/#29) has its own embedding
-provider with a separate spend cap.
+provider. Both reserve from the same ``PlanCostLedger`` (ROO-109, api_cost.py) when the caller
+passes one: before **every** attempt here, including busy retries and the fallback model, the
+client reserves ``LLM_ATTEMPT_RESERVE_EUR``. A known cost (usage and prices) settles the
+reservation; a failed call or missing usage keeps it, because the provider may still bill.
+When the ledger refuses, no request is sent (``LLMSpendLimitError``).
 
 After the primary model fails (it timed out or stayed busy), it cools down for
 ``LLM_PRIMARY_COOLDOWN_S`` seconds (default 60): calls go to the fallback first, so an outage
@@ -34,11 +38,13 @@ import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Any
 
 from google import genai
 from google.genai import errors, types
 
+from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
 
 logger = logging.getLogger(__name__)
@@ -65,6 +71,45 @@ class LLMUnavailableError(RuntimeError):
         self.attempts = attempts
         summary = ", ".join(f"{a.model}: {a.error}" for a in attempts)
         super().__init__(f"No Gemini model reachable after {len(attempts)} attempts ({summary})")
+
+
+class LLMSpendLimitError(RuntimeError):
+    """The operation's API spend allowance cannot cover another attempt; nothing was sent.
+
+    Also raised after a call whose reported cost pushed the total over the allowance: that
+    answer is withheld, and the ledger blocks any further paid attempt.
+    """
+
+    def __init__(self, message: str, *, sent: bool) -> None:
+        super().__init__(message)
+        self.sent = sent  # False: refused before the request, so this attempt cost nothing
+
+
+def plan_cost_ledger(settings: Settings) -> PlanCostLedger:
+    """One ledger for one operation (an intake request or a planning request).
+
+    Pass the same ledger to every generation call and to the embedding producer of that
+    operation; a new ledger per call would reset the allowance.
+    """
+    return PlanCostLedger(
+        Decimal(str(settings.session_spend_cap_eur)), usd_to_eur=settings.api_usd_to_eur
+    )
+
+
+def attempt_cost_eur(usage: Usage, settings: Settings) -> Decimal | None:
+    """Cost of one answered attempt from reported usage, or None when it is unknown.
+
+    Gemini sent no usage when every count is 0: that is unknown, not free. Thinking tokens are
+    billed as output; tool-use prompt tokens as input. Cached tokens are charged at the full
+    input price, which can only overestimate.
+    """
+    prices = (settings.llm_price_input_eur_per_mtok, settings.llm_price_output_eur_per_mtok)
+    if None in prices or usage.prompt_tokens == 0:
+        return None
+    input_price, output_price = (Decimal(str(price)) for price in prices)
+    input_tokens = usage.prompt_tokens + usage.tool_use_prompt_tokens
+    output_tokens = usage.output_tokens + usage.thinking_tokens
+    return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
 
 
 @dataclass(frozen=True)
@@ -257,13 +302,16 @@ class GeminiClient:
         config: types.GenerateContentConfig | dict[str, Any] | None = None,
         model: str | None = None,
         prompt_id: str | None = None,
+        ledger: PlanCostLedger | None = None,
     ) -> LLMResult:
         """Generate content. ``purpose`` labels the call for the cost split, e.g. "agent".
 
         Raises LLMRequestError for rejected requests and LLMUnavailableError when no model
-        could be reached. Never returns a result from a failed call.
+        could be reached. Never returns a result from a failed call. With ``ledger``, every
+        attempt reserves first; LLMSpendLimitError means the allowance is used up.
         """
         sdk = self.client  # a missing key is a local LLMConfigError, not a rejected request
+        bound = self._attempt_bound() if ledger is not None else None
         safe_config = without_automatic_function_calling(config)
         failed: list[Attempt] = []
         primary = model or self.settings.llm_model
@@ -274,12 +322,15 @@ class GeminiClient:
             for attempt in range(self.settings.llm_max_retries + 1):
                 if attempt:
                     self._sleep(self._retry_delay_s * 2 ** (attempt - 1))
+                ticket = self._reserve(ledger, bound, purpose, failed)
                 started = time.monotonic()
                 try:
                     response = sdk.models.generate_content(
                         model=model_id, contents=contents, config=safe_config
                     )
                 except Exception as exc:
+                    if ledger is not None and ticket is not None:
+                        ledger.settle(ticket, None)  # the provider may still bill: keep it
                     if not _is_retryable(exc):
                         logger.warning(
                             "llm_rejected purpose=%s model=%s error=%s",
@@ -300,11 +351,22 @@ class GeminiClient:
                         break  # next model now; no second timeout on this one
                     continue
                 self._cooling_until.pop(model_id, None)
+                usage = _usage_from(response)
+                if ledger is not None and ticket is not None:
+                    try:
+                        ledger.settle(ticket, attempt_cost_eur(usage, self.settings))
+                    except ApiCostLimit:
+                        logger.warning(
+                            "llm_spend_limit purpose=%s model=%s stage=settle", purpose, model_id
+                        )
+                        raise LLMSpendLimitError(
+                            "The answered call exceeded the API spend allowance", sent=True
+                        ) from None
                 result = LLMResult(
                     text=_text_from(response),
                     model=model_id,
                     purpose=purpose,
-                    usage=_usage_from(response),
+                    usage=usage,
                     latency_s=time.monotonic() - started,
                     used_fallback=model_id != primary,
                     finish_reason=_finish_reason_from(response),
@@ -329,3 +391,57 @@ class GeminiClient:
             if model_id != self.settings.llm_fallback_model and self._cooldown_s > 0:
                 self._cooling_until[model_id] = self._clock() + self._cooldown_s
         raise LLMUnavailableError(failed)
+
+    def with_ledger(self, ledger: PlanCostLedger) -> LedgerBoundClient:
+        """This client with every call charged to ``ledger``, e.g. for one planning request."""
+        return LedgerBoundClient(self, ledger)
+
+    def _attempt_bound(self) -> Decimal:
+        bound = self.settings.llm_attempt_reserve_eur
+        if bound is None:
+            # Contract (docs/api-cost-accounting.md): a missing bound blocks paid calls.
+            raise LLMConfigError("LLM_ATTEMPT_RESERVE_EUR is not set (see .env.example).")
+        return bound
+
+    @staticmethod
+    def _reserve(
+        ledger: PlanCostLedger | None,
+        bound: Decimal | None,
+        purpose: str,
+        failed: list[Attempt],
+    ) -> CostReservation | None:
+        if ledger is None or bound is None:
+            return None
+        try:
+            return ledger.reserve("generation", bound)
+        except ApiCostLimit:
+            logger.warning(
+                "llm_spend_limit purpose=%s stage=reserve failed_attempts=%d", purpose, len(failed)
+            )
+            raise LLMSpendLimitError("The API spend allowance is used up", sent=False) from None
+
+
+class LedgerBoundClient:
+    """A GeminiClient view that charges every call to one ledger; shares cooldown state."""
+
+    def __init__(self, client: GeminiClient, ledger: PlanCostLedger) -> None:
+        self.client = client
+        self.ledger = ledger
+
+    def generate(
+        self,
+        contents: types.ContentListUnionDict,
+        *,
+        purpose: str,
+        config: types.GenerateContentConfig | dict[str, Any] | None = None,
+        model: str | None = None,
+        prompt_id: str | None = None,
+    ) -> LLMResult:
+        return self.client.generate(
+            contents,
+            purpose=purpose,
+            config=config,
+            model=model,
+            prompt_id=prompt_id,
+            ledger=self.ledger,
+        )

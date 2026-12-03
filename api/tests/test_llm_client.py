@@ -1,5 +1,6 @@
 """Fallback rules of the Gemini client, with a fake SDK client (no key, network or cost)."""
 
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any
 
@@ -7,12 +8,15 @@ import httpx
 import pytest
 from google.genai import _extra_utils, errors, types
 
+from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.llm_client import (
     GeminiClient,
     LLMConfigError,
     LLMRequestError,
+    LLMSpendLimitError,
     LLMUnavailableError,
+    plan_cost_ledger,
 )
 
 PRIMARY = "gemini-3.8-flash"
@@ -330,3 +334,110 @@ def test_prompt_id_is_kept_on_the_result() -> None:
     assert client.generate("hi", purpose="agent", prompt_id="agent_system.v1").prompt_id == (
         "agent_system.v1"
     )
+
+
+# --- API spend ledger (ROO-109, Dennis's PR31 R2) -----------------------------------------
+
+
+def ledger(cap: str) -> PlanCostLedger:
+    return PlanCostLedger(Decimal(cap))
+
+
+def priced(client: GeminiClient, reserve: str = "0.01") -> GeminiClient:
+    """Configure the per-attempt bound and prices (EUR per million tokens)."""
+    client.settings = client.settings.model_copy(
+        update={
+            "llm_attempt_reserve_eur": Decimal(reserve),
+            "llm_price_input_eur_per_mtok": 1.0,
+            "llm_price_output_eur_per_mtok": 4.0,
+        }
+    )
+    return client
+
+
+def test_exhausted_allowance_sends_no_request() -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    with pytest.raises(LLMSpendLimitError) as caught:
+        priced(client).generate("hello", purpose="agent", ledger=ledger("0"))
+    assert caught.value.sent is False
+    assert models.calls == []
+
+
+def test_missing_attempt_bound_blocks_paid_calls() -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    with pytest.raises(LLMConfigError, match="LLM_ATTEMPT_RESERVE_EUR"):
+        client.generate("hello", purpose="agent", ledger=ledger("1"))
+    assert models.calls == []
+
+
+def test_answered_call_settles_to_reported_cost() -> None:
+    client, _ = make({PRIMARY: [ok("hi")]})
+    spend = ledger("1")
+    priced(client).generate("hello", purpose="agent", ledger=spend)
+    # (100 prompt + 7 tool-use) * 1.0 + (20 output + 5 thinking) * 4.0, per million tokens
+    assert spend.accounted_eur == Decimal("0.000207")
+    assert [e.basis for e in spend.entries] == ["reported_usage"]
+
+
+def test_missing_usage_keeps_the_reservation() -> None:
+    response = ok("hi")
+    response.usage_metadata = None
+    client, _ = make({PRIMARY: [response]})
+    spend = ledger("1")
+    priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert spend.accounted_eur == Decimal("0.01")
+    assert [e.basis for e in spend.entries] == ["conservative_reservation"]
+
+
+def test_every_busy_retry_reserves_and_cannot_bypass_the_cap() -> None:
+    busy = api_error(503, "UNAVAILABLE")
+    client, models = make({PRIMARY: [busy, busy, ok("late")], FALLBACK: [ok("unused")]})
+    spend = ledger("0.02")  # room for two attempts of 0.01
+    with pytest.raises(LLMSpendLimitError) as caught:
+        priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert caught.value.sent is False
+    assert models.calls == [PRIMARY, PRIMARY]  # the third attempt was never sent
+    assert spend.accounted_eur == Decimal("0.02")  # failed calls keep their reservation
+
+
+def test_fallback_attempt_reserves_from_the_same_ledger() -> None:
+    client, models = make({PRIMARY: [api_error(504, "DEADLINE_EXCEEDED")], FALLBACK: [ok("hi")]})
+    spend = ledger("1")
+    result = priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert (models.calls, result.used_fallback) == ([PRIMARY, FALLBACK], True)
+    assert len(spend.entries) == 2
+    assert spend.entries[0].basis == "conservative_reservation"  # the timed-out primary
+
+
+def test_overrun_after_answer_withholds_it() -> None:
+    client, _ = make({PRIMARY: [ok("hi")]})
+    spend = ledger("0.0002")  # the reservation fits, the reported cost (0.000207) does not
+    with pytest.raises(LLMSpendLimitError) as caught:
+        priced(client, reserve="0.0001").generate("hello", purpose="agent", ledger=spend)
+    assert caught.value.sent is True
+    with pytest.raises(LLMSpendLimitError):  # and nothing further is allowed
+        client.generate("again", purpose="agent", ledger=spend)
+
+
+def test_embedding_spend_reduces_the_generation_allowance() -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    spend = ledger("0.015")
+    spend.reserve("embedding", Decimal("0.01"))  # e.g. a catalogue query on the same request
+    with pytest.raises(LLMSpendLimitError):
+        priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert models.calls == []
+
+
+def test_ledger_bound_client_charges_every_call() -> None:
+    client, models = make({PRIMARY: [ok("a"), ok("b")]})
+    spend = ledger("1")
+    bound = priced(client).with_ledger(spend)
+    bound.generate("one", purpose="agent")
+    bound.generate("two", purpose="agent")
+    assert len(spend.entries) == 2 and models.calls == [PRIMARY, PRIMARY]
+
+
+def test_plan_cost_ledger_uses_the_session_cap() -> None:
+    settings = Settings(_env_file=None, session_spend_cap_eur=0.5)
+    assert plan_cost_ledger(settings).cap_eur == Decimal("0.5")
+    assert plan_cost_ledger(settings.model_copy(update={"session_spend_cap_eur": 0})).cap_eur == 0

@@ -16,8 +16,9 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from ..api_cost import PlanCostLedger
 from ..config import Settings
-from ..llm import JsonLLM, LLMError, LLMResult, cost_eur
+from ..llm import JsonLLM, LLMError, LLMResult, SpendLimitReached, cost_eur
 from .catalogue_terms import catalogue_terms
 from .models import Category, IntakeRequest, IntakeResponse, WishExtraction, WishProfile
 
@@ -144,7 +145,9 @@ def run_intake(
     settings: Settings,
     *,
     available_categories: Collection[str] | None = None,
+    ledger: PlanCostLedger | None = None,
 ) -> IntakeResponse:
+    """One intake turn. With ``ledger``, every model attempt reserves from it first."""
     version = settings.wish_intake_prompt_version
     prompt = render_prompt(request, load_prompt(version))
     schema = response_schema()
@@ -155,7 +158,11 @@ def run_intake(
         for _ in range(1 + settings.llm_max_malformed_retries):
             attempts += 1  # counted before the call, so a failed attempt still shows up
             try:
-                calls.append(llm.generate_json(prompt, schema))
+                calls.append(llm.generate_json(prompt, schema, ledger=ledger))
+            except SpendLimitReached as error:
+                failure = "spend_limit"
+                attempts -= not error.sent  # a refused attempt sent no request
+                raise
             except LLMError as error:
                 failure = f"llm_error:{type(error.__cause__ or error).__name__}"
                 raise
@@ -172,7 +179,7 @@ def run_intake(
         )
     finally:
         elapsed_ms = round((time.monotonic() - started) * 1000)
-        _log(version, calls, attempts, elapsed_ms, reasons, failure, settings)
+        _log(version, calls, attempts, elapsed_ms, reasons, failure, settings, ledger)
 
 
 def _known_sum(values: list[int | None], complete: bool) -> int | None:
@@ -190,6 +197,7 @@ def _log(
     reasons: list[str],
     failure: str | None,
     settings: Settings,
+    ledger: PlanCostLedger | None = None,
 ) -> None:
     """Per-request metrics for K6. No wish text or other personal data.
 
@@ -212,6 +220,8 @@ def _log(
         else round(sum(c for c in costs if c is not None), 6),
         "rejection_reasons": reasons,
         "failure": failure,
+        # Reserved plus settled EUR on this request's ledger: an upper bound, not an invoice.
+        "ledger_eur": None if ledger is None else str(ledger.accounted_eur),
         "resolved_by": "rule" if reasons and failure is None else None,
     }
     log.info(json.dumps(record))

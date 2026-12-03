@@ -28,6 +28,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import get_settings
 from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction
 from roomcraft_api.intake.service import IntakeFailed, run_intake
@@ -151,9 +152,11 @@ class RecordingLLM:
         self._llm = llm
         self.last_text: str | None = None
 
-    def generate_json(self, prompt: str, schema: dict[str, Any]) -> LLMResult:
+    def generate_json(
+        self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
+    ) -> LLMResult:
         self.last_text = None
-        result = self._llm.generate_json(prompt, schema)
+        result = self._llm.generate_json(prompt, schema, ledger=ledger)
         self.last_text = result.text
         return result
 

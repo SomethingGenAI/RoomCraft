@@ -5,16 +5,18 @@ quality measurements. Catalogue, vectors and solver are the real ones from the A
 """
 
 import logging
+from decimal import Decimal
 
 import pytest
 from test_agent_loop import ScriptedModel, call
 from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
 
 from roomcraft_api.agent_tools import ToolDispatcher
+from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_agent import AgentCatalogueSearch
 from roomcraft_api.config import Settings
-from roomcraft_api.llm_client import LLMResult, LLMUnavailableError
+from roomcraft_api.llm_client import LLMResult, LLMSpendLimitError, LLMUnavailableError
 from roomcraft_api.orchestrator import PlanningInputs, build_context, plan_room
 from roomcraft_schema import CatalogueRecommendationRequest, OwnedRef, ProductFeedback
 from roomcraft_schema.intake import WishProfile
@@ -257,3 +259,64 @@ def test_unreachable_model_during_recovery_stops_without_a_plan() -> None:
     outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
     assert outcome.status == "not_verified" and outcome.plan is None
     assert outcome.recovery.status == "needs_substitution"
+
+
+# --- API spend ledger (ROO-109, Dennis's PR31 R2) ---------------------------------------
+
+
+class LedgerModel(ScriptedModel):
+    """Offers with_ledger like GeminiClient; refuses once the scripted turns are used up."""
+
+    def __init__(self, turns: list[list[object]], *, refuse_after: int) -> None:
+        super().__init__(turns)  # type: ignore[arg-type]
+        self.refuse_after = refuse_after
+        self.bound: list[PlanCostLedger] = []
+
+    def with_ledger(self, ledger: PlanCostLedger) -> "LedgerModel":
+        self.bound.append(ledger)
+        return self
+
+    def generate(self, contents: object, **kwargs: object) -> LLMResult:
+        if len(self.histories) >= self.refuse_after:
+            raise LLMSpendLimitError("The API spend allowance is used up", sent=False)
+        return super().generate(contents, **kwargs)  # type: ignore[arg-type]
+
+
+def test_spend_limit_before_the_first_call_releases_nothing(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    dispatcher, inputs, products = setup()
+    model = LedgerModel(proposal(products), refuse_after=0)
+    spend = PlanCostLedger(Decimal("0"))
+    with caplog.at_level(logging.INFO, logger="roomcraft_api.orchestrator"):
+        outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS, ledger=spend)
+    assert model.bound == [spend]  # every agent call goes through the request's ledger
+    assert (outcome.status, outcome.reason, outcome.plan) == (
+        "spend_limit",
+        "PLAN_API_SPEND_LIMIT",
+        None,
+    )
+    assert "ledger_eur=0" in caplog.text
+
+
+def test_spend_limit_during_recovery_is_reported_as_spend_limit() -> None:
+    dispatcher, inputs, products = setup(budget_cents=20000)
+    turns = proposal(products)
+    model = LedgerModel(turns, refuse_after=len(turns))  # the substitution round is refused
+    outcome = plan_room(
+        model, dispatcher, inputs, settings=SETTINGS, ledger=PlanCostLedger(Decimal("1"))
+    )
+    assert outcome.status == "spend_limit" and outcome.plan is None
+    assert outcome.recovery is not None and outcome.recovery.status == "needs_substitution"
+
+
+def test_ledger_needs_a_client_that_can_charge_it() -> None:
+    dispatcher, inputs, products = setup()
+    with pytest.raises(TypeError, match="with_ledger"):
+        plan_room(
+            ScriptedModel(proposal(products)),
+            dispatcher,
+            inputs,
+            settings=SETTINGS,
+            ledger=PlanCostLedger(Decimal("1")),
+        )

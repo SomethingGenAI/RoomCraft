@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     llm_price_output_eur_per_mtok: float | None = None
     wish_intake_prompt_version: str = "v2"
     session_spend_cap_eur: float = 0.50
+    # Reserved from the operation's ledger before every generation attempt (retries and
+    # fallback included); a reviewed upper bound for one call. Paid calls with a ledger are
+    # blocked while unset. Settled down to the real cost when usage and prices are known.
+    llm_attempt_reserve_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     # Operator-reviewed conversion for shared embedding/generation accounting; no assumed rate.
     api_usd_to_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     cors_origins: list[str] = ["http://localhost:5173"]

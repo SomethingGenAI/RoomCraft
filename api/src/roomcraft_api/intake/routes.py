@@ -4,7 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import ValidationError
 
 from ..config import Settings, get_settings
-from ..llm import JsonLLM, LLMError, get_llm
+from ..llm import JsonLLM, LLMError, ModelNotConfigured, SpendLimitReached, get_llm
+from ..llm_client import plan_cost_ledger
 from .catalogue_terms import read_catalogue_categories
 from .models import IntakeRequest, IntakeResponse
 from .service import IntakeFailed, run_intake
@@ -30,8 +31,15 @@ def intake_message(
     categories: Annotated[frozenset[str], Depends(get_catalogue_categories)],
 ) -> IntakeResponse:
     """Extract a wish profile and a short reply. Never changes the budget or the room."""
+    # One ledger per request (Dennis's PR31 R2). Sharing one allowance across a user's
+    # concurrent requests needs the session layer, which does not exist yet.
+    ledger = plan_cost_ledger(settings)
     try:
-        return run_intake(request, llm, settings, available_categories=categories)
+        return run_intake(request, llm, settings, available_categories=categories, ledger=ledger)
+    except ModelNotConfigured as error:
+        raise HTTPException(503, "The language model is not configured.") from error
+    except SpendLimitReached as error:
+        raise HTTPException(503, "The assistant's usage limit is reached. Try later.") from error
     except LLMError as error:
         raise HTTPException(502, "The language model is unavailable. Try again.") from error
     except IntakeFailed as error:
