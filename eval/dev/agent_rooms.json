@@ -1,0 +1,53 @@
+{
+  "_note": "Authored dev rooms for the planning agent (ROO-94). Not measured rooms; dev data only, never the held-out test set.",
+  "rooms": [
+    {
+      "schema_version": "1.0", "id": "dev_room_large", "revision": 1, "name": "Large rectangle",
+      "ceiling_height_cm": 250,
+      "outline": [{"x_cm": 0, "y_cm": 0}, {"x_cm": 600, "y_cm": 0}, {"x_cm": 600, "y_cm": 500}, {"x_cm": 0, "y_cm": 500}],
+      "openings": [
+        {"id": "door_1", "kind": "door", "wall": 3, "offset_cm": 20, "width_cm": 80, "hinge": "start", "swing": "inward"},
+        {"id": "win_1", "kind": "window", "wall": 1, "offset_cm": 150, "width_cm": 120, "sill_height_cm": 85}
+      ]
+    },
+    {
+      "schema_version": "1.0", "id": "dev_room_dorm", "revision": 1, "name": "Dorm room with radiator",
+      "ceiling_height_cm": 250,
+      "outline": [{"x_cm": 0, "y_cm": 0}, {"x_cm": 300, "y_cm": 0}, {"x_cm": 300, "y_cm": 380}, {"x_cm": 0, "y_cm": 380}],
+      "openings": [
+        {"id": "door_1", "kind": "door", "wall": 2, "offset_cm": 20, "width_cm": 80, "hinge": "start", "swing": "inward"},
+        {"id": "win_1", "kind": "window", "wall": 0, "offset_cm": 90, "width_cm": 120, "sill_height_cm": 90}
+      ],
+      "obstacles": [
+        {"id": "rad_1", "kind": "radiator", "x_cm": 100, "y_cm": 0, "w_cm": 100, "d_cm": 10, "height_cm": 60}
+      ]
+    },
+    {
+      "schema_version": "1.0", "id": "dev_room_narrow", "revision": 1, "name": "Narrow room",
+      "ceiling_height_cm": 250,
+      "outline": [{"x_cm": 0, "y_cm": 0}, {"x_cm": 250, "y_cm": 0}, {"x_cm": 250, "y_cm": 420}, {"x_cm": 0, "y_cm": 420}],
+      "openings": [
+        {"id": "door_1", "kind": "door", "wall": 3, "offset_cm": 20, "width_cm": 80, "hinge": "start", "swing": "inward"},
+        {"id": "win_1", "kind": "window", "wall": 1, "offset_cm": 250, "width_cm": 100, "sill_height_cm": 90}
+      ]
+    },
+    {
+      "schema_version": "1.0", "id": "dev_room_wg_owned_bed", "revision": 1, "name": "WG room with an owned bed and a slope",
+      "ceiling_height_cm": 250,
+      "outline": [{"x_cm": 0, "y_cm": 0}, {"x_cm": 380, "y_cm": 0}, {"x_cm": 380, "y_cm": 320}, {"x_cm": 0, "y_cm": 320}],
+      "openings": [
+        {"id": "door_1", "kind": "door", "wall": 3, "offset_cm": 20, "width_cm": 80, "hinge": "start", "swing": "inward"},
+        {"id": "win_1", "kind": "window", "wall": 1, "offset_cm": 100, "width_cm": 120, "sill_height_cm": 85}
+      ],
+      "obstacles": [
+        {"id": "rad_1", "kind": "radiator", "x_cm": 368, "y_cm": 110, "w_cm": 12, "d_cm": 100, "height_cm": 60}
+      ],
+      "sloped_zones": [
+        {"id": "slope_1", "wall": 0, "low_height_cm": 110, "full_height_at_cm": 140}
+      ],
+      "owned_items": [
+        {"id": "own_bed", "label": "my bed", "w_cm": 90, "d_cm": 200, "height_cm": 45, "mode": "fixed", "placement": {"x_cm": 0, "y_cm": 120, "rotation": 0}}
+      ]
+    }
+  ]
+}

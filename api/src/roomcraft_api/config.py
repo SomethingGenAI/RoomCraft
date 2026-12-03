@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     catalogue_like_weight: float = Field(default=0.5, ge=0, le=5, allow_inf_nan=False)
     catalogue_pass_weight: float = Field(default=0.25, ge=0, le=5, allow_inf_nan=False)
     catalogue_path: Path = Path("data/catalogue/expanded-beta-catalogue.json")
+    # Picks media and the precomputed image vectors the planning service ranks with (ROO-94).
+    # Relative paths resolve from the repository root, like catalogue_path.
+    catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
+    catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).

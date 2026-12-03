@@ -1,0 +1,167 @@
+"""Planning service: real catalogue, media and vectors; scripted agent and fake embeddings.
+
+No model or embedding provider is called. The live check is ``eval/agent_live.py``.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
+from test_orchestrator import WISH, LedgerModel, proposal
+
+from roomcraft_api.api_cost import PlanCostLedger
+from roomcraft_api.catalogue import validate_catalogue
+from roomcraft_api.config import Settings
+from roomcraft_api.embedding_provider import EmbeddingFailure
+from roomcraft_api.planning_service import (
+    CatalogueRuntime,
+    Destination,
+    PlanRequestData,
+    load_catalogue_runtime,
+    run_planning,
+    start_plan,
+)
+from roomcraft_schema import OwnedItem, ProductFeedback
+from roomcraft_schema.embeddings import EmbeddingVector
+from roomcraft_schema.intake import WishProfile
+
+SETTINGS = Settings(_env_file=None, plan_time_limit_s=60, plan_max_candidates=20)
+DESTINATION = Destination("80331", "self_transport", "ikea_de_066", "single_left")
+
+
+class FakeProducer:
+    """Embeds every style text as one authored dev query vector; records what it was sent."""
+
+    def __init__(self, vectors: dict[str, EmbeddingVector], fail: str | None = None) -> None:
+        self.vectors = vectors
+        self.fail = fail
+        self.texts: list[str] = []
+
+    def __enter__(self) -> FakeProducer:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+    def embed_text(self, text: str) -> EmbeddingVector:
+        self.texts.append(text)
+        if self.fail:
+            raise EmbeddingFailure(self.fail)
+        return self.vectors.get(text, self.vectors["scandinavian"])
+
+
+def runtime() -> CatalogueRuntime:
+    catalogue, media, recommender, _, _ = load_real_inputs()
+    return CatalogueRuntime(catalogue, media, recommender)
+
+
+def request(**changes: object) -> tuple[PlanRequestData, list[str]]:
+    room, original, context = make_real_candidate()
+    data = PlanRequestData(
+        room=room,
+        profile=WishProfile(must_haves=["bed", "desk"]),
+        user_wish=WISH,
+        style_text="scandinavian",
+        budget_cents=100000,
+        policy=context.policy,
+        entrance_id=context.entrance_id,
+        destination=DESTINATION,
+        # Same Like as the orchestrator tests, so the scripted searches see the same products.
+        feedback=[ProductFeedback(product_id="ikea_00457235", variant_id="00457235", vote="like")],
+    )
+    for key, value in changes.items():
+        setattr(data, key, value)
+    return data, [i.product_id for i in original.items]  # type: ignore[union-attr]
+
+
+def run(
+    data: PlanRequestData, model: LedgerModel, producer: FakeProducer, ledger: PlanCostLedger
+) -> object:
+    _, _, _, _, as_of = load_real_inputs()
+    return run_planning(
+        data,
+        model,
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=ledger,
+        producer_factory=lambda settings, used: producer,
+        now=lambda: as_of,
+    )
+
+
+def test_service_builds_the_agent_from_real_parts_and_releases_a_verified_plan() -> None:
+    data, products = request()
+    _, _, _, queries, _ = load_real_inputs()
+    model = LedgerModel(proposal(products), refuse_after=99)
+    producer = FakeProducer(queries)
+    ledger = PlanCostLedger(Decimal("1"))
+    result = run(data, model, producer, ledger)
+    outcome = result.outcome  # type: ignore[attr-defined]
+    assert outcome.status == "verified" and outcome.released, outcome.reason
+    assert outcome.plan.budget_cents == 100000  # the user's budget, unchanged
+    assert {i.product_id for i in outcome.plan.items} == set(products)
+    assert model.bound == [ledger]  # agent calls are charged to the request's ledger
+    # The first embedding is the user's style; the agent's searches embed their style too.
+    assert producer.texts[0] == "scandinavian" and len(producer.texts) > 1
+    explanation = result.explanation  # type: ignore[attr-defined]
+    assert explanation is not None and explanation.state == "verified"
+    assert explanation.facts[0].value == outcome.plan.total_cents()
+
+
+@pytest.mark.parametrize(
+    ("code", "status", "reason"),
+    [
+        ("PROVIDER_UNAVAILABLE", "agent_unavailable", "EmbeddingFailure:PROVIDER_UNAVAILABLE"),
+        ("PLAN_API_SPEND_LIMIT", "spend_limit", "PLAN_API_SPEND_LIMIT"),
+        ("SPEND_LIMIT", "spend_limit", "EMBEDDING_SPEND_LIMIT"),
+    ],
+)
+def test_style_embedding_failure_stops_before_any_model_call(
+    code: str, status: str, reason: str
+) -> None:
+    data, products = request()
+    _, _, _, queries, _ = load_real_inputs()
+    model = LedgerModel(proposal(products), refuse_after=99)
+    result = run(data, model, FakeProducer(queries, fail=code), PlanCostLedger(Decimal("1")))
+    outcome = result.outcome  # type: ignore[attr-defined]
+    assert (outcome.status, outcome.reason, outcome.plan) == (status, reason, None)
+    assert model.histories == [] and result.explanation is None  # type: ignore[attr-defined]
+
+
+def test_owned_category_for_an_unmeasured_item_is_invalid_input() -> None:
+    data, products = request(owned_item_categories={"not_in_room": "bed"})
+    _, _, _, queries, _ = load_real_inputs()
+    model = LedgerModel(proposal(products), refuse_after=99)
+    result = run(data, model, FakeProducer(queries), PlanCostLedger(Decimal("1")))
+    outcome = result.outcome  # type: ignore[attr-defined]
+    assert outcome.status == "invalid_input" and outcome.reason == "owned_item_not_retained"
+    assert model.histories == []
+
+
+def test_start_plan_holds_budget_and_retained_owned_items_only() -> None:
+    data, _ = request(budget_cents=45000)
+    keep = OwnedItem(
+        id="own_bed", label="Bed", w_cm=90, d_cm=200, height_cm=40, mode="place_anywhere"
+    )
+    gone = keep.model_copy(update={"id": "own_shelf", "label": "Shelf", "mode": "replace"})
+    data.room.owned_items = [keep, gone]
+    _, _, _, _, as_of = load_real_inputs()
+    checked = validate_catalogue(
+        runtime().catalogue,
+        postal_code="80331",
+        as_of=as_of,
+        fulfilment_mode="self_transport",
+        pickup_store_id="ikea_de_066",
+        bed_access_profile="single_left",
+    )
+    plan = start_plan(data, checked)
+    assert plan.budget_cents == 45000 and plan.catalogue_snapshot == checked.snapshot_id
+    assert [(i.id, i.source) for i in plan.items] == [("own_bed", "owned")]
+
+
+def test_default_settings_load_the_shipped_catalogue_runtime() -> None:
+    loaded = load_catalogue_runtime(Settings(_env_file=None))
+    assert len(loaded.catalogue.products) == len(runtime().catalogue.products)
+    assert loaded.media.catalogue_snapshot == runtime().media.catalogue_snapshot

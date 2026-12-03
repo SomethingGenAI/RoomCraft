@@ -344,7 +344,7 @@ def plan_room(
     try:
         candidate = planner.agent_round(inputs.original, 0, None)
     except TurnStateError as exc:
-        return done(_input_status(exc), exc.reason, rejection=exc.as_result())
+        return done(input_status(exc), exc.reason, rejection=exc.as_result())
     except ValueError as exc:
         return done("selection_rejected", str(exc))
     except LLMSpendLimitError:
@@ -380,7 +380,7 @@ def plan_room(
     if recovery.status != "verified" or final.plan is None or final.report is None:
         if planner.input_error is not None:
             return done(
-                _input_status(planner.input_error),
+                input_status(planner.input_error),
                 planner.input_error.reason,
                 rejection=planner.input_error.as_result(),
                 context=context,
@@ -418,7 +418,8 @@ def plan_room(
     )
 
 
-def _input_status(exc: TurnStateError) -> PlanningStatus:
+def input_status(exc: TurnStateError) -> PlanningStatus:
+    """Status for invalid caller context: a pin/Pass conflict needs the user, the rest is input."""
     return "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
 
 
