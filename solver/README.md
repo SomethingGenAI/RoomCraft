@@ -29,6 +29,21 @@ count. `infeasible` means proved infeasible under the model; `timeout`, `search_
 budget includes preprocessing and checks; a checker call is synchronous and its grid size
 is separately bounded by policy. Rejection counts/codes and first rejection are returned.
 
+`SolveResult.conflicts` contains proven facts about the selection or its fixed placements.
+For example, a fixed cabinet penetrating the door reservation by 12 cm returns
+`DOOR_SWING_BLOCKED`, its item/door IDs and `amount_cm=12`, without a search. Budget
+overruns, excessive dimensions and an entrance with insufficient width/headroom also
+have measured facts. Recovery passes these through `feedback.violations`. B can explain
+them using code-bound numbers and offer changes; it cannot move protected items itself.
+
+The entrance precheck maximises a conservative height bound across continuous threshold
+positions. It ignores obstacles and partially covering roof bands, so it may leave a
+failure for the full checker, but cannot reject a usable high side merely because the
+other side is low. Diagonal entrances use the full checker. Roof shortfalls are rounded
+up to whole centimetres, matching the checker; that value is not an exact measured ceiling
+height. Fixed collisions refer to the saved position. A generic globally infeasible result
+may have no measured cause; an arbitrary rejected trial or timeout cannot invent one.
+
 `roomcraft_solver.recovery.solve_with_recovery` first removes the lowest-priority eligible
 optional item, then requests a substitution through the caller's validated adapter if needed.
 It preserves must-have, owned and pinned items and their purchase identities, never raises
@@ -68,6 +83,16 @@ a 60 cm square requires about 85 cm of opening on a 45-degree wall. Generic weig
 `far_from`, `facing` and `against_wall` preferences are soft; approximate diagonal-wall scores
 never establish fit or anchoring. Curved walls, multiple rooms, elevated/support-surface items,
 transforming furniture and physical usability are not validated by this model.
+
+A fixed desk's zero mechanical extension does not mean zero approach space: the declared
+front still needs the continuous walkway. It also does not verify a seated workstation.
+The engine currently has no hard desk–chair pairing, knee-space or shared-use-area constraint;
+a separately placed purchased or owned chair does not establish that relationship. In an
+authored 2 December check, a desk with a 60 cm front gap passed and the same 59 cm gap failed
+with NO_WALKWAY. This is access evidence only. A sitting/pull-back rule needs an explicit
+paired configuration and reviewed measurements; adding a full desk strip alone can double
+count the chair's use area. Physical product checks are tracked in ROO-108 and room checks
+in ROO-38. Neither has been performed by this software check.
 
 ## Local verification and provenance
 

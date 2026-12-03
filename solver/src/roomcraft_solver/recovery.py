@@ -32,9 +32,10 @@ def solve_with_recovery(
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
     A backend adapter may supply a proposed selection, never acceptance. Before each
-    adapter call, code first tries one optional removal when possible. Only proven
-    infeasibility permits revision; malformed inputs, unknown feasibility and errors
-    stop. Without an adapter, structured feedback identifies the integration need.
+    adapter call, code first tries one optional removal when possible. Unresolved searches may
+    also try a simpler selection, without claiming infeasibility. Malformed inputs
+    and errors stop; the overall time and candidate budgets never reset. Without an
+    adapter, structured feedback identifies the integration need.
 
     The adapter must enforce its own network timeout/cancellation and API spend cap
     using feedback.remaining_time_s and backend configuration. It is synchronous;
@@ -70,7 +71,7 @@ def solve_with_recovery(
         return RecoveryFeedback(
             revision_round=len(attempts) - 1,
             reason=result.reason,
-            violations=report.violations if report else [],
+            violations=result.conflicts or (report.violations if report else []),
             input_issues=report.input_issues if report else [],
             protected_item_ids=sorted(protected),
             removable_item_ids=[i.id for i in _optional(selection, protected)],
@@ -131,8 +132,16 @@ def solve_with_recovery(
                     elapsed_s=0,
                 )
             else:
+                # Reserve work for later revisions instead of letting the initial
+                # crowded selection consume the entire request. If no revision is
+                # possible, spend the remaining allowance on this selection.
+                rounds_left = 4 - revision if _optional(selection, protected) or substitute else 1
                 per_attempt = SolveLimits.model_validate(
-                    {**limits.model_dump(), "time_limit_s": remaining, "max_candidates": candidates}
+                    {
+                        **limits.model_dump(),
+                        "time_limit_s": remaining / rounds_left,
+                        "max_candidates": max(1, candidates // rounds_left),
+                    }
                 )
                 result = solve_layout(room, selection, attempt_context, per_attempt)
         used_candidates += result.attempts
@@ -143,18 +152,20 @@ def solve_with_recovery(
         )
         if result.status == "verified":
             return finish("verified")
-        if result.status != "infeasible":
+        if result.status not in ("infeasible", "search_limit", "timeout"):
             return finish("stopped")
+        if feedback().remaining_time_s <= 0 or feedback().remaining_candidates <= 0:
+            return finish("stopped", "Request resource budget exhausted before revision.")
         if revision == 3:
             return finish("revision_limit")
         choices = _optional(selection, protected)
-        if rule_due and choices:
+        if choices and (rule_due or result.status != "infeasible" or substitute is None):
             removed = choices[0].id
             selection = _without(selection, removed)
             rule_due, source = False, "rule"
         else:
             if substitute is None:
-                return finish("needs_substitution")
+                return finish("needs_substitution" if result.status == "infeasible" else "stopped")
             facts = feedback()
             if facts.remaining_time_s <= 0 or facts.remaining_candidates <= 0:
                 return finish("stopped", "Request resource budget exhausted before substitution.")

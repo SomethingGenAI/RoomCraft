@@ -393,9 +393,47 @@ def test_delivery_time_and_candidate_budget_are_shared_across_attempts(
         substitute=lambda proposal, _: proposal,
     )
     assert result.status == "stopped"
-    assert result.feedback.reason == "Request resource budget exhausted before substitution."
-    assert len(callbacks) == len(solves) == 2
-    assert [s.time_limit_s for s in solves] == pytest.approx([4.5, 3.9])
-    assert [s.max_candidates for s in solves] == [3, 1]
+    assert result.feedback.reason == "Request resource budget exhausted before revision."
+    assert len(callbacks) == len(solves) == 3
+    assert [s.time_limit_s for s in solves] == pytest.approx([1.125, 1.3, 1.65])
+    assert [s.max_candidates for s in solves] == [1, 1, 1]
     assert sum(a.result.attempts for a in result.attempts) == 3
-    assert [a.revision_round for a in result.attempts] == [0, 1]
+    assert [a.revision_round for a in result.attempts] == [0, 1, 2]
+
+
+@pytest.mark.parametrize("unresolved", ["search_limit", "timeout"])
+def test_unresolved_search_can_drop_two_optional_items_within_request_budget(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    unresolved: str,
+) -> None:
+    from roomcraft_solver.placement import solve_layout as real_solve
+
+    _add_optional(plan, context, "first", 2, 0)
+    _add_optional(plan, context, "last", 3, 0)
+    calls = []
+
+    def crowded(
+        room: Room, selection: Plan, trusted: VerificationContext, attempt_limits: SolveLimits
+    ) -> SolveResult:
+        calls.append(attempt_limits)
+        if len(selection.items) > 1:
+            return SolveResult(
+                status=unresolved,
+                attempts=attempt_limits.max_candidates,
+                elapsed_s=0.01,
+                reason="Not found within limits.",
+            )
+        return real_solve(room, selection, trusted, attempt_limits)
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", crowded)
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == "verified"
+    assert [a.removed_item_id for a in result.attempts] == [None, "last", "first"]
+    assert sum(a.result.attempts for a in result.attempts) <= limits.max_candidates
+    assert all(a.result.conflicts == [] for a in result.attempts[:2])
+    assert all(c.time_limit_s < limits.time_limit_s for c in calls[:2])
+    assert verify_plan(room, result.attempts[-1].result.plan, context).passed
