@@ -69,6 +69,7 @@ class GeminiEmbeddingProducer:
         *,
         ledger: PlanCostLedger | None = None,
         recipe_id: str = IMAGE_RECIPE_ID,
+        deadline: float | None = None,
     ) -> None:
         if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID}:
             raise EmbeddingFailure("UNSUPPORTED_RECIPE")
@@ -77,6 +78,7 @@ class GeminiEmbeddingProducer:
         self.settings = settings
         self.cache = cache
         self.ledger = ledger
+        self._deadline = deadline
         self.calls: list[EmbeddingCall] = []
         self.accounted_usd = Decimal(0)
         self._terminal_error: str | None = None
@@ -87,9 +89,14 @@ class GeminiEmbeddingProducer:
             dimensions=settings.embedding_dimensions,
             recipe_id=recipe_id,
         )
+        timeout = settings.embedding_timeout_s
+        if deadline is not None:
+            timeout = min(timeout, deadline - time.monotonic())
+        if timeout <= 0:
+            raise EmbeddingFailure("DEADLINE")
         self._client = genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
-            http_options=self._http_options(settings.embedding_timeout_s),
+            http_options=self._http_options(timeout),
         )
         try:
             model = self._client.models.get(model=settings.embedding_model)
@@ -209,6 +216,8 @@ class GeminiEmbeddingProducer:
             rate = max(rate, settings.embedding_image_usd_per_million_tokens)
         reservation = Decimal(settings.embedding_reservation_tokens) * rate / 1_000_000
         deadline = time.monotonic() + settings.embedding_timeout_s
+        if self._deadline is not None:
+            deadline = min(deadline, self._deadline)
         for attempt in range(settings.embedding_max_retries + 1):
             if self._terminal_error:
                 raise EmbeddingFailure(self._terminal_error)

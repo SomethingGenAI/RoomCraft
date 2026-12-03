@@ -15,7 +15,7 @@ simultaneous requests (recorded limitation).
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -54,18 +54,19 @@ def check_policy() -> CheckPolicy:
     return CheckPolicy.model_validate(data)
 
 
-@lru_cache(maxsize=1)
-def _gemini(settings: Settings) -> GeminiClient:
-    return GeminiClient(settings)
-
-
-def get_plan_client(settings: Annotated[Settings, Depends(get_settings)]) -> TextGenerator:
-    """FastAPI dependency; tests override it with a scripted model."""
+def get_plan_client(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> Iterator[TextGenerator]:
+    """Request-scoped client; close its lazy transport even if planning fails."""
     if settings.gemini_api_key is None:
         raise HTTPException(503, "The language model is not configured.")
     if settings.llm_attempt_reserve_eur is None or settings.api_usd_to_eur is None:
         raise HTTPException(503, "API cost limits are not configured.")
-    return _gemini(settings)
+    client = GeminiClient(settings)
+    try:
+        yield client
+    finally:
+        client.close()
 
 
 def get_catalogue(
