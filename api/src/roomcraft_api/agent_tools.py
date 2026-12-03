@@ -406,11 +406,18 @@ class ToolDispatcher:
         if missing_must:
             return _rejected("propose_selection", "must_have_missing", categories=missing_must)
         self.state.selection = args
-        return {
+        result: dict[str, object] = {
             "status": "received",
             "tool": "propose_selection",
             "next": "code places and verifies this selection; it is not yet a valid plan",
         }
+        if self.state.preferences is not None:
+            # Preferences name the items of the previous selection, so they may point at
+            # products that are gone. Drop them; the round completes only once the agent
+            # sets preferences for this selection.
+            self.state.preferences = None
+            result["preferences"] = "cleared: call set_layout_preferences for this selection"
+        return result
 
     def _set_layout_preferences(self, args: SetLayoutPreferencesArgs) -> dict[str, object]:
         if self.state.selection is None:

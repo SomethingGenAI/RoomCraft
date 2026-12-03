@@ -210,6 +210,28 @@ def test_preferences_need_a_selection_and_selected_products() -> None:
     assert result["reason"] == "item_not_in_plan" and result["ids"] == ["desk-1"]
 
 
+def test_new_selection_clears_preferences_for_the_old_one() -> None:
+    # Nam's #35 review: propose A, prefs on A, propose B ended "complete" with stale
+    # preferences and then failed conversion with a raw ValidationError.
+    d = searched(**ROOM)
+    select(d, ("desk-1", 1))
+    assert prefs(d, {"type": "near", "item": "desk-1", "target": "window-1", "weight": 3})[
+        "status"
+    ] == ("received")
+    result = select(d, ("desk-2", 1))
+    assert result["status"] == "received"
+    assert "set_layout_preferences" in str(result["preferences"])
+    assert d.state.preferences is None
+    assert prefs(d, {"type": "near", "item": "desk-2", "target": "window-1", "weight": 3})[
+        "status"
+    ] == ("received")
+    assert [p.item for p in d.state.preferences or []] == ["desk-2"]
+
+
+def test_first_selection_does_not_mention_preferences() -> None:
+    assert "preferences" not in select(searched(), ("desk-1", 1))
+
+
 def test_preference_shape_matches_the_shared_schema() -> None:
     # Proposed ROO-16 schema: type near/far_from/facing/against_wall, item, target id, weight.
     d = searched(**ROOM, owned_item_ids=frozenset({"owned-bed"}))
