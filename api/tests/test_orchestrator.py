@@ -5,12 +5,14 @@ quality measurements. Catalogue, vectors and solver are the real ones from the A
 """
 
 import logging
+import time
 
 import pytest
 from test_agent_loop import ScriptedModel, call
 from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
 
-from roomcraft_api.agent_tools import ToolDispatcher
+from roomcraft_api import orchestrator
+from roomcraft_api.agent_tools import ToolDispatcher, TurnStateError
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_agent import AgentCatalogueSearch
 from roomcraft_api.config import Settings
@@ -273,5 +275,55 @@ def test_unreachable_model_during_recovery_stops_without_a_plan() -> None:
 
     model.generate = generate  # type: ignore[method-assign]
     outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    # Ishani's #36 review: an outage is an unknown outcome, not "no plan fits".
+    assert outcome.status == "agent_unavailable" and outcome.plan is None
+    assert outcome.reason == "LLMUnavailableError"
+    assert outcome.recovery is not None and outcome.recovery.status == "needs_substitution"
+
+
+def test_substitute_rejected_by_code_is_still_not_verified() -> None:
+    # The model answers but gives up: a real "nothing fits", not an outage.
+    dispatcher, inputs, products = setup(budget_cents=20000)
+    outcome = plan_room(ScriptedModel(proposal(products)), dispatcher, inputs, settings=SETTINGS)
     assert outcome.status == "not_verified" and outcome.plan is None
-    assert outcome.recovery.status == "needs_substitution"
+
+
+def test_pin_pass_conflict_during_recovery_needs_the_user(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Optional item in Ishani's review: TurnStateError is a ValueError, but it is a user
+    # conflict, not a failed substitution.
+    dispatcher, inputs, products = setup(budget_cents=20000)
+    real = orchestrator.selection_from_agent
+    calls: list[int] = []
+
+    def selection(*args: object, **kwargs: object) -> object:
+        calls.append(1)
+        if len(calls) > 1:
+            raise TurnStateError("pin_pass_conflict", ids=(products[0],))
+        return real(*args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(orchestrator, "selection_from_agent", selection)
+    model = ScriptedModel(proposal(products) + proposal(products[:2], search=False))
+    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    assert outcome.status == "user_action_required" and outcome.plan is None
+    assert outcome.reason == "pin_pass_conflict"
+    assert outcome.rejection is not None and outcome.rejection["product_ids"] == [products[0]]
+
+
+def test_slow_agent_round_cannot_spend_more_than_the_request_time_budget() -> None:
+    # Ishani's #36 review: the agent rounds share plan_time_limit_s with the solver.
+    dispatcher, inputs, products = setup()
+    model = ScriptedModel(proposal(products))
+    real = model.generate
+
+    def slow(contents: object, **kwargs: object) -> LLMResult:
+        time.sleep(0.3)
+        return real(contents, **kwargs)  # type: ignore[arg-type]
+
+    model.generate = slow  # type: ignore[method-assign]
+    settings = Settings(_env_file=None, plan_time_limit_s=0.2, plan_max_candidates=20)
+    outcome = plan_room(model, dispatcher, inputs, settings=settings)
+    assert outcome.status == "agent_incomplete" and outcome.plan is None
+    assert outcome.reason == "time_limit"
+    assert len(model.histories) == 1  # no model call started after the budget ran out

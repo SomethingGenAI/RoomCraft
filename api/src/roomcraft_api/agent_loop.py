@@ -19,6 +19,7 @@ not an empty plan.
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -31,7 +32,9 @@ from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
 
-StopReason = Literal["complete", "step_limit", "no_tool_call", "incomplete", "user_action_required"]
+StopReason = Literal[
+    "complete", "step_limit", "no_tool_call", "incomplete", "user_action_required", "time_limit"
+]
 
 
 @dataclass
@@ -73,8 +76,14 @@ def run_agent_round(
     user_message: str = "Plan my room.",
     prompt_id: str | None = None,
     settings: Settings | None = None,
+    deadline: float | None = None,
 ) -> AgentRoundResult:
-    """Run the agent until it has proposed a selection and preferences, or a limit is hit."""
+    """Run the agent until it has proposed a selection and preferences, or a limit is hit.
+
+    ``deadline`` is a ``time.monotonic()`` value: no new model call starts after it, so the
+    agent shares the request's time budget with the solver. A call already in flight is
+    bounded only by ``LLM_TIMEOUT_S``.
+    """
     limits = settings or get_settings()  # AGENT_MAX_STEPS, AGENT_MAX_CALLS_PER_STEP
     config = agent_generate_config(system_prompt)
     history: list[types.Content] = [
@@ -84,6 +93,9 @@ def run_agent_round(
         stop_reason="step_limit", steps=0, history=history, prompt_id=prompt_id
     )
     for _ in range(limits.agent_max_steps):
+        if deadline is not None and time.monotonic() >= deadline:
+            result.stop_reason = "time_limit"
+            break
         if rejection := dispatcher.input_rejection():
             result.stop_reason = "user_action_required"
             result.rejections.append(str(rejection["reason"]))
