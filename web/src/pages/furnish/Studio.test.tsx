@@ -25,8 +25,8 @@ function openStudio(photos = false) {
   fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
   if (photos) fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files: [new File(['a'], 'first.jpg', { type: 'image/jpeg' })] } })
   for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
     fireEvent.click(screen.getByRole('button', { name }))
-    if (name === 'Continue to ideas') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
   }
 }
 function productData(productId = 'linnmon', finish = 'oak') {
