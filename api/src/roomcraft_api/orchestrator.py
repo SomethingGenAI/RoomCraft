@@ -22,7 +22,9 @@ and the safe ``TurnStateError`` result; only the user can unpin or undo the Pass
 Limits come from settings (``PLAN_TIME_LIMIT_S``, ``PLAN_MAX_CANDIDATES``, agent limits).
 API spend: the caller passes one ``PlanCostLedger`` for the request (and gives the same ledger
 to the embedding producer); every agent model attempt reserves from it first. When it refuses,
-planning stops with ``spend_limit`` and releases no plan.
+planning stops with ``spend_limit`` and releases no plan. A style-search embedding that fails
+(``EmbeddingFailure``) ends planning too: a spend-limit code gives ``spend_limit``, any other
+code ``agent_unavailable`` with the code in the reason. It is never read as an empty catalogue.
 Each request logs timing, revision rounds, who resolved each rejection (rule or agent), tool
 rejection reasons and token usage (K2, K6). No wish text or other personal data is logged.
 """
@@ -49,6 +51,7 @@ from .agent_tools import ToolDispatcher, TurnStateError
 from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
+from .embedding_provider import EmbeddingFailure
 from .llm_client import LLMConfigError, LLMRequestError, LLMSpendLimitError, LLMUnavailableError
 from .llm_tasks import TextGenerator, format_eur
 from .prompts import load_prompt
@@ -57,13 +60,20 @@ logger = logging.getLogger(__name__)
 
 _LLM_ERRORS = (LLMConfigError, LLMRequestError, LLMUnavailableError)
 
+# EmbeddingFailure codes that mean an API spend allowance is used up: the request's shared
+# ledger, or the embedding producer's own ceiling.
+_EMBEDDING_SPEND_REASONS = {
+    "PLAN_API_SPEND_LIMIT": "PLAN_API_SPEND_LIMIT",
+    "SPEND_LIMIT": "EMBEDDING_SPEND_LIMIT",
+}
+
 MAX_REVISION_ROUNDS = 3  # AGENTS.md; enforced by solve_with_recovery
 
 PlanningStatus = Literal[
     "verified",  # released: every check passed for this exact room, selection and context
     "agent_incomplete",  # the agent did not finish a proposal within its step limits
     "user_action_required",  # conflicting user input (pin + Pass); the user must resolve it
-    "agent_unavailable",  # no Gemini model could be reached: outcome unknown, not infeasible
+    "agent_unavailable",  # a Gemini model (agent or style search) failed: outcome unknown
     "spend_limit",  # the request's API spend allowance is used up; no further model call
     "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
     "invalid_input",  # trusted input is inconsistent (e.g. a pin without a position)
@@ -209,6 +219,7 @@ class _Planner:
         self.settings = settings
         self.rounds: list[AgentRoundResult] = []
         self.spend_limited = False
+        self.spend_reason = "PLAN_API_SPEND_LIMIT"
 
     def agent_round(
         self, plan: Plan, revision_round: int, feedback: dict[str, object] | None
@@ -254,9 +265,25 @@ class _Planner:
         except LLMSpendLimitError:
             self.spend_limited = True
             return None
+        except EmbeddingFailure as exc:
+            if not self.embedding_spend_limit(exc):
+                logger.warning("planning_substitution_unavailable error=%s", _reason(exc))
+            return None
         except _LLM_ERRORS as exc:
             logger.warning("planning_substitution_unavailable error=%s", type(exc).__name__)
             return None
+
+    def embedding_spend_limit(self, exc: EmbeddingFailure) -> bool:
+        """Record a spend-limit embedding failure; False for any other failure code."""
+        if exc.code not in _EMBEDDING_SPEND_REASONS:
+            return False
+        self.spend_limited = True
+        self.spend_reason = _EMBEDDING_SPEND_REASONS[exc.code]
+        return True
+
+
+def _reason(exc: EmbeddingFailure) -> str:
+    return f"EmbeddingFailure:{exc.code}"
 
 
 def plan_room(
@@ -285,7 +312,7 @@ def plan_room(
 
     def done(status: PlanningStatus, reason: str, **values: object) -> PlanningOutcome:
         if planner.spend_limited and status != "verified":
-            status, reason = "spend_limit", "PLAN_API_SPEND_LIMIT"
+            status, reason = "spend_limit", planner.spend_reason
         outcome = PlanningOutcome(
             status, reason, agent_rounds=planner.rounds, elapsed_s=time.monotonic() - started
         )
@@ -306,6 +333,10 @@ def plan_room(
     except LLMSpendLimitError:
         planner.spend_limited = True
         return done("spend_limit", "PLAN_API_SPEND_LIMIT")
+    except EmbeddingFailure as exc:
+        if planner.embedding_spend_limit(exc):
+            return done("spend_limit", planner.spend_reason)
+        return done("agent_unavailable", _reason(exc))
     except _LLM_ERRORS as exc:
         return done("agent_unavailable", type(exc).__name__)
     if candidate is None:

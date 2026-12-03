@@ -5,6 +5,7 @@ quality measurements. Catalogue, vectors and solver are the real ones from the A
 """
 
 import logging
+from collections.abc import Callable
 from decimal import Decimal
 
 import pytest
@@ -16,9 +17,11 @@ from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_agent import AgentCatalogueSearch
 from roomcraft_api.config import Settings
+from roomcraft_api.embedding_provider import EmbeddingFailure
 from roomcraft_api.llm_client import LLMResult, LLMSpendLimitError, LLMUnavailableError
 from roomcraft_api.orchestrator import PlanningInputs, build_context, plan_room
 from roomcraft_schema import CatalogueRecommendationRequest, OwnedRef, ProductFeedback
+from roomcraft_schema.embeddings import EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.checker import report_is_current
 
@@ -41,7 +44,10 @@ class RecordingModel(ScriptedModel):
 SETTINGS = Settings(_env_file=None, plan_time_limit_s=60, plan_max_candidates=20)
 
 
-def setup(budget_cents: int | None = None) -> tuple[ToolDispatcher, PlanningInputs, list[str]]:
+def setup(
+    budget_cents: int | None = None,
+    embed_query: Callable[[str], EmbeddingVector] | None = None,
+) -> tuple[ToolDispatcher, PlanningInputs, list[str]]:
     catalogue, media, recommender, queries, as_of = load_real_inputs()
     room, original, context = make_real_candidate()
     if budget_cents is not None:
@@ -56,7 +62,7 @@ def setup(budget_cents: int | None = None) -> tuple[ToolDispatcher, PlanningInpu
                 ProductFeedback(product_id="ikea_00457235", variant_id="00457235", vote="like")
             ],
         ),
-        embed_query=lambda text: queries[text],
+        embed_query=embed_query or (lambda text: queries[text]),
         postal_code="80331",
         fulfilment_mode="self_transport",
         pickup_store_id="ikea_de_066",
@@ -320,3 +326,65 @@ def test_ledger_needs_a_client_that_can_charge_it() -> None:
             settings=SETTINGS,
             ledger=PlanCostLedger(Decimal("1")),
         )
+
+
+# --- Style-search embedding failures (Nam's round-6 review, item 2) ---------------------
+
+
+def failing_embedding(code: str) -> Callable[[str], EmbeddingVector]:
+    def embed(text: str) -> EmbeddingVector:
+        raise EmbeddingFailure(code)
+
+    return embed
+
+
+@pytest.mark.parametrize(
+    ("code", "reason"),
+    [
+        ("PLAN_API_SPEND_LIMIT", "PLAN_API_SPEND_LIMIT"),  # the request's shared ledger
+        ("SPEND_LIMIT", "EMBEDDING_SPEND_LIMIT"),  # the embedding producer's own ceiling
+    ],
+)
+def test_embedding_spend_limit_is_reported_as_spend_limit(code: str, reason: str) -> None:
+    dispatcher, inputs, products = setup(embed_query=failing_embedding(code))
+    model = ScriptedModel(proposal(products))
+    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    assert (outcome.status, outcome.reason, outcome.plan) == ("spend_limit", reason, None)
+    assert outcome.recovery is None  # nothing was solved, nothing can be shown
+    assert len(model.histories) == 1  # no further model call after the refused search
+
+
+@pytest.mark.parametrize(
+    "code", ["PROVIDER_UNAVAILABLE", "DEADLINE", "MISSING_CREDENTIAL", "COST_CONFIGURATION"]
+)
+def test_embedding_unavailable_or_misconfigured_is_an_unknown_outcome(code: str) -> None:
+    # Not an empty catalogue and not an infeasible room: the typed code stays in the reason.
+    dispatcher, inputs, products = setup(embed_query=failing_embedding(code))
+    model = ScriptedModel(proposal(products))
+    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    assert (outcome.status, outcome.reason, outcome.plan) == (
+        "agent_unavailable",
+        f"EmbeddingFailure:{code}",
+        None,
+    )
+    assert outcome.recovery is None and len(model.histories) == 1
+
+
+def test_embedding_spend_limit_during_recovery_is_reported_as_spend_limit() -> None:
+    _, _, _, queries, _ = load_real_inputs()
+
+    def embed(text: str) -> EmbeddingVector:
+        if text == "scandinavian":
+            return queries[text]
+        raise EmbeddingFailure("PLAN_API_SPEND_LIMIT")
+
+    dispatcher, inputs, products = setup(budget_cents=20000, embed_query=embed)
+    turns = proposal(products)
+    turns.append([call("search_catalog", category="chair", style="industrial", limit=1)])
+    outcome = plan_room(ScriptedModel(turns), dispatcher, inputs, settings=SETTINGS)
+    assert (outcome.status, outcome.reason, outcome.plan) == (
+        "spend_limit",
+        "PLAN_API_SPEND_LIMIT",
+        None,
+    )
+    assert outcome.recovery is not None and outcome.recovery.status == "needs_substitution"
