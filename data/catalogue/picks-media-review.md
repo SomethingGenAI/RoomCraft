@@ -105,3 +105,17 @@ All 21 groups pass compatible-configuration checks and a separate compiled geome
 comparison at the existing review instant. photo_status reports rights_unconfirmed for
 all 80, with zero display-ready claims. These checks make no fresh stock, price, licence,
 physical fit, human style, user-testing or browser-integration claim.
+
+## 3 December permission-evidence gate follow-up
+
+The [current shared gate](../../docs/photo-permission-gate.md) now requires an affirmative
+operator licence/grant assertion with an exact source quotation, intended RoomCraft audience/use,
+reviewed conditions and exact photo/SKU subject. A source documenting missing permission cannot
+qualify by being attached to a bare permitted status. Original-URL, rehosted and derivative
+display scopes remain distinct. Schema checks enforce the assertion, not the legal grant.
+
+All 80 existing records and source/review evidence remain unchanged and unconfirmed; the legacy
+media serialization and retrieval bundle identities are preserved. Actual grants/rights review
+remain human work. Nam owns A's schema/gate, Zishan/Ishani B consumption, and Dennis rendering
+review; desktop/mobile real-photo acceptance stays open. No new source contact, photo acquisition,
+image hosting/derivative, database write or human/legal approval occurred in this fix.

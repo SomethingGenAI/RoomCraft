@@ -4,6 +4,12 @@ The additive CatalogueMedia, CatalogueThemeHints and recommendation/RAG request/
 contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
 media rights and proposed aesthetics remain distinct; none replaces plan verification.
 
+The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
+operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
+Original-URL display, rehosting and derivative display are separate uses. Absent new grant
+fields are omitted to preserve unchanged legacy media/bundle identities. Shared owners: Nam
+(A), Zishan/Ishani (B), Dennis for rendering review; real rights review remains human work.
+
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
 

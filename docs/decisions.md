@@ -508,3 +508,33 @@ Shared owners: Nam (A), Zishan/Ishani (B), Dennis for UI review. Nam also author
 up to EUR5 total for image-plus-sourced-text embeddings, a development comparison and
 small live smoke tests. The image-only vectors stay intact; no paid call or promotion
 has occurred yet. This allowance excludes final held-out/KPI/baseline runs.
+
+## 3 December: optional sourced image/text embedding profile (Nam)
+
+Historical record of the separate [PR46](https://github.com/SomethingGenAI/RoomCraft/pull/46) profile work; this source-gate branch does not depend on that optional implementation.
+
+Nam's authorized amendment is implemented as the optional
+`image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
+actual descriptor/image hashes and content-bound cache reuse in the existing producer.
+Legacy image-only vectors/receipts/bundle identities remain intact. One immutable retrieval
+bundle holds one exact recipe; query/feedback/index compatibility fails closed. No second
+vector database or new agent tool. Shared owners: Nam (A), Zishan/Ishani (B); human review
+pending. Aggregate multimodal token accounting uses the higher modality tariff as a
+conservative upper bound when the SDK lacks a modality split.
+
+The [20-query provisional dev set and predeclared scorer/promotion rule](https://github.com/SomethingGenAI/RoomCraft/blob/ROO-103/schema-product-profile-run/docs/product-profile-embeddings.md)
+were authored before observing real ranks. No paid call, shared database mutation, enriched
+production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
+Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
+
+## 3 December: affirmative exact-photo permission assertions (Nam's round-7 scope)
+
+The authorized PR27 review fix requires explicit sourced licence/written-grant basis,
+an affirmative operator assertion, intended RoomCraft use/audience and reviewed conditions,
+bound to the exact SKU/photo URL/hash. Original-URL display, rehosting and derivative display
+are distinct. Code enforces structured assertions and exclusive expiry; it cannot adjudicate
+rights or supply human approval. All 80 IKEA rights stay unconfirmed. The new absent grant
+field is omitted to preserve old media/bundle identities; no image delivery pipeline changes.
+See [the contract and human/B handoff](photo-permission-gate.md). Shared owners: Nam (A),
+Zishan/Ishani (B), Dennis rendering review. This is an enforcement decision under the existing
+scope, not a new permission grant or the still-needed team/source choice of permitted image use.
