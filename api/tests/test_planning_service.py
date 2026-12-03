@@ -165,3 +165,46 @@ def test_default_settings_load_the_shipped_catalogue_runtime() -> None:
     loaded = load_catalogue_runtime(Settings(_env_file=None))
     assert len(loaded.catalogue.products) == len(runtime().catalogue.products)
     assert loaded.media.catalogue_snapshot == runtime().media.catalogue_snapshot
+
+
+def test_edit_offers_only_earlier_products_a_search_could_return_now() -> None:
+    # check-llm-solver-split review: an ineligible or disliked earlier product passed the agent
+    # tool, then failed selection_from_agent and ended the whole edit as selection_rejected.
+    from roomcraft_api.agent_tools import TurnState
+    from roomcraft_api.planning_service import PreviousPlan, offer_earlier_products
+    from roomcraft_schema import CatalogueItem
+
+    data, _ = request()
+    room, original, _ = make_real_candidate()
+    _, _, _, _, as_of = load_real_inputs()
+    checked = validate_catalogue(
+        runtime().catalogue,
+        postal_code="80331",
+        as_of=as_of,
+        fulfilment_mode="self_transport",
+        pickup_store_id="ikea_de_066",
+        bed_access_profile="single_left",
+    )
+    items = [i for i in original.items if isinstance(i, CatalogueItem)]
+    expired, disliked, kept = items[0], items[1], items[2]
+    catalogue = runtime().catalogue
+    tags = next(p.style_tags for p in catalogue.products if p.id == disliked.product_id)
+    assert tags, "dev fixture: the disliked product needs a style tag"
+    data.previous = PreviousPlan(original)
+    validation = checked.model_copy(
+        update={
+            "assessments": [
+                a.model_copy(update={"eligible": False})
+                if a.product_id == expired.product_id
+                else a
+                for a in checked.assessments
+            ]
+        }
+    )
+    state = TurnState(disliked_attribute_tags=frozenset({tags[0]}))
+    offered = offer_earlier_products(state, data, catalogue, validation)
+    assert {o["product_id"] for o in offered} == {i.product_id for i in items[2:]}
+    assert kept.product_id in state.seen_product_ids
+    assert expired.product_id not in state.seen_product_ids
+    assert disliked.product_id not in state.seen_product_ids
+    assert state.product_style_tags[kept.product_id] is not None

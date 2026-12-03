@@ -238,32 +238,44 @@ def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
 
 
 def offer_earlier_products(
-    state: TurnState, data: PlanRequestData, catalogue: CatalogueFile
+    state: TurnState,
+    data: PlanRequestData,
+    catalogue: CatalogueFile,
+    validation: CatalogueValidation,
 ) -> list[dict[str, object]]:
     """Let the agent keep earlier products without searching again (edits only).
 
-    Only product IDs of the current catalogue are offered; the agent's selection still goes
-    through every eligibility, budget and fit check. Returns the agent's view of them.
+    Offered are only products a search could return now: currently eligible for this
+    destination, not excluded or passed, and without a disliked style. Anything else would
+    pass the agent tool but fail ``selection_from_agent`` and end the whole edit. The agent's
+    selection still goes through every eligibility, budget and fit check. Returns the agent's
+    view of the offered products.
     """
     if data.previous is None:
         return []
-    categories = {p.id: p.category for p in catalogue.products if p.category}
+    eligible = {a.product_id for a in validation.assessments if a.eligible}
+    products = {p.id: p for p in catalogue.products if p.category and p.id in eligible}
+    categories = {key: str(p.category) for key, p in products.items()}
     earlier = [
         item
         for item in data.previous.plan.items
         if isinstance(item, CatalogueItem)
         and item.id not in data.previous.pinned_item_ids
-        and item.product_id in categories
+        and item.product_id in products
         and item.product_id not in state.excluded_product_ids
+        and not set(products[item.product_id].style_tags) & state.disliked_attribute_tags
     ]
     pinned = [
         item
         for item in data.previous.plan.items
-        if isinstance(item, CatalogueItem) and item.id in data.previous.pinned_item_ids
+        if isinstance(item, CatalogueItem)
+        and item.id in data.previous.pinned_item_ids
+        and item.product_id in products  # start_plan already required pins to be eligible
     ]
     for item in [*earlier, *pinned]:
         state.seen_product_ids.add(item.product_id)
         state.product_categories[item.product_id] = categories[item.product_id]
+        state.product_style_tags[item.product_id] = frozenset(products[item.product_id].style_tags)
     return [
         {"product_id": item.product_id, "category": categories[item.product_id], "earlier": True}
         for item in earlier
@@ -332,7 +344,7 @@ def run_planning(
                 ),
                 owned_item_categories=data.owned_item_categories,
             )
-            earlier = offer_earlier_products(state, data, runtime.catalogue)
+            earlier = offer_earlier_products(state, data, runtime.catalogue, validation)
             inputs = PlanningInputs(
                 room=data.room,
                 original=original,
