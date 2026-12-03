@@ -65,3 +65,6 @@ The browser initially started a native canvas image drag; preventing that native
 drag preserves pointer capture and the room-to-chat handoff. Assistant replies
 remain scripted, photo mapping is absent, and no real-user UAT is claimed.
 At the native 1024 by 768 px viewport, after the final error-overlay change, the right rotation button retained exactly the same x/y position (755.64/354.17 px) before and after a rejected rotation.
+
+
+[Rejected move restored](rejected-move-restored.png), 2026-12-02: the saved valid layout has no stale red overlay after a rejected overlap. Native preview had 5,611 red pixels; restored layout had zero using the test's red-pixel threshold. The rejection text remains visible. A rejected addition also left zero red pixels.
