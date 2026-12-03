@@ -180,6 +180,24 @@ def test_pin_and_pass_on_the_same_product_needs_the_user() -> None:
     assert model.histories == []
 
 
+def test_unsupported_must_have_stops_before_any_model_call(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    # Every proposal would be rejected, so the agent must not spend paid steps on it.
+    dispatcher, inputs, products = setup()
+    dispatcher.state.unsupported_must_have_categories = frozenset({"shelving"})
+    model = ScriptedModel(proposal(products))
+    with caplog.at_level(logging.INFO, logger="roomcraft_api.orchestrator"):
+        outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    assert outcome.status == "user_action_required" and outcome.plan is None
+    assert outcome.reason == "unsupported_must_have" and outcome.recovery is None
+    assert outcome.rejection is not None
+    assert outcome.rejection["categories"] == ["shelving"]
+    assert outcome.rejection["recovery"] == "remove_or_change_must_have"
+    assert model.histories == [] and outcome.agent_rounds == []
+    assert "status=user_action_required" in caplog.text
+
+
 def test_pass_on_a_product_pinned_only_in_the_trusted_plan_needs_the_user(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
