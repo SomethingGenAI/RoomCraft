@@ -39,6 +39,9 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
   parity or live-rate service. A's embedding hook is implemented; B attachment to its existing
   generation/orchestrator lifecycle remains pending. Owners Nam/Luis (A), Zishan/Ishani (B).
   See [accounting contract and limits](api-cost-accounting.md).
+  3 December, Dennis R2: zero allowance is a valid no-spend state, not a configuration
+  error. Every paid reservation fails before a call. The contract remains sequential;
+  B owns shared request/session allowance and concurrency before claiming live enforcement.
 
 Awaiting review; move to Accepted when approved.
 

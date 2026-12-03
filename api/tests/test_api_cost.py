@@ -22,6 +22,15 @@ def test_generation_and_embedding_reserve_the_same_remaining_budget() -> None:
     ]
 
 
+def test_zero_allowance_refuses_every_paid_reservation() -> None:
+    ledger = PlanCostLedger(Decimal(0))
+    with pytest.raises(ApiCostLimit, match="PLAN_API_SPEND_LIMIT"):
+        ledger.reserve("generation", Decimal("0.000001"))
+    with pytest.raises(ApiCostLimit, match="PLAN_API_SPEND_LIMIT"):
+        ledger.reserve("embedding", Decimal("0.000001"))
+    assert ledger.accounted_eur == 0 and ledger.entries == ()
+
+
 def test_missing_usage_and_pending_requests_never_look_free() -> None:
     ledger = PlanCostLedger(Decimal("0.50"))
     first = ledger.reserve("generation", Decimal("0.25"))

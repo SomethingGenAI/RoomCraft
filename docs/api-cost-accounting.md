@@ -4,6 +4,8 @@ One PlanCostLedger belongs to a planning operation, spanning generation, catalog
 provider retries/fallbacks and solver revision rounds. Keep the same object throughout;
 constructing a new ledger per tool call defeats the cap. This is a sequential in-process
 contract, not a persistent session service. B owns the operation/session lifetime.
+Zero is a valid exhausted allowance: every positive paid reservation raises ApiCostLimit
+before the provider attempt. Negative/nonfinite caps and nonpositive reservations are invalid.
 
 A's GeminiEmbeddingProducer accepts this ledger and reserves before each embed attempt.
 Reported token usage reconciles the estimate; failed calls or missing usage retain the
@@ -49,6 +51,22 @@ tool is not sufficient. Log ledger.accounted_eur and entries once for the operat
 add the same embedding cost again from producer.calls. Outstanding reservations already
 count. Reusing a foreign/settled ticket is rejected. No ledger entry contains prompts,
 room data, catalogue text or credentials. Furniture-budget verification remains separate.
+
+### Concurrent requests and Dennis's R2 review
+
+The ledger is not thread-safe, durable, or shared across HTTP requests by itself. B must
+serialize calls that share an operation and keep its ledger alive across retries, or own
+an atomic shared reservation boundary for the session allowance. A separate ledger per
+concurrent request, or a process-local lock across multiple workers, cannot enforce a
+shared session limit. The HTTP/session implementation must define which requests share
+allowance before claiming the configured session cap is enforced. Keep this separate from
+the zero-cap and sequential accounting tests below; they do not prove concurrent safety.
+
+Zishan confirmed on PR31 that R2 will reuse this contract and that he owns R3–R5
+(attempt metrics and intake dev scoring). Acceptance still needs exhausted initial calls,
+malformed-output retries, SDK/fallback attempts, combined generation/embedding spend, and
+two simultaneous same-session requests contending for the same remainder. Missing usage
+stays unknown/conservatively reserved; failed attempts must not disappear from metrics.
 
 ## Evidence and remaining acceptance
 

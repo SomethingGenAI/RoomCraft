@@ -45,7 +45,7 @@ class PlanCostLedger:
     """Sub-cent estimates, not an invoice. Share one instance, with sequential calls."""
 
     def __init__(self, cap_eur: Decimal, *, usd_to_eur: Decimal | None = None) -> None:
-        self.cap_eur = _amount(cap_eur, positive=True)
+        self.cap_eur = _amount(cap_eur)
         self.usd_to_eur = None if usd_to_eur is None else _amount(usd_to_eur, positive=True)
         self._accounted_eur = Decimal(0)
         self._pending: set[CostReservation] = set()

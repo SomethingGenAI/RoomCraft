@@ -289,6 +289,19 @@ def test_retry_is_counted_and_cannot_reset_request_budget(
         assert len(producer.calls) == len(sdk.requests) == 1
 
 
+def test_zero_shared_allowance_makes_no_paid_embedding_request(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    ledger = PlanCostLedger(Decimal(0), usd_to_eur=Decimal("0.9"))
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("white bookshelf")
+        assert producer.calls == [] and producer.accounted_usd == 0
+    assert sdk.requests == [] and ledger.entries == ()
+
+
 def test_transient_failure_retry_retains_possible_spend(
     settings: Settings, sdk: FakeClient, tmp_path: Path
 ) -> None:
