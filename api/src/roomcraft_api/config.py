@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -25,6 +25,11 @@ class Settings(BaseSettings):
     embedding_model: str = "gemini-embedding-2"
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
+    # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
+    llm_primary_cooldown_s: float = Field(default=60.0, ge=0)
+    # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
+    agent_max_steps: int = Field(default=6, ge=1, le=20)
+    agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2

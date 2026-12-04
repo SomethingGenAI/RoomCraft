@@ -4,12 +4,14 @@ import json
 import logging
 import re
 from collections.abc import Callable, Iterator
+from dataclasses import replace
 from typing import Any, get_args
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from roomcraft_api import llm_client as client_module
 from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
@@ -18,7 +20,7 @@ from roomcraft_api.intake.catalogue_terms import (
 )
 from roomcraft_api.intake.models import Category, IntakeRequest, Style, StyleTag, WishProfile
 from roomcraft_api.intake.service import FALLBACK_REPLY, response_schema
-from roomcraft_api.llm import LLMError, LLMResult, get_llm
+from roomcraft_api.llm import GeminiJsonLLM, LLMError, LLMResult, get_llm
 from roomcraft_api.main import app
 
 
@@ -269,3 +271,55 @@ def test_ideas_page_payload_end_to_end(use: Use) -> None:
 @pytest.mark.parametrize("body", [{"style": "Baroque"}, {"must_have": ["Spaceship"]}])
 def test_unknown_labels_are_rejected(use: Use, body: dict[str, Any]) -> None:
     assert post(use(FakeLLM()), **body).status_code == 422
+
+
+class FakeGeminiClient:
+    """Stands in for llm_client.GeminiClient: one scripted outcome per call."""
+
+    def __init__(self, outcome: object) -> None:
+        self.outcome = outcome
+        self.purposes: list[str] = []
+
+    def generate(self, contents: object, *, purpose: str, config: object = None) -> object:
+        self.purposes.append(purpose)
+        if isinstance(self.outcome, Exception):
+            raise self.outcome
+        return self.outcome
+
+
+def gemini_json(outcome: object) -> tuple[GeminiJsonLLM, FakeGeminiClient]:
+    fake = FakeGeminiClient(outcome)
+    settings = Settings(_env_file=None, gemini_api_key="test-key")
+    return GeminiJsonLLM(settings, client=fake), fake  # type: ignore[arg-type]
+
+
+def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> None:
+    answer = client_module.LLMResult(
+        text="{}",
+        model="gemini-3.1-flash-lite",
+        purpose="wish_intake",
+        usage=client_module.Usage(prompt_tokens=900, output_tokens=150, thinking_tokens=50),
+        latency_s=1.25,
+        used_fallback=True,
+    )
+    llm, fake = gemini_json(answer)
+    result = llm.generate_json("prompt", {"type": "object"})
+    assert fake.purposes == ["wish_intake"]
+    assert (result.model, result.latency_ms) == ("gemini-3.1-flash-lite", 1250)
+    assert (result.prompt_tokens, result.output_tokens) == (900, 200)
+    # Gemini sent no usage: cost is unknown, not zero.
+    empty = replace(answer, usage=client_module.Usage())
+    assert gemini_json(empty)[0].generate_json("p", {}).prompt_tokens is None
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        client_module.LLMUnavailableError([]),
+        client_module.LLMRequestError("403"),
+        client_module.LLMConfigError("no key"),
+    ],
+)
+def test_client_failures_become_intake_llm_errors(error: Exception) -> None:
+    with pytest.raises(LLMError):
+        gemini_json(error)[0].generate_json("prompt", {})
