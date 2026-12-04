@@ -1,12 +1,19 @@
 # Saved development evidence — 4 December 2026
 
+The latest [full-remaining-allowance run](dev-core-full-remaining-2026-12-04/summary.json)
+releases **58/60** development plans after core `edd3e60` was merged as `fbcb39d`.
+It retains all 60 original case/input hashes, all 22 raw input-file hashes and the
+same limits. The earlier **60/60** run and source diagnosis below retain their bytes.
+
 These are development fixtures and diagnostics. They do not establish held-out K1–K6,
-physical fit, catalogue truth, human style preference or user acceptance. No benchmark,
-provider call or source acquisition was repeated to publish them. Original source
+physical fit, catalogue truth, human style preference or user acceptance. The
+original eight files were published from saved runs without repeating them. Original source
 records and all eight saved artifact files retain their existing bytes;
 [publication.json](publication.json) records their SHA-256 hashes.
+The explicitly authorized follow-up ran the existing development benchmark once
+for the core change; it made no model/source call and opened no held-out records.
 
-## Engine requests
+## Earlier engine requests
 
 [dev-core-2026-12-04](dev-core-2026-12-04/summary.json) contains all **60 requests**:
 20 development source groups, each at EUR250/EUR500/EUR900, using four synthetic
@@ -23,6 +30,48 @@ not a retrospective repair or a full agent comparison.
 Saved median/p95 engine time is 0.0428216/0.2566873 seconds with three seconds,
 40 candidates, one worker and seed zero. API/model cost is zero for this engine
 scope; product API, database, embeddings, browser and provider work are excluded.
+
+## Full remaining allowance comparison
+
+Core `edd3e60` gives each solve the full remaining shared time/candidate allowance,
+including its initial attempt. An exhausted request stops before removal or
+substitution; an early unresolved result remains explicitly unknown feasibility.
+Only `solver/src/roomcraft_solver/recovery.py` changed among recorded Python
+source hashes. The placement/checker/input hashes are unchanged.
+
+The new run uses the existing CLI with the same 20 development rooms and three
+budgets, three seconds, 40 candidates, one worker and seed zero. Its clean
+manifest binds merge head `fbcb39d`; raw artifacts were first written to the
+ignored run directory, then copied here byte-for-byte.
+
+| Observation | Earlier 4 December | Full remaining allowance |
+| --- | ---: | ---: |
+| Requests / released / repeat-check passes | 60 / 60 / 60 | 60 / 58 / 58 |
+| Initial successes / successes after one optional removal | 36 / 24 | 38 / 20 |
+| Unresolved search-limit requests | 0 | 2 |
+| Median / p95 engine seconds | 0.0428216 / 0.2566873 | 0.0691598 / 0.3765124 |
+| Model calls / engine-only API cost | 0 / EUR0 | 0 / EUR0 |
+
+The [60-row comparison](dev-core-full-remaining-2026-12-04/comparison.json)
+retains all cases and identifies both effects. At EUR500/EUR900, gen001282 slope
+now keeps the optional wardrobe, verifying the entire selection on its initial
+attempt after 11 candidates. The old run removed that wardrobe after ten candidates.
+At EUR500/EUR900, gen003715 radiator instead uses all 40 candidates and stops
+without a plan or removal; the old run verified a three-item selection after
+optional removal. Those two regressions stay in the denominator.
+
+Neither failed request establishes infeasibility. Stored walkway findings describe
+rejected candidates, not a proof that no full selection fits. The full-allowance
+policy improves optional retention in two requests while reducing plans found
+in two others. This single observation does not establish a general timing or
+success-rate effect. No tuning or additional trial was performed.
+
+[publication-full-remaining.json](publication-full-remaining.json) records the
+new files and preserved hashes of all eight older artifacts. The earlier
+`validation.json` remains a historical check at the previous code version;
+[validation-full-remaining.json](validation-full-remaining.json) records the
+current exact-input/hash, summary and 58-plan rechecks. Source-policy and
+product-checker diagnostics below are unchanged and were not rerun.
 
 ## Original source discrepancy
 

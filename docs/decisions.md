@@ -482,3 +482,15 @@ proposal requirement for team review. See [evidence](../evaluation/evidence/READ
 Keep raw baseline development evidence on the compatible ROO-40 branch, preserving
 responses, historical failures and original grades. Publication is offline and
 does not authorize new calls, held-out access, final evaluation or a freeze claim.
+
+## 4 December full-allowance development remeasurement
+
+Following core `edd3e60`, the explicitly authorized existing 60-request development
+benchmark was run once with unchanged cases, input hashes and 3-second/40-candidate/
+one-worker/seed-zero limits. It releases 58/60, compared with the preserved earlier
+60/60. Two gen001282 slope requests retain their optional wardrobe; two gen003715
+radiator requests exhaust all candidates before optional removal and remain unknown
+feasibility. Both effects are reported; no cases, limits or production predicates
+were tuned to restore the earlier count. This evidence does not approve a policy
+change or demonstrate final K1/K2/K6. The source diagnostic and raw baseline history
+remain unchanged. See [comparison](../evaluation/evidence/README.md).

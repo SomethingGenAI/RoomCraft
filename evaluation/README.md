@@ -1,30 +1,34 @@
 # Development data and engine evaluation
 
-The saved 4 December development benchmark releases **60/60 plans**;
+The latest 4 December development benchmark releases **58/60 plans**;
 all released plans pass a repeat of the release checker. This is a consistency check,
 **not an additional independent K1 experiment**. The checker itself is separate from
 CP-SAT. The source-rule audit below is a separate implementation of the source rules,
 not evidence that RoomCraft passes every original layout or every product constraint.
 
-| Current saved run: 4 December 2026 | Measured result |
+| Current saved run: 4 December 2026, full remaining allowance | Measured result |
 | --- | --- |
 | Inputs | 20 development rooms × 3 budgets; four authored test products |
-| Plans released / requests | 60/60 |
-| Repeat release-check passes / released | 60/60 |
-| Requests with no verified plan | 0 |
-| Recovery | 36 initial; 24 after one deterministic optional-item removal |
-| Median / p95 engine time | 0.0428 s / 0.2567 s |
+| Plans released / requests | 58/60 |
+| Repeat release-check passes / released | 58/58 |
+| Requests with no verified plan | 2; gen003715 radiator at EUR500/EUR900, search limit |
+| Recovery | 38 initial; 20 after one deterministic optional-item removal |
+| Median / p95 engine time | 0.0692 s / 0.3765 s |
 | Limits | 3 seconds, 40 candidates, one worker, seed 0 |
 | Environment | Python 3.13.13, OR-Tools 9.15.6755, arm64, 12 logical CPUs |
 | Model calls / engine-only API cost | 0 / EUR0; excludes the live application |
 
-Recorded on macOS-26.7.3-arm64-arm-64bit-Mach-O at commit 7365410; the saved
+Recorded on macOS-26.7.3-arm64-arm-64bit-Mach-O at merge commit fbcb39d, containing
+core edd3e60; the saved
 manifest records exact Python source and input hashes. The committed
 [development evidence](evidence/README.md) preserves requests, manifests, source diagnosis
-and access-side probes. The earlier 2 December run remains 58/60, including its two
-unresolved gen003715 radiator requests; neither was proven infeasible. The new run uses
-the bounded recovery correction and does not overwrite that history. Timings and
-timeout/search-limit labels vary with machine load.
+and access-side probes. The earlier 4 December run remains 60/60 with the same 60
+request/input hashes and limits. Giving the initial selection the full remaining
+allowance now retains the optional wardrobe in two gen001282 slope requests, but
+exhausts all 40 candidates in two gen003715 radiator requests before optional removal.
+This is a two-request plan-found regression, not proven infeasibility. The earlier
+2 December run remains 58/60 as a separate observation. No history was overwritten;
+timings and timeout/search-limit labels vary with machine load.
 
 The slope augmentation now selects a non-door wall only when the entire doorway and walking
 approach stay outside the low-roof band. If no such wall exists it retains the room with an
