@@ -139,3 +139,101 @@ def test_late_edit_interpretation_cannot_start_a_cheaper_search(
     assert calls == [True]
     assert (result.outcome.status, result.outcome.reason) == ("agent_incomplete", "time_limit")
     assert not result.outcome.released and result.outcome.plan is None
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "use a cheaper desk but keep my bed and chair",
+        "keep my bed and chair; make the desk cheaper",
+    ],
+)
+def test_keep_clauses_cannot_change_the_explicit_cheaper_target(message: str) -> None:
+    import json
+
+    from roomcraft_api.llm_client import Usage
+
+    data, _ = request()
+    room, previous, context = make_real_candidate()
+    solved = solve_layout(room, previous, context, SolveLimits(time_limit_s=10, max_candidates=20))
+    assert solved.status == "verified"
+    data.previous = PreviousPlan(solved.plan, frozenset({"item_bed"}), message)
+
+    class WrongTarget:
+        def with_ledger(self, ledger: PlanCostLedger) -> "WrongTarget":
+            return self
+
+        def generate(self, *args: object, **kwargs: object) -> LLMResult:
+            return LLMResult(
+                text=json.dumps(
+                    {
+                        "operations": [
+                            {"action": "swap", "item_id": "item_chair", "change": "cheaper"}
+                        ],
+                        "clarification_question": None,
+                    }
+                ),
+                model="offline",
+                purpose="edit",
+                usage=Usage(),
+                latency_s=0,
+                used_fallback=False,
+                finish_reason="STOP",
+            )
+
+    _, _, _, _, as_of = load_real_inputs()
+    result = run_planning(
+        data,
+        WrongTarget(),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=PlanCostLedger(Decimal("1")),
+        now=lambda: as_of,
+    )
+    assert result.outcome.status == "user_action_required"
+    assert not result.outcome.released and result.outcome.plan is None
+
+
+@pytest.mark.parametrize("ambiguous", [False, True])
+def test_correct_cheaper_target_preserves_other_products_and_soft_preferences(
+    ambiguous: bool,
+) -> None:
+    from test_planning_routes import CheaperDeskInterpreter
+
+    from roomcraft_schema import Preference
+
+    data, _ = request()
+    room, previous, context = make_real_candidate()
+    solved = solve_layout(room, previous, context, SolveLimits(time_limit_s=10, max_candidates=20))
+    assert solved.status == "verified"
+    previous = solved.plan
+    previous.preferences = [Preference(type="against_wall", item="item_desk", weight=2)]
+    message = (
+        "use a cheaper desk and chair"
+        if ambiguous
+        else "use a cheaper desk but keep my bed and chair"
+    )
+    data.previous = PreviousPlan(previous, frozenset({"item_bed"}), message)
+    _, _, _, _, as_of = load_real_inputs()
+    result = run_planning(
+        data,
+        CheaperDeskInterpreter("item_desk"),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=PlanCostLedger(Decimal("1")),
+        now=lambda: as_of,
+    )
+    if ambiguous:
+        assert result.outcome.status == "user_action_required" and result.outcome.plan is None
+        return
+    assert result.outcome.released, result.outcome.reason
+    old = {item.id: item for item in previous.items}
+    new = {item.id: item for item in result.outcome.plan.items}
+    assert new["item_desk"].snapshot.price_cents < old["item_desk"].snapshot.price_cents
+    assert result.outcome.plan.preferences == previous.preferences
+    assert all(
+        item.product_id == old[key].product_id for key, item in new.items() if key != "item_desk"
+    )
+    assert next(p for p in result.outcome.plan.placements if p.item == "item_bed") == next(
+        p for p in previous.placements if p.item == "item_bed"
+    )

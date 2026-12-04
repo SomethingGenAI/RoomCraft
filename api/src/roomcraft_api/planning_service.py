@@ -81,6 +81,7 @@ _CHEAPER_EDIT = re.compile(
     r"\b(?:cheaper|less expensive|lower[- ](?:priced?|cost)|more affordable|less costly)\b",
     re.IGNORECASE,
 )
+_EDIT_CLAUSE = re.compile(r"[.;!?,]|\b(?:but|however|while)\b|\b(?:and )?keep\b", re.IGNORECASE)
 
 logger = logging.getLogger(__name__)
 
@@ -383,11 +384,30 @@ def _cheaper_edit(
     target = ops[0].item_id
     if target is None or target not in categories:
         return PlanningOutcome("user_action_required", "Choose a catalogue item to replace.")
+    cheaper_clauses = [
+        clause for clause in _EDIT_CLAUSE.split(message) if _CHEAPER_EDIT.search(clause)
+    ]
     named_categories = {
         category
         for category in set(categories.values())
-        if re.search(rf"\b{re.escape(category.replace('_', ' '))}\b", message, re.IGNORECASE)
+        if any(
+            re.search(rf"\b{re.escape(category.replace('_', ' '))}\b", clause, re.IGNORECASE)
+            for clause in cheaper_clauses
+        )
     }
+    named_items = {
+        item_id
+        for item_id in categories
+        if any(
+            re.search(rf"(?<!\w){re.escape(item_id)}(?!\w)", clause) for clause in cheaper_clauses
+        )
+    }
+    if len(named_categories) > 1 or len(named_items) > 1:
+        return PlanningOutcome(
+            "user_action_required", "Name one item to replace with a cheaper one."
+        )
+    if named_items and target not in named_items:
+        return PlanningOutcome("user_action_required", "Confirm which item to replace.")
     if len(named_categories) == 1 and categories[target] not in named_categories:
         return PlanningOutcome("user_action_required", "Confirm which item to replace.")
     if list(categories.values()).count(categories[target]) > 1 and target not in message.split():
@@ -421,6 +441,25 @@ def _cheaper_edit(
         return PlanningOutcome(
             "user_action_required", "Refresh the current plan before replacing an item."
         )
+    item_ids = {item.id for item in trusted.items}
+    targets = (
+        item_ids
+        | {opening.id for opening in data.room.openings}
+        | {obstacle.id for obstacle in data.room.obstacles}
+    )
+    if any(
+        preference.item not in item_ids
+        or (preference.target is not None and preference.target not in targets)
+        for preference in source.preferences
+    ):
+        return PlanningOutcome(
+            "user_action_required",
+            "Refresh the current layout preferences before replacing an item.",
+        )
+    # Like prior poses, these are bounded user-supplied soft preferences, never
+    # verification authority. The alternatives path rechecks and solves this plan.
+    trusted.preferences = [preference.model_copy(deep=True) for preference in source.preferences]
+    trusted.verification = None
     source, context = trusted, current.outcome.context
     passed = {f.product_id for f in data.feedback if f.vote == "pass"}
     excluded = passed | {
