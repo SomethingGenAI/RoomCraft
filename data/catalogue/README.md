@@ -19,7 +19,9 @@ See [retrieval and vector validation](embeddings.md) and [supported furniture](.
 
 The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
 [media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
-[theme coverage](picks-theme-coverage.md) and real-vector headless checks. These sidecars
+[historical theme gap analysis](picks-theme-coverage.md) and real-vector headless checks.
+Unused theme types, hints and helper are preserved on PR28, outside the retrieval path.
+These sidecars
 do not renew catalogue observations or approve image reuse. Full B integration remains open.
 
 ## Trust and eligibility

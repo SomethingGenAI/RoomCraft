@@ -40,3 +40,7 @@ Screenshots were opened and visually inspected. These are automated developer ch
 ## Integration before push
 
 Incoming PR update 286a3b4 (current Photos/Picks) was merged after local review. Only the AI usage log conflicted; all parent rows were preserved. The combined code passed build, lint and all 148 frontend tests, settings JSON parsing and whitespace checks. The browser evidence above was captured before this incoming merge.
+
+## Later requested name-label behavior
+
+Dennis subsequently requested name-only labels permanently attached above the selected piece, including when a name overlays neighboring furniture. This supersedes the earlier collision-avoidance behavior for selected-piece names. Wall dimensions, distance labels and expanded inline dimension editors still avoid artwork; the anchoring matrix and an intentional overlap regression test the new name-label behavior. Furnish name overlays allow pointer input through to the canvas.
