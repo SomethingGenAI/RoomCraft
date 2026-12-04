@@ -751,3 +751,75 @@ A same-brief retry completed intake in 4.25s and a verified plan in 20.80s, tota
 That single development case is not prompt-quality, UAT or K6 evidence. A later pinned
 cheaper-desk edit failed after a solver timeout/provider HTTP400 and remains under diagnosis.
 Owners: Nam (A integration), Zishan/Ishani (B provider/planning); human review pending.
+
+
+## Retained 2 December catalogue review notes
+
+These dated proposals/access observations are preserved from the current published
+PR17 lineage. They are historical: the current database bundle integration supersedes
+the JSON-only storage proposal, and official presentation dates are now recorded in
+[midterm announcement](midterm-announcement-2026-12.md). No historical note below grants
+source/photo permission or declares a later proposal implemented.
+
+- 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
+  bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
+  desks 12, chairs 12, wardrobes 8, shelves/bookcases 10, drawers 8, bedside/side tables 12,
+  other seating 8, coffee/dining tables 6, lamps 6, rails/other 6. Nam owns the data work;
+  Luis reviews A coverage and Zishan/Ishani review category compatibility. Target before
+  the midterm freeze; the official date remains unconfirmed (ROO-22 currently targets
+  8 December). This is a proposed future mix, not 100 approved products or permission to
+  delete current useful entries before replacements are eligible. Prioritise new useful
+  families and affordable combinations over colour variants. Storage facts and a second
+  retailer remain ROO-104/106 dependencies.
+
+- 2 December, ROO-107: retain sourced colour/material exclusions and image/text embedding
+  ranking; PR28's Scandinavian/minimal/cosy/industrial themes remain proposed audit labels,
+  not runtime hard filters. Nam proposes this existing four-theme vocabulary for B's wish
+  examples, with subjective product labels requiring human review. No second taxonomy or
+  mandatory theme-tag gate; Zishan/Ishani alignment remains open.
+
+- 2 December, PR19 storage deviation: image vectors currently live in a versioned JSON
+  artifact plus local cache and are loaded for in-memory cosine ranking, instead of being
+  stored alongside products in PostgreSQL as proposed. Keep this bounded 80-product path
+  for the beta, pending team acceptance. Snapshot/model/image hashes prevent stale joins;
+  operators must deploy the compatible vector file with catalogue updates. Missing or
+  incompatible vectors exclude retrieval hits. A database move is not required for this
+  review pass. Owners Nam/Luis (A), Zishan/Ishani (B); Neon population remains ROO-35.
+
+Awaiting review; move to Accepted when approved.
+
+- Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
+
+### Retailer access review (2 December 2026)
+
+An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
+[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
+[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
+[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
+groups do not disallow the simple product URL paths used by the adapters, but disallow
+search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
+Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
+
+The inspected terms concern purchases/services and privacy; no observed grant establishes
+RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
+ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
+the team still needs to agree the permitted operating method under ROO-35/106. No retailer
+contact or rights approval occurred. Use existing evidence and permitted sources; do not
+extend automated acquisition or turn robots access into an approval claim.
+
+A saved successful 28 November HTTPS acquisition is linked from
+[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
+This is historical access evidence, distinct from live source freshness and human review.
+Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+## Current review integration — 4 December 2026
+
+Luis approved core PR16 at edd3e60 and merged it at 7be5fd5. His review accepts
+the documented centimetre-diagnostic limitation; scope extras and previous-position
+stability remain follow-ups. His new exhausted-budget recovery finding remains open
+for a separate dev-backed allowance decision; the current run records 58/60 rather
+than changing constraints or labelling unknown feasibility impossible. Current PR17
+7f23905 contains the squashed refresh/ranking prerequisites. This application merge
+preserves its alternative-search placement-count/error rules and UTF-8 output fixes
+alongside the current profile provenance, manual release gate and bounded orchestrator.
+No catalogue/source dates, source approvals, live recipe or model defaults were renewed.

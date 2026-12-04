@@ -23,7 +23,9 @@ from roomcraft_schema import (
     Point,
     Room,
     SolveLimits,
+    SolveResult,
     VerificationContext,
+    Violation,
 )
 from roomcraft_schema.alternatives import AlternativeSearchLimits, AlternativeSearchResult
 from roomcraft_schema.catalogue import CatalogueFile
@@ -346,3 +348,71 @@ def test_profile_target_with_changed_descriptor_is_not_reused(scenario: Scenario
     result = scenario.search()
     assert result.status == "invalid_input" and not result.alternatives
     assert not result.attempts
+
+
+def test_expensive_matches_do_not_use_the_placement_product_limit(scenario: Scenario) -> None:
+    catalogue = scenario.catalogue
+    expensive = catalogue.products[2]
+    expensive.price.amount = "99.99"
+    approve_record(expensive)
+    scenario = _setup(catalogue)
+    scenario.limits.max_products = 1
+    result = scenario.search()
+    assert [(a.product_id, a.outcome) for a in result.attempts] == [
+        ("huge", "not_cheaper"),
+        ("cheap", "verified"),
+    ]
+    assert result.status == "complete"
+    assert [a.product_id for a in result.alternatives] == ["cheap"]
+
+
+@pytest.mark.parametrize("status", ["error", "invalid_input"])
+def test_isolated_candidate_failure_keeps_verified_options(
+    scenario: Scenario, monkeypatch: pytest.MonkeyPatch, status: str
+) -> None:
+    scenario.vectors["cheap"].values = [1.0, 0.0]
+
+    def failed_candidate(room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits):
+        if plan.items[0].product_id == "huge":
+            return SolveResult(status=status, reason="Candidate failed", attempts=0, elapsed_s=0)
+        return solve_layout(room, plan, context, limits)
+
+    monkeypatch.setattr(alternatives, "solve_layout", failed_candidate)
+    result = scenario.search()
+    assert result.status == "limited"
+    assert [a.product_id for a in result.alternatives] == ["cheap"]
+    option = result.alternatives[0]
+    assert verify_plan(scenario.room, option.result.plan, option.context).passed
+    assert [a.outcome for a in result.attempts] == ["verified", status]
+
+
+@pytest.mark.parametrize("failure", ["catalogue", "incomplete", "geometry"])
+def test_shared_context_failure_blocks_even_earlier_options(
+    scenario: Scenario, monkeypatch: pytest.MonkeyPatch, failure: str
+) -> None:
+    scenario.vectors["cheap"].values = [1.0, 0.0]
+
+    def failed_context(room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits):
+        if plan.items[0].product_id == "huge":
+            bad = context.model_copy(update={"catalogue_snapshot": "changed"})
+            report = verify_plan(room, plan, bad)
+            if failure == "incomplete":
+                report.complete = False
+            elif failure == "geometry":
+                report = verify_plan(room, scenario.source, scenario.context)
+                assert report.passed
+                report.passed = False
+                report.violations = [Violation(code="ITEM_OVERLAP", items=["target", "kept"])]
+            return SolveResult(
+                status="invalid_input",
+                reason="Shared context changed",
+                attempts=0,
+                elapsed_s=0,
+                report=report,
+            )
+        return solve_layout(room, plan, context, limits)
+
+    monkeypatch.setattr(alternatives, "solve_layout", failed_context)
+    result = scenario.search()
+    assert result.status == "error"
+    assert not result.alternatives

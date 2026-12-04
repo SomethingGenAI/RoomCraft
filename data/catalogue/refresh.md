@@ -165,3 +165,18 @@ dates, so expired evidence remains expired.
 Synthetic regression approvals and automated catalogue/source checks are software evidence.
 Actual operator approval, physical verification, licence review and team policy approval are
 separate; none was performed by this implementation.
+
+
+## Proposed operating cadence (ROO-35)
+
+Retained from the 2 December review: Luis coordinates source operation; Nam maintains
+validation/import integration. With the current 30-day demo tolerance, review eligibility
+weekly and 24–48 hours before demo/UAT; begin renewal at least seven days before the
+earliest required fact expires. These intervals need team confirmation and are not an
+automatic scheduler or a live-stock guarantee. Prioritise the actual demo basket.
+Use the reviewed renewal and atomic bundle commands above; failed requests never advance
+dates and separate component/delivery/stock evidence keeps its own dates.
+
+The [28 November acquisition receipt](acquisition-evidence/lisabo-20261128.md) records
+a successful historical IKEA fetch, not current access, permission, source freshness or
+the acquisition method for all 80 products. Permission review remains human work.
