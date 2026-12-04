@@ -893,3 +893,16 @@ controlled and do not automatically receive later A fixes. Current local checks 
 with final CI/handoff recorded separately. Earlier foundation notes remain in
 [the retained prerequisite history](https://github.com/SomethingGenAI/RoomCraft/blob/cffd0d25ce4463a1f3d46a65d5ed02bcbcc17be5/docs/decisions.md).
 No source dates, grants, recipe default, dimensions, price or hard checks are changed.
+
+## 4 December: bounded complete tool batches at token limit (review proposal)
+
+Nam's review implementation distinguishes a complete code proposal from completed model
+prose. MAX_TOKENS may continue only when the chosen candidate contains the exact returned
+bounded calls, no continuation/partial metadata is present, every call is accepted, and
+this round supplied the current selection and explicit preferences. Missing/rejected/
+oversized/stale batches remain incomplete; JSON tasks retain STOP validation. Late calls
+and deadlines crossed during tool work remain blocked. The existing trusted construction,
+solver, fit/access/budget and current-source release checks remain mandatory.
+
+This responds to Zishan's 19:14 UTC PR48 review; B review of this proposed policy remains
+pending. No new agent tool, prompt/model promotion, geometry or budget authority is added.

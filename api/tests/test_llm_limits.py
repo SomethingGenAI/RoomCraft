@@ -147,7 +147,8 @@ def test_cut_off_function_calls_do_not_complete_an_agent_proposal() -> None:
     from roomcraft_api.agent_loop import run_agent_round
     from roomcraft_api.agent_tools import ToolDispatcher, TurnState
 
-    model = ScriptedModel([[SELECT, PREFS]], finish="MAX_TOKENS")
+    incomplete = SELECT.model_copy(update={"will_continue": True})
+    model = ScriptedModel([[incomplete, PREFS]], finish="MAX_TOKENS")
     state = TurnState(seen_product_ids={"desk-1"})
     result = run_agent_round(
         model, ToolDispatcher(state), "system", settings=Settings(_env_file=None)
