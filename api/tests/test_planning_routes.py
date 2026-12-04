@@ -286,3 +286,26 @@ def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:
     finally:
         app.dependency_overrides.clear()
     assert reply.status_code == 503
+
+
+def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Keep B44's real-dependency regression; A owns a lazy transport per request.
+    from pydantic import SecretStr
+
+    from roomcraft_api import planning_routes
+    from roomcraft_api.llm_client import GeminiClient
+
+    settings = SETTINGS.model_copy(update={"gemini_api_key": SecretStr("test-key")})
+    dependency = planning_routes.get_plan_client(settings)
+    client = next(dependency)
+    assert isinstance(client, GeminiClient)
+    closed = []
+    original_close = client.close
+
+    def close() -> None:
+        closed.append(True)
+        original_close()
+
+    monkeypatch.setattr(client, "close", close)
+    dependency.close()
+    assert closed == [True]
