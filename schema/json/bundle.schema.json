@@ -3414,6 +3414,12 @@
           "minimum": 1,
           "type": "integer"
         },
+        "max_recovery_candidates": {
+          "default": 0,
+          "description": "Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.",
+          "minimum": 0,
+          "type": "integer"
+        },
         "random_seed": {
           "default": 0,
           "maximum": 2147483647,

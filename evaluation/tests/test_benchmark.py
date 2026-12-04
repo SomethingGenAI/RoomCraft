@@ -1,5 +1,7 @@
 """Benchmark integrity tests; aggregate numbers here are synthetic examples, not results."""
 
+import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -11,6 +13,7 @@ from evaluation.benchmark import (
     _augment,
     build_cases,
     evaluate_case,
+    main,
     summarize,
 )
 from evaluation.dataset import SourceSplit
@@ -51,6 +54,33 @@ def test_real_engine_smoke_preserves_recovery_and_rechecks_plan() -> None:
     assert result.recovery.attempts[0].result.status == "infeasible"
     assert result.independent_recheck.passed
     assert result.model_calls == 0 and result.cost_scope == "engine_only_no_model_calls"
+
+
+@pytest.mark.parametrize("reserve", [0, 5])
+def test_cli_records_explicit_recovery_candidate_limit(
+    reserve: int, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    output = tmp_path / "smoke"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "benchmark",
+            "--max-cases",
+            "1",
+            "--max-recovery-candidates",
+            str(reserve),
+            "--output",
+            str(output),
+        ],
+    )
+    assert main() == 0
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert manifest["limits"]["max_candidates"] == 40
+    assert manifest["limits"]["max_recovery_candidates"] == reserve
+    assert manifest["selected_case_count"] == 1 and manifest["full_case_count"] == 60
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["requests"] == 1 and summary["total_candidates"] <= 40 + reserve
 
 
 def test_all_development_slopes_leave_full_door_approaches_at_standing_height() -> None:

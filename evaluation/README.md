@@ -1,12 +1,14 @@
 # Development data and engine evaluation
 
-The latest 4 December development benchmark releases **58/60 plans**;
-all released plans pass a repeat of the release checker. This is a consistency check,
+The latest explicit five-candidate recovery reserve releases **60/60 development plans**
+with either 40 or 20 initial candidates. The reserve-0 comparison remains 58/60; all
+historical evidence is preserved. [Limits, retention and raw results](data/dev-core-recovery-2026-12-04/README.md)
+report these different configurations. All released plans pass a repeat of the release checker. This is a consistency check,
 **not an additional independent K1 experiment**. The checker itself is separate from
 CP-SAT. The source-rule audit below is a separate implementation of the source rules,
 not evidence that RoomCraft passes every original layout or every product constraint.
 
-| Current saved run: 4 December 2026, full remaining allowance | Measured result |
+| Preserved previous run: 4 December 2026, full remaining allowance | Measured result |
 | --- | --- |
 | Inputs | 20 development rooms × 3 budgets; four authored test products |
 | Plans released / requests | 58/60 |

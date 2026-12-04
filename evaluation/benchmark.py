@@ -328,6 +328,14 @@ def summarize(results: list[CaseResult]) -> dict[str, object]:
         "plan_found_rate_all_requests": passed / len(results) if results else None,
         "outcomes": dict(Counter(r.outcome for r in results)),
         "success_by_resolver": dict(Counter(r.resolved_by for r in results if r.recheck_passed)),
+        "total_candidates": sum(
+            sum(a.result.attempts for a in r.recovery.attempts) for r in results if r.recovery
+        ),
+        "optional_items_retained": sum(
+            sum(isinstance(i, CatalogueItem) and i.role == "optional" for i in final.items)
+            for r in results
+            if r.recovery and (final := r.recovery.attempts[-1].result.plan) is not None
+        ),
         "revision_rounds": dict(Counter(r.revision_rounds for r in results)),
         "rejection_codes_all_attempts": dict(rejections),
         "candidate_rejection_codes": dict(candidate_rejections),
@@ -357,11 +365,21 @@ def main() -> int:
     parser.add_argument("--time-limit", type=float, default=3.0)
     parser.add_argument("--max-candidates", type=int, default=40)
     parser.add_argument(
+        "--max-recovery-candidates",
+        type=int,
+        default=0,
+        help="Extra candidates shared by revisions within the unchanged time limit (default 0).",
+    )
+    parser.add_argument(
         "--max-cases", type=int, help="Explicit partial smoke run; recorded in the manifest"
     )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    limits = SolveLimits(time_limit_s=args.time_limit, max_candidates=args.max_candidates)
+    limits = SolveLimits(
+        time_limit_s=args.time_limit,
+        max_candidates=args.max_candidates,
+        max_recovery_candidates=args.max_recovery_candidates,
+    )
     split = SourceSplit.model_validate_json(args.split.read_text())
     profile = SyntheticProfile.model_validate_json(args.profile.read_text())
     records = validate_development(args.rooms, split)

@@ -1588,6 +1588,10 @@ export interface WallAnchorPermission {
 export interface SolveLimits {
   time_limit_s: number;
   max_candidates: number;
+  /**
+   * Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.
+   */
+  max_recovery_candidates?: number;
   random_seed?: number;
   num_workers?: number;
 }

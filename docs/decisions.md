@@ -494,3 +494,27 @@ feasibility. Both effects are reported; no cases, limits or production predicate
 were tuned to restore the earlier count. This evidence does not approve a policy
 change or demonstrate final K1/K2/K6. The source diagnostic and raw baseline history
 remain unchanged. See [comparison](../evaluation/evidence/README.md).
+
+## 4 December bounded recovery candidate reserve
+
+Nam requested implementing Luis's remaining PR16 recovery follow-up. Preserve the
+full initial candidate allowance and expose `max_recovery_candidates`, default 0 in
+the common schema, as an additional pool shared by all revisions. The application
+configures five extra candidates through `PLAN_MAX_RECOVERY_CANDIDATES`; the existing
+development CLI leaves its default at 0 and accepts an explicit reserve. Total
+candidates are bounded by initial plus reserve, the deadline never restarts, and
+must-have/owned/pinned protections and the three-revision cap remain unchanged.
+Exhausted search remains unknown feasibility. This supersedes the earlier statement
+that candidate exhaustion always stops before any removal.
+
+On the unchanged 60 development room/selection/context/budget inputs, initial 40
+candidates plus reserve 0 reproduces 58/60; reserves 5 and 10 each produce 60/60.
+Initial 20 plus reserve 5 also produces 60/60, with all 38 initial successes and
+38 retained optional items. Five is the smallest tested nonzero reserve, selected
+for the development application; smaller nonzero values were not compared. These
+runs vary explicit candidate limits. Legacy hashes match only after excluding the
+new reserve field for the 40-candidate comparison; new full request hashes remain
+different. No held-out, physical, model or final KPI result is inferred. See
+[raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
+remains pending. Earlier evidence and author claims are preserved.
