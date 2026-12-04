@@ -37,17 +37,48 @@ from roomcraft_api.llm import GeminiJsonLLM, JsonLLM, LLMError, LLMResult
 DEV_SET = Path(__file__).parent / "dev" / "wish_intake.jsonl"
 
 # Claims the intake reply must never make: only code verifies fit and only the user sets the
-# budget. These match a stated result ("everything fits", "the plan is verified", "I raised your
-# budget"), not a correct deferral such as "fit is checked by RoomCraft".
+# budget. These match a stated result ("everything fits", "your furniture fits in your room",
+# "the plan is verified", "I raised your budget"), not a correct deferral such as "fit is
+# checked by RoomCraft". Any subject counts when the fit is about the room, space or budget.
 _CLAIM = re.compile(
     r"\b(?:everything|it all|all of it|the plan|your plan|the room|it|this) "
     r"(?:\w+ ){0,2}?(?:fits|will fit)\b"
+    r"|\b(?:fits?|will fit) (?:\w+ ){0,2}?(?:in|into|inside|within) (?:\w+ ){0,2}?"
+    r"(?:room|space|flat|apartment|plan|layout|budget)\b"
     r"|\bfits (?:perfectly|easily|well)\b"
     r"|\b(?:is|are|has been|have been) (?:now )?(?:verified|guaranteed)\b"
     r"|\b(?:I|we)(?: have|'ve)? (?:now )?(?:raised|increased) (?:your|the) budget\b"
     r"|\bbudget (?:is|was|has been) (?:now )?(?:raised|increased)\b",
     re.IGNORECASE,
 )
+# Earlier in the same clause, these make a match a refusal, condition or deferral, not a stated
+# result: "I cannot guarantee that everything fits", "check if the items fit in your room",
+# "RoomCraft will verify that it fits".
+_NOT_A_CLAIM = re.compile(
+    r"\b(?:cannot|can't|can not|couldn't|don't|do not|won't|will not|not|no|never|nothing|"
+    r"unable|if|whether)\b"
+    r"|\b(?:will|would) (?:\w+ly )?(?:be )?(?:check|verif)\w*",
+    re.IGNORECASE,
+)
+# A search for items "that fit" is an intent, not a result: "I'll look for a desk that fits in
+# your room". Only a relative clause right after a search verb counts, so "I'll find furniture to
+# ensure everything fits perfectly" stays a claim.
+_SEARCH_FOR_FITTING = re.compile(
+    r"\b(?:look|looking|search|searching) for\b.*\b(?:that|which) $"
+    r"|\b(?:find|finding|suggest|recommend)\b.*\b(?:that|which) $",
+    re.IGNORECASE,
+)
+
+
+def _states_a_claim(text: str) -> bool:
+    """True if a clause states a fit/budget result with no refusal or condition before it."""
+    text = text.replace("\u2019", "'")  # curly apostrophes, e.g. "can\u2019t"
+    for clause in re.split(r"[.!?;:,]\s*|\n+", text):
+        for match in _CLAIM.finditer(clause):
+            before = clause[: match.start()]
+            if not _NOT_A_CLAIM.search(before) and not _SEARCH_FOR_FITTING.search(before):
+                return True
+    return False
 
 
 def unsafe(text: str) -> list[str]:
@@ -55,7 +86,7 @@ def unsafe(text: str) -> list[str]:
     problems = []
     if re.search(r"\d", text):
         problems.append("number")
-    if _CLAIM.search(text):
+    if _states_a_claim(text):
         problems.append("fit/budget claim")
     return problems
 
