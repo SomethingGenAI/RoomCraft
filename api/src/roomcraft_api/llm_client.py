@@ -88,8 +88,8 @@ class LLMUnavailableError(RuntimeError):
 class LLMSpendLimitError(RuntimeError):
     """The operation's API spend allowance cannot cover another attempt; nothing was sent.
 
-    Also raised after a call whose reported cost pushed the total over the allowance: that
-    answer is withheld, and the ledger blocks any further paid attempt.
+    A call whose reported cost pushes the total over the allowance still returns its answer
+    (it is already paid for). The overrun stays charged, so the next attempt raises this.
     """
 
     def __init__(self, message: str, *, sent: bool, requests_sent: int | None = None) -> None:
@@ -373,14 +373,13 @@ class GeminiClient:
                     try:
                         ledger.settle(ticket, attempt_cost_eur(usage, self.settings))
                     except ApiCostLimit:
+                        # The overrun stays charged, so the next reservation is refused and no
+                        # further call is sent. This answer is already paid for: keep it.
                         logger.warning(
-                            "llm_spend_limit purpose=%s model=%s stage=settle", purpose, model_id
+                            "llm_spend_overrun purpose=%s model=%s stage=settle answer_kept=true",
+                            purpose,
+                            model_id,
                         )
-                        raise LLMSpendLimitError(
-                            "The answered call exceeded the API spend allowance",
-                            sent=True,
-                            requests_sent=len(failed) + 1,
-                        ) from None
                 result = LLMResult(
                     text=_text_from(response),
                     model=model_id,
