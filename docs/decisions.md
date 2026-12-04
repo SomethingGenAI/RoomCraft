@@ -20,6 +20,29 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
+  bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
+  desks 12, chairs 12, wardrobes 8, shelves/bookcases 10, drawers 8, bedside/side tables 12,
+  other seating 8, coffee/dining tables 6, lamps 6, rails/other 6. Nam owns the data work;
+  Luis reviews A coverage and Zishan/Ishani review category compatibility. Target before
+  the midterm freeze; the official date remains unconfirmed (ROO-22 currently targets
+  8 December). This is a proposed future mix, not 100 approved products or permission to
+  delete current useful entries before replacements are eligible. Prioritise new useful
+  families and affordable combinations over colour variants. Storage facts and a second
+  retailer remain ROO-104/106 dependencies.
+- 2 December, ROO-107: retain sourced colour/material exclusions and image/text embedding
+  ranking; PR28's Scandinavian/minimal/cosy/industrial themes remain proposed audit labels,
+  not runtime hard filters. Nam proposes this existing four-theme vocabulary for B's wish
+  examples, with subjective product labels requiring human review. No second taxonomy or
+  mandatory theme-tag gate; Zishan/Ishani alignment remains open.
+- 2 December, PR19 storage deviation: image vectors currently live in a versioned JSON
+  artifact plus local cache and are loaded for in-memory cosine ranking, instead of being
+  stored alongside products in PostgreSQL as proposed. Keep this bounded 80-product path
+  for the beta, pending team acceptance. Snapshot/model/image hashes prevent stale joins;
+  operators must deploy the compatible vector file with catalogue updates. Missing or
+  incompatible vectors exclude retrieval hits. A database move is not required for this
+  review pass. Owners Nam/Luis (A), Zishan/Ishani (B); Neon population remains ROO-35.
+
 Awaiting review; move to Accepted when approved.
 
 - Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
@@ -93,6 +116,34 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Reviewed catalogue and retrieval slice (1 December 2026)
+
+Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
+while splitting PR #7 for review. These are the existing source bytes from `4f4fa68`,
+not new product approvals, model runs or stock observations. Boundary owners: Nam/Luis (A),
+Ishani (B); human source/use and integration review remain pending.
+
+`CatalogueVectorIndex` ranks eligible source/image/model-bound candidates. Unit-price
+filters do not establish cheaper delivered fit; `find_similar_for_less` re-solves and
+independently checks the complete basket while retaining required, owned and pinned items.
+Code owns budget and release, including assembly purchases and delivery/self-transport.
+
+The embedded catalogue policy retains the accepted 30-day demo tolerance, actual source
+dates, complete lamp packs and stationary cart configurations. All 80 support self-transport
+planning with unconfirmed store stock; 78 have dated delivery availability at 80331.
+Unknown drawer travel or installed wall gaps stay excluded. Source hashes cannot substitute
+for human/physical validation or guarantee checkout/store availability.
+
+The current portable checks bind catalogue approvals, recorded eligibility and expiry,
+purchase-pack arithmetic, Gemini vectors and store identities. Full CLIP schema checks land
+with independent evaluation; some raw source images/manifests remain cache-only. Historical
+research files are a separate review slice, preserving original dates/assertions.
+
+Nam also approved a temporary review stack on 1 December: each dependent PR compares to
+its preceding feature branch, then is retargeted to `main` as dependencies merge. This is
+a session exception to the default main-target workflow; it does not authorize merging.
+Original source history and authors remain intact; integration commits are authored by Nam.
 
 ### Operator source acquisition and refresh slice (1 December 2026)
 

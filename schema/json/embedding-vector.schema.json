@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/embedding-vector.schema.json",
+  "$defs": {
+    "EmbeddingSpace": {
+      "additionalProperties": false,
+      "description": "Exact provider/model revision and preprocessing recipe shared by image/text vectors.\n\nThe producer must confirm multimodal compatibility before using a real model.\nMerely constructing this metadata is not evidence of provider access or quality.",
+      "properties": {
+        "provider": {
+          "const": "google",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_revision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "maximum": 8192,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "recipe_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "model_revision",
+        "dimensions",
+        "recipe_id"
+      ],
+      "title": "EmbeddingSpace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "space": {
+      "$ref": "#/$defs/EmbeddingSpace"
+    },
+    "input_kind": {
+      "enum": [
+        "image",
+        "text",
+        "style_mix"
+      ],
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "values": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 8192,
+      "minItems": 1,
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "space",
+    "input_kind",
+    "source_hash",
+    "values",
+    "created_at"
+  ],
+  "title": "EmbeddingVector",
+  "type": "object"
+}

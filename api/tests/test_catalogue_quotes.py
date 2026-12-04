@@ -8,15 +8,17 @@ from datetime import timedelta
 
 import pytest
 from catalogue_fixtures import NOW, OBSERVED, approve_record, make_catalogue
-from catalogue_scenario import make_scenario
 from pydantic import ValidationError
+from test_alternatives import _setup
 from test_catalogue_assembly import make_assembly
 
 from roomcraft_api.catalogue import catalogue_snapshot_id, review_hash, validate_catalogue
 from roomcraft_api.catalogue_quotes import resolve_delivery
+from roomcraft_api.embeddings import content_hash
 from roomcraft_schema import CatalogueItem, Plan
 from roomcraft_schema.catalogue import CatalogueDelivery, CatalogueFile, CatalogueProduct
 from roomcraft_schema.commerce import DeliveryBasketLine, DeliveryLimits
+from roomcraft_solver.checker import verify_plan
 from roomcraft_solver.costing import quote_delivery
 from roomcraft_solver.placement import solve_layout
 
@@ -38,11 +40,11 @@ def _quote(
 def _catalogue() -> CatalogueFile:
     catalogue = make_catalogue()
     base = catalogue.products[0]
-    base.image_sha256 = "sha256:" + hashlib.sha256(b"synthetic-base").hexdigest()
+    base.image_sha256 = content_hash(b"synthetic-base")
     cheap = base.model_copy(deep=True)
     cheap.id = cheap.variant_id = "cheap"
     cheap.price.amount = "39.99"
-    cheap.image_sha256 = "sha256:" + hashlib.sha256(b"synthetic-cheap").hexdigest()
+    cheap.image_sha256 = content_hash(b"synthetic-cheap")
     base.delivery_rule_id = cheap.delivery_rule_id = None
     base.delivery_rule_ids = ["aa", "ab"]
     cheap.delivery_rule_ids = ["ab"]
@@ -84,7 +86,7 @@ def _selection(catalogue: CatalogueFile, ids: list[str]) -> Plan:
 def test_shared_catalogue_resolves_both_baskets_and_keeps_unresolved_delivery_closed() -> None:
     catalogue = _catalogue()
     raw = catalogue.model_dump()
-    scenario = make_scenario(catalogue)
+    scenario = _setup(catalogue)
     checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
     assert checked.delivery.product_rule_ids == {}
     unresolved = scenario.context.model_copy(deep=True)
@@ -92,11 +94,22 @@ def test_shared_catalogue_resolves_both_baskets_and_keeps_unresolved_delivery_cl
     with pytest.raises(ValueError, match="no trusted delivery"):
         quote_delivery(scenario.source, unresolved)
     assert (
-        solve_layout(scenario.room, scenario.source, unresolved, scenario.limits).status
+        solve_layout(scenario.room, scenario.source, unresolved, scenario.limits.solve).status
         == "invalid_input"
     )
+    result = scenario.search()
+    assert result.status == "complete" and len(result.alternatives) == 1
+    option = result.alternatives[0]
+    assert option.delivered_savings_cents == 800
     assert set(scenario.context.delivery.product_rule_ids.values()) == {"aa"}
+    assert set(option.context.delivery.product_rule_ids.values()) == {"ab"}
+    assert option.result.plan.catalogue_snapshot == scenario.source.catalogue_snapshot
+    assert verify_plan(scenario.room, option.result.plan, option.context).passed
     assert catalogue.model_dump() == raw
+    # A stale quote still cannot pass the independent budget gate after resolution.
+    bad_context = option.context.model_copy(deep=True)
+    bad_context.delivery = scenario.context.delivery
+    assert not verify_plan(scenario.room, option.result.plan, bad_context).passed
 
 
 @pytest.mark.parametrize(
@@ -140,14 +153,28 @@ def test_current_expiry_blocks_source_and_preserves_other_basket() -> None:
     second.evidence.observed_at = OBSERVED + timedelta(minutes=20)
     approve_record(second)
     second.approval.reviewed_at = OBSERVED + timedelta(minutes=25)
-    scenario = make_scenario(catalogue)
+    scenario = _setup(catalogue)
     later = OBSERVED + timedelta(minutes=65)
+    result = scenario.search(as_of=later)
+    assert result.status == "invalid_input" and "delivery quotation" in result.reason
     checked = validate_catalogue(catalogue, postal_code="80331", as_of=later)
     assert checked.snapshot_id == scenario.source.catalogue_snapshot
     assert all(a.eligible for a in checked.assessments)
     assert set(
         resolve_delivery(_selection(catalogue, ["test_product", "cheap"]), checked).rules
     ) == {"ab"}
+
+
+def test_resolves_source_from_catalogue_and_compares_delivered_total() -> None:
+    catalogue = _catalogue()
+    catalogue.delivery_rules[1].rule.fee_cents = 2200
+    approve_record(catalogue.delivery_rules[1])
+    scenario = _setup(catalogue)
+    scenario.context.delivery.rules["aa"].fee_cents = 9000
+    result = scenario.search()
+    assert result.status == "complete" and not result.alternatives
+    assert result.source_report.passed and result.source_report.total_cents == 10998
+    assert result.attempts[0].outcome == "not_cheaper"
 
 
 def test_fee_then_quote_id_deterministically_selects_current_matching_option() -> None:
@@ -234,14 +261,38 @@ def test_multiple_option_path_rejects_conditional_or_package_terms(restriction: 
 
 def test_legacy_conditional_rule_still_quotes() -> None:
     catalogue = make_catalogue()
-    catalogue.products[0].image_sha256 = "sha256:" + hashlib.sha256(b"synthetic").hexdigest()
+    catalogue.products[0].image_sha256 = content_hash(b"synthetic")
     approve_record(catalogue.products[0])
     quote = catalogue.delivery_rules[0]
     quote.rule.free_at_subtotal_cents = 5000
     approve_record(quote)
-    scenario = make_scenario(catalogue)
+    scenario = _setup(catalogue)
     assert sum(order.fee_cents for order in scenario.source.delivery.orders) == 0
     assert validate_catalogue(catalogue, postal_code="80331", as_of=NOW).quote_options is None
+
+
+def test_other_retailer_replacement_requires_residual_original_retailer_quote() -> None:
+    catalogue = _catalogue()
+    base, cheap = catalogue.products
+    cheap.retailer_id = "other_shop"
+    cheap.delivery_rule_ids = []
+    cheap.delivery_rule_id = "other"
+    other = _quote(catalogue, "other", [(cheap.id, 1, 3999)], fee=0)
+    other.rule.retailer_id = cheap.retailer_id
+    approve_record(other)
+    catalogue.delivery_rules.append(other)
+    approve_record(cheap)
+    result = _setup(catalogue).search()
+    assert result.status == "complete" and not result.alternatives
+    assert result.attempts[0].outcome == "invalid_input"
+    residual = _quote(catalogue, "residual", [(base.id, 1, 4999)], fee=500)
+    catalogue.delivery_rules.append(residual)
+    base.delivery_rule_ids.append(residual.id)
+    approve_record(base)
+    result = _setup(catalogue).search()
+    assert result.status == "complete" and len(result.alternatives) == 1
+    assert set(result.alternatives[0].context.delivery.rules) == {"residual", "other"}
+    assert result.alternatives[0].delivered_savings_cents == 1500
 
 
 @pytest.mark.parametrize("scope", ["product", "part"])
@@ -339,7 +390,7 @@ def test_complete_assembly_quote_expansion_and_shared_component_expiry() -> None
 
 
 def test_optional_removal_does_not_reuse_full_basket_quote() -> None:
-    scenario = make_scenario(_catalogue())
+    scenario = _setup(_catalogue())
     source = scenario.source.model_dump(exclude={"verification", "placements", "delivery"})
     source["items"] = [source["items"][0]]
     reduced = Plan.model_validate(source)
@@ -367,9 +418,9 @@ def test_single_and_plural_membership_can_share_one_exact_quote() -> None:
     cheap.delivery_rule_ids = []
     cheap.delivery_rule_id = "ab"
     approve_record(cheap)
-    checked = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
-    resolved = resolve_delivery(_selection(catalogue, ["test_product", "cheap"]), checked)
-    assert set(resolved.rules) == {"ab"}
+    result = _setup(catalogue).search()
+    assert result.status == "complete" and len(result.alternatives) == 1
+    assert set(result.alternatives[0].context.delivery.rules) == {"ab"}
 
 
 def test_legacy_resolution_preserves_complete_context_and_verification_identity() -> None:

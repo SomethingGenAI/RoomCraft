@@ -4,11 +4,18 @@ The library validates source evidence, complete purchase recipes, directional cl
 review assertions, freshness and destination-specific delivery. It stores immutable catalogue
 snapshots in PostgreSQL and recompiles eligibility at request time. It adds no public
 approval/import endpoint. Operator acquisition and offline refresh produce new unapproved
-candidates for review; retrieval follows separately.
+candidates for review. Image retrieval and verified cheaper alternatives are implemented.
 
-Only [the minimal three-selection input](minimal-beta.md) is included here. Its original facts
+The [80-selection catalogue](expanded-beta.md) is the current engineering snapshot. All 80
+support self-transport planning with unconfirmed store stock; 78 have reviewed home-delivery
+availability at 80331. [Portable real vectors](expanded-image-vectors-2026-11-30.json) bind the
+actual Gemini/CLIP outputs to exact source images and model spaces. The [review](expanded-beta-review-2026-11-30.json) records source/use limitations.
+
+The historical [minimal three-selection input](minimal-beta.md) is also included. Its original facts
 and approvals are retained from engineering commit `4f4fa68`; this split performs no new
-retailer review or approval. Larger catalogues and research remain on the original branch.
+retailer review or approval. Other historical snapshots and research remain on the original branch.
+
+See [retrieval and vector validation](embeddings.md) and [supported furniture](../../docs/furniture-support.md).
 
 ```mermaid
 flowchart LR

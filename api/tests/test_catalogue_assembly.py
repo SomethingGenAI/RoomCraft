@@ -1,6 +1,5 @@
 """Synthetic complete assemblies with real catalogue/solver/checker execution."""
 
-import hashlib
 from datetime import timedelta
 
 import pytest
@@ -8,6 +7,7 @@ from catalogue_fixtures import NOW, OBSERVED, approve_record, source_length
 from pydantic import ValidationError
 
 from roomcraft_api.catalogue import catalogue_snapshot_id, review_hash, validate_catalogue
+from roomcraft_api.embeddings import content_hash
 from roomcraft_schema import Plan, ProductSnapshot, VerificationContext
 from roomcraft_schema.catalogue import (
     AssemblyEvidence,
@@ -56,7 +56,7 @@ def make_assembly(catalogue: CatalogueFile) -> None:
         parts=[part],
         compatibility_evidence=[base.identity_evidence.model_copy(deep=True)],
     )
-    base.image_sha256 = "sha256:" + hashlib.sha256(b"synthetic-base").hexdigest()
+    base.image_sha256 = content_hash(b"synthetic-base")
     approve_record(base)
 
 
@@ -212,9 +212,9 @@ def test_snapshot_rejects_partial_prices_and_purchase_dates(catalogue: Catalogue
 
 
 def _scenario(catalogue: CatalogueFile):
-    from catalogue_scenario import make_scenario
+    from test_alternatives import _setup
 
-    return make_scenario(catalogue, keep_other=False)
+    return _setup(catalogue, keep_other=False)
 
 
 @pytest.mark.parametrize("per_unit,expected_fee", [(False, 1000), (True, 3000)])
@@ -241,7 +241,7 @@ def test_full_assembly_height_is_checked_beneath_ceiling(catalogue: CatalogueFil
     report = verify_plan(scenario.room, scenario.source, scenario.context)
     assert any(v.code == "CEILING_TOO_LOW" and v.amount_cm == 1 for v in report.violations)
     assert (
-        solve_layout(scenario.room, scenario.source, scenario.context, scenario.limits).status
+        solve_layout(scenario.room, scenario.source, scenario.context, scenario.limits.solve).status
         == "infeasible"
     )
     scenario.room.ceiling_height_cm = 100
@@ -260,7 +260,9 @@ def test_recovery_never_removes_a_required_component_in_isolation(
     if optional:
         scenario.source.items[0].role = "optional"
         scenario.context.required_item_ids = []
-    outcome = solve_with_recovery(scenario.room, scenario.source, scenario.context, scenario.limits)
+    outcome = solve_with_recovery(
+        scenario.room, scenario.source, scenario.context, scenario.limits.solve
+    )
     if optional:
         assert outcome.status == "verified"
         assert outcome.attempts[-1].result.plan.items == []
@@ -374,6 +376,35 @@ def test_base_identity_cannot_be_detached_from_its_purchase_list(catalogue: Cata
         VerificationContext.model_validate(payload)
 
 
+@pytest.mark.parametrize("part_price,cheaper", [("20", False), ("5", True)])
+def test_cheaper_alternatives_compare_complete_assembly_cost(
+    catalogue: CatalogueFile,
+    part_price: str,
+    cheaper: bool,
+) -> None:
+    original = catalogue.products[0].model_copy(deep=True)
+    original.image_sha256 = content_hash(b"original")
+    make_assembly(catalogue)
+    candidate = catalogue.products[0]
+    candidate.id = candidate.variant_id = "cheaper_frame"
+    candidate.price.amount = "29.99"
+    candidate.assembly.parts[0].price.amount = part_price
+    for product in (original, candidate):
+        approve_record(product)
+    catalogue.products = [original, candidate]
+    scenario = _scenario(catalogue)
+    outcome = scenario.search()
+    assert outcome.status == "complete"
+    assert bool(outcome.alternatives) == cheaper
+    if cheaper:
+        offered = outcome.alternatives[0]
+        snapshot = offered.result.plan.items[0].snapshot
+        assert snapshot.price_cents == 3999 and len(snapshot.purchase_lines) == 2
+        assert offered.delivered_savings_cents == 1000
+    else:
+        assert outcome.attempts[0].outcome == "not_cheaper"
+
+
 @pytest.mark.parametrize("field,value", [("quantity", True), ("quantity", 0), ("quantity", 101)])
 def test_assembly_counts_are_strict_and_bounded(
     catalogue: CatalogueFile,
@@ -469,7 +500,7 @@ def test_pinned_assemblies_preserve_component_choices_across_refreshed_facts(
     assert report.passed == valid, report
     if not valid:
         assert "PIN_CHANGED" in {i.code for i in report.input_issues}
-    solved = solve_layout(scenario.room, selection, context, scenario.limits)
+    solved = solve_layout(scenario.room, selection, context, scenario.limits.solve)
     assert solved.status == ("verified" if valid else "invalid_input")
 
 

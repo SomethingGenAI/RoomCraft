@@ -117,3 +117,13 @@ npm ci && npm run gen:ts
 
 Frontend: `import type { Room, Plan } from "../schema/ts/roomcraft";`
 Python: `from roomcraft_schema import Room, Plan`
+
+## Catalogue retrieval contracts (ROO-34)
+
+The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
+model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds
+its complete replacement plan to independent verification and delivered savings. These are
+validated backend results; a model may propose IDs/preferences but cannot supply fit or budget
+acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
+Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
+Ishani (B); human integration review is pending.
