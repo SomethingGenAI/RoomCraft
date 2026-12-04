@@ -59,12 +59,19 @@ class IntakeRequest(BaseModel):
     @classmethod
     def _category_labels(cls, value: object) -> object:
         """Accept current Ideas IDs and legacy labels; profiles use canonical categories."""
-        if isinstance(value, list):
+        if isinstance(value, list) and len(value) <= 7:
             normalized = [_label_to_id(item) if isinstance(item, str) else item for item in value]
-            return [
+            canonical = [
                 _IDEAS_CATEGORY_ALIASES.get(item, item) if isinstance(item, str) else item
                 for item in normalized
             ]
+            # Keep the raw seven-selection cap; aliases cannot shrink an oversized input
+            # into an accepted request. Non-strings still reach normal field validation.
+            return (
+                list(dict.fromkeys(canonical))
+                if all(isinstance(i, str) for i in canonical)
+                else canonical
+            )
         return value
 
 

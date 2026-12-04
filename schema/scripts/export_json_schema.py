@@ -15,7 +15,17 @@ from pydantic.json_schema import models_json_schema
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from roomcraft_schema import IntakeRequest, IntakeResponse, Plan, Room  # noqa: E402
+from roomcraft_schema import (  # noqa: E402
+    CheckReport,
+    IntakeRequest,
+    IntakeResponse,
+    Plan,
+    RecoveryResult,
+    Room,
+    SolveLimits,
+    SolveResult,
+    VerificationContext,
+)
 
 OUT = ROOT / "json"
 
@@ -47,6 +57,11 @@ def render() -> dict[str, str]:
         (Plan, "plan"),
         (IntakeRequest, "intake-request"),
         (IntakeResponse, "intake-response"),
+        (VerificationContext, "verification-context"),
+        (CheckReport, "check-report"),
+        (SolveLimits, "solve-limits"),
+        (SolveResult, "solve-result"),
+        (RecoveryResult, "recovery-result"),
     )
     for model, name in models:
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))
@@ -57,7 +72,7 @@ def render() -> dict[str, str]:
         }
         files[f"{name}.schema.json"] = json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
 
-    # One bundle with both models, so the single TypeScript file has no duplicate types.
+    # One bundle, so the single TypeScript file has no duplicate types.
     _, bundle = models_json_schema(
         [(model, "validation") for model, _ in models], title="RoomCraftSchema"
     )
