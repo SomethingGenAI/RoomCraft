@@ -66,8 +66,8 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
   const activeFurniture = room.owned_items.find(item => item.id === selected) as CataloguePreviewItem | undefined
-  const clearanceHelp = activeFurniture ? !hasClearances(activeFurniture) ? 'Use/operating clearance unavailable.' :
-    `${clearanceFields.some(field => activeFurniture[field]! > 0) ? 'Shade: use/operating clearance' : 'No additional use/operating clearance recorded'}${activeFurniture.clearance_source === 'catalogue_policy' ? ' (catalogue policy)' : activeFurniture.clearance_source === 'plan_snapshot' ? ' (plan snapshot)' : ''}.` : ''
+  const clearanceHelp = activeFurniture ? !hasClearances(activeFurniture) ? 'Access and use space unavailable.' :
+    `${clearanceFields.some(field => activeFurniture[field]! > 0) ? 'Shaded: access and use space' : 'No extra access space recorded'}${activeFurniture.clearance_source === 'catalogue_policy' ? ' (catalogue allowance)' : activeFurniture.clearance_source === 'plan_snapshot' ? ' (plan allowance)' : ''}.` : ''
   const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit, furnitureOnly, locked, onDiscuss ? (id, x, y) => {
     if (!document.elementsFromPoint(x, y).some(element => element.closest('[data-furniture-chat]'))) return false
     onDiscuss(id)

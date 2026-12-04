@@ -107,9 +107,9 @@ test.each(['catalogue', 'plan', 'missing'])('selection exposes accessible operat
   const room = previewRoom(roomFixture(), [piece], source === 'missing' ? catalogue.products : [product], source === 'plan' ? plan() : null, snapshot)
   render(<PlanPage room={room} onChange={vi.fn()} picks={[]} products={[product]} pieces={[piece]} />)
   fireEvent.click(screen.getByRole('button', { name: 'Edit ' + product.title }))
-  const expected = source === 'missing' ? 'Use/operating clearance unavailable.' : source === 'plan' ?
-    'Shade: use/operating clearance (plan snapshot).' :
-    'Shade: use/operating clearance (catalogue policy).'
+  const expected = source === 'missing' ? 'Access and use space unavailable.' : source === 'plan' ?
+    'Shaded: access and use space (plan allowance).' :
+    'Shaded: access and use space (catalogue allowance).'
   expect(screen.getByText(expected)).toBeInTheDocument()
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(expect.stringContaining(expected))
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(expect.stringContaining('Fit requires verification.'))
