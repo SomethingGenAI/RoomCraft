@@ -823,3 +823,28 @@ than changing constraints or labelling unknown feasibility impossible. Current P
 preserves its alternative-search placement-count/error rules and UTF-8 output fixes
 alongside the current profile provenance, manual release gate and bounded orchestrator.
 No catalogue/source dates, source approvals, live recipe or model defaults were renewed.
+
+## 4 December 2026 — advisory placement stability after edits
+
+Nam requested Luis's movement-minimisation follow-up in the round-8 review goal.
+`solve_layout(..., previous_placements=...)` now accepts shared `ItemPlacement` poses
+as advisory input for exact retained identities selected by the application. They do
+not create pins, establish previous verification, or supply product facts. The caller
+must match the retained item and product identity; replaced/removed products receive
+no prior-pose term. Hard geometry, access, pins, catalogue/budget and independent
+release verification stay unchanged.
+
+Movement cost is Manhattan centimetres plus one configured access-grid step for a
+facing change. For `n` valid movable prior poses, the maximum movement cost is bounded
+by `n × (room width + room depth + grid step)`. Multiplying the integer explicit
+preference score by one more than that bound makes every one-unit preference
+improvement outrank all possible movement cost. The existing time/candidate limits
+still bound solving; a verified feasible result need not be a proven objective optimum.
+
+The grid fallback retains this combined objective when advisory poses exist, so it
+can also prefer stable positions without losing explicit-preference precedence.
+Without prior poses, its existing feasibility-only behavior is retained. Fixed poses
+remain exact, including off-grid pins. Duplicate, removed and out-of-bounds advisory
+poses add no objective; a mutated pose violating the shared schema is rejected.
+This records implementation policy under Nam's requested scope, not physical/UAT
+evidence or a new A/B approval. Proposed boundary reviewers: Nam (A), Zishan/Ishani (B).

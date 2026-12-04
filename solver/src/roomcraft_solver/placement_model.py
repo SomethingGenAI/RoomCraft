@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
@@ -10,6 +11,7 @@ from ortools.sat.python import cp_model
 from roomcraft_schema import (
     CatalogueItem,
     DoorOpening,
+    ItemPlacement,
     Plan,
     Room,
     VerificationContext,
@@ -37,7 +39,14 @@ class ItemVariables:
 class PlacementModel:
     """One finite integer placement model; the driver adds walkway cuts."""
 
-    def __init__(self, room: Room, plan: Plan, context: VerificationContext) -> None:
+    def __init__(
+        self,
+        room: Room,
+        plan: Plan,
+        context: VerificationContext,
+        *,
+        previous_placements: Sequence[ItemPlacement] = (),
+    ) -> None:
         self.model = cp_model.CpModel()
         self.items: dict[str, ItemVariables] = {}
         self.width = max(p.x_cm for p in room.outline)
@@ -159,7 +168,15 @@ class PlacementModel:
             for clearance in b.clearances:
                 self._separate(clearance, a.occupied)
         self._access_approaches(room, context, outside)
-        self._preferences(room, plan, context)
+        preferences = self._preferences(room, plan, context)
+        movement, movement_bound = self._movement(
+            previous_placements, fixed.keys(), context.policy.grid_cm
+        )
+        self.has_movement_preference = movement_bound > 0
+        if plan.preferences or self.has_movement_preference:
+            # Integer preference scores: one unit beats the complete possible movement
+            # cost, irrespective of room size or retained-item count.
+            self.model.minimize(preferences * (movement_bound + 1) + movement)
 
     def assignment_variables(self) -> list[cp_model.IntVar]:
         return [v for item in self.items.values() for v in (item.x, item.y, item.rotation)]
@@ -167,12 +184,15 @@ class PlacementModel:
     def grid_trial(self, fixed_item_ids: set[str], grid_cm: int) -> cp_model.CpModel:
         """Try grid-aligned movable poses for feasibility; never replace the unrestricted model.
 
-        This deliberately omits the preference objective after a weighted candidate failed
-        reachability. All hard constraints remain. A failed stricter trial cannot prove
-        unrestricted infeasibility. Original pins/fixed owned items keep their exact positions.
+        Without advisory poses this retains the existing feasibility-only fallback. With
+        them, preserve the full preference/movement objective so the fallback can still
+        prefer a stable layout, with explicit preferences first. The driver's same time
+        and candidate limits apply. A failed stricter trial cannot prove unrestricted
+        infeasibility. Original pins/fixed owned items keep their exact positions.
         """
         trial = self.model.clone()
-        trial.clear_objective()
+        if not self.has_movement_preference:
+            trial.clear_objective()
         for key, variables in self.items.items():
             if key not in fixed_item_ids:
                 for variable in (variables.x, variables.y):
@@ -340,7 +360,45 @@ class PlacementModel:
         self.model.add_max_equality(result, values)
         return result
 
-    def _preferences(self, room: Room, plan: Plan, context: VerificationContext) -> None:
+    def _movement(
+        self,
+        previous: Sequence[ItemPlacement],
+        fixed_ids: Collection[str],
+        rotation_penalty_cm: int,
+    ) -> tuple[Expr, int]:
+        """Bounded advisory movement cost; stale/removed/out-of-bounds poses add no term.
+
+        A facing change costs one access-grid step, alongside Manhattan centimetres.
+        The caller matches exact retained product identities; this code only uses poses.
+        Duplicate poses are ignored rather than letting their multiplicity bias weights.
+        """
+        poses = {}
+        duplicate_ids = set()
+        for pose in previous:
+            if pose.item in poses:
+                duplicate_ids.add(pose.item)
+            poses[pose.item] = pose
+        penalties = []
+        for key, pose in poses.items():
+            if (
+                key not in self.items
+                or key in fixed_ids
+                or key in duplicate_ids
+                or pose.x_cm > self.width
+                or pose.y_cm > self.depth
+            ):
+                continue
+            item = self.items[key]
+            dx = self._abs(item.x - pose.x_cm, self.width)
+            dy = self._abs(item.y - pose.y_cm, self.depth)
+            rotated = self.model.new_bool_var(self._name("rotated"))
+            self.model.add(item.rotation != pose.rotation).only_enforce_if(rotated)
+            self.model.add(item.rotation == pose.rotation).only_enforce_if(rotated.Not())
+            penalties.append(dx + dy + rotation_penalty_cm * rotated)
+        bound = len(penalties) * (self.width + self.depth + rotation_penalty_cm)
+        return sum(penalties), bound
+
+    def _preferences(self, room: Room, plan: Plan, context: VerificationContext) -> Expr:
         # All penalties use twice-centimetres, including centre-to-centre distances.
         bound = 4 * (self.width + self.depth)
         targets: dict[str, tuple[Expr, Expr]] = {
@@ -400,8 +458,7 @@ class PlacementModel:
                         value = self._max([0, expression], bound)
                         self.model.add(penalty == value).only_enforce_if(active)
             penalties.append(pref.weight * penalty)
-        if penalties:
-            self.model.minimize(sum(penalties))
+        return sum(penalties)
 
     def _access_approaches(
         self, room: Room, context: VerificationContext, outside: list[Box]
