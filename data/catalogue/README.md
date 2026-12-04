@@ -44,7 +44,13 @@ personal transport cost. Models cannot supply approval assertions or raise the b
 
 ## PostgreSQL
 
-Use the existing application database settings, then apply the catalogue migration:
+For the current application, import the complete **80-product catalogue/media/vector
+bundle** using the [application database runbook](../../docs/live-catalogue.md). A
+catalogue-only import does not populate the application retrieval bundle.
+
+The commands below are the historical three-product **isolated store smoke test**,
+for an empty disposable development database. Use the existing application database
+settings only after selecting that isolated target, then apply the catalogue migration:
 
 ```bash
 (cd api && uv run alembic upgrade head)
@@ -53,7 +59,8 @@ uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-bet
 uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
 ```
 
-`none` is valid only for the initial import. Later imports require the actual current snapshot
+`none` is valid only for the initial import into that empty target. Never use it for the
+populated shared Neon catalogue. Later imports require the actual current snapshot
 ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be
 edited/deleted through the store. Assessment checks request-time eligibility and can reject
 a correctly stored snapshot.

@@ -3,7 +3,9 @@
 Working checklist, checked 24 Nov 2026 against the four-page
 [grading PDF](../resources/important_grading_criteria.pdf). Current official announcements take
 precedence. Product/KPI commitments come from the [approved proposal](proposal.md), especially
-§6 and §8. This checkout has no application or measured evaluation results yet.
+§6 and §8. [Current implementation and development evidence](../README.md) are reported
+separately from these requirements; passing software checks do not establish final
+KPI achievement or human testing.
 
 ## What earns credit
 
