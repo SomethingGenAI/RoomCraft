@@ -22,6 +22,7 @@ the other earlier products are offered to the agent again; the new plan is verif
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import time
 from collections.abc import Callable, Mapping
@@ -40,14 +41,20 @@ from roomcraft_schema import (
     Plan,
     ProductFeedback,
     Room,
+    SolveLimits,
 )
+from roomcraft_schema.alternatives import AlternativeSearchLimits
 from roomcraft_schema.catalogue import BedAccessProfile, CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy
 from roomcraft_schema.commerce import FulfilmentMode
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_schema.media import CatalogueMedia
-from roomcraft_solver.explanations import Explanation, render_solve_explanation
+from roomcraft_solver.explanations import (
+    Explanation,
+    render_solve_explanation,
+    render_verification_explanation,
+)
 
 from .agent_tools import ToolDispatcher, TurnState, TurnStateError
 from .api_cost import PlanCostLedger
@@ -57,9 +64,20 @@ from .catalogue_recommendations import CatalogueRecommender
 from .config import REPO_ROOT, Settings, get_settings
 from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
 from .embeddings import ImageEmbeddingCache
-from .llm_client import plan_cost_ledger
-from .llm_tasks import TextGenerator
-from .orchestrator import PlanningInputs, PlanningOutcome, input_status, plan_room
+from .llm_client import (
+    LLMConfigError,
+    LLMRequestError,
+    LLMSpendLimitError,
+    LLMUnavailableError,
+    plan_cost_ledger,
+)
+from .llm_tasks import LLMOutputError, PlanContext, TextGenerator, interpret_edit
+from .orchestrator import PlanningInputs, PlanningOutcome, build_context, input_status, plan_room
+
+_CHEAPER_EDIT = re.compile(
+    r"\b(?:cheaper|less expensive|lower[- ](?:priced?|cost)|more affordable|less costly)\b",
+    re.IGNORECASE,
+)
 
 _SPEND_CODES = {
     "PLAN_API_SPEND_LIMIT": "PLAN_API_SPEND_LIMIT",
@@ -115,6 +133,7 @@ class PreviousPlan:
 
     plan: Plan
     pinned_item_ids: frozenset[str] = frozenset()
+    change_request: str | None = None
 
 
 class EditRejected(ValueError):
@@ -283,6 +302,134 @@ def offer_earlier_products(
     ]
 
 
+def _cheaper_edit(
+    data: PlanRequestData,
+    previous: PreviousPlan,
+    message: str,
+    client: TextGenerator,
+    runtime: CatalogueRuntime,
+    validation: CatalogueValidation,
+    ledger: PlanCostLedger,
+    settings: Settings,
+    as_of: datetime,
+    deadline: float,
+) -> PlanningOutcome:
+    products = {p.id: p for p in runtime.catalogue.products}
+    categories = {
+        item.id: products[item.product_id].category
+        for item in previous.plan.items
+        if isinstance(item, CatalogueItem) and item.product_id in products
+    }
+    try:
+        # The model names the target. Catalogue facts and the solver decide the replacement.
+        decision, _ = interpret_edit(
+            client.with_ledger(ledger),  # type: ignore[attr-defined]
+            message,
+            PlanContext(
+                categories,
+                data.owned_item_categories,
+                previous.pinned_item_ids,
+                frozenset(categories.values()),
+            ),
+        )
+    except LLMSpendLimitError:
+        return PlanningOutcome("spend_limit", "PLAN_API_SPEND_LIMIT")
+    except (LLMConfigError, LLMOutputError, LLMRequestError, LLMUnavailableError):
+        return PlanningOutcome("agent_unavailable", "Could not interpret the cheaper-item edit.")
+    ops = decision.command.operations
+    if (
+        not decision.accepted
+        or len(ops) != 1
+        or (ops[0].action, ops[0].change) != ("swap", "cheaper")
+    ):
+        return PlanningOutcome(
+            "user_action_required", "Name one item to replace with a cheaper one."
+        )
+    target = ops[0].item_id
+    if target is None or target not in categories:
+        return PlanningOutcome("user_action_required", "Choose a catalogue item to replace.")
+    named_categories = {
+        category
+        for category in set(categories.values())
+        if re.search(rf"\b{re.escape(category.replace('_', ' '))}\b", message, re.IGNORECASE)
+    }
+    if len(named_categories) == 1 and categories[target] not in named_categories:
+        return PlanningOutcome("user_action_required", "Confirm which item to replace.")
+    if list(categories.values()).count(categories[target]) > 1 and target not in message.split():
+        return PlanningOutcome("user_action_required", "Specify which item to replace.")
+    if target in previous.pinned_item_ids:
+        return PlanningOutcome("user_action_required", "Unpin the item before replacing it.")
+
+    source = previous.plan.model_copy(
+        update={
+            "verification": None,
+            "items": [
+                item.model_copy(update={"pinned": item.id in previous.pinned_item_ids})
+                if isinstance(item, CatalogueItem)
+                else item
+                for item in previous.plan.items
+            ],
+        }
+    )
+    try:
+        original = start_plan(data, validation)
+        context = build_context(
+            PlanningInputs(
+                data.room,
+                original,
+                runtime.catalogue,
+                validation,
+                data.policy,
+                data.entrance_id,
+                data.user_wish,
+                data.owned_access_sides,
+            ),
+            source,
+        )
+    except ValueError:
+        return PlanningOutcome(
+            "user_action_required", "Refresh the current plan before replacing an item."
+        )
+    passed = {f.product_id for f in data.feedback if f.vote == "pass"}
+    if not passed.isdisjoint(context.pinned_product_ids.values()):
+        return PlanningOutcome("user_action_required", "Unpin the furniture you passed on first.")
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return PlanningOutcome("not_verified", "The cheaper-item search ran out of time.")
+    alternatives = runtime.recommender.cheaper_edit(
+        data.room,
+        source,
+        context,
+        AlternativeSearchLimits(
+            max_results=1,
+            max_products=min(len(products), 500),
+            solve=SolveLimits(time_limit_s=remaining, max_candidates=settings.plan_max_candidates),
+        ),
+        target_item_id=target,
+        as_of=as_of,
+        bed_access_profile=data.destination.bed_access_profile,
+        exclude_product_ids=passed,
+    )
+    if alternatives.alternatives:
+        option = alternatives.alternatives[0]
+        return PlanningOutcome(
+            "verified",
+            "Verified a cheaper replacement.",
+            plan=option.result.plan,
+            report=option.result.report,
+            context=option.context,
+        )
+    if alternatives.status == "invalid_input":
+        return PlanningOutcome(
+            "user_action_required", "Refresh the current plan before replacing an item."
+        )
+    if alternatives.status == "complete":
+        return PlanningOutcome(
+            "not_verified", "No cheaper replacement passed the fit and budget checks."
+        )
+    return PlanningOutcome("not_verified", "The search did not verify a cheaper replacement.")
+
+
 def run_planning(
     data: PlanRequestData,
     client: TextGenerator,
@@ -318,6 +465,26 @@ def run_planning(
         pickup_store_id=data.destination.pickup_store_id,
         bed_access_profile=data.destination.bed_access_profile,
     )
+    previous = data.previous
+    if (
+        previous is not None
+        and previous.change_request
+        and _CHEAPER_EDIT.search(previous.change_request)
+    ):
+        limit = settings.plan_edit_time_limit_s if time_limit_s is None else time_limit_s
+        outcome = _cheaper_edit(
+            data,
+            previous,
+            previous.change_request,
+            client,
+            runtime,
+            validation,
+            ledger,
+            settings,
+            as_of,
+            started + limit,
+        )
+        return finish(outcome, explain(data.room, outcome))
     try:
         with producer_factory(settings, ledger) as producer:
             query = producer.embed_text(data.style_text)
@@ -380,6 +547,8 @@ def run_planning(
 
 def explain(room: Room, outcome: PlanningOutcome) -> Explanation | None:
     """A's code-owned facts for the final solve attempt; None when nothing was solved."""
+    if outcome.plan is not None and outcome.context is not None and outcome.recovery is None:
+        return render_verification_explanation(room, outcome.plan, outcome.context, outcome.report)
     if outcome.recovery is None or outcome.context is None or not outcome.recovery.attempts:
         return None
     return render_solve_explanation(room, outcome.context, outcome.recovery.attempts[-1].result)
