@@ -20,7 +20,7 @@ with bounded acquisition and immutable evidence. Engine/source tests need no cre
 retailer access; store integration tests require an explicit local disposable database. Software
 checks do not establish physical fit or UAT.
 
-The [Picks/RAG handoff](docs/picks-rag-handoff.md) adds exact-variant media, proposed theme
+The [Picks/RAG handoff](docs/picks-rag-handoff.md) adds exact-variant media, historical theme
 coverage and one source-bound recommendation/context library for Likes, Passes and Furnish.
 The [backend feedback handoff](docs/pr-feedback-handoff.md) connects that library to the existing
 agent search and trusted selection, with current catalogue intake categories and explicit failures.

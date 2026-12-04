@@ -4,6 +4,7 @@ import json
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import BinaryIO, TextIO
 
 import pytest
 from catalogue_fixtures import NOW, OBSERVED, approve_record
@@ -179,8 +180,18 @@ def test_cli_writes_a_separate_candidate_and_refuses_overwrite(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     original, page, output = [tmp_path / name for name in ("input.json", "page.html", "new.json")]
-    original.write_text(ikea_catalogue.model_dump_json())
-    page.write_text(_html(source))
+    source["name"] = "Synthetic shelf, weiß"
+    original.write_text(ikea_catalogue.model_dump_json(), encoding="utf-8")
+    page.write_text(_html(source), encoding="utf-8")
+    path_open = Path.open
+
+    def windows_open(path: Path, mode: str = "r", **kwargs: object) -> BinaryIO | TextIO:
+        if "b" not in mode:
+            kwargs.setdefault("encoding", "cp1252")
+        return path_open(path, mode, **kwargs)
+
+    # Emulate a non-UTF-8 default even on Linux/macOS; the writer must choose UTF-8.
+    monkeypatch.setattr(Path, "open", windows_open)
     monkeypatch.setattr(
         sys,
         "argv",
@@ -197,6 +208,7 @@ def test_cli_writes_a_separate_candidate_and_refuses_overwrite(
     )
     assert main() == 0
     first = output.read_bytes()
+    assert "weiß" in first.decode("utf-8")
     assert read_catalogue_file(output).products[0].approval is None
     assert main() == 1 and output.read_bytes() == first
     assert read_catalogue_file(original) == ikea_catalogue

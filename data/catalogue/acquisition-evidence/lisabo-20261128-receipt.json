@@ -1,0 +1,31 @@
+{
+  "product_id": "ikea_00457235",
+  "retailer_id": "ikea_de",
+  "variant_id": "00457235",
+  "input_product_sha256": "sha256:2a675e415c2030661520180933f1bf61509331cfff56b97759bcc25a0e19ed90",
+  "request_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+  "status": "needs_review",
+  "error": null,
+  "requests": [
+    {
+      "request_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+      "final_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+      "requested_at": "2026-11-28T21:33:28.815305+00:00",
+      "finished_at": "2026-11-28T21:33:29.925574+00:00",
+      "elapsed_seconds": 1.110251,
+      "http_status": 200,
+      "headers": {
+        "content-type": "text/html; charset=UTF-8"
+      },
+      "body_path": "sources/000-0.body",
+      "body_sha256": "sha256:2d981b3fa586d7bd8866767be2120154bf97defaf35a10453f71c28fb01a8c13",
+      "body_bytes": 1173140,
+      "body_complete": true,
+      "error": null
+    }
+  ],
+  "observed_at": "2026-11-28T21:33:29.925574+00:00",
+  "final_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+  "candidate_path": "candidates/000.json",
+  "candidate_sha256": "sha256:a2c788719b745b5e0d4974d7efc7960709b8128d6ace7f914e4f33a8dcb13a3f"
+}
