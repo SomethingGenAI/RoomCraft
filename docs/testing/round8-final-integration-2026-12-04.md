@@ -82,7 +82,8 @@ UI edit acceptance. The offline native-context trace matched the direct prompt c
 There is no proven long-ID defect; no aliases or speculative prompt changes were added.
 Zishan owned this reproduction and subsequently fixed missing required JSON fields in
 `6c351c7`; see the latest service-review evidence above. A post-fix native acceptance
-retest and broader edit-intent review remain separate.
+retest and broader edit-intent review remain separate. The latest B-synced A prerequisites
+are consumed in 00e5808 with runtime/test/schema/web/data/CI byte identity to tested453d359.
 
 The original private EUR5 allowance journal still conservatively accounts/reserves
 **EUR3.6438854610**, including unsuccessful attempts and worst-case reservations. This is

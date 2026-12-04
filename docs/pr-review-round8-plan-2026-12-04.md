@@ -1,6 +1,8 @@
 # Review follow-up plan — 4 December 2026
 
-Status: active after Nam's explicit resume; final integration, validation and publication remain.
+Status: implementation and local verification complete. PR48 records the final published
+head, current CI and owner readback; changed-head human/B and proposal acceptance remain
+separate.
 This amendment governs the remaining work in the existing active goal. It supplements
 [round 7](pr-review-round7-plan-2026-12-03.md), the
 [catalogue/UI plan](catalogue-ui-integration-plan-2026-12-03.md) and the
@@ -13,8 +15,10 @@ are implemented. Current B44 6c351c7 and its required-field/native missing-ID fi
 integrated with authorship. Full Python including disposable PostgreSQL: 2,697 passed,
 no skips; Node22 build/lint/222 web and contracts/Ruff/format/settings/whitespace/lock
 passed. [Current evidence/dispositions](testing/round8-service-review-2026-12-04.md).
-New B42/B44 updates are being propagated through A45/A46/A47 before final app publication
-and exact-head CI/readback. Thanh's new PR50 runner review is handed off on ROO-123/55;
+New B42/B44 updates are propagated through published A45 54f9d53, A46 4d98397 and
+A47 0a4795b and consumed forward in app merge 00e5808. All runtime/test/schema/web/data/CI
+files match tested453d359; final published-head CI/readback is recorded on PR48.
+Thanh's new PR50 runner review is handed off on ROO-123/55;
 A's embedding overrun question is resolved with a reasoned token-bound disposition and
 exact-cap regressions. No new provider/source/Neon/held-out call or UI work occurred.
 All earlier execution paragraphs below are historical snapshots, not pending rework.

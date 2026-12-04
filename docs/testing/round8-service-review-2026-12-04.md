@@ -56,10 +56,17 @@ or current provider pricing verification is claimed here.
   JSON, whitespace and UV lock passed. Web/schema/catalogue/CI trees are unchanged from
   the checked `e63f4f5`; all distinct contribution rows from `5608e49`, B44 `6c351c7`
   and metrics `2fe616a` are retained. The 302-file secret-pattern scan found no match.
-- Latest A prerequisite forward sync, publication/readback and final published-head CI
-  remain pending; they are separate from local software validation.
+- Published A45 `54f9d53` includes current B42 `e4982ed`; A46 `4d98397` also includes
+  current B44 `6c351c7`; A47 `0a4795b` carries them forward. Their full Python suites
+  passed: 2,292/41 PostgreSQL skipped, 2,389/44 skipped and 2,462/49 skipped respectively.
+  The app's full 2,697-test run includes PostgreSQL with no skips. Root merge `00e5808`
+  retains byte-identical runtime/test/schema/web/catalogue/CI files to tested `453d359`.
+- Final published-head CI and exact owner/tracker readbacks are recorded on [PR48](https://github.com/SomethingGenAI/RoomCraft/pull/48);
+  they are separate from local test evidence. Current-main merge readiness is separate: a
+  read-only PR17 merge-tree check finds config/AI-log/decisions conflicts. Resolve those
+  before landing that prerequisite; do not merge the application backwards into foundations.
 
-No shared Neon mutation, embedding recalculation/promotion, new paid call, held-out
+Nam made no shared Neon mutation, embedding recalculation/promotion, new paid call, held-out
 evaluation, B/main/Thanh push, force rewrite, branch deletion or demo restart occurred.
 The original EUR5 journal remains conservatively accounted/reserved at EUR3.6438854610.
 All 80 photo grants remain unknown. Synthetic preparation remains 30 rooms/90 budgets,

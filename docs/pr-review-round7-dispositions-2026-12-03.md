@@ -6,8 +6,10 @@ The new [19:14 UTC service review](https://github.com/SomethingGenAI/RoomCraft/p
 is addressed in [the follow-up evidence](testing/round8-service-review-2026-12-04.md).
 Combined local validation: 2,697 Python tests including PostgreSQL/no skips; Node22
 build/lint/222 web; regenerated contracts, Ruff/245-file format/settings/whitespace/lock.
-Publication, latest prerequisite propagation and exact-head CI are still being completed;
-B review/native acceptance is not claimed.
+Published A45 54f9d53, A46 4d98397 and A47 0a4795b are consumed forward in 00e5808.
+All runtime/test/schema/web/data/CI files remain identical to tested453d359. PR48 records
+the final published head, configured CI and owner readback; B review/native acceptance
+is not claimed.
 
 | New review item | Disposition |
 | --- | --- |
@@ -20,6 +22,7 @@ B review/native acceptance is not claimed.
 | Zishan #42 embedding overrun | Reasoned disposition and 30 provider tests: valid at-cap vectors are retained/free cache reuse works; token-bound violations remain rejected and charged, with no further paid call. Generation d22b6c8 retained. [Read-back reply](https://github.com/SomethingGenAI/RoomCraft/pull/42#issuecomment-7423233902). |
 | Dennis #50 partial output/constants | Thanh's existing ROO-123/ROO-55 owner follow-up, [recorded and replied](https://github.com/SomethingGenAI/RoomCraft/pull/50#issuecomment-7423239308). Original completed results/status retained; new runner resilience is not claimed implemented. No new paid evaluation. |
 | #42 deployment configuration | Luis/B own deployed model/pricing/limits; supplied values are Zishan's reported dev settings, not a fresh deployment/provider check by Nam. |
+| Prerequisite main merge | The app contains current main2deae5d. A read-only merge-tree check finds config/AI-log/decisions conflicts on PR17 against main; they still need resolution before that prerequisite lands. Tail/application CI does not certify every branch's main merge. No main merge or backward application merge was performed. |
 
 The paginated 28-PR recheck retained 111 discussion comments, 42 reviews and 28 inline
 comments at its observation time. [Sanitized item inventory](testing/evidence/round8-service-review-audit-2026-12-04.json)
