@@ -36,7 +36,15 @@ import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 
-from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Room, SolveLimits
+from roomcraft_schema import (
+    CatalogueFile,
+    CatalogueItem,
+    ItemPlacement,
+    OwnedRef,
+    Plan,
+    Room,
+    SolveLimits,
+)
 from roomcraft_schema.catalogue import CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy, CheckReport, VerificationContext
 from roomcraft_schema.commerce import PurchaseIdentity
@@ -94,6 +102,8 @@ class PlanningInputs:
     earlier_products: list[dict[str, object]] = field(default_factory=list)
     # Application-owned source reassessment; offline callers may retain a fixed dev instant.
     current_validation: Callable[[], CatalogueValidation] | None = None
+    # User-supplied prior poses are advisory; no earlier facts or verification are trusted.
+    previous_plan: Plan | None = None
 
 
 @dataclass
@@ -200,6 +210,33 @@ def _selection_state(plan: Plan) -> list[dict[str, object]]:
         else {"item": i.id, "owned_item_id": i.owned_item_id, "role": "owned"}
         for i in plan.items
     ]
+
+
+def previous_placements(inputs: PlanningInputs, selection: Plan) -> list[ItemPlacement]:
+    """Match prior poses by retained source identity; never transfer them to a swap."""
+    previous = inputs.previous_plan
+    if previous is None or (previous.room_id, previous.room_revision) != (
+        inputs.room.id,
+        inputs.room.revision,
+    ):
+        return []
+
+    def identity(item: CatalogueItem | OwnedRef) -> tuple[str, str]:
+        return (
+            item.source,
+            item.product_id if isinstance(item, CatalogueItem) else item.owned_item_id,
+        )
+
+    prior: dict[tuple[str, str], list[str]] = {}
+    for item in previous.items:
+        prior.setdefault(identity(item), []).append(item.id)
+    poses = {p.item: p for p in previous.placements}
+    result = []
+    for item in selection.items:
+        matches = prior.get(identity(item), [])
+        if len(matches) == 1 and matches[0] in poses:
+            result.append(poses[matches[0]].model_copy(update={"item": item.id}, deep=True))
+    return result
 
 
 def _feedback_for_agent(feedback: RecoveryFeedback) -> dict[str, object]:
@@ -402,6 +439,7 @@ def plan_room(
         SolveLimits(time_limit_s=remaining, max_candidates=settings.plan_max_candidates),
         substitute=planner.substitute,
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
+        previous_placements=previous_placements(inputs, candidate),
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:

@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from time import monotonic
 
 from pydantic import ValidationError
 
-from roomcraft_schema import CatalogueItem, OwnedRef, Plan, Room, SolveLimits, VerificationContext
+from roomcraft_schema import (
+    CatalogueItem,
+    ItemPlacement,
+    OwnedRef,
+    Plan,
+    Room,
+    SolveLimits,
+    VerificationContext,
+)
 from roomcraft_schema.commerce import DeliveryContext
 from roomcraft_schema.solving import (
     RecoveryFeedback,
@@ -29,6 +37,7 @@ def solve_with_recovery(
     *,
     substitute: Substitute | None = None,
     delivery_resolver: DeliveryResolver | None = None,
+    previous_placements: Sequence[ItemPlacement] = (),
 ) -> RecoveryResult:
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
@@ -146,7 +155,27 @@ def solve_with_recovery(
                         "max_candidates": candidates,
                     }
                 )
-                result = solve_layout(room, selection, attempt_context, per_attempt)
+                # Advisory poses belong only to the same retained selection identity.
+                originals = {item.id: item for item in original.items}
+                unchanged = {
+                    item.id
+                    for item in selection.items
+                    if item.id in originals
+                    and item.source == originals[item.id].source
+                    and (
+                        item.product_id == originals[item.id].product_id
+                        if isinstance(item, CatalogueItem)
+                        else item.owned_item_id == originals[item.id].owned_item_id
+                    )
+                }
+                advisory = [pose for pose in previous_placements if pose.item in unchanged]
+                result = (
+                    solve_layout(
+                        room, selection, attempt_context, per_attempt, previous_placements=advisory
+                    )
+                    if advisory
+                    else solve_layout(room, selection, attempt_context, per_attempt)
+                )
         used_candidates += result.attempts
         attempts.append(
             RevisionAttempt(

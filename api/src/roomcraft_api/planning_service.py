@@ -447,6 +447,7 @@ def run_planning(
                     pickup_store_id=data.destination.pickup_store_id,
                     bed_access_profile=data.destination.bed_access_profile,
                 ),
+                previous_plan=data.previous.plan if data.previous is not None else None,
             )
             outcome = plan_room(
                 client,
