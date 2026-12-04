@@ -13,7 +13,7 @@ type Props = {
 /** Explicit visual overlays are split out before updating measured room input. */
 export default function FurnishPage({ room, onChange, picks, photos, catalogue, controller, onColourChoice, loading, error }: Props) {
   const products = catalogue?.products ?? []
-  const preview = previewRoom(room, controller.pieces, products, controller.response?.plan)
+  const preview = previewRoom(room, controller.pieces, products, controller.response?.plan, catalogue?.catalogue_snapshot)
   function save(next: RoomDraft) {
     const overlays = next.owned_items.filter(item => 'product_id' in item) as (RoomDraft['owned_items'][number] & { product_id: string })[]
     const pieces: CataloguePiece[] = overlays.map(item => ({ id: item.id, product_id: item.product_id, ...(item.placement ? { placement: item.placement } : {}) }))

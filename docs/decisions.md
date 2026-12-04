@@ -33,6 +33,17 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 4 December, Luis's earlier Furnish clearance request / Nam implementation: selected
+  furniture shows its four local use/operating clearance strips using the existing reserved-area
+  canvas styling and whole-centimetre, quarter-turn convention. An optional
+  `CatalogueProductView.planning_snapshot` reuses the validated shared `ProductSnapshot` for
+  initial drafts. A matching released plan supplies its own snapshot; its item/product, room
+  revision and catalogue identities must match. Catalogue-policy fallback is labelled explicitly;
+  missing clearance stays unavailable. The current live flow uses 80331, delivery and
+  `catalogue_default` bed access. The shade does not certify room fit or desk/chair ergonomics,
+  introduce a policy control, or change movement, pinning or mandatory backend checks.
+  Owners: Nam (A), Zishan/Ishani (B); Dennis rendering review and parent live acceptance pending.
+
 - 2 December, ROO-109 / Luis's PR19 review: one sequential EUR ledger covers generation and
   embedding attempts across a planning operation; reserve before calls and retain estimates
   when usage is missing. USD conversion is explicit operator configuration, with no default

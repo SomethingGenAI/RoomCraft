@@ -63,6 +63,18 @@
         "price_checked_at": {
           "format": "date-time",
           "type": "string"
+        },
+        "planning_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Validated catalogue geometry and directional operating clearances for a draft preview. This is not a room-fit certificate or an ergonomic assessment."
         }
       },
       "required": [
@@ -260,6 +272,81 @@
         "assessed_at"
       ],
       "title": "CatalogueRecommendations",
+      "type": "object"
+    },
+    "DeliveryPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "w_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "d_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "h_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weight_g": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "h_cm",
+        "weight_g"
+      ],
+      "title": "DeliveryPackage",
+      "type": "object"
+    },
+    "DeliveryProductTerms": {
+      "additionalProperties": false,
+      "description": "Trusted sourced terms for one sellable unit, including all of its packages.",
+      "properties": {
+        "reference_price_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/DeliveryPackage"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "title": "DeliveryProductTerms",
       "type": "object"
     },
     "EmbeddingSpace": {
@@ -805,6 +892,203 @@
         "alt_text"
       ],
       "title": "ProductMedia",
+      "type": "object"
+    },
+    "ProductSnapshot": {
+      "additionalProperties": false,
+      "description": "Product data as it was when the plan was made. Prices change; plans stay reproducible.",
+      "properties": {
+        "w_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "front_clearance_cm": {
+          "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delivery_mode": {
+          "default": "per_item",
+          "enum": [
+            "per_item",
+            "order"
+          ],
+          "type": "string"
+        },
+        "delivery_fee_cents": {
+          "description": "Per-item fee in legacy mode. Must be zero in order mode; the trusted order quotation then supplies delivery charges.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "purchase_lines": {
+          "items": {
+            "$ref": "#/$defs/PurchaseLine"
+          },
+          "maxItems": 33,
+          "type": "array"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "height_cm",
+        "front_clearance_cm",
+        "price_cents",
+        "delivery_fee_cents",
+        "price_checked_at"
+      ],
+      "title": "ProductSnapshot",
+      "type": "object"
+    },
+    "PurchaseLine": {
+      "additionalProperties": false,
+      "description": "One exact SKU in an indivisible, reviewed furniture assembly.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "delivery_terms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryProductTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "title",
+        "product_url",
+        "unit_price_cents",
+        "price_checked_at"
+      ],
+      "title": "PurchaseLine",
+      "type": "object"
+    },
+    "WallAnchoring": {
+      "additionalProperties": false,
+      "description": "Floor-standing furniture with one wall restraint side and explicit wall gaps.\n\nThe entire side and the gap to the wall are reserved, conservatively. An explicit\nclearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling\nrequirement across that envelope. None records no additional installed constraint,\nnot a sourced zero. Temporary assembly/tool space and the assembly/tilting path\nare outside final-layout verification; geometry does not certify fixing strength.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "clearance_above_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "side",
+        "min_gap_cm",
+        "max_gap_cm"
+      ],
+      "title": "WallAnchoring",
       "type": "object"
     }
   },

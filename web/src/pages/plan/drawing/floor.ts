@@ -2,6 +2,7 @@ import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '..
 import type { RoomDraft } from '../model/room'
 import { drawFurniture, furnitureKind } from './furniture'
 import { roomIssues } from '../model/validation'
+import { clearanceFields, hasClearances } from '../../furnish/cataloguePreview'
 
 export function floorLayout(room: RoomDraft, width: number, availableHeight?: number) {
   const [w, d] = roomSize(room)
@@ -72,6 +73,27 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       if (horizontal) line(x + rib, y + 2, x + rib, y + radiator.d_cm - 2, '#cda78b', .8)
       else line(x + 2, y + rib, x + radiator.w_cm - 2, y + rib, '#cda78b', .8)
     }
+  }
+  for (const item of ownedRects(room)) {
+    if (item.id !== selected) continue
+    const original = room.owned_items.find(owned => owned.id === item.id)!
+    if (!hasClearances(original)) continue
+    ctx.setLineDash([4, 4]); ctx.fillStyle = '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
+    // Local front/left/back/right rotate with the footprint. Drawing does not decide fit.
+    for (const [side, field] of clearanceFields.entries()) {
+      const distance = original[field]!
+      if (!distance) continue
+      const direction = ((original.placement?.rotation ?? 0) + side * 90) % 360
+      const [x, y, width, depth] = {
+        0: [item.x_cm, item.y_cm + item.d_cm, item.w_cm, distance],
+        90: [item.x_cm - distance, item.y_cm, distance, item.d_cm],
+        180: [item.x_cm, item.y_cm - distance, item.w_cm, distance],
+        270: [item.x_cm + item.w_cm, item.y_cm, distance, item.d_cm],
+      }[direction as 0 | 90 | 180 | 270]
+      ctx.fillRect(X(x), Y(y), width * s, depth * s)
+      ctx.strokeRect(X(x), Y(y), width * s, depth * s)
+    }
+    ctx.setLineDash([])
   }
   for (const item of ownedRects(room)) {
     const original = room.owned_items.find(owned => owned.id === item.id)!, kind = furnitureKind(`${item.id} ${item.label}`)
