@@ -451,3 +451,18 @@ A saved successful 28 November HTTPS acquisition is linked from
 [the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
 This is historical access evidence, distinct from live source freshness and human review.
 Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+## 4 December raw development baseline publication
+
+Publish byte-preserved existing development baseline inputs, prompts, raw calls
+and grades separately from the lean ROO-22 core evidence slice. The saved
+29 November run remains zero passing raw layouts out of three requests for one
+room, with its original US$0.00961050 reported-token estimate. Do not repair or
+reinterpret historical failures as a paired real-agent or final KPI result.
+
+Preserve the historical 58/60 engine requests and summary; sanitize only the
+22 private absolute input-file keys in that run's manifest, retaining both hashes
+and every digest value. Null historical optional-schema fields remain in raw
+baseline records even when a current lean replay validator rejects them.
+See [publication evidence](../evaluation/evidence/README.md). No production policy,
+held-out access, new call, prompt promotion or final-evaluation acceptance follows.

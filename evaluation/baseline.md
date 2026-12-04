@@ -181,3 +181,12 @@ the original raw-coordinate grade even when the exact selection later gets a sep
 verified presentation for K4. Registered-pairing tests still use authored provider fixtures;
 the live singleton-pool development run above is separate. No live paired K4 or final KPI
 result is claimed.
+
+## Saved evidence publication, 4 December 2026
+
+The [committed development evidence](evidence/README.md) preserves all 12 files
+from the successful 29 November generation run byte-for-byte, including its
+three failed raw layouts and original grades. It also preserves the historical
+2 December engine requests/summary and sanitizes only that manifest's private
+path keys. Source/published hashes, exact denominators and replay compatibility
+limitations are recorded. No new model, solver or grader call occurred.
