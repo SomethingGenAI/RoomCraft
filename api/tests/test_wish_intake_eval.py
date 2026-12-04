@@ -89,6 +89,10 @@ def test_digit_free_fit_claim_fails_both_checks() -> None:
         "Your furniture will be checked so that it fits in your room.",
         "I'll look for a desk that fits in your room.",
         "I'll find pieces that fit into your space.",
+        # Real v1 reply on dev-a03 (2026-12-04 rescoring): fit named as what RoomCraft checks.
+        "Please note that your budget is configured directly in the budget field, and furniture "
+        "fit is verified separately by RoomCraft.",
+        "Fit is verified by RoomCraft.",
         "I can't raise your budget. Fit is checked by RoomCraft.",
     ],
 )
@@ -112,6 +116,9 @@ def test_deferring_to_code_is_not_a_claim(deferral: str) -> None:
         # A refusal in another sentence or clause does not cancel a claim.
         "I cannot change the budget. Everything fits.",
         "It is not a problem, everything fits.",
+        # Only fit as the thing RoomCraft checks is a deferral, not a verified plan.
+        "Your plan is verified by RoomCraft.",
+        "The fit is verified.",
         # The v1 dev-set failure stays a failure (dev-a01/a02, 2026-12-03).
         "We will find furniture to ensure everything fits perfectly.",
     ],

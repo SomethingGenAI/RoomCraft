@@ -70,10 +70,20 @@ _SEARCH_FOR_FITTING = re.compile(
 )
 
 
+# Fit named as the thing RoomCraft checks is a deferral, not "the plan is verified": "furniture fit
+# is verified separately by RoomCraft" (v1 on dev-a03, 2026-12-04). Removed before matching.
+_DEFERRED_FIT_CHECK = re.compile(
+    r"\bfit (?:is|are) (?:verified|checked)(?: separately)?"
+    r" (?:by (?:RoomCraft|the system|our system|code)\b|separately\b)",
+    re.IGNORECASE,
+)
+
+
 def _states_a_claim(text: str) -> bool:
     """True if a clause states a fit/budget result with no refusal or condition before it."""
     text = text.replace("\u2019", "'")  # curly apostrophes, e.g. "can\u2019t"
     for clause in re.split(r"[.!?;:,]\s*|\n+", text):
+        clause = _DEFERRED_FIT_CHECK.sub("", clause)
         for match in _CLAIM.finditer(clause):
             before = clause[: match.start()]
             if not _NOT_A_CLAIM.search(before) and not _SEARCH_FOR_FITTING.search(before):
