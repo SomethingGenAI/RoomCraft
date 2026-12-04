@@ -144,6 +144,7 @@ def shopping_list(plan: Plan, runtime: CatalogueRuntime) -> list[ShoppingLine]:
                     product_url=line.product_url,
                     quantity=line.quantity,
                     unit_price_cents=line.unit_price_cents,
+                    price_checked_at=line.price_checked_at,
                 )
                 for line in item.snapshot.purchase_lines
             ]
@@ -157,6 +158,7 @@ def shopping_list(plan: Plan, runtime: CatalogueRuntime) -> list[ShoppingLine]:
                     product_url=product.product_url,
                     quantity=1,
                     unit_price_cents=item.snapshot.price_cents,
+                    price_checked_at=item.snapshot.price_checked_at,
                 )
             )
     return lines

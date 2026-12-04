@@ -84,6 +84,19 @@ def test_verified_plan_comes_with_measurements_shopping_list_and_code_facts(
     assert {line.item_id for line in result.shopping_list} == {i.id for i in result.plan.items}
     # A bed sold as frame, slats and mattress lists every part to buy.
     assert len(result.shopping_list) > len(result.plan.items)
+    expected_dates = {
+        (item.id, line.product_id): line.price_checked_at
+        for item in result.plan.items
+        for line in item.snapshot.purchase_lines
+    }
+    assert expected_dates
+    expected_dates.update(
+        ((item.id, item.product_id), item.snapshot.price_checked_at)
+        for item in result.plan.items
+        if not item.snapshot.purchase_lines
+    )
+    for line in result.shopping_list:
+        assert line.price_checked_at == expected_dates[(line.item_id, line.product_id)]
     assert result.explanation is not None and result.explanation.state == "verified"
 
 

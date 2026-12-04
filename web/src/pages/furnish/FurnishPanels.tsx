@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { priceCheckedLabel } from '../../api/priceDate'
 import type { CatalogueProductView } from '../../../../schema/ts/roomcraft'
 import { PlanIcon } from '../plan/components/PlanIcon'
 import type { CataloguePiece } from './cataloguePreview'
@@ -59,6 +60,7 @@ export function FurnishPanels({ selected, onSelect, tab, onTab, products: catalo
           <div><a href={product.facts.product_url} target="_blank" rel="noreferrer">{product.title}<span aria-hidden="true"> ↗</span></a>
             <p>{product.retailer_id} · {product.facts.width_cm} × {product.facts.depth_cm} cm</p>
             <p className="studio-price"><strong>{euro(product.facts.merchandise_cents)}</strong> <small>Complete product · delivery checked with plan</small></p>
+            <small>{priceCheckedLabel(product.price_checked_at)}</small>
             <FinishPicker product={product} products={catalogue} name={item.id} value={item.product_id} onChange={productId => onFinish(item.id, productId)} />
           </div>
           <div className="studio-plan-actions"><div className="studio-rotation" role="group" aria-label={'Rotation for ' + product.title}>
@@ -97,6 +99,7 @@ function ProductCard({ product, products, selectedVariantId, onColourChoice, onA
   }}><ProductImage product={exact} />
     <div className="studio-product-copy"><a href={exact.facts.product_url} target="_blank" rel="noreferrer">{exact.title} <span aria-hidden="true">↗</span></a>
       <p>{exact.facts.configuration_note ?? exact.colour_label}</p><small>{exact.retailer_id} · {exact.facts.width_cm} × {exact.facts.depth_cm} cm · {euro(exact.facts.merchandise_cents)}</small>
+      <small>{priceCheckedLabel(exact.price_checked_at)}</small>
       <FinishPicker product={product} products={products} name={product.facts.product_id} value={exact.facts.product_id} onChange={id => { onColourChoice?.(exact.facts.product_id, id); setVariantId(id) }} />
       <div className="studio-product-actions"><button type="button" onClick={() => onAsk(choice)}>Ask</button><button type="button" onClick={() => onAdd(choice)}><PlanIcon name="plus" />Add to plan</button></div>
     </div></article>

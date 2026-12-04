@@ -5207,6 +5207,19 @@
           "description": "Amount in whole euro cents.",
           "minimum": 0,
           "type": "integer"
+        },
+        "price_checked_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source price observation for this purchase, not the plan date."
         }
       },
       "required": [

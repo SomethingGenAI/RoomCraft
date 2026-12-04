@@ -325,6 +325,31 @@ def test_price_renewal_preserves_assembly_and_its_component_expiry(reviewed: Cat
     )
 
 
+def test_renewed_base_price_is_charged_without_renewing_component_prices(
+    reviewed: CatalogueFile,
+) -> None:
+    from test_catalogue_assembly import make_assembly
+
+    make_assembly(reviewed)
+    product = reviewed.products[0]
+    product.assembly.dimensions.height = product.dimensions.height.model_copy(deep=True)
+    product.assembly.parts[0].dimensions.depth.value = "20"
+    component_observed = OBSERVED - timedelta(hours=11)
+    product.assembly.parts[0].price.evidence.observed_at = component_observed
+    approve_record(product)
+    raw = page(price="79.99")
+    pending = prepare_price_renewal(reviewed, product.id, raw, receipt(reviewed, raw))
+    approved = apply_renewal_review(pending, product.id, synthetic_review(pending), as_of=NOW)
+    result = validate_catalogue(approved, postal_code="80331", as_of=NOW).assessments[0]
+    assert result.eligible, result.issues
+    assert result.snapshot.price_cents == 7999 + 2 * 2000
+    assert [line.price_checked_at for line in result.snapshot.purchase_lines] == [
+        NOW.date(),
+        component_observed.date(),
+    ]
+    assert approved.products[0].assembly == product.assembly
+
+
 def test_changed_prior_mechanics_cannot_inherit_old_review(reviewed: CatalogueFile) -> None:
     reviewed.products[0].clearance.extent.value = "100"
     raw = page()

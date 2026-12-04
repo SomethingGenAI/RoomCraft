@@ -40,6 +40,31 @@ test('catalogue browse remains usable when ranking fails and filters real catego
   expect(screen.queryByRole('option', { name: 'Beds' })).not.toBeInTheDocument()
 })
 
+test('colour selection shows the selected SKU observation, including an older price date', () => {
+  const products = [{ ...white, price_checked_at: '2026-12-03T01:00:00Z' },
+    { ...grey, price_checked_at: '2026-11-28T23:00:00Z' }]
+  render(<FurnishPanels {...panels} products={products} />)
+  const first = within(screen.getByRole('article', { name: white.title }))
+  expect(first.getByText('Price checked: 2026-12-03')).toBeInTheDocument()
+  fireEvent.click(first.getByRole('radio', { name: 'Grey' }))
+  expect(first.getByText('Price checked: 2026-11-28')).toBeInTheDocument()
+  expect(first.queryByText('Price checked: 2026-12-03')).not.toBeInTheDocument()
+})
+
+test('shopping list retains distinct component dates and explicitly missing legacy dates', () => {
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} response={{
+    status: 'verified', reason: 'Synthetic', total_cents: 3000, shopping_list: [
+      { item_id: 'bed', product_id: 'frame', title: 'Frame', product_url: 'https://example.test/frame', quantity: 1, unit_price_cents: 1000, price_checked_at: '2026-12-03' },
+      { item_id: 'bed', product_id: 'mattress', title: 'Mattress', product_url: 'https://example.test/mattress', quantity: 1, unit_price_cents: 1000, price_checked_at: '2026-11-28' },
+      { item_id: 'bed', product_id: 'legacy', title: 'Legacy', product_url: 'https://example.test/legacy', quantity: 1, unit_price_cents: 1000 },
+    ],
+  }} />)
+  const rows = within(screen.getByRole('list', { name: 'Verified shopping list' })).getAllByRole('listitem')
+  expect(rows[0]).toHaveTextContent('Price checked: 2026-12-03')
+  expect(rows[1]).toHaveTextContent('Price checked: 2026-11-28')
+  expect(rows[2]).toHaveTextContent('Price checked: unavailable')
+})
+
 test('forged dropped facts resolve only to the current exact record', () => {
   expect(readProductDrop(data(), catalogue.products)).toEqual({ product: white })
   expect(readProductDrop(data('unknown'), catalogue.products)).toBeNull()

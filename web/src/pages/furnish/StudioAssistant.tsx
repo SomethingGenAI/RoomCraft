@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { priceCheckedLabel } from '../../api/priceDate'
 import { PlanIcon } from '../plan/components/PlanIcon'
 import { euro, productDragType, readProductDrop } from './products'
 import type { CatalogueProductView, PlanResponse } from '../../../../schema/ts/roomcraft'
@@ -41,7 +42,7 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
         <p>Verified total: {euro(response.total_cents!)} · Delivery to 80331: {response.delivery_cents == null ? 'unavailable' : euro(response.delivery_cents)}</p>
         <p>Verified against {response.verified_against?.name ?? response.verified_against?.id}, revision {response.verified_against?.revision}. {response.verified_against?.id === 'sample_room' ? 'Example inputs; these are not measured room evidence.' : 'Check these inputs against your measured room.'}</p>
         {response.explanation?.facts?.map((fact, index) => <p key={index}>{fact.text}</p>)}
-        <ul aria-label="Verified shopping list">{response.shopping_list?.map((line, index) => <li key={index}><a href={line.product_url} target="_blank" rel="noreferrer">{line.title}</a> · {line.quantity} × {euro(line.unit_price_cents)}</li>)}</ul>
+        <ul aria-label="Verified shopping list">{response.shopping_list?.map((line, index) => <li key={index}><a href={line.product_url} target="_blank" rel="noreferrer">{line.title}</a> · {line.quantity} × {euro(line.unit_price_cents)} · {priceCheckedLabel(line.price_checked_at)}</li>)}</ul>
       </div>}
       {messages.map((message, index) => <div key={index} className={`studio-message ${message.role}`}>
         <small>{message.role === 'assistant' ? 'RoomCraft' : 'You'}</small><p>{message.text}</p>

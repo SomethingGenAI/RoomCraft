@@ -109,6 +109,11 @@ def product_views(
             continue
         record = media.get(product.id)
         status = photo_status(record, as_of=as_of) if record else "missing"
+        price_observations = [product.price.evidence.observed_at]
+        if product.assembly:
+            price_observations.extend(
+                part.price.evidence.observed_at for part in product.assembly.parts
+            )
         views.append(
             CatalogueProductView(
                 facts=GroundedCatalogueProduct(
@@ -135,7 +140,7 @@ def product_views(
                 compatible_variant_product_ids=[
                     key for key in media.variant_ids(product.id) if key in eligible
                 ],
-                price_checked_at=product.price.evidence.observed_at,
+                price_checked_at=min(price_observations),
             )
         )
     return views

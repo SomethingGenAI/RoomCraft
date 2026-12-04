@@ -12,6 +12,7 @@ verification result, never from the model.
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import Field, HttpUrl, StrictInt, model_validator
@@ -140,6 +141,9 @@ class ShoppingLine(StrictModel):
     product_url: HttpUrl
     quantity: Annotated[StrictInt, Field(ge=1)]
     unit_price_cents: Cents
+    price_checked_at: date | None = Field(
+        default=None, description="Source price observation for this purchase, not the plan date."
+    )
 
 
 class ManualCatalogueItem(StrictModel):

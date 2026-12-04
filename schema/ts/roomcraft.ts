@@ -4941,6 +4941,10 @@ export interface ShoppingLine {
    * Amount in whole euro cents.
    */
   unit_price_cents: number;
+  /**
+   * Source price observation for this purchase, not the plan date.
+   */
+  price_checked_at?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
