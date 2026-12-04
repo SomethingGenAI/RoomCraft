@@ -297,11 +297,29 @@ def test_ideas_ids_preserve_all_selected_must_haves(use: Use, shelving: str, lig
     assert "shelving, sofa, lighting" in llm.prompts[0]
 
 
-@pytest.mark.parametrize("selection", [["shelf", "ceiling_lamp"], ["lamp", {}], ["lamp"] * 8])
+@pytest.mark.parametrize(
+    "selection",
+    [
+        ["shelf", "ceiling_lamp"],
+        ["lamp", {}],
+        ["bed", None],
+        ["lamp"] * 8,
+        ["bed"] * 8,
+        ["shelf", "shelving"] * 4,
+    ],
+)
 def test_aliases_do_not_broaden_request_validation(use: Use, selection: list[object]) -> None:
     llm = FakeLLM()
     assert post(use(llm), must_have=selection).status_code == 422
     assert llm.prompts == []
+
+
+def test_duplicate_aliases_reach_the_prompt_once(use: Use) -> None:
+    llm = FakeLLM(extraction())
+    response = post(use(llm), must_have=["shelf", "shelving", "lamp", "lighting", "bed", "bed"])
+    assert response.status_code == 200
+    assert response.json()["profile"]["must_haves"] == ["shelving", "lighting", "bed"]
+    assert "Must-have furniture: shelving, lighting, bed" in llm.prompts[0]
 
 
 @pytest.mark.parametrize("body", [{"style": "Baroque"}, {"must_have": ["Spaceship"]}])

@@ -54,6 +54,15 @@ export function dimensionTargets(room: RoomDraft, selected: string | undefined, 
   const right = left + width * scale, bottom = top + depth * scale
   const obstacles = elementLabelObstacles(room, layout, selected)
   const targets: Array<{ id: string; name: string; x: number; y: number; value: number; vertical: boolean; text: string; box: LabelBox }> = []
+  const selection = roomElementList(room).find(item => item.id === selected)
+  const rect = editableRects(room).find(item => item.id === selected)
+  const details = selection ? pieceDetails(room, selection) : null
+  // Keep the name attached to its own piece, even in a crowded room.
+  const nameBox = rect && details ? {
+    x: left + (rect.x_cm + rect.w_cm / 2) * scale, y: top + rect.y_cm * scale - 20,
+    width: Math.min(textWidth(details.label) + 12, layout.width - 16), height: 20,
+  } : null
+  const anchored = nameBox && editing !== selected ? [nameBox] : []
   const walls = [
     { id: 'wall-0', name: wallNames[0], x: (left + right) / 2, y: top - 30, value: width, vertical: false },
     { id: 'wall-1', name: wallNames[1], x: right + 30, y: (top + bottom) / 2, value: depth, vertical: true },
@@ -65,17 +74,14 @@ export function dimensionTargets(room: RoomDraft, selected: string | undefined, 
     const box = placeLabel({ x: target.x, y: target.y,
       width: editing === target.id ? 140 : target.vertical ? 20 : textWidth(text) + 12,
       height: editing === target.id ? 40 : target.vertical ? textWidth(text) + 12 : 20,
-    }, [...obstacles, ...targets.map(target => target.box)], layout.width, layout.height)
+    }, [...obstacles, ...anchored, ...targets.map(target => target.box)], layout.width, layout.height)
     if (box) targets.push({ ...target, x: box.x, y: box.y, text, box })
   }
-  const selection = roomElementList(room).find(item => item.id === selected)
-  const rect = editableRects(room).find(item => item.id === selected)
-  if (rect && selection) {
-    const details = pieceDetails(room, selection)
-    const text = `${details.label} · ${details.width}${selection.kind === 'door' ? '' : ` × ${details.depth}`} cm`
-    const box = placeLabel({ x: left + (rect.x_cm + rect.w_cm / 2) * scale, y: top + rect.y_cm * scale - 14,
-      width: editing === selection.id ? (selection.kind === 'door' ? 140 : 230) : Math.min(textWidth(text) + 12, layout.width - 16), height: editing === selection.id ? 40 : 20 }, [...obstacles, ...targets.map(target => target.box)], layout.width, layout.height)
-    if (box) targets.push({ id: selection.id, name: details.label, x: box.x, y: box.y, value: details.width, vertical: false, text, box })
+  if (rect && selection && details && nameBox) {
+    const box = editing === selection.id ? placeLabel({ ...nameBox,
+      width: selection.kind === 'door' ? 140 : 230, height: 40,
+    }, [...obstacles, ...targets.map(target => target.box)], layout.width, layout.height) : nameBox
+    if (box) targets.push({ id: selection.id, name: details.label, x: box.x, y: box.y, value: details.width, vertical: false, text: details.label, box })
   }
   return targets
 }
