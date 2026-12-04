@@ -678,3 +678,17 @@ Boundary owners: Nam (A integration), Zishan/Ishani (B intake/planning). The cor
 adapter/service/HTTP regressions are offline, synthetic provider outcomes. Human changed-head
 review, end-to-end browser/real-database acceptance and KPI evaluation remain pending;
 root owns the separately authorized frontend history/cache and live-acceptance work.
+## 4 December: unused theme prototype outside the application path (Nam)
+
+Nam's accepted core-first review scope parks the unused proposed-theme schema, coverage
+helper, hint JSON and isolated tests outside the active application. They had no planning,
+recommender or frontend consumer; only package exports, schema generation and their own
+tests referenced them. PR28 and its source commit remain intact. The dated catalogue gap
+analysis stays in the app documentation with immutable archival links and no claim of
+current eligibility or human style approval.
+
+Source attribute tags, actual image/text embeddings, retrieval/feedback/RAG, catalogue/media
+provenance and mandatory fit/budget verification are unchanged. No new model tool, hard
+theme filter, catalogue observation, approval or prompt version is introduced. Shared
+owners: Nam (A), Zishan/Ishani (B). Human review remains pending; optional revival needs
+the existing vocabulary/source decision and fresh consumer/quality checks.

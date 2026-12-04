@@ -1,8 +1,11 @@
 # RoomCraft shared schema (v1)
 
-The additive CatalogueMedia, CatalogueThemeHints and recommendation/RAG request/result
+The additive CatalogueMedia and recommendation/RAG request/result
 contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
-media rights and proposed aesthetics remain distinct; none replaces plan verification.
+media rights and style ranking remain distinct; none replaces plan verification. The unused
+proposed theme schema/tooling is parked in [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
+with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md) retained.
+Runtime style retrieval still uses source attributes and the same compatible vector space.
 
 The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
 operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
