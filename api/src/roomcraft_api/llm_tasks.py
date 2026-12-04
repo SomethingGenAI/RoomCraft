@@ -52,6 +52,7 @@ class TextGenerator(Protocol):
         purpose: str,
         config: object = ...,
         prompt_id: str | None = ...,
+        deadline: float | None = ...,
     ) -> LLMResult: ...
 
 

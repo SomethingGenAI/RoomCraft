@@ -9,7 +9,7 @@ from google.genai import types
 from roomcraft_api.agent_loop import run_agent_round
 from roomcraft_api.agent_tools import CatalogHit, SearchCatalogArgs, ToolDispatcher, TurnState
 from roomcraft_api.config import Settings
-from roomcraft_api.llm_client import LLMResult, Usage
+from roomcraft_api.llm_client import Attempt, LLMDeadlineError, LLMResult, Usage
 
 
 def call(name: str, **args: object) -> types.FunctionCall:
@@ -32,6 +32,7 @@ class ScriptedModel:
         self.finish = finish
         self.histories: list[list[types.Content]] = []
         self.prompt_ids: list[str | None] = []
+        self.deadlines: list[float | None] = []
         self.contents: list[types.Content] = []
 
     def generate(
@@ -41,9 +42,11 @@ class ScriptedModel:
         purpose: str,
         config: object = None,
         prompt_id: str | None = None,
+        deadline: float | None = None,
     ) -> LLMResult:
         assert purpose == "agent"
         self.prompt_ids.append(prompt_id)
+        self.deadlines.append(deadline)
         self.histories.append(list(contents))  # type: ignore[call-overload]
         calls = self.turns.pop(0) if self.turns else []
         content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
@@ -265,3 +268,40 @@ def test_deadline_reached_during_a_round_stops_before_the_next_call() -> None:
     )
     assert result.stop_reason == "time_limit"
     assert len(model.histories) == 1  # the call in flight finished; no new one started
+
+
+def test_deadline_is_passed_to_every_model_call() -> None:
+    # The client cuts each call's timeout to the time left, so it needs the same deadline.
+    model = ScriptedModel([[SEARCH], [SELECT, PREFS]])
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    deadline = time.monotonic() + 60
+    run_agent_round(
+        model, dispatcher, "system prompt", settings=Settings(_env_file=None), deadline=deadline
+    )
+    assert model.deadlines and set(model.deadlines) == {deadline}
+
+
+def test_call_cut_off_by_the_deadline_ends_the_round_as_time_limit() -> None:
+    model = ScriptedModel([[SEARCH]])
+    real = model.generate
+    calls = 0
+
+    def cut_off_second(contents: object, **kwargs: object) -> LLMResult:
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise LLMDeadlineError([Attempt(model="fake", error="ReadTimeout")])
+        return real(contents, **kwargs)  # type: ignore[arg-type]
+
+    model.generate = cut_off_second  # type: ignore[method-assign]
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    result = run_agent_round(
+        model,
+        dispatcher,
+        "system prompt",
+        settings=Settings(_env_file=None),
+        deadline=time.monotonic() + 60,
+    )
+    assert result.stop_reason == "time_limit" and not result.complete
+    assert result.steps == 1 and len(result.llm_results) == 1
+    assert result.failed_llm_requests == 1
