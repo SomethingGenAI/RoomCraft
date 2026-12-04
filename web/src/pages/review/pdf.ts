@@ -39,77 +39,85 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   function box(x: number, y: number, w: number, h: number, fill = '#ffffff') {
     pdf.setFillColor(fill).setDrawColor(line).setLineWidth(.25).roundedRect(x, y, w, h, 1, 1, 'FD')
   }
-  text('RoomCraft', 14, 17, 10, accent, true)
-  text(room.name || 'My room', 14, 29, 22, ink, false, 180)
-  text('Your ideas, brought together in one plan.', 14, 37, 9, muted)
-  pdf.setDrawColor('#b09a85').line(14, 42, 196, 42)
+  function header(title: string, subtitle: string) {
+    text('RoomCraft', 14, 17, 10, accent, true)
+    text(title, 14, 29, 22, ink, false, 180)
+    text(subtitle, 14, 38, 9, muted)
+    pdf.setDrawColor('#b09a85').line(14, 44, 196, 44)
+  }
+  header(room.name || 'My room', 'Your room, brought together in one plan.')
+  text('Your room concept (AI)', 14, 56, 8, accent)
+  text(`${conceptTitle} (AI)`, 14, 66, 15, ink, true, 182)
+  text(`${conceptText} (AI)`, 14, 75, 9, muted, false, 178)
+  text(`${styleTags} (AI)`, 14, 94, 8, muted)
 
-  box(14, 48, 182, 65)
-  text('Your room concept (AI)', 18, 55, 7.5, accent)
-  text(`${conceptTitle} (AI)`, 18, 63, 12, ink, true, 104)
-  text(`${conceptText} (AI)`, 18, 70, 8, muted, false, 102)
-  text(`${styleTags} (AI)`, 18, 93, 7, muted)
-  pdf.setDrawColor(line).line(128, 53, 128, 96)
-  text('Estimated total incl. delivery', 133, 59, 7.5, muted)
-  const amount = euro(total)
-  pdf.setFont('helvetica', 'bold').setFontSize(22)
-  const amountSize = Math.min(22, 22 * 58 / Math.max(58, pdf.getTextWidth(amount)))
-  text(amount, 133, 72, amountSize, accent, true)
-  text(`of ${euro(budget)} budget`, 133, 80, 8, muted)
-  pdf.setFillColor('#eeeae4').rect(133, 85, 58, 1.3, 'F')
-  const ratio = budget > 0 ? total / budget : total ? 1 : 0
-  pdf.setFillColor(total > budget ? '#af5544' : '#997656').rect(133, 85, Math.min(1, ratio) * 58, 1.3, 'F')
-  text(budget > 0 ? `${Math.round(ratio * 100)}% of budget` : 'No budget set', 133, 92, 7, muted)
-  text(`${euro(Math.abs(budget - total))} ${total > budget ? 'over budget' : 'remaining'}`, 133, 97, 7, total > budget ? '#a04434' : accent, true)
-  pdf.setFillColor('#faf9f7').rect(14.2, 100, 181.6, 12.8, 'F')
-  for (const [index, [value, label]] of [[`${floorArea(room).toFixed(2)} m²`, 'Floor area'], [String(added.length), 'New furniture pieces'], ['Scandinavian', 'Room style']].entries()) {
-    text(value, 18 + index * 60, 105, 10, ink, true)
-    text(label, 18 + index * 60, 110, 7, muted)
+  const width = Math.max(...room.outline.map(point => point.x_cm)), depth = Math.max(...room.outline.map(point => point.y_cm))
+  box(14, 102, 182, 18, '#faf9f7')
+  for (const [index, [value, label]] of [
+    [`${floorArea(room).toFixed(2)} m\u00b2`, 'Floor area'],
+    [`${width} \u00d7 ${depth} cm`, 'Room dimensions'],
+    [`${room.ceiling_height_cm} cm`, 'Ceiling height'],
+    ['Scandinavian', 'Room style'],
+  ].entries()) {
+    text(value, 18 + index * 45.5, 110, 10, ink, true)
+    text(label, 18 + index * 45.5, 116, 7.5, muted)
   }
 
-  box(14, 119, 104, 82); box(122, 119, 74, 82)
-  text('Your final room plan', 18, 126, 9, ink, true)
-  pdf.addImage(planImage, 'PNG', 16, 131, 100, 65)
-  text('From ideas to your room (AI)', 126, 126, 9, ink, true)
+  text('Your final room plan', 14, 131, 10, ink, true)
+  pdf.addImage(planImage, 'PNG', 14, 135, 182, 118.3)
   concepts.forEach(([title, detail], index) => {
-    const y = 136 + index * 17
-    text(`${String(index + 1).padStart(2, '0')}  ${title} (AI)`, 126, y, 7.5, accent, true, 66)
-    text(`${detail} (AI)`, 126, y + 5, 7.2, muted, false, 65)
+    const x = 14 + index * 62
+    text(`${title} (AI)`, x, 262, 8, accent, true, 58)
+    text(`${detail} (AI)`, x, 269, 8, muted, false, 57)
   })
-  const width = Math.max(...room.outline.map(point => point.x_cm)), depth = Math.max(...room.outline.map(point => point.y_cm))
-  text(`${width} × ${depth} cm  ·  Ceiling ${room.ceiling_height_cm} cm`, 126, 195, 7.5, ink)
 
-  text('Your shopping list', 14, 206, 10, ink, true)
-  let bottom = 212
+  pdf.addPage()
+  header('Your furniture & costs', room.name || 'My room')
+  box(14, 54, 182, 48, '#faf9f7')
+  text('Estimated total incl. delivery', 20, 64, 8, muted)
+  const amount = euro(total)
+  pdf.setFont('helvetica', 'bold').setFontSize(25)
+  const amountSize = Math.min(25, 25 * 78 / Math.max(78, pdf.getTextWidth(amount)))
+  text(amount, 20, 79, amountSize, accent, true)
+  text(`${added.length} new furniture ${added.length === 1 ? 'piece' : 'pieces'}`, 20, 94, 9, muted)
+  text(`Budget: ${euro(budget)}`, 116, 66, 10, ink, true)
+  const ratio = budget > 0 ? total / budget : total ? 1 : 0
+  pdf.setFillColor('#eeeae4').rect(116, 73, 73, 1.5, 'F')
+  pdf.setFillColor(total > budget ? '#af5544' : '#997656').rect(116, 73, Math.min(1, ratio) * 73, 1.5, 'F')
+  text(budget > 0 ? `${Math.round(ratio * 100)}% of budget` : 'No budget set', 116, 83, 8, muted)
+  text(`${euro(Math.abs(budget - total))} ${total > budget ? 'over budget' : 'remaining'}`, 116, 94, 9, total > budget ? '#a04434' : accent, true)
+
+  text('Your shopping list', 14, 119, 12, ink, true)
+  let bottom = 127
   autoTable(pdf, {
-    startY: 210, margin: { left: 14, right: 14, bottom: 17 },
+    startY: 126, margin: { left: 14, right: 14, bottom: 17 },
     head: [['Furniture', 'Seller', 'Width × depth × height', 'Price']],
     body: added.map((item, index) => [
-      { content: `${String(index + 1).padStart(2, '0')}  ${item.name}${item.description ? `\n${item.description}` : ''}`, styles: { cellPadding: { left: images[index] ? 16 : 3, right: 3, top: 2, bottom: 2 } } },
+      { content: `${String(index + 1).padStart(2, '0')}  ${item.name}${item.description ? `\n${item.description}` : ''}`, styles: { cellPadding: { left: images[index] ? 20 : 3, right: 3, top: 3, bottom: 3 } } },
       item.store || '—', dimensions(item), item.unpriced ? 'Not priced' : euro(item.price),
     ]),
     theme: 'grid', rowPageBreak: 'avoid',
-    styles: { font: 'helvetica', fontSize: 8, lineColor: line, lineWidth: .2, textColor: ink, cellPadding: 2, minCellHeight: 12 },
-    headStyles: { fillColor: '#faf9f7', textColor: muted, fontStyle: 'normal', minCellHeight: 8 },
+    styles: { font: 'helvetica', fontSize: 9, lineColor: line, lineWidth: .2, textColor: ink, cellPadding: 3, minCellHeight: 18 },
+    headStyles: { fillColor: '#faf9f7', textColor: muted, fontStyle: 'normal', minCellHeight: 10 },
     columnStyles: { 0: { cellWidth: 83 }, 1: { cellWidth: 24 }, 2: { cellWidth: 48 }, 3: { cellWidth: 27, halign: 'right' } },
     didDrawCell: data => {
       if (data.section !== 'body' || data.column.index !== 0) return
       const image = images[data.row.index], item = added[data.row.index]
-      if (image) pdf.addImage(image, 'PNG', data.cell.x + 3, data.cell.y + 1, 10, 10)
+      if (image) pdf.addImage(image, 'PNG', data.cell.x + 3, data.cell.y + 2, 14, 14)
       if (item.url) pdf.link(data.cell.x, data.cell.y, data.cell.width, data.cell.height, { url: item.url })
     },
     didDrawPage: data => { bottom = data.cursor?.y ?? bottom },
   })
-  if (!added.length) { text('No new furniture yet.', 14, 225, 9, muted); bottom = 230 }
-  if (bottom + 25 > 280) { pdf.addPage(); bottom = 18 }
+  if (!added.length) { text('No new furniture yet.', 14, 151, 9, muted); bottom = 159 }
+  if (bottom + 38 > 280) { pdf.addPage(); bottom = 18 }
   const subtotal = added.reduce((sum, item) => sum + item.price, 0)
   const delivery = added.reduce((sum, item) => sum + item.delivery, 0)
   for (const [index, [label, value]] of [['Furniture subtotal', euro(subtotal)], ['Estimated delivery', euro(delivery)], ['Estimated total', euro(total)]].entries()) {
-    text(label, 125, bottom + 7 + index * 6, 9, muted)
+    text(label, 125, bottom + 13 + index * 8, 9, muted)
     pdf.setFont('helvetica', index === 2 ? 'bold' : 'normal').setFontSize(index === 2 ? 11 : 9).setTextColor(index === 2 ? accent : ink)
-    pdf.text(value, 196, bottom + 7 + index * 6, { align: 'right' })
+    pdf.text(value, 196, bottom + 13 + index * 8, { align: 'right' })
   }
-  if (added.some(item => item.unpriced)) text('Some pieces are not priced; totals include priced pieces only.', 14, bottom + 25, 7, muted)
+  if (added.some(item => item.unpriced)) text('Some pieces are not priced; totals include priced pieces only.', 14, bottom + 37, 7, muted)
   for (let page = 1; page <= pdf.getNumberOfPages(); page++) {
     pdf.setPage(page); text('RoomCraft / My room', 14, 289, 7, muted)
     text(`${page} / ${pdf.getNumberOfPages()}`, 185, 289, 7, muted)

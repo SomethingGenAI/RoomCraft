@@ -116,3 +116,10 @@ it does not claim a proven substitution need. Invalid input and errors still sto
 corrections do not establish human source validation, live integration or K2 results.
 
 Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
+
+Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
+reference layout. Give the room its own first A4 page: concept, room measurements,
+full-width 2D plan and supporting idea notes. Begin furniture selection, budget and
+costs on page two, with larger product images and more table spacing. Long shopping
+lists can continue onto further pages without truncation. Screen Review is unchanged.
+This update is local for review; Dennis explicitly requested no direct push.

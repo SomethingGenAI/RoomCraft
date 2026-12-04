@@ -12,14 +12,14 @@ const row: ReviewRow = {
   placement: { item: 'desk', x_cm: 0, y_cm: 0, rotation: 0 },
 }
 
-test('the three-piece room plan and totals fit on one A4 page', async () => {
+test('the room gets its own A4 page before furniture and costs', async () => {
   const pdf = await createReviewPdf({ room, planImage, rows: [row, row, row], total: 29389, budget: 45000, draft: true })
-  expect(pdf.getNumberOfPages()).toBe(1)
+  expect(pdf.getNumberOfPages()).toBe(2)
   expect(pdf.internal.pageSize.getWidth()).toBeCloseTo(210)
   expect(pdf.output().startsWith('%PDF-')).toBe(true)
 })
 
 test('long shopping lists paginate instead of clipping the remaining rows', async () => {
   const pdf = await createReviewPdf({ room, planImage, rows: Array.from({ length: 24 }, (_, i) => ({ ...row, id: String(i) })), total: 119736, budget: 45000, draft: true })
-  expect(pdf.getNumberOfPages()).toBe(2)
+  expect(pdf.getNumberOfPages()).toBeGreaterThan(2)
 })
