@@ -1,5 +1,13 @@
 # Picks photos and RAG backend handoff
 
+**4 December review-path update:** this retrieval slice removes unused theme types,
+hints and the coverage helper while preserving [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28)
+and its [dated gap analysis](../data/catalogue/picks-theme-coverage.md). Its intended review
+base is PR27 directly; optional PR28 is not required to accept retrieval. The older
+stack table and counts below remain historical evidence. Nam/Luis (A) and Zishan/Ishani
+(B) own this changed boundary. Publication/retargeting and forward propagation remain
+parent work; this update does not claim they already happened.
+
 ROO-101/102 data/backend implementation, 1 December 2026. ROO-103 and Zishan's ROO-55
 consume this work; their live application integration remains open.
 
@@ -26,15 +34,15 @@ proposal, not a live B agent/UI run, physical measurement or human style rating.
 - **80 exact photo references** with source/hash/dimensions/alt text and assembly caveats.
   **21 source-linked variant groups** cover 46 records. Aesthetic family labels do not
   establish interchangeable sizes/categories.
-- Four proposed theme definitions and source/image-bound hints. The [coverage table](../data/catalogue/picks-theme-coverage.md)
-  shows Scandinavian/minimal choices across six functions and thinner areas honestly.
-  Current coverage supports the first flow; no products were added. MITTZON's cable-service
-  space and other drawer/anchoring gaps remain unresolved.
+- The [historical coverage table](../data/catalogue/picks-theme-coverage.md) records
+  proposed Scandinavian/minimal choices and thinner areas. Its hints and helper are
+  preserved on PR28 and are not active retrieval inputs. No products were added;
+  drawer/anchoring gaps remain unresolved.
 - One retrieval library for Picks, replacements and Furnish: source-tag/unit-price filters,
   idempotent feedback, diversity and empty/error states. Real query/image vectors share the
   same Gemini model/revision/recipe; CLIP remains separate evaluation.
 - Additive shared Pydantic/JSON/TypeScript contracts. The source catalogue, approvals and
-  observation dates are unchanged; media and proposed aesthetic hints are separate records.
+  observation dates are unchanged; media and historical proposed aesthetics remain distinct.
 
 Construct CatalogueRecommender from operator-owned catalogue/media/actual vectors and
 Settings. Submit CatalogueRecommendationRequest with the current catalogue hash, query
@@ -95,7 +103,7 @@ passed. ROO-101/102 remain In Progress with existing owners; ROO-103/55 retain t
 owners/states, with backend handoff comments. No ticket's full visual/live acceptance is
 claimed complete.
 
-Run the focused checks with `uv run pytest api/tests/test_catalogue_media.py api/tests/test_picks_media_artifact.py api/tests/test_catalogue_themes.py api/tests/test_catalogue_recommendations.py api/tests/test_catalogue_rag_flow.py`.
+Run the focused checks with `uv run pytest api/tests/test_catalogue_media.py api/tests/test_picks_media_artifact.py api/tests/test_catalogue_recommendations.py api/tests/test_catalogue_rag_flow.py`.
 Four actual authored Gemini query calls are retained in the [development receipt](../data/catalogue/picks-rag-dev-queries.json),
 accounted at USD 0.0000248 using configured rates. The headless result is schema/source-bound
 and independently rechecked. These are dev checks, not K4 human/CLIP quality results, K5 UAT
@@ -104,7 +112,7 @@ occurred. Final checks and separate human-review status are in the PR and [AI lo
 
 | Owner | Remaining responsibility |
 | --- | --- |
-| A with agents; Nam's actual implementation credited | Maintain source/media/vectors, refine proposed hints on disjoint dev data, extend supported catalogue/rules with evidence, maintain checks and artifact registration. |
+| A with agents; Nam's actual implementation credited | Maintain source/media/vectors, extend supported catalogue/rules with evidence, maintain checks and artifact registration. Proposed theme refinement stays separately on PR28. |
 | A with humans; Akshat retains ROO-102 ownership | Resolve image permissions and missing use specifications; judge style/coherence; collect measured rooms, physical tests and real-user evaluation. |
 | B: Zishan/Ishani, Dennis for UI | Reuse existing AI work, map categories, persist feedback/revisions, wire real variant rendering/Furnish and exact current verification. Dennis contact/review precedes later UI adaptation. |
 
