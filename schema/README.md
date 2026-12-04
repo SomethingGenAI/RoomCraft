@@ -52,7 +52,7 @@ has every item placed, and `total_cents` equals price plus delivery of the items
 `check_plan_against_room()` checks that a plan matches its room (revision, owned
 items kept or replaced, fixed items not moved).
 
-**Before showing a plan**, call `can_show_plan(plan, room)`. It is true only if
+**Before showing a plan**, call `can_show_plan(plan, room, context)`. It is true only if
 the plan matches the room (`check_plan_against_room()`), the verification's
 `input_hash` matches the current inputs and the check passed. The hash covers the
 room and everything in the plan except preferences, so any later change makes the
@@ -134,3 +134,5 @@ validated backend results; a model may propose IDs/preferences but cannot supply
 acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
 Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
 Ishani (B); human integration review is pending.
+
+Current release requires the exact trusted context hash; absent or legacy unbound verification is rejected. Request-only alias normalization now deduplicates at most seven raw supplied selections; eight selections still fail before model calls.
