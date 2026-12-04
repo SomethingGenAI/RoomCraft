@@ -61,6 +61,12 @@ uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-bet
 uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
 ```
 
+The three-product file above is illustrative only: it serves tests and the import example.
+The demo, the Neon import and the planning integration use the 80-product
+`expanded-beta-catalogue.json` from [#19](https://github.com/SomethingGenAI/RoomCraft/pull/19)
+once it is merged. Its Germany-wide subtotal tariff prices partial baskets; the exact-basket
+quote here fails as soon as the revision rule drops an item.
+
 `none` is valid only for the initial import. Later imports require the actual current snapshot
 ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be
 edited/deleted through the store. Assessment checks request-time eligibility and can reject
