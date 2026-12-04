@@ -477,3 +477,18 @@ A saved successful 28 November HTTPS acquisition is linked from
 [the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
 This is historical access evidence, distinct from live source freshness and human review.
 Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+### Parked spatial-room-v2 window overlap correction (4 December 2026)
+
+Nam's review-resolution pass preserves optional Feng Shui outside the critical merge
+path. The [PR #22 diagonal-window finding](https://github.com/SomethingGenAI/RoomCraft/pull/22#discussion_r4797685394)
+is corrected on an isolated branch: a window conflicts only when a positive-length
+part of the confirmed headboard edge simultaneously overlaps its wall projection
+and the inclusive configured near-wall band. Requiring the entire headboard edge
+to be near the wall incorrectly missed this case. Whole-edge wall support, hard
+verification, weights and policy thresholds stay unchanged.
+
+Exact integer/square-root comparisons are shared only by the soft objective and
+its score; the independent hard checker remains separate. This correction does
+not promote optional work into the active application, change a shared contract
+or establish Feng Shui efficacy or a KPI. See [scope and regression cases](feng-shui.md#parked-diagonal-window-correction-4-december-2026).
