@@ -554,7 +554,7 @@ has occurred yet. This allowance excludes final held-out/KPI/baseline runs.
 
 ## 3 December: optional sourced image/text embedding profile (Nam)
 
-The optional profile work is published in [PR46](https://github.com/SomethingGenAI/RoomCraft/pull/46). The separate [source-gate PR47](https://github.com/SomethingGenAI/RoomCraft/pull/47) does not depend on it; this combined integration includes both.
+At the historical 0df1623 head, this source-gate slice did not include the separate profile implementation. The 4 December review stack now combines that prerequisite; this does not promote the live recipe.
 
 Nam's authorized amendment is implemented as the optional
 `image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
