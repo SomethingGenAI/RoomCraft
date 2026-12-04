@@ -492,6 +492,29 @@ def test_first_plan_and_edit_have_separate_time_limits() -> None:
         Settings(_env_file=None, plan_edit_time_limit_s=31)
 
 
+@pytest.mark.parametrize("extra", [0, 5])
+def test_configured_recovery_candidates_reach_the_existing_solver(
+    extra: int, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger="roomcraft_api.orchestrator")
+    dispatcher, inputs, products = setup()
+    observed = []
+    real_solve = orchestrator.solve_with_recovery
+
+    def solve(*args: object, **kwargs: object) -> object:
+        limits = args[3]
+        observed.append((limits.max_candidates, limits.max_recovery_candidates))
+        return real_solve(*args, **kwargs)
+
+    monkeypatch.setattr(orchestrator, "solve_with_recovery", solve)
+    settings = SETTINGS.model_copy(update={"plan_max_recovery_candidates": extra})
+    outcome = plan_room(ScriptedModel(proposal(products)), dispatcher, inputs, settings=settings)
+    assert outcome.status == "verified", outcome.reason
+    assert observed == [(settings.plan_max_candidates, extra)]
+    assert f"solve_candidate_budget={settings.plan_max_candidates + extra}" in caplog.text
+    assert "solve_candidates=[" in caplog.text
+
+
 def test_explicit_time_limit_overrides_the_first_plan_budget() -> None:
     dispatcher, inputs, products = setup()
     model = ScriptedModel(proposal(products))

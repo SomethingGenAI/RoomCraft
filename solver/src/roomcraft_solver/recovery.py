@@ -44,8 +44,9 @@ def solve_with_recovery(
     A backend adapter may supply a proposed selection, never acceptance. Before each
     adapter call, code first tries one optional removal when possible. Unresolved searches may
     also try a simpler selection, without claiming infeasibility. Malformed inputs
-    and errors stop; each solve receives the full remaining request allowance.
-    Exhaustion stops recovery; the overall time and candidate budgets never reset.
+    and errors stop. The initial solve receives max_candidates; revisions share all
+    remaining candidates plus the explicit max_recovery_candidates allowance.
+    Exhaustion stops recovery; the overall time and total candidate budgets never reset.
     Without an adapter, code can remove up to three optional items after failures.
 
     The adapter must enforce its own network timeout/cancellation and API spend cap
@@ -75,6 +76,7 @@ def solve_with_recovery(
     }
     attempts: list[RevisionAttempt] = []
     used_candidates = 0
+    total_candidates = limits.max_candidates + limits.max_recovery_candidates
 
     def feedback(reason: str | None = None) -> RecoveryFeedback:
         result = attempts[-1].result
@@ -90,7 +92,7 @@ def solve_with_recovery(
             protected_item_ids=sorted(protected),
             removable_item_ids=[i.id for i in _optional(selection, protected)],
             remaining_time_s=max(0, limits.time_limit_s - (monotonic() - started)),
-            remaining_candidates=max(0, limits.max_candidates - used_candidates),
+            remaining_candidates=max(0, total_candidates - used_candidates),
         )
 
     def finish(status: str, reason: str | None = None) -> RecoveryResult:
@@ -106,7 +108,9 @@ def solve_with_recovery(
     removed = None
     for revision in range(MAX_REVISION_ROUNDS + 1):
         remaining = limits.time_limit_s - (monotonic() - started)
-        candidates = limits.max_candidates - used_candidates
+        candidates = (
+            limits.max_candidates if revision == 0 else total_candidates
+        ) - used_candidates
         if remaining <= 0 or candidates <= 0:
             result = SolveResult(
                 status="timeout" if remaining <= 0 else "search_limit",
@@ -153,6 +157,7 @@ def solve_with_recovery(
                         **limits.model_dump(),
                         "time_limit_s": remaining,
                         "max_candidates": candidates,
+                        "max_recovery_candidates": 0,
                     }
                 )
                 # Advisory poses belong only to the same retained selection identity.
