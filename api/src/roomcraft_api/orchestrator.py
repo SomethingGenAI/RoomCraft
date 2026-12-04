@@ -386,7 +386,11 @@ def plan_room(
         inputs.room,
         candidate,
         context,
-        SolveLimits(time_limit_s=remaining, max_candidates=settings.plan_max_candidates),
+        SolveLimits(
+            time_limit_s=remaining,
+            max_candidates=settings.plan_max_candidates,
+            max_recovery_candidates=settings.plan_max_recovery_candidates,
+        ),
         substitute=planner.substitute,
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, inputs.validation),
     )
@@ -443,7 +447,8 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
     llm = [r for a in outcome.agent_rounds for r in a.llm_results]
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
-        "solve_statuses=%s tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
+        "solve_statuses=%s solve_candidates=%s solve_candidate_budget=%s "
+        "tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
         "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d ledger_eur=%s",
         outcome.status,
         outcome.elapsed_s,
@@ -451,6 +456,10 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
         max(0, len(attempts) - 1),
         [a.resolved_by for a in attempts],
         [a.result.status for a in attempts],
+        [a.result.attempts for a in attempts],
+        (sum(a.result.attempts for a in attempts) + outcome.recovery.feedback.remaining_candidates)
+        if outcome.recovery
+        else None,
         [reason for a in outcome.agent_rounds for reason in a.rejections],
         outcome.rejection["reason"] if outcome.rejection else None,
         len(llm),

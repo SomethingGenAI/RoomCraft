@@ -63,6 +63,9 @@ class Settings(BaseSettings):
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
     agent_prompt_version: int = Field(default=2, ge=1)
     plan_max_candidates: int = Field(default=20, ge=1, le=200)
+    # Extra candidates for all recovery revisions together; the first solve keeps its
+    # full allowance and the complete planning request still shares one deadline.
+    plan_max_recovery_candidates: int = Field(default=5, ge=0, le=200)
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
