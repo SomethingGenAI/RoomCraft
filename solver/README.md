@@ -42,6 +42,10 @@ other side is low. Diagonal entrances use the full checker. Roof shortfalls are 
 up to whole centimetres, matching the checker; that value is not an exact measured ceiling
 height. Fixed collisions refer to the saved position. A generic globally infeasible result
 may have no measured cause; an arbitrary rejected trial or timeout cannot invent one.
+In particular, generic packing/access failures for unpinned items do not yet have
+quantified explanations. The 300 × 250 cm item in the synthetic 300 × 300 cm room
+returns infeasible without conflict amounts. This limit is recorded for team review in
+[decisions](../docs/decisions.md); proposal §5 / K2 explanation coverage remains partial.
 
 `roomcraft_solver.recovery.solve_with_recovery` first removes the lowest-priority eligible
 optional item, then requests a substitution through the caller's validated adapter if needed.
@@ -49,6 +53,15 @@ It preserves must-have, owned and pinned items and their purchase identities, ne
 budget, and stops after three revision rounds. The optional delivery resolver must re-price
 each exact revised basket; it cannot change fulfilment mode, chosen store or destination.
 This hook is backend code, not a new agent tool.
+Every solve, including the initial selection, gets the full remaining time and candidate
+allowance. Recovery does not reserve fractions for later rounds. Exhaustion stops before
+removal or substitution. Without an adapter, up to three eligible optional items may be
+removed, one per revision. An early timeout/search-limit result that leaves resources
+can still try a simpler selection or substitute; its feedback explicitly says feasibility
+is unknown. Returning no substitute then stops rather than claiming proven infeasibility.
+
+Re-solving currently places unpinned items from scratch. A previous-position soft penalty
+is a separate K3 follow-up in decisions; movement stability is not implemented here.
 
 ## Geometry and independent checks
 
