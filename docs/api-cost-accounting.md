@@ -111,3 +111,11 @@ agent_unavailable / planning_ledger_binding_unavailable. The trusted adapter mus
 honour the ledger contract; callable-shape validation cannot audit arbitrary adapters.
 Compound/general edits use B's existing loop with the same request ledger. This is local
 request accounting, not shared session/global enforcement or measured KPI achievement.
+## 4 December: current B generation behavior
+
+The A foundation now incorporates B42 e4982ed, including Zishan's d22b6c8 follow-up:
+a generation answer whose reported cost overruns the allowance is retained because it was
+already sent and paid for. The overrun stays charged and the next reservation refuses any
+further call. The embedding producer still withholds an over-cap vector; the branches do
+not silently equate these behaviors. Mandatory furniture fit/access/budget checks remain
+separate. This is per-operation accounting, not a shared user/global allowance or K6 result.
