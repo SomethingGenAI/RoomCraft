@@ -664,3 +664,17 @@ retained for later retries. Known wish/colour count and text limits are checked 
 intake. This removes redundant calls and stale intent, not the remaining live generation
 or overall first/edit latency acceptance. Shared owners Nam(A), Zishan/Ishani(B), Dennis UI
 review. No layout/CSS, new tool/session service or prompt promotion is introduced.
+## 3 December: intake completion guard (Nam)
+
+After inspecting B44 head b708670 (its cold planning-client fix is already separate), the
+JSON intake adapter still discarded generation finish status. GeminiJsonLLM now releases
+text only for STOP, using the existing LLMError for every cut-off, blocked, unknown or
+missing-status answer. This runs after GeminiClient has settled the sent attempts, preserving
+known charges or unknown-usage reservations and the actual retry/fallback request count.
+An incomplete response is not retried as malformed JSON. No prompt promotion, model loop,
+shared schema or placement/budget rule changes are introduced.
+
+Boundary owners: Nam (A integration), Zishan/Ishani (B intake/planning). The corresponding
+adapter/service/HTTP regressions are offline, synthetic provider outcomes. Human changed-head
+review, end-to-end browser/real-database acceptance and KPI evaluation remain pending;
+root owns the separately authorized frontend history/cache and live-acceptance work.
