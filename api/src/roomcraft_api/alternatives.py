@@ -129,11 +129,12 @@ def find_similar_for_less(
     excluded.update(ranking.excluded)
     candidates = [hit for hit in ranking.hits if hit.product_id != original.id]
     used_solver_candidates = 0
+    tried_products = 0
     incomplete_solve = False
     for hit in candidates:
         remaining = limits.solve.time_limit_s - (monotonic() - started)
         candidate_budget = limits.solve.max_candidates - used_solver_candidates
-        if len(attempts) >= limits.max_products or remaining <= 0 or candidate_budget <= 0:
+        if remaining <= 0 or candidate_budget <= 0:
             return finish(
                 "limited", "Search resource limit reached; remaining alternatives are unknown."
             )
@@ -166,12 +167,15 @@ def find_similar_for_less(
         if candidate.total_cents() >= source_report.total_cents:
             attempts.append(AlternativeAttempt(product_id=hit.product_id, outcome="not_cheaper"))
             continue
+        if tried_products >= limits.max_products:
+            return finish("limited", "Placement product limit reached; remaining fits are unknown.")
         remaining = limits.solve.time_limit_s - (monotonic() - started)
         if remaining <= 0:
             return finish("limited", "Search deadline reached before placement.")
         solve_limits = limits.solve.model_copy(
             update={"time_limit_s": remaining, "max_candidates": candidate_budget}
         )
+        tried_products += 1
         result = solve_layout(room, candidate, candidate_context, solve_limits)
         used_solver_candidates += result.attempts
         attempts.append(
@@ -187,7 +191,21 @@ def find_similar_for_less(
         if monotonic() - started > limits.solve.time_limit_s:
             return finish("limited", "Search deadline reached; late candidate was not released.")
         if result.status in {"error", "invalid_input"}:
-            return finish("error", "Alternative could not be verified; search stopped.")
+            report = result.report
+            if report is not None and (
+                not report.complete
+                or report.passed
+                or report.input_issues
+                or any(
+                    violation.code not in {"UNPLACED_ITEM", "NO_WALKWAY"}
+                    for violation in report.violations
+                )
+            ):
+                return finish("error", "Trusted context or independent verification failed.")
+            # This candidate supplies no fit claim. Earlier options retain their own
+            # exact passed reports; the caller must revalidate before accepting one.
+            incomplete_solve = True
+            continue
         if result.status in {"timeout", "search_limit"}:
             incomplete_solve = True
         if result.status != "verified":

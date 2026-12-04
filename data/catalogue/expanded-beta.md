@@ -68,6 +68,42 @@ totals and session readback passed. This is software integration evidence, not p
 
 ## Handoff
 
+The 2 December review still finds no eligible wardrobe, bookcase/shelf or chest with real
+door/drawer motion evidence. ROO-104/105 track those substantive coverage gaps; ROO-106
+(Thanh) tracks the second retailer. An owned wardrobe may satisfy a requirement through
+confirmed metadata, but a clothes rail does not silently substitute for a wardrobe.
+The proposed 100-selection mix is recorded in decisions.md; existing facts are unchanged.
+
+An assessment at **2 December 2026, 00:00 UTC** gives 78 delivery-eligible products at
+80331, zero at 80333, and 80 self-transport-eligible products at 80333. This reuses existing
+dated evidence; it is not new stock observation. Refresh operation and broader destination
+evidence remain ROO-35. Choosing self-transport must be explicit.
+
+### Deliberate set for later cheaper-alternative evaluation
+
+These 20 source selections each have at least three cheaper, currently eligible same-category
+merchandise choices under that dated self-transport assessment. Complete bed/bulb prices
+come from compiled snapshots, not bare-frame prices. This selects future test inputs;
+it does not establish fit for a real room, three successful substitutions or human style
+similarity. Variant alternatives are not independent product families. Reassess after refresh.
+
+| Category | IKEA article IDs (catalogue prefix ikea_) |
+| --- | --- |
+| Desk | 00582442, 10571532, 80507627 |
+| Chair | 00457235, 00590480, 00635167 |
+| Complete bed | 19564339, 80608122 |
+| Side table | 20569977, 80619880, 40619882 |
+| Coffee table | 30500355, 00541418, 70239710 |
+| Armchair | 20523611, 50521682 |
+| Complete floor lamp | 00321317, 10559257, 30405042, 90303106 |
+
+“Find similar for less” ranks within the same category, then compares the complete delivered
+basket before spending a placement attempt. More-expensive or unquotable replacements do
+not consume the product limit; one shared time and solver-candidate budget still bounds
+the search. An isolated failed candidate leaves earlier independently verified options
+available with a limited result. Trusted-input mismatches, incomplete checking and geometry
+disagreement block the result. Accepting an option still requires current-state verification.
+
 | Owner | Next work |
 | --- | --- |
 | A with agents | Maintain and review sources, refresh observations, extend catalogue/geometry with meaningful boundary tests, and consume portable vectors. Keep unsupported facts excluded. |

@@ -11,8 +11,10 @@ from google.genai import _extra_utils, errors, types
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.llm_client import (
+    MIN_ATTEMPT_S,
     GeminiClient,
     LLMConfigError,
+    LLMDeadlineError,
     LLMRequestError,
     LLMSpendLimitError,
     LLMUnavailableError,
@@ -441,3 +443,93 @@ def test_plan_cost_ledger_uses_the_session_cap() -> None:
     settings = Settings(_env_file=None, session_spend_cap_eur=0.5)
     assert plan_cost_ledger(settings).cap_eur == Decimal("0.5")
     assert plan_cost_ledger(settings.model_copy(update={"session_spend_cap_eur": 0})).cap_eur == 0
+
+
+# --- per-call timeout bounded by the request's deadline (K6, Ishani's #36 follow-up) ------
+
+
+def sent_timeout_ms(config: object) -> int | None:
+    options = getattr(config, "http_options", None)
+    return None if options is None else options.timeout
+
+
+def test_far_deadline_keeps_the_client_timeout() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    client.generate("hello", purpose="agent", deadline=clock.now + 100)
+    assert sent_timeout_ms(models.configs[0]) is None  # the client default LLM_TIMEOUT_S
+
+
+def test_near_deadline_cuts_the_call_timeout_to_the_time_left() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    client.generate("hello", purpose="agent", deadline=clock.now + 12.5)
+    assert client.settings.llm_timeout_s == 30
+    assert sent_timeout_ms(models.configs[0]) == 12_500
+
+
+def test_too_little_time_left_sends_and_reserves_nothing() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    spend = ledger("1")
+    with pytest.raises(LLMDeadlineError) as caught:
+        priced(client).generate(
+            "hello", purpose="agent", ledger=spend, deadline=clock.now + MIN_ATTEMPT_S / 2
+        )
+    assert caught.value.requests_sent == 0
+    assert models.calls == [] and not spend.entries
+
+
+def test_cut_short_timeout_stops_without_fallback_or_cooldown() -> None:
+    # The model was only given the time left, so its timeout says nothing about the model.
+    clock = Clock()
+    client, models = make(
+        {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("unused")]}, clock=clock
+    )
+    with pytest.raises(LLMDeadlineError) as caught:
+        client.generate("hello", purpose="agent", deadline=clock.now + 5)
+    assert caught.value.requests_sent == 1
+    assert models.calls == [PRIMARY]
+    assert not client.is_cooling_down(PRIMARY)
+
+
+def test_full_length_timeout_still_switches_to_the_fallback() -> None:
+    clock = Clock()
+    client, models = make(
+        {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("from lite")]}, clock=clock
+    )
+    result = client.generate("hello", purpose="agent", deadline=clock.now + 100)
+    assert (models.calls, result.used_fallback) == ([PRIMARY, FALLBACK], True)
+    assert sent_timeout_ms(models.configs[1]) is None
+
+
+def test_busy_retry_backoff_does_not_run_past_the_deadline() -> None:
+    clock = Clock()
+    busy = api_error(503, "UNAVAILABLE")
+    client, models = make({PRIMARY: [busy, ok("late")], FALLBACK: [ok("unused")]}, clock=clock)
+    with pytest.raises(LLMDeadlineError) as caught:
+        # 1.5 s left: the first attempt runs; after the 1 s backoff less than MIN_ATTEMPT_S is left
+        client.generate("hello", purpose="agent", deadline=clock.now + 1.5)
+    assert caught.value.requests_sent == 1
+    assert models.calls == [PRIMARY]
+
+
+def test_caller_http_options_are_kept_when_the_timeout_is_cut() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    config = types.GenerateContentConfig(
+        http_options=types.HttpOptions(headers={"x-test": "1"}), temperature=0.2
+    )
+    client.generate("hello", purpose="agent", config=config, deadline=clock.now + 8)
+    sent = models.configs[0]
+    assert sent.http_options.timeout == 8_000 and sent.http_options.headers == {"x-test": "1"}
+    assert sent.temperature == 0.2
+    assert config.http_options.timeout is None  # the caller's config is not changed
+
+
+def test_ledger_bound_client_passes_the_deadline() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    bound = priced(client).with_ledger(ledger("1"))
+    bound.generate("hello", purpose="agent", deadline=clock.now + 4)
+    assert sent_timeout_ms(models.configs[0]) == 4_000

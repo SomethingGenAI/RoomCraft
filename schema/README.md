@@ -1,8 +1,11 @@
 # RoomCraft shared schema (v1)
 
-The additive CatalogueMedia, CatalogueThemeHints and recommendation/RAG request/result
+The additive CatalogueMedia and recommendation/RAG request/result
 contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
-media rights and proposed aesthetics remain distinct; none replaces plan verification.
+media rights and style ranking remain distinct; none replaces plan verification. The unused
+proposed theme schema/tooling is preserved on [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
+with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
+Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
 
 The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
 operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
@@ -153,3 +156,5 @@ validated backend results; a model may propose IDs/preferences but cannot supply
 acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
 Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
 Ishani (B); human integration review is pending.
+
+Request-only normalized aliases are deduplicated in input order only for at most seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.
