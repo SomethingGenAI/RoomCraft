@@ -336,6 +336,14 @@ class GeminiClient:
         attempt reserves first; LLMSpendLimitError means the allowance is used up.
         """
         safe_config = without_automatic_function_calling(config)
+        if self.settings.llm_thinking_level is not None:
+            safe_config = safe_config.model_copy(
+                update={
+                    "thinking_config": types.ThinkingConfig(
+                        thinking_level=types.ThinkingLevel(self.settings.llm_thinking_level.upper())
+                    )
+                }
+            )
         # Preserve caller tools/thought signatures, but callers cannot expand output/spend.
         safe_config = safe_config.model_copy(
             update={

@@ -3,6 +3,7 @@
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -66,6 +67,8 @@ class Settings(BaseSettings):
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
     llm_max_output_tokens: int = Field(default=2048, gt=0, le=8192)
+    # Optional provider setting; leave unset to preserve the model's default.
+    llm_thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
     # Bound the complete serialized generation input, including tools/history/system text.
     llm_max_input_bytes: int = Field(default=32768, gt=0, le=131072)
     # Prices for cost logging (K6); cost is logged as unknown while these are unset.

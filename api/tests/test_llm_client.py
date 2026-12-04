@@ -226,6 +226,32 @@ def test_automatic_function_calling_is_always_off(config: object) -> None:
         assert sent.temperature == 0.2  # other settings are kept
 
 
+def test_configured_thinking_level_preserves_tools_and_output_bound() -> None:
+    client, models = make({PRIMARY: [ok("complete")]})
+    client.settings = Settings(_env_file=None, gemini_api_key="test-key", llm_thinking_level="low")
+    client.generate(
+        "hello",
+        purpose="agent",
+        config=types.GenerateContentConfig(tools=[_python_tool], max_output_tokens=8192),
+    )
+    sent = models.configs[0]
+    assert sent.thinking_config.thinking_level == types.ThinkingLevel.LOW
+    assert sent.max_output_tokens == 2048
+    assert sent.tools and _extra_utils.should_disable_afc(sent)
+
+
+def test_unset_thinking_level_preserves_caller_configuration() -> None:
+    client, models = make({PRIMARY: [ok("complete")]})
+    client.generate(
+        "hello",
+        purpose="agent",
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.MEDIUM)
+        ),
+    )
+    assert models.configs[0].thinking_config.thinking_level == types.ThinkingLevel.MEDIUM
+
+
 # --- cooldown of the primary after an outage (K6: one timeout per outage, not per turn) ------
 
 

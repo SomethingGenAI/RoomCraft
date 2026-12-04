@@ -705,3 +705,19 @@ Inspection disproved the suspected duplicate-root renewal defect: compile_assemb
 charges the refreshed base once, rejects self-purchases and retains dated component prices.
 An executable valid-assembly regression confirms that behavior, including an older component
 observation. No renewal, source approval or commercial policy was changed in this slice.
+
+## 4 December: optional Gemini thinking setting from actual cut-off evidence (Nam)
+
+A real synthetic-room intake returned MAX_TOKENS: 1,963 thinking tokens and 71 output
+ tokens under the unchanged 2,048-token cap. The completion guard rejected its truncated
+JSON. Google's documented thinking controls list low/medium/high for gemini-3.8-flash
+(default medium): https://aistudio.google.com/docs/thinking, checked 4 December.
+
+LLM_THINKING_LEVEL is now optional configuration. Unset preserves provider/caller defaults;
+a configured level preserves tools, disabled automatic dispatch, one candidate and the
+existing output, timeout and spend bounds. Nam's ignored local environment uses low for
+bounded development smoke only. No prompt, global default, fallback or budget was promoted.
+A same-brief retry completed intake in 4.25s and a verified plan in 20.80s, total EUR303.98.
+That single development case is not prompt-quality, UAT or K6 evidence. A later pinned
+cheaper-desk edit failed after a solver timeout/provider HTTP400 and remains under diagnosis.
+Owners: Nam (A integration), Zishan/Ishani (B provider/planning); human review pending.
