@@ -1,15 +1,17 @@
 """One catalogue retrieval path for Picks, replacements and grounded agent context.
 
 Query embeddings come from B's confirmed producer. This module never calls a model,
-chooses room coordinates, supplies an order quote or returns a verified room plan.
+chooses room coordinates or supplies an order quote.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from datetime import datetime
 
+from roomcraft_schema import Plan, Room, VerificationContext
+from roomcraft_schema.alternatives import AlternativeSearchLimits, AlternativeSearchResult
 from roomcraft_schema.catalogue import BedAccessProfile, CatalogueFile
 from roomcraft_schema.commerce import FulfilmentMode
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
@@ -23,6 +25,7 @@ from roomcraft_schema.recommendations import (
     ProductFeedback,
 )
 
+from .alternatives import find_similar_for_less
 from .catalogue import catalogue_snapshot_id, validate_catalogue
 from .catalogue_media import CatalogueMediaIndex, photo_status
 from .config import Settings
@@ -55,6 +58,35 @@ class CatalogueRecommender:
         self._media_hash = content_hash(self._media.model_dump_json().encode())
         self._like_weight = settings.catalogue_like_weight
         self._pass_weight = settings.catalogue_pass_weight
+
+    def cheaper_edit(
+        self,
+        room: Room,
+        source: Plan,
+        context: VerificationContext,
+        limits: AlternativeSearchLimits,
+        *,
+        target_item_id: str,
+        as_of: datetime,
+        bed_access_profile: BedAccessProfile,
+        exclude_product_ids: Collection[str],
+    ) -> AlternativeSearchResult:
+        """Use the current product vectors for an explicitly cheaper item swap."""
+        return find_similar_for_less(
+            room,
+            source,
+            context,
+            self._catalogue,
+            self._vectors,
+            self._space,
+            limits,
+            target_item_id=target_item_id,
+            as_of=as_of,
+            bed_access_profile=bed_access_profile,
+            media={record.product_id: record for record in self._media.products},
+            require_lower_item_price=True,
+            exclude_product_ids=exclude_product_ids,
+        )
 
     def recommend(
         self,

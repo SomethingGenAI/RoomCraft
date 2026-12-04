@@ -20,6 +20,7 @@ facts come from the shared schema's ``Violation``; money is shown as on the Revi
 from __future__ import annotations
 
 import re
+import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Protocol, Self
@@ -122,11 +123,24 @@ def _run_json_task[M: _Out](
     values: Mapping[str, PromptValue],
     model: type[M],
     purpose: str,
+    *,
+    deadline: float | None = None,
 ) -> tuple[M, LLMResult]:
     prompt = load_prompt(prompt_name, 1)
+    config = json_config(model)
+    if deadline is not None:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise LLMOutputError(prompt.id, "time_limit")
+        config.http_options = types.HttpOptions(
+            timeout=max(1, int(remaining * 1000)),
+            retry_options=types.HttpRetryOptions(attempts=1),
+        )
     result = client.generate(
-        prompt.render(**values), purpose=purpose, config=json_config(model), prompt_id=prompt.id
+        prompt.render(**values), purpose=purpose, config=config, prompt_id=prompt.id
     )
+    if deadline is not None and time.monotonic() >= deadline:
+        raise LLMOutputError(prompt.id, "time_limit")
     if result.finish_reason != "STOP":
         raise LLMOutputError(prompt.id, f"incomplete reply (finish_reason={result.finish_reason})")
     try:
@@ -183,7 +197,11 @@ def check_edit(command: EditCommand, plan: PlanContext) -> EditDecision:
 
 
 def interpret_edit(
-    client: TextGenerator, user_message: str, plan: PlanContext
+    client: TextGenerator,
+    user_message: str,
+    plan: PlanContext,
+    *,
+    deadline: float | None = None,
 ) -> tuple[EditDecision, LLMResult]:
     command, result = _run_json_task(
         client,
@@ -196,6 +214,7 @@ def interpret_edit(
         },
         EditCommand,
         purpose="edit",
+        deadline=deadline,
     )
     return check_edit(command, plan), result
 
