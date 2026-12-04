@@ -16,6 +16,7 @@ from roomcraft_schema import (
 )
 from roomcraft_schema.commerce import DeliveryContext, DeliveryRule, FulfilmentMode
 from roomcraft_solver.checker import verify_plan
+from roomcraft_solver.placement import solve_layout
 from roomcraft_solver.recovery import solve_with_recovery
 
 
@@ -55,6 +56,29 @@ def _oversize(plan: Plan, context: VerificationContext) -> None:
     large = context.products["test_product"].model_copy(update={"w_cm": 400, "d_cm": 400})
     context.products["test_product"] = large
     plan.items[0].snapshot = large
+
+
+def test_initial_solve_keeps_fitting_optional_items_with_full_candidate_budget(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    _add_optional(plan, context, "opt1", 2, 0)
+    _add_optional(plan, context, "opt2", 3, 0)
+    for item in plan.items[1:]:
+        snapshot = context.products[item.product_id]
+        snapshot.w_cm, snapshot.d_cm, snapshot.front_clearance_cm = 150, 100, 20
+        item.snapshot = snapshot.model_copy(deep=True)
+    limits = SolveLimits(time_limit_s=5, max_candidates=20)
+    standalone = solve_layout(room, plan, context, limits)
+    assert standalone.status == "verified", standalone
+    # This real search needs more work than the old one-quarter allowance.
+    assert 5 < standalone.attempts <= limits.max_candidates
+    recovered = solve_with_recovery(room, plan, context, limits)
+    assert recovered.status == "verified", recovered
+    assert len(recovered.attempts) == 1
+    final = recovered.attempts[0].result.plan
+    assert {item.id for item in final.items} == {"cabinet", "opt1", "opt2"}
+    assert recovered.attempts[0].result.attempts == standalone.attempts
+    assert verify_plan(room, final, context).passed
 
 
 def test_drops_lowest_priority_optional_first(
@@ -377,7 +401,7 @@ def test_delivery_time_and_candidate_budget_are_shared_across_attempts(
         assert trusted.model_dump(exclude={"delivery"}) == context.model_dump(exclude={"delivery"})
         clock[0] += 0.1
         return SolveResult(
-            status="infeasible",
+            status="infeasible" if len(solves) == 1 else "search_limit",
             reason="Authored resource test",
             elapsed_s=0.1,
             attempts=min(2, current_limits.max_candidates),
@@ -393,9 +417,109 @@ def test_delivery_time_and_candidate_budget_are_shared_across_attempts(
         substitute=lambda proposal, _: proposal,
     )
     assert result.status == "stopped"
-    assert result.feedback.reason == "Request resource budget exhausted before substitution."
+    assert "Request resource budget exhausted before revision." in result.feedback.reason
     assert len(callbacks) == len(solves) == 2
     assert [s.time_limit_s for s in solves] == pytest.approx([4.5, 3.9])
     assert [s.max_candidates for s in solves] == [3, 1]
     assert sum(a.result.attempts for a in result.attempts) == 3
     assert [a.revision_round for a in result.attempts] == [0, 1]
+
+
+@pytest.mark.parametrize("unresolved", ["search_limit", "timeout"])
+def test_exhausted_search_cannot_drop_optional_or_call_adapter(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    unresolved: str,
+) -> None:
+    _add_optional(plan, context, "first", 2, 0)
+    _add_optional(plan, context, "last", 3, 0)
+    clock = [0.0]
+    calls = []
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def crowded(
+        room: Room, selection: Plan, trusted: VerificationContext, attempt_limits: SolveLimits
+    ) -> SolveResult:
+        calls.append(attempt_limits)
+        if unresolved == "timeout":
+            clock[0] += attempt_limits.time_limit_s
+        return SolveResult(
+            status=unresolved,
+            attempts=attempt_limits.max_candidates if unresolved == "search_limit" else 0,
+            elapsed_s=attempt_limits.time_limit_s if unresolved == "timeout" else 0.01,
+            reason="Not found within limits.",
+        )
+
+    def forbidden(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        pytest.fail("exhausted request must stop before substitution")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", crowded)
+    result = solve_with_recovery(room, plan, context, limits, substitute=forbidden)
+    assert result.status == "stopped"
+    assert len(calls) == len(result.attempts) == 1
+    assert calls[0].max_candidates == limits.max_candidates
+    assert calls[0].time_limit_s == limits.time_limit_s
+    assert result.feedback.removable_item_ids == ["last", "first"]
+    assert result.attempts[0].removed_item_id is None
+    assert result.attempts[0].result.plan is None
+    assert sum(a.result.attempts for a in result.attempts) <= limits.max_candidates
+    assert result.attempts[0].result.conflicts == []
+    assert result.feedback.reason.startswith(f"Feasibility is unknown ({unresolved}):")
+    if unresolved == "timeout":
+        assert result.feedback.remaining_time_s == 0
+    else:
+        assert result.feedback.remaining_candidates == 0
+
+
+def test_no_adapter_can_remove_three_optional_items_after_proven_failures(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    for name, priority in [("first", 2), ("middle", 3), ("last", 4)]:
+        _add_optional(plan, context, name, priority)
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == "verified"
+    assert [a.removed_item_id for a in result.attempts] == [None, "last", "middle", "first"]
+    assert all(a.result.status == "infeasible" for a in result.attempts[:3])
+    assert all(a.result.conflicts[0].code == "OVER_BUDGET" for a in result.attempts[:3])
+    assert {i.id for i in result.attempts[-1].result.plan.items} == {"cabinet"}
+    assert verify_plan(room, result.attempts[-1].result.plan, context).passed
+
+
+@pytest.mark.parametrize("unresolved", ["search_limit", "timeout"])
+def test_substitution_after_early_unresolved_result_is_labelled_unknown(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    monkeypatch: pytest.MonkeyPatch,
+    unresolved: str,
+) -> None:
+    clock = [0.0]
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def early_unresolved(*_: object) -> SolveResult:
+        # Grid-policy rejection or early CP-SAT UNKNOWN need not spend all request work.
+        clock[0] += 0.1
+        return SolveResult(
+            status=unresolved, reason="Early unresolved result.", attempts=0, elapsed_s=0.1
+        )
+
+    calls = []
+
+    def substitute(proposal: Plan, feedback: RecoveryFeedback) -> None:
+        calls.append(feedback)
+        assert feedback.reason.startswith(f"Feasibility is unknown ({unresolved}):")
+        assert feedback.violations == []
+        assert feedback.remaining_time_s == pytest.approx(4.9)
+        assert feedback.remaining_candidates == limits.max_candidates
+        return None
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", early_unresolved)
+    result = solve_with_recovery(room, plan, context, limits, substitute=substitute)
+    assert len(calls) == 1
+    assert result.status == "stopped"
+    assert result.attempts[-1].result.status == unresolved
+    assert result.feedback.reason.startswith(f"Feasibility is unknown ({unresolved}):")

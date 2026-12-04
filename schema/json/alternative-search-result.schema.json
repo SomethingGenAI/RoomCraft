@@ -1419,6 +1419,19 @@
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
         },
+        "context_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trusted verification context identity. Legacy records require rechecking."
+        },
         "total_cents": {
           "description": "Product prices plus order charges or legacy per-item delivery.",
           "minimum": 0,

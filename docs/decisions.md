@@ -61,6 +61,17 @@ Awaiting review; move to Accepted when approved.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
 - 2 December, Luis review #16 / Nam implementation: expose proven selection/fixed-placement conflicts through `SolveResult.conflicts` and recovery feedback. Numeric facts remain in code; unresolved searches and arbitrary rejected candidates cannot establish a measured global cause. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review of this extension is pending.
 
+- 4 December, [Luis re-review #16](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6189440363) / Nam correction:
+  retain an explicit diagnostic limit rather than assign a closest trial's shortfall to
+  every layout. Measured conflicts cover fixed-placement collisions and simple proven
+  selection bounds (budget, item envelope/ceiling and entrance width/headroom). They do
+  not yet quantify generic packing/access failures for freely moving items. A 300 × 250 cm
+  unpinned item in the synthetic 300 × 300 cm room can be proved infeasible without a
+  measured global cause; code returns no invented centimetres. This leaves proposal §5 /
+  K2's quantified conflict explanation only partially implemented. A trial diagnostic could
+  be added separately with explicit trial identity and wording; it is not a proven repair
+  or global cause. Nam/Luis (A), Ishani (B) must review this limitation before acceptance.
+
 ## Settle with implementation
 
 PR 2 editor draft (30 Nov 2026, Dennis's requested UI migration): reuse the room types
@@ -97,6 +108,7 @@ reserved zones remain clear. These are frontend draft rules awaiting backend rec
 | Wish/intake schema — B with a reviewer from A | ROO-16 review item 6: a `Wish` model (budget, must-have categories, style text and presets). Code copies the budget into the plan and checks that the selection covers the wished must-haves, so the LLM no longer decides alone what is a must-have. Also the structured output for the wish-extraction accuracy target. |
 | Revision tracking (K2) — A+B | ROO-16 review item 7: whether `parent_plan_id`, `revision_round` and `resolved_by` (rule/agent) live in the plan schema or only in the request log table. |
 | Chat edits (K3) — B with A | ROO-16 review item 8: whether swap/pin/add/remove are `propose_selection` diffs with `pinned`, or a structured `EditOp` model. A new agent tool needs a team decision. |
+| Movement stability (K3) — A with B | Luis's 4 December #16 suggestion, separate follow-up: pass an exact previously verified plan to a soft movement objective for retained unpinned items (Manhattan position distance plus rotation penalty), below explicit layout preferences. Define identity/edit semantics and weights with B, including the grid-trial fallback that currently clears the objective; test local edits, explicit preference precedence and hard-fit precedence. No previous-position objective or consumer integration is implemented in this correction. |
 | Scope: 3D view and photo editing — team, before the midterm | Subgroup B's meeting planned a 3D view and a photo/2D/3D toggle (ROO-57, ROO-58) and moving furniture in photos (ROO-50, ROO-88, ROO-89). The proposal and AGENTS list 3D/AR as out of scope this semester; the inspiration photo and drag and drop are in. Needs a team decision before those tickets start; the schema has no 3D or photo fields. |
 | Evaluation — A+B | Disjoint dev/test paths, freeze manifest, commands, independent checker and isolated baseline; how K4 presents valid layouts while preserving raw baseline failures. |
 
@@ -414,3 +426,25 @@ A saved successful 28 November HTTPS acquisition is linked from
 [the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
 This is historical access evidence, distinct from live source freshness and human review.
 Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+## 3 December review correction: release context and bounded recovery
+
+Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
+Ishani must review the changed contract. Verification.context_hash binds the full
+trusted policy, products, access, delivery, required items and pins. Legacy records
+remain readable but cannot pass can_show_plan without a new context-bound check.
+The existing independent checker context serialization is moved into the shared
+schema, retaining its byte identity; solver predicates remain independent.
+
+Unresolved search is unknown feasibility. Recovery may remove an eligible optional
+item and retry within at most three revisions, without inventing a geometric cause.
+Without an adapter, code may remove up to three eligible optional items, one per
+revision. Time and candidates remain one total request allowance. The initial
+apportioning across rounds is superseded by Nam's 4 December correction following
+Luis's re-review: every solve gets the full remaining allowance, including the first
+attempt. Exhausted time/candidates stop before any removal or adapter call; only work
+actually left over can fund a revision. Early unresolved results may request a
+substitution with feedback explicitly labelled unknown feasibility. If the adapter
+returns no proposal, recovery stops with the original timeout/search-limit outcome;
+it does not claim a proven substitution need. Invalid input and errors still stop. These code
+corrections do not establish human source validation, live integration or K2 results.
