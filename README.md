@@ -22,6 +22,9 @@ review assertions are automated; completed human source/use and physical review 
 80 photo grants remain unconfirmed, so display URLs are withheld. The dated three-selection
 input remains historical evidence. [Operator source refresh](data/catalogue/refresh.md) produces
 unapproved candidates while preserving source dates and immutable evidence.
+The [catalogue operator workflow](docs/catalogue-operator.md) connects DB export, due-fact
+checks, saved-source staging/resume, review and preview/explicit atomic publication.
+It uses the existing modules and hands changed media/vector inputs to Thanh.
 
 A bounded real Gemini/Neon generation passed exact fit/access/budget checks in an authored
 500 × 400 cm room. A subsequent cheaper edit preserved the pinned item but **failed the cheaper

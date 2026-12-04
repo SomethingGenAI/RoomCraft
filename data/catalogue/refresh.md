@@ -1,5 +1,10 @@
 # Operator-run catalogue refresh
 
+The [operator workflow](../../docs/catalogue-operator.md) now connects current/check,
+saved capture, resumable stage, exact review, export and preview/explicit publication.
+Use it for repeatable batches and new-candidate handoff; the component commands below
+remain available. Source/cadence/rights acceptance and actual renewal are separate.
+
 ## Recommended maintenance route (proposed, ROO-35)
 
 Luis owns operation and Neon import; Nam owns A's validation fixes. Keep the current
