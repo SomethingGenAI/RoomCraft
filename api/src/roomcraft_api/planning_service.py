@@ -367,10 +367,20 @@ def _cheaper_edit(
     except LLMSpendLimitError:
         return PlanningOutcome("spend_limit", "PLAN_API_SPEND_LIMIT")
     except LLMOutputError as exc:
+        logger.warning(
+            "cheaper_edit_interpretation_rejected task=%s reason=%s", exc.task, exc.reason
+        )
         if exc.reason == "time_limit":
             return PlanningOutcome("agent_incomplete", "time_limit")
-        return PlanningOutcome("agent_unavailable", "Could not interpret the cheaper-item edit.")
-    except (LLMConfigError, LLMRequestError, LLMUnavailableError):
+        return PlanningOutcome(
+            "agent_incomplete", "The cheaper-item edit was incomplete. Please try again."
+        )
+    except (LLMConfigError, LLMRequestError, LLMUnavailableError) as exc:
+        logger.warning(
+            "cheaper_edit_provider_unavailable error=%s requests_sent=%s",
+            type(exc).__name__,
+            getattr(exc, "requests_sent", 0),
+        )
         return PlanningOutcome("agent_unavailable", "Could not interpret the cheaper-item edit.")
     ops = decision.command.operations
     if (

@@ -1,3 +1,4 @@
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -9,6 +10,15 @@ from .config import get_settings
 from .db import close_pool, get_pool
 from .intake.routes import router as intake_router
 from .planning_routes import router as planning_router
+
+# Uvicorn configures its own loggers. Keep request timing/cost/rejection metadata
+# visible under the documented default command as well as operator log configs.
+api_logger = logging.getLogger("roomcraft_api")
+api_logger.setLevel(logging.INFO)
+if not api_logger.hasHandlers():
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(levelname)s %(name)s %(message)s"))
+    api_logger.addHandler(handler)
 
 
 @asynccontextmanager

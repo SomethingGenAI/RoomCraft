@@ -237,3 +237,38 @@ def test_correct_cheaper_target_preserves_other_products_and_soft_preferences(
     assert next(p for p in result.outcome.plan.placements if p.item == "item_bed") == next(
         p for p in previous.placements if p.item == "item_bed"
     )
+
+
+def test_malformed_edit_output_is_incomplete_without_a_fit_claim() -> None:
+    from roomcraft_api.llm_client import Usage
+
+    data = desk_edit()
+
+    class Malformed:
+        def with_ledger(self, ledger: PlanCostLedger) -> "Malformed":
+            return self
+
+        def generate(self, *args: object, **kwargs: object) -> LLMResult:
+            return LLMResult(
+                text="{}",
+                model="offline",
+                purpose="edit",
+                usage=Usage(),
+                latency_s=0,
+                used_fallback=False,
+                finish_reason="STOP",
+            )
+
+    _, _, _, _, as_of = load_real_inputs()
+    result = run_planning(
+        data,
+        Malformed(),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=PlanCostLedger(Decimal("1")),
+        now=lambda: as_of,
+    )
+    assert result.outcome.status == "agent_incomplete"
+    assert (
+        not result.outcome.released and result.outcome.plan is None and result.explanation is None
+    )
