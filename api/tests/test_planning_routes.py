@@ -308,16 +308,19 @@ def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:
 
 
 def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Keep B44's real-dependency regression; A owns a lazy transport per request.
+    # Keep B44's real-dependency regression; the app owns its lazy shared transport.
+    from fastapi import FastAPI, Request
     from pydantic import SecretStr
 
     from roomcraft_api import planning_routes
     from roomcraft_api.llm_client import GeminiClient
 
     settings = SETTINGS.model_copy(update={"gemini_api_key": SecretStr("test-key")})
-    dependency = planning_routes.get_plan_client(settings)
-    client = next(dependency)
+    application = FastAPI()
+    request = Request({"type": "http", "app": application})
+    client = planning_routes.get_plan_client(request, settings)
     assert isinstance(client, GeminiClient)
+    assert planning_routes.get_plan_client(request, settings) is client
     closed = []
     original_close = client.close
 
@@ -326,7 +329,8 @@ def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.Monke
         original_close()
 
     monkeypatch.setattr(client, "close", close)
-    dependency.close()
+    planning_routes.close_plan_client(application)
+    planning_routes.close_plan_client(application)
     assert closed == [True]
 
 

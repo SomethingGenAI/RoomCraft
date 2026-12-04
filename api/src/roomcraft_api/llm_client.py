@@ -46,6 +46,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
+from threading import Lock
 from typing import Any
 
 from google import genai
@@ -309,6 +310,7 @@ class GeminiClient:
     ) -> None:
         self.settings = settings or get_settings()
         self._client = client
+        self._client_lock = Lock()
         self._retry_delay_s = retry_delay_s
         if cooldown_s is None:
             cooldown_s = self.settings.llm_primary_cooldown_s
@@ -319,28 +321,32 @@ class GeminiClient:
 
     @property
     def client(self) -> genai.Client:
-        if self._client is None:
-            key = self.settings.gemini_api_key
-            if key is None or not key.get_secret_value():
-                raise LLMConfigError("GEMINI_API_KEY is not set (see .env.example).")
-            # Retries are done here, not by the SDK, so fallback and logging stay in one place.
-            self._client = genai.Client(
-                api_key=key.get_secret_value(),
-                http_options=types.HttpOptions(
-                    timeout=int(self.settings.llm_timeout_s * 1000),
-                    retry_options=types.HttpRetryOptions(attempts=1),
-                ),
-            )
-        return self._client
+        # Sync planning requests may reach an unused shared client concurrently.
+        with self._client_lock:
+            if self._client is None:
+                key = self.settings.gemini_api_key
+                if key is None or not key.get_secret_value():
+                    raise LLMConfigError("GEMINI_API_KEY is not set (see .env.example).")
+                # SDK retries stay off; the generation loop owns retries and accounting.
+                self._client = genai.Client(
+                    api_key=key.get_secret_value(),
+                    http_options=types.HttpOptions(
+                        timeout=int(self.settings.llm_timeout_s * 1000),
+                        retry_options=types.HttpRetryOptions(attempts=1),
+                    ),
+                )
+            return self._client
 
     def is_cooling_down(self, model: str) -> bool:
         return self._clock() < self._cooling_until.get(model, float("-inf"))
 
     def close(self) -> None:
         """Close an initialized SDK transport; an unused client needs no construction."""
-        if self._client is not None:
-            self._client.close()
+        with self._client_lock:
+            client = self._client
             self._client = None
+            if client is not None:
+                client.close()
 
     def models_in_order(self, model: str | None = None) -> list[str]:
         """Primary model (or the override), then the connection fallback if it differs.

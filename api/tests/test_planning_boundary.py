@@ -126,7 +126,8 @@ def test_default_http_dependency_constructs_cold_client_and_closes_it(
             assert reply.json()["status"] == ("agent_unavailable" if unavailable else "verified"), (
                 reply.json()
             )
-            assert len(created) == 1 and closed == [True]
+            assert len(created) == 1 and closed == []
+        assert closed == [True]
     finally:
         app.dependency_overrides.clear()
 

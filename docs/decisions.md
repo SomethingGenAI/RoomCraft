@@ -589,6 +589,20 @@ See [backend review and sourced configuration](planning-boundary-review-2026-12-
 Boundary owners: Nam (A), Zishan/Ishani (B); changed-head human review and paid/live acceptance
 are pending. The parent-managed EUR5 authorization is separate from per-request accounting.
 
+### 4 December follow-up: planning client lifetime
+
+Zishan's PR48 review identified that the request-scoped client above reset primary-model
+cooldown between HTTP requests. The app now lazily retains one GeminiClient across planning
+requests and closes its initialized SDK transport at app shutdown. Initialization and close
+are locked; generation remains concurrent. Each request still constructs its own cost ledger
+and passes its deadline through the existing planning service and ledger-bound client view.
+There is no shared session/global allowance or new planning loop. Unsupported requests and
+manual verification still need no provider construction. Runtime configuration changes require
+an app restart so the shared client's key/tariffs cannot disagree with request accounting.
+This supersedes the earlier transport-lifetime choice only; fit/access/budget release, retry,
+model and deadline rules remain in the existing code. Owners: Nam (A), Zishan/Ishani (B);
+changed-head review and combined live acceptance remain pending.
+
 ## 3 December: deterministic manual Furnish checks (Nam)
 
 The user's necessary UI-integration authorization requires checking manual catalogue edits

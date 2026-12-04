@@ -71,3 +71,23 @@ stable input rejection code, including early preflight and initial embedding tim
 orchestrator/recovery metrics remain intact. This logging-only follow-up passed 31 focused
 service/boundary/limit cases and five strengthened zero-provider/logging assertions. The full
 2,332-pass result above precedes this follow-up; the full suite was not repeated for logging.
+
+## 4 December follow-up: transport lifetime
+
+Zishan's PR48 review found a regression in the historical request-scoped choice above:
+recreating GeminiClient discarded primary cooldown after each HTTP request. The app now
+retains one lazy client until shutdown, with locked app/SDK initialization and close. A
+fake-clock HTTP regression reproduces primary failure → fallback, then direct fallback on
+the next request, with independent request ledgers and no per-request transport close. Cold
+startup, unsupported-must-have preflight and manual verification remain provider-free.
+Changing runtime configuration requires restart; request accounting must not use a different
+tariff/key from the retained client. Generation, solver/release and the existing request
+deadline/spend semantics are unchanged. This development-only follow-up does not establish
+K6, provider availability, human review or a shared allowance across requests.
+
+Validation for this follow-up: 100 focused lifetime/HTTP/client/boundary cases passed;
+full Python 2,600 passed, 49 PostgreSQL skipped. Full Ruff, 242-file format check,
+settings JSON and whitespace passed. The first full run exposed two historical assertions
+expecting per-request closure; those successful/outage cases now assert no close inside the
+request and one close after shutdown. No new provider, database or held-out call occurred.
+Parent integration owns the combined PostgreSQL, browser and configured CI checks.

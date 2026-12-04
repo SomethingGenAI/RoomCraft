@@ -9,6 +9,7 @@ from .catalogue_routes import router as catalogue_router
 from .config import get_settings
 from .db import close_pool, get_pool
 from .intake.routes import router as intake_router
+from .planning_routes import close_plan_client
 from .planning_routes import router as planning_router
 
 # Uvicorn configures its own loggers. Keep request timing/cost/rejection metadata
@@ -22,9 +23,14 @@ if not api_logger.hasHandlers():
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    yield
-    close_pool()
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    try:
+        yield
+    finally:
+        try:
+            close_plan_client(application)
+        finally:
+            close_pool()
 
 
 app = FastAPI(title="RoomCraft API", lifespan=lifespan)
