@@ -42,3 +42,12 @@ and image/motion/installation evidence remain human/source-owner work under ROO-
 Luis retains existing coordination; any authorized teammate may operate the tool. Thanh
 retains full embedding/retrieval lead. No recurring scheduler or live-stock assurance.
 Passing software tests is implementation evidence; human acceptance and KPIs remain separate.
+
+## Neon readback after Nam's database clarification
+
+A subsequent read-only check of the configured Neon target succeeded with
+transaction_read_only=on: 80 products, 80 media and 80 vectors; 78 eligible at 80331.
+Catalogue and bundle IDs match the 3 December import in the live-catalogue runbook.
+This confirms the existing store can read the main database; it performs no migration,
+renewal or publication and does not identify the Neon branch as production/development.
+The no-call statements in the earlier implementation record precede this later readback.
