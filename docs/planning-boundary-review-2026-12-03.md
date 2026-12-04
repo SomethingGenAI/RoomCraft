@@ -91,3 +91,22 @@ settings JSON and whitespace passed. The first full run exposed two historical a
 expecting per-request closure; those successful/outage cases now assert no close inside the
 request and one close after shutdown. No new provider, database or held-out call occurred.
 Parent integration owns the combined PostgreSQL, browser and configured CI checks.
+
+## 4 December follow-up: final request metrics and edit routing
+
+The earlier separate minimal service-log choice above is superseded by one common request
+record after final release eligibility. Overall elapsed time, JSON interpretation answers
+(including invalid/late output), sent failed requests, conservative spend and actual
+alternative statuses/candidates/code attempts are retained without invented agent rounds.
+Standalone orchestrator logging remains the default. The service validates explicit budget
+binding before any embedding or generation and binds the request once; missing/broken
+capability returns a structured configuration outcome after zero-call input preflight.
+
+Conservative single-swap routing preserves existing target/source/price/delivered-total,
+pin/Pass/dislike/preference guards. Compound, negated and general requests now reach B's
+existing loop, not a second planner or an inappropriate one-item clarification. Authored
+regressions use the real catalogue, placement and checker to verify routing and retained
+required/pinned items; they do not establish general edit semantic correctness or human K3
+acceptance. No agent tools, UI, model/prompts, catalogue facts or published embeddings change.
+Final validation is recorded in the AI usage log; parent owns combined PostgreSQL/browser/CI
+and publication. Nam (A), Zishan/Ishani (B) retain changed-boundary review responsibility.

@@ -45,6 +45,7 @@ from roomcraft_schema import (
     Room,
     SolveLimits,
 )
+from roomcraft_schema.alternatives import AlternativeAttempt
 from roomcraft_schema.catalogue import CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy, CheckReport, VerificationContext
 from roomcraft_schema.commerce import PurchaseIdentity
@@ -60,7 +61,13 @@ from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
 from .embedding_provider import EmbeddingFailure
-from .llm_client import LLMConfigError, LLMRequestError, LLMSpendLimitError, LLMUnavailableError
+from .llm_client import (
+    LLMConfigError,
+    LLMRequestError,
+    LLMResult,
+    LLMSpendLimitError,
+    LLMUnavailableError,
+)
 from .llm_tasks import TextGenerator, format_eur
 from .prompts import load_prompt
 
@@ -118,6 +125,11 @@ class PlanningOutcome:
     elapsed_s: float = 0.0
     # Safe structured rejection (reason, IDs, recovery) for the caller; never raw user text.
     rejection: dict[str, object] | None = None
+    # Actual non-agent work; JSON interpretation and code alternatives are not agent rounds.
+    interpretation_results: list[LLMResult] = field(default_factory=list)
+    failed_interpretation_requests: int = 0
+    alternative_attempts: list[AlternativeAttempt] = field(default_factory=list)
+    alternative_search_status: str | None = None
 
     @property
     def released(self) -> bool:
@@ -372,6 +384,8 @@ def plan_room(
     settings: Settings | None = None,
     ledger: PlanCostLedger | None = None,
     time_limit_s: float | None = None,
+    ledger_bound: bool = False,
+    log_request: bool = True,
 ) -> PlanningOutcome:
     """Run one planning request. Only a ``verified`` outcome carries a plan.
 
@@ -385,7 +399,9 @@ def plan_room(
     """
     settings = settings or get_settings()
     started = time.monotonic()
-    if ledger is not None:
+    # The service binds once before embeddings. Only trusted callers that have already
+    # bound this same ledger may use ledger_bound; standalone callers retain the default.
+    if ledger is not None and not ledger_bound:
         bind = getattr(client, "with_ledger", None)
         if bind is None:
             raise TypeError("plan_room: a ledger needs a client with with_ledger()")
@@ -402,7 +418,8 @@ def plan_room(
         )
         for key, value in values.items():
             setattr(outcome, key, value)
-        _log(outcome, ledger)
+        if log_request:
+            log_planning_request(outcome, ledger)
         return outcome
 
     try:
@@ -492,36 +509,52 @@ def input_status(exc: TurnStateError) -> PlanningStatus:
     return "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
 
 
-def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
-    """K2/K6 request log: timing, rounds, resolution source, rejections, tokens. No content."""
+def log_planning_request(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
+    """One K2/K6 final request record of actual calls/attempts; never model content.
+
+    llm_calls retains its answered-call meaning. llm_requests also counts failed provider
+    attempts, whose unknown usage remains conservatively charged to the ledger. Invalid
+    or late JSON answers still count as answered calls, never as agent rounds.
+    """
     attempts = outcome.recovery.attempts if outcome.recovery else []
-    llm = [r for a in outcome.agent_rounds for r in a.llm_results]
+    alternatives = outcome.alternative_attempts
+    llm = [r for a in outcome.agent_rounds for r in a.llm_results] + outcome.interpretation_results
+    failed = (
+        sum(len(r.failed_attempts) for r in llm)
+        + sum(a.failed_llm_requests for a in outcome.agent_rounds)
+        + outcome.failed_interpretation_requests
+    )
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
         "solve_statuses=%s solve_candidates=%s solve_candidate_budget=%s "
-        "tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
-        "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d ledger_eur=%s",
+        "alternative_search_status=%s "
+        "tool_rejections=%s input_rejection=%s llm_calls=%d llm_requests=%d fallback_calls=%d "
+        "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d "
+        "cached_tokens=%d tool_use_prompt_tokens=%d ledger_eur=%s",
         outcome.status,
         outcome.elapsed_s,
         len(outcome.agent_rounds),
         max(0, len(attempts) - 1),
-        [a.resolved_by for a in attempts],
-        [a.result.status for a in attempts],
-        [a.result.attempts for a in attempts],
+        [a.resolved_by for a in attempts] + ["code" for _ in alternatives],
+        [a.result.status for a in attempts] + [a.outcome for a in alternatives],
+        [a.result.attempts for a in attempts] + [a.solver_candidates for a in alternatives],
         (sum(a.result.attempts for a in attempts) + outcome.recovery.feedback.remaining_candidates)
         if outcome.recovery
         else None,
+        outcome.alternative_search_status,
         [reason for a in outcome.agent_rounds for reason in a.rejections],
         outcome.rejection["reason"] if outcome.rejection else None,
         len(llm),
+        len(llm) + failed,
         sum(r.used_fallback for r in llm),
         # Busy retries and fallback attempts before an answer: sent, but without usage, so
         # the token sums cover answered calls only (the ledger keeps their reservation).
         # A call cut off by the time budget has no result; its round counts its requests.
-        sum(len(r.failed_attempts) for r in llm)
-        + sum(a.failed_llm_requests for a in outcome.agent_rounds),
+        failed,
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),
+        sum(r.usage.cached_tokens for r in llm),
+        sum(r.usage.tool_use_prompt_tokens for r in llm),
         None if ledger is None else ledger.accounted_eur,
     )

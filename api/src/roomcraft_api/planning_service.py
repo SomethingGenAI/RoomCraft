@@ -44,7 +44,7 @@ from roomcraft_schema import (
     Room,
     SolveLimits,
 )
-from roomcraft_schema.alternatives import AlternativeSearchLimits
+from roomcraft_schema.alternatives import AlternativeAttempt, AlternativeSearchLimits
 from roomcraft_schema.catalogue import BedAccessProfile, CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy, VerificationContext
 from roomcraft_schema.commerce import FulfilmentMode
@@ -71,18 +71,56 @@ from .llm_client import (
     LLMConfigError,
     LLMDeadlineError,
     LLMRequestError,
+    LLMResult,
     LLMSpendLimitError,
     LLMUnavailableError,
     plan_cost_ledger,
 )
-from .llm_tasks import LLMOutputError, PlanContext, TextGenerator, interpret_edit
-from .orchestrator import PlanningInputs, PlanningOutcome, input_status, plan_room
+from .llm_tasks import (
+    LLMOutputError,
+    PlanContext,
+    TextGenerator,
+    bind_request_ledger,
+    interpret_edit,
+)
+from .orchestrator import (
+    PlanningInputs,
+    PlanningOutcome,
+    input_status,
+    log_planning_request,
+    plan_room,
+)
 
 _CHEAPER_EDIT = re.compile(
     r"\b(?:cheaper|less expensive|lower[- ](?:priced?|cost)|more affordable|less costly)\b",
     re.IGNORECASE,
 )
 _EDIT_CLAUSE = re.compile(r"[.;!?,]|\b(?:but|however|while)\b|\b(?:and )?keep\b", re.IGNORECASE)
+_OTHER_EDIT = re.compile(
+    r"\b(?:add|remove|move|rotate|pin|unpin|delete|reposition|another|also)\b", re.IGNORECASE
+)
+_NEGATED_CHEAPER = re.compile(
+    r"\b(?:not|never|don't|do not|no|without|avoid|instead of)\b", re.IGNORECASE
+)
+_KEEP_CLAUSE = re.compile(r"\b(?:and )?keep\b[^.;!?]*", re.IGNORECASE)
+
+
+def _single_cheaper_request(message: str) -> bool:
+    """Conservative shortcut routing, not a general language-intent classifier.
+
+    Additional actions, conjunctions and negation use B's existing agent loop. Explicit
+    keep clauses are compatible with one swap; typed interpretation still checks the
+    target and operation. Unclear targets remain clarifications in that shortcut.
+    """
+    if len(_CHEAPER_EDIT.findall(message)) != 1 or _OTHER_EDIT.search(message):
+        return False
+    swap_text = _KEEP_CLAUSE.sub("", message)
+    clauses = [c.strip() for c in _EDIT_CLAUSE.split(swap_text) if c.strip()]
+    if len(clauses) != 1 or re.search(r"\b(?:and|or|plus)\b", clauses[0], re.IGNORECASE):
+        return False
+    match = _CHEAPER_EDIT.search(clauses[0])
+    return match is not None and not _NEGATED_CHEAPER.search(clauses[0][: match.start()])
+
 
 logger = logging.getLogger(__name__)
 
@@ -333,12 +371,23 @@ def _cheaper_edit(
     message: str,
     client: TextGenerator,
     runtime: CatalogueRuntime,
-    ledger: PlanCostLedger,
     settings: Settings,
     deadline: float,
     state: TurnState,
     now: Callable[[], datetime],
 ) -> PlanningOutcome:
+    interpretations: list[LLMResult] = []
+    failed_requests = 0
+    alternative_attempts: list[AlternativeAttempt] = []
+    alternative_status: str | None = None
+
+    def done(outcome: PlanningOutcome) -> PlanningOutcome:
+        outcome.interpretation_results = interpretations
+        outcome.failed_interpretation_requests = failed_requests
+        outcome.alternative_attempts = alternative_attempts
+        outcome.alternative_search_status = alternative_status
+        return outcome
+
     products = {p.id: p for p in runtime.catalogue.products}
     categories = {
         item.id: products[item.product_id].category
@@ -348,56 +397,58 @@ def _cheaper_edit(
     try:
         # The model names the target. Catalogue facts and the solver decide the replacement.
         decision, interpretation = interpret_edit(
-            client.with_ledger(ledger),  # type: ignore[attr-defined]
+            client,
             message,
             PlanContext(
                 categories,
                 data.owned_item_categories,
                 previous.pinned_item_ids,
-                frozenset(categories.values()),
+                runtime.recommender.catalogue_categories,
             ),
             deadline=deadline,
         )
-        logger.info(
-            "cheaper_edit llm_calls=%d failed_llm_requests=%d usage_complete=%s ledger_eur=%s",
-            1 + len(interpretation.failed_attempts),
-            len(interpretation.failed_attempts),
-            not interpretation.failed_attempts,
-            ledger.accounted_eur,
-        )
-    except LLMSpendLimitError:
-        return PlanningOutcome("spend_limit", "PLAN_API_SPEND_LIMIT")
+        interpretations.append(interpretation)
+    except LLMSpendLimitError as exc:
+        failed_requests = exc.requests_sent
+        return done(PlanningOutcome("spend_limit", "PLAN_API_SPEND_LIMIT"))
     except LLMDeadlineError as exc:
-        logger.info("cheaper_edit time_limit failed_llm_requests=%d", exc.requests_sent)
-        return PlanningOutcome("agent_incomplete", "time_limit")
+        failed_requests = exc.requests_sent
+        return done(PlanningOutcome("agent_incomplete", "time_limit"))
     except LLMOutputError as exc:
+        if exc.result is not None:
+            interpretations.append(exc.result)
         logger.warning(
             "cheaper_edit_interpretation_rejected task=%s reason=%s", exc.task, exc.reason
         )
         if exc.reason == "time_limit":
-            return PlanningOutcome("agent_incomplete", "time_limit")
-        return PlanningOutcome(
-            "agent_incomplete", "The cheaper-item edit was incomplete. Please try again."
+            return done(PlanningOutcome("agent_incomplete", "time_limit"))
+        return done(
+            PlanningOutcome(
+                "agent_incomplete", "The cheaper-item edit was incomplete. Please try again."
+            )
         )
     except (LLMConfigError, LLMRequestError, LLMUnavailableError) as exc:
+        failed_requests = getattr(exc, "requests_sent", 0)
         logger.warning(
             "cheaper_edit_provider_unavailable error=%s requests_sent=%s",
             type(exc).__name__,
             getattr(exc, "requests_sent", 0),
         )
-        return PlanningOutcome("agent_unavailable", "Could not interpret the cheaper-item edit.")
+        return done(
+            PlanningOutcome("agent_unavailable", "Could not interpret the cheaper-item edit.")
+        )
     ops = decision.command.operations
     if (
         not decision.accepted
         or len(ops) != 1
         or (ops[0].action, ops[0].change) != ("swap", "cheaper")
     ):
-        return PlanningOutcome(
-            "user_action_required", "Name one item to replace with a cheaper one."
+        return done(
+            PlanningOutcome("user_action_required", "Name one item to replace with a cheaper one.")
         )
     target = ops[0].item_id
     if target is None or target not in categories:
-        return PlanningOutcome("user_action_required", "Choose a catalogue item to replace.")
+        return done(PlanningOutcome("user_action_required", "Choose a catalogue item to replace."))
     cheaper_clauses = [
         clause for clause in _EDIT_CLAUSE.split(message) if _CHEAPER_EDIT.search(clause)
     ]
@@ -417,17 +468,17 @@ def _cheaper_edit(
         )
     }
     if len(named_categories) > 1 or len(named_items) > 1:
-        return PlanningOutcome(
-            "user_action_required", "Name one item to replace with a cheaper one."
+        return done(
+            PlanningOutcome("user_action_required", "Name one item to replace with a cheaper one.")
         )
     if named_items and target not in named_items:
-        return PlanningOutcome("user_action_required", "Confirm which item to replace.")
+        return done(PlanningOutcome("user_action_required", "Confirm which item to replace."))
     if len(named_categories) == 1 and categories[target] not in named_categories:
-        return PlanningOutcome("user_action_required", "Confirm which item to replace.")
+        return done(PlanningOutcome("user_action_required", "Confirm which item to replace."))
     if list(categories.values()).count(categories[target]) > 1 and target not in named_items:
-        return PlanningOutcome("user_action_required", "Specify which item to replace.")
+        return done(PlanningOutcome("user_action_required", "Specify which item to replace."))
     if target in previous.pinned_item_ids:
-        return PlanningOutcome("user_action_required", "Unpin the item before replacing it.")
+        return done(PlanningOutcome("user_action_required", "Unpin the item before replacing it."))
 
     source = previous.plan.model_copy(
         update={
@@ -444,7 +495,7 @@ def _cheaper_edit(
 
     current = check_manual_plan(data, source, runtime, now=now)
     if not current.outcome.released:
-        return current.outcome
+        return done(current.outcome)
     assert current.outcome.plan is not None and current.outcome.context is not None
     trusted = current.outcome.plan
     old_items = {item.id: item for item in source.items}
@@ -452,8 +503,10 @@ def _cheaper_edit(
         isinstance(item, CatalogueItem) and item.snapshot != old_items[item.id].snapshot
         for item in trusted.items
     ):
-        return PlanningOutcome(
-            "user_action_required", "Refresh the current plan before replacing an item."
+        return done(
+            PlanningOutcome(
+                "user_action_required", "Refresh the current plan before replacing an item."
+            )
         )
     item_ids = {item.id for item in trusted.items}
     targets = (
@@ -466,9 +519,11 @@ def _cheaper_edit(
         or (preference.target is not None and preference.target not in targets)
         for preference in source.preferences
     ):
-        return PlanningOutcome(
-            "user_action_required",
-            "Refresh the current layout preferences before replacing an item.",
+        return done(
+            PlanningOutcome(
+                "user_action_required",
+                "Refresh the current layout preferences before replacing an item.",
+            )
         )
     # Like prior poses, these are bounded user-supplied soft preferences, never
     # verification authority. The alternatives path rechecks and solves this plan.
@@ -482,10 +537,12 @@ def _cheaper_edit(
         if set(product.style_tags) & state.disliked_attribute_tags
     }
     if not passed.isdisjoint(context.pinned_product_ids.values()):
-        return PlanningOutcome("user_action_required", "Unpin the furniture you passed on first.")
+        return done(
+            PlanningOutcome("user_action_required", "Unpin the furniture you passed on first.")
+        )
     remaining = deadline - time.monotonic()
     if remaining <= 0:
-        return PlanningOutcome("not_verified", "The cheaper-item search ran out of time.")
+        return done(PlanningOutcome("not_verified", "The cheaper-item search ran out of time."))
     alternatives = runtime.recommender.cheaper_edit(
         data.room,
         source,
@@ -500,30 +557,32 @@ def _cheaper_edit(
         bed_access_profile=data.destination.bed_access_profile,
         exclude_product_ids=excluded,
     )
-    logger.info(
-        "cheaper_edit search_status=%s solver_candidates=%d attempt_statuses=%s resolver=code",
-        alternatives.status,
-        sum(attempt.solver_candidates for attempt in alternatives.attempts),
-        [attempt.outcome for attempt in alternatives.attempts],
-    )
+    alternative_attempts = alternatives.attempts
+    alternative_status = alternatives.status
     if alternatives.alternatives:
         option = alternatives.alternatives[0]
-        return PlanningOutcome(
-            "verified",
-            "Verified a cheaper replacement.",
-            plan=option.result.plan,
-            report=option.result.report,
-            context=option.context,
+        return done(
+            PlanningOutcome(
+                "verified",
+                "Verified a cheaper replacement.",
+                plan=option.result.plan,
+                report=option.result.report,
+                context=option.context,
+            )
         )
     if alternatives.status == "invalid_input":
-        return PlanningOutcome(
-            "user_action_required", "Refresh the current plan before replacing an item."
+        return done(
+            PlanningOutcome(
+                "user_action_required", "Refresh the current plan before replacing an item."
+            )
         )
     if alternatives.status == "complete":
-        return PlanningOutcome(
-            "not_verified", "No cheaper replacement passed the fit and budget checks."
+        return done(
+            PlanningOutcome(
+                "not_verified", "No cheaper replacement passed the fit and budget checks."
+            )
         )
-    return PlanningOutcome("not_verified", "The search did not verify a cheaper replacement.")
+    return done(PlanningOutcome("not_verified", "The search did not verify a cheaper replacement."))
 
 
 def run_planning(
@@ -569,15 +628,10 @@ def run_planning(
                 }
                 explanation = None
         elapsed = time.monotonic() - started
-        # Include preflight/initial embedding time and zero-call rejections. B's orchestrator
-        # still logs detailed model/recovery metrics for requests that reach its loop.
-        logger.info(
-            "planning_service status=%s elapsed_s=%.2f ledger_eur=%s input_rejection=%s",
-            outcome.status,
-            elapsed,
-            ledger.accounted_eur,
-            (outcome.rejection or {}).get("reason"),
-        )
+        # One authoritative record after the final release reassessment, including
+        # preflight/embedding time. Standalone plan_room retains its default logging.
+        outcome.elapsed_s = elapsed
+        log_planning_request(outcome, ledger)
         return PlanningResult(outcome, explanation, ledger.accounted_eur, elapsed)
 
     validation = validate_catalogue(
@@ -637,19 +691,26 @@ def run_planning(
                     },
                 )
             )
+        if time.monotonic() >= deadline:
+            return finish(PlanningOutcome("agent_incomplete", "time_limit"))
+        try:
+            bound_client = bind_request_ledger(client, ledger)
+        except LLMConfigError:
+            return finish(
+                PlanningOutcome("agent_unavailable", "planning_ledger_binding_unavailable")
+            )
         previous = data.previous
         if (
             previous is not None
             and previous.change_request
-            and _CHEAPER_EDIT.search(previous.change_request)
+            and _single_cheaper_request(previous.change_request)
         ):
             outcome = _cheaper_edit(
                 data,
                 previous,
                 previous.change_request,
-                client,
+                bound_client,
                 runtime,
-                ledger,
                 settings,
                 deadline,
                 state,
@@ -707,12 +768,14 @@ def run_planning(
                 previous_plan=data.previous.plan if data.previous is not None else None,
             )
             outcome = plan_room(
-                client,
+                bound_client,
                 ToolDispatcher(state, search=search),
                 inputs,
                 settings=settings,
                 ledger=ledger,
                 time_limit_s=max(0, deadline - time.monotonic()),
+                ledger_bound=True,
+                log_request=False,
             )
     except TurnStateError as exc:
         return finish(PlanningOutcome(input_status(exc), exc.reason, rejection=exc.as_result()))
