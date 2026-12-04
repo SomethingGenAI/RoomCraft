@@ -649,3 +649,17 @@ the explicit missing_must_have rejection. Once a plan has verified, required-ite
 still reverts. Geometry/budget/source/pin failures never release a plan. The real Neon manual
 path passed desktop/mobile with synthetic entered dimensions; live generation encountered
 HTTP504 and remains incomplete. No source/physical/human approval is inferred from tests.
+
+## 4 December: price observations in catalogue and shopping lines (Nam)
+
+The existing Picks and Furnish text now shows source price-check dates without a layout/CSS
+change. A complete-product catalogue card uses the oldest observation among its base and
+required purchases. The additive ShoppingLine.price_checked_at is optional for compatibility;
+current server output copies each trusted purchase date or single-product snapshot date.
+Missing legacy dates display as unavailable; neither plan time nor source renewal becomes a
+fabricated component date. Shared owners Nam (A), Zishan/Ishani (B); Dennis reviews rendering.
+
+Inspection disproved the suspected duplicate-root renewal defect: compile_assembly already
+charges the refreshed base once, rejects self-purchases and retains dated component prices.
+An executable valid-assembly regression confirms that behavior, including an older component
+observation. No renewal, source approval or commercial policy was changed in this slice.

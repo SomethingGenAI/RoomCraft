@@ -153,3 +153,11 @@ validated backend results; a model may propose IDs/preferences but cannot supply
 acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
 Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
 Ishani (B); human integration review is pending.
+
+## Price observation dates
+
+ShoppingLine.price_checked_at is an additive optional source date. Current backend output
+retains each verified component purchase date; missing legacy dates stay unavailable.
+CatalogueProductView.price_checked_at is the oldest actual included price observation for
+the complete product, not the frame date alone. Plan verification does not renew prices.
+Owners: Nam (A), Zishan/Ishani (B); Dennis for rendering review.
