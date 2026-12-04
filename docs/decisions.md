@@ -649,3 +649,18 @@ the explicit missing_must_have rejection. Once a plan has verified, required-ite
 still reverts. Geometry/budget/source/pin failures never release a plan. The real Neon manual
 path passed desktop/mobile with synthetic entered dimensions; live generation encountered
 HTTP504 and remains incomplete. No source/physical/human approval is inferred from tests.
+
+## 4 December: unused theme prototype outside the application path (Nam)
+
+Nam's accepted core-first review scope parks the unused proposed-theme schema, coverage
+helper, hint JSON and isolated tests outside the active application. They had no planning,
+recommender or frontend consumer; only package exports, schema generation and their own
+tests referenced them. PR28 and its source commit remain intact. The dated catalogue gap
+analysis stays in the app documentation with immutable archival links and no claim of
+current eligibility or human style approval.
+
+Source attribute tags, actual image/text embeddings, retrieval/feedback/RAG, catalogue/media
+provenance and mandatory fit/budget verification are unchanged. No new model tool, hard
+theme filter, catalogue observation, approval or prompt version is introduced. Shared
+owners: Nam (A), Zishan/Ishani (B). Human review remains pending; optional revival needs
+the existing vocabulary/source decision and fresh consumer/quality checks.
