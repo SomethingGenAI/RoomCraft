@@ -54,6 +54,31 @@ def test_ideas_aliases_are_input_only_in_generated_contracts() -> None:
         WishExtraction(reply="Okay.", must_haves=["shelf", "lamp"])
 
 
+@pytest.mark.parametrize(
+    "selected,expected",
+    [
+        (["shelf", "shelving", "lamp", "lighting"], ["shelving", "lighting"]),
+        (["Bed", "bed", "Desk", "desk"], ["bed", "desk"]),
+        (["lamp", "bed", "lighting", "shelf", "shelving"], ["lighting", "bed", "shelving"]),
+        (["bed"] * 7, ["bed"]),
+    ],
+)
+def test_selected_category_aliases_are_deduplicated_in_input_order(
+    selected: list[str], expected: list[str]
+) -> None:
+    request = SharedRequest(wishes=["A study room"], must_have=selected)
+    assert request.must_have == expected
+
+
+@pytest.mark.parametrize(
+    "selected",
+    [["bed"] * 8, ["shelf", "shelving"] * 4, ["lamp"] * 8],
+)
+def test_raw_selection_limit_precedes_deduplication(selected: list[str]) -> None:
+    with pytest.raises(ValidationError):
+        SharedRequest(wishes=["A study room"], must_have=selected)
+
+
 def test_unsupported_shelf_must_have_blocks_partial_plan() -> None:
     result = propose(WishProfile(must_haves=["desk", "shelving"]))
     assert result["reason"] == "unsupported_must_have"
