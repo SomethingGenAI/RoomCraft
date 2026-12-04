@@ -433,3 +433,18 @@ A saved successful 28 November HTTPS acquisition is linked from
 [the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
 This is historical access evidence, distinct from live source freshness and human review.
 Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+## 3 December review correction: release context and bounded recovery
+
+Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
+Ishani must review the changed contract. Verification.context_hash binds the full
+trusted policy, products, access, delivery, required items and pins. Legacy records
+remain readable but cannot pass can_show_plan without a new context-bound check.
+The existing independent checker context serialization is moved into the shared
+schema, retaining its byte identity; solver predicates remain independent.
+
+Unresolved search is unknown feasibility. Recovery may remove an eligible optional
+item and retry within at most three revisions, without inventing a geometric cause.
+Time and candidates remain one total request allowance, apportioned across remaining
+rounds when revisions are possible. Invalid input and errors still stop. These code
+corrections do not establish human source validation, live integration or K2 results.
