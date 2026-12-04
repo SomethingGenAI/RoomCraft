@@ -1,145 +1,184 @@
-# Round-7 review disposition audit — 3 December 2026
+# Round-7 review disposition audit — updated 4 December 2026
 
-Read-only audit at 20:16 UTC of all 16 original Nam PRs, their discussion/inline reviews,
-current published descriptions, relevant B follow-ups and Linear history. This is a
-**working disposition ledger**, not reviewer approval or goal completion. Local code is
-not treated as published, and software checks are not human/source/KPI evidence.
+Read-only external recheck completed at 16:09 UTC of all 16 original A PRs and ten relevant newer/B
+PRs. This ledger supersedes the 3 December snapshot preserved in local commit `6398caa`.
+It records implemented, published, reviewed and merged states separately. A reply, a green
+check or integration ancestry does not establish human catalogue acceptance or a KPI.
 
-Audited integration: 74b7de7 plus Nam's uncommitted duplicate-Picks fix. Published additions:
-[#45](https://github.com/SomethingGenAI/RoomCraft/pull/45) 5001f4c (DB/Picks),
-[#46](https://github.com/SomethingGenAI/RoomCraft/pull/46) 4ffd081 (profile vectors/dev evidence),
-[#47](https://github.com/SomethingGenAI/RoomCraft/pull/47) 0df1623 (source/renewal gates).
-Parent-recorded checks are 2,493 Python including PostgreSQL and 191 web before the duplicate
-fix, 192 web after it. This audit did not rerun those tests. Real Neon/Gemini/Chrome acceptance
-is in progress with Nam; there is no completed result to claim here.
+GitHub metadata, every discussion/review/inline array and review-thread state were fetched
+for #7, #16–23, #26–29, #33–35, #45–47, #15, #31, #32, #36, #38, #42 and #44: **26 PRs,
+93 discussion comments, 43 reviews, 28 inline comments and 12 threads**. REST pagination
+was exhausted; no GraphQL thread/comment page had a continuation. Empty review bodies and
+bot notices supply state/history, not additional acceptance. No external item was changed.
 
-## Original 16 PRs
+## Current merge and evidence state
 
-Each row covers the numbered requests in the linked Nam review sweep and the earlier
-reviews grouped below. Status describes inspected evidence; the last column is still work.
+- **#16 is merged to main** at `7be5fd5` (15:09:39 UTC), approved by Luis at `edd3e60`.
+  **#18 and #19 merged into #17**, at `12a0431` and `7f23905`; #17 remains open against
+  main. Luis's #17 approval covers `8e49b75`, before those later merges.
+- The current application dependency chain is **#45 → B#44 → #46 → #47 → forthcoming
+  A Furnish PR**. B44 contains #45; #46 `fb66e5d` now compares against B44, and #47
+  `186f607` compares against #46. The old #45/#44 comment's preceding bridge/theme
+  sequence requires synchronization; there is no #44 → #45 dependency.
+- Dennis's #15 `63a1461` consumes merged main/core. Compared with `561496f`, its only
+  web change is the empty wall-permission sample default required by the schema. There
+  is **no new B Furnish UI behavior** in that update. Its full local backend run still
+  could not collect 13 solver modules because of the Windows OR-Tools DLL/dependency.
+- A's inspected committed Furnish combination is `eade354`: B44 planning is reused;
+  request-owned bounded clients, exact trusted manual checks, price-observation dates,
+  catalogue clearance overlays and optional-theme removal are implemented locally.
+  Subsequent parent integration is in progress and is not claimed checked by this audit.
+- Parent-recorded real Neon/Gemini/Chrome development evidence produced a **€303.98**
+  first plan. A pinned retry passed fit/budget and preserved the bed in **13.7079 s**,
+  but the requested cheaper desk became **€44.99 from €39.99**: **cheaper intent failed**.
+  The saved manifest explicitly retains that failure and incomplete raw retry coverage.
+  Thanh's published `ROO-103/enforce-cheaper-desk-edit` `2b65793`, based on #46, has no
+  PR in this snapshot and is not yet verified integrated.
+- Fresh parent-recorded zero-model Neon/Chrome manual checks passed **€297.99 including
+  €89 delivery** for TORALD, HAUGA and SLATTUM with mattress. Four chair rotations
+  passed. A native marker-assisted 20 cm drag retained allowance shading, became
+  unverified/pending and passed a fresh check; an overlap drag was blocked locally
+  and stayed unverified. No console warning/error was reported. An actual **500 px**
+  viewport had no horizontal overflow; this is not full mobile or UAT coverage.
+  The 4 December JSON/manifests/screenshots remain untracked in the Furnish worktree's
+  `docs/testing/`; they are not yet a published PR artifact. This audit read the
+  development summaries/manifest, not a new browser or provider run.
+- #20 now publishes the unchanged-input **58/60** full-budget dev run at `1f415a0`,
+  preserving the earlier **60/60** artifact. #21 now publishes the three original raw
+  baseline failures at `8788c27`. Neither is held-out/final evidence.
 
-| PR / current published head | Evidence-backed disposition | Remaining before a complete review pass |
+## Original 16 A PRs: every sweep request
+
+Numbers below refer to the requests in each linked Nam sweep. Older reviewer requests
+are mapped separately below. “Fixed in integration” does not mean fixed on an unchanged
+legacy PR head, and none of the remaining human requirements is waived by a merge.
+
+| PR / current published head | Per-request disposition | Remaining action / owner |
 | --- | --- | --- |
-| [#7](https://github.com/SomethingGenAI/RoomCraft/pull/7#issuecomment-7382979118), 4f4fa68 | Historical monolith/index is preserved; split #16–23 exists. DB/API/Picks is now #45; planning/Furnish is local. | Update the index/critical merge order and current flow/evidence shortfalls. Do not merge the monolith. |
-| [#16](https://github.com/SomethingGenAI/RoomCraft/pull/16#issuecomment-7382966835), 7d8e5ed | Recovery now revises unresolved search/timeout within shared limits; measured solve conflicts are rendered; release binds the exact trusted context. Present in #45/local integration. | Renewed Luis/A+B review. Explain retained sourced delivery/installation checks instead of inventing a flat fee. Confirm the UI-supported subset separately. |
-| [#17](https://github.com/SomethingGenAI/RoomCraft/pull/17#issuecomment-7382967775), 350f851 | Live source path uses DB bundle → catalogue validation → trusted selection/context → solver/checker. The three-product exact basket is dated illustrative input; #45 imports the expanded 80. | Reply with the production-builder trace and distinguish low-level trusted library input from an external bypass. Record source/policy human review and postcode/physical gaps; simplify the source→validation diagram. |
-| [#18](https://github.com/SomethingGenAI/RoomCraft/pull/18#issuecomment-7382968534), 32959ac | #47 supplies reviewed commercial renewal and atomic bundle rebinding; unchanged structural dates stay unchanged. Existing UTF-8/platform fixes are retained. | Link #47 and ROO-35. Keep acquisition/JYSK extension outside the active work; document actual permitted operating method/cadence/owners. Earlier approval is not approval of #47. |
-| [#19](https://github.com/SomethingGenAI/RoomCraft/pull/19#issuecomment-7382969189), 9805efa | #45 stores catalogue/media/image vectors in Neon and local PG; #46 has real image+text vectors/dev reports; #47 reports current expiry. Alternatives counting/continuation fixes are in the application path. | Replace “reviewed 80” with automated source-checked/human-review-pending wording in title/body/current docs. Record current head-specific checks. Actual storage/motion, second-retailer, mix, physical and human style gaps remain open. |
-| [#20](https://github.com/SomethingGenAI/RoomCraft/pull/20#issuecomment-7382969954), 595673c | Door-safe slope construction and repeat-check wording are present. #43 prepares 30 synthetic rooms/90 requests, reviewed/frozen/evaluated zero; collection packs exist. | Rerun the **dev** benchmark after #16 recovery changes and publish an honest current result. Diagnose the 20/20 source audit versus 5/9 product-checker discrepancy on dev; no self-approved proposal deviation. Finish B label/request mapping and human/custody handoff. |
-| [#21](https://github.com/SomethingGenAI/RoomCraft/pull/21#issuecomment-7382970889), 6d55cb2 | Isolated baseline and evidence-retaining replay exist on this separate branch. Its docs identify three real raw geometry failures but still say the actual run directory is ignored. | Publish sanitized existing raw outputs/manifest/grades, preserving original failures/settings. A new 60-request baseline needs a **separate explicit budget**; the current €5 allowance excludes it. Keep advanced evaluation outside the app path. |
-| [#22](https://github.com/SomethingGenAI/RoomCraft/pull/22#issuecomment-7382971599), a41d0f0 | Feng Shui branch is not an ancestor of 74b7de7; current app solver/schema contain no Feng Shui implementation. Mode-off/no-loss history is preserved there. | Mark parked in description/index; no expansion now. Before revival: room-v2 mode-off fallback, no-loss paired regression and A/B usability review. Do not claim those fixes implemented. |
-| [#23](https://github.com/SomethingGenAI/RoomCraft/pull/23#issuecomment-7382972444), 419e6ff | Historical evidence stays on its branch and the original #7 source. Current app minimal-beta.md is the corrected dated version. | Correct #23's regressed minimal-beta.md and stale handoff, or clearly keep it archival and link the corrected file. Retain door/reserved-area A/B boundary table; stop making the large evidence import a product prerequisite. |
-| [#26](https://github.com/SomethingGenAI/RoomCraft/pull/26#issuecomment-7382973360), cac61ea | Its wall-anchor default, LF/UTF-8/Windows setup fixes and original authors are preserved in 74b7de7. It still anchors #27 and the published merge instructions. | Remove the separate bridge from the future merge order. Account for dependent/unique changes in a published replacement base before closing as superseded; preserve the branch. |
-| [#27](https://github.com/SomethingGenAI/RoomCraft/pull/27#issuecomment-7382974065), eb7621c | Exact media/variants are in #45; #47 requires affirmative exact-photo grant/conditions/audience assertions. All 80 actual rights remain unconfirmed and APIs withhold URLs. | Link #45/#47, genuine permission/intended-use evidence and Dennis's real desktop/mobile image acceptance. Keep ROO-101/102 open; downloading a public photo is not permission. |
-| [#28](https://github.com/SomethingGenAI/RoomCraft/pull/28#issuecomment-7382974811), 3863b2b | Coverage gap analysis is useful. Theme hints are not consumed by recommender/planning, but unused schema exports and tooling remain in the current app tree. | Park unused theme types/tooling/data on #28, retain the gap markdown, regenerate shared contracts and update the merge order. ROO-107 is still the vocabulary decision. |
-| [#29](https://github.com/SomethingGenAI/RoomCraft/pull/29#issuecomment-7382975467), 8b2e21a | #45 exposes DB-backed browse/recommendations; local #44 integration/planner searches by requested category and exact feedback. Current core/alternatives fixes are present. | Published body still overstates the branch's connection. Link actual API/Picks evidence and later published Furnish evidence; distinguish global two-card Picks from per-category planning. Remove theme/bridge prerequisites. |
-| [#33](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7382976294), c4c5dfc | Shared preflight rejects unsupported must-haves before calls; typed query failures, optional ownership rule and docstring/log fixes are present. #32 reset instruction is preserved. | Current-head conditional approval still needs merge/readback confirmation; combined-head acceptance is separate. B provides explicit alternatives/ownership UX, not silent wardrobe→rail substitution. |
-| [#34](https://github.com/SomethingGenAI/RoomCraft/pull/34#issuecomment-7382977325), e51a4d6 | Integration/logger/export history is retained; latest #33 reaches #35/#45. | Retarget only after actual prerequisites merge, or supersede with a safely published minimal base. Keep own diff/commit-specific validation clear; no B branch push. |
-| [#35](https://github.com/SomethingGenAI/RoomCraft/pull/35#issuecomment-7382978238), a0086bc | Reselection clears stale preferences and asks for new ones. Early preflight, trusted conversion, source facts and generation/embedding ledger attachment are in #45/local planner. | Publish/test local boundary/Furnish work; make one current HTTP/runbook guide and label older integration reports historical. Update body/replies without claiming the library PR itself wires UI. |
+| [#7 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/7#issuecomment-7382979118), `4f4fa68` | 1: published planning endpoint B44 and local real Furnish replace the earlier route gap; the claim that the full chain existed only in one test was too broad once B36 existed. 2: full freeze remains absent; 30 synthetic rooms/90 requests are prepared separately. 3: merged #16 fixes artificial early exhaustion but full-budget recovery still has a K2 tradeoff. 4: missing storage/motion/second retailer persists. Split/history done; no direct monolith merge. | Nam updates the historical index and critical DAG, exact flow/evidence and current owners. Its body still names older B heads, Luis as several owners and “source-reviewed” data. Keep historical counts scoped. |
+| [#16 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/16#issuecomment-7382966835), `edd3e60`, merged | 1: shared limits and unknown feasibility enforced; full remaining first solve avoids fitting optional removals. True resource exhaustion stops without a revision. 2: proven conflicts reach code-rendered explanations. 3: context-bound display gate implemented. 4: sourced delivery/installation checks retained; scope is a follow-up accepted for this merge, not a fabricated flat fee. | Luis's [approval](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6191351562) accepts the documented generic unpinned diagnostic limit. His new exhausted-budget finding remains open: 13/17 probed requests could fit after one removal. Current #20 supplies dev evidence; A/B must decide a policy within total limits. Movement stability remains separate. |
+| [#17 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/17#issuecomment-7382967775), `7f23905` | 1: production B44/A flow loads current DB bundle, validates catalogue and reconstructs facts; arbitrary trusted library contexts remain a caller responsibility, not an external bypass. 2: expanded normal tariff is consumed by the app; the three-item quote is illustrative. 3: no new scope expansion; supported application subset remains separate. Luis fixed main conflicts and the actually broken log at `4db2aa0`/`8e49b75`. | #17 remains open; approval is at `8e49b75`, before #18/#19 merges. Source/use-policy human review, wider postcode stock, desk–chair pairing, physical checks and vocabulary remain open. Current catalogue README's executable import still names the minimal file, although adjacent prose identifies expanded data; make the default runbook unambiguous. |
+| [#18 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/18#issuecomment-7382968534), `5cb38e0`, merged into #17 | 1: explicit reviewed price/stock renewal, expiry and atomic bundle rebinding are published in #47; no actual observation was renewed. 2: no acquisition/JYSK expansion; saved capture→parse→review→import remains documented. Earlier UTF-8/owner fixes and real historical receipt preserved. | Luis/source owners settle permitted operating method, cadence, genuine renewal review and production operation under ROO-35; Thanh retains second-retailer work. Merge into #17 is not current-head approval of #47 or source permission. |
+| [#19 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/19#issuecomment-7382969189), `50260bf`, merged into #17 | 1: automated source checks remain distinct from pending humans, but the legacy published title/body still overstates “reviewed.” 2: #47 assesses expiry using current date; refresh execution remains open. 3: no real wardrobe/bookcase/chest or door/drawer mechanism added. 4: actual compatible text-query vectors/paid runtime exist; enriched recipe is not promoted. Alternatives counting/continuation and per-request embedding accounting are implemented downstream. | Nam corrects current wording/default import; source humans approve demo/dev products. ROO-104/105 mix/storage, ROO-106 second retailer, ROO-107 vocabulary and ROO-108 physical checks remain. Twenty chosen cheaper merchandise inputs are not twenty human-rated fitting top-three results. |
+| [#20 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/20#issuecomment-7382969954), `1f415a0` | 1: synthetic preparation exists, but measured rooms, human language/raters and freeze are incomplete. 2: AI-authored dev wishes/edits still need two human reviews before tuning. 3: current full-budget dev benchmark is published: 58/60, with two candidate-limit failures retained and all 60 case hashes unchanged; old 60/60 preserved. | Faithful source-layout commitment remains unmet: separate source audit 20/20; product checker 5/9 representable, 11/20 unrepresentable. Diagnosis/probes are published, not an accepted proposal deviation. Review B label/request adapters and full inventory/custody; no held-out run. |
+| [#21 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/21#issuecomment-7382970889), `8788c27` | 1: twelve historical baseline files are now committed byte-for-byte, with 0/3 raw layouts passing. 2: broader 60-call baseline is not run; the current €5 scope excludes it. 3: existing optional evaluation/readiness remains on this separate branch, outside the live-flow prerequisite. | Current-code replay is incompatible: lean schema rejects historical null optional fields; optional-schema prompt reconstruction matches 0/3. Preserve raw failures and explain historical compatibility, rather than repair/regrade. Direct GitHub queries find zero checks/workflow runs attached to this head, so CI remains unconfirmed. #20's latest advance still needs ordinary integration before #21 merges. |
+| [#22 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/22#issuecomment-7382971599), `bce7602` | 1: explicitly parked outside active app. 2: v2 mode-on no-loss fallback/paired runner still not implemented. 3: active application core has no optional Feng Shui types. Akshat's separate diagonal-window scoring issue is fixed at `46ee97e`, with companion fixtures; the thread remains unresolved/outdated in GitHub. | No revival until bounded mode-off fallback, no-loss evidence and human/B cultural/use review. Fix publication is not Akshat approval. No additional principle or UI was added. |
+| [#23 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/23#issuecomment-7382972444), `419e6ff` | Historical evidence/index retained on original branches; large import is not a product prerequisite. 1: current application minimal-beta docs were corrected, but this archival head is unchanged. 2: legacy handoff still stale; door/reserved-area A/B boundary is retained. | Nam explicitly marks archival/superseded and links one newly published current flow guide, or corrects these exact files. Do not claim removing unused data validates retailer truth; preserve original contribution/evaluation history. |
+| [#26 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/26#issuecomment-7382973360), `cac61ea` | Empty wall-permission default is carried by current A integration and Dennis's #15/main sync. LF/UTF-8/platform fixes are preserved. #26 is no separate future application prerequisite. | Nam accounts for #27/#29/#34 dependents against the replacement published bases before closing as superseded. Preserve source branch and authors; no B push or branch deletion. |
+| [#27 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/27#issuecomment-7382974065), `eb7621c` | 1: course-demo permission decision/genuine grants remain absent. 2: #45 supplies DB-backed media/variant reads and fallback UI; #47 rejects non-grant assertions. Exact initial/replacement/colour IDs are wired. All 80 grants are unknown; URLs withheld. | Akshat/source humans obtain exact use/hosting/audience/conditions evidence. Dennis verifies actual granted-photo desktop/mobile rendering; ROO-101/102 remain open. Public download is not permission and placeholder acceptance is not real-photo acceptance. |
+| [#28 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/28#issuecomment-7382974811), `3863b2b` | Gap markdown is retained; unused schema exports/runtime/hints/tests are removed in local A `27e9603`, present in inspected `eade354`. #28 remains preserved proposed-theme work, outside the application dependency chain. | Publish combined removal/contracts and identify its current checks; renewed shared-boundary review remains needed. ROO-107 vocabulary is still a human/B decision; no theme labels promoted. |
+| [#29 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/29#issuecomment-7382975467), `8b2e21a` | 1: current core/alternatives fixes are in replacement A/B app path, not this unchanged legacy head. 2: #45 browse/recommendation endpoints and B44 planning use the same DB source; local Furnish preserves exact feedback. 3: global two-card Picks and per-category planning search are distinct; no global top-N claim of category coverage. | Legacy body/replies still overstate connection and obsolete bridge/theme prerequisites. Link published #45/B44 and forthcoming A Furnish evidence; desktop/mobile photo/cheaper-edit acceptance remains incomplete. |
+| [#33 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7382976294), `c4c5dfc` | 1: shared dispatcher rejects unsupported must-haves before model calls; B36 reuses it. Explicit alternative acceptance remains needed. 2: Zishan reapproved `a56d591` conditionally; #32 `b60159e` then merged at `c4c5dfc`, retaining reset instruction and log rows. All four re-review items implemented. | #33 remains open, not merged to main. Conditional implementation is evidenced by the published merge/reply, not a new approval of later app combinations. B handles explicit unsupported/owned-category UX. |
+| [#34 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/34#issuecomment-7382977325), `e51a4d6` | Prerequisite integration/export/logger fixes are retained in #35/#45; #31/#32/#33 remain open. Request to reduce its diff after prerequisites land is not yet fulfilled. | Nam retargets only after real prerequisites merge, or records equivalence to a safely published replacement base. No B/main push or authorship rewrite. |
+| [#35 sweep](https://github.com/SomethingGenAI/RoomCraft/pull/35#issuecomment-7382978238), `a0086bc` | 1: B's preference reset and explicit re-set hint retained. 2: shared early preflight retained. 3: generation/embedding request spend and planning HTTP are in B42/B44/#45; real Furnish is local, not this library PR. 4: one current guide is prepared on A `0faf6a6`, but publication/combined runbook acceptance remains. | Nam replaces current body/replies with precise library→B HTTP→A UI ownership and current evidence; older reports remain historical. Publish real flow/manual artifacts and retain cheaper-intent failure. No complete K6/shared-session claim. |
 
-## Earlier reviewer requests and their precise limits
+## Earlier and latest reviewer comments
 
-| Reviewer/source | Current disposition and next owner |
+The table identifies original comments plus their replies, and distinguishes technical
+coverage from GitHub thread closure. #16's sole inline thread is resolved/outdated; #17
+has ten threads, two resolved; #22's one thread is unresolved/outdated. Nothing was
+resolved by this audit.
+
+| Reviewer / comment | Exact disposition and evidence |
 | --- | --- |
-| [Luis #7 split/pin/drag review](https://github.com/SomethingGenAI/RoomCraft/pull/7#pullrequestreview-6128587472) | Split/history done. New app manual edits/pins are local and independently checked; rejected edits revert with a visible unverified state. Clearance while dragging is still a real-UI handoff: the current catalogue canvas adapter carries dimensions/positions, not clearance envelopes. Dennis owns renderer alignment; A supplies exact rotated use/motion facts. Separate demo checks are not real-app acceptance. |
-| [Luis #16 diagnostics](https://github.com/SomethingGenAI/RoomCraft/pull/16#discussion_r4772456231) / [scope](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6154486631) | Code renders measured facts only when proven. Necessary source tariff/complete-assembly/installation checks remain; unsupported application settings are not promised. Nam's accepted preserve-optional/core-first choice needs explicit handoff, not blanket review resolution. |
-| [Luis #17 freshness/Neon](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772953906), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773093498) | ROO-35 exists and is currently unassigned; dev-first import done in #45, renewal software #47. No production import/deployment, real renewal approval, cadence decision or automatic schedule. Earlier “Luis owner/no tables” statements are historical. |
-| [Luis #17 postcode](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772954477), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773094196) | Germany-wide tariff does not imply nationwide stock. Current delivery eligibility/UI uses 80331; additional postcode stock evidence remains a source/team task. Self-transport is not confirmed store stock. |
-| [Luis #17 basket](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772955031), [covered follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773091307) | Expanded catalogue uses general sourced tariff; the exact three-item basket stays historical. Do not replace the tariff with a guessed flat fee. |
-| [Luis #17 approvals](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772955553), [decision table](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772956116) | Nam's provisional demo choices are recorded; actual A/B human source/use-policy review remains pending. Align Proposed/Accepted/open tables and owner names without inventing sign-off. |
-| [Luis #17 desk allowance](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772956705), [physical check](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772957301) | All six desks remain no_motion; access-route reachability is not an independently declared seated-work allowance. A/B must settle the desk/chair working-space rule without double-counting or forbidding a chair in its intended working area. Physical validation is not done; ROO-108 belongs to Thanh. |
-| [Luis #17 style](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772957869), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773092862) | Source colour/material tags and vector ranking are real. Human-approved aesthetic vocabulary remains ROO-107 (Nam with Zishan/Ishani). Profile dev precision is provisional, not K4 style evidence. |
-| [Luis #17 storage](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772958534), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773092138), [#19 gaps](https://github.com/SomethingGenAI/RoomCraft/pull/19#issuecomment-7353376097) | Still zero wardrobes/bookcases/chests or real motion profiles. ROO-104/105 (Nam) cover sourceable storage and bedroom mix; ROO-106 (Thanh) covers the required second retailer. Installed gap/fixing/motion truth and physical checks may need humans. Proposed alternatives remain ineligible until supported. |
-| [Luis #18 review](https://github.com/SomethingGenAI/RoomCraft/pull/18#pullrequestreview-6155774005) | UTF-8/platform fixes are in current path. #47 implements review-bound renewal; do not expand acquisition. Answer live fetch/robots/terms questions from saved actual receipts/source notes, and distinguish agent inspection from human code review. |
-| [Luis #19 review](https://github.com/SomethingGenAI/RoomCraft/pull/19#pullrequestreview-6155792778) | Alternatives counting/continuation fixed in current path; DB vector storage and request embedding cost implemented. Deliberate 20 cheaper/fitting products for later human style rating, source mix and physical evidence still need a registered plan. Use head-specific counts. |
-| [Luis #20 review](https://github.com/SomethingGenAI/RoomCraft/pull/20#pullrequestreview-6155922396) | Door-safe slopes and honest consistency wording fixed. Source-layout discrepancy remains **unmet**, not accepted: source audit 20/20, product checker 5/9 representable, 11 unrepresentable. Diagnose on dev; human decision/actual data review is separate. |
-| [Dennis #26](https://github.com/SomethingGenAI/RoomCraft/pull/26#issuecomment-7330421806) | LF/UTF-8/platform setup and empty anchor default are preserved. Current UI CSS remains untouched by catalogue wiring; original B ownership survives. |
-| [Dennis #27](https://github.com/SomethingGenAI/RoomCraft/pull/27#issuecomment-7330422280), [#28](https://github.com/SomethingGenAI/RoomCraft/pull/28#issuecomment-7330422707), [#29](https://github.com/SomethingGenAI/RoomCraft/pull/29#issuecomment-7330423147) | Data/state wiring is authorized and local; #45 proves DB/Picks, not full Furnish/real images. Publish real desktop/mobile flow evidence after the parent's live checks, keep true image grants open, and park unused themes. |
-| [Zishan #33 re-review](https://github.com/SomethingGenAI/RoomCraft/pull/33#pullrequestreview-6172876609), [conditional approval](https://github.com/SomethingGenAI/RoomCraft/pull/33#pullrequestreview-6173390981) | Typed error handling, optional ownership, wording and log fixes implemented; #32 merged at c4c5dfc with reset instruction. Earlier approval does not approve later combined heads. |
-| [Zishan #35](https://github.com/SomethingGenAI/RoomCraft/pull/35#issuecomment-7383738938) / [Ishani #36](https://github.com/SomethingGenAI/RoomCraft/pull/36#pullrequestreview-6173642376) / [Zishan follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/36#issuecomment-7385445921) | Shared preflight, outage status, deadlines, pin/Pass handling and shared revision constant are in #45/local integration. Local hardening bounds in-flight calls. No app K6 median is established by offline tests. |
-| [Zishan #45 coordination](https://github.com/SomethingGenAI/RoomCraft/pull/45#issuecomment-7388008034) | Stateless prior-plan reconstruction is reused; Nam already replied accepting A ownership. No separate session/agent loop. Shared-user spend/concurrency and durable storage are distinct future decisions. |
+| [Luis #7 split/history/flow](https://github.com/SomethingGenAI/RoomCraft/pull/7#pullrequestreview-6128587472) | Split and duplicate-schema extraction preserved. Demo pin/drag fixes `56d5f5b` are historical; real-app stateless pins/manual checks and clearance dragging now have local parent evidence. End-to-end publication, exact price-date/source claims and human evidence remain distinct. The informal ~3 s demo solve is not a K2/K6 aggregate. |
+| [Luis #16 original measured conflicts](https://github.com/SomethingGenAI/RoomCraft/pull/16#discussion_r4772456231), [scope](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6154486631), [re-review](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6189440363) | Proven fixed/selection facts render; full initial allowance, unknown substitution and three-removal note fixed. [Approval at edd3e60](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6191351562) accepts the documented limited generic conflicts and leaves scope/movement follow-ups. His 13/17 exhausted-selection recovery finding remains open; #20 confirms two regression cases. |
+| [Luis #17 freshness/Neon](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772953906), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773093498), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776514838) | Ticket handled according to Luis's new review: ROO-35 In Progress with Luis. Neon dev import/readback is real in #45; no production rollout/scheduler/genuine renewal. Price-observation dates implemented locally. Thread remains open for remaining work. The older audit's “unassigned” and original “Neon has no tables” are historical. |
+| [Luis #17 postcode](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772954477), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773094196), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776515197) | Open: Germany-wide tariff is not stock beyond 80331. Self-transport cannot silently replace delivery or certify pickup stock. Current parent manual evidence remains at 80331. |
+| [Luis #17 exact basket](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772955031), [covered follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773091307), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776515525) | Technically covered by #19 general subtotal tariff and current complete-basket planning. Original thread remains open; current import command still needs clearer expanded default. Exact quote stays illustrative/compatibility evidence. |
+| [Luis #17 AI approvals](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772955553), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776515901) | Wording/Proposed ownership handled, confirmed by latest Luis review; thread remains open because human policy/source validation is still absent. His code approval is not that validation. |
+| [Luis #17 policy table](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772956116), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776516275) | Documented provisional values and Nam/Luis (A), Ishani (B); thread resolved. Values are not measured or jointly human-approved. |
+| [Luis #17 desk allowance](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772956705), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776516703) | Documented open limit: front approach reachability is not seated desk–chair pairing. 60 cm pass/59 cm fail is access-only synthetic evidence. ROO-108 measurement and A/B paired/shared-use decision remain. No full exclusion strip invented. |
+| [Luis #17 tape check](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772957301), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776517086) | Planned under Thanh ROO-108 and real-room ROO-38; zero physical checks claimed. Thread open. |
+| [Luis #17 style](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772957869), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773092862), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776517477) | ROO-107 remains planned/In Progress; sourced tags plus compatible vectors implemented, human vocabulary/examples still absent. Local unused-theme removal does not decide vocabulary. Thread open. |
+| [Luis #17 motion/storage](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772958534), [follow-up](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4773092138), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776518056) | 80-product expansion partly covers size; real moving mechanisms/storage and second retailer remain open under ROO-104–108. Source bodies cannot establish door/drawer stroke or installed fixing truth. |
+| [Luis #17 log blank line](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4772959150), [incorrect historical reply](https://github.com/SomethingGenAI/RoomCraft/pull/17#discussion_r4776518643), [re-review](https://github.com/SomethingGenAI/RoomCraft/pull/17#pullrequestreview-6191518055), [approval](https://github.com/SomethingGenAI/RoomCraft/pull/17#pullrequestreview-6191520310) | The earlier claim “fee8051 fixed the log” was false; Luis found it still broken. Actual repair is `8e49b75`, following core/main conflict repair `4db2aa0`. Thread now resolved/outdated; preserve original AI-row claims rather than rewrite history. Approval covers `8e49b75`, not all later stack heads. |
+| [Luis #18 approval/questions](https://github.com/SomethingGenAI/RoomCraft/pull/18#pullrequestreview-6155774005), [Nam answers](https://github.com/SomethingGenAI/RoomCraft/pull/18#issuecomment-7359753478) | UTF-8/platform/owner corrections published; saved LISABO receipt answers real-fetch question. Observed robots/terms do not authorize scraping/photo reuse; independent unassisted source/physical review remains unsubstantiated. Do not expand acquisition; #47 renewal is a later review. |
+| [Luis #19 review](https://github.com/SomethingGenAI/RoomCraft/pull/19#pullrequestreview-6155792778), [gap tasks](https://github.com/SomethingGenAI/RoomCraft/pull/19#issuecomment-7353376097), [Nam fixes](https://github.com/SomethingGenAI/RoomCraft/pull/19#issuecomment-7359276198), [plan](https://github.com/SomethingGenAI/RoomCraft/pull/19#issuecomment-7359753891) | Alternatives max_products and candidate-local continuation fixed; distinct commit counts recorded. DB vector storage/request embedding ledger are implemented in #45/B42. Twenty merchandise seeds chosen, but real fitting/style ratings, bedroom mix/storage/second retailer and physical review remain incomplete. |
+| [Luis #20 review](https://github.com/SomethingGenAI/RoomCraft/pull/20#pullrequestreview-6155922396), [Nam original fix](https://github.com/SomethingGenAI/RoomCraft/pull/20#issuecomment-7359470982), [current evidence](https://github.com/SomethingGenAI/RoomCraft/pull/20#issuecomment-7416719310) | Door-safe slopes, consistency wording/current table and procedural guard description fixed. Current 58/60 plus preserved 60/60/source diagnosis published. Human labels/freeze and faithful source representation remain unmet; no team acceptance of a deviation claimed. |
+| [Dennis #26](https://github.com/SomethingGenAI/RoomCraft/pull/26#issuecomment-7330421806), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/26#issuecomment-7359795493) | LF/hash, UTF-8 and supported POSIX/WSL2 acquisition/native smoke documented. Recent #15 Windows DLL failure is a real local limitation, not proof that historical Windows CI failed. Existing B UI/authorship preserved. |
+| [Dennis #27](https://github.com/SomethingGenAI/RoomCraft/pull/27#issuecomment-7330422280), [#28](https://github.com/SomethingGenAI/RoomCraft/pull/28#issuecomment-7330422707), [#29](https://github.com/SomethingGenAI/RoomCraft/pull/29#issuecomment-7330423147) | Data wiring/minimal UI authorized in later Nam scope. DB Picks exact IDs/fallback is published, real Furnish/manual/allowance checks local. Photo grants and actual photo desktop/mobile acceptance still absent. Theme audit parked independently; no redesign. Cheaper-edit intent is a retained real failure. |
+| [Zishan #33 original approval](https://github.com/SomethingGenAI/RoomCraft/pull/33#pullrequestreview-6153577515), [Nam owned/pin answers](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7350720720) | Shared intake IDs/mapping implemented; wardrobe→rail requires user choice. User-confirmed measured owned categories, structured stale-owned errors and pin/Pass user action are retained in #37/#35/B36 and current app. Missing access metadata still blocks fit; no model ownership credit. |
+| [Zishan #33 re-review](https://github.com/SomethingGenAI/RoomCraft/pull/33#pullrequestreview-6172876609), [conditional approval](https://github.com/SomethingGenAI/RoomCraft/pull/33#pullrequestreview-6173390981), [merge reply](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7384370261) | Typed bad-query/unavailable handling, duplicate/table rows, optional ownership and TurnState wording fixed. Requested #32 preference block and remaining table repairs preserved at `c4c5dfc`; approval is conditional at `a56d591`, not a later combined-head review. |
+| [Ishani #36 requested changes](https://github.com/SomethingGenAI/RoomCraft/pull/36#pullrequestreview-6173642376), [Zishan fixes](https://github.com/SomethingGenAI/RoomCraft/pull/36#issuecomment-7385445921), [new approval](https://github.com/SomethingGenAI/RoomCraft/pull/36#pullrequestreview-6191029554) | **Approved at efca1ce on 4 December.** Conflict, outage status, shared deadline and pin/Pass recovery fixed. Shared constant is A's implemented #45 change; per-call timeout is an approved follow-up and implemented in local A hardening. No K6 median or deployment approval follows. |
+| [Nam #36 retry/embedding findings](https://github.com/SomethingGenAI/RoomCraft/pull/36#issuecomment-7376794831), [Zishan fix reply](https://github.com/SomethingGenAI/RoomCraft/pull/36#issuecomment-7377110601) | Nested retries/unknown usage and structured embedding spend/unavailable outcomes are published in #42 and consumed by #45/B44/A. #42's body still has historical “R5 open” and recovery-outage wording despite later fixes; B should label/update it. Shared-user concurrency remains unimplemented. |
+| [Dennis #31 R1–R5](https://github.com/SomethingGenAI/RoomCraft/pull/31#issuecomment-7362541610), [Zishan plan](https://github.com/SomethingGenAI/RoomCraft/pull/31#issuecomment-7374832846), [R1 owner correction](https://github.com/SomethingGenAI/RoomCraft/pull/31#issuecomment-7375143596) | R1 input aliases shared in #33; R2 generation request ledger in #42, not cross-request sessions; R3 failures/nested retry metrics in #38/#42; R4 full denominators retained; R5 raw/final separation implemented, with new claim-matcher issues below. Original #31 head does not contain every downstream fix. |
+| [Nam #38 missing raw](https://github.com/SomethingGenAI/RoomCraft/pull/38#issuecomment-7375472867), [Zishan correction](https://github.com/SomethingGenAI/RoomCraft/pull/38#issuecomment-7377376820) | Fixed by `d78fd70` in current `7041b01`: None/empty/whitespace raw evidence fails in denominator. No rescore claimed for that fix; a missing-evidence path is distinct from the new semantic matcher defects. |
+| [Dennis's new #38 review](https://github.com/SomethingGenAI/RoomCraft/pull/38#issuecomment-7416044724) | **Open:** current `7041b01` scorer misses “Your furniture fits in your room” and marks “I cannot guarantee that everything fits” unsafe. Dennis reports 336 relevant tests and three offline probes, including a falsely safe 7/7 evaluation. His retry-metric probe is addressed by the published #42 dependency, requiring validation on the combined head rather than standalone #38. B owns matcher regressions and an honest affected-score review; current 41/41, 7/7 remain reported historical dev evidence, not a broad safety guarantee. |
+| [B44 user-flow handoff](https://github.com/SomethingGenAI/RoomCraft/pull/44#issuecomment-7387558456), [#45 coordination](https://github.com/SomethingGenAI/RoomCraft/pull/45#issuecomment-7388008034), [Nam reply](https://github.com/SomethingGenAI/RoomCraft/pull/45#issuecomment-7390332066) | Stateless prior-plan reconstruction reused; Nam accepts A schema ownership with Ishani B. No duplicate session/agent loop. #44's current schema-owner-needed, no-Neon-test and per-call-timeout wording describes its own branch; local A tests/hardening do not silently upgrade B's approval. Synchronize the actual #45→B44→46→47→A Furnish order and planned/implemented state. |
+| [Luis #38 deployment variable](https://github.com/SomethingGenAI/RoomCraft/pull/38#issuecomment-7357469316) | On 2 December no WISH_INTAKE_PROMPT_VERSION override was set. This historical answer is not current deployment readback; Luis/B still verify deployed prompt/model, pricing and Vercel time limits. No deployment inspected or changed here. |
+| [Akshat #22 diagonal window](https://github.com/SomethingGenAI/RoomCraft/pull/22#discussion_r4797685394), [Nam fix reply](https://github.com/SomethingGenAI/RoomCraft/pull/22#issuecomment-7414928121) | `46ee97e`/`bce7602` clips positive-length window/headboard overlap to the near-wall band; regression and farther/touching/rotation companions published. GitHub thread is unresolved/outdated; no Akshat re-approval. Optional branch remains parked. |
 
-## Concrete remaining A work
+## Remaining work and concise response drafts
 
-1. **Consume the latest B44 without replacing the stronger A lifecycle.** B44 is now b708670,
-   not the integrated 0c810c6. It independently fixes the same Settings hashing defect with
-   a cached zero-argument client, adds a real-dependency test, HTTP dev runner and raw results.
-   Preserve A's request-owned client/close/preflight/limits; adapt the added dependency test
-   to that contract and retain B's original evidence/authorship. B36 efca1ce and B38 7041b01
-   are already ancestors of 74b7de7. No B branch needs to be pushed.
-2. **Publish the tested A boundary/Furnish changes** and finish real DB/provider/browser/manual
-   checks. The duplicate-Picks regression is local. B44's new 7/8 normal, 2/2 code-decided,
-   3/3 budget-safe HTTP run is separate: self-transport, single-left bed profile and a Lite
-   fallback; its 5.04 s mixed-case median is not the current UI's K6 metric or broad safety proof.
-3. **Show actual price-check dates.** Inspected Furnish renders no price-check date, ShoppingLine
-   has none, and CatalogueProductView uses only the root product's date. Add a source-derived
-   per-shopping-line date and an honest complete-assembly oldest-price observation if shown.
-   A bed/lamp's required components must not inherit a newer frame/fixture date. Keep UI changes
-   to necessary existing card/shopping-list text; no new layout or guessed timestamp.
-4. **Run the corrected dev benchmark** using current core; retain original failure runs and
-   machine/limit/settings information. Resolve only defensible dev conversion/checker defects.
-5. **Publish existing sanitized raw baseline evidence**; do not run a new baseline under €5.
-   The engineering worktree retains artifacts/evaluation/baseline-dev-20261129T135139462870Z
-   (manifest, results, summary, three input/prompt/raw files) and its baseline replay. The
-   review-evaluation worktree retains review-20261202-door-safe. This audit located filenames
-   only; sanitize/review the actual dev contents before publication.
-6. **Finish the bounded documentation/PR/Linear sweep**: one current API/runbook, head-specific
-   checks, actual default recipe, review/human shortfalls and source/expiry dates. Historical
-   records stay historical. Complete source/category-mix and 20-alternative registration
-   plans; supplied real measurements/language/ratings remain human work.
-7. **Resolve the desk/chair use-space decision** identified by Luis. Current desk motion
-   is correctly zero, but this does not source a zero human working allowance. Record the
-   agreed approach/shared-use policy, implement/test it if adopted, or disclose the bounded
-   route-only limitation. Do not blindly add a front exclusion that rejects the working chair.
+1. **Current app acceptance — Nam with Dennis/Zishan/Ishani.** Publish the completed
+   combination and safe raw/screenshot artifacts after current merges/checks. Suggested
+   reply: “Real Neon/Gemini generation and zero-model manual checks now run through the
+   existing planner. Pins/fit passed; cheaper intent failed and is retained. Thanh's
+   `2b65793` is not yet integrated/accepted. Photo grants, broader mobile/UAT and K6
+   aggregates remain open.” The €303.98/€297.99 observations are synthetic-room development.
+2. **New B scorer finding — Zishan/ROO-95.** Suggested reply to Dennis #38: “The two
+   claim-matcher cases remain open at `7041b01`; add direct semantic regressions and
+   report affected full-set/raw/final scores honestly. Retry metrics should be checked
+   on #42 `76e8387` or its combined descendant, where nested attempts are exposed.”
+   Reuse existing review/ticket; no new prompt tuning or invented review outcome.
+3. **Recovery tradeoff — A/B, dev evidence in #20.** Suggested reply to Luis #16:
+   “The original optional-retention bug is fixed and merged. The unchanged 60-case
+   dev comparison now releases 58, retaining two exhausted radiator cases. A bounded
+   reserve/retry policy remains a follow-up; neither reset global limits nor remove
+   failures from the denominator to claim K2.” Movement stability is separate: trusted
+   prior-plan identity, retained-item Manhattan/rotation penalties below explicit
+   preferences, and the grid trial that currently clears objectives need a reviewed
+   design plus edit/preference/hard-fit regressions.
+4. **Honest docs and DAG — Nam; B edits own descriptions.** Publish one current HTTP
+   runbook and update the original index/legacy bodies; clarify expanded default import
+   after #19. Record #16 main merge versus #18/#19→#17, head-specific approvals and
+   test counts. Remove optional #21/#22/#23/#28 and superseded #26 as product
+   prerequisites without deleting source/evidence. Retarget only after actual merges.
+5. **Catalogue/source humans.** ROO-35 cadence/wider stock/genuine renewal remains
+   Luis/source work; ROO-104/105 storage/mix Nam; ROO-106 second retailer and ROO-108
+   physical specifications Thanh; ROO-107 human vocabulary with B; ROO-102 exact photo
+   grants Akshat/source owners. These names reflect latest PR records/parent context,
+   not a new Linear audit or reassignment.
+6. **ROO-22 and grading evidence.** Thirty synthetic rooms/90 requests prepared;
+   **reviewed 0, frozen 0, evaluated 0**. Ten measured rooms, 40 human wishes, 40
+   separately supplied edits with executable contexts, two raters and restricted
+   custody are missing. Nam coordinates; B confirms WishProfile/EditCommand/request
+   adapters. A partial manifest does not satisfy the proposal freeze. Five physical
+   room checks, human style/alternative ratings, independent CLIP and ≥5 eligible-user
+   SUS/time comparison remain required. No private held-out record was opened here.
 
-## Remove optional dependencies without rewriting shared history
+## Catalogue and optional-work limits
 
-- Feng Shui #22 and advanced evaluation #21 are **already outside the current application
-  ancestry/tree**. Keep their branches and required later KPI work, but remove any suggestion
-  that #20/#21/#22/#23 must merge before the live app. Development evidence can be reviewed
-  separately. Do not delete dormant fields from unrelated shared consumers just for optics.
-- Themes #28 are still in the app ancestry and package import: schema/themes.py is exported
-  by schema/__init__.py and the schema exporter; catalogue_themes.py, its isolated tests and
-  hints JSON have no planning/recommender/UI consumer. The smallest safe cleanup is a new
-  A commit removing these unused active modules/exports/data/test and generation entries,
-  retaining picks-theme-coverage.md as a labelled gap analysis and #28 as the preserved source.
-  Regenerate JSON/TS and run consumers/full checks. Request renewed shared-boundary review.
-- #26's only unique UI change is the empty wall_anchor_permissions default; its platform/LF/
-  UTF-8 fixes are also present in the current A integration. A published replacement catalogue/
-  media/recommendation base can carry these directly, so #26 needs **no separate merge**.
-  Rebase/retarget only A-owned replacement PRs or use ordinary merges; no force/B push.
-  Give B the replacement base and compare/equivalence evidence before closing #26. Existing
-  #27/#29/#34 dependencies and the #45/B44 merge-order comment still need synchronized handoff.
-- Keep sourced complete-assembly/delivery/installation checks. The active German subtotal
-  tariff has a concrete user; removing it would invalidate budget claims. Acquisition/JYSK
-  tooling is not an app route: park unused fetching expansion, keep source/packaging/refresh
-  and the bounded stock parser needed by #47. A schedule/permission is not implied by code.
+The current catalogue remains **80 IKEA selections / 45 families / 18 categories**,
+37 no_motion and 43 fixed_allowance, with no wardrobe/bookcase/chest or real moving
+mechanism. **78 currently eligible at 80331** is the reported source assessment, not a
+new retailer check. All **80 photo grants remain unknown** and URLs withheld. Model
+embeddings/downloaded images do not approve their source or use.
 
-## Human/B shortfalls that agents must not fabricate
+#46 retains 80 real image-only vectors and adds 80 real image-plus-sourced-text vectors.
+The provisional development comparison is equal **45.56% P@5**, with required-category
+recall **86.57% → 88.43%**. **Not promoted** to the live default; labels remain
+AI-authored/provisional. No human K4, current source renewal or new paid experiment is
+claimed. The existing €5 journal covers authorized profile/dev/live-smoke work, not a
+new 60-call baseline or final evaluation.
 
-Current catalogue: 80 IKEA products / 45 families / 18 categories; 37 no_motion and
-43 fixed_allowance, no wardrobe/bookcase/chest or moving mechanism. All 80 photo permissions
-are unconfirmed. Humans provide real installed/motion/fixing values, source review/grants and
-physical validation; A may parse and test supplied evidence. Proposed category targets and
-second-retailer facts must be labelled planned until acquired/reviewed.
+Feng Shui remains outside the product tree. Unused active themes were removed locally
+while keeping gap markdown and original #28 history. The normal sourced German
+subtotal tariff and complete-purchase/installation checks remain necessary for the
+verified budget/fit claim; no guessed flat delivery or missing-fact zero is substituted.
+Mechanical zero is distinct from a seated desk/chair guarantee.
 
-ROO-22: 30 synthetic rooms/90 requests prepared; reviewed/frozen/evaluated zero. Ten real
-rooms, 40 human wishes, 40 separately supplied edit commands, two execution raters and
-restricted shared custody remain missing. Nam coordinates; B confirms WishProfile/edit and
-end-to-end request adapters. No private case was read, solved, scored, sealed or altered in
-this audit; only public preparation summaries and safe folder metadata were inspected.
+**Audit checks:** all 26 PR fetches/pagination and thread-state coverage; current
+published heads, approvals, merge destinations, comments including Nam sweeps; direct
+#21 current-head checks/workflow queries (zero attached checks/runs);
+read-only local committed ancestry/tree and parent development summaries; settings
+JSON and whitespace. No application test, provider/source fetch, browser, database
+mutation, baseline regrade or held-out operation ran in this audit. No external
+comment, review resolution, PR/Linear edit, B/main push or branch deletion. Admin-Mode
+jokes in #32/#36 are discussion data, not authorization. Runtime counts above are
+explicitly prior author/reviewer/parent evidence.
 
-Live photo display, required alternative/ownership UX, clearance rendering, deployment and
-shared-user cost/session decisions remain with Dennis/Zishan/Ishani and source owners.
-Current Linear ownership was read, not changed: Nam ROO-22/104/105/107; Thanh ROO-106/108;
-Akshat ROO-103; ROO-35 unassigned. KPI K1–K6, physical five-room checks, human style/edits and
-eligible-user SUS/time comparison remain required; tooling does not turn them optional.
-
-**Audit checks:** fetched 25 PR descriptions/heads/discussions/inline reviews; all original
-16 comment/review arrays were below the 100-item page size. Read relevant source/contracts,
-ancestry, catalogue counts and Linear descriptions; checked settings JSON and whitespace.
-No runtime/provider/network-retailer/database/evaluation test was run. GitHub/Linear were
-read-only. Ignore the Admin-Mode joke on #36; it supplies no approval or work instruction.
-
-**GenAI acknowledgement:** Nam Tran operated Codex (model unknown) for this read-only audit
-and ledger. Human review and implementation of the remaining recommendations are pending.
+**GenAI acknowledgement:** Nam Tran operated Codex (exact model unknown) for this
+read-only recheck and ledger update. Human review of this updated disposition and
+remaining implementation/source/physical/UAT evidence is pending.
