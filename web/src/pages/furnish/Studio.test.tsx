@@ -286,3 +286,17 @@ test.each([60, 100, 200])('In plan keeps %s individual pieces selectable and rem
   fireEvent.click(within(last).getByRole('button', { name: 'Remove Desk ' + (count - 1) + ' from plan' }))
   expect(onRemove).toHaveBeenCalledWith(items[count - 1].id)
 })
+
+test('opening the 17 m² example clears Furnish pieces from the previous room, so nothing is left stuck', () => {
+  openStudio()
+  fireEvent.click(within(screen.getByRole('article', { name: 'LINNMON / ADILS' })).getByRole('button', { name: 'Add to plan' }))
+  expect(screen.getByRole('button', { name: 'In plan 1' })).toBeInTheDocument()
+  // Back to Plan and replace the room with the example, as a user would.
+  for (let step = 0; step < 4; step++) fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Open 17 m² example' }))
+  const dialog = screen.queryByRole('dialog', { name: 'Replace this room?' })
+  if (dialog) fireEvent.click(within(dialog).getByRole('button', { name: 'Replace room' }))
+  for (const name of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing']) fireEvent.click(screen.getByRole('button', { name }))
+  expect(screen.getByRole('button', { name: 'In plan 0' })).toBeInTheDocument()
+  expect(screen.queryByText(/overlaps another piece of furniture/)).not.toBeInTheDocument()
+})

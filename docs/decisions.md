@@ -357,3 +357,5 @@ substitution with feedback explicitly labelled unknown feasibility. If the adapt
 returns no proposal, recovery stops with the original timeout/search-limit outcome;
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+Furnish pieces after a room change (2026-12-04, Ishani, follow-up to PR #15): opening the 17 m² example from the Plan page now clears the added Furnish pieces, as Create my room and Reset already did, so pieces from the previous room never land on the new one. Furnish edits are rejected only when they add a new draft problem; an edit that removes or moves pieces while an existing conflict remains is allowed, so a conflict can always be resolved. This is still a draft check, not verification.

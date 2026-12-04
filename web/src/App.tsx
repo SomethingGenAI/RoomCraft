@@ -126,7 +126,8 @@ export default function App() {
               </div>
             </header>
             {step === 0 && room ? (
-              <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }} />
+              <PlanPage key={editorSession} room={room} onChange={next => { setRoom(next); setUseExample(next.id === 'sample_room') }}
+                onReplaceRoom={() => setMocks({ items: [], pins: [] })} />
             ) : step === 1 ? (
               <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
             ) : step === 2 ? (

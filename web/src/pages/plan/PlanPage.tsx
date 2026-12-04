@@ -22,9 +22,13 @@ import { furnishIssue, isMockFurniture } from '../furnish/mocks'
 import { studioProducts, type ProductChoice } from '../furnish/products'
 import { StudioAssistant, type ChatAttachment } from '../furnish/StudioAssistant'
 
-type Props = { room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void }
+type Props = {
+  room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void
+  /** Called after the room is replaced by the 17 m² example, so state kept outside the room (Furnish pieces) can be cleared. */
+  onReplaceRoom?: () => void
+}
 
-export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin }: Props) {
+export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, onReplaceRoom }: Props) {
   const furnishing = picks !== undefined
   const [rejection, setRejection] = useState({ message: '', version: 0 })
   const [discuss, setDiscuss] = useState<ChatAttachment | null>(null)
@@ -73,6 +77,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   function replaceWithSample() {
     select(null)
     save(createRoom(true))
+    onReplaceRoom?.()
   }
 
   function remove(element: Selection & { id: string }) {
