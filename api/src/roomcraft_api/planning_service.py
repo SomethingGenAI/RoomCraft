@@ -69,6 +69,7 @@ from .embeddings import ImageEmbeddingCache
 from .intake.catalogue_terms import catalogue_terms
 from .llm_client import (
     LLMConfigError,
+    LLMDeadlineError,
     LLMRequestError,
     LLMSpendLimitError,
     LLMUnavailableError,
@@ -366,6 +367,9 @@ def _cheaper_edit(
         )
     except LLMSpendLimitError:
         return PlanningOutcome("spend_limit", "PLAN_API_SPEND_LIMIT")
+    except LLMDeadlineError as exc:
+        logger.info("cheaper_edit time_limit failed_llm_requests=%d", exc.requests_sent)
+        return PlanningOutcome("agent_incomplete", "time_limit")
     except LLMOutputError as exc:
         logger.warning(
             "cheaper_edit_interpretation_rejected task=%s reason=%s", exc.task, exc.reason

@@ -115,7 +115,7 @@ def test_late_edit_interpretation_cannot_start_a_cheaper_search(
 
     class Slow(CheaperDeskInterpreter):
         def generate(self, contents: object, *, purpose: str, **kwargs: object) -> LLMResult:
-            assert kwargs["config"].http_options.timeout <= 250
+            assert kwargs["deadline"] == 0.25
             calls.append(True)
             result = super().generate(contents, purpose=purpose, **kwargs)
             clock[0] = 1.0
@@ -272,3 +272,27 @@ def test_malformed_edit_output_is_incomplete_without_a_fit_claim() -> None:
     assert (
         not result.outcome.released and result.outcome.plan is None and result.explanation is None
     )
+
+
+def test_client_deadline_during_cheaper_edit_is_time_limit_not_outage() -> None:
+    from test_planning_routes import CheaperDeskInterpreter
+
+    from roomcraft_api.llm_client import LLMDeadlineError
+
+    class NoTime(CheaperDeskInterpreter):
+        def generate(self, contents: object, *, purpose: str, **kwargs: object) -> LLMResult:
+            assert kwargs["deadline"] is not None
+            raise LLMDeadlineError([])
+
+    _, _, _, _, as_of = load_real_inputs()
+    result = run_planning(
+        desk_edit(),
+        NoTime("item_desk"),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=PlanCostLedger(Decimal("1")),
+        now=lambda: as_of,
+    )
+    assert result.outcome.status == "agent_incomplete"
+    assert result.outcome.reason == "time_limit"
+    assert not result.outcome.released and result.outcome.plan is None

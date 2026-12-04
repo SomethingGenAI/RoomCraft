@@ -53,6 +53,7 @@ class TextGenerator(Protocol):
         purpose: str,
         config: object = ...,
         prompt_id: str | None = ...,
+        deadline: float | None = ...,
     ) -> LLMResult: ...
 
 
@@ -132,12 +133,12 @@ def _run_json_task[M: _Out](
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise LLMOutputError(prompt.id, "time_limit")
-        config.http_options = types.HttpOptions(
-            timeout=max(1, int(remaining * 1000)),
-            retry_options=types.HttpRetryOptions(attempts=1),
-        )
     result = client.generate(
-        prompt.render(**values), purpose=purpose, config=config, prompt_id=prompt.id
+        prompt.render(**values),
+        purpose=purpose,
+        config=config,
+        prompt_id=prompt.id,
+        **({"deadline": deadline} if deadline is not None else {}),
     )
     if deadline is not None and time.monotonic() >= deadline:
         raise LLMOutputError(prompt.id, "time_limit")

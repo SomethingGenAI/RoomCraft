@@ -517,7 +517,9 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
         sum(r.used_fallback for r in llm),
         # Busy retries and fallback attempts before an answer: sent, but without usage, so
         # the token sums cover answered calls only (the ledger keeps their reservation).
-        sum(len(r.failed_attempts) for r in llm),
+        # A call cut off by the time budget has no result; its round counts its requests.
+        sum(len(r.failed_attempts) for r in llm)
+        + sum(a.failed_llm_requests for a in outcome.agent_rounds),
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),

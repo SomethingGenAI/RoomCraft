@@ -10,7 +10,7 @@ from test_llm_client import FALLBACK, PRIMARY, Clock, api_error, make, ok
 
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
-from roomcraft_api.llm_client import GeminiClient, LLMRequestError, LLMUnavailableError
+from roomcraft_api.llm_client import GeminiClient, LLMDeadlineError, LLMRequestError
 
 
 def test_oversized_input_does_not_initialize_transport_or_reserve(
@@ -56,12 +56,12 @@ def test_generation_deadline_prevents_retry_or_fallback_and_keeps_unknown_spend(
         clock=clock,
     )
     ledger = PlanCostLedger(Decimal("1"))
-    with pytest.raises(LLMUnavailableError) as error:
+    with pytest.raises(LLMDeadlineError) as error:
         client.generate(
             "hello",
             purpose="agent",
-            config=types.GenerateContentConfig(http_options=types.HttpOptions(timeout=2000)),
             ledger=ledger,
+            deadline=clock.now + 2,
         )
     assert len(configs) == 1 and configs[0].http_options.timeout == 2000
     assert error.value.requests_sent == 1 and ledger.accounted_eur == Decimal("0.04")
@@ -88,9 +88,48 @@ def test_busy_retry_gets_only_remaining_timeout() -> None:
     client.generate(
         "hello",
         purpose="agent",
-        config=types.GenerateContentConfig(http_options=types.HttpOptions(timeout=2000)),
+        deadline=clock.now + 2,
     )
     assert [c.http_options.timeout for c in configs] == [2000, 1500]
+
+
+@pytest.mark.parametrize("elapsed", [29.0, 30.0])
+def test_slow_primary_keeps_fallback_allowance_within_request_deadline(elapsed: float) -> None:
+    clock = Clock()
+    sent = []
+
+    def answer(**kwargs: object) -> object:
+        sent.append(kwargs)
+        if len(sent) == 1:
+            clock.now += elapsed
+            raise api_error(504, "DEADLINE_EXCEEDED")
+        return ok("fallback answer")
+
+    client = GeminiClient(
+        Settings(_env_file=None, llm_fallback_model=FALLBACK),
+        client=SimpleNamespace(models=SimpleNamespace(generate_content=answer)),
+        clock=clock,
+    )
+    result = client.generate("hello", purpose="edit", deadline=clock.now + 110)
+    assert result.used_fallback and [s["model"] for s in sent] == [PRIMARY, FALLBACK]
+    assert sent[1]["config"].http_options.timeout is None  # full configured 30-second attempt
+
+
+def test_caller_http_limits_preserve_headers_without_raising_timeout_or_sdk_retries() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("answer")]}, clock=clock)
+    config = types.GenerateContentConfig(
+        http_options=types.HttpOptions(
+            timeout=60000,
+            headers={"x-test": "kept"},
+            retry_options=types.HttpRetryOptions(attempts=9),
+        )
+    )
+    client.generate("hello", purpose="edit", config=config, deadline=clock.now + 100)
+    options = models.configs[0].http_options
+    assert options.timeout == 30000 and options.retry_options.attempts == 1
+    assert options.headers == {"x-test": "kept"}
+    assert config.http_options.timeout == 60000 and config.http_options.retry_options.attempts == 9
 
 
 def test_binary_thought_signature_is_preserved_by_input_size_check() -> None:
