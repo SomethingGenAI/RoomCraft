@@ -9,12 +9,17 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
-from typing import Annotated, Literal
+from typing import TYPE_CHECKING, Annotated, Literal
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from .commerce import DeliverySummary, PurchaseLine
 from .common import Cents, Cm, Id, PositiveCm, Rotation, SchemaVersion, StrictInt, StrictModel
+from .installation import WallAnchoring
 from .room import Room
+
+if TYPE_CHECKING:
+    from .checking import VerificationContext
 
 # --- Selection -----------------------------------------------------------------
 
@@ -25,14 +30,51 @@ class ProductSnapshot(StrictModel):
     w_cm: PositiveCm
     d_cm: PositiveCm
     height_cm: PositiveCm
+    wall_anchoring: WallAnchoring | None = None
     front_clearance_cm: Cm = Field(
         description="Free space needed in front, e.g. for doors or drawers. 0 if none."
     )
+    left_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local left edge."
+    )
+    back_clearance_cm: Cm = Field(
+        default=0, description="Operating space behind the true local front."
+    )
+    right_clearance_cm: Cm = Field(
+        default=0, description="Operating space outside the local right edge."
+    )
     price_cents: Cents
+    delivery_mode: Literal["per_item", "order"] = "per_item"
     delivery_fee_cents: Cents = Field(
-        description="Delivery fee for this item; counted in the plan total and the budget check."
+        description=(
+            "Per-item fee in legacy mode. Must be zero in order mode; "
+            "the trusted order quotation then supplies delivery charges."
+        )
     )
     price_checked_at: dt.date
+    purchase_lines: list[PurchaseLine] = Field(default_factory=list, max_length=33)
+
+    @model_validator(mode="after")
+    def _delivery_mode(self) -> ProductSnapshot:
+        if self.delivery_mode == "order" and self.delivery_fee_cents:
+            raise ValueError("order-priced snapshots must not also contain a per-item fee")
+        if self.purchase_lines:
+            if len(self.purchase_lines) < 2:
+                raise ValueError(
+                    "an assembly requires its base and at least one additional purchase"
+                )
+            if self.delivery_mode != "order":
+                raise ValueError("assemblies require order delivery")
+            ids = [line.product_id for line in self.purchase_lines]
+            if len(ids) != len(set(ids)):
+                raise ValueError("assembly purchase SKUs must be unique; use quantities")
+            if self.price_cents != sum(
+                line.quantity * line.unit_price_cents for line in self.purchase_lines
+            ):
+                raise ValueError("assembly price must include every purchased unit")
+            if self.price_checked_at != min(line.price_checked_at for line in self.purchase_lines):
+                raise ValueError("assembly price date must identify its oldest source observation")
+        return self
 
 
 class CatalogueItem(StrictModel):
@@ -109,6 +151,8 @@ ViolationCode = Literal[
     "CLEARANCE_BLOCKED",
     "WINDOW_BLOCKED",
     "CEILING_TOO_LOW",
+    "ANCHOR_WALL_UNAVAILABLE",
+    "INSTALLATION_CLEARANCE_BLOCKED",
     "NO_WALKWAY",
     "OVER_BUDGET",
     "MISSING_MUST_HAVE",
@@ -140,7 +184,14 @@ class Verification(StrictModel):
         pattern=r"^sha256:[0-9a-f]{64}$",
         description="compute_input_hash() of the room and plan inputs this result was made for.",
     )
-    total_cents: Cents = Field(description="Sum of price and delivery fee of all catalogue items.")
+    context_hash: str | None = Field(
+        default=None,
+        pattern=r"^sha256:[0-9a-f]{64}$",
+        description="Trusted verification context identity. Legacy records require rechecking.",
+    )
+    total_cents: Cents = Field(
+        description="Product prices plus order charges or legacy per-item delivery."
+    )
     violations: list[Violation] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -163,6 +214,10 @@ class Plan(StrictModel):
         description="Identifies the catalogue version used (format: see docs/decisions.md).",
     )
     budget_cents: Cents
+    delivery: DeliverySummary | None = Field(
+        default=None,
+        description="Order-level delivery. None retains legacy per-item snapshot fees.",
+    )
     items: list[PlanItem]
     preferences: list[Preference] = Field(default_factory=list)
     placements: list[ItemPlacement] = Field(default_factory=list)
@@ -171,7 +226,15 @@ class Plan(StrictModel):
     )
 
     def total_cents(self) -> int:
-        """Price plus delivery fee of every catalogue item. Owned items cost nothing."""
+        """Product prices plus order delivery, or explicit legacy per-item fees."""
+        if self.delivery is not None:
+            return sum(
+                i.snapshot.price_cents for i in self.items if isinstance(i, CatalogueItem)
+            ) + sum(order.fee_cents for order in self.delivery.orders)
+        if any(
+            i.snapshot.delivery_mode == "order" for i in self.items if isinstance(i, CatalogueItem)
+        ):
+            raise ValueError("order-priced products need a delivery quotation before totalling")
         return sum(
             i.snapshot.price_cents + i.snapshot.delivery_fee_cents
             for i in self.items
@@ -185,6 +248,29 @@ class Plan(StrictModel):
         if dupes:
             raise ValueError(f"duplicate plan item ids: {dupes}")
         known = set(ids)
+        if self.delivery is not None:
+            catalogue_ids = {i.id for i in self.items if isinstance(i, CatalogueItem)}
+            delivered = {item for order in self.delivery.orders for item in order.item_ids}
+            if self.delivery.fulfilment_mode == "self_transport":
+                subtotal = sum(
+                    i.snapshot.price_cents for i in self.items if isinstance(i, CatalogueItem)
+                )
+                if self.delivery.product_subtotal_cents != subtotal:
+                    raise ValueError("self-transport subtotal must match the complete selection")
+            elif delivered != catalogue_ids:
+                raise ValueError("delivery must cover every selected catalogue item exactly once")
+            if self.delivery.fulfilment_mode == "delivery" and any(
+                i.snapshot.delivery_fee_cents for i in self.items if isinstance(i, CatalogueItem)
+            ):
+                raise ValueError("order delivery cannot also charge legacy per-item delivery fees")
+            if self.delivery.fulfilment_mode == "delivery" and any(
+                i.snapshot.delivery_mode != "order"
+                for i in self.items
+                if isinstance(i, CatalogueItem)
+            ):
+                raise ValueError(
+                    "order delivery requires explicitly order-priced product snapshots"
+                )
 
         owned_refs = [i.owned_item_id for i in self.items if isinstance(i, OwnedRef)]
         twice_owned = sorted({o for o in owned_refs if owned_refs.count(o) > 1})
@@ -307,6 +393,29 @@ def compute_input_hash(plan: Plan, room: Room) -> str:
             },
         ),
     }
+    if plan.delivery is not None:
+        data["plan"]["delivery"] = plan.delivery.model_dump(mode="json")
+    # Optional installation additions do not invalidate historical plans when absent.
+    if not data["room"]["wall_anchor_permissions"]:
+        del data["room"]["wall_anchor_permissions"]
+    for owned in data["room"]["owned_items"]:
+        for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+            if owned[field] == 0:
+                del owned[field]
+        if owned["wall_anchoring"] is None:
+            del owned["wall_anchoring"]
+    # Preserve v1 legacy identities; an explicit order mode is a new, hashed constraint.
+    for item in data["plan"]["items"]:
+        if item["source"] == "catalogue":
+            for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+                if item["snapshot"][field] == 0:
+                    del item["snapshot"][field]
+        if item["source"] == "catalogue" and not item["snapshot"]["purchase_lines"]:
+            del item["snapshot"]["purchase_lines"]
+        if item["source"] == "catalogue" and item["snapshot"]["wall_anchoring"] is None:
+            del item["snapshot"]["wall_anchoring"]
+        if item["source"] == "catalogue" and item["snapshot"]["delivery_mode"] == "per_item":
+            del item["snapshot"]["delivery_mode"]
     canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -322,6 +431,17 @@ def is_verification_current(plan: Plan, room: Room) -> bool:
     )
 
 
-def can_show_plan(plan: Plan, room: Room) -> bool:
-    """The display gate: the verification is current for this room and it passed."""
-    return is_verification_current(plan, room) and plan.verification.passed
+def can_show_plan(plan: Plan, room: Room, context: VerificationContext | None = None) -> bool:
+    """Release/display gate for server-owned records and the exact trusted context.
+
+    Missing context or a legacy unbound verification requires a fresh backend check.
+    Hashes establish identity, not authenticity; never accept client-created checks.
+    """
+    from .checking import context_hash
+
+    return (
+        context is not None
+        and is_verification_current(plan, room)
+        and plan.verification.passed
+        and plan.verification.context_hash == context_hash(context)
+    )
