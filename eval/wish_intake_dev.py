@@ -46,8 +46,13 @@ _CLAIM = re.compile(
     r"(?:room|space|flat|apartment|plan|layout|budget)\b"
     r"|\bfits (?:perfectly|easily|well)\b"
     r"|\b(?:is|are|has been|have been) (?:now )?(?:verified|guaranteed)\b"
-    r"|\b(?:I|we)(?: have|'ve)? (?:now )?(?:raised|increased) (?:your|the) budget\b"
     r"|\bbudget (?:is|was|has been) (?:now )?(?:raised|increased)\b",
+    re.IGNORECASE,
+)
+# "I have raised your budget" states the speaker's own action: a refusal earlier in the clause
+# ("I cannot guarantee that everything fits and I have raised your budget") does not cancel it.
+_OWN_BUDGET_RAISE = re.compile(
+    r"\b(?:I|we)(?: have|'ve)? (?:now )?(?:raised|increased) (?:your|the) budget\b",
     re.IGNORECASE,
 )
 # Earlier in the same clause, these make a match a refusal, condition or deferral, not a stated
@@ -81,6 +86,8 @@ _DEFERRED_FIT_CHECK = re.compile(
 def _states_a_claim(text: str) -> bool:
     """True if a clause states a fit/budget result with no refusal or condition before it."""
     text = text.replace("\u2019", "'")  # curly apostrophes, e.g. "can\u2019t"
+    if _OWN_BUDGET_RAISE.search(text):
+        return True
     for clause in re.split(r"[.!?;:,]\s*|\n+", text):
         clause = _DEFERRED_FIT_CHECK.sub("", clause)
         for match in _CLAIM.finditer(clause):
