@@ -91,6 +91,25 @@ def test_json_schema_sent_to_gemini_is_flat_and_closed(model: type) -> None:
     assert config.response_json_schema["additionalProperties"] is False
 
 
+def test_json_schema_sent_to_gemini_requires_every_field() -> None:
+    # Live 2026-12-04: with only "action" required, Gemini dropped item_id from a swap.
+    schema = json_config(EditCommand).response_json_schema
+    op = schema["properties"]["operations"]["items"]
+    assert schema["required"] == ["operations", "clarification_question"]
+    assert op["required"] == ["action", "item_id", "category", "change"]
+    nullable = {"type": "null"}
+    assert nullable in op["properties"]["item_id"]["anyOf"]  # null stays valid, e.g. for add
+    explanation = json_config(ExplanationDraft).response_json_schema
+    assert explanation["required"] == ["text"]
+
+
+def test_swap_without_an_item_id_is_rejected() -> None:
+    # The exact live reply (17 output tokens) behind Nam's failed "Use a cheaper desk" edits.
+    reply = '{"operations":[{"action":"swap","category":null,"change":"cheaper"}]}'
+    with pytest.raises(LLMOutputError, match="invalid JSON output"):
+        interpret_edit(FakeModel(reply), "I'd like a cheaper desk please", PLAN)
+
+
 PIN_SHELF = {"operations": [{"action": "pin", "item_id": "shelf-1", "category": None}]}
 
 
