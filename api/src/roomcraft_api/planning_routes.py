@@ -190,7 +190,7 @@ def response(
     ids = rejection.get("product_ids") or rejection.get("ids") or []
     return PlanResponse(
         status=outcome.status,
-        reason="Fit, access and budget checks passed." if plan is not None else outcome.reason,
+        reason=outcome.reason,
         plan=plan,
         verified_against=request.room if plan is not None else None,
         shopping_list=shopping,

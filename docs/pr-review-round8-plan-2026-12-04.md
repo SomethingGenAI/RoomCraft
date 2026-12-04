@@ -220,6 +220,22 @@ never mark a human approval, photo grant, measured room or KPI done on their beh
 
 ## Validation and completion
 
+### Additional B service review — 4 December, 19:14 UTC
+
+Zishan's newer PR48 review arrived during the final audit. Prior published/green
+5608e49 is a tested earlier combination, not completion of these new requests.
+Resolve the justified request-scoped-client cooldown regression with an app/process-wide
+lazy client and shutdown close while preserving per-request ledgers. Bound the cheaper
+shortcut to single-swap requests; coordinate compound requests through the existing B
+loop, not a competing planner. Record real interpretation usage through the common
+K2/K6 logger, fix punctuated IDs, make ledger capability explicit and preserve code-owned
+successful reasons. Review late-response and MAX_TOKENS guards against full tool-batch
+validation: late/partial/malformed work cannot release a plan; complete typed calls need
+an explicit rationale/regression rather than a blanket unsupported claim. Coordinate
+the shortcut boundary with Zishan before merge. Reproduce first, then run changed/full
+combined tests and current-head CI; update all affected handoffs/Linear with the new state.
+No UI changes, B/main push, new agent tool, paid call or held-out evaluation.
+
 ### Downstream incorporation handoff — Nam's 4 December clarification
 
 The final 27-PR comments/reviews/inline sweep found Zishan's newer explicit request on

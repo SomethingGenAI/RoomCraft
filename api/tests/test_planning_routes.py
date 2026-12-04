@@ -415,6 +415,7 @@ def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
         assert result.plan is None
         return
     assert result.status == "verified" and result.plan is not None, result.reason
+    assert result.reason == "Verified a cheaper replacement."
     assert result.total_cents is not None and result.total_cents < before.plan.total_cents()
     after = {item.id: item for item in result.plan.items if isinstance(item, CatalogueItem)}
     assert after.keys() == original.keys()

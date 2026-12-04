@@ -296,3 +296,44 @@ def test_client_deadline_during_cheaper_edit_is_time_limit_not_outage() -> None:
     assert result.outcome.status == "agent_incomplete"
     assert result.outcome.reason == "time_limit"
     assert not result.outcome.released and result.outcome.plan is None
+
+
+@pytest.mark.parametrize("punctuation", [",", "."])
+def test_punctuated_explicit_target_disambiguates_two_desks(punctuation: str) -> None:
+    from test_planning_routes import CheaperDeskInterpreter
+
+    from roomcraft_schema import ItemPlacement
+
+    data = desk_edit()
+    original = data.previous.plan.items[0]
+    _, _, context = make_real_candidate()
+    second = original.model_copy(
+        deep=True,
+        update={
+            "id": "desk-2",
+            "product_id": "ikea_69416884",
+            "snapshot": context.products["ikea_69416884"],
+        },
+    )
+    data.previous.plan.items.append(second)
+    data.previous.plan.placements.append(
+        ItemPlacement(item=second.id, x_cm=300, y_cm=250, rotation=0)
+    )
+    data.previous = PreviousPlan(
+        data.previous.plan,
+        data.previous.pinned_item_ids,
+        "use a cheaper desk-2" + punctuation,
+    )
+    _, _, _, _, as_of = load_real_inputs()
+    result = run_planning(
+        data,
+        CheaperDeskInterpreter(second.id),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=PlanCostLedger(Decimal("1")),
+        now=lambda: as_of,
+    )
+    assert result.outcome.released, result.outcome.reason
+    after = {item.id: item for item in result.outcome.plan.items}
+    assert after[original.id].product_id == original.product_id
+    assert after[second.id].snapshot.price_cents < second.snapshot.price_cents

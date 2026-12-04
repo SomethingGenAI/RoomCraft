@@ -424,7 +424,7 @@ def _cheaper_edit(
         return PlanningOutcome("user_action_required", "Confirm which item to replace.")
     if len(named_categories) == 1 and categories[target] not in named_categories:
         return PlanningOutcome("user_action_required", "Confirm which item to replace.")
-    if list(categories.values()).count(categories[target]) > 1 and target not in message.split():
+    if list(categories.values()).count(categories[target]) > 1 and target not in named_items:
         return PlanningOutcome("user_action_required", "Specify which item to replace.")
     if target in previous.pinned_item_ids:
         return PlanningOutcome("user_action_required", "Unpin the item before replacing it.")
