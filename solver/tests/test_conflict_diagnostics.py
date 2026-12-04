@@ -15,6 +15,7 @@ from roomcraft_schema import (
     Violation,
 )
 from roomcraft_solver.checker import verify_plan
+from roomcraft_solver.explanations import render_solve_explanation
 from roomcraft_solver.placement import solve_layout
 from roomcraft_solver.placement_precheck import entrance_conflict
 from roomcraft_solver.recovery import solve_with_recovery
@@ -130,6 +131,40 @@ def test_item_bounding_dimension_boundary(
     result = solve_layout(room, plan, context, SolveLimits(time_limit_s=1, max_candidates=1))
     facts = [v for v in result.conflicts if v.code == "OUT_OF_ROOM"]
     assert (facts[0].amount_cm if facts else None) == expected
+
+
+@pytest.mark.parametrize("height,expected", [(250, None), (251, 1)])
+def test_unpinned_item_ceiling_boundary(
+    room: Room, plan: Plan, context: VerificationContext, height: int, expected: int | None
+) -> None:
+    snapshot = context.products["test_product"]
+    snapshot.height_cm = height
+    plan.items[0].snapshot = snapshot.model_copy(deep=True)
+    assert not plan.items[0].pinned and context.pinned_placements == []
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=10))
+    if expected is None:
+        assert result.status == "verified"
+        assert result.conflicts == []
+    else:
+        assert result.status == "infeasible" and result.attempts == 0
+        assert result.conflicts == [
+            Violation(code="CEILING_TOO_LOW", items=["cabinet"], amount_cm=expected)
+        ]
+        assert render_solve_explanation(room, context, result).facts[0].value == expected
+
+
+def test_unpinned_packing_failure_has_no_invented_measured_cause(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    snapshot = context.products["test_product"]
+    snapshot.w_cm, snapshot.d_cm = 300, 250
+    plan.items[0].snapshot = snapshot.model_copy(deep=True)
+    assert not plan.items[0].pinned and context.pinned_placements == []
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=20))
+    assert result.status == "infeasible"
+    assert result.plan is None and result.conflicts == []
+    explanation = render_solve_explanation(room, context, result)
+    assert explanation.state == "infeasible" and explanation.facts == ()
 
 
 def test_fixed_door_overlap_reports_measured_amount(
