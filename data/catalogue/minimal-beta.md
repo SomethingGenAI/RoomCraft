@@ -6,6 +6,9 @@ selections: TORALD desk, HAUGA grey chair and a complete NEIDEN/LURÖY/ÅGOTNES 
 purchased articles total €184.99; the retained exact-basket kerbside delivery observation
 to 80331 is €59, giving an indicative €243.99. Changes to product, quantity or unit price
 invalidate that quote. This is not a new availability check or checkout guarantee.
+Use this file for tests and examples only. The demo and integration use the 80-product
+catalogue from [#19](https://github.com/SomethingGenAI/RoomCraft/pull/19), whose general
+tariff still prices a basket after an item is dropped.
 
 The embedded policy records Nam's accepted local-demo use assumptions and temporary
 30-day freshness tolerance. The chair reserves a provisional 60 cm behind it; the bed
