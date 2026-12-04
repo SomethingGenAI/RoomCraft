@@ -649,3 +649,18 @@ the explicit missing_must_have rejection. Once a plan has verified, required-ite
 still reverts. Geometry/budget/source/pin failures never release a plan. The real Neon manual
 path passed desktop/mobile with synthetic entered dimensions; live generation encountered
 HTTP504 and remains incomplete. No source/physical/human approval is inferred from tests.
+
+## 4 December: reuse interpretation and retain cumulative furnishing intent (Nam)
+
+An unchanged retry reuses the completed typed intake profile, including after a provider
+outage. New chat wishes are appended to the same Ideas context; established must-haves
+are passed as explicit intake choices so later interpretation cannot silently discard them.
+Changing style reinterprets taste while retaining that context. Editing the original Ideas
+wishes/must-haves starts a new context; resetting clears it. Hard-source/fit/budget checks
+still run afresh for every plan and manual edit. Cached interpretation is not verification.
+
+The existing previous.change_request supplies the newest edit once; cumulative wishes are
+retained for later retries. Known wish/colour count and text limits are checked before paid
+intake. This removes redundant calls and stale intent, not the remaining live generation
+or overall first/edit latency acceptance. Shared owners Nam(A), Zishan/Ishani(B), Dennis UI
+review. No layout/CSS, new tool/session service or prompt promotion is introduced.

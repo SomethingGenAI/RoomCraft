@@ -190,3 +190,72 @@ test('removing a must-have after a verified plan still reverts the edit', async 
   expect(result.current.response).toBeNull()
   expect(result.current.message).toContain('not applied')
 })
+
+test('an unchanged retry reuses completed intake after the planner was unavailable', async () => {
+  vi.mocked(planRoom).mockResolvedValueOnce({ status: 'agent_unavailable', reason: 'Synthetic outage.', plan: null })
+  const { result } = hook()
+  await act(() => result.current.generate())
+  expect(result.current.response).toBeNull()
+  await act(() => result.current.generate())
+  expect(interpretWishes).toHaveBeenCalledTimes(1)
+  expect(planRoom).toHaveBeenCalledTimes(2)
+  expect(result.current.response?.status).toBe('verified')
+})
+
+test('later chats and retries retain cumulative wishes and established must-haves', async () => {
+  vi.mocked(planRoom).mockResolvedValue({ status: 'agent_unavailable', reason: 'Synthetic outage.', plan: null })
+  vi.mocked(interpretWishes).mockResolvedValueOnce({ profile, reply: '', follow_up_question: null, catalogue: { categories: ['desk'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic' })
+    .mockResolvedValueOnce({ profile: { ...profile, must_haves: ['desk', 'chair'] }, reply: '', follow_up_question: null, catalogue: { categories: ['desk', 'chair'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic' })
+    .mockResolvedValueOnce({ profile: { ...profile, must_haves: ['desk', 'chair'] }, reply: '', follow_up_question: null, catalogue: { categories: ['desk', 'chair'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic' })
+  const { result } = hook()
+  await act(() => result.current.generate())
+  await act(() => result.current.generate('Add a chair'))
+  await act(() => result.current.generate('Prefer the desk near a window'))
+  const intake = vi.mocked(interpretWishes).mock.calls[2][0]
+  expect(intake.wishes).toEqual(['A calm study room', 'Add a chair', 'Prefer the desk near a window'])
+  expect(intake.must_have).toEqual(['desk', 'chair'])
+  await act(() => result.current.generate())
+  expect(interpretWishes).toHaveBeenCalledTimes(3)
+  const retry = vi.mocked(planRoom).mock.calls[3][0]
+  expect(retry.profile.must_haves).toContain('chair')
+  expect(retry.wishes).toContain('Add a chair')
+  expect(retry.wishes).toContain('Prefer the desk near a window')
+})
+
+test('a known wish limit with colour choices stops before paid intake', async () => {
+  const many = { ...wishes, messages: Array.from({ length: 20 }, (_, i) => ({ id: 'wish_' + i, text: 'Synthetic wish ' + i })) }
+  const { result } = renderHook(() => useFurnishing(roomFixture(), many, catalogue, [], 1, ['desk_grey']))
+  let reason = ''
+  await act(async () => { reason = await result.current.generate() })
+  expect(reason).toContain('colour choices')
+  expect(interpretWishes).not.toHaveBeenCalled()
+  expect(planRoom).not.toHaveBeenCalled()
+  expect(result.current.pending).toBe(false)
+})
+
+test('an edit reaches the existing backend once while its cumulative intent is retained', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  await act(() => result.current.generate('Move the desk near the window'))
+  const request = vi.mocked(planRoom).mock.calls[1][0]
+  expect(request.previous?.change_request).toBe('Move the desk near the window')
+  expect(request.wishes).not.toContain('Move the desk near the window')
+  await act(() => result.current.generate())
+  const retry = vi.mocked(planRoom).mock.calls[2][0]
+  expect(retry.wishes).toContain('Move the desk near the window')
+  expect(retry.previous?.change_request).toBeNull()
+  expect(interpretWishes).toHaveBeenCalledTimes(2)
+})
+
+test('a style change reinterprets taste while retaining the current chat requirements', async () => {
+  vi.mocked(planRoom).mockResolvedValue({ status: 'agent_unavailable', reason: 'Synthetic outage.', plan: null })
+  vi.mocked(interpretWishes).mockResolvedValue({ profile: { ...profile, must_haves: ['desk', 'chair'] }, reply: '', follow_up_question: null, catalogue: { categories: ['desk', 'chair'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic' })
+  const { result, rerender } = renderHook(({ ideas }) => useFurnishing(roomFixture(), ideas, catalogue, [], 1), { initialProps: { ideas: wishes } })
+  await act(() => result.current.generate('Add a chair'))
+  rerender({ ideas: { ...wishes, style: 'Industrial' } })
+  await act(() => result.current.generate())
+  const request = vi.mocked(interpretWishes).mock.calls[1][0]
+  expect(request.style).toBe('industrial')
+  expect(request.wishes).toContain('Add a chair')
+  expect(request.must_have).toEqual(['desk', 'chair'])
+})

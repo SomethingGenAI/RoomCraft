@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, PlanRequest, PlanResponse, ProductFeedback } from '../../../schema/ts/roomcraft'
 import type { RoomDraft } from '../pages/plan/model/room'
-import { budgetCents, type WishesDraft } from '../pages/ideas/wishes'
+import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { matchesInput, measuredRoom, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { checkPlan, interpretWishes, planRoom } from './planning'
 
@@ -18,7 +18,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const sequence = useRef(0)
   const [manualRevision, setManualRevision] = useState(0)
   const manualQueue = useRef<{ pieces: CataloguePiece[]; pins: string[]; before: Pick<State, 'pieces' | 'pins'> } | null>(null)
-  const profileCache = useRef<{ key: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] } | null>(null)
+  const profileCache = useRef<{ key: string; sourceKey: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] } | null>(null)
+  const historyKey = JSON.stringify([wishes.mustHave, wishes.messages])
   const profileKey = JSON.stringify([wishes.style, wishes.mustHave, wishes.messages])
   const lastVerified = useRef<{ response: PlanResponse; inputKey: string; request: PlanRequest } | null>(null)
   const identity = JSON.stringify([room, wishes.style, wishes.budget, wishes.mustHave, wishes.messages, catalogue?.catalogue_snapshot, preferenceRevision, feedback, selectedVariantIds])
@@ -53,7 +54,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     let problem = !budget ? 'Enter a positive furniture budget in Ideas.' :
       room.openings.filter(opening => opening.kind === 'door').length !== 1 ? 'Choose one entrance door in Plan before checking.' :
         retained.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length) ? 'Confirm each owned category and access side in Plan.' :
-          wishes.messages.length && !cached ? 'Use Let AI choose to interpret the current Ideas wishes before checking manual selections.' : ''
+          (wishes.messages.length || profileCache.current?.sourceKey === historyKey) && !cached ? 'Use Let AI choose to interpret the current Ideas wishes before checking manual selections.' : ''
     const remembered = lastVerified.current?.response.plan
     const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
     if (!previous && queued.before.pins.length) problem = 'Review pins after changing room measurements. Choose Allow moving before checking.'
@@ -122,23 +123,35 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     }
     update({ ...current.current, response: null, pending: true, message: 'Planning and independent verification in progress…', inputKey: key })
     try {
-      const text = wishes.messages.map(message => message.text)
-      if (change) text.push(change)
+      const history = profileCache.current?.sourceKey === historyKey ? profileCache.current : null
+      const cached = history?.key === profileKey ? history : null
+      const text = history ? [...history.wishes] : wishes.messages.map(message => message.text)
       if (!text.length) text.push(wishes.style ? 'Furnish this room in a ' + wishes.style + ' style.' : 'Furnish this room with my selected must-haves.')
-      if (text.length > 20) throw new Error('Keep up to twenty wishes. Edit Ideas before adding another request.')
+      if (change) text.push(change)
+      if (text.length > MAX_WISHES) throw new Error('Keep up to twenty wishes. Edit Ideas before adding another request.')
       const style = (wishes.style.toLowerCase().replaceAll(' ', '_') || 'no_preference') as PlanRequest['style']
-      const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: wishes.mustHave as IntakeRequest['must_have'] }, controller.signal)
-      if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
-      profileCache.current = { key: profileKey, profile: intake.profile, wishes: text as PlanRequest['wishes'] }
-      const planningWishes = [...text]
+      // The backend appends previous.change_request; do not send the latest edit twice.
+      const planningWishes = previous && change ? text.slice(0, -1) : [...text]
       const preferredIds = [...new Set([...selectedVariantIds, ...current.current.pieces.map(piece => piece.product_id)])]
       if (preferredIds.length) {
         const preference = 'My current catalogue colour choices (exact product IDs): ' + preferredIds.join(', ')
-        if (preference.length > 2000) throw new Error('Reduce the selected catalogue choices before generating.')
+        if (preference.length > MAX_WISH_LENGTH) throw new Error('Reduce the selected catalogue choices before generating.')
         planningWishes.push(preference)
       }
-      if (planningWishes.length > 20) throw new Error('Keep room for colour choices within the twenty-wish limit. Edit Ideas before generating.')
-      const request: PlanRequest = { room: measuredRoom(room), profile: intake.profile, wishes: planningWishes as PlanRequest['wishes'], style,
+      if (planningWishes.length > MAX_WISHES) throw new Error('Keep room for colour choices within the twenty-wish limit. Edit Ideas before generating.')
+      if (text.some(wish => !wish.trim() || wish.length > MAX_WISH_LENGTH)) throw new Error('Keep each wish within the Ideas text limit.')
+      let profile = cached?.profile
+      if (!cached || change) {
+        const explicit = wishes.mustHave.map(category => category === 'shelf' ? 'shelving' : category === 'lamp' ? 'lighting' : category)
+        // Keep established required pieces until the user edits the Ideas requirements.
+        const mustHave = [...new Set([...explicit, ...(history?.profile.must_haves ?? [])])]
+        const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: mustHave as IntakeRequest['must_have'] }, controller.signal)
+        if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
+        profile = intake.profile
+      }
+      if (!profile) throw new Error('Wish interpretation is unavailable.')
+      profileCache.current = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
+      const request: PlanRequest = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
         budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
         ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
