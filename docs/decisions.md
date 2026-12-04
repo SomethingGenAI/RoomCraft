@@ -934,3 +934,15 @@ edit is semantically satisfied; K3 human ratings remain required. No extra agent
 competing planning loop, model/prompt change, UI edit or source-fact change is introduced.
 Owners: Nam (A accounting/verified alternative boundary), Zishan/Ishani (B agent and
 application handoff). Changed-boundary human/B review remains pending before merge.
+
+### 4 December: embedding overrun review disposition
+
+Zishan's PR42 question about matching generation's already-paid-answer policy was
+considered. Keep the existing embedding token guard: reserve the configured maximum
+token charge before sending, reject responses above that bound, and retain their actual
+cost while blocking further calls. Under the supported sequential shared ledger, a
+valid within-bound vector cannot overrun its reservation. Exact-cap text/image tests
+show the valid result is retained, cached images remain free and the next paid call is
+blocked. No over-bound vector is admitted or provider call made for this review.
+Generation's B-owned d22b6c8 behavior is integrated with its charge/next-call block intact.
+Cross-request atomic/session allowance remains a separate B contract, not proven here.
