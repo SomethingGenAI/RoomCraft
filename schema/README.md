@@ -174,3 +174,10 @@ room-fit certificate or an ergonomic assessment. The canvas labels catalogue-pol
 and uses a matching released plan's snapshot when available; missing legacy data stays
 unavailable. Neither drawing nor this projection changes the backend release gate.
 Owners: Nam (A), Zishan/Ishani (B); Dennis rendering review pending.
+
+## Intake alias normalization
+
+Request-only aliases are normalized and deduplicated in input order only for at most
+seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.
+Responses and model profiles retain canonical category IDs; unknown/non-string inputs
+still fail validation before model calls. Owners: Nam (A), Zishan/Ishani (B).

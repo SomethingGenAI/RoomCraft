@@ -869,3 +869,13 @@ the full initial allowance plus one explicit additive reserve within the same de
 old apportioning and no-reserve descriptions remain historical. Source dates, approvals,
 photo grants and proposal/KPI evidence are unchanged. Owners: Nam (A), Zishan/Ishani (B);
 Thanh leads embeddings/retrieval through ROO-55, with prior contributions retained.
+
+### 4 December: published forward prerequisites
+
+Zishan's new main -> PR33 -> PR34 -> PR35 request is implemented with ordinary merges.
+Published heads are PR33 f9b8355, A34 8afea9d, A35 ba0e4c2, A45 0fbe482, A46 b885a5e
+and A47 cffd0d2. The application consumes these forward; B/Thanh branches remain owner-
+controlled and do not automatically receive later A fixes. Current local checks passed,
+with final CI/handoff recorded separately. Earlier foundation notes remain in
+[the retained prerequisite history](https://github.com/SomethingGenAI/RoomCraft/blob/cffd0d25ce4463a1f3d46a65d5ed02bcbcc17be5/docs/decisions.md).
+No source dates, grants, recipe default, dimensions, price or hard checks are changed.
