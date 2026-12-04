@@ -15,13 +15,14 @@ simultaneous requests (recorded limitation).
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 
 from roomcraft_schema import CatalogueItem, ManualPlanRequest, Plan, PlanRequest, PlanResponse
 from roomcraft_schema.checking import CheckPolicy
@@ -46,6 +47,8 @@ from .planning_service import (
 
 router = APIRouter(prefix="/plans", tags=["planning"])
 POLICY_FILE = Path(__file__).resolve().parent / "policies" / "check_policy.v1.json"
+# Protect first access and shutdown, not generation: each request retains its own ledger.
+_plan_client_lock = Lock()
 
 
 @lru_cache(maxsize=1)
@@ -56,18 +59,32 @@ def check_policy() -> CheckPolicy:
 
 
 def get_plan_client(
+    request: Request,
     settings: Annotated[Settings, Depends(get_settings)],
-) -> Iterator[TextGenerator]:
-    """Request-scoped client; close its lazy transport even if planning fails."""
-    if settings.gemini_api_key is None:
+) -> TextGenerator:
+    """Reuse this app's lazy transport/cooldown; run_planning binds the request ledger."""
+    if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
         raise HTTPException(503, "The language model is not configured.")
     if settings.llm_attempt_reserve_eur is None or settings.api_usd_to_eur is None:
         raise HTTPException(503, "API cost limits are not configured.")
-    client = GeminiClient(settings)
-    try:
-        yield client
-    finally:
-        client.close()
+    with _plan_client_lock:
+        client = getattr(request.app.state, "planning_client", None)
+        if client is None:
+            client = GeminiClient(settings.model_copy(deep=True))
+            request.app.state.planning_client = client
+        elif client.settings != settings:
+            # Never mix an existing client's tariff/key with a different request config.
+            raise HTTPException(503, "Language-model configuration changed; restart the API.")
+        return client
+
+
+def close_plan_client(app: FastAPI) -> None:
+    """Release this app's transport at shutdown without constructing an unused SDK."""
+    with _plan_client_lock:
+        client = getattr(app.state, "planning_client", None)
+        app.state.planning_client = None
+        if client is not None:
+            client.close()
 
 
 def get_catalogue(
