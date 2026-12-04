@@ -143,3 +143,5 @@ validated backend results; a model may propose IDs/preferences but cannot supply
 acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
 Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
 Ishani (B); human integration review is pending.
+
+Request-only normalized aliases are deduplicated in input order only for at most seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.
