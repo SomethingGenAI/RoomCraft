@@ -411,14 +411,16 @@ def test_fallback_attempt_reserves_from_the_same_ledger() -> None:
     assert spend.entries[0].basis == "conservative_reservation"  # the timed-out primary
 
 
-def test_overrun_after_answer_withholds_it() -> None:
-    client, _ = make({PRIMARY: [ok("hi")]})
+def test_overrun_after_answer_keeps_it_and_blocks_further_calls() -> None:
+    client, models = make({PRIMARY: [ok("hi"), ok("unused")]})
     spend = ledger("0.0002")  # the reservation fits, the reported cost (0.000207) does not
-    with pytest.raises(LLMSpendLimitError) as caught:
-        priced(client, reserve="0.0001").generate("hello", purpose="agent", ledger=spend)
-    assert caught.value.sent is True
-    with pytest.raises(LLMSpendLimitError):  # and nothing further is allowed
+    result = priced(client, reserve="0.0001").generate("hello", purpose="agent", ledger=spend)
+    assert result.text == "hi"  # already paid for, so it is not thrown away
+    assert spend.accounted_eur == Decimal("0.000207")  # the overrun stays charged
+    with pytest.raises(LLMSpendLimitError) as caught:  # and nothing further is allowed
         client.generate("again", purpose="agent", ledger=spend)
+    assert caught.value.sent is False
+    assert models.calls == [PRIMARY]
 
 
 def test_embedding_spend_reduces_the_generation_allowance() -> None:
