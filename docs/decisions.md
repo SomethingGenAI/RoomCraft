@@ -94,6 +94,31 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Operator source acquisition and refresh slice (1 December 2026)
+
+Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's
+authorized PR split. Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This
+implements the existing operator workflow without new observations, policy acceptance or
+product approvals.
+
+- Source acquisition selects exact IKEA Germany/JYSK Germany products and public HTTPS paths,
+  bounds requests/bytes/time/products and preserves immutable input/response/receipt evidence
+  in a new run directory. No retries or background scheduling; denial responses stop the batch.
+- Offline parsing verifies product/offer identity and assembled dimensions independently of
+  packaging. Package counts/components must reconcile; missing source facts remain missing.
+- Source refresh requires an aware actual acquisition time, rejects backward/future dates and
+  clears approval, image hashes, assembly/completeness, installation and reviewed bed profiles.
+  Failed acquisition/parsing leaves the prior input intact; successful candidates need review.
+- Postcode stock refresh changes availability and clears approval while retaining other facts.
+  Its provider response timestamp controls age, so a later capture cannot renew cached stock.
+  Stock does not prove a delivery fee, complete-basket fulfilment or quantity reservation.
+- Freshness thresholds remain explicit catalogue policy. Bounded acquisition configuration
+  stays in `AcquisitionLimits`; no model/provider configuration or schema expansion is required.
+  These are operator commands, not agent tools or implicit permission for recurring scraping.
+
+See [acquisition/refresh](../data/catalogue/refresh.md) and [availability](../data/catalogue/availability.md).
+Ordinary checks inject source fragments/transport and make no retailer or model calls.
+
 ### Catalogue validation and immutable storage slice (1 December 2026)
 
 Extracted from engineering `4f4fa68` after the core slice, under Nam's authorized PR split.
@@ -325,6 +350,31 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
 
+### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
+
+Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### Retailer access review (2 December 2026)
+
+An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
+[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
+[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
+[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
+groups do not disallow the simple product URL paths used by the adapters, but disallow
+search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
+Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
+
+The inspected terms concern purchases/services and privacy; no observed grant establishes
+RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
+ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
+the team still needs to agree the permitted operating method under ROO-35/106. No retailer
+contact or rights approval occurred. Use existing evidence and permitted sources; do not
+extend automated acquisition or turn robots access into an approval claim.
+
+A saved successful 28 November HTTPS acquisition is linked from
+[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
+This is historical access evidence, distinct from live source freshness and human review.
+Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
 
 ## 3 December review correction: release context and bounded recovery
 

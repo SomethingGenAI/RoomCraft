@@ -3,7 +3,8 @@
 The library validates source evidence, complete purchase recipes, directional clearances,
 review assertions, freshness and destination-specific delivery. It stores immutable catalogue
 snapshots in PostgreSQL and recompiles eligibility at request time. It adds no public
-approval/import endpoint. Source acquisition/refresh and retrieval follow separately.
+approval/import endpoint. Operator acquisition and offline refresh produce new unapproved
+candidates for review; retrieval follows separately.
 
 Only [the minimal three-selection input](minimal-beta.md) is included here. Its original facts
 and approvals are retained from engineering commit `4f4fa68`; this split performs no new
@@ -83,3 +84,17 @@ Create that disposable database once. Tests skip explicitly without the variable
 its own PostgreSQL service. No model key or retailer network access is needed. The committed
 catalogue is tested at a fixed recorded review period and after expiry. These checks never
 rewrite timestamps or substitute for fresh source validation.
+
+## Source review workflow
+
+[Bounded acquisition](refresh.md) supports explicit IKEA Germany/JYSK Germany product IDs and
+retains original inputs, response bytes and receipts in a new local run directory. The offline
+source adapters require exact product/offer identity, distinguish assembled from packaging
+dimensions and preserve source units. IKEA package quantities/cards must reconcile; JYSK uses
+its explicit mounted-size table rather than unreliable JSON-LD axes. Missing data remains missing.
+
+Refresh clears approval, image identity and completeness/installation conclusions. Separate
+[postcode availability refresh](availability.md) updates only stock evidence and clears approval.
+Neither operation imports data or makes a product eligible. Policy freshness thresholds remain
+in each catalogue's typed policy; acquisition limits are bounded configuration in the operator
+tool. Source refresh has no provider-key or embedding dependency and adds no agent tool.

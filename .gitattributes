@@ -4,3 +4,10 @@
 .agents/skills/pptx/** linguist-vendored -whitespace
 .agents/skills/frontend-design/** linguist-vendored -whitespace
 .agents/skills/webapp-testing/** linguist-vendored -whitespace
+
+# Catalogue integrity includes exact Git bytes; core.autocrlf must not rewrite them.
+data/catalogue/**/*.json text eol=lf
+data/catalogue/*.json text eol=lf
+api/src/roomcraft_api/*.py text eol=lf
+schema/roomcraft_schema/*.py text eol=lf
+solver/src/roomcraft_solver/*.py text eol=lf
