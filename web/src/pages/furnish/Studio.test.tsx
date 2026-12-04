@@ -5,6 +5,7 @@ import PlanPage from '../plan/PlanPage'
 import { floorLayout } from '../plan/drawing/floor'
 import type { MockItem } from './mocks'
 import { createRoom } from '../plan/model/sample'
+import { FurnishPanels } from './FurnishPanels'
 import { RoomPhotos } from './RoomPhotos'
 import { productDragType, readProductDrop } from './products'
 
@@ -271,4 +272,17 @@ test('In plan and canvas share one selection, including repeated canvas selectio
   expect(screen.getByRole('article', { name: 'Second desk' })).toHaveAttribute('aria-current', 'true')
   clickRoom(350, 250)
   expect(screen.getByRole('article', { name: 'Second desk' })).not.toHaveAttribute('aria-current')
+})
+
+test.each([60, 100, 200])('In plan keeps %s individual pieces selectable and removable', count => {
+  const items: MockItem[] = Array.from({ length: count }, (_, index) => ({ id: 'mock_stress_' + index, label: 'Desk ' + index, product_id: 'linnmon', w_cm: 100, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 0, y_cm: 0, rotation: 0 } }))
+  const onSelect = vi.fn(), onRemove = vi.fn()
+  render(<FurnishPanels items={items} selected={items[0].id} onSelect={onSelect} tab="plan" onTab={vi.fn()} onAdd={() => 0} onAsk={vi.fn()} pins={[]} onRotate={vi.fn()} onFinish={vi.fn()} onRemove={onRemove} />)
+  const list = screen.getByRole('region', { name: 'Furniture in plan' })
+  expect(within(list).getAllByRole('article')).toHaveLength(count)
+  const last = within(list).getByRole('article', { name: 'Desk ' + (count - 1) })
+  fireEvent.keyDown(last, { key: 'Enter' })
+  expect(onSelect).toHaveBeenLastCalledWith(items[count - 1].id)
+  fireEvent.click(within(last).getByRole('button', { name: 'Remove Desk ' + (count - 1) + ' from plan' }))
+  expect(onRemove).toHaveBeenCalledWith(items[count - 1].id)
 })

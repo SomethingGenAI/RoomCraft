@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { createRoom } from '../model/sample'
+import { editableRects } from '../model/room'
 import { floorLayout } from './floor'
 import { dimensionTargets, elementLabelObstacles, labelsOverlap, placeLabel } from './labelLayout'
 import { addRoomElement } from '../model/elements'
@@ -44,7 +45,7 @@ const examples = [
   ...(['radiator', 'door', 'window', 'reserved'] as const).map(kind => ({ name: kind, kind, preset: undefined })),
 ]
 
-test.each(examples)('$name annotations avoid every artwork/handle across 400 zoom, pan, size and edge combinations', ({ preset, kind }) => {
+test.each(examples)('$name stays anchored while dimensions avoid artwork across 400 zoom, pan, size and edge combinations', ({ preset, kind }) => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
   for (const [px, py] of [[40, 0], [390, 40], [40, 325], [0, 40]]) {
     const base = createRoom(false)
@@ -58,7 +59,14 @@ test.each(examples)('$name annotations avoid every artwork/handle across 400 zoo
         layout.scale *= zoom
         const targets = dimensionTargets(room, added.id, layout)
         const obstacles = elementLabelObstacles(room, layout, added.id)
+        const rect = editableRects(room).find(item => item.id === added.id)!
         for (const [index, target] of targets.entries()) {
+          if (target.id === added.id) {
+            expect(target.text).not.toContain(' cm')
+            expect(target.box.x).toBeCloseTo(layout.left + (rect.x_cm + rect.w_cm / 2) * layout.scale)
+            expect(target.box.y).toBeCloseTo(layout.top + rect.y_cm * layout.scale - 20)
+            continue
+          }
           expect([...obstacles, ...targets.slice(0, index).map(other => other.box)].some(other => labelsOverlap(target.box, other))).toBe(false)
           expect(target.box.x - target.box.width / 2).toBeGreaterThanOrEqual(4 - 1e-8)
           expect(target.box.x + target.box.width / 2).toBeLessThanOrEqual(width - 4 + 1e-8)
@@ -97,10 +105,30 @@ test.each([0, 90, 180, 270] as const)('distance labels avoid crowded rotated fur
       fillRect: (x: number, y: number, w: number, h: number) => drawn.push({ x: x + w / 2, y: y + h / 2, width: w, height: h }),
     }, { get: (target, key) => key in target ? target[key as keyof typeof target] : () => {} }) as unknown as CanvasRenderingContext2D
     drawMeasurements(ctx, room, 'mock_rotated', layout)
-    const annotations = dimensionTargets(room, 'mock_rotated', layout).map(target => target.box)
-    const obstacles = elementLabelObstacles(room, layout, 'mock_rotated')
+    const targets = dimensionTargets(room, 'mock_rotated', layout)
+    const annotations = targets.filter(target => target.id !== 'mock_rotated').map(target => target.box)
+    const name = targets.find(target => target.id === 'mock_rotated')!.box
+    const obstacles = [...elementLabelObstacles(room, layout, 'mock_rotated'), name]
     for (const [index, label] of [...annotations, ...drawn].entries()) {
       expect([...obstacles, ...[...annotations, ...drawn].slice(0, index)].some(other => labelsOverlap(label, other))).toBe(false)
     }
   }
+})
+
+test('the furniture name stays attached even when it overlaps another piece', () => {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+  const room = createRoom(false)
+  room.owned_items = [
+    { id: 'desk', label: 'LINNMON / ADILS', w_cm: 100, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 100, y_cm: 100, rotation: 0 } },
+    { id: 'neighbour', label: 'Neighbour', w_cm: 160, d_cm: 60, height_cm: 74, mode: 'fixed', placement: { x_cm: 70, y_cm: 40, rotation: 0 } },
+  ]
+  const layout = floorLayout(room, 700, 500)
+  const label = dimensionTargets(room, 'desk', layout).find(target => target.id === 'desk')!
+  expect(label.text).toBe('LINNMON / ADILS')
+  expect(labelsOverlap(label.box, elementLabelObstacles(room, layout, 'desk')[1])).toBe(true)
+  room.owned_items[1].placement!.x_cm = 260
+  expect(dimensionTargets(room, 'desk', layout).find(target => target.id === 'desk')!.box).toEqual(label.box)
+  room.owned_items[0].placement!.y_cm += 20
+  const moved = dimensionTargets(room, 'desk', layout).find(target => target.id === 'desk')!
+  expect(moved.box.y - label.box.y).toBeCloseTo(20 * layout.scale)
 })

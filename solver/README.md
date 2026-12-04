@@ -1,9 +1,8 @@
 # Planning engine
 
 CP-SAT placement, an independent geometry/access/budget checker and bounded protected-item
-recovery run as in-process Python libraries. [Catalogue validation and immutable
-storage](../data/catalogue/README.md) now provide trusted source snapshots. Production planning
-HTTP routes, a model adapter and evaluation runners remain separate work. The shared
+recovery run as in-process Python libraries. This core slice does not add production planning
+HTTP routes, catalogue approval/import, a model adapter or evaluation runners. The shared
 Pydantic schema is the single contract for subgroup A and B.
 
 ## Backend integration
@@ -29,12 +28,40 @@ count. `infeasible` means proved infeasible under the model; `timeout`, `search_
 budget includes preprocessing and checks; a checker call is synchronous and its grid size
 is separately bounded by policy. Rejection counts/codes and first rejection are returned.
 
+`SolveResult.conflicts` contains proven facts about the selection or its fixed placements.
+For example, a fixed cabinet penetrating the door reservation by 12 cm returns
+`DOOR_SWING_BLOCKED`, its item/door IDs and `amount_cm=12`, without a search. Budget
+overruns, excessive dimensions and an entrance with insufficient width/headroom also
+have measured facts. Recovery passes these through `feedback.violations`. B can explain
+them using code-bound numbers and offer changes; it cannot move protected items itself.
+
+The entrance precheck maximises a conservative height bound across continuous threshold
+positions. It ignores obstacles and partially covering roof bands, so it may leave a
+failure for the full checker, but cannot reject a usable high side merely because the
+other side is low. Diagonal entrances use the full checker. Roof shortfalls are rounded
+up to whole centimetres, matching the checker; that value is not an exact measured ceiling
+height. Fixed collisions refer to the saved position. A generic globally infeasible result
+may have no measured cause; an arbitrary rejected trial or timeout cannot invent one.
+In particular, generic packing/access failures for unpinned items do not yet have
+quantified explanations. The 300 × 250 cm item in the synthetic 300 × 300 cm room
+returns infeasible without conflict amounts. This limit is recorded for team review in
+[decisions](../docs/decisions.md); proposal §5 / K2 explanation coverage remains partial.
+
 `roomcraft_solver.recovery.solve_with_recovery` first removes the lowest-priority eligible
 optional item, then requests a substitution through the caller's validated adapter if needed.
 It preserves must-have, owned and pinned items and their purchase identities, never raises
 budget, and stops after three revision rounds. The optional delivery resolver must re-price
 each exact revised basket; it cannot change fulfilment mode, chosen store or destination.
 This hook is backend code, not a new agent tool.
+Every solve, including the initial selection, gets the full remaining time and candidate
+allowance. Recovery does not reserve fractions for later rounds. Exhaustion stops before
+removal or substitution. Without an adapter, up to three eligible optional items may be
+removed, one per revision. An early timeout/search-limit result that leaves resources
+can still try a simpler selection or substitute; its feedback explicitly says feasibility
+is unknown. Returning no substitute then stops rather than claiming proven infeasibility.
+
+Re-solving currently places unpinned items from scratch. A previous-position soft penalty
+is a separate K3 follow-up in decisions; movement stability is not implemented here.
 
 ## Geometry and independent checks
 
@@ -68,6 +95,16 @@ a 60 cm square requires about 85 cm of opening on a 45-degree wall. Generic weig
 `far_from`, `facing` and `against_wall` preferences are soft; approximate diagonal-wall scores
 never establish fit or anchoring. Curved walls, multiple rooms, elevated/support-surface items,
 transforming furniture and physical usability are not validated by this model.
+
+A fixed desk's zero mechanical extension does not mean zero approach space: the declared
+front still needs the continuous walkway. It also does not verify a seated workstation.
+The engine currently has no hard desk–chair pairing, knee-space or shared-use-area constraint;
+a separately placed purchased or owned chair does not establish that relationship. In an
+authored 2 December check, a desk with a 60 cm front gap passed and the same 59 cm gap failed
+with NO_WALKWAY. This is access evidence only. A sitting/pull-back rule needs an explicit
+paired configuration and reviewed measurements; adding a full desk strip alone can double
+count the chair's use area. Physical product checks are tracked in ROO-108 and room checks
+in ROO-38. Neither has been performed by this software check.
 
 ## Local verification and provenance
 
