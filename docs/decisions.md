@@ -448,3 +448,18 @@ item and retry within at most three revisions, without inventing a geometric cau
 Time and candidates remain one total request allowance, apportioned across remaining
 rounds when revisions are possible. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+## 4 December development evidence publication
+
+Publish the saved 60/60 development engine run and its source diagnosis with exact
+denominators and unchanged artifact bytes. Repeated release checking is consistency
+evidence, not another independent K1 experiment. The original source-policy audit
+passes 20/20, while the unchanged product diagnostic passes 5/9 representable layouts
+and 11/20 remain unrepresentable after conservative integer-centimetre conversion.
+Access-side probes are counterfactual diagnosis only; they authorize no production
+access exception or checker relaxation. Faithful source coverage remains an unmet
+proposal requirement for team review. See [evidence](../evaluation/evidence/README.md).
+
+Keep raw baseline development evidence on the compatible ROO-40 branch, preserving
+responses, historical failures and original grades. Publication is offline and
+does not authorize new calls, held-out access, final evaluation or a freeze claim.
