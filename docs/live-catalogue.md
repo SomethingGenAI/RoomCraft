@@ -1,8 +1,9 @@
 # Database catalogue integration
 
-Implemented so far: immutable catalogue/media/vector import and read-only browsing/style
-HTTP contracts. Picks uses those APIs, with exact colour IDs and Like/Pass replacement.
-Furnish wiring, live style calls and product-profile embeddings are in progress.
+Current as of **4 December 2026**: immutable catalogue/media/vector import, browsing/style
+HTTP contracts and the database → Picks → Furnish application flow are implemented. Picks
+uses exact colour IDs and Like/Pass replacement; Furnish connects intake, agent selection,
+solving, independent verification, manual checks and the shopping list.
 Boundary owners: Nam (A), Zishan/Ishani (B); Dennis reviews the existing UI integration.
 
 The source JSON remains reproducible import evidence. Runtime reads PostgreSQL, including
@@ -31,12 +32,18 @@ Rollback never renews expired product evidence.
 ## HTTP boundary
 
 - GET `/api/catalogue`: current eligible product facts, colour labels, exact variant choices,
-  price-check dates and permitted image URLs. Unknown photo permission yields an explicit
-  status and no display URL. The complete snapshot is retained in the database.
+  price-check dates, a validated `planning_snapshot` for clearance preview and permitted image
+  URLs. Unknown photo permission yields an explicit status and no display URL. The complete
+  snapshot is retained in the database.
 - POST `/api/catalogue/recommendations`: style text, budget, current snapshot/revision and
   exact feedback/variant IDs. Backend computes the query embedding; clients cannot supply
   embedding vectors, product facts or a verification claim. Returned candidates still
   require independent plan verification.
+- POST `/api/intake/messages`: validated wishes become a typed profile for the planning flow.
+- POST `/api/plans`: the agent proposes selections/preferences; code grounds catalogue facts,
+  solves and independently checks exact fit/access/budget before releasing a plan.
+- POST `/api/plans/check`: checks exact manual selections and positions against fresh source
+  facts without a model dependency. A rejected edit releases no verified plan.
 - Shared HTTP types live in `schema/roomcraft_schema/catalogue_api.py`; frontend consumers
   use the generated schema/ts types. No independent room or plan model is introduced.
 
@@ -45,7 +52,32 @@ style is requested. Like/Pass is transient for the current room. A colour change
 the exact SKU, image, price and Like; it does not recolour a picture. Request cancellation
 and matching catalogue/preference revisions prevent stale results overwriting choices.
 Missing permission or failed images have a fallback; provider failure keeps the catalogue
-available for browsing, without inventing a recommendation. Furnish is not connected yet.
+available for browsing, without inventing a recommendation. Furnish carries current choices
+and feedback into planning; drags, rotations, colour changes and pins use the manual-check path.
+Selected/dragging furniture shows four local use/operating clearance strips, with catalogue-policy
+fallback labelled and missing data unavailable. The shade is a drawing aid; only backend
+verification establishes fit. The active UI uses 80331, delivery and `catalogue_default` bed access.
+Optional Feng Shui remains outside the active app.
+
+## Current observation and bounded live evidence — 4 December
+
+The imported catalogue contains **80 products and 21 variant groups**. The current 80331
+delivery assessment finds **78 eligible**; this is a dated observation, not ongoing availability.
+All **80 photo grants remain unconfirmed**, so photo display URLs are withheld. Automated
+extraction and recorded source assertions do not supply human approval: completed human
+source/use and physical review remain **0**.
+
+A bounded real Gemini/Neon generation returned a plan passing exact fit/access/budget checks
+in an authored **500 × 400 cm** room. A subsequent cheaper edit preserved the pinned item
+but **failed the cheaper intention**; B owns that separate follow-up. Verification covers
+the exact room, catalogue, selection, pins, access policy and budget, not whether the edit
+fulfilled the requested intention. These smoke results establish no physical/UAT or KPI success.
+Changed-head browser evidence publication and human review are handled separately.
+
+All **80 image+text vectors** and the [development comparison](../data/catalogue/product-profile-dev-2026-12-03/README.md)
+are implemented but unpromoted. Precision@5 is equal at **45.56%**; category recall is
+**86.57% image-only → 88.43% image+text**, with provisional AI-authored labels. The live
+image-only bundle remains unchanged; those scores do not establish human style quality.
 
 ## Actual import — 3 December
 
