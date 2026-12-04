@@ -147,7 +147,7 @@ descriptor text, descriptor hash and image hash. Its combined source hash is val
 legacy vectors omit this optional field when serialized, preserving old immutable bundle
 IDs. The recipe binds query/document preprocessing. See
 [the sourced-profile protocol](../docs/product-profile-embeddings.md). New profile boundary
-owners: Nam (A), Zishan/Ishani (B); human review and live dev comparison remain pending.
+owners: Nam (A), Zishan/Ishani (B); human review and recipe promotion remain pending; the actual development comparison is recorded in [the evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
 
 The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
 model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds

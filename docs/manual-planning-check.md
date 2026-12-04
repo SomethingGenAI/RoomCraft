@@ -1,8 +1,10 @@
 # Deterministic manual planning check
 
-Implemented locally for the required catalogue-to-Furnish integration. Boundary owners:
+Implemented for the required catalogue-to-Furnish integration. Boundary owners:
 Nam (A backend/schema), Zishan/Ishani (B planning) and Dennis (frontend). Changed-head human
-review and real browser acceptance remain pending; no new agent tool or model loop is added.
+review remains pending; the [4 December real-Neon browser check](testing/furnish-neon-live-2026-12-04.md)
+verified the manual flow, clearance rotations and drag/rejection behavior. No new agent tool
+or model loop is added.
 
 POST /api/plans/check accepts ManualPlanRequest and returns the existing PlanResponse:
 
@@ -65,7 +67,7 @@ facts and stale passed verification, unknown/real colour SKUs, protected pins/ow
 missing positions, grid-incomplete checking and current basket delivery despite claimed free
 delivery. These synthetic cases establish backend checks, not real-user or browser acceptance.
 
-Validation: full Python 2,359 passed, 42 PostgreSQL skipped; final 27 manual regressions
+Historical implementation validation: full Python 2,359 passed, 42 PostgreSQL skipped; final 27 manual regressions
 passed (one delivery case added after full collection). Combined route/boundary/schema checks
 57 passed. Node22 build/lint and 174 unchanged web tests passed. Shared schema regeneration/
 freshness, Ruff, formatting, settings JSON and whitespace checks passed. No paid/provider
