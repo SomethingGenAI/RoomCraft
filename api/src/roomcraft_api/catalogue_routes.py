@@ -141,6 +141,7 @@ def product_views(
                     key for key in media.variant_ids(product.id) if key in eligible
                 ],
                 price_checked_at=min(price_observations),
+                planning_snapshot=snapshot,
             )
         )
     return views

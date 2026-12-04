@@ -164,3 +164,13 @@ retains each verified component purchase date; missing legacy dates stay unavail
 CatalogueProductView.price_checked_at is the oldest actual included price observation for
 the complete product, not the frame date alone. Plan verification does not renew prices.
 Owners: Nam (A), Zishan/Ishani (B); Dennis for rendering review.
+
+## Furnish clearance preview
+
+`CatalogueProductView.planning_snapshot` optionally projects the existing validated
+`ProductSnapshot` for initial manual drafts, with dimensions/price and assembly base checked
+against the exact displayed product. It carries directional use/operating clearances, never a
+room-fit certificate or an ergonomic assessment. The canvas labels catalogue-policy fallback
+and uses a matching released plan's snapshot when available; missing legacy data stays
+unavailable. Neither drawing nor this projection changes the backend release gate.
+Owners: Nam (A), Zishan/Ishani (B); Dennis rendering review pending.

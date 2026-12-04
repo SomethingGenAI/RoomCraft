@@ -17,6 +17,7 @@ import { DimensionLabels } from './DimensionLabels'
 import { RoomPhotos } from '../../furnish/RoomPhotos'
 import type { CatalogueProductView } from '../../../../../schema/ts/roomcraft'
 import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
+import { clearanceFields, hasClearances, type CataloguePreviewItem } from '../../furnish/cataloguePreview'
 
 type Props = {
   products?: CatalogueProductView[]
@@ -64,6 +65,9 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
+  const activeFurniture = room.owned_items.find(item => item.id === selected) as CataloguePreviewItem | undefined
+  const clearanceHelp = activeFurniture ? !hasClearances(activeFurniture) ? 'Use/operating clearance unavailable.' :
+    `${clearanceFields.some(field => activeFurniture[field]! > 0) ? 'Shade: use/operating clearance' : 'No additional use/operating clearance recorded'}${activeFurniture.clearance_source === 'catalogue_policy' ? ' (catalogue policy)' : activeFurniture.clearance_source === 'plan_snapshot' ? ' (plan snapshot)' : ''}.` : ''
   const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit, furnitureOnly, locked, onDiscuss ? (id, x, y) => {
     if (!document.elementsFromPoint(x, y).some(element => element.closest('[data-furniture-chat]'))) return false
     onDiscuss(id)
@@ -139,12 +143,12 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
     <div className="surface" hidden={photoOnly || viewMode === '3d'}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
-      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
+      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
       {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {viewMode === '3d' && <div className="studio-3d" role="status"><PlanIcon name="cube" /><p>Your 3D view will appear here.</p></div>}
     {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
-    <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
+    <div className="drawing-status">{furnitureOnly && clearanceHelp ? <p className="plan-help">{clearanceHelp}</p> : !furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
   </div>
 }

@@ -1256,6 +1256,10 @@ export interface CatalogueProductView {
   photo_status: "ready" | "missing" | "rights_unconfirmed" | "restricted" | "permission_expired";
   compatible_variant_product_ids: string[];
   price_checked_at: string;
+  /**
+   * Validated catalogue geometry and directional operating clearances for a draft preview. This is not a room-fit certificate or an ergonomic assessment.
+   */
+  planning_snapshot?: ProductSnapshot | null;
 }
 /**
  * Code-selected trusted numbers plus explicitly untrusted text for the existing agent.

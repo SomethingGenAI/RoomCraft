@@ -903,6 +903,18 @@
         "price_checked_at": {
           "format": "date-time",
           "type": "string"
+        },
+        "planning_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Validated catalogue geometry and directional operating clearances for a draft preview. This is not a room-fit certificate or an ergonomic assessment."
         }
       },
       "required": [
