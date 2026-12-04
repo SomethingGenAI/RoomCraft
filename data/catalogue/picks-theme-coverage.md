@@ -1,5 +1,12 @@
 # Proposed theme coverage audit — 1 December 2026
 
+**Historical proposed coverage, retained for catalogue gap planning.** The unused theme
+types, hint JSON and helper are parked outside the active application in
+[PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28), at preserved commit
+`3863b2b5b43ff7593d1e2d670b841edc134bd997`. The table below describes that dated audit,
+not current eligibility, an active theme filter or approved aesthetic labels. Current RAG
+continues to rank actual image/text vectors and apply validated source-attribute filters.
+
 **80 variants, 45 retailer families, 18 categories.** All 80 were compiler-eligible for self-transport at the recorded 30 November review instant; store stock remains unconfirmed. Currentness/fit/style are not established by this audit.
 
 The counts below are **AI-proposed coordination candidates**, based on exact literal source attributes and visual inspection of all 80 cached source images. They are not human ratings, retailer classifications or mandatory theme filters. A family collapses colour/size variants; a family count does not establish a selectable colour group.
@@ -37,8 +44,8 @@ Cell format: **families / variants · complete product € range**. Prices use c
 - Candidate price/configuration evidence needs fresh review before eligibility. No product approvals, catalogue facts, UI, teammate files or external services were changed.
 - Image permissions, human style labels/coherence, physical checks and B integration remain human/team follow-ups.
 
-The [typed theme hints](picks-theme-hints.json) retain exact product/image bindings,
-definitions, proposed assignments and the composite-material caveat. The coverage helper
-recomputes families and complete prices from current catalogue eligibility. Original images,
+The [archived typed theme hints](https://github.com/SomethingGenAI/RoomCraft/blob/3863b2b5b43ff7593d1e2d670b841edc134bd997/data/catalogue/picks-theme-hints.json) retain exact product/image bindings,
+definitions, proposed assignments and the composite-material caveat. The archived coverage
+helper can reproduce this historical family/price audit; neither is an application dependency. Original images,
 supplemental material excerpts and the exploratory vector examples remain local research;
 they are not portable authenticated source bytes or independent style evidence.

@@ -131,6 +131,7 @@ owned furniture keeps the existing Plan draft policy. Keep in place blocks
 mock movement, resizing and rotation until the user chooses Allow moving.
 This is a local UI fixture, excluded from catalogue and solver input. Photo
 mapping/rendering remains backend work, including mock furnishings.
+
 ### Reviewed catalogue and retrieval slice (1 December 2026)
 
 Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
@@ -444,6 +445,7 @@ The sole frontend exception is an empty wall-anchor default needed to compile PR
 schema, permitted by Nam's later minimal-necessary-change instruction. No design/workflow
 change or wall-fixing permission is introduced. See [handoff](picks-rag-handoff.md) for the
 remaining source/rights and B integration work; boundary review remains pending.
+
 ### Furnish Studio refinement (2026-12-01, Dennis request)
 
 Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
@@ -453,6 +455,7 @@ The product panel contains 16 explicit mock fixtures with copied reference image
 The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
 
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
+
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
@@ -464,3 +467,16 @@ Intake request/response shapes move into schema with backward-compatible API imp
 ### Backend feedback completion boundary (2 December 2026, Nam)
 
 Nam chose backend/catalogue work only. The existing agent now has a real catalogue search/selection adapter; intake reads the configured source vocabulary, while request-time eligibility remains separate. Current exclusions and unmeasured ownership cannot silently remove requirements. The priority conversion preserves the established agent/solver conventions. No UI adaptation, new agent tool, catalogue approval without evidence or theme-assignment filtering was introduced. B owns live cards/state/Furnish wiring, and humans supply missing installed specifications/permission and UAT. See [review handoff](pr-feedback-handoff.md).
+
+### 4 December — remove optional themes from retrieval review prerequisites
+
+Nam explicitly chose to preserve optional theme work outside the critical verified-flow
+merge path. The PR29 retrieval slice now removes the unused theme schema, hint JSON,
+helper and their isolated tests, while retaining the dated coverage markdown and all
+original PR28 history. Existing source-tag filters and compatible image-vector ranking
+remain unchanged. This makes the intended PR29 review base PR27 directly; it is not a
+claim that retargeting or downstream propagation already occurred.
+
+Boundary owners: Nam/Luis (A), Zishan/Ishani (B). Human vocabulary acceptance remains
+open under ROO-107. The retained gap analysis does not approve labels, stock, source
+facts or photo rights. No schema for verified plans, geometry or budget was relaxed.
