@@ -33,8 +33,8 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
 
 from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Room, SolveLimits
 from roomcraft_schema.catalogue import CatalogueValidation
@@ -92,6 +92,8 @@ class PlanningInputs:
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     # Edits: earlier unpinned products the agent may keep without searching (prompt data only).
     earlier_products: list[dict[str, object]] = field(default_factory=list)
+    # Application-owned source reassessment; offline callers may retain a fixed dev instant.
+    current_validation: Callable[[], CatalogueValidation] | None = None
 
 
 @dataclass
@@ -231,6 +233,17 @@ class _Planner:
         self.llm_error: str | None = None
         self.input_error: TurnStateError | None = None
 
+    def validation(self) -> CatalogueValidation:
+        """Reassess the immutable request snapshot before constructing solver input."""
+        current = (
+            self.inputs.current_validation()
+            if self.inputs.current_validation is not None
+            else self.inputs.validation
+        )
+        if current.snapshot_id != self.inputs.validation.snapshot_id:
+            raise ValueError("catalogue snapshot changed during planning")
+        return current
+
     def agent_round(
         self, plan: Plan, revision_round: int, feedback: dict[str, object] | None
     ) -> Plan | None:
@@ -267,7 +280,7 @@ class _Planner:
         self.rounds.append(result)
         if not result.complete:
             return None
-        return selection_from_agent(state, plan, self.inputs.catalogue, self.inputs.validation)
+        return selection_from_agent(state, plan, self.inputs.catalogue, self.validation())
 
     def substitute(self, selection: Plan, feedback: RecoveryFeedback) -> Plan | None:
         """Recovery adapter: the agent proposes a substitute; the solver decides again.
@@ -375,7 +388,7 @@ def plan_room(
             return done("user_action_required", str(rejection["reason"]), rejection=rejection)
         return done("agent_incomplete", planner.rounds[-1].stop_reason)
     try:
-        context = build_context(inputs, candidate)
+        context = build_context(replace(inputs, validation=planner.validation()), candidate)
     except ValueError as exc:
         return done("invalid_input", str(exc))
 
@@ -388,7 +401,7 @@ def plan_room(
         context,
         SolveLimits(time_limit_s=remaining, max_candidates=settings.plan_max_candidates),
         substitute=planner.substitute,
-        delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, inputs.validation),
+        delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:
@@ -408,7 +421,7 @@ def plan_room(
     # Release check: delivery rebuilt for this exact basket, fresh verification, current report.
     try:
         release_context = context.model_copy(
-            update={"delivery": resolve_delivery(final.plan, inputs.validation)}
+            update={"delivery": resolve_delivery(final.plan, planner.validation())}
         )
     except ValueError as exc:
         return done("release_check_failed", str(exc), context=context, recovery=recovery)

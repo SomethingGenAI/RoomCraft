@@ -43,7 +43,7 @@ from roomcraft_schema import (
     Room,
 )
 from roomcraft_schema.catalogue import BedAccessProfile, CatalogueValidation
-from roomcraft_schema.checking import AccessSide, CheckPolicy
+from roomcraft_schema.checking import AccessSide, CheckPolicy, VerificationContext
 from roomcraft_schema.commerce import FulfilmentMode
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_schema.intake import WishProfile
@@ -54,6 +54,7 @@ from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_f
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
+from .catalogue_quotes import resolve_delivery
 from .catalogue_recommendations import CatalogueRecommender
 from .config import REPO_ROOT, Settings, get_settings
 from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
@@ -426,7 +427,7 @@ def run_planning(
                 fulfilment_mode=data.destination.fulfilment_mode,
                 pickup_store_id=data.destination.pickup_store_id,
                 bed_access_profile=data.destination.bed_access_profile,
-                now=lambda: as_of,
+                now=now,
             )
             inputs = PlanningInputs(
                 room=data.room,
@@ -438,6 +439,14 @@ def run_planning(
                 user_wish=data.user_wish,
                 owned_access_sides=data.owned_access_sides,
                 earlier_products=earlier,
+                current_validation=lambda: validate_catalogue(
+                    runtime.catalogue,
+                    postal_code=data.destination.postal_code,
+                    as_of=now(),
+                    fulfilment_mode=data.destination.fulfilment_mode,
+                    pickup_store_id=data.destination.pickup_store_id,
+                    bed_access_profile=data.destination.bed_access_profile,
+                ),
             )
             outcome = plan_room(
                 client,
@@ -459,11 +468,78 @@ def run_planning(
         if exc.code == "DEADLINE" and time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         return finish(PlanningOutcome("agent_unavailable", f"EmbeddingFailure:{exc.code}"))
+    if outcome.released:
+        assert outcome.plan is not None and outcome.context is not None
+        try:
+            require_release_eligibility(data, runtime, outcome.plan, outcome.context, now())
+        except EditRejected as exc:
+            outcome.status = "release_check_failed"
+            outcome.reason = exc.reason
+            outcome.plan = None
+            outcome.report = None
+            outcome.rejection = {
+                "reason": exc.reason,
+                "product_ids": exc.ids,
+                "recovery": "refresh_catalogue_and_retry",
+            }
+            return finish(outcome)
     return finish(outcome, explain(data.room, outcome))
+
+
+def require_release_eligibility(
+    data: PlanRequestData,
+    runtime: CatalogueRuntime,
+    plan: Plan,
+    context: VerificationContext,
+    as_of: datetime,
+) -> None:
+    """Reassess sources after checks; the exact verified facts must still be eligible.
+
+    A request uses one immutable catalogue snapshot. A later assessment may remove
+    expired products or delivery options, but cannot substitute facts or a new quote
+    underneath the plan's existing verification. Such a change requires a new request.
+    """
+    validation = validate_catalogue(
+        runtime.catalogue,
+        postal_code=data.destination.postal_code,
+        as_of=as_of,
+        fulfilment_mode=data.destination.fulfilment_mode,
+        pickup_store_id=data.destination.pickup_store_id,
+        bed_access_profile=data.destination.bed_access_profile,
+    )
+    eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+    selected = [item for item in plan.items if isinstance(item, CatalogueItem)]
+    unavailable = sorted({item.product_id for item in selected} - eligible.keys())
+    if unavailable:
+        raise EditRejected(
+            "release_check_failed", "catalogue_unavailable_before_release", unavailable
+        )
+    if (
+        validation.snapshot_id != plan.catalogue_snapshot
+        or validation.snapshot_id != context.catalogue_snapshot
+        or any(
+            item.snapshot != eligible[item.product_id]
+            or context.products.get(item.product_id) != eligible[item.product_id]
+            for item in selected
+        )
+    ):
+        raise EditRejected("release_check_failed", "catalogue_changed_before_release", [])
+    try:
+        delivery = resolve_delivery(plan, validation)
+    except ValueError as exc:
+        raise EditRejected(
+            "release_check_failed", "delivery_unavailable_before_release", []
+        ) from exc
+    if delivery != context.delivery:
+        raise EditRejected("release_check_failed", "delivery_changed_before_release", [])
 
 
 def explain(room: Room, outcome: PlanningOutcome) -> Explanation | None:
     """A's code-owned facts for the final solve attempt; None when nothing was solved."""
     if outcome.recovery is None or outcome.context is None or not outcome.recovery.attempts:
         return None
-    return render_solve_explanation(room, outcome.context, outcome.recovery.attempts[-1].result)
+    final = outcome.recovery.attempts[-1].result
+    if final.status == "verified" and not outcome.released:
+        # Fit may pass before a later source/delivery/release check rejects the result.
+        return None
+    return render_solve_explanation(room, outcome.context, final)

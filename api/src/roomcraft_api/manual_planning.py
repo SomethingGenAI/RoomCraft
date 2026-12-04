@@ -23,6 +23,7 @@ from .planning_service import (
     EditRejected,
     PlanningResult,
     PlanRequestData,
+    require_release_eligibility,
     start_plan,
 )
 
@@ -209,6 +210,7 @@ def check_manual_plan(
             and can_show_plan(trusted, data.room, context)
         ):
             return reject("release_check_failed", "manual_release_check_failed")
+        require_release_eligibility(data, runtime, trusted, context, now())
         return finish(
             PlanningOutcome(
                 "verified", "all manual checks passed", plan=trusted, report=fresh, context=context
