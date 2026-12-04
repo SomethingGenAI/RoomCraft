@@ -57,7 +57,7 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 Awaiting review; move to Accepted when approved.
 
-- 3 December, Dennis's PR31 R1 and Zishan's ownership confirmation: Nam's shared intake
+- Historical 3 December alias proposal (scoped acceptance recorded above on 4 December), Dennis's PR31 R1 and Zishan's ownership confirmation: Nam's shared intake
   request accepts Ideas `shelf`/`lamp` as aliases for canonical `shelving`/`lighting`.
   Responses/model profiles retain canonical IDs; B maps them back for its controls.
   Unknown IDs still fail, and eligibility/requirements are unchanged. Implemented with

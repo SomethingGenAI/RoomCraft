@@ -1,5 +1,40 @@
 # Round-7 review disposition audit — updated 4 December 2026
 
+## Current execution update — 4 December, combined code 22abbaa
+
+This section supersedes the earlier external snapshot below; its comments, counts and
+review history remain intact. [Final integration evidence](testing/round8-final-integration-2026-12-04.md)
+records 2,626 Python tests including PostgreSQL/no skips, 222 web tests and full local
+build/lint/schema/Ruff checks. Latest published-head CI and owner readback remain separate.
+
+| Review / request | Current disposition and evidence |
+| --- | --- |
+| Luis #16 exhausted recovery | Implemented shared additive reserve with full initial allowance, same deadline and protected items. PR20 5cb864b publishes all 240 new dev records: initial20+reserve5=60/60; initial40+reserve0=58/60, +5/+10=60/60. Historical failures/limits remain; no final K2 claim. |
+| Luis #16 movement after edits | c1624ff and retained-identity integration are in the combined application. Explicit preferences dominate Manhattan/rotation stability; hard pins/fit remain exact, including grid fallback. Full changed-code tests passed. |
+| Original #16 context/conflict review | Exact trusted-context release and measured conflict rendering remain enforced. Generic unpinned packing/access shortfalls remain Luis's accepted documented limitation; no arbitrary centimetre shortfall is invented. |
+| #17/#18/#19 source/default runbook | Current main/catalogue history is integrated forward. Active 80-product bundle runbook is explicit; three-product store example is historical/disposable. Reviewed commercial renewal/expiry/photo gates remain in PR47/current app without changing observations or inventing approvals. |
+| #20 evaluation/source review | New dev comparisons are published; faithful source representation remains an explicit methodology shortfall. Synthetic preparation is 30 rooms/90 cases, reviewed0/frozen0/evaluated0. Human rooms/language/raters remain human work. |
+| #21 raw baseline | 8788c27 preserves original 0/3 raw failures and historical replay limitations. No final/held-out rerun or broader paid baseline; optional branch remains outside critical flow. |
+| #22/#23 optional scope | Feng Shui/scoring fixes and historical evidence remain parked; Akshat's additional optional reviews are lower priority. Current app/guide replaces archival handoffs; no revival or extra UI redesign. |
+| #26/#27 bridge/media | #26 closed after ancestry/unique-work preservation; branch remains. Current exact variant/media/manual flow is implemented; all80 photo grants unconfirmed, URLs withheld. Genuine grants and granted-photo visual acceptance remain named source/B work. |
+| #28/#29 theme dependency | PR29 b1c2bf4 targets PR27 directly; A34 7c1ecd1, A35 113b315 and A45 ef4ba9b propagate cleanup. Optional PR28/history retained; no new taxonomy or source claim. |
+| #33 request aliases | Zishan's new diff-only B acceptance and request for current-main merge are recorded. Main sync and bounded duplicate-category fix published at f9b8355; PR33 is ready and configured checks passed. Propagated into A34 8afea9d, A35 ba0e4c2, A45 0fbe482, A46 b885a5e and A47 cffd0d2; changed-head local checks passed, with final CI observation active. |
+| #34/#35 trusted retrieval/intake | Current per-category search, must-have zero-model preflight, protected owned/pins, source-bound construction and stale-preference reset remain in the tested app. Zishan-requested current-main propagation is published in A34 8afea9d/A35 ba0e4c2; current configured CI passed. |
+| Dennis #38 scorer; Zishan #48 overlap | Adopted B8059f0a/4e8593a/34927fd and credited17-case transfer; 57 scorer tests passed. PR49 closed, original branch/history retained. Preserved B's dated rescores/variation, not a general safety guarantee. |
+| Zishan #48 deadline/ownership | Adopted48ca369 in c43e109, retained A input/output/thinking/transport/SDK caps and caller headers. Explicit request deadlines pass to JSON edits; actual 29/30-second fake-clock fallback regressions pass. B owns client/agent/service/routes/eval; coordination acknowledged before integration. |
+| Catalogue expiry during generation | Live-clock search and exact-source release reassessment before/after phases and manual release are integrated; boundary/exact-cutoff regressions plus full combined tests passed. Source dates never refreshed without new evidence. |
+| Thanh #50/#51 and ownership | Both branches are integrated with authorship; clause-bound cheaper targets, dislikes, exact current basket and deadlines are enforced. ROO-55 gives Thanh full embedding/retrieval lead; unpromoted profile/dev artifacts remain available. |
+| Native cheaper-edit acceptance | Two browser attempts failed safely with no released plan; first cause unrecorded, later STOP/17-output invalidJSON captured. Three separate direct diagnostics passed, not native acceptance. B owns reproduction/prompt/provider resolution; no speculative ID alias or hidden success. |
+| Nam downstream-incorporation clarification | Earlier teammate snapshots omit later fixes. Final A publication must include exact-head owner comments and merge directions; no B/Thanh push or automatic assumption that their branches are current. This delivery/readback remains active. |
+
+The final27-PR paginated comments/reviews/inline sweep is retained locally in
+/tmp/roomcraft-round8-final-review-sweep.json. It found the new #33/main propagation request
+and Zishan's superseding deadline/scorer fixes; jokes remain ignored. Linear synchronization
+covers prior/touched issues as well as current assignees. No remaining human/source/KPI work
+is reclassified as implemented or measured.
+
+## Historical external snapshot — 16:09 UTC
+
 Read-only external recheck completed at 16:09 UTC of all 16 original A PRs and ten relevant newer/B
 PRs. This ledger supersedes the 3 December snapshot preserved in local commit `6398caa`.
 It records implemented, published, reviewed and merged states separately. A reply, a green

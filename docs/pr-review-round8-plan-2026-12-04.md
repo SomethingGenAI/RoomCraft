@@ -222,6 +222,14 @@ never mark a human approval, photo grant, measured room or KPI done on their beh
 
 ### Downstream incorporation handoff — Nam's 4 December clarification
 
+The final 27-PR comments/reviews/inline sweep found Zishan's newer explicit request on
+PR33 to merge current main, preserve both schema export/contribution histories and mark
+ready afterward; he also requests main propagation through A34/A35 on PR36. Include that
+forward synchronization before claiming the earlier A branches are current. His nonblocking
+category duplicate observation is valid: remove duplicates without allowing more than
+seven raw selections or accepting unknown/non-string IDs. Record his diff-only B review
+at its exact scope; run actual tests rather than treating it as validation.
+
 Teammates have already consumed earlier published A components while this review goal
 was still active: B44 includes A45, and Thanh's PR50/51 build on earlier A bases. Those
 snapshots do not automatically acquire later A corrections. Completion also requires

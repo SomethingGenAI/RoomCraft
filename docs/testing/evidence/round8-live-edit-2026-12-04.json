@@ -1,0 +1,641 @@
+{
+  "recorded_at": "2026-12-04",
+  "kind": "synthetic-room development browser evidence",
+  "later_combined_code": "22abbaa",
+  "live_retest_of_later_combined_code": false,
+  "privacy": "Invented room and messages; no study participant or human evaluation",
+  "requests": [
+    {
+      "url": "/api/catalogue",
+      "status": 200,
+      "elapsed_ms": 2789,
+      "summary": "Actual Neon catalogue response; 78 eligible products, all unconfirmed photo URLs withheld"
+    },
+    {
+      "url": "/api/plans/check",
+      "body": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_237244e8c8724955b4f82ddf0defb9f7",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "desk"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 50000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+              "source": "catalogue",
+              "product_id": "ikea_59417252",
+              "priority": 1,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+              "x_cm": 0,
+              "y_cm": 0,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 219.39999997615814,
+      "result": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 50000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8"
+                ],
+                "subtotal_cents": 4499,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 4499,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+              "source": "catalogue",
+              "product_id": "ikea_59417252",
+              "snapshot": {
+                "w_cm": 140,
+                "d_cm": 60,
+                "height_cm": 73,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 4499,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+              "x_cm": 0,
+              "y_cm": 0,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T17:04:39.716781Z",
+            "input_hash": "sha256:9e57e23920682c4202279edfaee412be67794ea06c5f47b021fbd32ebf56adf6",
+            "context_hash": "sha256:2b45d302716bf3d101be2009afe85e405ee761f03ed866369721bef58ea95697",
+            "total_cents": 13399,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_237244e8c8724955b4f82ddf0defb9f7",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+            "product_id": "ikea_59417252",
+            "title": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 140x60 cm",
+            "product_url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s59417252/",
+            "quantity": 1,
+            "unit_price_cents": 4499,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 13399,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: \u20ac133.99.",
+              "code": null,
+              "items": [],
+              "value": 13399,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      }
+    },
+    {
+      "url": "/api/intake/messages",
+      "body": {
+        "wishes": [
+          "Furnish this room with my selected must-haves.",
+          "Use a cheaper desk"
+        ],
+        "style": "no_preference",
+        "must_have": [
+          "desk"
+        ]
+      },
+      "status": 200,
+      "elapsed_ms": 3069.800000011921,
+      "result": {
+        "reply": "I have noted that you need a desk and prefer a more budget-friendly option. We will look for suitable choices for your room.",
+        "follow_up_question": null,
+        "profile": {
+          "room_use": [],
+          "style_tags": [],
+          "dislikes": [],
+          "must_haves": [
+            "desk"
+          ],
+          "nice_to_haves": [],
+          "owned_items": [],
+          "priorities": [
+            "low_price"
+          ]
+        },
+        "catalogue": {
+          "categories": [
+            "desk"
+          ],
+          "unsupported_categories": [],
+          "disliked_attribute_tags": [],
+          "alternative_categories": {}
+        },
+        "prompt_version": "v2"
+      }
+    },
+    {
+      "url": "/api/plans",
+      "body": {
+        "room": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_237244e8c8724955b4f82ddf0defb9f7",
+              "kind": "door",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "keep_free_zones": [],
+          "sloped_zones": [],
+          "wall_anchor_permissions": [],
+          "owned_items": []
+        },
+        "profile": {
+          "room_use": [],
+          "style_tags": [],
+          "dislikes": [],
+          "must_haves": [
+            "desk"
+          ],
+          "nice_to_haves": [],
+          "owned_items": [],
+          "priorities": [
+            "low_price"
+          ]
+        },
+        "wishes": [
+          "Furnish this room with my selected must-haves.",
+          "My current catalogue colour choices (exact product IDs): ikea_90493955, ikea_30576717, ikea_59417252"
+        ],
+        "style": "no_preference",
+        "budget_cents": 50000,
+        "destination": {
+          "postal_code": "80331"
+        },
+        "feedback": [],
+        "owned_items": {},
+        "previous": {
+          "plan": {
+            "schema_version": "1.0",
+            "id": "plan",
+            "room_id": "my_room",
+            "room_revision": 8,
+            "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+            "budget_cents": 50000,
+            "delivery": {
+              "postal_code": "80331",
+              "orders": [
+                {
+                  "rule_id": "ikea_standard_room_regular_de_20261130",
+                  "retailer_id": "ikea_de",
+                  "item_ids": [
+                    "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8"
+                  ],
+                  "subtotal_cents": 4499,
+                  "fee_cents": 8900,
+                  "tariff_subtotal_cents": 4499,
+                  "surcharge_cents": 0
+                }
+              ]
+            },
+            "items": [
+              {
+                "id": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+                "source": "catalogue",
+                "product_id": "ikea_59417252",
+                "snapshot": {
+                  "w_cm": 140,
+                  "d_cm": 60,
+                  "height_cm": 73,
+                  "wall_anchoring": null,
+                  "front_clearance_cm": 0,
+                  "left_clearance_cm": 0,
+                  "back_clearance_cm": 0,
+                  "right_clearance_cm": 0,
+                  "price_cents": 4499,
+                  "delivery_mode": "order",
+                  "delivery_fee_cents": 0,
+                  "price_checked_at": "2026-11-29",
+                  "purchase_lines": []
+                },
+                "role": "must_have",
+                "priority": 1,
+                "pinned": false
+              }
+            ],
+            "preferences": [],
+            "placements": [
+              {
+                "item": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+                "x_cm": 0,
+                "y_cm": 0,
+                "rotation": 0
+              }
+            ],
+            "verification": {
+              "passed": true,
+              "checker_version": "independent-0.7.0",
+              "checked_at": "2026-12-04T17:04:39.716781Z",
+              "input_hash": "sha256:9e57e23920682c4202279edfaee412be67794ea06c5f47b021fbd32ebf56adf6",
+              "context_hash": "sha256:2b45d302716bf3d101be2009afe85e405ee761f03ed866369721bef58ea95697",
+              "total_cents": 13399,
+              "violations": []
+            }
+          },
+          "pinned_item_ids": [],
+          "change_request": "Use a cheaper desk"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 3093.199999988079,
+      "result": {
+        "status": "agent_unavailable",
+        "reason": "Could not interpret the cheaper-item edit.",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      }
+    },
+    {
+      "url": "/api/intake/messages",
+      "body": {
+        "wishes": [
+          "Furnish this room with my selected must-haves.",
+          "Use a cheaper desk",
+          "Use a cheaper desk"
+        ],
+        "style": "no_preference",
+        "must_have": [
+          "desk"
+        ]
+      },
+      "status": 200,
+      "elapsed_ms": 2915.5,
+      "result": {
+        "reply": "I have noted that you would like a cheaper desk for your room.",
+        "follow_up_question": null,
+        "profile": {
+          "room_use": [],
+          "style_tags": [],
+          "dislikes": [],
+          "must_haves": [
+            "desk"
+          ],
+          "nice_to_haves": [],
+          "owned_items": [],
+          "priorities": [
+            "low_price"
+          ]
+        },
+        "catalogue": {
+          "categories": [
+            "desk"
+          ],
+          "unsupported_categories": [],
+          "disliked_attribute_tags": [],
+          "alternative_categories": {}
+        },
+        "prompt_version": "v2"
+      }
+    },
+    {
+      "url": "/api/plans",
+      "body": {
+        "room": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_237244e8c8724955b4f82ddf0defb9f7",
+              "kind": "door",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "keep_free_zones": [],
+          "sloped_zones": [],
+          "wall_anchor_permissions": [],
+          "owned_items": []
+        },
+        "profile": {
+          "room_use": [],
+          "style_tags": [],
+          "dislikes": [],
+          "must_haves": [
+            "desk"
+          ],
+          "nice_to_haves": [],
+          "owned_items": [],
+          "priorities": [
+            "low_price"
+          ]
+        },
+        "wishes": [
+          "Furnish this room with my selected must-haves.",
+          "Use a cheaper desk",
+          "My current catalogue colour choices (exact product IDs): ikea_90493955, ikea_30576717, ikea_59417252"
+        ],
+        "style": "no_preference",
+        "budget_cents": 50000,
+        "destination": {
+          "postal_code": "80331"
+        },
+        "feedback": [],
+        "owned_items": {},
+        "previous": {
+          "plan": {
+            "schema_version": "1.0",
+            "id": "plan",
+            "room_id": "my_room",
+            "room_revision": 8,
+            "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+            "budget_cents": 50000,
+            "delivery": {
+              "postal_code": "80331",
+              "orders": [
+                {
+                  "rule_id": "ikea_standard_room_regular_de_20261130",
+                  "retailer_id": "ikea_de",
+                  "item_ids": [
+                    "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8"
+                  ],
+                  "subtotal_cents": 4499,
+                  "fee_cents": 8900,
+                  "tariff_subtotal_cents": 4499,
+                  "surcharge_cents": 0
+                }
+              ]
+            },
+            "items": [
+              {
+                "id": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+                "source": "catalogue",
+                "product_id": "ikea_59417252",
+                "snapshot": {
+                  "w_cm": 140,
+                  "d_cm": 60,
+                  "height_cm": 73,
+                  "wall_anchoring": null,
+                  "front_clearance_cm": 0,
+                  "left_clearance_cm": 0,
+                  "back_clearance_cm": 0,
+                  "right_clearance_cm": 0,
+                  "price_cents": 4499,
+                  "delivery_mode": "order",
+                  "delivery_fee_cents": 0,
+                  "price_checked_at": "2026-11-29",
+                  "purchase_lines": []
+                },
+                "role": "must_have",
+                "priority": 1,
+                "pinned": false
+              }
+            ],
+            "preferences": [],
+            "placements": [
+              {
+                "item": "catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8",
+                "x_cm": 0,
+                "y_cm": 0,
+                "rotation": 0
+              }
+            ],
+            "verification": {
+              "passed": true,
+              "checker_version": "independent-0.7.0",
+              "checked_at": "2026-12-04T17:04:39.716781Z",
+              "input_hash": "sha256:9e57e23920682c4202279edfaee412be67794ea06c5f47b021fbd32ebf56adf6",
+              "context_hash": "sha256:2b45d302716bf3d101be2009afe85e405ee761f03ed866369721bef58ea95697",
+              "total_cents": 13399,
+              "violations": []
+            }
+          },
+          "pinned_item_ids": [],
+          "change_request": "Use a cheaper desk"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 6541.600000023842,
+      "result": {
+        "status": "agent_incomplete",
+        "reason": "The cheaper-item edit was incomplete. Please try again.",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      }
+    }
+  ],
+  "latest_logged_diagnostic_server_code": "8b5d1f7",
+  "individual_request_heads_not_recorded": true
+}
