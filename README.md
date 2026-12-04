@@ -8,9 +8,12 @@ The LLM selects products and preferences; a solver places them and code verifies
 
 ## Status and starting point
 
-The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The repository has an empty, runnable
-scaffold (ROO-28) and the shared room/plan schema v1 ([`schema/`](schema/README.md)); it installs and
-starts, but holds no product features or design yet.
+The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
+[schema](schema/README.md) and [planning engine](solver/README.md) implement placement,
+independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
+is present; the HTTP application still exposes health checks. Production planning integration,
+catalogue intake, embeddings and evaluation tooling are separate follow-up work. The engine
+tests run locally without database or model credentials and do not establish physical fit or UAT.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
