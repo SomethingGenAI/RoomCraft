@@ -11,6 +11,25 @@ Physical measurements, human review/acceptance and final checkout remain pending
 [portable real image vectors](expanded-image-vectors-2026-11-30.json) · [solver support](../../docs/furniture-support.md).
 Earlier 20-selection files and exact-basket quotes remain unchanged historical evidence.
 
+## Current application state — 4 December 2026
+
+The imported database catalogue contains **80 products and 21 variant groups** and is connected
+through Picks to Furnish, including planning and manual-check endpoints. The current delivery
+observation finds **78 eligible at 80331**; the dated 30 November counts above remain historical.
+Source extraction and recorded assertions are automated. Completed human source/use and physical
+review remain **0**, and all **80 photo grants are unconfirmed**, so display URLs are withheld.
+
+Furnish displays sourced selected-item use/operating clearances from a matching plan snapshot
+or explicitly labelled catalogue-policy fallback. A bounded real Gemini/Neon generation in
+an authored 500 × 400 cm room passed exact fit/access/budget verification. A later pinned
+cheaper edit preserved the pin but failed cheaper intent, leaving a B follow-up. These are
+bounded software smoke results, not physical/UAT or KPI success. The active UI uses delivery
+at 80331 and catalogue-default bed access; optional Feng Shui is outside the active app.
+
+All 80 image+text vectors and their [development comparison](product-profile-dev-2026-12-03/README.md)
+are implemented but unpromoted. Provisional-label precision@5 is equal at 45.56%; category
+recall is 86.57% → 88.43%. The live image-only bundle remains unchanged.
+
 ## Delivery and self-transport
 
 The selected standard non-member room-delivery tariff uses ordinary full-price order value:
@@ -72,7 +91,7 @@ totals and session readback passed. This is software integration evidence, not p
 | --- | --- |
 | A with agents | Maintain and review sources, refresh observations, extend catalogue/geometry with meaningful boundary tests, and consume portable vectors. Keep unsupported facts excluded. |
 | A with humans | Review assumptions/configurations; obtain drawer/mounting specifications or validated physical measurements; collect measured rooms, physical checks, real-user studies and final evaluation authorization. |
-| B with A boundary review | Connect intake, taste/selection, production API/UI; collect mode/store and role/relationship choices; show restrictions and exact current verified results after every edit. Nam/Luis (A), Ishani (B); review pending. |
+| B with A boundary review | Maintain the connected database/Picks/Furnish, intake and planning/manual-check flow; correct cheaper-edit intent while preserving pins and mandatory verification. The active UI uses 80331 delivery/catalogue-default bed access; additional mode/store and role/relationship controls remain separate choices. Nam/Luis (A), Ishani (B); human review pending. |
 
 ## Exact selections
 
