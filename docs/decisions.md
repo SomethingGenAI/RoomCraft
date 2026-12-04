@@ -93,6 +93,37 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Furnish workspace (2026-12-01, Dennis request)
+
+UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
+panels, canvas, toolbar, furniture properties, history and confirmation dialog.
+Furnish omits room/architecture editing and the owned-furniture palette, shows
+liked Picks as style references and reserves the right panel for furniture and
+the shopping cart (ROO-43/67/68/69/70). Invalid furniture edits are rejected with
+a message above the workspace (ROO-44/72/73); these draft checks do not verify
+the 60 cm walkway. Catalogue selection, pinning new products, chat, solver
+verification and cart totals still require the application/backend integration.
+No fictional Pick is promoted into catalogue data or solver input.
+
+When room photos exist, show Photos beside 2D and the existing inactive 3D
+control. Browse original uploads using Previous/Next or the left/right keys.
+Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
+to the future backend: this PR performs no alignment, projection, photo editing
+or overlays. Existing owned furniture is not rendered onto photos again.
+The original-photo caption remains until actual furnished images are available.
+Room and photos remain in memory; no upload or storage is added.
+
+Dennis's follow-up adds the eight existing Plan presets as explicit mock
+furnishings for interaction testing. Reuse the same palette and drawings;
+mock selections have no prices, delivery fees or verified product identity.
+Keep mock items and their pins in separate session state, combining them with
+owned items only inside the Furnish preview and filtering them out before
+updating the measured room. They survive step navigation and clear on room
+replacement/reset. New mock items must also respect user-reserved areas;
+owned furniture keeps the existing Plan draft policy. Keep in place blocks
+mock movement, resizing and rotation until the user chooses Allow moving.
+This is a local UI fixture, excluded from catalogue and solver input. Photo
+mapping/rendering remains backend work, including mock furnishings.
 ### Core engine extraction and boundary (1 December 2026)
 
 Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
@@ -295,6 +326,15 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
 
+### Furnish Studio refinement (2026-12-01, Dennis request)
+
+Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
+
+The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
+
+The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
+
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 
 ## 3 December review correction: release context and bounded recovery
 
