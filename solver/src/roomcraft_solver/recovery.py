@@ -32,9 +32,11 @@ def solve_with_recovery(
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
     A backend adapter may supply a proposed selection, never acceptance. Before each
-    adapter call, code first tries one optional removal when possible. Only proven
-    infeasibility permits revision; malformed inputs, unknown feasibility and errors
-    stop. Without an adapter, structured feedback identifies the integration need.
+    adapter call, code first tries one optional removal when possible. Unresolved searches may
+    also try a simpler selection, without claiming infeasibility. Malformed inputs
+    and errors stop; each solve receives the full remaining request allowance.
+    Exhaustion stops recovery; the overall time and candidate budgets never reset.
+    Without an adapter, code can remove up to three optional items after failures.
 
     The adapter must enforce its own network timeout/cancellation and API spend cap
     using feedback.remaining_time_s and backend configuration. It is synchronous;
@@ -64,13 +66,16 @@ def solve_with_recovery(
     attempts: list[RevisionAttempt] = []
     used_candidates = 0
 
-    def feedback() -> RecoveryFeedback:
+    def feedback(reason: str | None = None) -> RecoveryFeedback:
         result = attempts[-1].result
         report = result.report
+        reason = result.reason if reason is None else reason
+        if result.status in ("search_limit", "timeout"):
+            reason = f"Feasibility is unknown ({result.status}): {reason}"
         return RecoveryFeedback(
             revision_round=len(attempts) - 1,
-            reason=result.reason,
-            violations=report.violations if report else [],
+            reason=reason,
+            violations=result.conflicts or (report.violations if report else []),
             input_issues=report.input_issues if report else [],
             protected_item_ids=sorted(protected),
             removable_item_ids=[i.id for i in _optional(selection, protected)],
@@ -79,11 +84,11 @@ def solve_with_recovery(
         )
 
     def finish(status: str, reason: str | None = None) -> RecoveryResult:
-        facts = feedback()
-        if reason is not None:
-            facts.reason = reason
         return RecoveryResult(
-            status=status, attempts=attempts, feedback=facts, elapsed_s=monotonic() - started
+            status=status,
+            attempts=attempts,
+            feedback=feedback(reason),
+            elapsed_s=monotonic() - started,
         )
 
     rule_due = True
@@ -131,8 +136,14 @@ def solve_with_recovery(
                     elapsed_s=0,
                 )
             else:
+                # A fitting selection must get the same allowance as a standalone
+                # solve. Revisions use only resources the previous solve left over.
                 per_attempt = SolveLimits.model_validate(
-                    {**limits.model_dump(), "time_limit_s": remaining, "max_candidates": candidates}
+                    {
+                        **limits.model_dump(),
+                        "time_limit_s": remaining,
+                        "max_candidates": candidates,
+                    }
                 )
                 result = solve_layout(room, selection, attempt_context, per_attempt)
         used_candidates += result.attempts
@@ -143,18 +154,20 @@ def solve_with_recovery(
         )
         if result.status == "verified":
             return finish("verified")
-        if result.status != "infeasible":
+        if result.status not in ("infeasible", "search_limit", "timeout"):
             return finish("stopped")
+        if feedback().remaining_time_s <= 0 or feedback().remaining_candidates <= 0:
+            return finish("stopped", "Request resource budget exhausted before revision.")
         if revision == 3:
             return finish("revision_limit")
         choices = _optional(selection, protected)
-        if rule_due and choices:
+        if choices and (rule_due or result.status != "infeasible" or substitute is None):
             removed = choices[0].id
             selection = _without(selection, removed)
             rule_due, source = False, "rule"
         else:
             if substitute is None:
-                return finish("needs_substitution")
+                return finish("needs_substitution" if result.status == "infeasible" else "stopped")
             facts = feedback()
             if facts.remaining_time_s <= 0 or facts.remaining_candidates <= 0:
                 return finish("stopped", "Request resource budget exhausted before substitution.")
@@ -171,7 +184,7 @@ def solve_with_recovery(
                 )
                 return finish("stopped")
             if proposed is None:
-                return finish("needs_substitution")
+                return finish("needs_substitution" if result.status == "infeasible" else "stopped")
             try:
                 selection = Plan.model_validate(
                     proposed.model_dump(exclude={"verification", "placements", "delivery"})

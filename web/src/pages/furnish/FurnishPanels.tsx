@@ -52,7 +52,7 @@ export function FurnishPanels({ selected, onSelect, tab, onTab, items, onAdd, on
         {products.map(product => <ProductCard key={product.id} product={product} onAdd={choice => { const count = onAdd(choice); if (count) onTab('plan'); return count }} onAsk={onAsk} />)}
         {!products.length && <p className="studio-empty">No matches. Try another store or category.</p>}
       </div>
-    </> : <section ref={list} className="studio-product-list" aria-label="Furniture in plan">
+    </> : <section ref={list} className="studio-product-list studio-plan-list" aria-label="Furniture in plan">
       {!added.length && <p className="studio-empty">Your new furniture will appear here. Find a piece in Add to plan.</p>}
       {added.map(item => {
         const product = studioProducts.find(product => product.id === item.product_id)
