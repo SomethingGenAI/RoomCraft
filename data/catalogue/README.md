@@ -114,3 +114,21 @@ for reproducible historical checks and labels the assessed time in output.
 
 Committed artifact tests retain their historical dates for reproducibility. Their green
 result is not a current stock/price statement; use this command for operational assessment.
+
+## Source facts and limits
+
+The catalogue preserves dated retailer facts, schema/provenance validation and immutable
+snapshots. Eligibility is checked again before solver input and plan release.
+
+| Fact | Evidence and limit |
+| --- | --- |
+| Assembled dimensions, price, door/drawer travel | Exact variant and dated source; missing required facts exclude the product |
+| Human-use space and bed access | Explicit provisional category policy; physical validation pending |
+| Availability and delivery | Separate destination evidence and order rules; neither implies the other |
+| Freshness | Nam-approved 30-day beta tolerance; original dates and earlier explicit expiry still apply |
+
+Luis owns maintenance operation under [ROO-35](https://linear.app/roomcraft/issue/ROO-35).
+The full database bundle import is implemented; the active runbook above supersedes the
+historical isolated three-product import. Source/use and physical review remain human
+work. Original prerequisite notes remain in
+[their immutable history](https://github.com/SomethingGenAI/RoomCraft/blob/ef4ba9bfc21f980eaf0f4e0cd1a366786cb705e8/data/catalogue/README.md).

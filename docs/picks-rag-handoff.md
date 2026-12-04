@@ -48,7 +48,7 @@ proposal, not a live B agent/UI run, physical measurement or human style rating.
   idempotent feedback, diversity and empty/error states. Real query/image vectors share the
   same Gemini model/revision/recipe; CLIP remains separate evaluation.
 - Additive shared Pydantic/JSON/TypeScript contracts. The source catalogue, approvals and
-  observation dates are unchanged; media and proposed aesthetic hints are separate records.
+  observation dates are unchanged; media and historical proposed aesthetics remain distinct.
 
 Construct CatalogueRecommender from operator-owned catalogue/media/actual vectors and
 Settings. Submit CatalogueRecommendationRequest with the current catalogue hash, query
@@ -118,7 +118,7 @@ occurred. Final checks and separate human-review status are in the PR and [AI lo
 
 | Owner | Remaining responsibility |
 | --- | --- |
-| A with agents; Nam's actual implementation credited | Maintain source/media/vectors, refine proposed hints on disjoint dev data, extend supported catalogue/rules with evidence, maintain checks and artifact registration. |
+| A with agents; Nam's actual implementation credited | Maintain source/media/vectors, extend supported catalogue/rules with evidence, maintain checks and artifact registration. Proposed theme refinement stays separately on PR28. |
 | A with humans; Akshat retains ROO-102 ownership | Resolve image permissions and missing use specifications; judge style/coherence; collect measured rooms, physical tests and real-user evaluation. |
 | B: Zishan/Ishani, Dennis for UI | Reuse existing AI work, map categories, persist feedback/revisions, wire real variant rendering/Furnish and exact current verification. Dennis contact/review precedes later UI adaptation. |
 

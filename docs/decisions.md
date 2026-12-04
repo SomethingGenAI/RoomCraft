@@ -493,6 +493,7 @@ The sole frontend exception is an empty wall-anchor default needed to compile PR
 schema, permitted by Nam's later minimal-necessary-change instruction. No design/workflow
 change or wall-fixing permission is introduced. See [handoff](picks-rag-handoff.md) for the
 remaining source/rights and B integration work; boundary review remains pending.
+
 ### Furnish Studio refinement (2026-12-01, Dennis request)
 
 Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
@@ -848,3 +849,22 @@ remain exact, including off-grid pins. Duplicate, removed and out-of-bounds advi
 poses add no objective; a mutated pose violating the shared schema is rejected.
 This records implementation policy under Nam's requested scope, not physical/UAT
 evidence or a new A/B approval. Proposed boundary reviewers: Nam (A), Zishan/Ishani (B).
+
+## 4 December: forward prerequisite integration and teammate handoff
+
+Nam requires later corrections to be delivered explicitly to owners who consumed earlier
+published A components. Current main and catalogue history are merged forward through
+A45 into the application; the app never becomes a prerequisite of its own foundation.
+Optional theme PR28 is removed from the required PR29 -> PR27 review edge and preserved
+in its original branch/history. B/Thanh owners consume ordinary published A updates; Nam
+will provide exact heads, absent fixes and validation in comments rather than pushing
+into their branches. A published component is not the completed review goal.
+
+The existing historical 2 December proposals above preserve catalogue mix, vector-storage
+and use-policy notes. The incoming foundation's full earlier wording is retained in
+[its immutable decision history](https://github.com/SomethingGenAI/RoomCraft/blob/ef4ba9bfc21f980eaf0f4e0cd1a366786cb705e8/docs/decisions.md).
+Current database integration supersedes its JSON-only proposal. Current recovery preserves
+the full initial allowance plus one explicit additive reserve within the same deadline;
+old apportioning and no-reserve descriptions remain historical. Source dates, approvals,
+photo grants and proposal/KPI evidence are unchanged. Owners: Nam (A), Zishan/Ishani (B);
+Thanh leads embeddings/retrieval through ROO-55, with prior contributions retained.
