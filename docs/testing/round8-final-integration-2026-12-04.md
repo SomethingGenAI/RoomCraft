@@ -1,5 +1,15 @@
 # Review integration and evidence — 4 December 2026
 
+**Latest service-review validation:** [follow-up evidence](round8-service-review-2026-12-04.md)
+records combined code `453d359`, 2,697 Python tests including PostgreSQL/no skips and
+222 web tests. It includes app-owned client lifetime, final request metrics/ledger binding,
+compound routing, complete-tool guards and Zishan's `6c351c7` missing-ID fix. His live
+diagnostic is reported evidence; Nam did not rerun native acceptance. The earlier receipts
+and failures below remain intact. Final publication/CI and changed-head B review are
+reported separately.
+
+## Earlier combined snapshot
+
 The final combined application code at `07f48fe` contains current main `2deae5d`,
 the tested A45 foundation `ef4ba9b` and B44 `2bb5c25`. Commits and
 ordinary merges preserve teammate authorship. The reviewed intake alias/deduplication fix `f9b8355` is included. Nam's two previously unpublished fixes,
@@ -70,7 +80,9 @@ ID, 2.612s for the actual 64-character UI ID and 2.401s for that ID with a 25-se
 Their [saved receipts](evidence/round8-edit-diagnostics-2026-12-04.json) do not prove native
 UI edit acceptance. The offline native-context trace matched the direct prompt context.
 There is no proven long-ID defect; no aliases or speculative prompt changes were added.
-Zishan owns reproducing and resolving this remaining provider/edit-interpretation behavior.
+Zishan owned this reproduction and subsequently fixed missing required JSON fields in
+`6c351c7`; see the latest service-review evidence above. A post-fix native acceptance
+retest and broader edit-intent review remain separate.
 
 The original private EUR5 allowance journal still conservatively accounts/reserves
 **EUR3.6438854610**, including unsuccessful attempts and worst-case reservations. This is

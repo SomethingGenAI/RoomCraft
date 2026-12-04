@@ -7,6 +7,18 @@ This amendment governs the remaining work in the existing active goal. It supple
 [proposal test-data plan](roo-22-proposal-test-data-plan-2026-12-03.md).
 Earlier progress entries are dated evidence, not the current execution state.
 
+**Latest execution — 4 December, service code 453d359:** the additional client,
+cheaper routing/metrics, ledger-capability, punctuation/reason and complete-tool reviews
+are implemented. Current B44 6c351c7 and its required-field/native missing-ID fix are
+integrated with authorship. Full Python including disposable PostgreSQL: 2,697 passed,
+no skips; Node22 build/lint/222 web and contracts/Ruff/format/settings/whitespace/lock
+passed. [Current evidence/dispositions](testing/round8-service-review-2026-12-04.md).
+New B42/B44 updates are being propagated through A45/A46/A47 before final app publication
+and exact-head CI/readback. Thanh's new PR50 runner review is handed off on ROO-123/55;
+A's embedding overrun question is resolved with a reasoned token-bound disposition and
+exact-cap regressions. No new provider/source/Neon/held-out call or UI work occurred.
+All earlier execution paragraphs below are historical snapshots, not pending rework.
+
 Execution update, 4 December: expiry/release reassessment, bounded recovery, stable
 re-solving and Thanh's retrieval/cheaper-edit work are integrated in published PR48
 `b1e1b55`; that combination passed 2,570 Python tests including PostgreSQL and 222

@@ -6,6 +6,13 @@ uses exact colour IDs and Like/Pass replacement; Furnish connects intake, agent 
 solving, independent verification, manual checks and the shopping list.
 Boundary owners: Nam (A), Zishan/Ishani (B); Dennis reviews the existing UI integration.
 
+The [latest service review](testing/round8-service-review-2026-12-04.md) adds a lazy
+app-owned Gemini client, preserving cooldown across requests and closing at shutdown.
+Request ledgers/deadlines remain separate; changing client configuration requires an API
+restart. One common final request log records real calls, failures, code alternatives and
+elapsed time. The checked cheaper shortcut handles one swap; compound/general edits use
+the existing agent loop. All paths retain the current-source and independent release checks.
+
 The source JSON remains reproducible import evidence. Runtime reads PostgreSQL, including
 Neon; an empty/unavailable database has no fictional-product fallback. Image vectors are
 cached by immutable bundle ID for the existing in-memory cosine ranking implementation.

@@ -25,7 +25,9 @@ unapproved candidates while preserving source dates and immutable evidence.
 
 A bounded real Gemini/Neon generation passed exact fit/access/budget checks in an authored
 500 × 400 cm room. A subsequent cheaper edit preserved the pinned item but **failed the cheaper
-intention**, which remains a B follow-up. A verified result means exact fit, access and budget
+intention**; that receipt is retained. Checked single-swap intent and Zishan's required-field
+fix now pass offline; post-fix native acceptance and broader edit semantics remain B work.
+A verified result means exact fit, access and budget
 checks passed for the supplied inputs; it does not prove edit intent, physical fit, UAT or any KPI target.
 
 Live retrieval still uses the original image-only bundle. All 80 image+text vectors and their
@@ -36,8 +38,11 @@ theme prototype remains archival. Engine/source tests need no credentials or ret
 store integration tests require an explicit disposable database.
 
 The room → selection → solve → verify → display milestone is implemented. Remaining work
-includes edit-intent corrections, changed-head human review, physical/UAT evidence and final
+includes native/broader edit acceptance, changed-head human review, physical/UAT evidence and final
 evaluation against the approved MVP.
+The [latest service-review evidence](docs/testing/round8-service-review-2026-12-04.md) records
+2,697 Python tests including PostgreSQL/no skips and 222 web tests; these are software
+checks, not human approval or KPI results.
 The submitted stack is React/TypeScript with canvas, Python/FastAPI, OR-Tools CP-SAT, PostgreSQL
 and in-memory embedding similarity. Runtime code lives in `web/`, `api/`, `solver/` and
 `schema/`; source artifacts live in `data/catalogue/`, with separate development/evaluation

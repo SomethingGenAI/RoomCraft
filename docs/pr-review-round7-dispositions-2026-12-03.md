@@ -1,6 +1,32 @@
 # Round-7 review disposition audit — updated 4 December 2026
 
-## Current execution update — 4 December, combined code 22abbaa
+## Latest service-review update — 4 December, tested code 453d359
+
+The new [19:14 UTC service review](https://github.com/SomethingGenAI/RoomCraft/pull/48#issuecomment-7421579094)
+is addressed in [the follow-up evidence](testing/round8-service-review-2026-12-04.md).
+Combined local validation: 2,697 Python tests including PostgreSQL/no skips; Node22
+build/lint/222 web; regenerated contracts, Ruff/245-file format/settings/whitespace/lock.
+Publication, latest prerequisite propagation and exact-head CI are still being completed;
+B review/native acceptance is not claimed.
+
+| New review item | Disposition |
+| --- | --- |
+| Zishan #48 client cooldown | 6532951/b5234f2 reuse one lazy app client; request budgets/deadlines stay separate and shutdown closes it. |
+| #48 cheaper routing/metrics | 2fe616a/e516da2 constrain the shortcut to one cheaper swap, route compound/general edits through B's existing loop and record actual final elapsed/usage/errors/code attempts with no fake rounds. Sixteen failures reproduced before the fix; 149 focused tests pass. |
+| #48 punctuated IDs/reason | c0ab931 retains bounded target matching and the code-owned success reason; real distinct-product punctuation/HTTP regressions pass. |
+| #48 missing ledger capability | Explicit checked request binding before embedding/generation, structured failure rather than 500/unbound work. Zero-call input preflight remains first. |
+| #48 deadlines/MAX_TOKENS | f0cd129 permits only complete bounded matching accepted current-round proposals to reach mandatory checks. Partial/rejected/stale/late work remains blocked; JSON tasks require STOP. B policy review pending. |
+| #48 native missing item ID | Adopted B44 6c351c7 with authorship. Zishan's reported single-room before/after diagnostic explains the retained native failures; Nam's post-fix native acceptance/K3 remains unmeasured. |
+| Zishan #42 embedding overrun | Reasoned disposition and 30 provider tests: valid at-cap vectors are retained/free cache reuse works; token-bound violations remain rejected and charged, with no further paid call. Generation d22b6c8 retained. [Read-back reply](https://github.com/SomethingGenAI/RoomCraft/pull/42#issuecomment-7423233902). |
+| Dennis #50 partial output/constants | Thanh's existing ROO-123/ROO-55 owner follow-up, [recorded and replied](https://github.com/SomethingGenAI/RoomCraft/pull/50#issuecomment-7423239308). Original completed results/status retained; new runner resilience is not claimed implemented. No new paid evaluation. |
+| #42 deployment configuration | Luis/B own deployed model/pricing/limits; supplied values are Zishan's reported dev settings, not a fresh deployment/provider check by Nam. |
+
+The paginated 28-PR recheck retained 111 discussion comments, 42 reviews and 28 inline
+comments at its observation time. [Sanitized item inventory](testing/evidence/round8-service-review-audit-2026-12-04.json)
+names the five latest teammate items. Earlier dated ledger sections below remain evidence,
+not the current execution status. Human/source/rights/freeze/KPI work remains open.
+
+## Earlier execution update — 4 December, combined code 22abbaa
 
 This section supersedes the earlier external snapshot below; its comments, counts and
 review history remain intact. [Final integration evidence](testing/round8-final-integration-2026-12-04.md)
