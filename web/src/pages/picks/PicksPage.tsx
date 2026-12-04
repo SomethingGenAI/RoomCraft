@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { priceCheckedLabel } from '../../api/priceDate'
 import { ratePick, type Pick } from './picks'
 import './picks.css'
 
@@ -81,6 +82,7 @@ function PickCard({ pick, onChange, disabled, inputGroup, usedVariantIds }: { pi
         {!product.variants.length && <p>No colour variants supplied.</p>}
       </fieldset>
       {record && <p>{new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(record.facts.merchandise_cents / 100)} · {record.facts.width_cm} × {record.facts.depth_cm} cm</p>}
+      {record && <p>{priceCheckedLabel(record.price_checked_at)}</p>}
       <p className="pick-status" role="status">
         {feedback ? feedback.vote === 'like' ? `${product.name} liked.` : `${product.name} passed.`
           : pick.vote === 'like' ? `Added to your picks · ${variant?.name ?? 'No colour selected'}`

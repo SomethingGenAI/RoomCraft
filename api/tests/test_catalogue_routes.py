@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from datetime import datetime, tzinfo
 
 import pytest
-from catalogue_fixtures import NOW
+from catalogue_fixtures import NOW, OBSERVED, approve_record
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from test_catalogue_bundle import bundle as bundle
@@ -15,6 +15,7 @@ from test_catalogue_store import database as database
 
 from roomcraft_api import catalogue_routes
 from roomcraft_api.api_cost import PlanCostLedger
+from roomcraft_api.catalogue import catalogue_snapshot_id, validate_catalogue
 from roomcraft_api.catalogue_bundle import CatalogueBundleStore, RetrievalBundle
 from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.embedding_profiles import PROFILE_RECIPE_ID, product_embedding_input
@@ -84,6 +85,27 @@ def test_browse_reads_source_bound_facts_and_honest_photo_status(client: HttpFix
     assert result["products"][0]["photo_status"] == "rights_unconfirmed"
     assert result["products"][0]["image_url"] is None
     assert calls == []
+
+
+def test_complete_product_view_uses_oldest_included_price_observation(
+    catalogue: CatalogueFile, bundle: RetrievalBundle
+) -> None:
+    from test_catalogue_assembly import make_assembly
+
+    image_hash = catalogue.products[0].image_sha256
+    make_assembly(catalogue)
+    product = catalogue.products[0]
+    product.image_sha256 = image_hash
+    product.price.evidence.observed_at = OBSERVED.replace(minute=1)
+    approve_record(product)
+    # Rebind only this synthetic fixture's media to its changed catalogue.
+    bundle.catalogue_snapshot = catalogue_snapshot_id(catalogue)
+    bundle.media.catalogue_snapshot = bundle.catalogue_snapshot
+    validation = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    assert validation.assessments[0].eligible, validation.assessments[0].issues
+    view = catalogue_routes.product_views(catalogue, bundle, validation, as_of=NOW)[0]
+    assert view.facts.merchandise_cents == 4999 + 2 * 2000
+    assert view.price_checked_at == OBSERVED
 
 
 def test_style_request_reuses_real_catalogue_contract_without_numeric_authority(

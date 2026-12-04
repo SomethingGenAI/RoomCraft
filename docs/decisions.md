@@ -692,3 +692,16 @@ provenance and mandatory fit/budget verification are unchanged. No new model too
 theme filter, catalogue observation, approval or prompt version is introduced. Shared
 owners: Nam (A), Zishan/Ishani (B). Human review remains pending; optional revival needs
 the existing vocabulary/source decision and fresh consumer/quality checks.
+## 4 December: price observations in catalogue and shopping lines (Nam)
+
+The existing Picks and Furnish text now shows source price-check dates without a layout/CSS
+change. A complete-product catalogue card uses the oldest observation among its base and
+required purchases. The additive ShoppingLine.price_checked_at is optional for compatibility;
+current server output copies each trusted purchase date or single-product snapshot date.
+Missing legacy dates display as unavailable; neither plan time nor source renewal becomes a
+fabricated component date. Shared owners Nam (A), Zishan/Ishani (B); Dennis reviews rendering.
+
+Inspection disproved the suspected duplicate-root renewal defect: compile_assembly already
+charges the refreshed base once, rejects self-purchases and retains dated component prices.
+An executable valid-assembly regression confirms that behavior, including an older component
+observation. No renewal, source approval or commercial policy was changed in this slice.
