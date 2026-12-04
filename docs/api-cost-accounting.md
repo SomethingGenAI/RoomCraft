@@ -91,3 +91,12 @@ escapes plan_room rather than producing the declared spend_limit status. The led
 both attempts' charges in the metrics probe; this is a reporting gap, not evidence that the
 ledger forgot those charges. Keep those B acceptance cases open before claiming the full flow.
 See [the exact review evidence](pr-review-integration-round6-2026-12-03.md).
+
+## 4 December: current B generation behavior
+
+The A foundation now incorporates B42 e4982ed, including Zishan's d22b6c8 follow-up:
+a generation answer whose reported cost overruns the allowance is retained because it was
+already sent and paid for. The overrun stays charged and the next reservation refuses any
+further call. The embedding producer still withholds an over-cap vector; the branches do
+not silently equate these behaviors. Mandatory furniture fit/access/budget checks remain
+separate. This is per-operation accounting, not a shared user/global allowance or K6 result.
