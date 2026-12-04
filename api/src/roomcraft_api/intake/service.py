@@ -1,0 +1,172 @@
+"""Wish intake: one model call turns free text into a WishProfile; code checks the result.
+
+The model handles language only. It never sees or returns a budget, and code enforces the
+rules below regardless of what the prompt says.
+"""
+
+import html
+import json
+import logging
+import re
+from importlib import resources
+from string import Template
+from typing import Any
+
+from pydantic import ValidationError
+
+from ..config import Settings
+from ..llm import JsonLLM, LLMResult, cost_eur
+from .catalogue_terms import catalogue_terms
+from .models import Category, IntakeRequest, IntakeResponse, WishExtraction, WishProfile
+
+log = logging.getLogger("roomcraft.intake")
+
+# JSON Schema keywords Gemini accepts (see GenerateContentConfig.response_json_schema).
+_SUPPORTED = {
+    "$id", "$defs", "$ref", "$anchor", "type", "format", "title", "description", "enum", "items",
+    "prefixItems", "minItems", "maxItems", "minimum", "maximum", "anyOf", "oneOf", "properties",
+    "additionalProperties", "required", "propertyOrdering",
+}  # fmt: skip
+
+# Shown instead of model text that breaks a rule, so the user still gets a sensible answer.
+FALLBACK_REPLY = "Thanks, I noted your wishes. You can add more or adjust your preferences."
+_DIGIT = re.compile(r"\d")
+
+
+class IntakeFailed(Exception):
+    """The model never returned a valid profile within the allowed attempts."""
+
+
+def _clean(schema: object) -> object:
+    if isinstance(schema, dict):
+        return {
+            key: (_clean(value) if key not in ("properties", "$defs") else
+                  {name: _clean(sub) for name, sub in value.items()})
+            for key, value in schema.items() if key in _SUPPORTED
+        }  # fmt: skip
+    if isinstance(schema, list):
+        return [_clean(item) for item in schema]
+    return schema
+
+
+def response_schema() -> dict[str, Any]:
+    """The WishExtraction JSON schema, reduced to what Gemini supports."""
+    cleaned = _clean(WishExtraction.model_json_schema())
+    assert isinstance(cleaned, dict)
+    return cleaned
+
+
+def load_prompt(version: str) -> Template:
+    if not re.fullmatch(r"v\d+", version):
+        raise ValueError(f"invalid prompt version {version!r}")
+    path = resources.files("roomcraft_api") / "prompts" / f"wish_intake.{version}.md"
+    return Template(path.read_text(encoding="utf-8"))
+
+
+def render_prompt(request: IntakeRequest, template: Template) -> str:
+    """Escape user text so it cannot close the <user_wishes> delimiter."""
+    wishes = "\n".join(
+        f'<wish id="{index}">{html.escape(text, quote=False)}</wish>'
+        for index, text in enumerate(request.wishes, start=1)
+    )
+    return template.substitute(
+        user_wishes=wishes,
+        selected_style=request.style or "not chosen",
+        selected_must_haves=", ".join(request.must_have) or "none chosen",
+    )
+
+
+def _unique(items: list[str], exclude: set[str] | None = None) -> list[str]:
+    """Drop duplicates and excluded values, keeping the model's order."""
+    seen, kept = set(exclude or ()), []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            kept.append(item)
+    return kept
+
+
+def check_extraction(
+    extraction: WishExtraction,
+    reasons: list[str],
+    version: str,
+    selected: list[Category] | None = None,
+) -> IntakeResponse:
+    """Code-side rules; each correction is recorded as a rejection reason for the logs.
+
+    ``selected`` are the must-haves the user ticked on the Ideas page. They always stay
+    must-haves: free text cannot drop them or turn them into owned items.
+    """
+    reply, question = extraction.reply.strip(), extraction.follow_up_question
+    question = question.strip() or None if question else None
+    if not reply or _DIGIT.search(reply):
+        reasons.append("reply_replaced")
+        reply = FALLBACK_REPLY
+    if question and _DIGIT.search(question):
+        reasons.append("question_dropped")
+        question = None
+
+    chosen = _unique(list(selected or []))
+    if set(chosen) - set(extraction.must_haves):
+        reasons.append("selected_must_have_kept")
+    if set(chosen) & set(extraction.owned_items):
+        reasons.append("selected_removed_from_owned")
+    owned = set(extraction.owned_items) - set(chosen)
+    if owned & set(extraction.must_haves + extraction.nice_to_haves):
+        reasons.append("owned_removed_from_wanted")
+    must_haves = _unique(chosen + extraction.must_haves, owned)
+    data = extraction.model_dump(include=set(WishProfile.model_fields))
+    profile = WishProfile.model_validate(
+        {
+            **{key: _unique(value) for key, value in data.items()},
+            "must_haves": must_haves,
+            "nice_to_haves": _unique(extraction.nice_to_haves, owned | set(must_haves)),
+            "owned_items": _unique(extraction.owned_items, set(chosen)),
+        }
+    )
+    return IntakeResponse(
+        reply=reply,
+        follow_up_question=question,
+        profile=profile,
+        catalogue=catalogue_terms(profile),
+        prompt_version=version,
+    )
+
+
+def run_intake(request: IntakeRequest, llm: JsonLLM, settings: Settings) -> IntakeResponse:
+    version = settings.wish_intake_prompt_version
+    prompt = render_prompt(request, load_prompt(version))
+    schema = response_schema()
+    reasons: list[str] = []
+    calls: list[LLMResult] = []
+    try:
+        for _ in range(1 + settings.llm_max_malformed_retries):
+            calls.append(llm.generate_json(prompt, schema))
+            try:
+                extraction = WishExtraction.model_validate_json(calls[-1].text)
+                break
+            except ValidationError:
+                reasons.append("malformed_output")
+        else:
+            raise IntakeFailed
+        return check_extraction(extraction, reasons, version, request.must_have)
+    finally:
+        _log(version, calls, reasons, settings)
+
+
+def _log(version: str, calls: list[LLMResult], reasons: list[str], settings: Settings) -> None:
+    """Per-request metrics for K6. No wish text or other personal data."""
+    costs = [cost_eur(call, settings) for call in calls]
+    record = {
+        "event": "wish_intake",
+        "prompt_version": version,
+        "model": calls[-1].model if calls else settings.llm_model,
+        "model_calls": len(calls),
+        "latency_ms": sum(call.latency_ms for call in calls),
+        "prompt_tokens": sum(call.prompt_tokens or 0 for call in calls),
+        "output_tokens": sum(call.output_tokens or 0 for call in calls),
+        "cost_eur": None if None in costs or not costs else round(sum(costs), 6),
+        "rejection_reasons": reasons,
+        "resolved_by": "rule" if reasons else None,
+    }
+    log.info(json.dumps(record))
