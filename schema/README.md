@@ -1,8 +1,11 @@
 # RoomCraft shared schema (v1)
 
-The additive CatalogueMedia, CatalogueThemeHints and recommendation/RAG request/result
+The additive CatalogueMedia and recommendation/RAG request/result
 contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
-media rights and proposed aesthetics remain distinct; none replaces plan verification.
+media rights and style ranking remain distinct; none replaces plan verification. The unused
+proposed theme schema/tooling is preserved on [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
+with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
+Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
 
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.

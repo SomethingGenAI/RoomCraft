@@ -2185,64 +2185,6 @@ export interface CatalogueTerms {
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "CatalogueThemeHints".
- */
-export interface CatalogueThemeHints {
-  catalogue_snapshot: string;
-  recorded_at: string;
-  review_status: "proposed_human_review_pending";
-  method: string;
-  /**
-   * @minItems 1
-   * @maxItems 32
-   */
-  themes: [ThemeDefinition, ...ThemeDefinition[]];
-  /**
-   * @maxItems 500
-   */
-  products: ProductThemeHints[];
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "ThemeDefinition".
- */
-export interface ThemeDefinition {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  id: string;
-  description: string;
-  rationale: string;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "ProductThemeHints".
- */
-export interface ProductThemeHints {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  product_id: string;
-  image_hash: string;
-  /**
-   * @maxItems 32
-   */
-  assignments: ThemeAssignment[];
-  note?: string | null;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "ThemeAssignment".
- */
-export interface ThemeAssignment {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  theme: string;
-  role: "core" | "coordinating_accent";
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "CatalogueValidation".
  */
 export interface CatalogueValidation {
