@@ -46,7 +46,6 @@ from .room import (
     WindowOpening,
 )
 from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLimits, SolveResult
-from .themes import CatalogueThemeHints, ProductThemeHints, ThemeAssignment, ThemeDefinition
 
 __all__ = [
     "SCHEMA_VERSION",
@@ -56,7 +55,6 @@ __all__ = [
     "CatalogueItem",
     "CatalogueFile",
     "CatalogueMedia",
-    "CatalogueThemeHints",
     "CatalogueRecommendation",
     "CatalogueRecommendationRequest",
     "CatalogueRecommendations",
@@ -87,7 +85,6 @@ __all__ = [
     "Preference",
     "ProductSnapshot",
     "ProductMedia",
-    "ProductThemeHints",
     "ProductFeedback",
     "RankedProduct",
     "RankingResult",
@@ -98,8 +95,6 @@ __all__ = [
     "SlopedZone",
     "SolveLimits",
     "SolveResult",
-    "ThemeAssignment",
-    "ThemeDefinition",
     "Verification",
     "VerificationContext",
     "VariantGroup",

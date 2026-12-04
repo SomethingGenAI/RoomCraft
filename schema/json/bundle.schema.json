@@ -1216,53 +1216,6 @@
       "title": "CatalogueRecommendations",
       "type": "object"
     },
-    "CatalogueThemeHints": {
-      "additionalProperties": false,
-      "properties": {
-        "catalogue_snapshot": {
-          "pattern": "^sha256:[0-9a-f]{64}$",
-          "type": "string"
-        },
-        "recorded_at": {
-          "format": "date-time",
-          "type": "string"
-        },
-        "review_status": {
-          "const": "proposed_human_review_pending",
-          "type": "string"
-        },
-        "method": {
-          "maxLength": 2000,
-          "minLength": 1,
-          "type": "string"
-        },
-        "themes": {
-          "items": {
-            "$ref": "#/$defs/ThemeDefinition"
-          },
-          "maxItems": 32,
-          "minItems": 1,
-          "type": "array"
-        },
-        "products": {
-          "items": {
-            "$ref": "#/$defs/ProductThemeHints"
-          },
-          "maxItems": 500,
-          "type": "array"
-        }
-      },
-      "required": [
-        "catalogue_snapshot",
-        "recorded_at",
-        "review_status",
-        "method",
-        "themes",
-        "products"
-      ],
-      "title": "CatalogueThemeHints",
-      "type": "object"
-    },
     "CatalogueValidation": {
       "additionalProperties": false,
       "properties": {
@@ -3728,46 +3681,6 @@
       "title": "ProductSnapshot",
       "type": "object"
     },
-    "ProductThemeHints": {
-      "additionalProperties": false,
-      "properties": {
-        "product_id": {
-          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
-          "type": "string"
-        },
-        "image_hash": {
-          "pattern": "^sha256:[0-9a-f]{64}$",
-          "type": "string"
-        },
-        "assignments": {
-          "items": {
-            "$ref": "#/$defs/ThemeAssignment"
-          },
-          "maxItems": 32,
-          "type": "array"
-        },
-        "note": {
-          "anyOf": [
-            {
-              "maxLength": 1000,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        }
-      },
-      "required": [
-        "product_id",
-        "image_hash",
-        "assignments"
-      ],
-      "title": "ProductThemeHints",
-      "type": "object"
-    },
     "PurchaseIdentity": {
       "additionalProperties": false,
       "description": "Original SKU and quantity bound to a user-pinned assembly, independent of prices.",
@@ -4395,56 +4308,6 @@
         "unit"
       ],
       "title": "SourceMass",
-      "type": "object"
-    },
-    "ThemeAssignment": {
-      "additionalProperties": false,
-      "properties": {
-        "theme": {
-          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
-          "type": "string"
-        },
-        "role": {
-          "enum": [
-            "core",
-            "coordinating_accent"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "theme",
-        "role"
-      ],
-      "title": "ThemeAssignment",
-      "type": "object"
-    },
-    "ThemeDefinition": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
-          "type": "string"
-        },
-        "description": {
-          "maxLength": 1000,
-          "minLength": 1,
-          "type": "string"
-        },
-        "rationale": {
-          "maxLength": 2000,
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "description",
-        "rationale"
-      ],
-      "title": "ThemeDefinition",
       "type": "object"
     },
     "VariantGroup": {

@@ -426,3 +426,16 @@ Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjus
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### 4 December — remove optional themes from retrieval review prerequisites
+
+Nam explicitly chose to preserve optional theme work outside the critical verified-flow
+merge path. The PR29 retrieval slice now removes the unused theme schema, hint JSON,
+helper and their isolated tests, while retaining the dated coverage markdown and all
+original PR28 history. Existing source-tag filters and compatible image-vector ranking
+remain unchanged. This makes the intended PR29 review base PR27 directly; it is not a
+claim that retargeting or downstream propagation already occurred.
+
+Boundary owners: Nam/Luis (A), Zishan/Ishani (B). Human vocabulary acceptance remains
+open under ROO-107. The retained gap analysis does not approve labels, stock, source
+facts or photo rights. No schema for verified plans, geometry or budget was relaxed.
