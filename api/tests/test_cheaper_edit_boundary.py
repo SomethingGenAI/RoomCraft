@@ -194,10 +194,7 @@ def test_keep_clauses_cannot_change_the_explicit_cheaper_target(message: str) ->
     assert not result.outcome.released and result.outcome.plan is None
 
 
-@pytest.mark.parametrize("ambiguous", [False, True])
-def test_correct_cheaper_target_preserves_other_products_and_soft_preferences(
-    ambiguous: bool,
-) -> None:
+def test_correct_cheaper_target_preserves_other_products_and_soft_preferences() -> None:
     from test_planning_routes import CheaperDeskInterpreter
 
     from roomcraft_schema import Preference
@@ -208,11 +205,7 @@ def test_correct_cheaper_target_preserves_other_products_and_soft_preferences(
     assert solved.status == "verified"
     previous = solved.plan
     previous.preferences = [Preference(type="against_wall", item="item_desk", weight=2)]
-    message = (
-        "use a cheaper desk and chair"
-        if ambiguous
-        else "use a cheaper desk but keep my bed and chair"
-    )
+    message = "use a cheaper desk but keep my bed and chair"
     data.previous = PreviousPlan(previous, frozenset({"item_bed"}), message)
     _, _, _, _, as_of = load_real_inputs()
     result = run_planning(
@@ -223,9 +216,6 @@ def test_correct_cheaper_target_preserves_other_products_and_soft_preferences(
         ledger=PlanCostLedger(Decimal("1")),
         now=lambda: as_of,
     )
-    if ambiguous:
-        assert result.outcome.status == "user_action_required" and result.outcome.plan is None
-        return
     assert result.outcome.released, result.outcome.reason
     old = {item.id: item for item in previous.items}
     new = {item.id: item for item in result.outcome.plan.items}

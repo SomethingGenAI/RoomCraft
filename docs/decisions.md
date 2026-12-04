@@ -906,3 +906,31 @@ solver, fit/access/budget and current-source release checks remain mandatory.
 
 This responds to Zishan's 19:14 UTC PR48 review; B review of this proposed policy remains
 pending. No new agent tool, prompt/model promotion, geometry or budget authority is added.
+### 4 December: actual edit-request accounting and shortcut routing
+
+The API service owns one K2/K6 request record after final catalogue release eligibility,
+including preflight, embedding, interpretation, solver and release-check elapsed time.
+Standalone plan_room callers retain default logging and ledger binding. Its additive
+ledger_bound and log_request options let the service bind the trusted adapter once
+before embedding and suppress the earlier intermediate log. A missing, broken or invalid
+binding view returns agent_unavailable / planning_ledger_binding_unavailable before paid
+work; known invalid must-have/owned/pin/feedback/access input still stops before binding.
+The adapter owns the actual charge; structural capability checks are not proof that an
+arbitrary custom implementation charges correctly.
+
+JSON interpretation results, including rejected/late replies, retain their actual usage
+internally. The common record keeps llm_calls as returned answered calls and adds
+llm_requests for answered plus failed attempts; unknown retry costs stay reserved.
+Actual alternative statuses/candidates and code resolution are recorded without invented
+agent/revision rounds. Prompt, answer and provider exception content are not logged.
+These development regressions are not final K2/K6 results or human K3 acceptance.
+
+The deterministic cheaper path accepts only conservatively routed single-swap requests,
+with typed target checks and current source, expiry, pin, Pass/dislike, prior preference,
+complete-item price and delivered-total safeguards unchanged. Compound, negated and other
+edit requests use Zishan's existing agent loop and the same mandatory solver/checker path.
+This routing is not a general intent classifier and does not guarantee that every generic
+edit is semantically satisfied; K3 human ratings remain required. No extra agent tool,
+competing planning loop, model/prompt change, UI edit or source-fact change is introduced.
+Owners: Nam (A accounting/verified alternative boundary), Zishan/Ishani (B agent and
+application handoff). Changed-boundary human/B review remains pending before merge.

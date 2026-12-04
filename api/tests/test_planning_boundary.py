@@ -30,7 +30,7 @@ from roomcraft_schema.plan import ItemPlacement
 def test_known_invalid_input_never_constructs_a_producer(
     failure: str, caplog: pytest.LogCaptureFixture
 ) -> None:
-    caplog.set_level("INFO", logger="roomcraft_api.planning_service")
+    caplog.set_level("INFO", logger="roomcraft_api.orchestrator")
     data, products = request()
     if failure == "unsupported":
         data.profile = WishProfile(must_haves=["wardrobe"])
@@ -78,7 +78,7 @@ def test_known_invalid_input_never_constructs_a_producer(
     assert (result.outcome.reason, result.outcome.status) == (reason, status)
     assert result.outcome.plan is None and result.outcome.rejection
     assert calls == [] and model.histories == [] and ledger.accounted_eur == 0
-    assert "planning_service status=" in caplog.text and f"input_rejection={reason}" in caplog.text
+    assert "planning status=" in caplog.text and f"input_rejection={reason}" in caplog.text
 
 
 @pytest.mark.parametrize("unavailable", [False, True])
