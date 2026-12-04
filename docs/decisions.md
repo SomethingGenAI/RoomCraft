@@ -524,7 +524,7 @@ has occurred yet. This allowance excludes final held-out/KPI/baseline runs.
 
 ## 3 December: optional sourced image/text embedding profile (Nam)
 
-Historical record of the separate [PR46](https://github.com/SomethingGenAI/RoomCraft/pull/46) profile work; this source-gate branch does not depend on that optional implementation.
+At the historical 0df1623 head, this source-gate slice did not include the separate profile implementation. The 4 December review stack now combines that prerequisite; this does not promote the live recipe.
 
 Nam's authorized amendment is implemented as the optional
 `image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
@@ -535,7 +535,7 @@ vector database or new agent tool. Shared owners: Nam (A), Zishan/Ishani (B); hu
 pending. Aggregate multimodal token accounting uses the higher modality tariff as a
 conservative upper bound when the SDK lacks a modality split.
 
-The [20-query provisional dev set and predeclared scorer/promotion rule](https://github.com/SomethingGenAI/RoomCraft/blob/ROO-103/schema-product-profile-run/docs/product-profile-embeddings.md)
+The [20-query provisional dev set and predeclared scorer/promotion rule](product-profile-embeddings.md)
 were authored before observing real ranks. No paid call, shared database mutation, enriched
 production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
 Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
@@ -568,3 +568,19 @@ Independent agent review additionally reproduced an old-media configuration-note
 Rebinding now requires identical product sets, structural/configuration/image fields,
 policy and delivery records; only product price, availability and approval may differ.
 This prevents a commercial renewal from becoming structural review.
+
+## 3 December: actual image/text development run and shared allowance (Nam)
+
+The optional profile recipe now has 80 real image-plus-sourced-text Gemini vectors and
+two registered 20-query development runs. Labelled precision@5 is equal (41/90 slots,
+45.56%); required-category recall is 86.57% image-only versus 88.43% profile. The labels
+are provisional and AI-authored; this does not establish K4, human style preference or
+held-out performance. [Raw evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+
+Nam authorized EUR5 total for this pass. The same ignored POSIX operator journal persists
+reservations before calls and rejects allowance/configuration resets; interrupted usage
+remains charged. Accounted spend including the initial probe is EUR0.0155208245 at
+USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance excludes
+final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
+occurred in the run. The November image-only export stays intact. Human label review and
+Nam's beta-default preference remain pending; publication alone changes no current bundle.

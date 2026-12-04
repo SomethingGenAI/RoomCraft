@@ -1785,8 +1785,9 @@ export interface CatalogueRecommendationRequest {
  */
 export interface EmbeddingVector {
   space: EmbeddingSpace;
-  input_kind: "image" | "text" | "style_mix";
+  input_kind: "image" | "image_text" | "text" | "style_mix";
   source_hash: string;
+  product_input?: ProductEmbeddingInput | null;
   /**
    * @minItems 1
    * @maxItems 8192
@@ -1812,6 +1813,17 @@ export interface EmbeddingSpace {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   recipe_id: string;
+}
+/**
+ * Actual bounded document text and image identity, preserved with the vector.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductEmbeddingInput".
+ */
+export interface ProductEmbeddingInput {
+  image_hash: string;
+  descriptor_hash: string;
+  descriptor_text: string;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -2408,6 +2420,19 @@ export interface DoorOpening {
    * Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.
    */
   swing: "inward" | "outward";
+}
+/**
+ * One code-written fact, e.g. a verified total or a blocked door swing.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ExplanationFactOut".
+ */
+export interface ExplanationFactOut {
+  text: string;
+  code?: string | null;
+  items?: string[];
+  value?: number | null;
+  unit?: ("cm" | "cents") | null;
 }
 /**
  * One intake turn: all wishes so far plus the current Ideas selections.
@@ -3589,104 +3614,226 @@ export interface Placement {
   rotation: 0 | 90 | 180 | 270;
 }
 /**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Point".
- */
-export interface Point {
-  /**
-   * Length in whole centimetres.
-   */
-  x_cm: number;
-  /**
-   * Length in whole centimetres.
-   */
-  y_cm: number;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "RankedProduct".
- */
-export interface RankedProduct {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  product_id: string;
-  cosine_similarity: number;
-  /**
-   * Amount in whole euro cents.
-   */
-  unit_price_cents: number;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "RankingResult".
- */
-export interface RankingResult {
-  catalogue_snapshot: string;
-  space: EmbeddingSpace;
-  hits: RankedProduct[];
-  excluded: {
-    /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
-     */
-    [k: string]:
-      | "INELIGIBLE"
-      | "MISSING_IMAGE_HASH"
-      | "MISSING_EMBEDDING"
-      | "STALE_IMAGE"
-      | "WRONG_SPACE"
-      | "WRONG_INPUT_KIND"
-      | "CATEGORY_FILTER"
-      | "PRICE_FILTER"
-      | "USER_EXCLUDED";
-  };
-}
-/**
- * Facts for a backend substitution adapter, not permission to relax constraints.
+ * What the user confirmed about a piece of owned furniture the room keeps.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "RecoveryFeedback".
+ * via the `definition` "OwnedItemInfo".
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
  */
-export interface RecoveryFeedback {
-  revision_round: number;
-  reason: string;
-  violations: Violation[];
-  input_issues: InputIssue[];
-  protected_item_ids: string[];
-  removable_item_ids: string[];
-  remaining_time_s: number;
-  remaining_candidates: number;
+export interface OwnedItemInfo {
+  /**
+   * Confirmed catalogue category, e.g. 'bed'.
+   */
+  category: string;
+  /**
+   * Sides the user needs to reach, e.g. ['front'].
+   *
+   * @minItems 1
+   */
+  access_sides: ["front" | "left" | "back" | "right", ...("front" | "left" | "back" | "right")[]];
 }
 /**
- * Ordered K2 evidence; no result claims that a model was called when none was.
+ * Where the products go. Decides delivery fees and which products are eligible.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "RecoveryResult".
+ * via the `definition` "PlanDestination".
  */
-export interface RecoveryResult {
-  status: "verified" | "needs_substitution" | "revision_limit" | "stopped";
+export interface PlanDestination {
+  /**
+   * German postal code.
+   */
+  postal_code: string;
+  fulfilment_mode?: "delivery" | "self_transport";
+  /**
+   * Required for self_transport (store pickup).
+   */
+  pickup_store_id?: string | null;
+  bed_access_profile?: "catalogue_default" | "single_left" | "single_right";
+}
+/**
+ * Code-owned facts panel for the final solve attempt; never model prose.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanExplanation".
+ */
+export interface PlanExplanation {
+  state: string;
+  message: string;
+  facts?: ExplanationFactOut[];
+}
+/**
+ * One planning request. The budget is the user's; the model never sees or changes it.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanRequest".
+ */
+export interface PlanRequest {
+  room: Room;
+  profile: WishProfile1;
   /**
    * @minItems 1
-   * @maxItems 4
+   * @maxItems 20
    */
-  attempts:
-    | [RevisionAttempt]
-    | [RevisionAttempt, RevisionAttempt]
-    | [RevisionAttempt, RevisionAttempt, RevisionAttempt]
-    | [RevisionAttempt, RevisionAttempt, RevisionAttempt, RevisionAttempt];
-  feedback: RecoveryFeedback;
-  elapsed_s: number;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "RevisionAttempt".
- */
-export interface RevisionAttempt {
-  revision_round: number;
-  resolved_by: "initial" | "rule" | "agent";
-  removed_item_id?: string | null;
-  result: SolveResult;
+  wishes:
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string]
+    | [string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string, string, string]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ];
+  style?: "scandinavian" | "minimal" | "industrial" | "cosy" | "no_preference";
+  /**
+   * Budget in whole euro cents.
+   */
+  budget_cents: number;
+  destination: PlanDestination;
+  /**
+   * The door walkways start from; may be omitted with one door.
+   */
+  entrance_id?: string | null;
+  /**
+   * Like/Pass votes from Picks.
+   *
+   * @maxItems 500
+   */
+  feedback?: ProductFeedback[];
+  /**
+   * Keyed by the room's owned item IDs.
+   */
+  owned_items?: {
+    [k: string]: OwnedItemInfo;
+  };
+  /**
+   * Set for an edit; omitted for a first plan.
+   */
+  previous?: PreviousPlan | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -3722,6 +3869,20 @@ export interface Room {
   keep_free_zones?: KeepFreeZone[];
   owned_items?: OwnedItem[];
   wall_anchor_permissions?: WallAnchorPermission[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Point".
+ */
+export interface Point {
+  /**
+   * Length in whole centimetres.
+   */
+  x_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  y_cm: number;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -3799,6 +3960,1016 @@ export interface WallAnchorPermission {
   owned_item_id?: string | null;
   permission_confirmed: boolean;
   suitability_confirmed: boolean;
+}
+/**
+ * Typed requirements extracted from free text. Suggestions for the UI, not hard constraints.
+ */
+export interface WishProfile1 {
+  /**
+   * @maxItems 7
+   */
+  room_use?:
+    | []
+    | ["sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"]
+    | [
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"
+      ]
+    | [
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"
+      ]
+    | [
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"
+      ]
+    | [
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"
+      ]
+    | [
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"
+      ]
+    | [
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage",
+        "sleep" | "study" | "work_from_home" | "guests" | "relax" | "hobby" | "storage"
+      ];
+  /**
+   * @maxItems 6
+   */
+  style_tags?:
+    | []
+    | [
+        | "scandinavian"
+        | "minimal"
+        | "industrial"
+        | "cosy"
+        | "warm_wood"
+        | "light_colours"
+        | "dark_colours"
+        | "natural_materials"
+        | "plants"
+        | "colourful"
+        | "modern"
+        | "vintage"
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ];
+  /**
+   * @maxItems 6
+   */
+  dislikes?:
+    | []
+    | [
+        | "scandinavian"
+        | "minimal"
+        | "industrial"
+        | "cosy"
+        | "warm_wood"
+        | "light_colours"
+        | "dark_colours"
+        | "natural_materials"
+        | "plants"
+        | "colourful"
+        | "modern"
+        | "vintage"
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ]
+    | [
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        ),
+        (
+          | "scandinavian"
+          | "minimal"
+          | "industrial"
+          | "cosy"
+          | "warm_wood"
+          | "light_colours"
+          | "dark_colours"
+          | "natural_materials"
+          | "plants"
+          | "colourful"
+          | "modern"
+          | "vintage"
+        )
+      ];
+  /**
+   * @maxItems 7
+   */
+  must_haves?:
+    | []
+    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ];
+  /**
+   * @maxItems 7
+   */
+  nice_to_haves?:
+    | []
+    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ];
+  /**
+   * @maxItems 7
+   */
+  owned_items?:
+    | []
+    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ]
+    | [
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
+        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
+      ];
+  /**
+   * @maxItems 6
+   */
+  priorities?:
+    | []
+    | ["low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm"]
+    | [
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm"
+      ]
+    | [
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm"
+      ]
+    | [
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm"
+      ]
+    | [
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm"
+      ]
+    | [
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm",
+        "low_price" | "storage" | "floor_space" | "comfort" | "workspace" | "calm"
+      ];
+}
+/**
+ * An edit: the last verified plan the browser holds, and what the user wants changed.
+ *
+ * Nothing here is trusted. The server takes products, prices and sizes from the current
+ * catalogue by ID, keeps only the pinned items' positions as solver constraints, and verifies
+ * the new plan from scratch. A changed or forged plan can only fail verification.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PreviousPlan".
+ */
+export interface PreviousPlan {
+  plan: Plan;
+  /**
+   * Plan items whose position stays.
+   *
+   * @maxItems 50
+   */
+  pinned_item_ids?: string[];
+  /**
+   * The user's edit, e.g. 'a cheaper desk'.
+   */
+  change_request?: string | null;
+}
+/**
+ * Show ``plan`` only when ``status == "verified"``; it is None for every other status.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanResponse".
+ */
+export interface PlanResponse {
+  status:
+    | "verified"
+    | "agent_incomplete"
+    | "user_action_required"
+    | "agent_unavailable"
+    | "spend_limit"
+    | "selection_rejected"
+    | "invalid_input"
+    | "not_verified"
+    | "release_check_failed";
+  reason: string;
+  plan?: Plan | null;
+  /**
+   * The measurements the released plan was verified against.
+   */
+  verified_against?: Room | null;
+  shopping_list?: ShoppingLine[];
+  /**
+   * Delivery for the whole order: total minus product prices.
+   */
+  delivery_cents?: number | null;
+  /**
+   * Verified total incl. delivery.
+   */
+  total_cents?: number | null;
+  explanation?: PlanExplanation | null;
+  rejection_reason?: string | null;
+  rejection_ids?: string[];
+  rejection_categories?: string[];
+}
+/**
+ * One thing to buy. A plan item sold as several parts (e.g. bed frame, slats, mattress)
+ * has one line per part; ``item_id`` groups them.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ShoppingLine".
+ */
+export interface ShoppingLine {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  title: string;
+  product_url: string;
+  quantity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RankedProduct".
+ */
+export interface RankedProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  cosine_similarity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RankingResult".
+ */
+export interface RankingResult {
+  catalogue_snapshot: string;
+  space: EmbeddingSpace;
+  hits: RankedProduct[];
+  excluded: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]:
+      | "INELIGIBLE"
+      | "MISSING_IMAGE_HASH"
+      | "MISSING_EMBEDDING"
+      | "STALE_IMAGE"
+      | "STALE_DESCRIPTOR"
+      | "WRONG_SPACE"
+      | "WRONG_INPUT_KIND"
+      | "CATEGORY_FILTER"
+      | "PRICE_FILTER"
+      | "USER_EXCLUDED";
+  };
+}
+/**
+ * Facts for a backend substitution adapter, not permission to relax constraints.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RecoveryFeedback".
+ */
+export interface RecoveryFeedback {
+  revision_round: number;
+  reason: string;
+  violations: Violation[];
+  input_issues: InputIssue[];
+  protected_item_ids: string[];
+  removable_item_ids: string[];
+  remaining_time_s: number;
+  remaining_candidates: number;
+}
+/**
+ * Ordered K2 evidence; no result claims that a model was called when none was.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RecoveryResult".
+ */
+export interface RecoveryResult {
+  status: "verified" | "needs_substitution" | "revision_limit" | "stopped";
+  /**
+   * @minItems 1
+   * @maxItems 4
+   */
+  attempts:
+    | [RevisionAttempt]
+    | [RevisionAttempt, RevisionAttempt]
+    | [RevisionAttempt, RevisionAttempt, RevisionAttempt]
+    | [RevisionAttempt, RevisionAttempt, RevisionAttempt, RevisionAttempt];
+  feedback: RecoveryFeedback;
+  elapsed_s: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RevisionAttempt".
+ */
+export interface RevisionAttempt {
+  revision_round: number;
+  resolved_by: "initial" | "rule" | "agent";
+  removed_item_id?: string | null;
+  result: SolveResult;
 }
 /**
  * Runtime settings supplied by code, never by an agent proposal.

@@ -519,6 +519,18 @@ class ToolDispatcher:
                 categories=sorted(self.state.unsupported_must_have_categories),
             )
         ids = [i.product_id for i in args.items]
+        owned = sorted(set(ids) & self.state.owned_item_ids)
+        if owned:
+            # Seen in the dev set (dev-p06): the model listed the user's own bed and, told only
+            # "unknown_product", repeated the same proposal until the step limit.
+            return _rejected(
+                "propose_selection",
+                "owned_item_in_selection",
+                ids=owned,
+                hint=(
+                    "owned furniture stays in the plan automatically; list only catalogue products"
+                ),
+            )
         excluded = sorted(set(ids) & self.state.excluded_product_ids)
         if excluded:
             return _rejected("propose_selection", "excluded_product", product_ids=excluded)

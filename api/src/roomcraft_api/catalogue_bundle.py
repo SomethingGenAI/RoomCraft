@@ -28,6 +28,7 @@ from .catalogue_store import (
     read_catalogue_file,
 )
 from .config import get_settings
+from .embedding_profiles import product_vector_issue
 from .embeddings import content_hash
 
 MAX_BUNDLE_BYTES = 16_000_000
@@ -47,12 +48,11 @@ class RetrievalBundle(StrictModel):
             raise CatalogueStoreError("BUNDLE_CATALOGUE_MISMATCH")
         CatalogueMediaIndex(catalogue, self.media)
         products = {product.id: product for product in catalogue.products}
+        media = {record.product_id: record for record in self.media.products}
         for product_id, vector in self.vectors.items():
             product = products.get(product_id)
             if product is None or (
-                vector.space != self.space
-                or vector.input_kind != "image"
-                or vector.source_hash != product.image_sha256
+                product_vector_issue(product, vector, self.space, media.get(product_id)) is not None
             ):
                 raise CatalogueStoreError("BUNDLE_VECTOR_MISMATCH")
 
