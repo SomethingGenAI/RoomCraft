@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Sequence
 from time import monotonic
 
 from ortools.sat.python import cp_model
@@ -29,7 +30,12 @@ from .placement_precheck import entrance_conflict
 
 
 def solve_layout(
-    room: Room, selection: Plan, context: VerificationContext, limits: SolveLimits
+    room: Room,
+    selection: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    *,
+    previous_placements: Sequence[ItemPlacement] = (),
 ) -> SolveResult:
     """Place a trusted selection; proposal positions/verification have no authority.
 
@@ -37,6 +43,8 @@ def solve_layout(
     decided here. Timeout and candidate exhaustion are never proof of infeasibility.
     The elapsed budget includes preprocessing and verification; a single checker
     call is synchronous and additionally bounded by its grid-node policy.
+    ``previous_placements`` are advisory poses for caller-matched retained identities,
+    never pins or acceptance evidence. Explicit preferences outrank avoiding movement.
     """
     started = monotonic()
     attempts = 0
@@ -70,6 +78,9 @@ def solve_layout(
         data = selection.model_dump(exclude={"verification", "placements", "delivery"})
         data["placements"] = []
         selection = Plan.model_validate(data)
+        previous_placements = [
+            ItemPlacement.model_validate(p.model_dump()) for p in previous_placements
+        ]
     except ValidationError:
         return outcome("invalid_input", "Input does not conform to the shared schema.")
     owned = {o.id: o for o in room.owned_items}
@@ -161,7 +172,7 @@ def solve_layout(
     if selection.items and any(o.kind == "radiator" for o in room.obstacles):
         if context.policy.radiator_clearance_cm > max(width, depth):
             return outcome("infeasible", "Radiator clearance covers the entire room.")
-    model = PlacementModel(room, selection, context)
+    model = PlacementModel(room, selection, context, previous_placements=previous_placements)
     if model.model.validate():
         return outcome("error", "CP-SAT rejected the constructed constraint model.")
     search_model = model.model
