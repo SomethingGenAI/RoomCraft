@@ -252,7 +252,7 @@ Task chairs do not get the close-wall support rule, preserving their required re
 | --- | --- | --- |
 | Clear entrance | All footprints avoid the entrance's true wall-aligned width × max(entry depth, hard walkway width) inward rectangle. Local openness proxy, not another global route check. | 1 |
 | Headboard / Sofa back support | Both endpoints of the full confirmed edge lie within the support band behind the same finite wall, within its tangent bounds and without door/window projection overlap. Wall must face that edge. | 3 / 1 |
-| Headboard away from windows | No nearby window overlaps the headboard's wall projection; sill height does not override this preference. | 2 |
+| Headboard away from windows | No positive-length part of the confirmed headboard edge simultaneously overlaps a window's wall projection and lies within the inclusive support band. Point contact alone does not count; sill height does not override this preference. | 2 |
 | Entrance in front or beside you | Entrance centre lies in the reference point's closed forward half-plane. Bed/seat reference is its footprint centre. Desk reference is its confirmed use-edge midpoint plus the outward policy offset, facing the desk. | 2 |
 | Feet / Desk away from the door line | No door intersects the forward furniture-width strip. Bed strip starts at its foot edge; desk strip starts at its use reference. Positive transverse overlap is required; a parallel door exactly on the front plane counts. | 2 |
 | Chair at its desk | Explicit chair/stool → desk pair, facing the desk from its use side with positive transverse overlap and a 0–maximum edge gap. | 2 |
@@ -301,3 +301,25 @@ snapshot and public titles, reasons, source IDs and typed facts. Pair gap measur
 exact cardinal/Manhattan distances; no unsupported visibility, angle or penetration value
 is invented. V1's rule enum stays v1-only, keeping its old evaluation denominators intact.
 JSON/TypeScript export and demo integration are handled by the parent integration task.
+
+### Parked diagonal-window correction, 4 December 2026
+
+[PR #22's review fixture](https://github.com/SomethingGenAI/RoomCraft/pull/22#discussion_r4797685394)
+exposed a false satisfied window preference: for wall `(0,0) → (300,30)`, window
+offset 125 cm / width 40 cm, and headboard `(100,17) → (150,17)`, part of the
+headboard is within 5 cm of the window even though its full edge is not near the wall.
+The corrected window test clips the edge against both the window projection and
+the inclusive near-wall band, then requires positive-length simultaneous overlap.
+Whole-edge wall support remains a separate rule.
+
+The correction uses the existing doubled integer-centimetre coordinates and exact
+signed square-root thresholds; it does not sample the edge or add a floating-point
+tolerance. Authored regression cases cover all four facing directions, an overlap
+only at the far end, the 5/6 cm boundary, projection-only point contact, and a diagonal
+window that only touches the near-wall band. Each case independently passes hard
+verification and compares the pinned CP-SAT objective with the final soft score.
+
+This is a defect fix on a parked optional branch, outside the current application
+and critical merge path. It adds no rule, schema, UI, provider call or KPI measurement.
+Earlier development measurements above are historical and were not rerun or replaced;
+human and physical validation remain pending.

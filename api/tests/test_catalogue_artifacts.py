@@ -131,9 +131,9 @@ def test_index_classifies_every_artifact_once() -> None:
     for family in INDEX["product_families"]:
         paths = sorted((ROOT / family["directory"]).glob("*.json"))
         assert len(paths) == family["expected_records"]
-        declared.extend(str(path.relative_to(ROOT)) for path in paths)
+        declared.extend(path.relative_to(ROOT).as_posix() for path in paths)
     assert len(declared) == len(set(declared)), "duplicate artifact classifications"
-    actual = {str(path.relative_to(ROOT)) for path in ROOT.rglob("*") if path.is_file()}
+    actual = {path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*") if path.is_file()}
     assert set(declared) == actual, {
         "unclassified": sorted(actual - set(declared)),
         "missing": sorted(set(declared) - actual),

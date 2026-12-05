@@ -606,3 +606,117 @@ def test_side_by_side_seats_are_not_claimed_to_face_each_other(
     plan.placements[0].x_cm, plan.placements[0].y_cm = 100, 350
     score = _agreement(room, plan, context)
     assert score.rules[-1].status == "unsatisfied"
+
+
+def _window_fixture(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    *,
+    offset: int,
+    width: int,
+    diagonal: bool = True,
+    y: int = 17,
+    wall_rise: int = 30,
+) -> None:
+    """Synthetic reviewer repro and boundary variants, never sourced or held-out data."""
+    from roomcraft_schema import WindowOpening
+
+    room.outline = [
+        Point(x_cm=x, y_cm=z)
+        for x, z in [(0, 0), (300, wall_rise if diagonal else 0), (300, 300), (0, 300)]
+    ]
+    room.openings = [
+        DoorOpening(
+            id="entry",
+            kind="door",
+            wall=2,
+            offset_cm=20,
+            width_cm=80,
+            hinge="start",
+            swing="outward",
+        ),
+        WindowOpening(
+            id="window", kind="window", wall=0, offset_cm=offset, width_cm=width, sill_height_cm=150
+        ),
+    ]
+    context.products["test_product"].front_clearance_cm = 0
+    plan.items[0].snapshot = context.products["test_product"].model_copy(deep=True)
+    plan.placements = [ItemPlacement(item="cabinet", x_cm=100, y_cm=y, rotation=0)]
+    context.feng_shui = FengShuiRoomConfig(targets=[_target(context, "bed", support_side="back")])
+
+
+@pytest.mark.parametrize(
+    "offset,width,expected", [(125, 40, "unsatisfied"), (100, 10, "satisfied")]
+)
+@pytest.mark.parametrize("rotation", [0, 90, 180, 270])
+def test_diagonal_window_checks_only_the_overlapping_headboard_part(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    offset: int,
+    width: int,
+    expected: str,
+    rotation: int,
+) -> None:
+    _window_fixture(room, plan, context, offset=offset, width=width)
+
+    def rotate(x: int, y: int) -> tuple[int, int]:
+        return [(x, y), (300 - y, x), (300 - x, 300 - y), (y, 300 - x)][rotation // 90]
+
+    room.outline = [
+        Point(x_cm=x, y_cm=y) for point in room.outline for x, y in [rotate(point.x_cm, point.y_cm)]
+    ]
+    pose = plan.placements[0]
+    corners = [
+        rotate(x, y) for x in (pose.x_cm, pose.x_cm + 50) for y in (pose.y_cm, pose.y_cm + 50)
+    ]
+    pose.x_cm, pose.y_cm, pose.rotation = (
+        min(x for x, _ in corners),
+        min(y for _, y in corners),
+        rotation,
+    )
+    score = _agreement(room, plan, context)
+    rules = {rule.rule_id: rule for rule in score.rules}
+    assert rules["headboard_support"].status == "unsatisfied"
+    assert rules["headboard_away_from_window"].status == expected
+    assert rules["headboard_away_from_window"].facts.opening_ids == (
+        ["window"] if expected == "unsatisfied" else []
+    )
+
+
+@pytest.mark.parametrize(
+    "offset,width,y,expected",
+    [(125, 40, 5, "unsatisfied"), (125, 40, 6, "satisfied"), (150, 40, 5, "satisfied")],
+)
+def test_window_proximity_is_inclusive_but_projection_needs_positive_length(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    offset: int,
+    width: int,
+    y: int,
+    expected: str,
+) -> None:
+    _window_fixture(room, plan, context, offset=offset, width=width, diagonal=False, y=y)
+    score = _agreement(room, plan, context)
+    rule = next(rule for rule in score.rules if rule.rule_id == "headboard_away_from_window")
+    assert rule.status == expected
+
+
+@pytest.mark.parametrize("width,expected", [(10, "satisfied"), (11, "unsatisfied")])
+def test_diagonal_window_near_band_touch_requires_a_positive_shared_interval(
+    room: Room, plan: Plan, context: VerificationContext, width: int, expected: str
+) -> None:
+    # The 300/225 wall has length375. At y118, x149 is exactly5cm from it
+    # and has wall projection190cm. A window ending there only touches the near band.
+    _window_fixture(room, plan, context, offset=180, width=width, y=118, wall_rise=225)
+    score = _agreement(room, plan, context)
+    assert (
+        next(rule for rule in score.rules if rule.rule_id == "headboard_support").status
+        == "unsatisfied"
+    )
+    assert (
+        next(rule for rule in score.rules if rule.rule_id == "headboard_away_from_window").status
+        == expected
+    )

@@ -151,7 +151,7 @@ def _support(
             overlap = logic.all([logic.truth(along_high > lower), logic.truth(along_low < upper)])
             clear.append(logic.negate(overlap))
             if isinstance(opening, WindowOpening):
-                conflict = logic.all([near, overlap])
+                conflict = _window_edge_near(logic, room, edge, direction, opening, gap_limit)
                 windows.append(conflict)
                 if isinstance(conflict, bool) and conflict:
                     window_ids.append(opening.id)
@@ -160,6 +160,58 @@ def _support(
         if isinstance(supported, bool) and supported:
             supported_ids.append(wall)
     return logic.any(supports), logic.negate(logic.any(windows)), supported_ids, window_ids
+
+
+def _window_edge_near(
+    logic: _Logic,
+    room: Room,
+    edge: Box,
+    direction: int,
+    opening: WindowOpening,
+    gap_limit: int,
+) -> Truth:
+    """Positive-length edge intersection with the window projection and support band.
+
+    Clip the cardinal edge's free coordinate by the wall's tangent/normal bounds. Each
+    inequality is coefficient*z <= integer_expression + root_multiple*sqrt(length²).
+    Cross-multiply before rounding so even a small diagonal overlap stays exact.
+    """
+    a = room.outline[opening.wall]
+    b = room.outline[(opening.wall + 1) % len(room.outline)]
+    dx, dy = b.x_cm - a.x_cm, b.y_cm - a.y_cm
+    squared = dx * dx + dy * dy
+    nx, ny = -dy, dx
+    horizontal = direction in (0, 180)
+    low, high, fixed = (edge[0], edge[2], edge[1]) if horizontal else (edge[1], edge[3], edge[0])
+    tangent, tangent_fixed = (dx, dy) if horizontal else (dy, dx)
+    normal, normal_fixed = (nx, ny) if horizontal else (ny, nx)
+    along_origin = 2 * (dx * a.x_cm + dy * a.y_cm)
+    near_origin = 2 * (nx * a.x_cm + ny * a.y_cm)
+    bounds: list[tuple[int, Expr, int]] = [
+        (-1, -low, 0),
+        (1, high, 0),
+        (-tangent, tangent_fixed * fixed - along_origin, -2 * opening.offset_cm),
+        (tangent, along_origin - tangent_fixed * fixed, 2 * (opening.offset_cm + opening.width_cm)),
+        (-normal, normal_fixed * fixed - near_origin, 0),
+        (normal, near_origin - normal_fixed * fixed, 2 * gap_limit),
+    ]
+    terms = [
+        logic.truth(value >= -_floor_root_ratio(root * squared, squared))
+        for coefficient, value, root in bounds
+        if coefficient == 0
+    ]
+    # Every lower bound must be strictly below every upper bound: point contact does
+    # not count. Constant-axis tests above retain the inclusive near-wall threshold.
+    for lower, lower_value, lower_root in bounds:
+        if lower >= 0:
+            continue
+        for upper, upper_value, upper_root in bounds:
+            if upper <= 0:
+                continue
+            value = upper * lower_value - lower * upper_value
+            root = upper * lower_root - lower * upper_root
+            terms.append(logic.truth(value > _floor_root_ratio(-root * squared, squared)))
+    return logic.all(terms)
 
 
 def _reference(pose: _Pose, role: str, direction: int, desk_offset: int) -> tuple[Expr, Expr]:
