@@ -140,6 +140,72 @@ def test_owned_category_for_an_unmeasured_item_is_invalid_input() -> None:
     assert model.histories == []
 
 
+LIKE = ProductFeedback(product_id="ikea_00457235", variant_id="00457235", vote="like")
+KEPT_BED = OwnedItem(
+    id="own_bed", label="Bed", w_cm=90, d_cm=200, height_cm=40, mode="place_anywhere"
+)
+
+
+@pytest.mark.parametrize(
+    ("changes", "reason", "ids"),
+    [
+        # Post-merge review of #44: a changed vote sent as two entries raised a 500 after the
+        # style embedding had been paid for.
+        (
+            {"feedback": [LIKE, LIKE.model_copy(update={"vote": "pass"})]},
+            "duplicate_feedback",
+            ["ikea_00457235"],
+        ),
+        (
+            {"feedback": [LIKE.model_copy(update={"product_id": "ikea_no_such_product"})]},
+            "unknown_feedback_product",
+            ["ikea_no_such_product"],
+        ),
+        (
+            {"feedback": [LIKE.model_copy(update={"variant_id": "00000000"})]},
+            "unknown_feedback_product",
+            ["ikea_00457235"],
+        ),
+        ({"owned_access_sides": {}}, "owned_item_without_access_sides", ["own_bed"]),
+        ({"owned_access_sides": {"own_bed": []}}, "owned_item_without_access_sides", ["own_bed"]),
+    ],
+)
+def test_inconsistent_input_is_refused_before_any_paid_call(
+    changes: dict[str, object], reason: str, ids: list[str]
+) -> None:
+    data, products = request(**changes)
+    data.room.owned_items = [KEPT_BED]
+    _, _, _, queries, _ = load_real_inputs()
+    model = LedgerModel(proposal(products), refuse_after=99)
+    producer = FakeProducer(queries)
+    ledger = PlanCostLedger(Decimal("1"))
+    result = run(data, model, producer, ledger)
+    outcome = result.outcome  # type: ignore[attr-defined]
+    assert (outcome.status, outcome.reason, outcome.plan) == ("invalid_input", reason, None)
+    assert outcome.rejection == {"reason": reason, "ids": ids}
+    # Neither the style embedding nor the agent ran, and nothing was charged.
+    assert producer.texts == [] and model.histories == [] and ledger.accounted_eur == 0
+
+
+def test_valid_feedback_and_owned_access_sides_pass_the_input_check() -> None:
+    from roomcraft_api.planning_service import input_problem
+
+    data, _ = request(
+        feedback=[
+            LIKE,
+            ProductFeedback(product_id="ikea_90493955", variant_id="90493955", vote="pass"),
+        ],
+        owned_access_sides={"own_bed": ["left"]},
+    )
+    # Boundary: one vote per product with exact variants, sides for the retained item, and
+    # none needed for an item the user replaces.
+    data.room.owned_items = [
+        KEPT_BED,
+        KEPT_BED.model_copy(update={"id": "own_shelf", "mode": "replace"}),
+    ]
+    assert input_problem(data, runtime().catalogue) is None
+
+
 def test_start_plan_holds_budget_and_retained_owned_items_only() -> None:
     data, _ = request(budget_cents=45000)
     keep = OwnedItem(

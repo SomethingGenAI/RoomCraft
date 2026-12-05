@@ -116,6 +116,21 @@ def test_malformed_requests_are_422(
     assert model.histories == []
 
 
+def test_changed_vote_sent_twice_is_invalid_input_not_a_500(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    # Post-merge review of #44: this request raised an uncaught ValidationError (HTTP 500)
+    # after the style embedding was paid for.
+    http, model = client
+    like = {"product_id": "ikea_00457235", "variant_id": "00457235", "vote": "like"}
+    reply = http.post("/api/plans", json=body(feedback=[like, {**like, "vote": "pass"}]))
+    assert reply.status_code == 200, reply.text
+    result = PlanResponse.model_validate(reply.json())
+    assert (result.status, result.plan) == ("invalid_input", None)
+    assert result.rejection_reason == "duplicate_feedback"
+    assert result.rejection_ids == ["ikea_00457235"] and model.histories == []
+
+
 def test_missing_cost_settings_are_503_before_any_model_call() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(
         _env_file=None, gemini_api_key="k", llm_attempt_reserve_eur=None
