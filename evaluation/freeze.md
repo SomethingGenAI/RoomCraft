@@ -40,7 +40,7 @@ a `scope` of `proposal` or `partial`, and cases with these fields:
 | `input_path` | Relative JSON path under the private data root. |
 | `expected_path` | Relative JSON path with expected outcomes and grading criteria. |
 | `provenance_path` | Relative JSON path with anonymous measurement/source/label evidence. |
-| `budgets_cents` | For rooms, exactly three integer amounts: <30000, 30000–70000, >70000. Empty for language cases. |
+| `budgets_cents` | For rooms, exactly three integer amounts: <30000, 30000â€“70000, >70000. Empty for language cases. |
 
 Room inputs have the shape `{"room": {...}}`; the room is validated by the shared Room schema.
 Language inputs have `text` and optional `context`; edits require nonempty initial context.
@@ -101,3 +101,10 @@ temporary fixtures; the actual held-out inventory and final run remain pending. 
 production-agent/language/same-model comparison remains separate work. Human collection has
 a [draft protocol](human-evaluation.md) and [observation scorer](human-scores.md); actual
 participants, measurements and ratings are not supplied by either tool.
+
+
+## Synthetic preparation update (3 December)
+
+Thirty synthetic rooms and 90 engine requests were prepared privately, without scoring,
+human review or sealing. See [preparation](prefreeze.md) and [human intake](test-data-intake.md).
+The full held-out inventory remains incomplete; the current freeze protections above apply.

@@ -15,7 +15,6 @@ import time
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
-from importlib.resources import files
 from pathlib import Path
 from typing import Literal
 
@@ -30,15 +29,12 @@ from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
 from .embedding_profiles import IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, product_embedding_input
 from .embeddings import ImageEmbeddingCache, content_hash
+from .prompts import PROMPT_DIR
 
 # Changing preprocessing must change this identity to invalidate cached vectors.
 RECIPE_ID = IMAGE_RECIPE_ID
-QUERY_TEMPLATE = (
-    files("roomcraft_api")
-    .joinpath("prompts/embedding_query_v1.txt")
-    .read_text(encoding="utf-8")
-    .strip()
-)
+# Path-based on purpose: Vercel imports this package as `src.roomcraft_api`, not `roomcraft_api`.
+QUERY_TEMPLATE = (PROMPT_DIR / "embedding_query_v1.txt").read_text(encoding="utf-8").strip()
 
 
 # The SDK takes whole milliseconds, so a timeout can fire just before the limit it was cut to.

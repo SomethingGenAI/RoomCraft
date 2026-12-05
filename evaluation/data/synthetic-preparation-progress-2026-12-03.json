@@ -1,0 +1,68 @@
+{
+  "version": "synthetic-prefreeze-progress-1",
+  "plan_hash": "sha256:80872aa7a7f87a89a861efdf5517092374969acdaf301ca893744bc62f1a3140",
+  "allocated": 30,
+  "source_derived_records_prepared": 30,
+  "numeric_requests_prepared": 90,
+  "reviewed": 0,
+  "frozen": 0,
+  "evaluated": 0,
+  "coverage": {
+    "strata": {
+      "common": 12,
+      "varied": 10,
+      "boundary": 8
+    },
+    "area_bands_m2": {
+      "<10": 8,
+      "10-<16": 6,
+      "16-24": 13,
+      ">24": 3
+    },
+    "shapes": {
+      "original": 12,
+      "rectangle": 9,
+      "L": 1,
+      "T": 1,
+      "U": 1,
+      "triangle": 1,
+      "trapezoid": 1,
+      "recess": 1,
+      "neck": 3
+    },
+    "scenario_style_labels": {
+      "Scandinavian": 5,
+      "minimalist": 5,
+      "cosy/natural": 5,
+      "industrial": 5,
+      "colourful/eclectic": 5,
+      "neutral/function-first": 5
+    },
+    "features": {
+      "aspect_ratio_ge_1.8": 2,
+      "radiator": 6,
+      "slope": 3,
+      "owned": 7,
+      "pinned": 5,
+      "window": 30
+    }
+  },
+  "source_or_conversion_failures": [],
+  "request_preparation_failures": [],
+  "catalogue_eligibility_as_of": "2026-12-03T10:00:00+00:00",
+  "missing": [
+    "10 tape-measured rooms",
+    "40 human-written wishes",
+    "40 supplied edits",
+    "human expectations/review",
+    "two later edit-execution raters",
+    "team-accessible private custody",
+    "final freeze and evaluation"
+  ],
+  "limitations": [
+    "Deliberate authored quotas, not empirical housing distribution",
+    "Styles are scenario labels, not human wishes",
+    "Engine selection fixtures are not end-to-end AI-selection results",
+    "Unknown feasibility retained; preparation makes no KPI claims"
+  ]
+}

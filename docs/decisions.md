@@ -950,3 +950,27 @@ USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance 
 final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
 occurred in the run. The November image-only export stays intact. Human label review and
 Nam's beta-default preference remain pending; publication alone changes no current bundle.
+
+## 3 December 2026 — expanded synthetic pre-freeze preparation
+
+Nam authorised 30 distinct held-out synthetic source groups (instead of the proposal's minimum
+20), preserving the 20 disjoint development sources and original 20 held-out allocations.
+The preparation uses 12 common / 10 varied / 8 boundary cases and fixed €250/€500/€900 budgets;
+styles are authored scenario labels. Nonrectangular geometry, size changes, relocated openings,
+radiators, slopes and owned items are labelled authored augmentations with original source
+archives/hashes retained. The second recipe revision adds two long/narrow proportions after
+structural coverage QA, before any solver/model/outcome evaluation.
+
+30 rooms and 90 real-catalogue engine inputs were prepared privately, with 0 reviewed, frozen
+or evaluated. Inputs use the 80-selection catalogue's historical 3 December eligibility
+snapshot, self-transport and reviewed single-left bed access; store stock is not established.
+Unknown feasibility remains unknown. Neither source placements nor any actual held-out cases
+were evaluated; existing development checker discrepancies remain open. Full cases/recipes
+stay ignored/private; only allocation and aggregate progress enter Git.
+
+Nam coordinates actual measured rooms, human wish authors and two later edit-execution raters;
+somebody else supplies the 40 edit instructions. Named people/dates, actual inputs, B mapping
+review and restricted shared custody remain pending. The expanded final denominator is 40
+rooms ×3 budgets=120 requests; this does not rewrite the approved proposal's original target.
+[Preparation/evidence and limits](../evaluation/prefreeze.md),
+[human intake](../evaluation/test-data-intake.md).
