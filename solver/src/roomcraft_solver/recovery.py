@@ -47,6 +47,9 @@ def solve_with_recovery(
     and errors stop. The initial solve receives max_candidates; revisions share all
     remaining candidates plus the explicit max_recovery_candidates allowance.
     Exhaustion stops recovery; the overall time and total candidate budgets never reset.
+    An optional round schedule caps each revision and divides the remaining solve time
+    across the remaining rounds. Substitution then gets half the remaining time,
+    preserving work for a new solve; late adapter results are discarded.
     Without an adapter, code can remove up to three optional items after failures.
 
     The adapter must enforce its own network timeout/cancellation and API spend cap
@@ -111,6 +114,8 @@ def solve_with_recovery(
         candidates = (
             limits.max_candidates if revision == 0 else total_candidates
         ) - used_candidates
+        if revision and limits.recovery_round_candidates is not None:
+            candidates = min(candidates, limits.recovery_round_candidates[revision - 1])
         if remaining <= 0 or candidates <= 0:
             result = SolveResult(
                 status="timeout" if remaining <= 0 else "search_limit",
@@ -150,14 +155,18 @@ def solve_with_recovery(
                     elapsed_s=0,
                 )
             else:
-                # A fitting selection must get the same allowance as a standalone
-                # solve. Revisions use only resources the previous solve left over.
+                solve_time = remaining
+                if limits.recovery_round_candidates is not None:
+                    solve_time /= MAX_REVISION_ROUNDS - revision + 1
+                # Preserve the initial candidate allowance; scheduled rounds share
+                # time and revisions cannot consume candidates reserved for later rounds.
                 per_attempt = SolveLimits.model_validate(
                     {
                         **limits.model_dump(),
-                        "time_limit_s": remaining,
+                        "time_limit_s": solve_time,
                         "max_candidates": candidates,
                         "max_recovery_candidates": 0,
+                        "recovery_round_candidates": None,
                     }
                 )
                 # Advisory poses belong only to the same retained selection identity.
@@ -196,7 +205,7 @@ def solve_with_recovery(
         if revision == MAX_REVISION_ROUNDS:
             return finish("revision_limit")
         choices = _optional(selection, protected)
-        if choices and (rule_due or result.status != "infeasible" or substitute is None):
+        if choices and (rule_due or substitute is None):
             removed = choices[0].id
             selection = _without(selection, removed)
             rule_due, source = False, "rule"
@@ -206,11 +215,17 @@ def solve_with_recovery(
             facts = feedback()
             if facts.remaining_time_s <= 0 or facts.remaining_candidates <= 0:
                 return finish("stopped", "Request resource budget exhausted before substitution.")
+            if limits.recovery_round_candidates is not None:
+                facts.remaining_time_s /= 2
+                facts.remaining_candidates = min(
+                    facts.remaining_candidates, limits.recovery_round_candidates[revision]
+                )
+            substitution_deadline = monotonic() + facts.remaining_time_s
             proposed = substitute(selection.model_copy(deep=True), facts.model_copy(deep=True))
-            if monotonic() - started >= limits.time_limit_s:
+            if monotonic() >= min(started + limits.time_limit_s, substitution_deadline):
                 late = SolveResult(
                     status="timeout",
-                    reason="Substitution exceeded the time budget.",
+                    reason="Substitution exceeded its time allowance.",
                     attempts=0,
                     elapsed_s=0,
                 )

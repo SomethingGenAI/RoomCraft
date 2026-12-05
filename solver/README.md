@@ -54,12 +54,17 @@ It preserves must-have, owned and pinned items and their purchase identities, ne
 budget, and stops after three revision rounds. The optional delivery resolver must re-price
 each exact revised basket; it cannot change fulfilment mode, chosen store or destination.
 This hook is backend code, not a new agent tool.
-Every solve, including the initial selection, gets the full remaining time and candidate
-allowance. Recovery does not reserve fractions for later rounds. Exhaustion stops before
-removal or substitution. Without an adapter, up to three eligible optional items may be
-removed, one per revision. An early timeout/search-limit result that leaves resources
-can still try a simpler selection or substitute; its feedback explicitly says feasibility
-is unknown. Returning no substitute then stops rather than claiming proven infeasibility.
+Without a round schedule, the initial solve keeps its candidate allowance and revisions
+share unused total candidates and the request deadline. With the optional
+`SolveLimits.recovery_round_candidates`, each revision has its own candidate cap and each
+solve receives a share of remaining time; substitution gets half the unused time to leave
+work for a new solve. The application defaults to 200 initial attempts, then 200/300/300
+within one 1,000-attempt ceiling. See [the allocation and B handoff](../docs/recovery-round-budgets.md).
+Complete request exhaustion stops before removal or substitution. Without an adapter,
+up to three eligible optional items may be removed, one per revision. An unresolved result
+after one removal can reach the substitution adapter while resources remain; its feedback
+explicitly says feasibility is unknown. Returning no substitute stops rather than claiming
+proven infeasibility.
 
 Re-solving currently places unpinned items from scratch. A previous-position soft penalty
 is a separate K3 follow-up in decisions; movement stability is not implemented here.

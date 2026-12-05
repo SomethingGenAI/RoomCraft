@@ -12,6 +12,8 @@ import argparse
 import json
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -190,6 +192,16 @@ class GeminiEmbeddingProducer:
         if len(raw) > self.settings.embedding_max_text_bytes:
             raise EmbeddingFailure("QUERY_SIZE")
         return self._embed("text", raw, prepared)
+
+    @contextmanager
+    def deadline_scope(self, deadline: float) -> Iterator[None]:
+        """Narrow this sequential producer's deadline without resetting cache or spend."""
+        previous = self._deadline
+        self._deadline = deadline if previous is None else min(previous, deadline)
+        try:
+            yield
+        finally:
+            self._deadline = previous
 
     def _http_options(self, timeout_s: float) -> types.HttpOptions:
         return types.HttpOptions(

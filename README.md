@@ -16,6 +16,12 @@ checks, manual edits and a shopping list. The HTTP app exposes health, intake, c
 `POST /api/plans` and `POST /api/plans/check` endpoints. Changed drafts require fresh verification;
 the selected-item shade displays sourced use/operating clearance and never certifies fit.
 
+This branch adds [bounded recovery rounds](docs/recovery-round-budgets.md): up to 200 initial
+layout attempts, then 200/300/300 per revision, within the existing request deadline. After
+one unsuccessful optional removal, recovery can reach the existing agent substitution hook.
+The implementation includes generation/embedding deadline wiring; B review and native
+acceptance remain pending. These defaults are not a claim about the deployed application.
+
 The [80-product catalogue](data/catalogue/expanded-beta.md) has 21 variant groups. The current
 4 December observation finds 78 eligible for delivery at 80331. Source extraction and recorded
 review assertions are automated; completed human source/use and physical review are **0**. All

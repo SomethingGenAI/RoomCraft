@@ -5,12 +5,15 @@ No model or embedding provider is called. The live check is ``eval/agent_live.py
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from decimal import Decimal
 
 import pytest
 from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
 from test_orchestrator import WISH, LedgerModel, proposal
 
+from roomcraft_api import planning_service
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.config import Settings
@@ -108,6 +111,49 @@ def test_service_builds_the_agent_from_real_parts_and_releases_a_verified_plan()
     explanation = result.explanation  # type: ignore[attr-defined]
     assert explanation is not None and explanation.state == "verified"
     assert explanation.facts[0].value == outcome.plan.total_cents()
+
+
+def test_production_service_forwards_the_shared_embedding_deadline_scope(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    data, products = request()
+    _, _, _, queries, as_of = load_real_inputs()
+    scoped = []
+
+    class ScopedProducer(FakeProducer):
+        @contextmanager
+        def deadline_scope(self, deadline: float) -> Iterator[None]:
+            scoped.append(deadline)
+            yield
+
+    producer = ScopedProducer(queries)
+    ledger = PlanCostLedger(Decimal("1"))
+    real_plan = planning_service.plan_room
+
+    def factory(settings: Settings, used: PlanCostLedger, **kwargs: object) -> ScopedProducer:
+        assert used is ledger and kwargs["deadline"] is not None
+        return producer
+
+    def plan(*args: object, **kwargs: object) -> object:
+        inputs = args[2]
+        assert inputs.substitution_deadline_scope is not None
+        with inputs.substitution_deadline_scope(100.0):
+            assert scoped == [100.0]
+        return real_plan(*args, **kwargs)
+
+    monkeypatch.setattr(planning_service, "GeminiEmbeddingProducer", ScopedProducer)
+    monkeypatch.setattr(planning_service, "gemini_producer", factory)
+    monkeypatch.setattr(planning_service, "plan_room", plan)
+    result = run_planning(
+        data,
+        LedgerModel(proposal(products), refuse_after=99),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=ledger,
+        producer_factory=factory,
+        now=lambda: as_of,
+    )
+    assert result.outcome.status == "verified" and scoped == [100.0]
 
 
 @pytest.mark.parametrize(

@@ -174,8 +174,13 @@ def test_recovery_candidates_require_a_nonnegative_whole_count(bad: object) -> N
         SolveLimits(time_limit_s=5, max_candidates=3, max_recovery_candidates=bad)
 
 
+@pytest.mark.parametrize("round_caps", [None, [200, 300, 300]])
 def test_reserve_removal_preserves_must_have_required_pinned_and_owned_items(
-    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    monkeypatch: pytest.MonkeyPatch,
+    round_caps: list[int] | None,
 ) -> None:
     for name, priority in [("required", 2), ("pinned", 3), ("optional", 4)]:
         _add_optional(plan, context, name, priority, 0)
@@ -195,7 +200,12 @@ def test_reserve_removal_preserves_must_have_required_pinned_and_owned_items(
     ]
     plan.items.append(OwnedRef(id="kept", source="owned", owned_item_id="owned"))
     context.access_sides["kept"] = ["front"]
-    limits = SolveLimits(time_limit_s=5, max_candidates=3, max_recovery_candidates=5)
+    limits = SolveLimits(
+        time_limit_s=5,
+        max_candidates=3,
+        max_recovery_candidates=5,
+        recovery_round_candidates=round_caps,
+    )
     calls = []
 
     def first_exhausted(

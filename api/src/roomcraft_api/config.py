@@ -3,7 +3,7 @@
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -62,10 +62,14 @@ class Settings(BaseSettings):
     plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
     agent_prompt_version: int = Field(default=2, ge=1)
-    plan_max_candidates: int = Field(default=20, ge=1, le=200)
+    plan_max_candidates: int = Field(default=200, ge=1, le=1000)
     # Extra candidates for all recovery revisions together; the first solve keeps its
     # full allowance and the complete planning request still shares one deadline.
-    plan_max_recovery_candidates: int = Field(default=5, ge=0, le=200)
+    plan_max_recovery_candidates: int = Field(default=800, ge=0, le=1000)
+    # Round caps do not reset the overall candidate/deadline allowance. JSON in .env.
+    plan_recovery_round_candidates: list[Annotated[int, Field(ge=1, le=1000)]] | None = Field(
+        default_factory=lambda: [200, 300, 300], min_length=3, max_length=3
+    )
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
