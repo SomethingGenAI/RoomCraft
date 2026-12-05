@@ -15,6 +15,9 @@ choices and Likes/Passes, wish intake, agent selection, solving, independent fit
 checks, manual edits and a shopping list. The HTTP app exposes health, intake, catalogue/style,
 `POST /api/plans` and `POST /api/plans/check` endpoints. Changed drafts require fresh verification;
 the selected-item shade displays sourced use/operating clearance and never certifies fit.
+[Development data and benchmark/freeze tooling](evaluation/README.md), the isolated LLM-only
+baseline and gated final/human/reporting tools are included; the required measured held-out set
+remains unprepared.
 
 This branch adds [bounded recovery rounds](docs/recovery-round-budgets.md): up to 200 initial
 layout attempts, then 200/300/300 per revision, within the existing request deadline. After
@@ -39,8 +42,9 @@ checks passed for the supplied inputs; it does not prove edit intent, physical f
 Live retrieval still uses the original image-only bundle. All 80 image+text vectors and their
 [development comparison](data/catalogue/product-profile-dev-2026-12-03/README.md) are implemented
 but unpromoted: precision@5 is equal at 45.56%, with provisional category recall 86.57% → 88.43%.
-Human label/style review remains open. Optional Feng Shui is outside the active app; the unused
-theme prototype remains archival. Engine/source tests need no credentials or retailer access;
+Human label/style review remains open. The [optional Feng Shui profiles](docs/feng-shui.md) add
+soft spatial preferences in the solver but are outside the active app; human usability/cultural
+review remains pending. The unused theme prototype remains archival. Engine/source tests need no credentials or retailer access;
 store integration tests require an explicit disposable database.
 
 The room → selection → solve → verify → display milestone is implemented. Remaining work

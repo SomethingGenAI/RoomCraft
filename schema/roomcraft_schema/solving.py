@@ -8,6 +8,7 @@ from pydantic import Field, StrictInt, model_validator
 
 from .checking import CheckReport, InputIssue
 from .common import Id, StrictModel
+from .feng_shui import FengShuiReport, FengShuiRoomReport
 from .plan import Plan, Violation, ViolationCode
 
 SolveStatus = Literal["verified", "infeasible", "timeout", "search_limit", "invalid_input", "error"]
@@ -46,6 +47,7 @@ class SolveResult(StrictModel):
     status: SolveStatus
     plan: Plan | None = None
     report: CheckReport | None = None
+    feng_shui: FengShuiReport | FengShuiRoomReport | None = None
     attempts: Annotated[StrictInt, Field(ge=0)]
     elapsed_s: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     reason: str
@@ -79,6 +81,14 @@ class SolveResult(StrictModel):
                 raise ValueError("verified outcome requires a plan and a passed independent report")
         elif self.plan is not None:
             raise ValueError("failed or incomplete solve must not release a plan")
+        if self.feng_shui is not None:
+            if self.status != "verified" or self.report is None:
+                raise ValueError("spatial scoring requires a verified final layout")
+            if (self.feng_shui.input_hash, self.feng_shui.context_hash) != (
+                self.report.input_hash,
+                self.report.context_hash,
+            ):
+                raise ValueError("spatial scoring must match the verification inputs")
         return self
 
 

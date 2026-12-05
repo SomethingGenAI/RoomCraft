@@ -1,0 +1,166 @@
+{
+  "id": "ikea_30500355",
+  "retailer_id": "ikea_de",
+  "variant_id": "30500355",
+  "product_url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+  "title": "BORGEBY Couchtisch - schwarz 70 cm",
+  "category": "coffee_table",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/borgeby-couchtisch-schwarz__0983032_pe815898_s5.jpg",
+  "image_sha256": "sha256:f141364b4f4e82c316d36dc5139a03fa8b35742bd69184273f94db908ef4cc78",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+    "observed_at": "2026-11-29T23:47:13.360031Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"305.003.55\",\"name\":\"BORGEBY Couchtisch - schwarz 70 cm\",\"width\":null,\"depth\":null,\"height\":\"42 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "42",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+      "observed_at": "2026-11-29T23:47:13.360031Z",
+      "locator": "Assembled Maße / Durchmesser,Höhe; conservative square enclosing published circular overall footprint",
+      "excerpt": "{\"source_measurements\": {\"Höhe\": \"42 cm\", \"Durchmesser\": \"70 cm\", \"freie Höhe unter d. Möbel\": \"6 cm\", \"Max Belastung\": \"20 kg\", \"max. Belastung/Regalboden\": \"10 kg\"}, \"derivation\": \"width=depth=published overall diameter; height=published overall height; not an image estimate or actual square product\"}"
+    }
+  },
+  "price": {
+    "amount": "129",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+      "observed_at": "2026-11-29T23:47:13.360031Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"129\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+      "observed_at": "2026-11-29T23:47:13.360031Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-couchtisch-schwarz__AA-2246013-3-2.pdf",
+      "observed_at": "2026-11-29T23:47:36.960073Z",
+      "locator": "Complete manual fixed-mechanism review; zero means no furniture extension only, human-use policy remains separate",
+      "excerpt": "Round fixed top and lower round storage shelf fastened to four fixed curved legs with12 screws. Full8-page manual has no wall fixing, drawer, door, caster or removable tray mechanism. Bare mechanical motion only. A provisional human-use approach allowance must be supplied by the accepted policy before beta release."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-couchtisch-schwarz__AA-2246013-3-2.pdf",
+    "observed_at": "2026-11-29T23:47:36.960073Z",
+    "locator": "Source-reviewed open approach side; declared one-side planning configuration",
+    "excerpt": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+      "observed_at": "2026-11-29T23:47:13.360031Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Max. Belastung der Tischplatte: 20 kg IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-couchtisch-schwarz__AA-2246013-3-2.pdf",
+      "observed_at": "2026-11-29T23:47:36.960073Z",
+      "locator": "Complete official assembly instructions; automated visual source review of all pages; exact linked variant and retained PDF hash",
+      "excerpt": "Round fixed top and lower round storage shelf fastened to four fixed curved legs with12 screws. Full8-page manual has no wall fixing, drawer, door, caster or removable tray mechanism."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+      "observed_at": "2026-11-29T23:47:13.360031Z",
+      "locator": "RoomCraft declared fixed-use configuration; source reviewed, no physical-user validation",
+      "excerpt": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+      "observed_at": "2026-11-29T23:47:13.360031Z",
+      "locator": "Literal exact product-title finish/colour/material tokens; proposed vocabulary, no subjective style claim",
+      "excerpt": "{\"title\": \"BORGEBY Couchtisch - schwarz 70 cm\", \"tokens\": [\"colour_black\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "72",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+            "observed_at": "2026-11-29T23:47:13.360031Z",
+            "locator": "#SEC_measurements-packaging / 305.003.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.003.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"72 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"73 cm\",\"Gewicht\":\"9.35 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "9.35",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+          "observed_at": "2026-11-29T23:47:13.360031Z",
+          "locator": "#SEC_measurements-packaging / 305.003.55 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.003.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"72 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"73 cm\",\"Gewicht\":\"9.35 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

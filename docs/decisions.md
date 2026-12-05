@@ -20,6 +20,21 @@ Owners: Nam (A), Zishan/Ishani (B), Luis for deployment overrides.
 See [the flow, settings and development evidence](recovery-round-budgets.md). The separate
 running demo and earlier published worktrees were preserved.
 
+## 5 December 2026 — baseline integrity and portable evidence (Nam)
+
+The LLM-only generation input must be unsolved. A filled initial placement list or any
+verification rejects generation before provider construction; legitimate owned/pinned
+positions remain trusted room/context constraints. The original three published development
+inputs have no placements/verification, and their raw replies, grades and hashes are retained.
+No prompt promotion, paid run, actual held-out access or KPI result is implied by these fixes.
+
+The report consumes actual benchmark metadata; the alternatives auditor distinguishes
+quote-only skips from placement submissions and retains its product/result caps. Portable
+bounded binary reads, UTF-8/LF output and POSIX manifest keys replace inconsistent artifact
+handling. Generation CLIs share an operational-failure rule that preserves usable replies
+and grades while flagging provider/limit/usage issues. Nam implements the corrections to
+Dennis's PR21 review; Dennis retains final-evaluation ownership. Human review, frozen data,
+raters, physical checks and UAT remain separate work.
 ## 2 December 2026 — owned-item and pin/Pass backend follow-up
 
 Owners: Nam/Luis (A), Zishan/Ishani (B).
@@ -65,6 +80,10 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
   introduce a policy control, or change movement, pinning or mandatory backend checks.
   Owners: Nam (A), Zishan/Ishani (B); Dennis rendering review and parent live acceptance pending.
 
+The list below retains the original pre-implementation ROO-16 notes. The shared schema was
+subsequently merged as `8049ff2`, and Nam accepted four furniture facings for this work.
+Current implementing sections below describe this review stack; A/B review of those additions
+remains pending.
 - 2 December, ROO-109 / Luis's PR19 review: one sequential EUR ledger covers generation and
   embedding attempts across a planning operation; reserve before calls and retain estimates
   when usage is missing. USD conversion is explicit operator configuration, with no default
@@ -84,6 +103,8 @@ Awaiting review; move to Accepted when approved.
   generated contracts and fake-provider regressions; Nam (A), Dennis/Zishan (B) review
   the changed boundary. No frontend wiring or broader vocabulary approval is implied.
 
+- 2 December, PR20 review — **proposed dataset-validation deviation**, owners Nam/Luis (A), Ishani (B): the proposal's zero product-checker violations on source layouts is unmet. The source-rule audit passed 20/20; only 9/20 layouts are representable after conversion, and 5/9 pass the stricter product checker. Preserve both denominators and failures; team acceptance is pending, not inferred from this documentation.
+- 2 December, PR20 review — **proposed language-data deviation**, owners Nam (A), Ishani/Zishan (B): the 20 dev wishes/20 edits and expected answers are AI-authored, unlike the proposal's team/pilot-user origin. Require two actual human label reviews before treating these as reference truth for prompt tuning. Align the evaluation projections with B's existing WishProfile/EditCommand through a reviewed adapter; do not add a competing application schema. ROO-22 tracks measured rooms, independent held-out authoring and the actual freeze; individual collectors/reviewers and the official date remain unconfirmed.
 - 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
   flow as the implementation priority. The active catalogue uses the normal German
   subtotal tariff; ordinary-price checks enforce its actual conditions. Exact-basket
@@ -154,6 +175,56 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Optional spatial preferences slice (1 December 2026)
+
+This slice restores the existing bedroom-v1/room-v2 source, schema and paired reporting
+from `4f4fa68`, after the independent hard engine, catalogue and evaluation prerequisites.
+All originally deferred optional tests/assertions are restored. No new principle, threshold,
+tradition or user measurement is introduced by this extraction.
+
+Roles, local sides and relationships need source-bound confirmation. Unknown facts remain
+unassessed; preferences never override fit, use/access/headroom, budget or protected items.
+Entrance direction is a 2D proxy rather than measured visibility. Compass/Bagua, lighting
+quality, reflections and health/fortune effects remain outside the verified claim.
+
+Code/scoped tests and historical development comparisons do not establish cultural or
+human acceptance. Nam/Luis (A), Ishani (B) remain boundary reviewers; human review and B UI
+integration remain pending. The current rules and numeric assumptions are documented in
+[Feng Shui](feng-shui.md).
+
+### Isolated baseline and final-reporting slice (1 December 2026)
+
+This slice restores the existing LLM-only baseline, independent CLIP, physical/human scoring,
+registered final runners and report tools from `4f4fa68`. Baseline coordinates remain outside
+the verified product path. No model run, measurement, participant, held-out evaluation or
+source observation is created by this split. The optional paired Feng Shui reporting is
+temporarily absent and is restored with its own feature slice.
+
+The original prompt/model/API/thinking/token/spend limits, raw failures, frozen digest
+and final authorization gates remain intact. Both optional evaluation dependencies and
+all locked package versions are preserved. Ordinary tests need no model key or weights.
+Portable CLIP vectors now have their actual independent model/schema validation.
+
+Reports validate captured inputs, hashes, denominators and authorization without rerunning
+the solver/model. Software checks and reported historical development outcomes do not
+establish physical acceptance, UAT or final K1–K6. A+B human review and final-run authorization
+remain required; the real-room/held-out inventory is still unprepared.
+### Development and freeze tooling slice (1 December 2026)
+
+This slice restores original allocated development rooms, attribution/source split, authored
+challenge variants and wish/edit labels from `4f4fa68`; it does not curate or inspect a new
+held-out set. NumPy is now an explicit development dependency. Dataset/freeze/benchmark,
+adversarial, source comparison and language scorers use their existing implementations.
+
+Disjoint development/held-out allocation, immutable manifests and final authorization gates
+remain required. The proposal's measured rooms and held-out wishes/edits are not prepared or
+frozen by this change. Historical failures and policy-dependent development results remain
+unaltered; software tests do not establish final K1–K6 or physical/user outcomes.
+
+Boundary owners: Nam/Luis (A), Ishani (B); human curation, source/physical review, ratings and
+final-run authorization remain pending. Baseline/final reporting and optional Feng Shui
+are separate review slices.
 
 ### Furnish workspace (2026-12-01, Dennis request)
 
@@ -281,7 +352,6 @@ See [catalogue contract and storage](../data/catalogue/README.md). API collectio
 the repo root on Python's test path because existing integration fixtures import `api.tests`.
 Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
 
-
 ### Core engine extraction and boundary (1 December 2026)
 
 Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
@@ -393,6 +463,10 @@ as the textarea; overlong input is retained for correction. The budget helper no
 - To rename a branch: `git branch -m <new-name> && git push origin -u <new-name>`, then delete the old remote branch.
 
 ### Shared room/plan schema v1 (ROO-16)
+
+These original design notes are retained as history. The current hard engine above additionally
+supports simple diagonal polygons and the accepted use/headroom policies. Domain coordinates
+remain centimetres in the declared room frame; screen pixels are converted only in the UI.
 
 **Status:** proposed by Luis, 25 Nov 2026. Needs review by Ishani and one owner from each subgroup.
 **Code:** `schema/` (see `schema/README.md`)
@@ -537,6 +611,36 @@ Intake request/response shapes move into schema with backward-compatible API imp
 Nam chose backend/catalogue work only. The existing agent now has a real catalogue search/selection adapter; intake reads the configured source vocabulary, while request-time eligibility remains separate. Current exclusions and unmeasured ownership cannot silently remove requirements. The priority conversion preserves the established agent/solver conventions. No UI adaptation, new agent tool, catalogue approval without evidence or theme-assignment filtering was introduced. B owns live cards/state/Furnish wiring, and humans supply missing installed specifications/permission and UAT. See [review handoff](pr-feedback-handoff.md).
 
 
+### Parked spatial-room-v2 window overlap correction (4 December 2026)
+
+Nam's review-resolution pass preserves optional Feng Shui outside the critical merge
+path. The [PR #22 diagonal-window finding](https://github.com/SomethingGenAI/RoomCraft/pull/22#discussion_r4797685394)
+is corrected on an isolated branch: a window conflicts only when a positive-length
+part of the confirmed headboard edge simultaneously overlaps its wall projection
+and the inclusive configured near-wall band. Requiring the entire headboard edge
+to be near the wall incorrectly missed this case. Whole-edge wall support, hard
+verification, weights and policy thresholds stay unchanged.
+
+Exact integer/square-root comparisons are shared only by the soft objective and
+its score; the independent hard checker remains separate. This correction does
+not promote optional work into the active application, change a shared contract
+or establish Feng Shui efficacy or a KPI. See [scope and regression cases](feng-shui.md#parked-diagonal-window-correction-4-december-2026).
+
+## 4 December raw development baseline publication
+
+Publish byte-preserved existing development baseline inputs, prompts, raw calls
+and grades separately from the lean ROO-22 core evidence slice. The saved
+29 November run remains zero passing raw layouts out of three requests for one
+room, with its original US$0.00961050 reported-token estimate. Do not repair or
+reinterpret historical failures as a paired real-agent or final KPI result.
+
+Preserve the historical 58/60 engine requests and summary; sanitize only the
+22 private absolute input-file keys in that run's manifest, retaining both hashes
+and every digest value. Null historical optional-schema fields remain in raw
+baseline records even when a current lean replay validator rejects them.
+See [publication evidence](../evaluation/evidence/README.md). No production policy,
+held-out access, new call, prompt promotion or final-evaluation acceptance follows.
+
 ## 3 December review correction: release context and bounded recovery
 
 Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
@@ -558,6 +662,73 @@ substitution with feedback explicitly labelled unknown feasibility. If the adapt
 returns no proposal, recovery stops with the original timeout/search-limit outcome;
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+## 4 December development evidence publication
+
+Publish the saved 60/60 development engine run and its source diagnosis with exact
+denominators and unchanged artifact bytes. Repeated release checking is consistency
+evidence, not another independent K1 experiment. The original source-policy audit
+passes 20/20, while the unchanged product diagnostic passes 5/9 representable layouts
+and 11/20 remain unrepresentable after conservative integer-centimetre conversion.
+Access-side probes are counterfactual diagnosis only; they authorize no production
+access exception or checker relaxation. Faithful source coverage remains an unmet
+proposal requirement for team review. See [evidence](../evaluation/evidence/README.md).
+
+Keep raw baseline development evidence on the compatible ROO-40 branch, preserving
+responses, historical failures and original grades. Publication is offline and
+does not authorize new calls, held-out access, final evaluation or a freeze claim.
+
+## 4 December full-allowance development remeasurement
+
+Following core `edd3e60`, the explicitly authorized existing 60-request development
+benchmark was run once with unchanged cases, input hashes and 3-second/40-candidate/
+one-worker/seed-zero limits. It releases 58/60, compared with the preserved earlier
+60/60. Two gen001282 slope requests retain their optional wardrobe; two gen003715
+radiator requests exhaust all candidates before optional removal and remain unknown
+feasibility. Both effects are reported; no cases, limits or production predicates
+were tuned to restore the earlier count. This evidence does not approve a policy
+change or demonstrate final K1/K2/K6. The source diagnostic and raw baseline history
+remain unchanged. See [comparison](../evaluation/evidence/README.md).
+
+## 4 December bounded recovery candidate reserve
+
+Nam requested implementing Luis's remaining PR16 recovery follow-up. Preserve the
+full initial candidate allowance and expose `max_recovery_candidates`, default 0 in
+the common schema, as an additional pool shared by all revisions. The application
+configures five extra candidates through `PLAN_MAX_RECOVERY_CANDIDATES`; the existing
+development CLI leaves its default at 0 and accepts an explicit reserve. Total
+candidates are bounded by initial plus reserve, the deadline never restarts, and
+must-have/owned/pinned protections and the three-revision cap remain unchanged.
+Exhausted search remains unknown feasibility. This supersedes the earlier statement
+that candidate exhaustion always stops before any removal.
+
+On the unchanged 60 development room/selection/context/budget inputs, initial 40
+candidates plus reserve 0 reproduces 58/60; reserves 5 and 10 each produce 60/60.
+Initial 20 plus reserve 5 also produces 60/60, with all 38 initial successes and
+38 retained optional items. Five is the smallest tested nonzero reserve, selected
+for the development application; smaller nonzero values were not compared. These
+runs vary explicit candidate limits. Legacy hashes match only after excluding the
+new reserve field for the 40-candidate comparison; new full request hashes remain
+different. No held-out, physical, model or final KPI result is inferred. See
+[raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
+remains pending. Earlier evidence and author claims are preserved.
+
+Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
+
+Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
+reference layout. Give the room its own first A4 page: concept, room measurements,
+full-width 2D plan and supporting idea notes. Begin furniture selection, budget and
+costs on page two, with larger product images and more table spacing. Long shopping
+lists can continue onto further pages without truncation. Screen Review is unchanged.
+This update is local for review; Dennis explicitly requested no direct push.
+
+Review provenance labels (2026-12-05, Dennis request): label the fixed concept, style and
+ideas copy (Demo) on screen and in the PDF, including the fixed Scandinavian room style.
+Do not claim agent authorship until actual agent output supplies the content. For the
+explicit unverified mock preview, show "Sample prices, not verified" beside screen totals,
+above the PDF shopping list and in the PDF page footers. A verified Plan does not get the
+sample-price note. This supersedes the earlier request to hide the preview-price warning.
 
 ## 3 December: live catalogue storage and minimal UI integration (Nam)
 
@@ -966,3 +1137,27 @@ show the valid result is retained, cached images remain free and the next paid c
 blocked. No over-bound vector is admitted or provider call made for this review.
 Generation's B-owned d22b6c8 behavior is integrated with its charge/next-call block intact.
 Cross-request atomic/session allowance remains a separate B contract, not proven here.
+
+## 3 December 2026 — expanded synthetic pre-freeze preparation
+
+Nam authorised 30 distinct held-out synthetic source groups (instead of the proposal's minimum
+20), preserving the 20 disjoint development sources and original 20 held-out allocations.
+The preparation uses 12 common / 10 varied / 8 boundary cases and fixed €250/€500/€900 budgets;
+styles are authored scenario labels. Nonrectangular geometry, size changes, relocated openings,
+radiators, slopes and owned items are labelled authored augmentations with original source
+archives/hashes retained. The second recipe revision adds two long/narrow proportions after
+structural coverage QA, before any solver/model/outcome evaluation.
+
+30 rooms and 90 real-catalogue engine inputs were prepared privately, with 0 reviewed, frozen
+or evaluated. Inputs use the 80-selection catalogue's historical 3 December eligibility
+snapshot, self-transport and reviewed single-left bed access; store stock is not established.
+Unknown feasibility remains unknown. Neither source placements nor any actual held-out cases
+were evaluated; existing development checker discrepancies remain open. Full cases/recipes
+stay ignored/private; only allocation and aggregate progress enter Git.
+
+Nam coordinates actual measured rooms, human wish authors and two later edit-execution raters;
+somebody else supplies the 40 edit instructions. Named people/dates, actual inputs, B mapping
+review and restricted shared custody remain pending. The expanded final denominator is 40
+rooms ×3 budgets=120 requests; this does not rewrite the approved proposal's original target.
+[Preparation/evidence and limits](../evaluation/prefreeze.md),
+[human intake](../evaluation/test-data-intake.md).

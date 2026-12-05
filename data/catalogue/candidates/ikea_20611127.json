@@ -1,0 +1,184 @@
+{
+  "id": "ikea_20611127",
+  "retailer_id": "ikea_de",
+  "variant_id": "20611127",
+  "product_url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+  "title": "RAGGBERG Bank mit Schuhablage - Kiefer 60x35x45 cm",
+  "category": "shoe_storage_bench",
+  "style_tags": [
+    "material_pine"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/raggberg-bank-mit-schuhablage-kiefer__1457000_pe992547_s5.jpg",
+  "image_sha256": "sha256:cd636d9c1cf732adbf100d200bd6ad88bf5f77ba7c09b2f3b7c24548c0fa7867",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+    "observed_at": "2026-11-30T15:48:55.869337Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"206.111.27\",\"name\":\"RAGGBERG Bank mit Schuhablage - Kiefer 60x35x45 cm\",\"width\":\"60 cm\",\"depth\":\"35 cm\",\"height\":\"45 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "35",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "45",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"60 cm\",\"depth\":\"35 cm\",\"height\":\"45 cm\"},\"assembled_measurements\":{\"Tiefe\":\"35 cm\",\"Höhe\":\"45 cm\",\"Breite\":\"60 cm\",\"freie Höhe unter d. Möbel\":\"16 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "25",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"25\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/raggberg-bank-mit-schuhablage-kiefer__AA-2550268-2-2.pdf",
+      "observed_at": "2026-11-30T15:49:08.632826Z",
+      "locator": "Positive full-construction review, fixed mechanics only",
+      "excerpt": "Fixed pine seat, two solid sidepanels and fixed slatted lower shelf with a fixed seat support rail; joined by dowels, cam locks and screws. Complete12-page manual visually reviewed: no hinge/lifting seat, sliding drawer, folding/swivel mechanism, adjustable feet or wall fixing. Page12 explicitly forbids stacking. Mechanical zero is not zero human space; root supplies accepted bench-use/approach policy before release."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/raggberg-bank-mit-schuhablage-kiefer__AA-2550268-2-2.pdf",
+    "observed_at": "2026-11-30T15:49:08.632826Z",
+    "locator": "One declared open60cm front seating/storage edge; human approach is separately assumed under team policy",
+    "excerpt": "One complete standalone unstacked RAGGBERG bench,60x35x45cm. Local front is the60cm open seating/shoe-shelf edge. Fit claim covers furniture body only; optional shoes/objects projecting beyond it are outside claim. Never stack. No under-table translation, furniture pairing, storage-capacity or ergonomic guarantee."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Bank ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12520 und EN 1728.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/raggberg-bank-mit-schuhablage-kiefer__AA-2550268-2-2.pdf",
+      "observed_at": "2026-11-30T15:49:08.632826Z",
+      "locator": "Complete12-page assembly instructions, all pages visually reviewed; fixed construction and explicit p12 no-stacking warning",
+      "excerpt": "Fixed pine seat, two solid sidepanels and fixed slatted lower shelf with a fixed seat support rail; joined by dowels, cam locks and screws. Complete12-page manual visually reviewed: no hinge/lifting seat, sliding drawer, folding/swivel mechanism, adjustable feet or wall fixing. Page12 explicitly forbids stacking."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "Declared fixed-use configuration; source-reviewed, physical/human use review pending",
+      "excerpt": "One complete standalone unstacked RAGGBERG bench,60x35x45cm. Local front is the60cm open seating/shoe-shelf edge. Fit claim covers furniture body only; optional shoes/objects projecting beyond it are outside claim. Never stack. No under-table translation, furniture pairing, storage-capacity or ergonomic guarantee."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+      "observed_at": "2026-11-30T15:48:55.869337Z",
+      "locator": "Literal exact-title Kiefer and product materials; no subjective style inferred",
+      "excerpt": "RAGGBERG Bank mit Schuhablage - Kiefer60x35x45cm; literal material_pine."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/raggberg-bank-mit-schuhablage-kiefer__AA-2181892-3-2.pdf",
+      "observed_at": "2026-11-30T15:49:25.542291Z",
+      "locator": "Complete exact linked supplementary care/safety document",
+      "excerpt": "Wipe with damp cloth, wipe dry; stain removal instructions. One full page visually reviewed and English/German text read; no installed geometry requirement."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/raggberg-bank-mit-schuhablage-kiefer__AA-2626364-1-2.pdf",
+      "observed_at": "2026-11-30T15:49:25.539284Z",
+      "locator": "Complete exact linked supplementary care/safety document",
+      "excerpt": "Manufacturer EN12520 domestic-seating statement, two pages. Exact linked downloaded PDF hash matches prior all-page-reviewed document; not independent RoomCraft certification."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "59",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+            "observed_at": "2026-11-30T15:48:55.869337Z",
+            "locator": "#SEC_measurements-packaging / 206.111.27 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"206.111.27\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"59 cm\",\"Gewicht\":\"5.67 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.67",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+          "observed_at": "2026-11-30T15:48:55.869337Z",
+          "locator": "#SEC_measurements-packaging / 206.111.27 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"206.111.27\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"59 cm\",\"Gewicht\":\"5.67 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

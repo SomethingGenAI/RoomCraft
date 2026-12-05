@@ -1,0 +1,2498 @@
+{
+  "kind": "unapproved_storage_use_source_review",
+  "reviewed_at": "2026-11-28T21:47:48.055821+00:00",
+  "reviewed_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "based_on_commit": "952bb959faf758c430b920b6bfe1537890af5b38",
+  "scope": "The 19 existing shelf variants only. Source interpretation and prospective assumptions; no candidate, policy, database or source-fact timestamp mutation. No product or structural approval.",
+  "counts": {
+    "shelf_variants": 19,
+    "fixed_open_retrieval": 17,
+    "open_shelves_with_two_drawers": 2,
+    "wall_anchor_required": 19,
+    "unique_manual_ids": 11,
+    "manual_urls_acquired": 19,
+    "unique_manual_pages_rendered_and_inspected": 212,
+    "complete_numeric_anchor_records": 0,
+    "candidates_modified": 0
+  },
+  "method": {
+    "cached_product_pages": 19,
+    "cached_page_hashes_verified": true,
+    "manual_link_selection": "Main product document anchors whose aria-label matches the exact product family and Montageanleitung; excluded unrelated recommendation JSON attachments.",
+    "manual_acquisition": "One public GET per exact linked URL; HTTPS, no redirect following, maximum 20 s and 8 MB each, two-second pause; all 19 returned complete HTTP 200 PDFs.",
+    "manual_grouping": "Same document IDs AND acquired-byte hash equality across their exact variant links.",
+    "visual_review": "All 212 pages across 11 distinct manuals inspected in rendered contact sheets; SKRUVBY p.20 additionally inspected at page size. English/German warning and mounting text read; no claim to translate every language. No measurements inferred by scaling drawings.",
+    "assets": ".roomcraft-cache/storage-use-review-2026-11-28"
+  },
+  "minimal_source_excerpts": {
+    "wall_anchor_required": {
+      "excerpt": "Das Produkt muss sicher verankert werden.",
+      "source": "Each exact candidate product page, #SEC_product-details-safety-and-compliance."
+    },
+    "wall_screws_plugs_excluded": {
+      "excerpt": "Screw(s) and plug(s) for the wall are not included.",
+      "source": "Page 2 in the applicable manuals; excludes SKRUVBY."
+    },
+    "supplied_fixings_conditional": {
+      "excerpt": "The screw(s) and plug(s) supplied can be used with most solid (A) and hollow (B) walls.",
+      "source": "SKRUVBY manual AA-2313530-5-2, p.20; solid wood uses screws without plugs and uncertainty requires professional advice."
+    }
+  },
+  "numeric_facts_not_clearance": {
+    "manual": "AA-2313530-5-2",
+    "pages": [
+      6,
+      21
+    ],
+    "facts": "8 mm / 3 mm drill diameters and 70 mm / approximately 30 mm drilling depths concern wall holes. They are not shelf-to-wall gaps, spacer lengths, overhead allowances or body dimensions."
+  },
+  "validation_tasks": {
+    "numeric_anchor_geometry": "Obtain manufacturer dimensions/limits or a documented installation measurement for this exact bracket/spacer configuration: allowed rear gap interval, installed hardware protrusion above/beyond the body, and required tool/hand working space. Reference the same rear body plane used by the solver. A sketched wall contact or slotted bracket does not supply numeric zero or a maximum gap.",
+    "room_wall_suitability": "Confirm permitted drilling, actual substrate, suitable fixing set and safe attachment locations with the room owner/installer. Record the usable wall span for this product. This structural decision is independent of the solver checking a numeric gap and overhead envelope.",
+    "installed_height_and_setup": "Measure/confirm the installed outer envelope including levelling and brackets, and the space for the actual assembly/raising/anchoring sequence. Check local roof height across the reserved installation region. A static final fit or H/D diagonal alone does not prove an assembly route.",
+    "human_retrieval_approach": "Tape out the exact front footprint plus the prospective 60 cm approach (fixed-open only); observe standing, bending and reaching useful shelf heights. Check sufficient lateral shoulder space for narrow GNEDBY as well as depth. Keep a reachable route and adequate standing headroom under slopes; the furniture height does not prove human headroom. No ergonomic/physical validation has been performed.",
+    "drawer_maximum_projection": "For both BRIMNES drawers, obtain the exact runner/stop travel or measure the maximum installed forward projection including handles without lifting/removing the drawer. Verify any T <= D bound before using the conditional draft, then validate standing/retrieval space and full drawer operation beside obstacles."
+  },
+  "manual_groups": [
+    {
+      "manual_id_from_url": "AA-1823127-9-2",
+      "pdf_footer_ids": [
+        "AA-1823127-9"
+      ],
+      "configuration_group": "BILLY 80x28x202 white",
+      "product_ids": [
+        "ikea_00263850"
+      ],
+      "pages": 16,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "parts_pages": [
+        6
+      ],
+      "anchor_pages": [
+        12
+      ],
+      "configuration_pages": [
+        13,
+        14
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:f419922a6e0ab4ba2a3ad45715cc967d9e33f4f9c6c3072b674b06e34402842e",
+      "acquisitions": [
+        {
+          "manual_id": "AA-1823127-9-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-weiss__AA-1823127-9-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-weiss__AA-1823127-9-2.pdf",
+          "requested_at": "2026-11-28T21:42:16.283292+00:00",
+          "observed_at": "2026-11-28T21:42:16.666494+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2094071,
+          "sha256": "sha256:f419922a6e0ab4ba2a3ad45715cc967d9e33f4f9c6c3072b674b06e34402842e",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-1823127-9-2-ab27b089.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two slotted L-brackets fasten through the top panel to the rear wall; supplied body includes back panel and open shelves.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2287622-4-2",
+      "pdf_footer_ids": [
+        "AA-2287622-4"
+      ],
+      "configuration_group": "BILLY 40x28x106",
+      "product_ids": [
+        "ikea_10508625",
+        "ikea_20477379"
+      ],
+      "pages": 16,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "parts_pages": [
+        7
+      ],
+      "anchor_pages": [
+        12,
+        13
+      ],
+      "configuration_pages": [
+        14,
+        15
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:7874af2ac150da6531608cef1318c75b55114dd45f9cecf96266d95a9273b193",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2287622-4-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf",
+          "requested_at": "2026-11-28T21:42:18.684862+00:00",
+          "observed_at": "2026-11-28T21:42:18.962840+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2041724,
+          "sha256": "sha256:7874af2ac150da6531608cef1318c75b55114dd45f9cecf96266d95a9273b193",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287622-4-2-4cdff226.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2287622-4-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2287622-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2287622-4-2.pdf",
+          "requested_at": "2026-11-28T21:42:20.988142+00:00",
+          "observed_at": "2026-11-28T21:42:21.405286+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2041724,
+          "sha256": "sha256:7874af2ac150da6531608cef1318c75b55114dd45f9cecf96266d95a9273b193",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287622-4-2-3e410b09.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two slotted L-brackets are positioned beneath the upper panel at the rear; mark wall through the upper interior and secure from inside the open body.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2289108-3-2",
+      "pdf_footer_ids": [
+        "AA-2289108-3"
+      ],
+      "configuration_group": "BILLY 80x28x202 oak/walnut",
+      "product_ids": [
+        "ikea_10508932",
+        "ikea_50508652"
+      ],
+      "pages": 16,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "parts_pages": [
+        7
+      ],
+      "anchor_pages": [
+        14
+      ],
+      "configuration_pages": [
+        15,
+        16
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:6297cfc5e7b70c87210613b942269dafa7a8d44fb81dde2d42cbaded17495a6b",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2289108-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:23.417882+00:00",
+          "observed_at": "2026-11-28T21:42:23.708437+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2259360,
+          "sha256": "sha256:6297cfc5e7b70c87210613b942269dafa7a8d44fb81dde2d42cbaded17495a6b",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2289108-3-2-8755e822.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2289108-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289108-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289108-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:25.746307+00:00",
+          "observed_at": "2026-11-28T21:42:26.124812+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2259360,
+          "sha256": "sha256:6297cfc5e7b70c87210613b942269dafa7a8d44fb81dde2d42cbaded17495a6b",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2289108-3-2-84f44545.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two slotted L-brackets fasten through the top panel to the rear wall; bare shelf configuration has no optional doors or extensions.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2235394-5-2",
+      "pdf_footer_ids": [
+        "AA-2235394-5"
+      ],
+      "configuration_group": "BAGGEBO 50x25x160",
+      "product_ids": [
+        "ikea_20436713"
+      ],
+      "pages": 20,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "parts_pages": [
+        10
+      ],
+      "anchor_pages": [
+        18,
+        19
+      ],
+      "configuration_pages": [
+        13,
+        19
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:4dcd618295816c7b32e7328d6ebc7b0d555454f5448c66a57f2980b5f73f4140",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2235394-5-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/baggebo-buecherregal-weiss__AA-2235394-5-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/baggebo-buecherregal-weiss__AA-2235394-5-2.pdf",
+          "requested_at": "2026-11-28T21:42:28.152178+00:00",
+          "observed_at": "2026-11-28T21:42:28.475494+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2279398,
+          "sha256": "sha256:4dcd618295816c7b32e7328d6ebc7b0d555454f5448c66a57f2980b5f73f4140",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2235394-5-2-23d64f4a.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two slotted brackets attach at the upper rear sides beneath the top shelf; the wall-side slot is adjusted before tightening. All horizontal shelves are fixed to side panels in this configuration.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2326990-3-2",
+      "pdf_footer_ids": [
+        "AA-2326990-3"
+      ],
+      "configuration_group": "HEMNES 90x37x197",
+      "product_ids": [
+        "ikea_20452294",
+        "ikea_40596159",
+        "ikea_60413502",
+        "ikea_90371765"
+      ],
+      "pages": 28,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "parts_pages": [
+        6
+      ],
+      "anchor_pages": [
+        23,
+        24
+      ],
+      "configuration_pages": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2326990-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-schwarzbraun-hellbraun__AA-2326990-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-schwarzbraun-hellbraun__AA-2326990-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:30.497501+00:00",
+          "observed_at": "2026-11-28T21:42:30.834638+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2752061,
+          "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-6adff5ad.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2326990-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:32.843648+00:00",
+          "observed_at": "2026-11-28T21:42:33.153734+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2752061,
+          "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-cba28963.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2326990-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt-hellbraun__AA-2326990-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt-hellbraun__AA-2326990-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:35.163018+00:00",
+          "observed_at": "2026-11-28T21:42:35.564892+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2752061,
+          "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-ca3f4591.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2326990-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt__AA-2326990-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt__AA-2326990-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:37.605633+00:00",
+          "observed_at": "2026-11-28T21:42:38.200210+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2752061,
+          "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-d8789cb3.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2313530-5-2",
+      "pdf_footer_ids": [
+        "AA-2313530-5"
+      ],
+      "configuration_group": "SKRUVBY 60x37.5x140",
+      "product_ids": [
+        "ikea_20520354",
+        "ikea_40503546"
+      ],
+      "pages": 24,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "parts_pages": [
+        7,
+        8
+      ],
+      "anchor_pages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "configuration_pages": [
+        15,
+        24
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:72ff248da5804d2df3c9165ad6a95993a43a9a8e003166e9f65195300fb5e8d0",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2313530-5-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-schwarzblau__AA-2313530-5-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-schwarzblau__AA-2313530-5-2.pdf",
+          "requested_at": "2026-11-28T21:42:40.226285+00:00",
+          "observed_at": "2026-11-28T21:42:40.644470+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2987994,
+          "sha256": "sha256:72ff248da5804d2df3c9165ad6a95993a43a9a8e003166e9f65195300fb5e8d0",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2313530-5-2-c45b3962.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2313530-5-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-weiss__AA-2313530-5-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-weiss__AA-2313530-5-2.pdf",
+          "requested_at": "2026-11-28T21:42:42.663302+00:00",
+          "observed_at": "2026-11-28T21:42:42.961990+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2987994,
+          "sha256": "sha256:72ff248da5804d2df3c9165ad6a95993a43a9a8e003166e9f65195300fb5e8d0",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2313530-5-2-c67226bc.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two rear fixing points use supplied screws and optional spacers, reached through the upper interior. Distinct spacer/no-spacer and long/short screw paths account for skirting. Levelling precedes anchoring; this is not the top-mounted L-bracket method.",
+      "fixing_text_evidence": "supplied_fixings_conditional",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2289105-4-2",
+      "pdf_footer_ids": [
+        "AA-2289105-4"
+      ],
+      "configuration_group": "BILLY 80x28x106",
+      "product_ids": [
+        "ikea_30508648"
+      ],
+      "pages": 16,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "parts_pages": [
+        7
+      ],
+      "anchor_pages": [
+        13,
+        14
+      ],
+      "configuration_pages": [
+        15
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:e939109e21326659408fd86e852ccf86f36ba4b7f231226e614f7fa68571ea4b",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2289105-4-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289105-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289105-4-2.pdf",
+          "requested_at": "2026-11-28T21:42:44.987812+00:00",
+          "observed_at": "2026-11-28T21:42:45.234100+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2107720,
+          "sha256": "sha256:e939109e21326659408fd86e852ccf86f36ba4b7f231226e614f7fa68571ea4b",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2289105-4-2-b4606292.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two slotted L-brackets are positioned beneath the upper panel at the rear; mark wall and tighten from inside the open body.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-987289-9-2",
+      "pdf_footer_ids": [
+        "AA-987289-9"
+      ],
+      "configuration_group": "GNEDBY 20x17x202",
+      "product_ids": [
+        "ikea_40277143"
+      ],
+      "pages": 20,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "parts_pages": [
+        12
+      ],
+      "anchor_pages": [
+        18
+      ],
+      "configuration_pages": [
+        16,
+        17
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:985db67710ecc1afe62bd7fb8240d91bff97649493f32fe08a173aa34a245e41",
+      "acquisitions": [
+        {
+          "manual_id": "AA-987289-9-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf",
+          "requested_at": "2026-11-28T21:42:47.250625+00:00",
+          "observed_at": "2026-11-28T21:42:47.627313+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2155845,
+          "sha256": "sha256:985db67710ecc1afe62bd7fb8240d91bff97649493f32fe08a173aa34a245e41",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-987289-9-2-355b2660.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Standalone option uses one top L-bracket to the rear wall. A separate diagram connects GNEDBY beside other shelving; only standalone wall attachment is reviewed here.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-1357641-10-2",
+      "pdf_footer_ids": [
+        "AA-1357641-10"
+      ],
+      "configuration_group": "BRIMNES 60x35x190 with two drawers",
+      "product_ids": [
+        "ikea_40301223",
+        "ikea_90301225"
+      ],
+      "pages": 28,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "parts_pages": [
+        6,
+        7
+      ],
+      "anchor_pages": [
+        19
+      ],
+      "configuration_pages": [
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:18b733c17480c1f25c85d5610bd09ddc6d46471cc6f5d1820e9cf96973ea277e",
+      "acquisitions": [
+        {
+          "manual_id": "AA-1357641-10-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-schwarz__AA-1357641-10-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-schwarz__AA-1357641-10-2.pdf",
+          "requested_at": "2026-11-28T21:42:49.651474+00:00",
+          "observed_at": "2026-11-28T21:42:49.960983+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2693768,
+          "sha256": "sha256:18b733c17480c1f25c85d5610bd09ddc6d46471cc6f5d1820e9cf96973ea277e",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-1357641-10-2-9bdf1e92.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-1357641-10-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-weiss__AA-1357641-10-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-weiss__AA-1357641-10-2.pdf",
+          "requested_at": "2026-11-28T21:42:51.985237+00:00",
+          "observed_at": "2026-11-28T21:42:52.368339+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2693768,
+          "sha256": "sha256:18b733c17480c1f25c85d5610bd09ddc6d46471cc6f5d1820e9cf96973ea277e",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-1357641-10-2-b95f3ee9.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two top L-brackets anchor to the rear wall. Upper open shelves and two lower drawers are part of the supplied configuration; the drawer boxes travel forwards on paired roller runners.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-2287624-3-2",
+      "pdf_footer_ids": [
+        "AA-2287624-3"
+      ],
+      "configuration_group": "BILLY 40x28x202",
+      "product_ids": [
+        "ikea_40594928",
+        "ikea_80508641"
+      ],
+      "pages": 16,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "parts_pages": [
+        7
+      ],
+      "anchor_pages": [
+        14
+      ],
+      "configuration_pages": [
+        15,
+        16
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:9114c25e36d6d8cda175b51e3c77a93c2c4a089f4414ea262cfd11b39e3ecf0d",
+      "acquisitions": [
+        {
+          "manual_id": "AA-2287624-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-blau__AA-2287624-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-blau__AA-2287624-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:54.387859+00:00",
+          "observed_at": "2026-11-28T21:42:54.689799+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2187258,
+          "sha256": "sha256:9114c25e36d6d8cda175b51e3c77a93c2c4a089f4414ea262cfd11b39e3ecf0d",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287624-3-2-789bfc8e.pdf",
+          "complete_pdf": true
+        },
+        {
+          "manual_id": "AA-2287624-3-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287624-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287624-3-2.pdf",
+          "requested_at": "2026-11-28T21:42:56.726820+00:00",
+          "observed_at": "2026-11-28T21:42:57.151293+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 2187258,
+          "sha256": "sha256:9114c25e36d6d8cda175b51e3c77a93c2c4a089f4414ea262cfd11b39e3ecf0d",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287624-3-2-87ceac6d.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two slotted L-brackets fasten through the top panel to the rear wall; fixed open body with back panel, one fixed and four adjustable shelves.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    },
+    {
+      "manual_id_from_url": "AA-987869-12-2",
+      "pdf_footer_ids": [
+        "AA-987869-12"
+      ],
+      "configuration_group": "GERSBY 60x24x180",
+      "product_ids": [
+        "ikea_70261131"
+      ],
+      "pages": 12,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "parts_pages": [
+        7
+      ],
+      "anchor_pages": [
+        11
+      ],
+      "configuration_pages": [
+        12
+      ],
+      "same_id_linked_variants_byte_identical": true,
+      "sha256": "sha256:f645fd00943b3a1eb65762b5b4fde0998c3ec498852625deb56921f0323af212",
+      "acquisitions": [
+        {
+          "manual_id": "AA-987869-12-2",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf",
+          "requested_at": "2026-11-28T21:42:59.176752+00:00",
+          "observed_at": "2026-11-28T21:42:59.399771+00:00",
+          "http_status": 200,
+          "curl_exit": 0,
+          "bytes": 1327997,
+          "sha256": "sha256:f645fd00943b3a1eb65762b5b4fde0998c3ec498852625deb56921f0323af212",
+          "cache_file": ".roomcraft-cache/storage-use-review-2026-11-28/AA-987869-12-2-cd534a6a.pdf",
+          "complete_pdf": true
+        }
+      ],
+      "source_interpretation": "Two top L-brackets anchor to the rear wall; fixed frame/back, open shelves. No doors, drawers or hinged extensions appear in the reviewed bare configuration.",
+      "fixing_text_evidence": "wall_screws_plugs_excluded",
+      "numeric_wall_gap_found": false,
+      "sufficient_numeric_overhead_found": false
+    }
+  ],
+  "records": [
+    {
+      "product_id": "ikea_00263850",
+      "title": "BILLY Bücherregal - weiß 80x28x202 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_00263850.json",
+      "before_candidate_sha256": "sha256:e86e2dcd09737a4c49161e5df4b737dba789873a94b459460e318383ae8bc3f4",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-00263850/",
+      "dimensions_cm": {
+        "width": "80",
+        "depth": "28",
+        "height": "202"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/5559e5b2589cca60b4677caa2ed3158561836d60ca638b0703f6e2c6abac3a32.html",
+        "source_sha256": "sha256:a036c1499db73cc9c34b82025cbdbb9a4d0949bf16a4ea3ec54830a63c421d6e",
+        "source_observed_at": "2026-11-28T18:05:53.652261+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-1823127-9-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-weiss__AA-1823127-9-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets fasten through the top panel to the rear wall; supplied body includes back panel and open shelves.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_10508625",
+      "title": "BILLY Bücherregal - braun Nussbaumnachbildung 40x28x106 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_10508625.json",
+      "before_candidate_sha256": "sha256:5b4640949e76a069f73d8df6492a04d46bc5b02e2f8c2e041d12939d67bf4c9c",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "dimensions_cm": {
+        "width": "40",
+        "depth": "28",
+        "height": "106"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/f40154d38665f27ba59556aa51af12550d468e8d7459e998312ea93baf2ccb7a.html",
+        "source_sha256": "sha256:63e2c93cd00b4c896df1926336094547d83523e99c0a0ca49c48ea1c34e78ebd",
+        "source_observed_at": "2026-11-28T17:42:03.759328+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2287622-4-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets are positioned beneath the upper panel at the rear; mark wall through the upper interior and secure from inside the open body.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_10508932",
+      "title": "BILLY Bücherregal - Eichenachbildung 80x28x202 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_10508932.json",
+      "before_candidate_sha256": "sha256:7627e0a6f69713197e39bf922e2ae3dc7bb56ddde0f4cad64484b4fd1df0cf82",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "dimensions_cm": {
+        "width": "80",
+        "depth": "28",
+        "height": "202"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/6981680a309bf31c154efefa92b6dd1918c9f12a8aedb2dc5c8ac1c0d2d491b5.html",
+        "source_sha256": "sha256:a364ad18976d85c0f1413df607f23f60b80358153796ae3166b66f04ffef4743",
+        "source_observed_at": "2026-11-28T17:42:18.070053+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2289108-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets fasten through the top panel to the rear wall; bare shelf configuration has no optional doors or extensions.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_20436713",
+      "title": "BAGGEBO Bücherregal - weiß 50x25x160 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_20436713.json",
+      "before_candidate_sha256": "sha256:65929679077adf2f40af4f5cc8b3e87345f2ea47a391d40af428b3425c39f229",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+      "dimensions_cm": {
+        "width": "50",
+        "depth": "25",
+        "height": "160"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/341f897f0c156df8370fc873d3a23befc63cb0aa53f95acfb2ea53648ba80b1f.html",
+        "source_sha256": "sha256:65ebc44e4f41fce3aaf682477fbd06aa3e37ca3288f655293b3f3b1b6e7cffd6",
+        "source_observed_at": "2026-11-28T17:41:51.823928+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2235394-5-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/baggebo-buecherregal-weiss__AA-2235394-5-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted brackets attach at the upper rear sides beneath the top shelf; the wall-side slot is adjusted before tightening. All horizontal shelves are fixed to side panels in this configuration.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_20452294",
+      "title": "HEMNES Bücherregal - schwarzbraun/hellbraun 90x197 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_20452294.json",
+      "before_candidate_sha256": "sha256:9bfb02623467c8e28e453a248012def2eecbed66a346b1e683d587cb5d864db1",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+      "dimensions_cm": {
+        "width": "90",
+        "depth": "37",
+        "height": "197"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/b75f82d5a415365c4692ac138f69fb15fe826288a8702a2521a40f4a79ebb829.html",
+        "source_sha256": "sha256:0e4299adf468fffea3e03d7069b39401669d4a3a0f31d6c147d5b27cd772806f",
+        "source_observed_at": "2026-11-28T17:42:07.017787+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2326990-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-schwarzbraun-hellbraun__AA-2326990-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_20477379",
+      "title": "BILLY Bücherregal - Eichenachbildung 40x28x106 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_20477379.json",
+      "before_candidate_sha256": "sha256:d3f8251f643d8fd234113e60439dcaa20cd48f12e0da3d17aef7d384069de9a3",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-20477379/",
+      "dimensions_cm": {
+        "width": "40",
+        "depth": "28",
+        "height": "106"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/4d48db7a80ece7942341456b18729032a2edf3ba1785b87b1226494b62859a14.html",
+        "source_sha256": "sha256:84577bac6a5d3cc9e114e655e024daf5f084ab118fddc4e9d9f54aa8bbcca311",
+        "source_observed_at": "2026-11-28T17:42:19.680559+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2287622-4-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2287622-4-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets are positioned beneath the upper panel at the rear; mark wall through the upper interior and secure from inside the open body.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_20520354",
+      "title": "SKRUVBY Bücherregal - schwarzblau 60x140 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_20520354.json",
+      "before_candidate_sha256": "sha256:8a79a4d37f883a9d35cf667a409a3968d46b1d400edab25e58078693435ae85d",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+      "dimensions_cm": {
+        "width": "60",
+        "depth": "37.5",
+        "height": "140"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/7de1d59a656ad328c419958a51e06f63579b9605a9d3e5edbb98c01cda10519c.html",
+        "source_sha256": "sha256:ffdf15182e66589ac25e6f51fa737e141194303de4baaf26d70f4347b6d346c0",
+        "source_observed_at": "2026-11-28T17:42:01.758398+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2313530-5-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-schwarzblau__AA-2313530-5-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two rear fixing points use supplied screws and optional spacers, reached through the upper interior. Distinct spacer/no-spacer and long/short screw paths account for skirting. Levelling precedes anchoring; this is not the top-mounted L-bracket method.",
+        "supplied_wall_screws_and_plugs": true,
+        "fixing_selection": "Supplied wall fixings cover described wall classes conditionally; confirm exact substrate/suitability and any alternatives.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_30508648",
+      "title": "BILLY Bücherregal - braun Nussbaumnachbildung 80x28x106 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_30508648.json",
+      "before_candidate_sha256": "sha256:da97a74baf6ba0b62c3a3ae152fd92eb25df45f140b1655650a048381ba21da0",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-30508648/",
+      "dimensions_cm": {
+        "width": "80",
+        "depth": "28",
+        "height": "106"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/c40e7468f930dbe3d5914a146b4bb50f3a8a28dc25f197cef88c9dfde68461f0.html",
+        "source_sha256": "sha256:d778373adc0a130a6ca6e919cc4e805c64c29ed2c466e5b788a6f03ac4310b1a",
+        "source_observed_at": "2026-11-28T17:42:10.051954+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2289105-4-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289105-4-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets are positioned beneath the upper panel at the rear; mark wall and tighten from inside the open body.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_40277143",
+      "title": "GNEDBY Regal - weiß 202 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_40277143.json",
+      "before_candidate_sha256": "sha256:bc09aee02088b29ff6ee3586f48dd264224206efff04b8f8aa679e104663c75d",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "dimensions_cm": {
+        "width": "20",
+        "depth": "17",
+        "height": "202"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/02d87b9b41e1aee4c1d0d42844dfaf5b31b7dba15ebf79215588df7e8e7cdbcc.html",
+        "source_sha256": "sha256:45896e63781ec5fe7cc973ba6a821d4f3a85ae39f7a4128a272e51f62056aecf",
+        "source_observed_at": "2026-11-28T17:41:58.269712+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-987289-9-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Standalone option uses one top L-bracket to the rear wall. A separate diagram connects GNEDBY beside other shelving; only standalone wall attachment is reviewed here.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_40301223",
+      "title": "BRIMNES Bücherregal - schwarz 60x190 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_40301223.json",
+      "before_candidate_sha256": "sha256:95017220ded59dc979aedec264afefccb31ba9393bd1a3ce15547e24051e38a0",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "dimensions_cm": {
+        "width": "60",
+        "depth": "35",
+        "height": "190"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/0a06aba4b7f4899f77b6d6761d07bfd9166f8fa526e2333cb92283470f4c0eb2.html",
+        "source_sha256": "sha256:17a75b0d19f10b187367ce450e9530f1e0642e8d23bdcd73cfa3503b4972b123",
+        "source_observed_at": "2026-11-28T17:41:55.209364+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-1357641-10-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-schwarz__AA-1357641-10-2.pdf"
+      },
+      "configuration": "Supplied standalone shelf body and shelves, with two supplied drawers.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 2,
+        "mechanism": "straight_forward_drawers_on_roller_runners",
+        "canonical_front": "Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": null,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": false,
+        "front_depth_cm": null,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two top L-brackets anchor to the rear wall. Upper open shelves and two lower drawers are part of the supplied configuration; the drawer boxes travel forwards on paired roller runners.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": {
+        "source_pages": [
+          7,
+          8,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "normal_motion": "Two drawers move straight forward on paired roller runners; no hinged door or telescoping nested body is depicted.",
+        "exact_maximum_front_projection_cm": null,
+        "conditional_draft": "Only if maximum forward projection T <= closed depth D is confirmed including handles/stops, the general draft max(ceil(2D),120) would give 120 cm for D=35 cm. This is an unapproved bound, not a sourced travel measurement.",
+        "why_open_60_rule_excluded": "Forward drawer projection and a standing/retrieval zone must both be reserved."
+      },
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach",
+        "drawer_maximum_projection"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_40503546",
+      "title": "SKRUVBY Bücherregal - weiß 60x140 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_40503546.json",
+      "before_candidate_sha256": "sha256:930edbb4178e1f5f9171809f671544dce06c38aeb608ac9b0abe8bed8bbbdfc5",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-weiss-40503546/",
+      "dimensions_cm": {
+        "width": "60",
+        "depth": "37.5",
+        "height": "140"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/c94fd01b3247be11f5c609c767eb711744455e582e4557a8828b9efb02766bbd.html",
+        "source_sha256": "sha256:8f1d19a273da0e9990a1ec3bdcbaf529248ee634ad644a03d962bc4b90d73074",
+        "source_observed_at": "2026-11-28T17:42:08.484148+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2313530-5-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-weiss__AA-2313530-5-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two rear fixing points use supplied screws and optional spacers, reached through the upper interior. Distinct spacer/no-spacer and long/short screw paths account for skirting. Levelling precedes anchoring; this is not the top-mounted L-bracket method.",
+        "supplied_wall_screws_and_plugs": true,
+        "fixing_selection": "Supplied wall fixings cover described wall classes conditionally; confirm exact substrate/suitability and any alternatives.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_40594928",
+      "title": "BILLY Bücherregal - blau 40x28x202 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_40594928.json",
+      "before_candidate_sha256": "sha256:c7bfe7536da74f8d90bd1beb7085e343c0f3c7355f91079d20e71014d9e0d811",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-blau-40594928/",
+      "dimensions_cm": {
+        "width": "40",
+        "depth": "28",
+        "height": "202"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/574ae61136120edcee496b5503e899ae3c7b22588d263257f0428417c1180b8f.html",
+        "source_sha256": "sha256:0a1daaa4709467fdefa206c9cc5e25cef9907034e566ec40d22dc792a2f8b980",
+        "source_observed_at": "2026-11-28T17:41:53.685141+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2287624-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-blau__AA-2287624-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets fasten through the top panel to the rear wall; fixed open body with back panel, one fixed and four adjustable shelves.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_40596159",
+      "title": "HEMNES Bücherregal - graugrün/hellbraun lasiert 90x197 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_40596159.json",
+      "before_candidate_sha256": "sha256:671fc6858a986bb272f8b6585ef528d3baa49cc4460fa6e4f89542449f36862f",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "dimensions_cm": {
+        "width": "90",
+        "depth": "37",
+        "height": "197"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/34dd3c93f1562c7b713bd8adb6cee102252ce253c6b639955e62fdf2a10b18ba.html",
+        "source_sha256": "sha256:9d17d3dbd035047ad5d3fd556770455a797cc96142bf6048cff68aa081c613bf",
+        "source_observed_at": "2026-11-28T17:41:59.864453+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2326990-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_50508652",
+      "title": "BILLY Bücherregal - braun Nussbaumnachbildung 80x28x202 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_50508652.json",
+      "before_candidate_sha256": "sha256:bf87d18b0ceafabbf683c28968e1ec035b6d413f4926d90df3b7eda3ce035bba",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-50508652/",
+      "dimensions_cm": {
+        "width": "80",
+        "depth": "28",
+        "height": "202"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/acc553b3b12774472a6645187007cf27988e83c46c152fa1e1d739b80a1d47e6.html",
+        "source_sha256": "sha256:c0f8d9acd7383cfba49d49eda83620837c98a30d67af58b215740cee92f541d3",
+        "source_observed_at": "2026-11-28T17:42:13.201186+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2289108-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289108-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets fasten through the top panel to the rear wall; bare shelf configuration has no optional doors or extensions.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_60413502",
+      "title": "HEMNES Bücherregal - weiß gebeizt/hellbraun 90x197 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_60413502.json",
+      "before_candidate_sha256": "sha256:5f24cd328a58b205070a05b483ce106a0484d369413ae9ef3e051659efe0fc69",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-hellbraun-60413502/",
+      "dimensions_cm": {
+        "width": "90",
+        "depth": "37",
+        "height": "197"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/0cf0349c53a1f95fba87f65542246d198c46d3a2afeabe2794e5503cbed3fab5.html",
+        "source_sha256": "sha256:5b61444d503f36c4a597516081f84ac658dfe6d710d34e813b96d94f52cbeb95",
+        "source_observed_at": "2026-11-28T17:42:14.620234+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2326990-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt-hellbraun__AA-2326990-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_70261131",
+      "title": "GERSBY Bücherregal - weiß 60x180 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_70261131.json",
+      "before_candidate_sha256": "sha256:18a47e60dadba9b57abccca74680073ea094bec1924bdb0c0c4b33fb9b1e0315",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "dimensions_cm": {
+        "width": "60",
+        "depth": "24",
+        "height": "180"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/961d9331b2c3ebbbb14730df34a0bf38f76f7472b66880a5664af33a192b79a0.html",
+        "source_sha256": "sha256:f24fe2049daa3eaa4d9ab5c2a357fd8abc10d120986b0e70bf85fed88ef400a3",
+        "source_observed_at": "2026-11-28T17:41:56.621998+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-987869-12-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two top L-brackets anchor to the rear wall; fixed frame/back, open shelves. No doors, drawers or hinged extensions appear in the reviewed bare configuration.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_80508641",
+      "title": "BILLY Bücherregal - braun Nussbaumnachbildung 40x28x202 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_80508641.json",
+      "before_candidate_sha256": "sha256:b290c514d8b2e0c519a3384deba13d177c12217f72ff9aef66607c271c6ea52b",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-80508641/",
+      "dimensions_cm": {
+        "width": "40",
+        "depth": "28",
+        "height": "202"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/1936e7c6628cba025fe7a41f2417d09be6bda7cfce12e485fef30f66dbf85347.html",
+        "source_sha256": "sha256:1a6ace52f8975cfc1315d63dbb0538dc62d8825f1e3faa95bcf24de6e1ea6fa9",
+        "source_observed_at": "2026-11-28T17:42:16.447577+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2287624-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287624-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two slotted L-brackets fasten through the top panel to the rear wall; fixed open body with back panel, one fixed and four adjustable shelves.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": {
+          "minimum_ceiling_cm": 205,
+          "source_body_height_cm": 202,
+          "arithmetic_ceiling_excess_cm": 3,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-80508641/",
+            "observed_at": "2026-11-28T17:42:16.447577Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "Erfordert eine Deckenhöhe von mind. 205 cm."
+          },
+          "interpretation": "A sourced minimum ceiling height, not proof that 3 cm suffices for every anchor/tool or raising path. The same source separately requires enough space to anchor. Do not populate an approved overhead allowance from this subtraction alone."
+        },
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_90301225",
+      "title": "BRIMNES Bücherregal - weiß 60x190 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_90301225.json",
+      "before_candidate_sha256": "sha256:75aa8d93eeff9413c28d685bdc6edb80bf215d9d55f57e79a1acd3804264fb88",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-weiss-90301225/",
+      "dimensions_cm": {
+        "width": "60",
+        "depth": "35",
+        "height": "190"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/3b08aed665fb2c2ec13235b00e8a0aba88fa9d7511f91b0f2d52c375e18e8612.html",
+        "source_sha256": "sha256:9c478c62a88c369bc516a0514d7f537da4937227848bf1b3be2920c82c02ff7e",
+        "source_observed_at": "2026-11-28T17:42:05.335913+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-1357641-10-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-weiss__AA-1357641-10-2.pdf"
+      },
+      "configuration": "Supplied standalone shelf body and shelves, with two supplied drawers.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 2,
+        "mechanism": "straight_forward_drawers_on_roller_runners",
+        "canonical_front": "Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": null,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": false,
+        "front_depth_cm": null,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two top L-brackets anchor to the rear wall. Upper open shelves and two lower drawers are part of the supplied configuration; the drawer boxes travel forwards on paired roller runners.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": {
+        "source_pages": [
+          7,
+          8,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "normal_motion": "Two drawers move straight forward on paired roller runners; no hinged door or telescoping nested body is depicted.",
+        "exact_maximum_front_projection_cm": null,
+        "conditional_draft": "Only if maximum forward projection T <= closed depth D is confirmed including handles/stops, the general draft max(ceil(2D),120) would give 120 cm for D=35 cm. This is an unapproved bound, not a sourced travel measurement.",
+        "why_open_60_rule_excluded": "Forward drawer projection and a standing/retrieval zone must both be reserved."
+      },
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach",
+        "drawer_maximum_projection"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    },
+    {
+      "product_id": "ikea_90371765",
+      "title": "HEMNES Bücherregal - weiß gebeizt 90x197 cm",
+      "candidate_file": "data/catalogue/candidates/ikea_90371765.json",
+      "before_candidate_sha256": "sha256:8a01c3e859c594de42c32e3968826c13806e718f194765371900562e8ed15eba",
+      "candidate_modified": false,
+      "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+      "dimensions_cm": {
+        "width": "90",
+        "depth": "37",
+        "height": "197"
+      },
+      "linked_from_source": {
+        "source_cache": ".roomcraft-cache/catalogue-pages/3f9cdde58ea2eaf2d97e86f163903137370222a03f1f31e3781f0eb53c3c247d.html",
+        "source_sha256": "sha256:fa6fa9e8f3625e9d1413a2470829a9a8f8aa0aaf18eedf5e976b3e07868d7016",
+        "source_observed_at": "2026-11-28T17:42:11.626267+00:00"
+      },
+      "manual": {
+        "manual_id": "AA-2326990-3-2",
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt__AA-2326990-3-2.pdf"
+      },
+      "configuration": "Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.",
+      "source_classification": {
+        "body_configuration_complete": true,
+        "door_count": 0,
+        "drawer_count": 0,
+        "mechanism": "fixed_open_retrieval",
+        "canonical_front": "Open retrieval face opposite the closed rear panel.",
+        "source_width_depth_axes_retained": true,
+        "proposed_access_sides": [
+          "front"
+        ],
+        "normal_use_mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "zero_scope": "Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit."
+      },
+      "prospective_approach_assumption": {
+        "policy_reference": "clearance-heuristics.md#category-recommendations",
+        "applicable_to_confirmed_fixed_open_configuration": true,
+        "front_depth_cm": 60,
+        "kind": "unapproved_assumption",
+        "rationale": "Single-user retrieval approach; 60 cm is our draft choice, not an IKEA dimension or an accessibility standard.",
+        "physical_validation": "not_performed"
+      },
+      "installation": {
+        "class": "floor_standing_wall_anchor_required",
+        "attachment_side": "back",
+        "hardware_method": "Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.",
+        "supplied_wall_screws_and_plugs": false,
+        "fixing_selection": "Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.",
+        "numeric_min_wall_gap_cm": null,
+        "numeric_max_wall_gap_cm": null,
+        "sufficient_additional_overhead_cm": null,
+        "source_minimum_ceiling": null,
+        "numeric_gap_or_overhead_complete": false
+      },
+      "drawer_review": null,
+      "validation_tasks": [
+        "numeric_anchor_geometry",
+        "room_wall_suitability",
+        "installed_height_and_setup",
+        "human_retrieval_approach"
+      ],
+      "remaining_catalogue_review": [
+        "wall-anchor numeric evidence",
+        "source/configuration review",
+        "operating/approach policy and product clearance review",
+        "installation completeness and any extra fixing costs",
+        "style tags",
+        "destination availability",
+        "delivery rule",
+        "catalogue policy approval",
+        "product approval"
+      ],
+      "human_review": "pending",
+      "approval": null,
+      "solver_eligibility_advanced": false
+    }
+  ],
+  "limits": [
+    "Numeric rear gap/overhead remains incomplete for every shelf; none can receive a valid WallAnchoringEvidence from this batch alone.",
+    "The BILLY 80508641 ceiling statement is exact-variant evidence and gives only a lower bound; do not transfer it to other variants or equate its 3 cm arithmetic excess with proven installation clearance.",
+    "No physical measurements, participant testing, site structural checks, style judgements, live stock/delivery updates, model calls, approvals or candidate mutations."
+  ]
+}

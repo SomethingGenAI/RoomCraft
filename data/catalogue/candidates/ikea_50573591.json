@@ -1,0 +1,150 @@
+{
+  "id": "ikea_50573591",
+  "retailer_id": "ikea_de",
+  "variant_id": "50573591",
+  "product_url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+  "title": "KRYLBO Drehstuhl - Tonerud blau",
+  "category": "chair",
+  "style_tags": [
+    "colour_blue"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/krylbo-drehstuhl-tonerud-blau__1429046_pe981760_s5.jpg",
+  "image_sha256": "sha256:b94204de18a2714b823f515870ff85e0723d58a25d19f7a854d3ab7b304ca94b",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+    "observed_at": "2026-11-28T17:41:31.102644Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"505.735.91\",\"name\":\"KRYLBO Drehstuhl - Tonerud blau\",\"width\":\"63 cm\",\"depth\":\"63 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "63",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "63",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "88",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"63 cm\",\"depth\":\"63 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"63 cm\",\"Tiefe\":\"63 cm\",\"Höhe max.\":\"88 cm\",\"Sitzbreite\":\"51 cm\",\"Sitztiefe\":\"45 cm\",\"Sitzhöhe max.\":\"58 cm\",\"Sitzhöhe mind.\":\"46 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "79.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"79.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+    "observed_at": "2026-11-28T21:58:58.822229+00:00",
+    "locator": "Selected exact chair assembly: open seat edge and backrest orientation",
+    "excerpt": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions. This is the nominal seated front in the retained source axes, not a limit on physical swivel or a quantified use envelope."
+  },
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Produkt ist für den Hausgebrauch getestet und entwickelt.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 3 (1-based scoped paragraph order)\", \"text\": \"Die praktische und bequeme Drehfunktion ermöglicht es dir, aufzustehen, ohne den Stuhl zu bewegen.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.822229+00:00",
+      "locator": "Selected assembly review AA-2391489-5; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [4, 5], \"finding\": \"Four separate fixed-glide feet bolted to hub; gas column.\"}, {\"pages\": [6, 7, 8], \"finding\": \"Seat/back connection, seat on column and height lever; no rocking operation shown.\"}, {\"pages\": [9, 10, 11], \"finding\": \"Gas-lift repair warning: trained personnel only.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 50573591 / style-review-2026-11-28.json records[51] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 50573591, field name\",\"value\":\"KRYLBO Drehstuhl - Tonerud blau\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 50573591, field color\",\"value\":\"blau\"}],\"attribute_mapping\":[{\"tag\":\"colour_blue\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"blau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "50",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "25",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+            "observed_at": "2026-11-28T17:41:31.102644Z",
+            "locator": "#SEC_measurements-packaging / 505.735.91 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.735.91\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"25 cm\",\"Länge\":\"56 cm\",\"Gewicht\":\"12.06 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.06",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+          "observed_at": "2026-11-28T17:41:31.102644Z",
+          "locator": "#SEC_measurements-packaging / 505.735.91 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"505.735.91\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"25 cm\",\"Länge\":\"56 cm\",\"Gewicht\":\"12.06 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

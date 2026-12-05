@@ -1,0 +1,496 @@
+{
+  "kind": "bed_source_metadata_integration",
+  "applied_at": "2026-11-29T00:04:07.830682+00:00",
+  "status": "research_only_unapproved",
+  "human_review": "pending",
+  "approval_created": false,
+  "source_review": {
+    "path": "data/catalogue/bed-use-review-2026-11-28.json",
+    "sha256": "sha256:e163b909bd0dbb8cb8ccc7d38da50f66abdb82ccbd9764a74d72f1633572dcac",
+    "reviewed_at": "2026-11-28T22:08:01.183371+00:00"
+  },
+  "scope": {
+    "products": 11,
+    "structurally_incomplete": 11,
+    "explicit_wall_anchored": 1,
+    "excluded_product_ids": [
+      "ikea_40395245"
+    ],
+    "new_source_requests": 0,
+    "new_pdf_visual_inspections": 0
+  },
+  "preservation": {
+    "only_changed_fields": [
+      "complete_for_use",
+      "use_evidence",
+      "installation (BRIMNES only)"
+    ],
+    "existing_use_evidence_retained_as_exact_prefix": true,
+    "protected_catalogue_files_checked": 141,
+    "protected_hashes_cache": ".roomcraft-cache/bed-use-integration-2026-11-29/protected-hashes.json",
+    "neiden_unchanged": true
+  },
+  "source_receipt_validation": {
+    "records": 36,
+    "hashes_and_lengths_verified": true,
+    "urls_and_original_observation_times_verified": true
+  },
+  "changes": [
+    {
+      "product_id": "ikea_00571245",
+      "family": "SLATTUM",
+      "candidate_file": "data/catalogue/candidates/ikea_00571245.json",
+      "before_sha256": "sha256:c7d9844428a27d2e604bfb664c8a45b6d700574d5d24dba8e23b5790aa9099f5",
+      "after_sha256": "sha256:627d33dd12ff505dbc414d465c01dd689f0adf498fd09ca88a205c089cd5bb58",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_00571245.json",
+      "appended_use_evidence_count": 1,
+      "missing_purchases": [
+        "One compatible 140×200 cm mattress; exact SKU/thickness/price not selected."
+      ],
+      "manual_revisions_applied": [],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/0",
+      "applied_at": "2026-11-29T00:04:07.760739+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_19175976",
+      "family": "MALM",
+      "candidate_file": "data/catalogue/candidates/ikea_19175976.json",
+      "before_sha256": "sha256:862a5aaf2c93860b9d30221add7ff3b57dfed25dbf0de244821496339f7c5ee9",
+      "after_sha256": "sha256:c706959518a3e99bc7ca0690dcbaa204281873eede913454b71da8dbfe437c24",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_19175976.json",
+      "appended_use_evidence_count": 3,
+      "missing_purchases": [
+        "One compatible 140×200 cm mattress; exact SKU/thickness/price not selected."
+      ],
+      "manual_revisions_applied": [
+        "AA-732469-8"
+      ],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/1",
+      "applied_at": "2026-11-29T00:03:23.448785+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_19564339",
+      "family": "TÄRNKULLEN",
+      "candidate_file": "data/catalogue/candidates/ikea_19564339.json",
+      "before_sha256": "sha256:2bd9d1a1e1944c20e9f7f835ee84b3e15005e9a6a4ab280029cd52fdfe708cb3",
+      "after_sha256": "sha256:6aeff9c0385e4c10b209494456a332dd418986f359ffd5e086873bd1e932bcd5",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_19564339.json",
+      "appended_use_evidence_count": 2,
+      "missing_purchases": [
+        "One compatible 140×200 cm mattress; exact SKU/thickness/price not selected."
+      ],
+      "manual_revisions_applied": [],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/2",
+      "applied_at": "2026-11-29T00:04:07.766819+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_19627247",
+      "family": "RAMNEFJÄLL",
+      "candidate_file": "data/catalogue/candidates/ikea_19627247.json",
+      "before_sha256": "sha256:363451b82de02794ab50554733721a11285dde85744740636834a3e56c7d0a1a",
+      "after_sha256": "sha256:0cdf5cf75d4badbbf3443a0365f10110cfe80f79dc6b075135d48ce07555b09e",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_19627247.json",
+      "appended_use_evidence_count": 2,
+      "missing_purchases": [
+        "One compatible 160×200 cm mattress; exact SKU/thickness/price not selected."
+      ],
+      "manual_revisions_applied": [],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/3",
+      "applied_at": "2026-11-29T00:04:07.767584+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_20607154",
+      "family": "FÅGELFJÄLLET",
+      "candidate_file": "data/catalogue/candidates/ikea_20607154.json",
+      "before_sha256": "sha256:c94e18aaf4bbc3347875573f40c788acaccab087bd8a80441ce082e5eca18fe0",
+      "after_sha256": "sha256:a5954d021dc5a8916e4109c52572c6b510b8b485e9946ee119d4546f3296b26e",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_20607154.json",
+      "appended_use_evidence_count": 1,
+      "missing_purchases": [
+        "Compatible slat-base configuration for 140×200 cm, with exact SKU(s), quantities, thickness and price.",
+        "One compatible 140×200 cm mattress with exact SKU/thickness/price."
+      ],
+      "manual_revisions_applied": [],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/4",
+      "applied_at": "2026-11-29T00:04:07.768893+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_39626765",
+      "family": "STORKLINTA",
+      "candidate_file": "data/catalogue/candidates/ikea_39626765.json",
+      "before_sha256": "sha256:a2032cba61719581a11408c6c2c088c9b4f03b2e2ed6b06d95caab0d7aea40dd",
+      "after_sha256": "sha256:ca45e53f08685a9a9b1b8225db3e6a9fd234ef8c58becb94177a3aabfe9bb9c5",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_39626765.json",
+      "appended_use_evidence_count": 3,
+      "missing_purchases": [
+        "One compatible 140×200 cm mattress; no mattress article in bundle package evidence; exact mattress SKU/thickness/price not selected."
+      ],
+      "manual_revisions_applied": [
+        "AA-2614642-3"
+      ],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/5",
+      "applied_at": "2026-11-29T00:03:23.462049+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_59099136",
+      "family": "BRIMNES",
+      "candidate_file": "data/catalogue/candidates/ikea_59099136.json",
+      "before_sha256": "sha256:1444d93492cbdc7afa5daf492e0735e13277c1256abdcabef72e82f0da8df61c",
+      "after_sha256": "sha256:6000efcbf4c3068467b47bb05206be98839d8f232e1cbe8486e6d1f0573bcbc7",
+      "changed_fields": [
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_59099136.json",
+      "appended_use_evidence_count": 3,
+      "missing_purchases": [
+        "Compatible slat-base configuration for 140×200 cm with exact SKU(s), quantities, thickness and price.",
+        "One compatible 140×200 cm mattress with exact SKU/thickness/price.",
+        "Wall-specific screws/plugs for mandatory headboard fixing; supplied brackets are not the wall fixing fasteners."
+      ],
+      "manual_revisions_applied": [
+        "AA-473492-22",
+        "AA-472733-16"
+      ],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/7",
+      "applied_at": "2026-11-29T00:04:07.772610+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_80458976",
+      "family": "IDANÄS",
+      "candidate_file": "data/catalogue/candidates/ikea_80458976.json",
+      "before_sha256": "sha256:cd97ea19c6d6b8abfa06c6776f38a126cac71454b92aa8dc363a9cb670d60d52",
+      "after_sha256": "sha256:750dee71c680d9dbedf9da602fd991b5212e18e38e7565aeee60fe2272df47da",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_80458976.json",
+      "appended_use_evidence_count": 2,
+      "missing_purchases": [
+        "Compatible 180×200 cm mattress with verified mass ≤60 kg plus exact thickness/SKU/price."
+      ],
+      "manual_revisions_applied": [
+        "AA-2281050-4"
+      ],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/8",
+      "applied_at": "2026-11-29T00:04:07.773364+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_80608122",
+      "family": "GULLABERG",
+      "candidate_file": "data/catalogue/candidates/ikea_80608122.json",
+      "before_sha256": "sha256:1eb31c3f7986b98ee623d2a6f4d0aec3b455277fc466dd8489502d0dcfda305c",
+      "after_sha256": "sha256:56d7e423bbc9f8f13990ecfdc4edf544fdebf9da89069e766edf76d4162660ee",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_80608122.json",
+      "appended_use_evidence_count": 1,
+      "missing_purchases": [
+        "Compatible slat-base configuration for 180×200 cm with exact SKU(s), quantities, thickness and price.",
+        "Compatible 180×200 cm mattress with exact SKU/thickness/price."
+      ],
+      "manual_revisions_applied": [],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/9",
+      "applied_at": "2026-11-29T00:04:07.773869+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_89227731",
+      "family": "SLÄKT",
+      "candidate_file": "data/catalogue/candidates/ikea_89227731.json",
+      "before_sha256": "sha256:5398a4a25e3e6ca5d1c1bc54c588395c9df9d9a916c6f9b824d48250288c54cb",
+      "after_sha256": "sha256:e7eddeca661ab6858e077907b6ffdb28cb7e440a3896d594f1d5db8348c60c43",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_89227731.json",
+      "appended_use_evidence_count": 4,
+      "missing_purchases": [
+        "Main-bed 90×200 cm mattress, exact SKU/thickness/price.",
+        "Underbed 90×200 cm mattress no thicker than 10 cm, exact SKU/price; needed to demonstrate the included second sleeping place."
+      ],
+      "manual_revisions_applied": [
+        "AA-2007924-5",
+        "AA-2097936-3"
+      ],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/10",
+      "applied_at": "2026-11-29T00:04:07.774392+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "product_id": "ikea_90349326",
+      "family": "HEMNES",
+      "candidate_file": "data/catalogue/candidates/ikea_90349326.json",
+      "before_sha256": "sha256:6a4b5589f945c4ca7cd77384186ac213fffe3d2b9bdc2912437cc228b3a9616e",
+      "after_sha256": "sha256:a32d6966970ecd7532b62abbc9f54ba5357e11d356f581f9753cd44b2ace0df8",
+      "changed_fields": [
+        "complete_for_use",
+        "use_evidence"
+      ],
+      "original_cache_path": ".roomcraft-cache/bed-use-integration-2026-11-29/originals/ikea_90349326.json",
+      "appended_use_evidence_count": 3,
+      "missing_purchases": [
+        "Two compatible 80×200 cm mattresses, exact SKUs/thicknesses/prices. Both are required even in the specified single-bed mode."
+      ],
+      "manual_revisions_applied": [
+        "AA-1913852-7"
+      ],
+      "source_review_product_ref": "data/catalogue/bed-use-review-2026-11-28.json#/products/11",
+      "applied_at": "2026-11-29T00:04:07.774888+00:00",
+      "validator_issue_codes": [
+        "DESTINATION",
+        "INCOMPLETE_PRODUCT",
+        "MISSING",
+        "STALE",
+        "UNAVAILABLE",
+        "UNREVIEWED",
+        "UNSUPPORTED"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Every selected bed needs one or more separately selected mattresses; FÅGELFJÄLLET, BRIMNES and GULLABERG also need slats. No component IDs, recipes or additional prices invented.",
+    "Included article quantities describe advertised bundle contents, not package count and not additional purchases.",
+    "Frame/configuration heights remain unchanged; complete assembled and moving heights require compatible mattresses/support geometry. Human sitting/standing headroom is separate.",
+    "No numeric clearance, access-side policy, 80 cm draft approach, mounting gap/overhead or freestanding/no-motion conclusion adopted.",
+    "SLÄKT strict wall-gap warning remains a source note, not solver enforcement or generic 23 cm clearance.",
+    "Moving outer footprints, lift sweep, drawer/box travel and user operating space remain unknown.",
+    "Manual observations reuse the exact prior review scope. No new pages inspected and no full-review claim for selected-page manuals.",
+    "Catalogue approval, styles, delivery, freshness and destination availability remain existing gates; no source timestamps refreshed."
+  ],
+  "validation": {
+    "schema": "CatalogueProduct for all 11 before and after persistence",
+    "implementation": "roomcraft_api.catalogue.validate_catalogue",
+    "policy_file": "data/catalogue/draft-beta-policy.json",
+    "policy_sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017",
+    "policy_approval": null,
+    "policy_cache": ".roomcraft-cache/bed-use-integration-2026-11-29/draft-policy.json",
+    "postal_code": "80331",
+    "as_of": "2026-11-29T00:04:07.827860+00:00",
+    "candidates": 11,
+    "eligible": 0,
+    "solver_snapshots": 0,
+    "issue_counts": {
+      "DESTINATION": 11,
+      "INCOMPLETE_PRODUCT": 11,
+      "MISSING": 66,
+      "STALE": 11,
+      "UNAVAILABLE": 11,
+      "UNREVIEWED": 22,
+      "UNSUPPORTED": 11
+    },
+    "result_cache": ".roomcraft-cache/bed-use-integration-2026-11-29/postapply-validation.json",
+    "focused_tests": {
+      "command": "uv run pytest api/tests/test_catalogue.py api/tests/test_catalogue_assembly.py",
+      "passed": 149
+    },
+    "whitespace": "git diff --check and explicit new-file trailing-whitespace/newline checks passed"
+  },
+  "factual_corrections": [
+    {
+      "product_id": "ikea_19564339",
+      "historical_review_retained": true,
+      "supersedes": "configuration.included_article_quantities roles in bed-use-review-2026-11-28.json",
+      "finding": "Original page identifies 005.846.72 as Bezug Bettgestell (cover) and 005.876.37 as Bettgestell, gepolstert (frame). Earlier review transposed these roles; quantities and price are unchanged.",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "final_url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "observed_at": "2026-11-28T17:43:18.355415+00:00",
+        "sha256": "sha256:44fb5007907f34e479cc9aa0d109e569268fbedd1b8bb41eab13a82cb9548450",
+        "bytes": 1227734,
+        "cache_path": ".roomcraft-cache/catalogue-pages/839941bbb650042a5894a6af99521ef45e8ca755cc9b713ec1c39bda3365c454.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/839941bbb650042a5894a6af99521ef45e8ca755cc9b713ec1c39bda3365c454.receipt.json"
+      },
+      "before_correction_sha256": "sha256:3fc5d3a609a3ab182b2652901f26c14e5dfa78bb29f7b196494b5ed6b6cc2c4a",
+      "before_correction_cache": ".roomcraft-cache/bed-use-integration-2026-11-29/tarnkullen-before-role-correction.json",
+      "after_correction_sha256": "sha256:6aeff9c0385e4c10b209494456a332dd418986f359ffd5e086873bd1e932bcd5"
+    },
+    {
+      "product_id": "ikea_59099136",
+      "historical_review_retained": true,
+      "supersedes": "configuration.included_article_quantities roles in bed-use-review-2026-11-28.json",
+      "finding": "Original page labels establish the corrected exact article roles; earlier review transposed frame/headboard or frame/underbed labels. Quantities and price are unchanged.",
+      "corrected_roles": [
+        {
+          "article_number": "202.287.09",
+          "quantity": 1,
+          "role": "BRIMNES storage headboard"
+        },
+        {
+          "article_number": "502.287.17",
+          "quantity": 1,
+          "role": "BRIMNES frame with four drawers"
+        },
+        {
+          "article_number": "901.245.34",
+          "quantity": 1,
+          "role": "SKORVA centre beam"
+        }
+      ],
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+        "final_url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+        "observed_at": "2026-11-28T17:43:00.664144+00:00",
+        "sha256": "sha256:f3ac20dbfe53fca7977c38f320398b16b950d085cce504660ba224d081a677e0",
+        "bytes": 1210706,
+        "cache_path": ".roomcraft-cache/catalogue-pages/a3ac5d92dfcea6d6f73367c5330207b838e62d3a4a51c7e0bed46c51a5bf4c6d.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/a3ac5d92dfcea6d6f73367c5330207b838e62d3a4a51c7e0bed46c51a5bf4c6d.receipt.json"
+      },
+      "before_correction_sha256": "sha256:d0d38a46f67f10f24b9bdefde4ea361f688fb46e03e9a703599e6d70cde5aec1",
+      "before_correction_cache": ".roomcraft-cache/bed-use-integration-2026-11-29/ikea_59099136-before-role-correction.json",
+      "after_correction_sha256": "sha256:6000efcbf4c3068467b47bb05206be98839d8f232e1cbe8486e6d1f0573bcbc7"
+    },
+    {
+      "product_id": "ikea_89227731",
+      "historical_review_retained": true,
+      "supersedes": "configuration.included_article_quantities roles in bed-use-review-2026-11-28.json",
+      "finding": "Original page labels establish the corrected exact article roles; earlier review transposed frame/headboard or frame/underbed labels. Quantities and price are unchanged.",
+      "corrected_roles": [
+        {
+          "article_number": "003.627.51",
+          "quantity": 1,
+          "role": "SLÄKT underbed with two drawers"
+        },
+        {
+          "article_number": "901.602.11",
+          "quantity": 2,
+          "role": "LURÖY 90×200 slat-base component"
+        },
+        {
+          "article_number": "003.627.46",
+          "quantity": 1,
+          "role": "SLÄKT main frame"
+        }
+      ],
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+        "final_url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+        "observed_at": "2026-11-28T17:43:13.489361+00:00",
+        "sha256": "sha256:f584e62a9b918fbbbe7af778b1887d3f8bf7d3e7761232577d11b2cce7f32b4e",
+        "bytes": 1215501,
+        "cache_path": ".roomcraft-cache/catalogue-pages/7215438b8a62d72ab7217b5927b59d406646b8b27029701f8bca702db6473c32.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/7215438b8a62d72ab7217b5927b59d406646b8b27029701f8bca702db6473c32.receipt.json"
+      },
+      "before_correction_sha256": "sha256:3eb42ab0310d45340f553afeb677211a086e625a45f47f38c54680800416fcde",
+      "before_correction_cache": ".roomcraft-cache/bed-use-integration-2026-11-29/ikea_89227731-before-role-correction.json",
+      "after_correction_sha256": "sha256:e7eddeca661ab6858e077907b6ffdb28cb7e440a3896d594f1d5db8348c60c43"
+    }
+  ]
+}

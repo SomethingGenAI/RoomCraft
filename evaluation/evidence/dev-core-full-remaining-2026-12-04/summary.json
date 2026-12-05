@@ -1,0 +1,43 @@
+{
+  "scope": "synthetic_engine_development_only",
+  "requests": 60,
+  "source_rooms": 20,
+  "released_plans": 58,
+  "independently_passed": 58,
+  "recheck_scope": "same_release_checker_consistency",
+  "release_gate_failures": 0,
+  "requests_using_grid_search": 21,
+  "pass_rate_of_released": 1.0,
+  "plan_found_rate_all_requests": 0.9666666666666667,
+  "outcomes": {
+    "verified": 58,
+    "search_limit": 2
+  },
+  "success_by_resolver": {
+    "rule": 20,
+    "initial": 38
+  },
+  "revision_rounds": {
+    "1": 20,
+    "0": 40
+  },
+  "rejection_codes_all_attempts": {
+    "UNPLACED_ITEM": 80,
+    "OVER_BUDGET": 20,
+    "NO_WALKWAY": 4
+  },
+  "candidate_rejection_codes": {
+    "NO_WALKWAY": 280
+  },
+  "median_engine_seconds": 0.0691597709665075,
+  "p95_engine_seconds_nearest_rank": 0.37651241599814966,
+  "model_calls": 0,
+  "api_cost_eur_engine_only": 0,
+  "limitations": [
+    "Repeated release checker is a consistency check, not an independent K1 experiment.",
+    "Synthetic facts/policy; not a buyable-plan or production-catalogue result.",
+    "Dev inputs only; not held-out K1/K2/K6, physical checks, style/layout ratings or UAT.",
+    "No real agent; substitution-needed results remain unresolved and in the denominator.",
+    "Engine timings/costs exclude product API, models, embeddings, database and browser."
+  ]
+}

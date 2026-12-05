@@ -371,12 +371,17 @@ test('keeps the example choice through every step and revisits steps from naviga
       fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
     } else if (next === 'See furniture picks') expect(await screen.findAllByRole('article')).toHaveLength(2)
     else if (next === 'Start furnishing') expect(screen.getByRole('complementary', { name: 'AI Assistant' })).toBeInTheDocument()
+    else if (next === 'Review my room') {
+      // Review exports only a verified plan; none has been generated in this walkthrough.
+      expect(screen.getAllByRole('button', { name: 'Export PDF' })[0]).toBeDisabled()
+      expect(await screen.findAllByText('A verified plan is needed before you can review or export your room.')).not.toHaveLength(0)
+    }
     else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
   expect(screen.getByRole('button', { name: '6 Review' })).toHaveAttribute('aria-current', 'step')
-  expect(within(screen.getByRole('region', { name: 'Review preview' })).getByText(/not available yet/)).toBeInTheDocument()
-  expect(screen.getByText('No furnishing plan has been verified.')).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Room review' })).toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: 'Export PDF' })[0].parentElement).toBe(screen.getByRole('button', { name: 'Back' }).parentElement)
   expect(screen.queryByRole('button', { name: 'Review my room' })).not.toBeInTheDocument()
 
   fireEvent.click(screen.getByRole('button', { name: 'Back' }))

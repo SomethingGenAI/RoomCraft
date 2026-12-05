@@ -1,0 +1,211 @@
+{
+  "id": "ikea_30599479",
+  "retailer_id": "ikea_de",
+  "variant_id": "30599479",
+  "product_url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+  "title": "HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_grey_beige"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/havsta-kommode-mit-6-schubladen-graubeige__1426886_pe980054_s5.jpg",
+  "image_sha256": "sha256:c56ebffccf456c1fafac9470149f93e285dcd4e2ce6c5e2c314a1f3a8309c9e2",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+    "observed_at": "2026-11-28T17:42:45.702281Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"305.994.79\",\"name\":\"HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm\",\"width\":\"121 cm\",\"depth\":\"47 cm\",\"height\":\"89 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "121",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "47",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "89",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"121 cm\",\"depth\":\"47 cm\",\"height\":\"89 cm\"},\"assembled_measurements\":{\"Tiefe\":\"47 cm\",\"Schubladentiefe (innen)\":\"35 cm\",\"Höhe\":\"89 cm\",\"Breite\":\"121 cm\",\"Schubladenbreite (innen)\":\"53 cm\",\"Fassungsvermögen\":\"267 l\",\"Schubladenauszug\":\"23.4 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "279",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"279\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Lässt sich gut mit anderen Möbeln der HAVSTA Serie kombinieren. Knöpfe inklusive. Dieses Möbelstück sollte von zwei Personen montiert werden. Die Kommode bietet Platz für ca. 120 mittelgroße T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 23.4 cm. Schubladentiefe (innen): 35 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/havsta-kommode-mit-6-schubladen-graubeige__AA-2578724-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:55.153580+00:00",
+      "locator": "ikea_30599479-1 / PDF pages 8, 28, 32, 36, 37, 40 / AI source interpretation, human review pending",
+      "excerpt": "Six pairs of extending under-drawer guides and six knobs are supplied (p8). The included base has adjustable feet (p28); rear wall brackets are tightened in p32. Knobs fit in p36, drawers click onto the extending guides in p37, and p40 shows drawer-front height adjustment. The additional upper HAVSTA cabinet pictured in p40 is an optional separate configuration, not part of this selected six-drawer chest. Base, fronts, knobs and guides are included; no numeric foot or rear mounting range is established."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30599479 / style-review-2026-11-28.json records[35] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30599479, field name\",\"value\":\"HAVSTA Kommode mit 6 Schubladen - graubeige 121x47x89 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30599479, field color\",\"value\":\"beige, grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30599479, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"graubeige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\",\"colour_beige\"],\"title_tags_used\":[\"colour_grey_beige\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "121",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+            "observed_at": "2026-11-28T17:42:45.702281Z",
+            "locator": "#SEC_measurements-packaging / 305.994.79 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.994.79\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"121 cm\",\"Gewicht\":\"25.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+          "observed_at": "2026-11-28T17:42:45.702281Z",
+          "locator": "#SEC_measurements-packaging / 305.994.79 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.994.79\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"121 cm\",\"Gewicht\":\"25.40 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "125",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+            "observed_at": "2026-11-28T17:42:45.702281Z",
+            "locator": "#SEC_measurements-packaging / 305.994.79 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"305.994.79\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"125 cm\",\"Gewicht\":\"22.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+          "observed_at": "2026-11-28T17:42:45.702281Z",
+          "locator": "#SEC_measurements-packaging / 305.994.79 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"305.994.79\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"125 cm\",\"Gewicht\":\"22.30 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "125",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+            "observed_at": "2026-11-28T17:42:45.702281Z",
+            "locator": "#SEC_measurements-packaging / 305.994.79 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"305.994.79\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"125 cm\",\"Gewicht\":\"21.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "21.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+          "observed_at": "2026-11-28T17:42:45.702281Z",
+          "locator": "#SEC_measurements-packaging / 305.994.79 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"305.994.79\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"125 cm\",\"Gewicht\":\"21.10 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}
