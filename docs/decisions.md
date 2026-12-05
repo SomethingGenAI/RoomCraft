@@ -239,7 +239,8 @@ verification and cart totals still require the application/backend integration.
 No fictional Pick is promoted into catalogue data or solver input.
 
 When room photos exist, show Photos beside 2D and the existing inactive 3D
-control. Browse original uploads using Previous/Next or the left/right keys.
+control (since PR #40 the 3D room view; see "3D room view" below).
+Browse original uploads using Previous/Next or the left/right keys.
 Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
 to the future backend: this PR performs no alignment, projection, photo editing
 or overlays. Existing owned furniture is not rendered onto photos again.
@@ -257,6 +258,42 @@ owned furniture keeps the existing Plan draft policy. Keep in place blocks
 mock movement, resizing and rotation until the user chooses Allow moving.
 This is a local UI fixture, excluded from catalogue and solver input. Photo
 mapping/rendering remains backend work, including mock furnishings.
+
+### 3D room view (2026-12-03, Ishani request, ROO-57)
+
+A prototype for the open scope decision "Scope: 3D view and photo editing"
+above; it records the prototype, not that decision. The 3D button on Plan and
+Furnish opens a 3D view of the same `RoomDraft` the 2D plan draws, built in the
+browser with three.js (loaded only when 3D opens). It changes no schema, solver
+or verification code, and the plan stays an unverified draft.
+
+Every wall piece, door, window, radiator, keep-free area and furniture part is
+an axis-aligned box computed in code (`model/scene3d.ts`). Furniture shapes
+reuse the photo overlay's part models from PR #25, so photo, 2D and 3D show the
+same objects. Sloped zones lower the knee wall and add the slope plane.
+Illustration assumptions, not schema fields: 10 cm walls drawn outside the
+outline, 205 cm door height, window head at 220 cm or 15 cm below the ceiling,
+and a door frame and handle.
+
+Editing in 3D goes through the 2D functions: dragging uses `moveItem` and
+`snapToWalls` with the same undoable preview and commit, so the same draft
+conflicts appear. Library and product drops, arrow keys and Delete/Backspace
+(with the 2D confirmation) work in 3D too. In Furnish, as in 2D, only furniture
+can be selected and pieces kept in place cannot be dragged; arrow keys on them
+are rejected with "Choose Allow moving". Conflicts are tinted red and stay red
+until fixed; the selection is soft blue. A click stops at the first visible
+solid, so a visible wall hides the piece behind it. Only the pointer that
+started a drag moves a piece; a second finger cancels it.
+
+Doors can be shown closed: click a door (in Plan, a door that is already
+selected) or use "Close doors". This changes only the picture. A closed inward
+door shows its swing area on the floor, and the draft check still keeps that
+area free, because it reads the room, not the view.
+
+The scene is rebuilt at most once per frame, the pixel ratio is capped at 2,
+and WebGL contexts (including the availability probe) are released when 3D
+closes. A lost context or missing WebGL shows a short notice instead.
+
 ### Reviewed catalogue and retrieval slice (1 December 2026)
 
 Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
@@ -547,7 +584,7 @@ UI refinement (2026-11-30, Dennis request): all four walls can resize independen
 
 Hybrid UI adaptation (2026-11-30, Dennis request): use the supplied hybrid/custom-update HTML as visual references within the existing React/canvas editor. This supersedes the Add/Update-only editing behaviour above: existing edits and palette additions apply immediately; a pointer gesture is one undoable edit. Conflicting drafts remain editable with a visible warning and are always unverified. Reset restores the existing 17 m² sample after confirmation. Removing owned furniture through history also requires confirmation. Pan, zoom, pinch and grid affect only the view. Custom rectangle/rounded/oval choices are editor-only `piece_shapes` metadata; checks still use the full rectangular footprint and the shared schema remains unchanged. Backend reconciliation and verification remain pending.
 
-Hybrid UI follow-up (2026-11-30, Dennis feedback): copy the reference SVG icons and furniture art (desk without a computer), panel structure and selected-object label. Remove the visible element list, example notes and distance summary; selection and deletion remain available through the canvas/Properties panel and keyboard. Custom pieces are created directly in Properties with three shape buttons. Conflicts overlay the canvas without changing layout. Grid starts enabled and ordinary touchpad wheel gestures zoom as well as pinch gestures. The requested 3D button is an inactive visual placeholder, not a 3D implementation or scope commitment.
+Hybrid UI follow-up (2026-11-30, Dennis feedback): copy the reference SVG icons and furniture art (desk without a computer), panel structure and selected-object label. Remove the visible element list, example notes and distance summary; selection and deletion remain available through the canvas/Properties panel and keyboard. Custom pieces are created directly in Properties with three shape buttons. Conflicts overlay the canvas without changing layout. Grid starts enabled and ordinary touchpad wheel gestures zoom as well as pinch gestures. The requested 3D button is an inactive visual placeholder, not a 3D implementation or scope commitment. (Since PR #40 it opens the 3D room view; scope is still open.)
 
 Editor refinements (2026-11-30, Dennis feedback): keep wall handles in spans clear of openings and allow clicks just outside the painted window edge. Clear floated fieldset headings before Wall inputs. Restore native number steppers, permit typed zoom percentages (40–300%), and support native gesture events alongside wheel/pointer zoom. Match palette defaults to the supplied hybrid reference; the original prototype's 17 m² room, six furniture measurements, openings and radiator already match and remain unchanged. Desk art now includes the reference's grey rectangle without a keyboard, positioned near its back edge. Add illustrative owned-item presets for a floor plant and side table; they are editable examples, not validated catalogue products.
 Editor maintainability (2026-12-01, Dennis request): keep the existing components/interaction/model/drawing separation. Extract cohesive editor controls and interaction state, keep room-data changes in model functions, and share coordinate conversion and window-clearance updates. This is a behaviour-preserving refactor; the only intended visual change is a stable document scrollbar gutter so navigation does not shift between Plan and shorter steps.
@@ -595,9 +632,9 @@ Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual refe
 
 The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
 
-The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
+The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive. (Since PR #40, 3D opens the 3D room view.)
 
-Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. (Since PR #40 it opens the 3D room view.) Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
