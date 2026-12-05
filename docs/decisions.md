@@ -93,249 +93,6 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
-### Furnish workspace (2026-12-01, Dennis request)
-
-UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
-panels, canvas, toolbar, furniture properties, history and confirmation dialog.
-Furnish omits room/architecture editing and the owned-furniture palette, shows
-liked Picks as style references and reserves the right panel for furniture and
-the shopping cart (ROO-43/67/68/69/70). Invalid furniture edits are rejected with
-a message above the workspace (ROO-44/72/73); these draft checks do not verify
-the 60 cm walkway. Catalogue selection, pinning new products, chat, solver
-verification and cart totals still require the application/backend integration.
-No fictional Pick is promoted into catalogue data or solver input.
-
-When room photos exist, show Photos beside 2D and the existing inactive 3D
-control. Browse original uploads using Previous/Next or the left/right keys.
-Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
-to the future backend: this PR performs no alignment, projection, photo editing
-or overlays. Existing owned furniture is not rendered onto photos again.
-The original-photo caption remains until actual furnished images are available.
-Room and photos remain in memory; no upload or storage is added.
-
-Dennis's follow-up adds the eight existing Plan presets as explicit mock
-furnishings for interaction testing. Reuse the same palette and drawings;
-mock selections have no prices, delivery fees or verified product identity.
-Keep mock items and their pins in separate session state, combining them with
-owned items only inside the Furnish preview and filtering them out before
-updating the measured room. They survive step navigation and clear on room
-replacement/reset. New mock items must also respect user-reserved areas;
-owned furniture keeps the existing Plan draft policy. Keep in place blocks
-mock movement, resizing and rotation until the user chooses Allow moving.
-This is a local UI fixture, excluded from catalogue and solver input. Photo
-mapping/rendering remains backend work, including mock furnishings.
-### Core engine extraction and boundary (1 December 2026)
-
-Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
-Luis's PR #7 review requested separate core, catalogue, refresh, retrieval, evaluation and
-optional Feng Shui PRs. Nam authorized the split. The source is engineering commit
-`4f4fa68ec993deaef6888bbb4ed6904c78319389` (engine code last changed in `2d94178`); original
-history and contributor authors remain on `ROO-19/verified-engine`. The original schema tip
-`fbd6b80` and main's squash `8049ff2` have identical trees, so this branch starts from current
-main `18de075` without replaying the duplicate schema ancestry or removing Dennis's UI.
-
-The core retains current hard contracts together: polygon geometry, directional operation
-space, standing headroom, permanent wall anchoring, complete purchase lines, delivery rules,
-exact quotes and explicit self-transport. These are required by placement and independent
-verification. Catalogue source intake/approval, embeddings, research data and evaluation
-implementations follow separately. No provider, agent tool or product endpoint is added.
-Optional Feng Shui types/objectives/reports are deferred; unsupported optional input remains
-rejected by strict schema validation rather than silently ignored.
-
-- Coordinates and money retain the original schema conventions below. Room outlines may be
-  simple concave/diagonal polygons; furniture, obstacles and keep-free zones remain rectangular.
-  No curved walls or holes. Diagonal-wall slopes/anchors remain unsupported.
-- Code supplies `VerificationContext` with trusted budget/product facts, exact catalogue
-  identity, pins, required items, access sides, entrance and policy. The candidate cannot
-  authorize itself. The policy explicitly supplies walking width and a bounded 5 cm grid;
-  optional standing headroom applies to walking/use envelopes. No physical-use assumption
-  is promoted to a sourced measurement by this engine contract.
-- `SolveResult` distinguishes verified, infeasible, timeout, search limit, invalid input and
-  error. Only verified results release a plan after the independent checker passes and its
-  exact-input/context identity matches. A changed room, budget, pin, product or delivery
-  choice requires a new report. Frontend hash checks cannot authenticate product facts.
-- Recovery records initial attempt plus at most three revisions, tries deterministic optional
-  removal before substitution, and preserves owned/must-have/pinned identities and assemblies.
-  It cannot change the budget, delivery mode, store or destination. Current exact basket
-  quotation is required after each selection change. A timeout is not proof of infeasibility.
-- Solver and checker independently reconstruct hard geometry/access/costs. The checker may
-  share schema and raw input, never solver preprocessing/predicates. Complete assemblies
-  remain one plan item; required SKU quantities and purchase totals remain explicit.
-- Wall permissions are trusted user confirmations tied to exact products/owned items. They
-  do not certify wall strength/fixings. Permanent extra installed height is checked when
-  recorded; temporary assembly/raising/tool workspace is outside final-layout verification.
-- Source-bound explanation facts come from fresh checker results and trusted lookup. Model
-  prose cannot fabricate numbers or relax hard constraints. This implements engine feedback
-  support; B still owns production orchestration, model calls and the user flow.
-
-These implemented outcomes supersede the earlier open solver-outcome/revision implementation
-proposals above; broader B intake/persistence decisions and human boundary review remain open.
-See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
-and the held-out final evaluation are not supplied by this extraction.
-
-### Ideas intake (2026-12-01, Dennis request)
-
-Status: implemented UI request, pending team confirmation. This records the requested
-preview behaviour, not an accepted team decision or approval of a backend contract.
-
-PR 4 follows ROO-42/64/65 and Design V2: a simple wishes message area above style,
-budget and must-have controls, without the static original-room photo. Inputs live in
-the React flow state; there is no durable persistence. Following ani-ib's review, all
-Ideas inputs survive room replacement and Reset; only photos are cleared by those actions.
-Only the explicit budget input sets the limit (whole euros, €0–100,000, following Dennis's
-2026-12-02 feedback). Spinner steps are €1; fractional inputs are rejected rather than
-rounded. Domain money remains integer cents. Invalid or missing budgets block Picks and
-later steps, including visited tabs.
-Free text is retained as text and cannot change money, geometry or owned items.
-This is local UI intake, not an AI conversation or a verified planning result. Shared wish
-schema/API mapping, model replies and mandatory solver verification remain integration work;
-no schema or backend contract changes are introduced here.
-
-Ideas visual revision (2026-12-01, Dennis feedback): the supplied `roomcraft-ideas.html`
-supersedes the stacked panel layout above. Use one divided workspace with wishes on the
-left and vertically grouped preferences on the right, stacking on mobile. Wish rows can
-be removed; counts and selection ticks reflect the same session state. Keep the existing
-application header, navigation, footer and budget validation.
-
-PR #13 review fixes: each wish has a stable local ID; the local intake accepts up to
-20 wishes of 2,000 characters, with deletion freeing a slot. Only additions scroll the list;
-mobile empty lists use only their content height. Budget interaction state persists across
-steps so invalid inputs keep their error message on return. The intake limit is a local
-preview safeguard pending team confirmation; backend prompt/input limits still need
-their own validation when the intake API is agreed.
-
-Review follow-up (2026-12-02): must-have choices store stable local IDs separately from
-display labels (`shelf` / Shelving, `lamp` / Lighting, as requested in review).
-The newer, unmerged ROO-94 intake branch uses `shelving` / `lighting` profile terms and
-maps them to catalogue IDs; reconciling those terms remains part of API integration.
-No backend contract is changed here. Budget errors use an always-mounted alert region.
-
-Selection layout (2026-12-02, Dennis feedback): reserve the checkmark space in every
-style/category chip and keep its font weight unchanged, so selecting options never
-changes their widths or row wrapping.
-
-Ideas robustness follow-up (2026-12-02): after adding a wish, keyboard focus returns to
-the composer. Removing a focused wish sends focus to its next neighbour, previous neighbour
-or the composer. The shared 2,000-character limit is enforced in the submit handler as well
-as the textarea; overlong input is retained for correction. The budget helper now reads
-"Your total limit." following Dennis's text-removal request.
-
-### Branch naming (whole repo)
-
-**Status:** decided by Luis, 25 Nov 2026.
-
-- Every branch is named `ROO-<ticket number>/<short-description>`, e.g. `ROO-16/adding-room-schemas`.
-- The description says what the branch does, in lowercase kebab-case (letters, digits, single hyphens). No personal names.
-- Lowercase `roo-16/...` is also accepted, because Linear writes ticket IDs in lowercase.
-- Linear's branch format is set to `identifier`: "Copy git branch name" gives `roo-16`, and you add `/<description>` by hand.
-- CI (`.github/workflows/branch-name.yml`) fails PRs from branches that don't match. Dependabot branches are exempt.
-- *Why:* the ticket ID links the PR to Linear automatically; the description shows what the branch is for without opening the ticket.
-- To rename a branch: `git branch -m <new-name> && git push origin -u <new-name>`, then delete the old remote branch.
-
-### Shared room/plan schema v1 (ROO-16)
-
-**Status:** proposed by Luis, 25 Nov 2026. Needs review by Ishani and one owner from each subgroup.
-**Code:** `schema/` (see `schema/README.md`)
-
-#### Source of truth and type generation
-- The Pydantic models in `schema/roomcraft_schema/` are the source of truth.
-- `schema/scripts/export_json_schema.py` writes JSON Schema to `schema/json/`. `npm run gen:ts` (json-schema-to-typescript) writes `schema/ts/roomcraft.ts` from it.
-- Generated files are committed. CI (`.github/workflows/schema.yml`) runs the tests with uv, regenerates both and fails if anything changed.
-- `schema/` is a member of the repo's uv workspace (Python from `.python-version`, one `uv.lock`), so `uv run pytest` at the root includes its tests and the API and solver can depend on it.
-- *Why:* the backend already validates LLM output with Pydantic, so one side can't drift from the other. JSON Schema in between is language-neutral, and the frontend doesn't depend on the FastAPI app existing yet.
-- *Rejected:* hand-written JSON Schema as the source (codegen needed on both sides); generating TS from FastAPI's OpenAPI (needs a running backend, only covers types that appear in endpoints).
-
-#### Units and precision
-- All lengths are whole centimetres (`*_cm`). Floats are rejected, not rounded.
-- *Why:* CP-SAT is an integer solver, the SVG editor already uses cm, and the 5 cm walkway grid divides cm evenly. 1 cm is finer than a tape-measured room.
-
-#### Coordinates
-- Origin is the top-left corner of the room's bounding box; x grows to the right, y grows downwards (SVG convention).
-- The outline is a list of corners in clockwise order on screen; every wall is horizontal or vertical. Wall `i` runs from `outline[i]` to `outline[i+1]`.
-- Doors and windows are placed by wall index plus `offset_cm` from the wall's start corner, not by absolute position.
-- Obstacles and fixed owned items must lie inside the outline itself, not just its bounding box (`Room.contains_rect()`), so nothing can sit in the missing corner of an L-shaped room.
-- *Why:* the editor needs no conversion. Fixed orientation means the inside of the room is always on the same side of each wall. Wall-anchored openings can't end up off the wall.
-
-#### Rotation and placement
-- `rotation` is the direction the item's front faces, in degrees clockwise on screen: 0 = down (+y), 90 = left, 180 = up, 270 = right.
-- v1 accepts only 0, 90, 180 and 270 (axis-aligned). The field is plain degrees, so more angles can be allowed later without breaking stored data.
-- `x_cm`, `y_cm` of a placement are the top-left corner of the footprint **after** rotation. At 90/270, width and depth swap (`footprint()`).
-- *Why four angles and not two:* door/drawer clearances and the access side depend on which way the item faces.
-- *Why not free rotation:* CP-SAT's no-overlap constraint and the independent checker (K1) stay simple only for axis-aligned rectangles. Diagonal placement rarely helps in small student rooms. Known gap: an armchair angled into a corner.
-- Deviates from the proposal's "rotated 0° or 90°": footprints stay axis-aligned, but the four facing directions are distinct. **Proposed**, not yet accepted (see [Proposed](#proposed)).
-
-#### Money
-- Whole euro cents (`*_cents`), EUR only. *Why:* the budget check is exact; no float rounding.
-
-#### Sloped ceilings
-- Stored as a real slope along one whole wall: height at the wall (`low_height_cm`) and the distance at which the ceiling reaches full height (`full_height_at_cm`). The solver turns this into a no-go area per item height.
-- *Why:* this is what users can measure, and it's exact rather than an approximation in steps.
-
-#### Keep-free zones
-- `Room.keep_free_zones`: rectangles the user draws (`id`, optional `label`, `x_cm`, `y_cm`, `w_cm`, `d_cm`), inside the outline. No furniture footprint may overlap one (violation `KEEP_FREE_BLOCKED`); door and drawer clearances and the walkway may pass through it.
-- Separate from `obstacles`: an obstacle is a physical thing with a height that takes up space, a keep-free zone is the user's wish that space stays empty. Using `obstacles` with kind `other` would blur that and make zones invisible to the explanation text.
-- Proposed with the rest of the schema; the solver (ROO-19/ROO-51) enforces it as a hard constraint.
-
-#### Owned furniture
-- The editor (room schema) owns size and position. `mode`: `fixed` (needs a placement, must not move), `place_anywhere` (solver places it), `replace` (not in the plan).
-- Wish extraction may mention owned items but doesn't define their geometry.
-- `mode` is set only by the user in the editor. No agent tool can change it; choosing `replace` in the editor counts as the confirmation AGENTS requires for removing owned furniture.
-
-#### Plans
-- A plan records `room_id` + `room_revision`. When the room changes, older plans are outdated and must be re-solved.
-- Catalogue items carry a `snapshot` of everything the solver and checker need, as it was at planning time: size, height, `front_clearance_cm`, `price_cents`, `delivery_fee_cents` and `price_checked_at`. So a plan can be re-checked from the plan and room alone. The plan records `catalogue_snapshot` (format TBD with ROO-18; proposal: git commit of the catalogue files).
-- Only front clearance in v1, the same as owned items. Side clearances are added with ROO-18 if the catalogue shows they are needed.
-- `priority` is unique across a plan's catalogue items (gaps allowed). So the revision rule ("drop the optional item with the highest number") always picks the same item, and K2 can attribute each fix to the rule or the agent.
-- Verification results are structured: a `code` plus numbers (`amount_cm`, `amount_cents`). User-facing explanations insert these numbers and never generate them.
-
-#### Budget and delivery
-- `Verification.total_cents` = price + delivery fee of every catalogue item; owned items cost nothing (`Plan.total_cents()`). The budget check compares this total with `budget_cents`. The schema rejects a verification whose total doesn't match the items.
-- Delivery fees are added per item in v1. When several items come from one retailer order this overstates the total, which errs on the side of staying within budget. Per-order delivery is decided with ROO-18 ("delivery aggregation").
-
-#### Verification must match its plan and inputs
-- A plan may reference each owned item only once.
-- A `passed` verification requires every plan item to be placed exactly once. A failed one may leave items unplaced (`UNPLACED_ITEM`).
-- `checked_at` must include a time zone.
-- `Verification.input_hash` is `compute_input_hash(plan, room)`: SHA-256 over the whole room plus the plan's room id/revision, catalogue snapshot, budget, items (incl. pins and product snapshots) and placements. Preferences are left out because they steer the solver but don't change whether a layout fits.
-- Before showing a plan, the API calls `can_show_plan(plan, room)`: the plan matches the room (`check_plan_against_room()`), the hash matches and the check passed. One function, so a caller can't skip part of the gate. Any change to those inputs makes the old result outdated, without relying on every code path to clear `verification`.
-- The LLM-only baseline outputs the same plan format, so the same checker measures it (K1).
-
-#### What the schema does not check
-- Fit (overlaps, clearances, walkway, ceiling height for placed items). That is the solver and the independent checker.
-
-#### Right angles
-- Right angles stay a hard rule in v1. The editor only lets users draw horizontal and vertical walls. Rooms with angled walls or bay windows are out of scope and listed as a limitation in the reports. Revisit only if a room collected for the dev or test set can't be drawn this way.
-
-#### Open questions
-- Catalogue snapshot format (with ROO-18).
-
-UI refinement (2026-11-30, Dennis request): all four walls can resize independently. Left/top drags normalise domain coordinates to the new top-left origin; the preview camera compensates so existing contents stay visually stationary. Wall-bound elements stay attached to their wall. Offset inputs are removed; dragging sets wall position. Distance labels now cover every editable element kind and remain draft geometry, not solver verification.
-
-Hybrid UI adaptation (2026-11-30, Dennis request): use the supplied hybrid/custom-update HTML as visual references within the existing React/canvas editor. This supersedes the Add/Update-only editing behaviour above: existing edits and palette additions apply immediately; a pointer gesture is one undoable edit. Conflicting drafts remain editable with a visible warning and are always unverified. Reset restores the existing 17 m² sample after confirmation. Removing owned furniture through history also requires confirmation. Pan, zoom, pinch and grid affect only the view. Custom rectangle/rounded/oval choices are editor-only `piece_shapes` metadata; checks still use the full rectangular footprint and the shared schema remains unchanged. Backend reconciliation and verification remain pending.
-
-Hybrid UI follow-up (2026-11-30, Dennis feedback): copy the reference SVG icons and furniture art (desk without a computer), panel structure and selected-object label. Remove the visible element list, example notes and distance summary; selection and deletion remain available through the canvas/Properties panel and keyboard. Custom pieces are created directly in Properties with three shape buttons. Conflicts overlay the canvas without changing layout. Grid starts enabled and ordinary touchpad wheel gestures zoom as well as pinch gestures. The requested 3D button is an inactive visual placeholder, not a 3D implementation or scope commitment.
-
-Editor refinements (2026-11-30, Dennis feedback): keep wall handles in spans clear of openings and allow clicks just outside the painted window edge. Clear floated fieldset headings before Wall inputs. Restore native number steppers, permit typed zoom percentages (40–300%), and support native gesture events alongside wheel/pointer zoom. Match palette defaults to the supplied hybrid reference; the original prototype's 17 m² room, six furniture measurements, openings and radiator already match and remain unchanged. Desk art now includes the reference's grey rectangle without a keyboard, positioned near its back edge. Add illustrative owned-item presets for a floor plant and side table; they are editable examples, not validated catalogue products.
-Editor maintainability (2026-12-01, Dennis request): keep the existing components/interaction/model/drawing separation. Extract cohesive editor controls and interaction state, keep room-data changes in model functions, and share coordinate conversion and window-clearance updates. This is a behaviour-preserving refactor; the only intended visual change is a stable document scrollbar gutter so navigation does not shift between Plan and shorter steps.
-Reserved areas (2026-12-01, Dennis request): explicit user-reserved areas exclude future suggested furniture, while furniture already owned may occupy them in the Plan editor. Keep the reservation geometry in the room data and blocked-area list. Physical obstacles, door swings, window height clearances, room boundaries and furniture-to-furniture conflicts remain enforced for owned items. The later suggestion/solver path is still scaffold-only; its placement enforcement remains to be implemented and tested.
-Window keep-clear depth (2026-12-01, Dennis request): default new windows and the sample's demo clearance to 10 cm; retain explicitly edited depths. Furniture intersecting a window access strip now raises the standard draft conflict regardless of sill height. Exact edge contact is allowed. This supersedes the earlier below-sill exception; explicit user-reserved areas still allow owned furniture. Sill height remains measured metadata and is validated against ceiling height.
-Door swing collision fix (2026-12-01, Dennis request): draft furniture collision checks and automatic starting positions now use the actual inward quarter-circle, matching the canvas drawing for all four walls and either hinge. Keep rectangular bounds only for broad-phase intersection and room-boundary checks; compare the nearest furniture point to the hinge against the door radius for the exact check. Tangent contact is allowed, as with other draft footprints. Outward doors block no room interior. This changes editor geometry only; backend solver verification remains pending.
-Plan navigation gate (2026-12-01, Dennis request): disable Continue and all later-step navigation while the saved room has a draft validation error. Guard the shared step-change handler as well, so previously visited tabs cannot bypass the check. Correcting the room or Undo restores access immediately. This gate checks draft validity and does not claim solver verification.
-
-### Design V2 merge with main (2026-12-01)
-
-The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
-
-### Furnish Studio refinement (2026-12-01, Dennis request)
-
-Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
-
-The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
-
-The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
-
-Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
-
 ## 3 December review correction: release context and bounded recovery
 
 Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
@@ -357,3 +114,19 @@ substitution with feedback explicitly labelled unknown feasibility. If the adapt
 returns no proposal, recovery stops with the original timeout/search-limit outcome;
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
+
+Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
+reference layout. Give the room its own first A4 page: concept, room measurements,
+full-width 2D plan and supporting idea notes. Begin furniture selection, budget and
+costs on page two, with larger product images and more table spacing. Long shopping
+lists can continue onto further pages without truncation. Screen Review is unchanged.
+This update is local for review; Dennis explicitly requested no direct push.
+
+Review provenance labels (2026-12-05, Dennis request): label the fixed concept, style and
+ideas copy (Demo) on screen and in the PDF, including the fixed Scandinavian room style.
+Do not claim agent authorship until actual agent output supplies the content. For the
+explicit unverified mock preview, show "Sample prices, not verified" beside screen totals,
+above the PDF shopping list and in the PDF page footers. A verified Plan does not get the
+sample-price note. This supersedes the earlier request to hide the preview-price warning.
