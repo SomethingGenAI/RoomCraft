@@ -38,9 +38,10 @@ from .prompts import PromptValue, load_prompt
 class LLMOutputError(ValueError):
     """The model's reply was cut off, blocked, not valid JSON or failed a code check."""
 
-    def __init__(self, task: str, reason: str) -> None:
+    def __init__(self, task: str, reason: str, result: LLMResult | None = None) -> None:
         self.task = task
         self.reason = reason
+        self.result = result
         super().__init__(f"{task}: {reason}")
 
 
@@ -141,17 +142,27 @@ def _run_json_task[M: _Out](
     values: Mapping[str, PromptValue],
     model: type[M],
     purpose: str,
+    *,
+    deadline: float | None = None,
 ) -> tuple[M, LLMResult]:
     prompt = load_prompt(prompt_name, 1)
     result = client.generate(
-        prompt.render(**values), purpose=purpose, config=json_config(model), prompt_id=prompt.id
+        prompt.render(**values),
+        purpose=purpose,
+        config=json_config(model),
+        prompt_id=prompt.id,
+        **({"deadline": deadline} if deadline is not None else {}),
     )
     if result.finish_reason != "STOP":
-        raise LLMOutputError(prompt.id, f"incomplete reply (finish_reason={result.finish_reason})")
+        raise LLMOutputError(
+            prompt.id, f"incomplete reply (finish_reason={result.finish_reason})", result
+        )
     try:
         return model.model_validate_json(result.text or ""), result
     except ValidationError as exc:
-        raise LLMOutputError(prompt.id, f"invalid JSON output: {exc.error_count()} errors") from exc
+        raise LLMOutputError(
+            prompt.id, f"invalid JSON output: {exc.error_count()} errors", result
+        ) from exc
 
 
 # --- edit commands ------------------------------------------------------------------------
@@ -202,7 +213,7 @@ def check_edit(command: EditCommand, plan: PlanContext) -> EditDecision:
 
 
 def interpret_edit(
-    client: TextGenerator, user_message: str, plan: PlanContext
+    client: TextGenerator, user_message: str, plan: PlanContext, *, deadline: float | None = None
 ) -> tuple[EditDecision, LLMResult]:
     command, result = _run_json_task(
         client,
@@ -215,6 +226,7 @@ def interpret_edit(
         },
         EditCommand,
         purpose="edit",
+        deadline=deadline,
     )
     return check_edit(command, plan), result
 

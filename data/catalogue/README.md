@@ -13,7 +13,9 @@ actual Gemini/CLIP outputs to exact source images and model spaces. The [review]
 
 The historical [minimal three-selection input](minimal-beta.md) is also included. Its original facts
 and approvals are retained from engineering commit `4f4fa68`; this split performs no new
-retailer review or approval. Other historical snapshots and research remain on the original branch.
+retailer review or approval. Other historical snapshots and research are indexed in
+[ARTIFACTS.md](ARTIFACTS.md). The original detailed README is retained unchanged in
+[HISTORY.md](HISTORY.md); older README section references refer to that historical document.
 
 See [retrieval and vector validation](embeddings.md) and [supported furniture](../../docs/furniture-support.md).
 

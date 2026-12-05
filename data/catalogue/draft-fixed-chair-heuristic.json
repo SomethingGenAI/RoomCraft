@@ -1,0 +1,15 @@
+{
+  "id": "fixed_chair_straight_pullback_v1",
+  "method": "depth_ratio",
+  "categories": [
+    "chair"
+  ],
+  "numerator": 1,
+  "denominator": 1,
+  "minimum_cm": 60,
+  "rationale": "DRAFT, not physically validated: reserve max(ceil(complete assembled depth), 60 cm) behind the backrest of a source-reviewed fixed chair for straight rear translation. The 60 cm floor is our engineering assumption, not a manufacturer requirement. No lateral or forward translation is modelled; zero there concerns fixed mechanical parts only. Front approach is separately required. Does not certify human width, knees, standing headroom, desk pairing, simultaneous passage or accessibility. Excludes swivel, tilt, recline and folding. Sources below provide contextual planning guidance, not validation of this formula. See clearance-heuristics.md for exact excerpts, limitations and physical validation protocol.",
+  "validation_evidence": [
+    "https://media.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf",
+    "https://www.ikea.com/gb/en/cat/dining-tables-21825/"
+  ]
+}

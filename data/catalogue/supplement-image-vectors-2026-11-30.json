@@ -1,0 +1,60 @@
+{
+  "started_at": "2026-11-30T15:50:14.111267+00:00",
+  "source_manifest_sha256": "sha256:64346fe4963668b6b903100ba38067888ca9efeafa8b257813e364c3f26a86ea",
+  "products": [
+    {
+      "product_id": "ikea_20611127",
+      "image_sha256": "sha256:cd636d9c1cf732adbf100d200bd6ad88bf5f77ba7c09b2f3b7c24548c0fa7867",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/c015e7711dfd0978d156b7c20ae5421cac99dbceb1a5768b259355dc973edbff.json",
+      "gemini_vector_sha256": "sha256:2f58fcdb081d4303c2b5b1395ad3e7ea7de8d4c4e463793d5d92f349f055490f",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/2d97ab80194a7d906df6dbe4fccbd6b73ed387974eb90642d444df9e01274e5e.json",
+      "clip_vector_sha256": "sha256:96357969c642cebec178bf72a328433e49efffc3541e16469774cc3302355ce3"
+    }
+  ],
+  "gemini": {
+    "space": {
+      "provider": "google",
+      "model": "gemini-embedding-2",
+      "model_revision": "2",
+      "dimensions": 768,
+      "recipe_id": "image-raw-text-retrieval-v1"
+    },
+    "calls": [
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 1.0605557080125436,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      }
+    ],
+    "accounted_usd": "0.0001161"
+  },
+  "clip": {
+    "space": {
+      "repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+      "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+      "bundle_hash": "sha256:bf227584efba65b98c7f5d5ddc976b56a42321550786ca40c1589874fd86bcc0",
+      "recipe": "clip-eval-v1-exif-rgb-pinned-center-crop-raw-text-no-truncation",
+      "dimensions": 512,
+      "device": "cpu",
+      "dtype": "float32",
+      "attention": "eager",
+      "threads": 1,
+      "runtime": {
+        "transformers": "4.57.6",
+        "torch": "2.15.0",
+        "pillow": "13.0.0",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0",
+        "numpy": "2.5.5",
+        "python": "3.13.13",
+        "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+      }
+    }
+  },
+  "completed_at": "2026-11-30T15:50:18.248540+00:00",
+  "gemini_count": 1,
+  "clip_count": 1
+}

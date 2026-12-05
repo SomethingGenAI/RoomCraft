@@ -1,0 +1,1890 @@
+{
+  "kind": "remaining_use_source_integration",
+  "prepared_at": "2026-11-28T23:44:46.621223+00:00",
+  "prepared_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "scope": "Definite existing source facts only; page-only versus selected-manual scope preserved. No source acquisition or dates refreshed.",
+  "counts": {
+    "reviewed_candidates": 42,
+    "wardrobe_storage": 24,
+    "remaining_chairs": 18,
+    "changed": 42,
+    "no_op": 0,
+    "wardrobe_page_only": 21,
+    "chair_page_only": 9,
+    "new_wall_anchor_classifications": 24,
+    "known_incomplete_without_selected_components_or_fixings": 5,
+    "canonical_fronts_applied": 9,
+    "sources_hashed": 60,
+    "approvals_created": 0,
+    "eligible_solver_snapshots": 0,
+    "installation_only_changes": 9,
+    "redundant_or_generic_chair_quotes_omitted": 20
+  },
+  "historical_reviews_unchanged": {
+    "wardrobe": {
+      "path": "data/catalogue/wardrobe-use-review-2026-11-28.json",
+      "bytes": 82517,
+      "sha256": "sha256:182d1d104514ebd6794cd84b4f1b9277773c7b88d4283303335785a7d5dfcb2d"
+    },
+    "chair": {
+      "path": "data/catalogue/moving-chair-use-review-2026-11-28.json",
+      "bytes": 128228,
+      "sha256": "sha256:c9ccbfd169dc5464b8f83ff5fa0a8a3d144fb048fbeab37a12b80e1bf880f3b8"
+    }
+  },
+  "sources": {
+    "s01": {
+      "path": ".roomcraft-cache/wardrobe-storage-review-2026-11-28/ikea_39501440.pdf",
+      "bytes": 3678384,
+      "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+      "observed_at": "2026-11-28T21:42:04.360782+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s02": {
+      "path": ".roomcraft-cache/wardrobe-storage-review-2026-11-28/ikea_60407271.pdf",
+      "bytes": 5069309,
+      "sha256": "sha256:e93315b4c5c0f72730bddbf798b9401eacac76f6a59b0c6178babe3576856dbd",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-kleiderschrank-mit-schiebetueren-grau__AA-2205173-8-2.pdf",
+      "observed_at": "2026-11-28T21:47:30.978690+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s03": {
+      "path": ".roomcraft-cache/wardrobe-storage-review-2026-11-28/ikea_80575881.pdf",
+      "bytes": 6671963,
+      "sha256": "sha256:ca4c19a14d5d0c0e7f6e1f1cd7e369bf7570eaf9691c87002dacf83bacfb64f8",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/bruksvara-kleiderschrank-mit-schiebetueren-weiss__AA-2665850-1-2.pdf",
+      "observed_at": "2026-11-28T21:42:03.715655+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s04": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/e4c60e74d3426119.pdf",
+      "bytes": 2797922,
+      "sha256": "sha256:b9b19f1407bb2c39240d36ae8c01cde27234914495fd38681991ba1ca7c15630",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.822229+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s05": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/0c7bf0a2c74a87a0.pdf",
+      "bytes": 2219124,
+      "sha256": "sha256:dbe5c9ff3921af246eb158568f8c27c8858985fa5f419ec21af5e34602033f63",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-schwarz__AA-2205228-3-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.660960+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s06": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/fe349a5446240b6f.pdf",
+      "bytes": 2219124,
+      "sha256": "sha256:dbe5c9ff3921af246eb158568f8c27c8858985fa5f419ec21af5e34602033f63",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-weiss__AA-2205228-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.012510+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s07": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/7a0fbd378e6221c5.pdf",
+      "bytes": 3225949,
+      "sha256": "sha256:bd0d00ce0b79d69e4cb174fb65c974781149603d0903b28e4697e6a69226c901",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-2491290-4-2.pdf",
+      "observed_at": "2026-11-28T21:58:59.782227+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s08": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/9011cb9492797010.pdf",
+      "bytes": 2014227,
+      "sha256": "sha256:c2ddd6f4132dfaa15eaafd0929aa1736f50c0828951bb3f5422adad2c0402fe8",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-251870-22-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.324340+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s09": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/516c0c415e61bc2f.pdf",
+      "bytes": 2807977,
+      "sha256": "sha256:f42dc081e23a311d1106bf088c1aaf91eb0548f2e24349781af5e39242a6a17d",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/matchspel-gamingstuhl-bomstad-hellgrau__AA-2255306-6-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.699635+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s10": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/4aca34e9f86b8b55.pdf",
+      "bytes": 2125178,
+      "sha256": "sha256:699e13f887227070b58bb5680a815eb1bc5f7293351250f39d37f56c12c044df",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/skruvsta-drehstuhl-vissle-grau__AA-119994-14-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.910513+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s11": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/3d37b75c3efeb922.pdf",
+      "bytes": 2297618,
+      "sha256": "sha256:00cce6a682b1ab5960bc1b170b7745844f14a2a25534bcc277546eb45594661a",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/styrspel-gamingstuhl-dunkelgrau-grau__AA-2314576-8-2.pdf",
+      "observed_at": "2026-11-28T21:59:01.239651+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s12": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/acbe22435c2da7b4.pdf",
+      "bytes": 1346094,
+      "sha256": "sha256:940cdea4352b396775757fa4f3f8d3b1d5ecfad84dd08aadb8e23b2761a3e590",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tossberg-sitzschale-grann-hellbraun__AA-2375783-3-1.pdf",
+      "observed_at": "2026-11-28T21:59:01.415451+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s13": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/0ffd54a4c32f8706.pdf",
+      "bytes": 3901832,
+      "sha256": "sha256:1381cb4712eeed2beee3ca7b86a0797c3c33b68c009d408d53ee70263f98927a",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2666759-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:01.846382+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s14": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/70b3cdcf9d0c46f1.pdf",
+      "bytes": 868745,
+      "sha256": "sha256:92385b1cde4729b269f21d9eafc6232272c67a11a15c535304e0764f52afd7ee",
+      "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-schwarz__AA-2341215-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.450834+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s15": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/97f2149bfc97bd7d.pdf",
+      "bytes": 868745,
+      "sha256": "sha256:92385b1cde4729b269f21d9eafc6232272c67a11a15c535304e0764f52afd7ee",
+      "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-weiss__AA-2341215-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.468936+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s16": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/f47454069578c17f.pdf",
+      "bytes": 667468,
+      "sha256": "sha256:b094a997d765e834f8a52833999d9fd2626908a3981477de42dc299401462888",
+      "url": "https://www.ikea.com/de/de/manuals/skruvsta-drehstuhl-vissle-grau__AA-2626364-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.995125+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s17": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/4ba54974fba3edb7.pdf",
+      "bytes": 745575,
+      "sha256": "sha256:91b3d84d96f81ac3243ef6181d56792501a885307c9523f0bd74c02682740663",
+      "url": "https://www.ikea.com/de/de/manuals/styrspel-gamingstuhl-dunkelgrau-grau__AA-2703313-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.995798+00:00",
+      "kind": "reviewed_manual"
+    },
+    "s18": {
+      "path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/tossberg-dimensions.jpg",
+      "bytes": 94418,
+      "sha256": "sha256:a26c8451932fe24e0241b5bb6f03b10e9f6f9357309827e5193581618354913e",
+      "url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1202552_pe906004_s5.jpg",
+      "observed_at": "2026-11-28T21:59:36.165394+00:00",
+      "kind": "reviewed_dimension_image"
+    },
+    "s19": {
+      "path": ".roomcraft-cache/catalogue-pages/78db6af66f42f63f303eae280d9e930672b78aeab425663edd3eb10b44f29b1c.html",
+      "bytes": 1153356,
+      "sha256": "sha256:0211505627471873d942de53d1e85a8ba4820ffe290de2e90bd34967adc1b309",
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610+00:00",
+      "kind": "cached_product_page"
+    },
+    "s20": {
+      "path": ".roomcraft-cache/catalogue-pages/f388f81bf078c4959b76823db581d47aa8451fd34aa462bda1460f240de3870f.html",
+      "bytes": 1158284,
+      "sha256": "sha256:b65e50fd527f6be447a7571590c9225579be1acd8c979707d7ec7cb48b2c07fc",
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "observed_at": "2026-11-28T17:42:28.809627+00:00",
+      "kind": "cached_product_page"
+    },
+    "s21": {
+      "path": ".roomcraft-cache/catalogue-pages/f2ccecd5bcb82509c04ec596b2c999687a60c8b09bd5eaf084b11c035c51abfc.html",
+      "bytes": 1174363,
+      "sha256": "sha256:c75bddc562f19411e9774c8f09324792b6e3af024ef5c6b37f5401e6e85f709d",
+      "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-grau-00609903/",
+      "observed_at": "2026-11-28T17:42:25.848778+00:00",
+      "kind": "cached_product_page"
+    },
+    "s22": {
+      "path": ".roomcraft-cache/catalogue-pages/96364873fd3a028b5e085547c7e87365501a0e216d5eade1a8290c0044444e35.html",
+      "bytes": 1178910,
+      "sha256": "sha256:c1fd522b638cfc1a9598ccb63af264af62d299a49c96ca4068dc7e2dc8f05fa1",
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+      "observed_at": "2026-11-28T17:42:57.238748+00:00",
+      "kind": "cached_product_page"
+    },
+    "s23": {
+      "path": ".roomcraft-cache/catalogue-pages/48d3893a693465a1a62bb39cb8565b84014038976fac43c80cb3e415a35240b1.html",
+      "bytes": 1272764,
+      "sha256": "sha256:1b008ec0ac79076a882d7b4917d11fb1b190013d1776a24d4fc25de4218d79f5",
+      "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+      "observed_at": "2026-11-28T17:42:44.165592+00:00",
+      "kind": "cached_product_page"
+    },
+    "s24": {
+      "path": ".roomcraft-cache/catalogue-pages/36f7c925f6d7a407c44b877b237c1550565056db2f172beea8b6165856414153.html",
+      "bytes": 1201189,
+      "sha256": "sha256:d35f6e828470069df699c9ed69d27a299675e905dab6f9fe406ebba629e05a7a",
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439+00:00",
+      "kind": "cached_product_page"
+    },
+    "s25": {
+      "path": ".roomcraft-cache/catalogue-pages/0d17d8de621a304fbcabe109c2cb5ff22f6543adb1043a88d4e59a1cd306be10.html",
+      "bytes": 1182309,
+      "sha256": "sha256:ec1dc32cd5d306ecd326c4bca1d9020bfaa7b84e98c648af48d5831923c8776b",
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "kind": "cached_product_page"
+    },
+    "s26": {
+      "path": ".roomcraft-cache/catalogue-pages/35d9dac85b8ec02c5b2587bacdb39d8c3db7852f184dbe54922d23752eeb74b0.html",
+      "bytes": 1177911,
+      "sha256": "sha256:3569fff6f87745ebeef5990e715c1d803e284055f97401626cf62c727d02d2a7",
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "observed_at": "2026-11-28T17:42:45.702281+00:00",
+      "kind": "cached_product_page"
+    },
+    "s27": {
+      "path": ".roomcraft-cache/catalogue-pages/6cb23d220bb2fa02f6506f00df046294fa266bf0755efdf6c7dc4bacadd19620.html",
+      "bytes": 1178177,
+      "sha256": "sha256:52cc9db99a321e9b1069b62b10d258cd145298c32e12097aec9307d249752e97",
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "observed_at": "2026-11-28T17:42:42.277102+00:00",
+      "kind": "cached_product_page"
+    },
+    "s28": {
+      "path": ".roomcraft-cache/catalogue-pages/e0db03d3055288a0ea12cd87afef2f890985585e8c23d483cd21c8601283bde2.html",
+      "bytes": 1271020,
+      "sha256": "sha256:8b2d0c6c77b1a964932ffab7594742785fd5f533789a738586f420c4fac40f20",
+      "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+      "observed_at": "2026-11-28T17:42:30.697478+00:00",
+      "kind": "cached_product_page"
+    },
+    "s29": {
+      "path": ".roomcraft-cache/catalogue-pages/667ea0d0a05f234ecf1f6b21e1b326ab5e0fd6da44ddf6409e532ecc1b42d9f6.html",
+      "bytes": 1155089,
+      "sha256": "sha256:636f938e18edb27664be6033a8d5e45c37cf43679fb92c1c741835f93d5b2577",
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+      "observed_at": "2026-11-28T17:42:21.427740+00:00",
+      "kind": "cached_product_page"
+    },
+    "s30": {
+      "path": ".roomcraft-cache/catalogue-pages/5b719942f1ca50d90552432d684d6eaa1bdbc1b61fb86e2a35c5abc94e8a45a8.html",
+      "bytes": 1174076,
+      "sha256": "sha256:7d3e146e7cce5722ddad80c9a76d71eca4d4f66115d11fe9505ba0c0646706ec",
+      "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+      "observed_at": "2026-11-28T17:42:27.360228+00:00",
+      "kind": "cached_product_page"
+    },
+    "s31": {
+      "path": ".roomcraft-cache/catalogue-pages/5e49f302a98d32fedd13d734cc9245778a5829bf75704102f7dc12b13de10282.html",
+      "bytes": 1184176,
+      "sha256": "sha256:3f136be5cd5467aab6354e3d4afb5da325b7ca83c6276d982c9344fba613013d",
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961+00:00",
+      "kind": "cached_product_page"
+    },
+    "s32": {
+      "path": ".roomcraft-cache/catalogue-pages/1453645f2ba060e815b195695f1541a7aa2b3ea9367f54b84a724c2cf64ad93c.html",
+      "bytes": 1178638,
+      "sha256": "sha256:63aceb778142f7243a8058660f1ce2a113f7d3678628b61b3ee97a56bfb97512",
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "kind": "cached_product_page"
+    },
+    "s33": {
+      "path": ".roomcraft-cache/catalogue-pages/433d4686092d12749039426d9a57684c6465dc3cf1401f42e9103561bb6a930a.html",
+      "bytes": 1137858,
+      "sha256": "sha256:a6dbe1952009a74540afcfd82e60023c0482fe2e17ed7181fdc31d0049f96cde",
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231+00:00",
+      "kind": "cached_product_page"
+    },
+    "s34": {
+      "path": ".roomcraft-cache/catalogue-pages/32618c23f7568a18847fd18ce682065e46123bfd4e71f30eb3bbfa64fee4f2be.html",
+      "bytes": 1161029,
+      "sha256": "sha256:fdd1e5786e189687b84bd98c1b08c2eeafb8f9e3dec836db938033cdb2e266a6",
+      "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+      "observed_at": "2026-11-28T17:42:47.278172+00:00",
+      "kind": "cached_product_page"
+    },
+    "s35": {
+      "path": ".roomcraft-cache/catalogue-pages/2f8b2da9d2e2dcf48255b399ad84d489c4ddd073a9822509de9269495650a305.html",
+      "bytes": 1167760,
+      "sha256": "sha256:8578030c72fbd8a31239e5bab3dafbfa89e03336fd4110f70ce6b7f2ccfd6964",
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "kind": "cached_product_page"
+    },
+    "s36": {
+      "path": ".roomcraft-cache/catalogue-pages/5754f6b7fe4584db3bd1dfc6cb68d87f7172a4b4eb341bc82e282ec7132c0793.html",
+      "bytes": 1201674,
+      "sha256": "sha256:e942cf298a488d3c497bc2a5905bfe42f6b2168e161c42dc83805ba08714cd2a",
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335+00:00",
+      "kind": "cached_product_page"
+    },
+    "s37": {
+      "path": ".roomcraft-cache/catalogue-pages/91d9e975015ee2eff284fa3bf2a129eda37c46c4c766126a7995ddb639735602.html",
+      "bytes": 1135505,
+      "sha256": "sha256:2d180331a578026f159088fdafe418843744f0ae5a446caedf993c8cad70986f",
+      "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+      "observed_at": "2026-11-28T17:42:24.374778+00:00",
+      "kind": "cached_product_page"
+    },
+    "s38": {
+      "path": ".roomcraft-cache/catalogue-pages/7ae3998177f8d19e83ff6ba5e92bfd4f7a51209b692bcfe007df3b5557ae3d2e.html",
+      "bytes": 1174272,
+      "sha256": "sha256:e01bd6cc9cbee6b7e6a92eaab3583c4f9db00090c49d3a7be78cc12fff5604e8",
+      "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+      "observed_at": "2026-11-28T17:42:38.886174+00:00",
+      "kind": "cached_product_page"
+    },
+    "s39": {
+      "path": ".roomcraft-cache/catalogue-pages/011aa17c2dfa9db640d95192186e5bbf2ad43852bd417e8542e0734fdad1f700.html",
+      "bytes": 1150897,
+      "sha256": "sha256:2b3033872977ec45e40ba043a3ac31cc78a5d8e3f53ffbaabed7458da6954de4",
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "observed_at": "2026-11-28T17:42:40.628845+00:00",
+      "kind": "cached_product_page"
+    },
+    "s40": {
+      "path": ".roomcraft-cache/catalogue-pages/72d8c360dbf395384fb30eee5168a09a2756506b67d34829f5af432d81e555f2.html",
+      "bytes": 1131808,
+      "sha256": "sha256:78f2e5c34aaf1125af33ee6c510456075422eff388a0e8870f231710cd3d2dd4",
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563+00:00",
+      "kind": "cached_product_page"
+    },
+    "s41": {
+      "path": ".roomcraft-cache/catalogue-pages/664b80b653417d59df5c33075247e5622693c83823a44834967e1a2a5a55a587.html",
+      "bytes": 1159918,
+      "sha256": "sha256:02547168b414c735ff075052f6b1c1ea03270768ab8e3ca551f2480f6267c022",
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "kind": "cached_product_page"
+    },
+    "s42": {
+      "path": ".roomcraft-cache/catalogue-pages/f8c765b4a75f018eb34a5c7683348dff0d44b38b717bdc465995f857aad12d15.html",
+      "bytes": 1152426,
+      "sha256": "sha256:f560172e34200b8ba2dfa1b461b7eb97b13955e5679c8606ebbb373952a7fa42",
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+      "observed_at": "2026-11-28T17:42:22.905422+00:00",
+      "kind": "cached_product_page"
+    },
+    "s43": {
+      "path": ".roomcraft-cache/catalogue-pages/af92719a2b0e3e6c580593a8015443c0a7cb1d8057fd4b8f3915017d865dda88.html",
+      "bytes": 1182385,
+      "sha256": "sha256:f662cbe09e637ecbb7d2387d7ba30e2bd1a69e2687fcb5adfb0af0148bd4bce6",
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262+00:00",
+      "kind": "cached_product_page"
+    },
+    "s44": {
+      "path": ".roomcraft-cache/catalogue-pages/7aab4e4553aa9aa188016f17b557c2be1b792fd4325caac3348d6336f9dd6cc8.html",
+      "bytes": 1172272,
+      "sha256": "sha256:d7c72bd0fe72d530046b68c9fcae9ca22d71fe393ee8745337318a31dd34a0d0",
+      "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+      "observed_at": "2026-11-28T17:41:34.568217+00:00",
+      "kind": "cached_product_page"
+    },
+    "s45": {
+      "path": ".roomcraft-cache/catalogue-pages/d4c85a5009c88347d844f2891588d43d93c54fc0f25205e6bfcc1e8281d1ee12.html",
+      "bytes": 1209614,
+      "sha256": "sha256:2cc17dc30167c651c2a573a2bf0d767459b8b8cd0aa9f98aa6e1741e9534e0f6",
+      "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+      "observed_at": "2026-11-28T17:41:45.612524+00:00",
+      "kind": "cached_product_page"
+    },
+    "s46": {
+      "path": ".roomcraft-cache/catalogue-pages/bb2ebd33ea0e7cac22f8ec4acb5c5059f4ad8f4f9569565daf0583ce19d750e8.html",
+      "bytes": 1172796,
+      "sha256": "sha256:5057460402cd2b99fb95473ba02a8541f193866759d9ea7175f53dba56f320a1",
+      "url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
+      "observed_at": "2026-11-28T17:41:44.189508+00:00",
+      "kind": "cached_product_page"
+    },
+    "s47": {
+      "path": ".roomcraft-cache/catalogue-pages/230633afd22c15df9226c99a9c293fe603c143278320c4ce1fd76dbec71af78d.html",
+      "bytes": 1182131,
+      "sha256": "sha256:6e8b9035f8ae13661708874bcc1a27ae0d4d7fa18f169fe4446b30e622c224a1",
+      "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+      "observed_at": "2026-11-28T17:41:47.275664+00:00",
+      "kind": "cached_product_page"
+    },
+    "s48": {
+      "path": ".roomcraft-cache/catalogue-pages/7e4f9cb7a8908b0062c6d393c4da981d5598f0fedd93f006c5cb6671b5796c27.html",
+      "bytes": 1221127,
+      "sha256": "sha256:05438d05968e499755409e31ea359dd1679d9e786332cb624ce33e4969f3f22e",
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-grann-beige-50308686/",
+      "observed_at": "2026-11-28T17:41:50.359636+00:00",
+      "kind": "cached_product_page"
+    },
+    "s49": {
+      "path": ".roomcraft-cache/catalogue-pages/3767a768cb48eeee034627cfc20eefb8737a0fd0772de67b798608aee5bb9a0d.html",
+      "bytes": 1144694,
+      "sha256": "sha256:df3f5db11f1b02478c5983648d636c0bb21d2d336f88e2e33f231b64a1485da9",
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "kind": "cached_product_page"
+    },
+    "s50": {
+      "path": ".roomcraft-cache/catalogue-pages/94fc46acb2e08bb455654a53b48f02844d995587034590332163bde8a06c5f6b.html",
+      "bytes": 1189943,
+      "sha256": "sha256:82a3c106a59bb9d4a651ad14f354cd99653d4639893bb288bbd192a9d278e708",
+      "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+      "observed_at": "2026-11-28T17:41:42.263434+00:00",
+      "kind": "cached_product_page"
+    },
+    "s51": {
+      "path": ".roomcraft-cache/catalogue-pages/72df02c2232017dd5436657b9f7361898ea25b508cbbe3e61b84da7b874f24d4.html",
+      "bytes": 1221682,
+      "sha256": "sha256:afeb0909cedd61161af9eb4cf481942bfe0033162756c42929c1c82331bff7d0",
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414+00:00",
+      "kind": "cached_product_page"
+    },
+    "s52": {
+      "path": ".roomcraft-cache/catalogue-pages/2fac02e0b7aa2fb74f8e6ce9be1657a2f92cbbb35cd40a0a9422e8f265d5cbdd.html",
+      "bytes": 1309196,
+      "sha256": "sha256:8fb4a2068765562013923e64090615661ba9cbd4d282489c44ab05641d67b77b",
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "observed_at": "2026-11-28T17:41:40.691870+00:00",
+      "kind": "cached_product_page"
+    },
+    "s53": {
+      "path": ".roomcraft-cache/catalogue-pages/6c7fcbc6183fe674ce135c0a59b12eb6d267cf4343129cd9cce05b7e6cce77c2.html",
+      "bytes": 1250091,
+      "sha256": "sha256:4187df11188c5c870a1bb9705de94a76165db8b60feb47d0621bbe71def3093a",
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "observed_at": "2026-11-28T17:41:22.418374+00:00",
+      "kind": "cached_product_page"
+    },
+    "s54": {
+      "path": ".roomcraft-cache/catalogue-pages/1646c3e450a6209f6d74c8af9f3f8faeab47630472ea36f5ffe2b866cf4dd2e6.html",
+      "bytes": 1197695,
+      "sha256": "sha256:c4b32eef556e5a2ae5b5610b8f5912f0c660616adb46e75604abe5388b20e688",
+      "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+      "observed_at": "2026-11-28T17:41:39.118964+00:00",
+      "kind": "cached_product_page"
+    },
+    "s55": {
+      "path": ".roomcraft-cache/catalogue-pages/d4e92a522485a929f6c7ecbfddeb9bd9e032b3093fa007874148e8eb6dd5589d.html",
+      "bytes": 1198126,
+      "sha256": "sha256:87c8f9dc58f57221cef08a7d39c7ed9c2590d774bf25316d874f91943cfa09b2",
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "kind": "cached_product_page"
+    },
+    "s56": {
+      "path": ".roomcraft-cache/catalogue-pages/1becdce49a2f00a382ccfd2edfd6694549221f710580d3a2d4c9754bb4ee89a0.html",
+      "bytes": 1235802,
+      "sha256": "sha256:3ddad599e34ffc3a74a0b64af91179bd8918e0091a3ae9ca6a991514cf7e3bdb",
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "observed_at": "2026-11-28T17:41:29.470593+00:00",
+      "kind": "cached_product_page"
+    },
+    "s57": {
+      "path": ".roomcraft-cache/catalogue-pages/037390577d7e8ddb641363e1ca0065bc625fa23511a797c9f45f608d81dd0c88.html",
+      "bytes": 1162239,
+      "sha256": "sha256:1c4300b8fbac93441fdc01d847601193451b981134df3f6ef242eaa4297410c4",
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "observed_at": "2026-11-28T17:41:48.722248+00:00",
+      "kind": "cached_product_page"
+    },
+    "s58": {
+      "path": ".roomcraft-cache/catalogue-pages/f5f14981b0ed4d95926578762335c33b6fa4b1b1b700d3f9960b0817b64eb2f5.html",
+      "bytes": 1197753,
+      "sha256": "sha256:127b0565b249da134eec200602e8c364781b25c0f5db94411ead6287dcff1948",
+      "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+      "observed_at": "2026-11-28T17:41:33.015163+00:00",
+      "kind": "cached_product_page"
+    },
+    "s59": {
+      "path": ".roomcraft-cache/catalogue-pages/24a590c1548d91efb3e06d78dcfb181e923b5605499a7ec56e413dfcefeaefd5.html",
+      "bytes": 1174102,
+      "sha256": "sha256:ec930db260d728a27b4e05c58ef7ac96e73967b2a22da7a108d94051587a189c",
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802+00:00",
+      "kind": "cached_product_page"
+    },
+    "s60": {
+      "path": ".roomcraft-cache/catalogue-pages/de4d53aeffd4196329a986b6e319d569ca4158d0d25a849d50937c65bb907826.html",
+      "bytes": 1200837,
+      "sha256": "sha256:13faaf74f9b47182e340eae93fdae058de0002d8045460f46048e74fbdbcfa53",
+      "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+      "observed_at": "2026-11-28T17:41:37.448293+00:00",
+      "kind": "cached_product_page"
+    }
+  },
+  "records": [
+    {
+      "product_id": "ikea_00309235",
+      "path": "data/catalogue/candidates/ikea_00309235.json",
+      "review": "wardrobe",
+      "review_record_index": 0,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s19"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.348233+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:589e473ad72670ee68272f653d03a86bc3d90ef51b9e2eaab226c5680747dca4",
+      "after_sha256": "sha256:d4c06ab27d1a152ab54fb5347664cdb714bf136226af8d7b849996735cb0edc5",
+      "byte_lengths": {
+        "before": 7275,
+        "after": 7286
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_00309235.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_00441758",
+      "path": "data/catalogue/candidates/ikea_00441758.json",
+      "review": "wardrobe",
+      "review_record_index": 1,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s20"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.358257+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:a317cb43518971ab99fcd473ee3e29f62d33a2ee895e67f2083fafe2092c147d",
+      "after_sha256": "sha256:fed4ce2a0e6a7da508d76ad56cbde6eb1bbde803d44edf1fc2baf9f34694a0b0",
+      "byte_lengths": {
+        "before": 8538,
+        "after": 8549
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_00441758.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_00609903",
+      "path": "data/catalogue/candidates/ikea_00609903.json",
+      "review": "wardrobe",
+      "review_record_index": 2,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s21"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "2 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.366414+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:725eded38be5ec61726760547e2022dfab75f761cfeb022cb4a466e1224b4d0e",
+      "after_sha256": "sha256:96b998913b6d44fd0587b18da605d57d81d9885aeca0d1c0817fad22b49265e0",
+      "byte_lengths": {
+        "before": 10124,
+        "after": 10782
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_00609903.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_20593604",
+      "path": "data/catalogue/candidates/ikea_20593604.json",
+      "review": "wardrobe",
+      "review_record_index": 3,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s22"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.375484+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:6dd81d373897e2243d367ff8a612333650660f6b38c7e5db5d7fa8a94a6458af",
+      "after_sha256": "sha256:937e60b26e72f86b8bcd26ca33e099b17d8ee3f0a4173582e338007ea864de11",
+      "byte_lengths": {
+        "before": 7758,
+        "after": 7769
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_20593604.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_20598606",
+      "path": "data/catalogue/candidates/ikea_20598606.json",
+      "review": "wardrobe",
+      "review_record_index": 4,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s23"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.380758+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:5fe686debbb50f7cd428e7859eefeeeffac630784d8aee433cbb7d719b66b69f",
+      "after_sha256": "sha256:f60c581355e635c8ad3d0827808afc87782faad8e0edb9bdccf17011d1b19806",
+      "byte_lengths": {
+        "before": 7369,
+        "after": 7380
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_20598606.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_20599352",
+      "path": "data/catalogue/candidates/ikea_20599352.json",
+      "review": "wardrobe",
+      "review_record_index": 5,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s24"
+      ],
+      "changed_fields": [
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Knobs/handles sold separately; no complete selected configuration.",
+        "1 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.388770+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:02e56e3a6696b10918b50355465e11fe60ab8f6d44384bc6dbf221fcdfda855e",
+      "after_sha256": "sha256:9d65c8bab561f6c688c658f76685528a9ea7679c934e0dd1631dfdd57a883ca3",
+      "byte_lengths": {
+        "before": 7550,
+        "after": 8024
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_20599352.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_30571772",
+      "path": "data/catalogue/candidates/ikea_30571772.json",
+      "review": "wardrobe",
+      "review_record_index": 6,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s25"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "2 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.393800+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:4121d29ea036eec5f9c5986fea1330e4633ae104f23d6dd02dfd76b1888ec4f1",
+      "after_sha256": "sha256:43903d3a49e27066cbf47eaa73c2ec1de262d7a601bff17dd18c26bcaa3565c6",
+      "byte_lengths": {
+        "before": 9441,
+        "after": 10345
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_30571772.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_30599479",
+      "path": "data/catalogue/candidates/ikea_30599479.json",
+      "review": "wardrobe",
+      "review_record_index": 7,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s26"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.404814+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:bef7054aafc33de562812e82eaa0d32b9b0159b8d3e67ba4c14a3f224cded3b7",
+      "after_sha256": "sha256:7e1b68469fc88218c365253073a03c606fd92d8e0db93b42b797c12e7a7272b1",
+      "byte_lengths": {
+        "before": 8727,
+        "after": 8738
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_30599479.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_30602801",
+      "path": "data/catalogue/candidates/ikea_30602801.json",
+      "review": "wardrobe",
+      "review_record_index": 8,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s27"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "1 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.412153+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:c19ad819dc2007644e7c54d6ee101eca5df7487cef87967370ad8032f2cc6f4a",
+      "after_sha256": "sha256:613bcbb65235d4cb2e853ce0cee6b94e5e553246745e53cd562f1e74b496d524",
+      "byte_lengths": {
+        "before": 7340,
+        "after": 7747
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_30602801.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_39501440",
+      "path": "data/catalogue/candidates/ikea_39501440.json",
+      "review": "wardrobe",
+      "review_record_index": 9,
+      "review_coverage": "page_plus_linked_manual_visual_review",
+      "source_refs": [
+        "s28",
+        "s01"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Knobs/handles sold separately; no complete selected configuration.",
+        "Previously unstored reviewed manual findings, with exact coverage retained.",
+        "Source-backed cabinet front consistent with retained axes."
+      ],
+      "applied_at": "2026-11-28T23:44:46.419876+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:307f7384a678c86f93a226e2421a1ab45152a24c9373b9eb81b5368cc1f75859",
+      "after_sha256": "sha256:70be3bbda1b1c2d830a32370f2951353a97983f6d1ab3627f95fbc29079a3cec",
+      "byte_lengths": {
+        "before": 20296,
+        "after": 22222
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_39501440.before.json",
+      "deferred": [
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_50626250",
+      "path": "data/catalogue/candidates/ikea_50626250.json",
+      "review": "wardrobe",
+      "review_record_index": 10,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s29"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "2 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.427498+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:cde7d3dc98f88c28ea7c77dc6021e228792db03b27eeded46d4faa9531e461ce",
+      "after_sha256": "sha256:10112e35c734f1f5c302063ed7cff2e4fa8556865fd4545f8360b7e9ab71d9f2",
+      "byte_lengths": {
+        "before": 10418,
+        "after": 11168
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_50626250.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_60407271",
+      "path": "data/catalogue/candidates/ikea_60407271.json",
+      "review": "wardrobe",
+      "review_record_index": 11,
+      "review_coverage": "page_plus_linked_manual_visual_review",
+      "source_refs": [
+        "s30",
+        "s02"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Previously unstored reviewed manual findings, with exact coverage retained.",
+        "Source-backed cabinet front consistent with retained axes."
+      ],
+      "applied_at": "2026-11-28T23:44:46.435273+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:0e7055a1eb4a825d5ba67ebc8edb4f2746532edd45000d231aa637400d87ef0c",
+      "after_sha256": "sha256:da40b5248d7404579d0de45342f17baa4c92b757b5465bce0508619e25714b95",
+      "byte_lengths": {
+        "before": 8607,
+        "after": 10532
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_60407271.before.json",
+      "deferred": [
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_70453762",
+      "path": "data/catalogue/candidates/ikea_70453762.json",
+      "review": "wardrobe",
+      "review_record_index": 12,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s31"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.441787+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:382b7b760d89a57a1c951d6e6b747d64485d5e550002e331cd4ed4e4cd073eb9",
+      "after_sha256": "sha256:c4e39549e1b1811170a49543a4fb91a7fc657de1112aa4a034e1fd9a843324ce",
+      "byte_lengths": {
+        "before": 8582,
+        "after": 8593
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70453762.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_70593606",
+      "path": "data/catalogue/candidates/ikea_70593606.json",
+      "review": "wardrobe",
+      "review_record_index": 13,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s32"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "1 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.449139+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:23d76c57b9c82a4d48eadcf270ed9a56c8945727866a337eb116e4b980889085",
+      "after_sha256": "sha256:f3576c5d7443dd47d9bb91fbd2004e1452c0cdf372b0ac8ef147820f90e60e68",
+      "byte_lengths": {
+        "before": 8728,
+        "after": 9295
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70593606.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_70609914",
+      "path": "data/catalogue/candidates/ikea_70609914.json",
+      "review": "wardrobe",
+      "review_record_index": 14,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s33"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.456582+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:23ea171bb610ecf53d8a00ab974139d5412981705451e435839f42c6365f273a",
+      "after_sha256": "sha256:a2c43850d48106ccfb5a69327a6f97e6e722118f35c8ba64bd025593b74f809f",
+      "byte_lengths": {
+        "before": 7335,
+        "after": 7346
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70609914.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_70610738",
+      "path": "data/catalogue/candidates/ikea_70610738.json",
+      "review": "wardrobe",
+      "review_record_index": 15,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s34"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "1 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.461884+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:c5d912c107db5588879c6c9bfa8b5cae6787451f6fba17edc5ce1e4b997357bb",
+      "after_sha256": "sha256:0df161bcb2e560f3084923117c4389fd9593d5ecc41f2f4561d1607459bda73b",
+      "byte_lengths": {
+        "before": 7317,
+        "after": 7736
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70610738.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_79211702",
+      "path": "data/catalogue/candidates/ikea_79211702.json",
+      "review": "wardrobe",
+      "review_record_index": 16,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s35"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "2 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.466157+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:997efc796b1052bad3c0f0b57ea03e7435682ac1d3e97d0d1c663a295a89f657",
+      "after_sha256": "sha256:3065345173ddf98aa7b6e508b0af1be40db5d0193487effe8327364dcb6795fa",
+      "byte_lengths": {
+        "before": 7092,
+        "after": 7743
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_79211702.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_80400476",
+      "path": "data/catalogue/candidates/ikea_80400476.json",
+      "review": "wardrobe",
+      "review_record_index": 17,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s36"
+      ],
+      "changed_fields": [
+        "complete_for_use",
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Required wall screws/plugs explicitly sold separately."
+      ],
+      "applied_at": "2026-11-28T23:44:46.470967+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:baf36d6184d7e55f09c070b483a38152e01915ce74974d4968ad4a73e1a41852",
+      "after_sha256": "sha256:e23904ce72ee6eeca98872bb4d110481554783b054f3a18ae9676df758f67e98",
+      "byte_lengths": {
+        "before": 7155,
+        "after": 7167
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80400476.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_80575881",
+      "path": "data/catalogue/candidates/ikea_80575881.json",
+      "review": "wardrobe",
+      "review_record_index": 18,
+      "review_coverage": "page_plus_linked_manual_visual_review",
+      "source_refs": [
+        "s37",
+        "s03"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Previously unstored reviewed manual findings, with exact coverage retained."
+      ],
+      "applied_at": "2026-11-28T23:44:46.474737+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:4f43d658b8c92ca6191fdd5b73e68de8fc50aec9b10d0be9bc0b2415f8e64fb0",
+      "after_sha256": "sha256:37b017d9e862a6809d3007ce24055e21b4d53c8431d1dc0b96b8ffc9387099f8",
+      "byte_lengths": {
+        "before": 6824,
+        "after": 8086
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80575881.before.json",
+      "deferred": [
+        "d03",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_80609904",
+      "path": "data/catalogue/candidates/ikea_80609904.json",
+      "review": "wardrobe",
+      "review_record_index": 19,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s38"
+      ],
+      "changed_fields": [
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "2 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.479748+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:75088a56077cb9d64a9118be02d73039e6f19f357deb7c5464be44d9f80ad66e",
+      "after_sha256": "sha256:8df0b266376b17a21d2e96160afad377a2d03f1210bcbe97a612bb9f46d2ee75",
+      "byte_lengths": {
+        "before": 10166,
+        "after": 10825
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80609904.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_80627149",
+      "path": "data/catalogue/candidates/ikea_80627149.json",
+      "review": "wardrobe",
+      "review_record_index": 20,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s39"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.486900+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:f801039a18319dd4ebf8c427ae6fd9eaf7298bd1340f2714c5f6cdce7cbb6a9a",
+      "after_sha256": "sha256:c3ed01ebde53dc73e75d338ab89cdd21f18adb8735292b6107a05b8a47fc318c",
+      "byte_lengths": {
+        "before": 8816,
+        "after": 8827
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80627149.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_80630477",
+      "path": "data/catalogue/candidates/ikea_80630477.json",
+      "review": "wardrobe",
+      "review_record_index": 21,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s40"
+      ],
+      "changed_fields": [
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement."
+      ],
+      "applied_at": "2026-11-28T23:44:46.495527+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:b2a1021bbdf8ce35109303c96242fc43197d27814c930fd0b514f215a4784f9e",
+      "after_sha256": "sha256:b64c18335ca969ea753c261082028f9a8afb84aee5d3eee2b4c82a91df81f85f",
+      "byte_lengths": {
+        "before": 7171,
+        "after": 7182
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80630477.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_90493446",
+      "path": "data/catalogue/candidates/ikea_90493446.json",
+      "review": "wardrobe",
+      "review_record_index": 22,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s41"
+      ],
+      "changed_fields": [
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Required wall screws/plugs explicitly sold separately.",
+        "2 previously unstored page construction/use excerpts."
+      ],
+      "applied_at": "2026-11-28T23:44:46.499915+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:60baafae8a712a9dad383bedac26cfbe7dff093a939eb7a574f80efba9d2ab3b",
+      "after_sha256": "sha256:8bfe7ae5ac7772a2963a78953f76c1727639700c26f01335325587fbb6f302b8",
+      "byte_lengths": {
+        "before": 11376,
+        "after": 11901
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_90493446.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_90602803",
+      "path": "data/catalogue/candidates/ikea_90602803.json",
+      "review": "wardrobe",
+      "review_record_index": 23,
+      "review_coverage": "product_page_triage_only",
+      "source_refs": [
+        "s42"
+      ],
+      "changed_fields": [
+        "complete_for_use",
+        "installation"
+      ],
+      "rationale": [
+        "Explicit wall-restraint requirement.",
+        "Required wall screws/plugs explicitly sold separately."
+      ],
+      "applied_at": "2026-11-28T23:44:46.507727+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:1dd15746d6e7bb55e74c592caf28d873eac5d165645d4f24b8324afcc18a4f0e",
+      "after_sha256": "sha256:4af1f91e18d1663686279dd51ce072e14effbc949f856e9aa4bd9c81d8cdb5ee",
+      "byte_lengths": {
+        "before": 7143,
+        "after": 7155
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_90602803.before.json",
+      "deferred": [
+        "d01",
+        "d02"
+      ]
+    },
+    {
+      "product_id": "ikea_10588801",
+      "path": "data/catalogue/candidates/ikea_10588801.json",
+      "review": "chair",
+      "review_record_index": 0,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s43",
+        "s07"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:47:32.546535+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:7a8a51ea276f23b7b706a9c9b178db64c4dd33c08446284a422ee1d43dfc4853",
+      "after_sha256": "sha256:8c89b18c172dee3b67b5d9ba0286bbd2acbfc08bed6fad473b65ccbd6d4039c8",
+      "byte_lengths": {
+        "before": 5156,
+        "after": 7191
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_10588801.before.json",
+      "deferred": [
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_19445469",
+      "path": "data/catalogue/candidates/ikea_19445469.json",
+      "review": "chair",
+      "review_record_index": 1,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s44",
+        "s06",
+        "s15"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Original 90 cm label is not proof of maximum height."
+      ],
+      "applied_at": "2026-11-28T23:47:32.547317+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:08ad650376f3468b1a9d5b3a898769e2f936d2fe710fd3ea8127bf544afa93a5",
+      "after_sha256": "sha256:f4163f17fa0f37c115dffc3a6bcaafb69f82af0d3b66e097f3fe06b43263f5ae",
+      "byte_lengths": {
+        "before": 6739,
+        "after": 8699
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_19445469.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_20522032",
+      "path": "data/catalogue/candidates/ikea_20522032.json",
+      "review": "chair",
+      "review_record_index": 2,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s45",
+        "s11",
+        "s17"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "5 previously unstored page movement/adjustment excerpts.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:44:46.523130+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:1a1d1cd9e42a38cc87a46eaedc2366eda2589a902d031aabc90a9952b8103683",
+      "after_sha256": "sha256:6ac8bf67724a578960e144f96cb39271f7aa7f110fea2255f2800c9b6101e8ff",
+      "byte_lengths": {
+        "before": 5422,
+        "after": 8395
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_20522032.before.json",
+      "deferred": [
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_30280004",
+      "path": "data/catalogue/candidates/ikea_30280004.json",
+      "review": "chair",
+      "review_record_index": 3,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s46",
+        "s10",
+        "s16"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "1 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:47:32.547966+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:f097ba72b23bafa947371fcd4b819bf3078351846ca5b9fa30e3c9d6fab2fb73",
+      "after_sha256": "sha256:db60757cda4b697f1c53457cb2a6e5a76f989ee602d6792ca04daabc1de8eef9",
+      "byte_lengths": {
+        "before": 5183,
+        "after": 7109
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_30280004.before.json",
+      "deferred": [
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_49508200",
+      "path": "data/catalogue/candidates/ikea_49508200.json",
+      "review": "chair",
+      "review_record_index": 4,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s47",
+        "s12",
+        "s05",
+        "s14",
+        "s18"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Previously reviewed missing overall height and 68/67 cm base discrepancy retained without changing dimensions."
+      ],
+      "applied_at": "2026-11-28T23:47:32.548471+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:1210c450c397994b6e3a73aae4b3cfad8f195b154098e9d196700c70475d5eb2",
+      "after_sha256": "sha256:27a8800deaa536e546142f7351d848a645cecd4218430b243d22fd0ad6c74f90",
+      "byte_lengths": {
+        "before": 6113,
+        "after": 9375
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_49508200.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_50308686",
+      "path": "data/catalogue/candidates/ikea_50308686.json",
+      "review": "chair",
+      "review_record_index": 5,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s48"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.548982+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:de4e38d0b29054f9de992e618d0f628b630b52f35139bdb06798f029a22a3647",
+      "after_sha256": "sha256:33d47df23836e414e7e744062160b9a95306d1cd890e3eac7156bd052a9c6a09",
+      "byte_lengths": {
+        "before": 5006,
+        "after": 5687
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_50308686.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_50573591",
+      "path": "data/catalogue/candidates/ikea_50573591.json",
+      "review": "chair",
+      "review_record_index": 6,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s49",
+        "s04"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "1 previously unstored page movement/adjustment excerpts.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:44:46.543024+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:1e63487034daee214a4ef9798cc246fc332adea38e06e5f9a924df3a3a8fe379",
+      "after_sha256": "sha256:55f24b1e1160b6c00f17266088f872887c6dd1152cde9fb22cf0c6462bcd1422",
+      "byte_lengths": {
+        "before": 5100,
+        "after": 6916
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_50573591.before.json",
+      "deferred": [
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_60493546",
+      "path": "data/catalogue/candidates/ikea_60493546.json",
+      "review": "chair",
+      "review_record_index": 7,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s50"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.549426+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:e43bbda1cc9f29385f47d9b0740f5bf7e98bc5afd3bf79cbc82a1fe735da8390",
+      "after_sha256": "sha256:8b90501592bbde4e223ebea4b2701da23f9a03bc11f54797e8a73092e614b352",
+      "byte_lengths": {
+        "before": 5253,
+        "after": 5956
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_60493546.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_60538955",
+      "path": "data/catalogue/candidates/ikea_60538955.json",
+      "review": "chair",
+      "review_record_index": 8,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s51"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "4 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.549832+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:ebdfb73cd2bf7d47be7fa701292ce6c87a1cd189d3ffb0dc5f6a33e131d5c75c",
+      "after_sha256": "sha256:d94b2814bd05c16e90ce6618c72d418ac0b3e2e813139744e50e83545e17cffb",
+      "byte_lengths": {
+        "before": 5320,
+        "after": 6481
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_60538955.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_70261150",
+      "path": "data/catalogue/candidates/ikea_70261150.json",
+      "review": "chair",
+      "review_record_index": 9,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s52",
+        "s08"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:47:32.550549+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:05a06c2073e211de14aae1a44b21e782ea628cf6455fbb165949e45e9f9becb1",
+      "after_sha256": "sha256:c1c8bf3fc8eb1389e412fe35167cbd78cbf9dc0bf4ac1cd2638cba61aa5f440f",
+      "byte_lengths": {
+        "before": 5168,
+        "after": 7254
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70261150.before.json",
+      "deferred": [
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_70367458",
+      "path": "data/catalogue/candidates/ikea_70367458.json",
+      "review": "chair",
+      "review_record_index": 10,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s53"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.551053+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:c66dc3b8bac63d0d0e69a9871370cbe0f452e5c6f6b9c7be29d6d7c8bc737fe6",
+      "after_sha256": "sha256:6013fba153c0f128a346afac7286a032edfcda76b7b859c6eee4ac826d3ea459",
+      "byte_lengths": {
+        "before": 5028,
+        "after": 5711
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70367458.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_70489389",
+      "path": "data/catalogue/candidates/ikea_70489389.json",
+      "review": "chair",
+      "review_record_index": 11,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s54"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.552081+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:7dd99252f372706a9fa1d748b0b9786f079b59c72c70c3014151400b388d04b2",
+      "after_sha256": "sha256:10f5ea37a7e1de19bbe20baaa75f30c63d0342b77b61a02b39ae3041f8ff96ea",
+      "byte_lengths": {
+        "before": 5190,
+        "after": 5890
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70489389.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_70492202",
+      "path": "data/catalogue/candidates/ikea_70492202.json",
+      "review": "chair",
+      "review_record_index": 12,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s55"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "3 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.552488+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:49624e477cac2a6892f25fc3a05fec91fa57b843cb6ccc77c2811a8f296d68bd",
+      "after_sha256": "sha256:b8616e2cbb492acacca9b968256bdae7afa90300d544d693b672f5b1594e8cb9",
+      "byte_lengths": {
+        "before": 5345,
+        "after": 6173
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_70492202.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_80510639",
+      "path": "data/catalogue/candidates/ikea_80510639.json",
+      "review": "chair",
+      "review_record_index": 13,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s56"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "4 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.552889+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:98a8d48f915c4dedf1ccd59aef815682e501ff9fb0a48e3cd7f03e49d5ef0777",
+      "after_sha256": "sha256:bdd16824542ef23454dc9a1fb35c9b207414851453cc44d992629f4a95b7eae7",
+      "byte_lengths": {
+        "before": 5334,
+        "after": 6435
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80510639.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_80613393",
+      "path": "data/catalogue/candidates/ikea_80613393.json",
+      "review": "chair",
+      "review_record_index": 14,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s57",
+        "s13"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "4 previously unstored page movement/adjustment excerpts.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:44:46.593548+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:a0399baa6d198e84ee7be7ada87fdd0634bdf1e3f17506548398304593cc7655",
+      "after_sha256": "sha256:f9e4919635224cae400134f7d04b9eca42f989539abb352406dd712fda8385ea",
+      "byte_lengths": {
+        "before": 5603,
+        "after": 8210
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_80613393.before.json",
+      "deferred": [
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_89177566",
+      "path": "data/catalogue/candidates/ikea_89177566.json",
+      "review": "chair",
+      "review_record_index": 15,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s58"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "2 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.553821+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:55886e4f83d679615bd75a2b1cb485130771f650aea99297be60dbe3170710ac",
+      "after_sha256": "sha256:4effa991a1a56d88f634159d66555a62b7527ebbf79b236fac4d0aa16a56b31c",
+      "byte_lengths": {
+        "before": 8553,
+        "after": 9228
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_89177566.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_90507603",
+      "path": "data/catalogue/candidates/ikea_90507603.json",
+      "review": "chair",
+      "review_record_index": 16,
+      "review_coverage": "page-only triage; no manual acquired",
+      "source_refs": [
+        "s59"
+      ],
+      "changed_fields": [
+        "use_evidence"
+      ],
+      "rationale": [
+        "3 previously unstored page movement/adjustment excerpts; repeated/generic prose omitted."
+      ],
+      "applied_at": "2026-11-28T23:47:32.554260+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:88c2357255319643dd018c8c4faff58c2c1638fcf8eca7fdefdf66db818af6d2",
+      "after_sha256": "sha256:064148836c54042abde70056f91b87d02a0599e6f5c1779ecf9e925266c8f218",
+      "byte_lengths": {
+        "before": 5279,
+        "after": 6113
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_90507603.before.json",
+      "deferred": [
+        "d05",
+        "d04"
+      ]
+    },
+    {
+      "product_id": "ikea_90571528",
+      "path": "data/catalogue/candidates/ikea_90571528.json",
+      "review": "chair",
+      "review_record_index": 17,
+      "review_coverage": "page plus selected assembly manual(s)",
+      "source_refs": [
+        "s60",
+        "s09"
+      ],
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "rationale": [
+        "4 previously unstored page movement/adjustment excerpts.",
+        "Selected assembly-manual construction/operation findings retained without completeness or motion bounds.",
+        "Nominal seat front established by exact chair assembly and retained axes."
+      ],
+      "applied_at": "2026-11-28T23:44:46.612788+00:00",
+      "eligible": false,
+      "before_sha256": "sha256:dbcad4aa01e0622af191251f181bf08c72cbf20c3e8ebbddbc0dfd542dfa67a7",
+      "after_sha256": "sha256:d334dbf74d5d1271480cb2b49c01a8fec5e189f9355bef76892cef771c4d51f7",
+      "byte_lengths": {
+        "before": 5300,
+        "after": 7858
+      },
+      "original_cache": ".roomcraft-cache/remaining-use-integration-2026-11-29/ikea_90571528.before.json",
+      "deferred": [
+        "d04"
+      ]
+    }
+  ],
+  "preserved_for_every_record": [
+    "price and dates",
+    "dimensions and evidence",
+    "image identity",
+    "stock and dates",
+    "packaging",
+    "required component identities and recipes",
+    "styles",
+    "clearance",
+    "numeric wall anchoring",
+    "delivery",
+    "approval",
+    "original use-evidence prefix"
+  ],
+  "validator": {
+    "as_of": "2026-11-28T23:47:32.637745+00:00",
+    "postal_code": "80331",
+    "snapshot_id": "sha256:dac6139bc8155d31777486cc05577f36938d830e91b0960dd54af03dfa0ba7f5",
+    "policy": {
+      "path": "data/catalogue/draft-beta-policy.json",
+      "bytes": 1973,
+      "sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017"
+    },
+    "policy_archived_at": {
+      "path": ".roomcraft-cache/remaining-use-integration-2026-11-29/policy-at-validation.json",
+      "bytes": 1973,
+      "sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017"
+    },
+    "assessed": 42,
+    "eligible": 0,
+    "issue_counts": {
+      "policy:UNREVIEWED": 42,
+      "product:UNREVIEWED": 42,
+      "clearance:MISSING": 42,
+      "access_evidence:MISSING": 33,
+      "delivery_rule_id:MISSING": 42,
+      "style_tags:UNSUPPORTED": 42,
+      "access_sides:MISSING": 33,
+      "components:INCOMPLETE_PRODUCT": 42,
+      "installation:MISSING": 42,
+      "availability:UNAVAILABLE": 42,
+      "availability:DESTINATION": 42,
+      "availability:STALE": 42,
+      "delivery:MISSING": 42,
+      "dimensions:MISSING": 1
+    },
+    "result_canonical_sha256": "sha256:84308ea350bfefff57dc60e0e0368d3662159621c41d8b9b015fbbe6f8ba82b4"
+  },
+  "checks": {
+    "schema": "42/42 passed",
+    "validator": "42/42 blocked; zero snapshots",
+    "focused_tests_receipts_whitespace": {
+      "receipt_checks": 148,
+      "semantic_preservation_chains": 42,
+      "source_dates_preserved": true,
+      "validator_replay": "Exact snapshot hash and all 42 issue sets; zero snapshots",
+      "regression_command": "uv run pytest api/tests/test_catalogue.py api/tests/test_catalogue_clearance.py",
+      "tests_passed": 86,
+      "whitespace_files_passed": 44,
+      "git_diff_check": "passed"
+    }
+  },
+  "deferred_conclusions": {
+    "d01": "Page triage only: complete mechanisms/configuration and canonical axes remain unreviewed.",
+    "d02": "No quantified wall gaps/overhead, complete movement allowance or clearance heuristic applied.",
+    "d03": "Required access sides await BRUKSVARA exterior-hook configuration.",
+    "d04": "No freestanding/completeness inference, no_motion, swivel radius, tilt/rolling allowance or fixed-chair heuristic applied.",
+    "d05": "Canonical front not promoted from page-only coverage, base-only manual or missing/conflicting whole-chair dimensions."
+  }
+}

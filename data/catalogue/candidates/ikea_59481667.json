@@ -1,0 +1,257 @@
+{
+  "id": "ikea_59481667",
+  "retailer_id": "ikea_de",
+  "variant_id": "59481667",
+  "product_url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+  "title": "KALLAX / LAGKAPTEN Schreibtischkombination - weiß/Eicheneff wlas 77x159x147 cm",
+  "category": "desk",
+  "style_tags": [
+    "appearance_oak_effect"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas__1090549_pe862086_s5.jpg",
+  "image_sha256": "sha256:fad4bd91267191ddc6789a72055106dbc8f1792cfcbe96f9a5778a93224c3cb4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+    "observed_at": "2026-11-28T17:40:52.598171Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"594.816.67\",\"name\":\"KALLAX / LAGKAPTEN Schreibtischkombination - weiß/Eicheneff wlas 77x159x147 cm\",\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "76.5",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "159",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "146.5",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"},\"assembled_measurements\":{\"Breite\":\"76.5 cm\",\"Tiefe\":\"159 cm\",\"Höhe\":\"146.5 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "119.98",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"119.98\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Dieses Möbelstück sollte von zwei Personen montiert werden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-eicheneff-wlas__AA-2703433-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.802030+00:00",
+      "locator": "pp. 2, 13-30; complete manual pp. 1-36",
+      "excerpt": "Wall fixing mandatory; wall screws/plugs not supplied. Fixed open shelf; upright installation/restraints shown separately from horizontal alternative."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.311476+00:00",
+      "locator": "pp. 4-8; complete manual pp. 1-12",
+      "excerpt": "Two legs and rigid bars/brackets screw the top to the upright shelf; not a hinged/folding tabletop."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.371491+00:00",
+      "locator": "pp. 5-8; complete manual pp. 1-8",
+      "excerpt": "Mounting plate fixed to top; height adjusted by rotation and locked."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-eicheneff-wlas__AA-2703433-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.802030+00:00",
+      "locator": "pp. 2, 13-30; complete manual pp. 1-36; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Rigid open eight-cubby KALLAX shelf joined to LAGKAPTEN top by INLAGG bars/brackets, with two height-locking OLOV legs.\", \"configuration\": \"Upright 146.5 cm shelf configuration with open cubbies, listed tabletop/connector kit and two OLOV legs; tabletop height set and legs locked at assembly. Horizontal shelf orientation and optional KALLAX inserts excluded.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Sold combination includes shelf, top, connector kit and two legs. Wall-specific screws/plugs are additional and unresolved; parts completeness does not establish installed usability.\", \"front_and_axes_status\": {\"status\": \"configuration decision pending\", \"source_width_cm\": \"76.5\", \"source_depth_cm\": \"159\", \"source_height_cm\": \"146.5\", \"front\": null, \"normalization_applied\": false, \"interpretation\": \"Source rectangle is shelf-width by projecting-table length. With chair at the free narrow table end, retain 76.5 x 159 and place shelf anchoring behind it. Seating along a long tabletop edge would instead use a 159 x 76.5 rectangle and rotate shelf-anchor/retrieval sides. The product photo establishes this arrangement but does not choose user seating or demonstrate reachability of cubbies obstructed by the tabletop.\"}, \"remaining_mechanism_limit\": \"fixed mechanism evidence supports zero normal mechanism motion; whole usable/anchored configuration remains unresolved\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "observed_at": "2026-11-28T17:40:52.598171+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 59481667 / style-review-2026-11-28.json records[56] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 59481667, field name\",\"value\":\"KALLAX / LAGKAPTEN Schreibtischkombination - weiß/Eicheneff wlas 77x159x147 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 59481667, field color\",\"value\":\"beige\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 59481667, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"appearance_oak_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eicheneff\",\"normalization\":\"Literal oak-imitation/effect wording; no solid oak claim.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_beige\"],\"title_tags_used\":[\"colour_white\"],\"action\":\"Withhold colour tag proposals until component colour scope is reviewed; original white/oak-effect title and beige filter both retained.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"source_abbreviation_wlas_retained_unexpanded\",\"colour_scope_ambiguous_colour_tags_withheld\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "149",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 003.245.18 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"003.245.18\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"149 cm\",\"Gewicht\":\"20.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+          "observed_at": "2026-11-28T17:40:52.598171Z",
+          "locator": "#SEC_measurements-packaging / 003.245.18 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"003.245.18\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"149 cm\",\"Gewicht\":\"20.30 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "60",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "120",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 504.606.69 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"504.606.69\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "8.76",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+          "observed_at": "2026-11-28T17:40:52.598171Z",
+          "locator": "#SEC_measurements-packaging / 504.606.69 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"504.606.69\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 505.223.75 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.223.75\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"41 cm\",\"Gewicht\":\"0.87 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "0.87",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+          "observed_at": "2026-11-28T17:40:52.598171Z",
+          "locator": "#SEC_measurements-packaging / 505.223.75 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"505.223.75\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"41 cm\",\"Gewicht\":\"0.87 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 102.643.02 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"102.643.02\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"11 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"58 cm\",\"Gewicht\":\"1.34 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "1.34",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+          "observed_at": "2026-11-28T17:40:52.598171Z",
+          "locator": "#SEC_measurements-packaging / 102.643.02 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"102.643.02\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"11 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"58 cm\",\"Gewicht\":\"1.34 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

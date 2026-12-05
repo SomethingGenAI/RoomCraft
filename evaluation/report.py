@@ -14,17 +14,19 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from roomcraft_schema import SolveLimits, compute_input_hash
+from roomcraft_schema import Plan, Room, SolveLimits, VerificationContext, compute_input_hash
 from roomcraft_solver.checker import context_hash
 
 from .benchmark import BenchmarkCase, CaseResult
 from .benchmark import summarize as summarize_engine
 from .dataset import read_regular_bytes
+from .feng_shui import RULE_IDS, PairEvaluation, assert_input_parity
+from .feng_shui import summarize as summarize_pairs
 from .final import LIMITATIONS as FINAL_LIMITATIONS
 from .final import FinalRequestResult, RoomEngineExpectations, summarize_final
 from .freeze import EvaluationCase, FreezeManifest, RoomInput
 
-Kind = Literal["engine-dev", "final-engine"]
+Kind = Literal["engine-dev", "feng-shui-dev", "final-engine"]
 Hash = Annotated[str, Field(pattern=r"^sha256:[0-9a-f]{64}$")]
 Count = Annotated[int, Field(ge=1, le=1000)]
 MAX_FILE_BYTES = 16 * 1024 * 1024
@@ -80,6 +82,22 @@ class _EngineManifest(_ManifestBase):
     selected_case_count: Count
     input_files: dict[str, Hash]
     cases: dict[str, Hash]
+
+
+class _PairIdentity(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    standard: Hash
+    enabled: Hash
+    hard_inputs: Hash
+
+
+class _PairManifest(_ManifestBase):
+    scope: Literal["synthetic_engine_feng_shui_on_off_development_only"]
+    selected_pair_count: Count
+    input_file_hashes: dict[str, Hash]
+    fixture_semantics: str
+    run_order: str
+    cases: dict[str, _PairIdentity]
 
 
 class _CodeIdentity(BaseModel):
@@ -278,23 +296,158 @@ def _registered(ids: list[str], cases: dict[str, object], selected: int, full: i
         raise ReportError("missing, duplicate, extra or miscounted registered rows")
 
 
+def _case(value: object) -> BenchmarkCase:
+    if not isinstance(value, dict) or set(value) != {
+        "case_id",
+        "source_group",
+        "variant",
+        "room",
+        "selection",
+        "context",
+        "limits",
+    }:
+        raise ReportError("malformed captured paired inputs")
+    return BenchmarkCase(
+        value["case_id"],
+        value["source_group"],
+        value["variant"],
+        Room.model_validate_json(_bytes(value["room"]), strict=True),
+        Plan.model_validate_json(_bytes(value["selection"]), strict=True),
+        VerificationContext.model_validate_json(_bytes(value["context"]), strict=True),
+        SolveLimits.model_validate_json(_bytes(value["limits"]), strict=True),
+    )
+
+
+def _paired_row(
+    row: PairEvaluation, identity: _PairIdentity, capture: _Capture, limits: SolveLimits
+) -> None:
+    arms = (row.standard, row.enabled)
+    for arm in arms:
+        _engine_row(arm.engine)
+        if arm.engine.case_id != row.case_id or arm.engine.source_group != row.source_group:
+            raise ReportError("paired and arm identities disagree")
+        if arm.assessment_state == "scored":
+            check, assessment = arm.scoring_check, arm.assessment
+            if (
+                not arm.engine.recheck_passed
+                or check is None
+                or not check.passed
+                or assessment is None
+                or arm.assessment_error_type is not None
+                or (assessment.input_hash, assessment.context_hash)
+                != (check.input_hash, check.context_hash)
+            ):
+                raise ReportError("scored arm lacks matching recorded check and assessment")
+            keys = [(r.item_id, r.rule_id) for r in assessment.rules]
+            if len(keys) != len(set(keys)) or any(i != "bed" or r not in RULE_IDS for i, r in keys):
+                raise ReportError("duplicate or unexpected paired rule identities")
+        elif arm.assessment_state == "no_released_plan" and arm.engine.released:
+            raise ReportError("assessment state disagrees with released plan")
+        elif arm.assessment_state == "error" and arm.assessment_error_type is None:
+            raise ReportError("assessment error lacks an error type")
+    if (row.standard.engine.input_hash, row.enabled.engine.input_hash, row.hard_inputs_hash) != (
+        identity.standard,
+        identity.enabled,
+        identity.hard_inputs,
+    ):
+        raise ReportError("paired input hashes disagree with registration")
+    payload = capture.json(f"inputs/{row.case_id}.json")
+    if not isinstance(payload, dict) or set(payload) != {"standard", "enabled"}:
+        raise ReportError("paired input file needs both arms")
+    a, b = _case(payload["standard"]), _case(payload["enabled"])
+    if (a.input_hash(), b.input_hash(), assert_input_parity(a, b)) != (
+        identity.standard,
+        identity.enabled,
+        identity.hard_inputs,
+    ):
+        raise ReportError("captured paired inputs disagree with registration")
+    for name, case, arm in zip(("standard", "enabled"), (a, b), arms, strict=True):
+        if (case.id, case.source_group, case.variant, case.context.budget_cents) != (
+            arm.engine.case_id,
+            arm.engine.source_group,
+            arm.engine.variant,
+            arm.engine.budget_cents,
+        ):
+            raise ReportError("captured paired inputs disagree with raw row identity")
+        if case.limits != limits:
+            raise ReportError("captured paired limits disagree with manifest")
+        raw = capture.read(f"raw/{row.case_id}/{name}.json")
+        _json(raw)
+        if CaseResult.model_validate_json(raw, strict=True) != arm.engine:
+            raise ReportError("paired arm disagrees with separately recorded raw engine artifact")
+        if arm.engine.released:
+            final = arm.engine.recovery.attempts[-1].result
+            expected_hash = compute_input_hash(final.plan, case.room)
+            if final.report.input_hash != expected_hash:
+                raise ReportError("recorded paired plan hash does not bind the captured room/plan")
+            if arm.scoring_check and arm.scoring_check.input_hash != expected_hash:
+                raise ReportError("paired scoring check does not bind the captured room/plan")
+            if arm.engine.recheck_passed and final.report.context_hash != context_hash(
+                case.context
+            ):
+                raise ReportError("claimed engine pass does not bind the captured arm context")
+            if arm.assessment_state == "scored":
+                # Both unchanged layouts are scored under the enabled context. It differs
+                # only in soft preferences, which cannot change fit findings or money.
+                if arm.scoring_check.context_hash != context_hash(b.context):
+                    raise ReportError(
+                        "claimed scoring pass does not bind the captured enabled context"
+                    )
+                ignored = {"checked_at", "context_hash"}
+                if arm.scoring_check.model_dump(exclude=ignored) != final.report.model_dump(
+                    exclude=ignored
+                ):
+                    raise ReportError(
+                        "scoring check contradicts the recorded unchanged plan report"
+                    )
+
+
 def _load(capture: _Capture, kind: Kind) -> tuple[dict, list[CaseResult], int, int, bool | None]:
     manifest_bytes = capture.read("manifest.json")
     _json(manifest_bytes)
-    manifest = _EngineManifest.model_validate_json(manifest_bytes, strict=True)
-    rows = _rows(capture, "requests.jsonl", CaseResult)
-    _registered(
-        [r.case_id for r in rows],
-        manifest.cases,
-        manifest.selected_case_count,
-        manifest.full_case_count,
-    )
-    for row in rows:
-        _engine_row(row)
-        if row.input_hash != manifest.cases[row.case_id]:
-            raise ReportError("raw input hash disagrees with manifest registration")
-    summary = summarize_engine(rows)
-    selected, full, usable = len(rows), manifest.full_case_count, None
+    if kind == "engine-dev":
+        manifest = _EngineManifest.model_validate_json(manifest_bytes, strict=True)
+        rows = _rows(capture, "requests.jsonl", CaseResult)
+        _registered(
+            [r.case_id for r in rows],
+            manifest.cases,
+            manifest.selected_case_count,
+            manifest.full_case_count,
+        )
+        for row in rows:
+            _engine_row(row)
+            if row.input_hash != manifest.cases[row.case_id]:
+                raise ReportError("raw input hash disagrees with manifest registration")
+        summary = summarize_engine(rows)
+        selected, full, usable = len(rows), manifest.full_case_count, None
+    else:
+        manifest = _PairManifest.model_validate_json(manifest_bytes, strict=True)
+        pairs = _rows(capture, "pairs.jsonl", PairEvaluation)
+        _registered(
+            [p.case_id for p in pairs],
+            manifest.cases,
+            manifest.selected_pair_count,
+            manifest.full_case_count,
+        )
+        registration_order = list(manifest.cases)
+        for pair in pairs:
+            index = registration_order.index(pair.case_id)
+            expected = "enabled_then_standard" if index % 2 else "standard_then_enabled"
+            if pair.run_order != expected:
+                raise ReportError("pair run order disagrees with registered alternating order")
+            _paired_row(pair, manifest.cases[pair.case_id], capture, manifest.limits)
+        summary = summarize_pairs(pairs)
+        summary["code_unchanged_during_run"] = (
+            capture.json("source-hashes-after.json") == manifest.source_hashes
+        )
+        summary["input_files_unchanged_during_run"] = (
+            capture.json("input-hashes-after.json") == manifest.input_file_hashes
+        )
+        usable = (
+            summary["code_unchanged_during_run"] and summary["input_files_unchanged_during_run"]
+        )
+        rows = [arm.engine for p in pairs for arm in (p.standard, p.enabled)]
+        selected, full = len(pairs), manifest.full_case_count
     claimed = capture.json("summary.json")
     if _bytes(claimed) != _bytes(summary):
         raise ReportError("claimed summary differs from regenerated raw-row summary")
@@ -510,7 +663,11 @@ class _Table:
 
 def _tables(summary: dict, rows: list[CaseResult], kind: Kind) -> list[_Table]:
     tables = []
-    engines = {"engine": summary}
+    engines = (
+        {"engine": summary}
+        if kind == "engine-dev"
+        else {arm: summary[arm]["engine"] for arm in ("standard", "enabled")}
+    )
     for name, engine in engines.items():
         tables.append(
             _Table(
@@ -563,6 +720,55 @@ def _tables(summary: dict, rows: list[CaseResult], kind: Kind) -> list[_Table]:
                 [(key, engine["revision_rounds"].get(key, 0)) for key in range(4)],
             )
         )
+    if kind == "feng-shui-dev":
+        tables.append(
+            _Table(
+                "Paired plan availability, all registered pairs",
+                ("Category", "Count", "All pairs"),
+                [
+                    (key, value, summary["requested_pairs"])
+                    for key, value in summary["paired_plan_found"].items()
+                ],
+            )
+        )
+        comparison = summary["conditional_penalty_comparison"]
+        tables.append(
+            _Table(
+                "Penalty comparison: both verified and all rules assessed only",
+                ("Category", "Count", "Assessed pairs"),
+                [
+                    (key, comparison[key], comparison["pairs"])
+                    for key in ("enabled_lower", "equal", "enabled_higher")
+                ],
+            )
+        )
+        tables.append(
+            _Table(
+                "Pair exclusions remain visible",
+                ("Measure", "Count"),
+                [
+                    ("Incomparable penalty pairs", summary["incomparable_penalty_pairs"]),
+                    ("All registered pairs", summary["requested_pairs"]),
+                ],
+            )
+        )
+        for arm in ("standard", "enabled"):
+            rules = summary[arm]["rules"]
+            keys = (
+                "expected",
+                "assessed",
+                "satisfied",
+                "unsatisfied",
+                "not_assessed_including_missing",
+                "missing_report_or_rule",
+            )
+            tables.append(
+                _Table(
+                    f"{arm}: every rule and missing category",
+                    ("Rule", *keys),
+                    [(rule, *(rules[rule][key] for key in keys)) for rule in RULE_IDS],
+                )
+            )
     tables.append(
         _Table(
             "Every recorded request (standard then enabled for each pair)",
@@ -795,7 +1001,7 @@ def export_report(
     final_evaluation_request: str | None = None,
 ) -> dict[str, str]:
     """Export captured evidence; final authorization/digest gates precede every source read."""
-    if kind not in ("engine-dev", "final-engine"):
+    if kind not in ("engine-dev", "feng-shui-dev", "final-engine"):
         raise ReportError("unsupported scope; stress, baseline and K4 exports are not implemented")
     if kind == "final-engine":
         if not isinstance(final_evaluation_request, str) or not final_evaluation_request.strip():
@@ -894,7 +1100,9 @@ def export_report(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("engine-dev", "final-engine"), required=True)
+    parser.add_argument(
+        "--kind", choices=("engine-dev", "feng-shui-dev", "final-engine"), required=True
+    )
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-sha256")

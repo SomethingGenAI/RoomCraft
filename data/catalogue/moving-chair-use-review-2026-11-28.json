@@ -1,0 +1,2492 @@
+{
+  "review_id": "moving-chair-use-review-2026-11-28",
+  "review_date": "2026-11-28",
+  "status": "Source evidence and page-only triage; no physical validation, policy or product approval.",
+  "scope": "All 18 acquired chair candidates other than the eight previously reviewed fixed chairs; none omitted for incomplete data.",
+  "counts": {
+    "candidates": 18,
+    "with_selected_assembly_manual_review": 9,
+    "page_only_candidates": 9,
+    "exact_pdf_urls_acquired": 14,
+    "unique_pdf_byte_groups": 12,
+    "unique_assembly_byte_groups": 9,
+    "unique_care_byte_groups": 3,
+    "unique_pdf_pages_visually_inspected": 166,
+    "source_quantified_complete_movement_envelopes": 0,
+    "candidates_changed": 0,
+    "candidates_approved": 0
+  },
+  "method": [
+    "Reused exact cached acquisition pages and original source receipts; scoped product details and document anchors exclude recommendation and customer-review content.",
+    "Acquired 14 exact official PDF URLs with bounded urllib requests; byte-identical white/black MALSKÄR copies retain separate URL receipts and share visual review.",
+    "Rendered all 12 unique PDFs with pdftoppm and extracted text with pdftotext; review covers construction, operating diagrams and English/German wording, not translation of every language or certification.",
+    "Original acquisition candidate hash and current review candidate hash are distinct snapshots; this review did not change candidates.",
+    "A linked PDF with no receipt was not acquired or inspected. A candidate with selected manual review is not a claim that every linked manual was read.",
+    "No pixel estimates, generic swivel radii, inferred tilt angles, model calls, database writes, eligibility mutations or external-service writes."
+  ],
+  "shared_interpretation": [
+    "All 18 need a quantified swivel/use envelope; 17 selected variants have casters, while KRYLBO has fixed glides and still swivels.",
+    "14 product pages describe tilt. The two MALSKÄR combinations, SKRUVSTA and KRYLBO do not specify/show a normal rocking operation in the reviewed sources; this is not proof of zero elastic movement.",
+    "Four allowed placement headings (0/90/180/270 degrees) do not model continuous physical chair rotation.",
+    "Width/depth labels do not locate the swivel axis or bound tilted headrests/arms. A radius derived from an assumed central pivot is unsupported.",
+    "Four rectangular side strips do not automatically cover diagonal corner sweeps; any future envelope representation must include those swept regions.",
+    "Caster brakes described as engaging when unoccupied do not prevent occupied rolling. A maximum allowed rolling displacement is a use-policy choice needing validation.",
+    "Under a sloped roof, check furniture height over every allowed moving position and keep seated/standing human headroom separate. Current labels alone do not establish that use volume.",
+    "Price, delivery, local availability, style and all other intake requirements are outside this targeted review; unchanged candidates remain unapproved."
+  ],
+  "manual_receipts": [
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.822229+00:00",
+      "sha256": "sha256:b9b19f1407bb2c39240d36ae8c01cde27234914495fd38681991ba1ca7c15630",
+      "bytes": 2797922,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/e4c60e74d3426119.pdf",
+      "id": "e4c60e74d3426119",
+      "kind": "assembly",
+      "representative_visual_review": "e4c60e74d3426119",
+      "byte_identical_to": null,
+      "pdf_page_count": 12,
+      "printed_revision": "AA-2391489-5",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            4,
+            5
+          ],
+          "finding": "Four separate fixed-glide feet bolted to hub; gas column."
+        },
+        {
+          "pages": [
+            6,
+            7,
+            8
+          ],
+          "finding": "Seat/back connection, seat on column and height lever; no rocking operation shown."
+        },
+        {
+          "pages": [
+            9,
+            10,
+            11
+          ],
+          "finding": "Gas-lift repair warning: trained personnel only."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-schwarz__AA-2205228-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-schwarz__AA-2205228-3-2.pdf",
+      "observed_at": "2026-11-28T21:58:58.660960+00:00",
+      "sha256": "sha256:dbe5c9ff3921af246eb158568f8c27c8858985fa5f419ec21af5e34602033f63",
+      "bytes": 2219124,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/0c7bf0a2c74a87a0.pdf",
+      "id": "0c7bf0a2c74a87a0",
+      "kind": "assembly",
+      "representative_visual_review": "0c7bf0a2c74a87a0",
+      "byte_identical_to": null,
+      "pdf_page_count": 16,
+      "printed_revision": "AA-2205228-3",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "finding": "Five-leg caster base, gas lift and repair warning."
+        },
+        {
+          "pages": [
+            10,
+            11
+          ],
+          "finding": "Generic seat plate and height lever; no tilt operation shown."
+        },
+        {
+          "pages": [
+            12
+          ],
+          "finding": "Safety casters brake when unoccupied, not a fixed occupied-use position."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-weiss__AA-2205228-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-weiss__AA-2205228-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.012510+00:00",
+      "sha256": "sha256:dbe5c9ff3921af246eb158568f8c27c8858985fa5f419ec21af5e34602033f63",
+      "bytes": 2219124,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/fe349a5446240b6f.pdf",
+      "id": "fe349a5446240b6f",
+      "kind": "assembly",
+      "representative_visual_review": "0c7bf0a2c74a87a0",
+      "byte_identical_to": "0c7bf0a2c74a87a0",
+      "pdf_page_count": 16,
+      "printed_revision": "AA-2205228-3",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "finding": "Five-leg caster base, gas lift and repair warning."
+        },
+        {
+          "pages": [
+            10,
+            11
+          ],
+          "finding": "Generic seat plate and height lever; no tilt operation shown."
+        },
+        {
+          "pages": [
+            12
+          ],
+          "finding": "Safety casters brake when unoccupied, not a fixed occupied-use position."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-2491290-4-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-2491290-4-2.pdf",
+      "observed_at": "2026-11-28T21:58:59.782227+00:00",
+      "sha256": "sha256:bd0d00ce0b79d69e4cb174fb65c974781149603d0903b28e4697e6a69226c901",
+      "bytes": 3225949,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/7a0fbd378e6221c5.pdf",
+      "id": "7a0fbd378e6221c5",
+      "kind": "assembly",
+      "representative_visual_review": "7a0fbd378e6221c5",
+      "byte_identical_to": null,
+      "pdf_page_count": 16,
+      "printed_revision": "AA-2491290-4",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "finding": "Caster base, lift and seat mechanism."
+        },
+        {
+          "pages": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "finding": "Back and attached arm assembly."
+        },
+        {
+          "pages": [
+            15
+          ],
+          "finding": "Height lever, tilt lock/unlock and tension dial; no numeric tilt angles."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-251870-22-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-251870-22-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.324340+00:00",
+      "sha256": "sha256:c2ddd6f4132dfaa15eaafd0929aa1736f50c0828951bb3f5422adad2c0402fe8",
+      "bytes": 2014227,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/9011cb9492797010.pdf",
+      "id": "9011cb9492797010",
+      "kind": "assembly",
+      "representative_visual_review": "9011cb9492797010",
+      "byte_identical_to": null,
+      "pdf_page_count": 16,
+      "printed_revision": "AA-251870-22",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            4,
+            5,
+            6
+          ],
+          "finding": "Caster base, lift and tilt mechanism."
+        },
+        {
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "finding": "Back and attached arm assembly; exact medium variant differs from large MARKUS."
+        },
+        {
+          "pages": [
+            16
+          ],
+          "finding": "Height, tilt lock/unlock and tension controls; no numeric angle bound."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/matchspel-gamingstuhl-bomstad-hellgrau__AA-2255306-6-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/matchspel-gamingstuhl-bomstad-hellgrau__AA-2255306-6-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.699635+00:00",
+      "sha256": "sha256:f42dc081e23a311d1106bf088c1aaf91eb0548f2e24349781af5e39242a6a17d",
+      "bytes": 2807977,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/516c0c415e61bc2f.pdf",
+      "id": "516c0c415e61bc2f",
+      "kind": "assembly",
+      "representative_visual_review": "516c0c415e61bc2f",
+      "byte_identical_to": null,
+      "pdf_page_count": 24,
+      "printed_revision": "AA-2255306-6",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            4,
+            5
+          ],
+          "finding": "Caster base and lift."
+        },
+        {
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "finding": "Headrest/back, seat mechanism and arm assembly."
+        },
+        {
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "finding": "Height/tilt lock; headrest tilt/height; arm height and fore/aft pad movement, without numeric bounds."
+        },
+        {
+          "pages": [
+            22
+          ],
+          "finding": "Caster automatic brake applies when unoccupied."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/skruvsta-drehstuhl-vissle-grau__AA-119994-14-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/skruvsta-drehstuhl-vissle-grau__AA-119994-14-2.pdf",
+      "observed_at": "2026-11-28T21:59:00.910513+00:00",
+      "sha256": "sha256:699e13f887227070b58bb5680a815eb1bc5f7293351250f39d37f56c12c044df",
+      "bytes": 2125178,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/4aca34e9f86b8b55.pdf",
+      "id": "4aca34e9f86b8b55",
+      "kind": "assembly",
+      "representative_visual_review": "4aca34e9f86b8b55",
+      "byte_identical_to": null,
+      "pdf_page_count": 16,
+      "printed_revision": "AA-119994-14",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            3,
+            4,
+            5
+          ],
+          "finding": "Parts include fixed glides 139273 and casters; p4 glide alternative, p5 caster configuration."
+        },
+        {
+          "pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "finding": "Column, shell mounting and height lever; no tilt operation shown."
+        },
+        {
+          "pages": [
+            12
+          ],
+          "finding": "Caster automatic brake applies when unoccupied."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/styrspel-gamingstuhl-dunkelgrau-grau__AA-2314576-8-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/styrspel-gamingstuhl-dunkelgrau-grau__AA-2314576-8-2.pdf",
+      "observed_at": "2026-11-28T21:59:01.239651+00:00",
+      "sha256": "sha256:00cce6a682b1ab5960bc1b170b7745844f14a2a25534bcc277546eb45594661a",
+      "bytes": 2297618,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/3d37b75c3efeb922.pdf",
+      "id": "3d37b75c3efeb922",
+      "kind": "assembly",
+      "representative_visual_review": "3d37b75c3efeb922",
+      "byte_identical_to": null,
+      "pdf_page_count": 16,
+      "printed_revision": "AA-2314576-8",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            4,
+            5
+          ],
+          "finding": "Caster base and lift."
+        },
+        {
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "finding": "Seat mechanism/back, arms on back-linked support and headrest."
+        },
+        {
+          "pages": [
+            14
+          ],
+          "finding": "Seat-height and seat-depth adjustment."
+        },
+        {
+          "pages": [
+            15
+          ],
+          "finding": "Tilt lock, lumbar height and headrest height."
+        },
+        {
+          "pages": [
+            16
+          ],
+          "finding": "Arm-height, fore/aft pad movement and pad rotation; no numeric travel or angle bounds."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tossberg-sitzschale-grann-hellbraun__AA-2375783-3-1.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/tossberg-sitzschale-grann-hellbraun__AA-2375783-3-1.pdf",
+      "observed_at": "2026-11-28T21:59:01.415451+00:00",
+      "sha256": "sha256:940cdea4352b396775757fa4f3f8d3b1d5ecfad84dd08aadb8e23b2761a3e590",
+      "bytes": 1346094,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/acbe22435c2da7b4.pdf",
+      "id": "acbe22435c2da7b4",
+      "kind": "assembly",
+      "representative_visual_review": "acbe22435c2da7b4",
+      "byte_identical_to": null,
+      "pdf_page_count": 20,
+      "printed_revision": "AA-2375783-2",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            3
+          ],
+          "finding": "Combination instructions explicitly supersede the base manual."
+        },
+        {
+          "pages": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "finding": "Selected TOSSBERG/MALSKÄR combination: caster base, column, shell and height operation."
+        },
+        {
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "finding": "Alternative TOSSBERG/LÅNGFJÄLL assembly and tilt controls; not the selected product."
+        },
+        {
+          "pages": [
+            15,
+            16,
+            17
+          ],
+          "finding": "Gas-lift repair and caster-brake warnings."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2666759-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2666759-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:01.846382+00:00",
+      "sha256": "sha256:1381cb4712eeed2beee3ca7b86a0797c3c33b68c009d408d53ee70263f98927a",
+      "bytes": 3901832,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/0ffd54a4c32f8706.pdf",
+      "id": "0ffd54a4c32f8706",
+      "kind": "assembly",
+      "representative_visual_review": "0ffd54a4c32f8706",
+      "byte_identical_to": null,
+      "pdf_page_count": 24,
+      "printed_revision": "AA-2666759-3",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "finding": "Caster base, gas lift and trained-personnel repair warning."
+        },
+        {
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "finding": "Back/headrest, arm/seat mechanism and final assembly; removable cover symbol."
+        },
+        {
+          "pages": [
+            19
+          ],
+          "finding": "Seat height and tilt lock/unlock."
+        },
+        {
+          "pages": [
+            20,
+            21
+          ],
+          "finding": "Headrest tilt/height, arm height and fore/aft pad movement, lumbar height; no numeric travels or angles."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-schwarz__AA-2341215-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-schwarz__AA-2341215-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.450834+00:00",
+      "sha256": "sha256:92385b1cde4729b269f21d9eafc6232272c67a11a15c535304e0764f52afd7ee",
+      "bytes": 868745,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/70b3cdcf9d0c46f1.pdf",
+      "id": "70b3cdcf9d0c46f1",
+      "kind": "care",
+      "representative_visual_review": "70b3cdcf9d0c46f1",
+      "byte_identical_to": null,
+      "pdf_page_count": 2,
+      "printed_revision": "AA-2341215-1",
+      "visual_pages_inspected": [
+        1,
+        2
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            1,
+            2
+          ],
+          "finding": "General-use seating L1/EN 16139 statement and care; no numeric motion geometry. English/German wording read; no independent certification verified."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-weiss__AA-2341215-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-weiss__AA-2341215-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.468936+00:00",
+      "sha256": "sha256:92385b1cde4729b269f21d9eafc6232272c67a11a15c535304e0764f52afd7ee",
+      "bytes": 868745,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/97f2149bfc97bd7d.pdf",
+      "id": "97f2149bfc97bd7d",
+      "kind": "care",
+      "representative_visual_review": "70b3cdcf9d0c46f1",
+      "byte_identical_to": "70b3cdcf9d0c46f1",
+      "pdf_page_count": 2,
+      "printed_revision": "AA-2341215-1",
+      "visual_pages_inspected": [
+        1,
+        2
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            1,
+            2
+          ],
+          "finding": "General-use seating L1/EN 16139 statement and care; no numeric motion geometry. English/German wording read; no independent certification verified."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/skruvsta-drehstuhl-vissle-grau__AA-2626364-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/skruvsta-drehstuhl-vissle-grau__AA-2626364-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.995125+00:00",
+      "sha256": "sha256:b094a997d765e834f8a52833999d9fd2626908a3981477de42dc299401462888",
+      "bytes": 667468,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/f47454069578c17f.pdf",
+      "id": "f47454069578c17f",
+      "kind": "care",
+      "representative_visual_review": "f47454069578c17f",
+      "byte_identical_to": null,
+      "pdf_page_count": 2,
+      "printed_revision": "AA-2626364-1",
+      "visual_pages_inspected": [
+        1,
+        2
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            1,
+            2
+          ],
+          "finding": "Domestic-use EN 12520 statement; no numeric motion geometry. English/German wording read; no independent certification verified."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/styrspel-gamingstuhl-dunkelgrau-grau__AA-2703313-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/styrspel-gamingstuhl-dunkelgrau-grau__AA-2703313-1-2.pdf",
+      "observed_at": "2026-11-28T21:59:02.995798+00:00",
+      "sha256": "sha256:91b3d84d96f81ac3243ef6181d56792501a885307c9523f0bd74c02682740663",
+      "bytes": 745575,
+      "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/4ba54974fba3edb7.pdf",
+      "id": "4ba54974fba3edb7",
+      "kind": "care",
+      "representative_visual_review": "4ba54974fba3edb7",
+      "byte_identical_to": null,
+      "pdf_page_count": 2,
+      "printed_revision": "AA-2703313-1",
+      "visual_pages_inspected": [
+        1,
+        2
+      ],
+      "inspection_method": "All pages rendered and visually inspected; repeated language blocks were not translated. English/German text extracted with pdftotext.",
+      "findings": [
+        {
+          "pages": [
+            1,
+            2
+          ],
+          "finding": "Domestic-use, EN 1335-1 Type B and floor/care statements; no numeric motion geometry. English/German wording read; no independent certification verified."
+        }
+      ],
+      "quantified_complete_movement_envelope_found": false
+    }
+  ],
+  "dimension_image_receipt": {
+    "url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1202552_pe906004_s5.jpg",
+    "final_url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1202552_pe906004_s5.jpg",
+    "source_page_link": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1202552_pe906004_s5.jpg?f=u",
+    "transformation": "Removed image-size query to retrieve the same official asset at readable resolution",
+    "observed_at": "2026-11-28T21:59:36.165394+00:00",
+    "sha256": "sha256:a26c8451932fe24e0241b5bb6f03b10e9f6f9357309827e5193581618354913e",
+    "bytes": 94418,
+    "cache_path": ".roomcraft-cache/moving-chair-use-review-2026-11-28/tossberg-dimensions.jpg",
+    "product_id": "ikea_49508200",
+    "visual_inspection": "Exact dimension image inspected at 1400px; printed labels read, no pixel measurements.",
+    "printed_labels_cm": {
+      "upper_shell_outer_width": 61,
+      "upper_shell_interior_span": 50,
+      "side_view_span": 61,
+      "base_caster_span": 68,
+      "seat_height_min": 45,
+      "seat_height_max": 57
+    },
+    "overall_height_cm": null,
+    "interpretation": "No overall-height label. 68 cm base span conflicts with page width/depth 67 cm; 50 cm interior-span and 44 cm page seat-width labels may describe different cross-sections and are not equated."
+  },
+  "products": [
+    {
+      "product_id": "ikea_10588801",
+      "title": "MARKUS Drehstuhl - Vissle dunkelgrau Groß",
+      "variant_id": "10588801",
+      "candidate_path": "data/catalogue/candidates/ikea_10588801.json",
+      "candidate_sha256_at_review": "sha256:7a8a51ea276f23b7b706a9c9b178db64c4dd33c08446284a422ee1d43dfc4853",
+      "original_acquisition_candidate_sha256": "sha256:099b3adc98f3b5c4cc93f64895bd3e0b203237ed071f9ca7153c7eccefac5359",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+        "observed_at": "2026-11-28T17:41:35.982262+00:00",
+        "source_sha256": "sha256:f662cbe09e637ecbb7d2387d7ba30e2bd1a69e2687fcb5adfb0af0148bd4bce6",
+        "cache_key": "af92719a2b0e3e6c580593a8015443c0a7cb1d8057fd4b8f3915017d865dda88"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/af92719a2b0e3e6c580593a8015443c0a7cb1d8057fd4b8f3915017d865dda88.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "70 cm",
+        "Tiefe": "70 cm",
+        "Höhe mind.": "129 cm",
+        "Höhe max.": "140 cm",
+        "Sitzbreite": "57 cm",
+        "Sitztiefe": "49 cm",
+        "Sitzhöhe mind.": "47 cm",
+        "Sitzhöhe max.": "58 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne."
+        },
+        {
+          "locator": "Exact product details paragraph 10 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung."
+        },
+        {
+          "locator": "Exact product details paragraph 12 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Seat height, synchronized tilt with manual tension and stated three lock positions; fixed attached arms in inspected assembly.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-2491290-4-2.pdf",
+          "label": "MARKUS Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "7a0fbd378e6221c5",
+          "sha256": "sha256:bd0d00ce0b79d69e4cb174fb65c974781149603d0903b28e4697e6a69226c901"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/markus-drehstuhl-vissle-dunkelgrau__AA-2097252-6-2.pdf",
+          "label": "MARKUS Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/markus-drehstuhl-vissle-dunkelgrau__AA-2097254-3-2.pdf",
+          "label": "MARKUS Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Do not transfer the medium MARKUS footprint or manual to this large variant."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_19445469",
+      "title": "LOBERGET / MALSKÄR Drehstuhl - weiß",
+      "variant_id": "19445469",
+      "candidate_path": "data/catalogue/candidates/ikea_19445469.json",
+      "candidate_sha256_at_review": "sha256:08ad650376f3468b1a9d5b3a898769e2f936d2fe710fd3ea8127bf544afa93a5",
+      "original_acquisition_candidate_sha256": "sha256:12d44cbf96a1c0de4d02fa1227d172b7d1beb1aea1f8aefd4b329e82ef2cb5a8",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+        "observed_at": "2026-11-28T17:41:34.568217+00:00",
+        "source_sha256": "sha256:d7c72bd0fe72d530046b68c9fcae9ca22d71fe393ee8745337318a31dd34a0d0",
+        "cache_key": "7aab4e4553aa9aa188016f17b557c2be1b792fd4325caac3348d6336f9dd6cc8"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/7aab4e4553aa9aa188016f17b557c2be1b792fd4325caac3348d6336f9dd6cc8.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "67 cm",
+        "Tiefe": "67 cm",
+        "Höhe": "90 cm",
+        "Sitzbreite": "40 cm",
+        "Sitztiefe": "43 cm",
+        "Sitzhöhe mind.": "45 cm",
+        "Sitzhöhe max.": "56 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 1 (1-based scoped paragraph order)",
+          "text": "Dieser Drehstuhl hat viele Funktionen, mit denen du den Sitzkomfort an deinen Körper anpassen kannst."
+        },
+        {
+          "locator": "Exact product details paragraph 2 (1-based scoped paragraph order)",
+          "text": "Höhenverstellbarer Sitz – für komfortables Sitzen unabhängig von der Körpergröße."
+        },
+        {
+          "locator": "Exact product details paragraph 3 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Height-adjustable swivel shell on five-leg caster base; rocking mechanism not shown in reviewed base manual or specified in page text.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [
+        {
+          "source_locator": "#SEC_measurements-packaging / 103.893.64 / Paket 1",
+          "component_article_number": "103.893.64",
+          "component_quantity": 1,
+          "package_index": 1,
+          "component_package_cards": 1
+        },
+        {
+          "source_locator": "#SEC_measurements-packaging / 205.205.04 / Paket 1",
+          "component_article_number": "205.205.04",
+          "component_quantity": 1,
+          "package_index": 1,
+          "component_package_cards": 1
+        }
+      ],
+      "complete_for_use_review": "Selected shell/base package components identified; no runtime completeness approval.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-weiss__AA-2205228-3-2.pdf",
+          "label": "MALSKÄR Stuhlunterteil, drehbar - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "fe349a5446240b6f",
+          "sha256": "sha256:dbe5c9ff3921af246eb158568f8c27c8858985fa5f419ec21af5e34602033f63"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/loberget-sitzschale-weiss__AA-2087119-4-2.pdf",
+          "label": "LOBERGET Sitzschale - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-weiss__AA-2097252-6-2.pdf",
+          "label": "MALSKÄR Stuhlunterteil, drehbar - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-weiss__AA-2341215-1-2.pdf",
+          "label": "MALSKÄR Stuhlunterteil, drehbar - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "97f2149bfc97bd7d",
+          "sha256": "sha256:92385b1cde4729b269f21d9eafc6232272c67a11a15c535304e0764f52afd7ee"
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Page labels overall height 90 cm as Höhe, not Höhe max.; maximum assembled height across adjustment needs confirmation.",
+        "MALSKÄR base manual reviewed; linked LOBERGET shell manual not acquired."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_20522032",
+      "title": "STYRSPEL Gamingstuhl - dunkelgrau/grau",
+      "variant_id": "20522032",
+      "candidate_path": "data/catalogue/candidates/ikea_20522032.json",
+      "candidate_sha256_at_review": "sha256:1a1d1cd9e42a38cc87a46eaedc2366eda2589a902d031aabc90a9952b8103683",
+      "original_acquisition_candidate_sha256": "sha256:928cf8dfd8f1d72f6a628ddd2b082eb653360691abd9c7d508d0bc3d6b2c81ea",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+        "observed_at": "2026-11-28T17:41:45.612524+00:00",
+        "source_sha256": "sha256:2cc17dc30167c651c2a573a2bf0d767459b8b8cd0aa9f98aa6e1741e9534e0f6",
+        "cache_key": "d4c85a5009c88347d844f2891588d43d93c54fc0f25205e6bfcc1e8281d1ee12"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/d4c85a5009c88347d844f2891588d43d93c54fc0f25205e6bfcc1e8281d1ee12.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "71 cm",
+        "Tiefe": "69 cm",
+        "Höhe max.": "142 cm",
+        "Höhe mind.": "119 cm",
+        "Sitzbreite": "50 cm",
+        "Sitztiefe": "47 cm",
+        "Sitzhöhe max.": "59 cm",
+        "Sitzhöhe mind.": "48 cm",
+        "Armlehnenhöhe max.": "81 cm",
+        "Armlehnenhöhe mind.": "65 cm",
+        "Kopfstützenhöhe max.": "142 cm",
+        "Kopfstützenhöhe mind.": "118 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 5 (1-based scoped paragraph order)",
+          "text": "Verstellbare Armlehnen (3D) – für eine bequeme Arm- und Schulterposition. Drehbar und mit verstellbarer Höhe und Breite."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Die Armlehnen sind fest an der Rückenlehne fixiert, sodass sie zusammen mit der Rückenlehne verstellt werden können, um verschiedene Aktivitäten zu unterstützen, z. B. wenn du auf deinem Smartphone spielst."
+        },
+        {
+          "locator": "Exact product details paragraph 9 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus (4 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung."
+        },
+        {
+          "locator": "Exact product details paragraph 10 (1-based scoped paragraph order)",
+          "text": "Verstellbare Sitztiefe – anpassbar für eine bessere Unterstützung von Oberschenkeln und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 12 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Seat height/depth, synchronized tilt, lumbar/headrest and 3D arms; arms are attached to back-linked supports.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/styrspel-gamingstuhl-dunkelgrau-grau__AA-2314576-8-2.pdf",
+          "label": "STYRSPEL Gamingstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "3d37b75c3efeb922",
+          "sha256": "sha256:00cce6a682b1ab5960bc1b170b7745844f14a2a25534bcc277546eb45594661a"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/styrspel-gamingstuhl-dunkelgrau-grau__AA-2097252-6-2.pdf",
+          "label": "STYRSPEL Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/styrspel-gamingstuhl-dunkelgrau-grau__AA-2097258-4-2.pdf",
+          "label": "STYRSPEL Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/styrspel-gamingstuhl-dunkelgrau-grau__AA-2703313-1-2.pdf",
+          "label": "STYRSPEL Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "4ba54974fba3edb7",
+          "sha256": "sha256:91b3d84d96f81ac3243ef6181d56792501a885307c9523f0bd74c02682740663"
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Page says four lock positions but three angles in the same sentence; angles are not quantified.",
+        "Page calls arm axes height/width/rotation; manual p16 shows height, fore/aft pad translation and rotation. Preserve both descriptions; no numeric axis travel established."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_30280004",
+      "title": "SKRUVSTA Drehstuhl - Vissle grau",
+      "variant_id": "30280004",
+      "candidate_path": "data/catalogue/candidates/ikea_30280004.json",
+      "candidate_sha256_at_review": "sha256:f097ba72b23bafa947371fcd4b819bf3078351846ca5b9fa30e3c9d6fab2fb73",
+      "original_acquisition_candidate_sha256": "sha256:fe0591e1e4576ad638c2306a1365adb977c5c51bb3fbcf3aa9a21093715be773",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
+        "observed_at": "2026-11-28T17:41:44.189508+00:00",
+        "source_sha256": "sha256:5057460402cd2b99fb95473ba02a8541f193866759d9ea7175f53dba56f320a1",
+        "cache_key": "bb2ebd33ea0e7cac22f8ec4acb5c5059f4ad8f4f9569565daf0583ce19d750e8"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/bb2ebd33ea0e7cac22f8ec4acb5c5059f4ad8f4f9569565daf0583ce19d750e8.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "69 cm",
+        "Tiefe": "69 cm",
+        "Höhe max.": "86 cm",
+        "Höhe mind.": "79 cm",
+        "Sitzbreite": "48 cm",
+        "Sitztiefe": "45 cm",
+        "Sitzhöhe max.": "55 cm",
+        "Sitzhöhe mind.": "47 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 1 (1-based scoped paragraph order)",
+          "text": "Die Sicherheitsrollen haben einen gewichtsgesteuerten Bremsmechanismus, der den Stuhl sicher am Platz hält, wenn du aufstehst. Beim Hinsetzen entsperrt der Mechanismus automatisch."
+        },
+        {
+          "locator": "Exact product details paragraph 2 (1-based scoped paragraph order)",
+          "text": "Die Rollen mit Gummiüberzug gleiten sanft über jede Art von Fußbodenbelag."
+        }
+      ],
+      "construction_and_adjustment_review": "Height-adjustable swivel shell; selected configuration has casters. Alternate fixed glides are shown in the exact manual.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/skruvsta-drehstuhl-vissle-grau__AA-119994-14-2.pdf",
+          "label": "SKRUVSTA Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "4aca34e9f86b8b55",
+          "sha256": "sha256:699e13f887227070b58bb5680a815eb1bc5f7293351250f39d37f56c12c044df"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/skruvsta-drehstuhl-vissle-grau__AA-2085138-5-2.pdf",
+          "label": "SKRUVSTA Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/skruvsta-drehstuhl-vissle-grau__AA-2097252-6-2.pdf",
+          "label": "SKRUVSTA Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/skruvsta-drehstuhl-vissle-grau__AA-2626364-1-2.pdf",
+          "label": "SKRUVSTA Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "f47454069578c17f",
+          "sha256": "sha256:b094a997d765e834f8a52833999d9fd2626908a3981477de42dc299401462888"
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Manual p4 fixed-glide alternative does not establish non-swivelling construction or the same assembled heights; do not silently substitute it.",
+        "Rocking mechanism not shown in reviewed assembly or specified in selected page text."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_49508200",
+      "title": "TOSSBERG / MALSKÄR Drehstuhl - Grann hellbraun/schwarz",
+      "variant_id": "49508200",
+      "candidate_path": "data/catalogue/candidates/ikea_49508200.json",
+      "candidate_sha256_at_review": "sha256:1210c450c397994b6e3a73aae4b3cfad8f195b154098e9d196700c70475d5eb2",
+      "original_acquisition_candidate_sha256": "sha256:17598513a4d3ea3c984b542e084cd96b034c419f6272c75e79b45b990ea340a9",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+        "observed_at": "2026-11-28T17:41:47.275664+00:00",
+        "source_sha256": "sha256:6e8b9035f8ae13661708874bcc1a27ae0d4d7fa18f169fe4446b30e622c224a1",
+        "cache_key": "230633afd22c15df9226c99a9c293fe603c143278320c4ce1fd76dbec71af78d"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/230633afd22c15df9226c99a9c293fe603c143278320c4ce1fd76dbec71af78d.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "67 cm",
+        "Tiefe": "67 cm",
+        "Sitzbreite": "44 cm",
+        "Sitztiefe": "40 cm",
+        "Sitzhöhe mind.": "45 cm",
+        "Sitzhöhe max.": "57 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 3 (1-based scoped paragraph order)",
+          "text": "Dieser Drehstuhl hat viele Funktionen, mit denen du den Sitzkomfort an deinen Körper anpassen kannst."
+        },
+        {
+          "locator": "Exact product details paragraph 4 (1-based scoped paragraph order)",
+          "text": "Armlehnen stützen deine Unterarme und verringern bei längerem Sitzen die Belastung von Schultern und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 5 (1-based scoped paragraph order)",
+          "text": "Verstellbare Sitzhöhe – fördert eine gute Arbeitshaltung und entlastet den unteren Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "TOSSBERG shell with integral arms on selected MALSKÄR swivel/caster base; height adjustment shown, no rocking operation in selected combination instructions.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [
+        {
+          "source_locator": "#SEC_measurements-packaging / 305.537.49 / Paket 1",
+          "component_article_number": "305.537.49",
+          "component_quantity": 1,
+          "package_index": 1,
+          "component_package_cards": 1
+        },
+        {
+          "source_locator": "#SEC_measurements-packaging / 704.749.91 / Paket 1",
+          "component_article_number": "704.749.91",
+          "component_quantity": 1,
+          "package_index": 1,
+          "component_package_cards": 1
+        }
+      ],
+      "complete_for_use_review": "Selected shell/base package components identified; no runtime completeness approval.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tossberg-sitzschale-grann-hellbraun__AA-2375783-3-1.pdf",
+          "label": "TOSSBERG Sitzschale - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "acbe22435c2da7b4",
+          "sha256": "sha256:940cdea4352b396775757fa4f3f8d3b1d5ecfad84dd08aadb8e23b2761a3e590"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malskaer-stuhlunterteil-drehbar-schwarz__AA-2205228-3-2.pdf",
+          "label": "MALSKÄR Stuhlunterteil, drehbar - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "0c7bf0a2c74a87a0",
+          "sha256": "sha256:dbe5c9ff3921af246eb158568f8c27c8858985fa5f419ec21af5e34602033f63"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-schwarz__AA-2097252-6-2.pdf",
+          "label": "MALSKÄR Stuhlunterteil, drehbar - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/malskaer-stuhlunterteil-drehbar-schwarz__AA-2341215-1-2.pdf",
+          "label": "MALSKÄR Stuhlunterteil, drehbar - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "70b3cdcf9d0c46f1",
+          "sha256": "sha256:92385b1cde4729b269f21d9eafc6232272c67a11a15c535304e0764f52afd7ee"
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Overall assembled height remains missing in page, diagram and reviewed manuals; seat height is not overall height.",
+        "Dimension image labels base span 68 cm, conflicting with page width/depth 67 cm. No overwrite or pixel estimate.",
+        "TOSSBERG manual p3 supersedes base instructions: pp4–8 are MALSKÄR, pp9–14 alternative LÅNGFJÄLL. Alternative tilt must not transfer.",
+        "Exact URL includes AA-2375783-3-1 but downloaded pages print AA-2375783-2. Receipt retains both."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_50308686",
+      "title": "ALEFJÄLL Drehstuhl - Grann beige",
+      "variant_id": "50308686",
+      "candidate_path": "data/catalogue/candidates/ikea_50308686.json",
+      "candidate_sha256_at_review": "sha256:de4e38d0b29054f9de992e618d0f628b630b52f35139bdb06798f029a22a3647",
+      "original_acquisition_candidate_sha256": "sha256:d39dba7606eaba62be3ab66202f898ae54c61ba0330d43a9471638ac51114fc2",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-grann-beige-50308686/",
+        "observed_at": "2026-11-28T17:41:50.359636+00:00",
+        "source_sha256": "sha256:05438d05968e499755409e31ea359dd1679d9e786332cb624ce33e4969f3f22e",
+        "cache_key": "7e4f9cb7a8908b0062c6d393c4da981d5598f0fedd93f006c5cb6671b5796c27"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/7e4f9cb7a8908b0062c6d393c4da981d5598f0fedd93f006c5cb6671b5796c27.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "64 cm",
+        "Tiefe": "64 cm",
+        "Höhe max.": "95 cm",
+        "Sitzbreite": "51 cm",
+        "Sitztiefe": "42 cm",
+        "Sitzhöhe max.": "56 cm",
+        "Sitzhöhe mind.": "45 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 7 (1-based scoped paragraph order)",
+          "text": "Rückenlehne mit verstellbarer Höhe: Passt sich deinem Rücken an und verbessert deine Sitzhaltung."
+        },
+        {
+          "locator": "Exact product details paragraph 9 (1-based scoped paragraph order)",
+          "text": "Synchronisierter Wippmechanismus – bewegt sich mit dir, wenn du dich zurücklehnst, öffnet den Hüftwinkel und verbessert die Durchblutung. So ist das Sitzen weniger ermüdend."
+        },
+        {
+          "locator": "Exact product details paragraph 11 (1-based scoped paragraph order)",
+          "text": "Verstellbare Sitztiefe – anpassbar für eine bessere Unterstützung von Oberschenkeln und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 12 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, seat height/depth, back height, automatic synchronized tilt and padded arms.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/alefjaell-drehstuhl-grann-beige__AA-2023992-10-2.pdf",
+          "label": "ALEFJÄLL Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/alefjaell-drehstuhl-grann-beige__AA-2097252-6-2.pdf",
+          "label": "ALEFJÄLL Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/alefjaell-drehstuhl-grann-beige__AA-2097254-3-2.pdf",
+          "label": "ALEFJÄLL Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired for this variant; exact adjustment construction and axis travels remain uninspected."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_50573591",
+      "title": "KRYLBO Drehstuhl - Tonerud blau",
+      "variant_id": "50573591",
+      "candidate_path": "data/catalogue/candidates/ikea_50573591.json",
+      "candidate_sha256_at_review": "sha256:1e63487034daee214a4ef9798cc246fc332adea38e06e5f9a924df3a3a8fe379",
+      "original_acquisition_candidate_sha256": "sha256:d28f434648f4e09f3e23c728f31ec24ed7b90991ecd443e287c71a40fbb02457",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+        "observed_at": "2026-11-28T17:41:31.102644+00:00",
+        "source_sha256": "sha256:df3f5db11f1b02478c5983648d636c0bb21d2d336f88e2e33f231b64a1485da9",
+        "cache_key": "3767a768cb48eeee034627cfc20eefb8737a0fd0772de67b798608aee5bb9a0d"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/3767a768cb48eeee034627cfc20eefb8737a0fd0772de67b798608aee5bb9a0d.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "63 cm",
+        "Tiefe": "63 cm",
+        "Höhe max.": "88 cm",
+        "Sitzbreite": "51 cm",
+        "Sitztiefe": "45 cm",
+        "Sitzhöhe max.": "58 cm",
+        "Sitzhöhe mind.": "46 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 3 (1-based scoped paragraph order)",
+          "text": "Die praktische und bequeme Drehfunktion ermöglicht es dir, aufzustehen, ohne den Stuhl zu bewegen."
+        }
+      ],
+      "construction_and_adjustment_review": "Swivel shell on gas column and four separate fixed-glide feet; height lever, no casters or rocking operation shown in inspected assembly.",
+      "base_configuration": "four fixed-glide feet; swivel upper shell",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/krylbo-drehstuhl-tonerud-blau__AA-2391489-5-2.pdf",
+          "label": "KRYLBO Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "e4c60e74d3426119",
+          "sha256": "sha256:b9b19f1407bb2c39240d36ae8c01cde27234914495fd38681991ba1ca7c15630"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/krylbo-drehstuhl-tonerud-blau__AA-2326879-4-2.pdf",
+          "label": "KRYLBO Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "A fixed-glide base does not make the upper shell non-swivelling. Pivot offsets and shell/corner sweep are still unknown."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_60493546",
+      "title": "RENBERGET Drehstuhl - Bomstad schwarz",
+      "variant_id": "60493546",
+      "candidate_path": "data/catalogue/candidates/ikea_60493546.json",
+      "candidate_sha256_at_review": "sha256:e43bbda1cc9f29385f47d9b0740f5bf7e98bc5afd3bf79cbc82a1fe735da8390",
+      "original_acquisition_candidate_sha256": "sha256:acd7c8de5fee037d28942ed4158a9de2e03277c897ed84889b6a7694d16e88ff",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+        "observed_at": "2026-11-28T17:41:42.263434+00:00",
+        "source_sha256": "sha256:82a3c106a59bb9d4a651ad14f354cd99653d4639893bb288bbd192a9d278e708",
+        "cache_key": "94fc46acb2e08bb455654a53b48f02844d995587034590332163bde8a06c5f6b"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/94fc46acb2e08bb455654a53b48f02844d995587034590332163bde8a06c5f6b.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "67 cm",
+        "Tiefe": "67 cm",
+        "Höhe max.": "111 cm",
+        "Höhe mind.": "100 cm",
+        "Sitzbreite": "48 cm",
+        "Sitztiefe": "43 cm",
+        "Sitzhöhe max.": "55 cm",
+        "Sitzhöhe mind.": "44 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 4 (1-based scoped paragraph order)",
+          "text": "Armlehnen stützen deine Unterarme und verringern bei längerem Sitzen die Belastung von Schultern und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 5 (1-based scoped paragraph order)",
+          "text": "Verstellbare Neigungsspannung: Ermöglicht die Anpassung des Widerstands der Rückenlehne an dein Gewicht und dein Komfortempfinden."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Um die Neigungsspannung einzustellen und den Widerstand zu erhöhen oder zu verringern, drehe den Knopf unter dem Sitz."
+        },
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, height adjustment, arms, tilt tension adjusted with knob under seat.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/renberget-drehstuhl-bomstad-schwarz__AA-2261288-4-2.pdf",
+          "label": "RENBERGET Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/renberget-drehstuhl-bomstad-schwarz__AA-2097252-6-2.pdf",
+          "label": "RENBERGET Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/renberget-drehstuhl-bomstad-schwarz__AA-2211889-5-2.pdf",
+          "label": "RENBERGET Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/renberget-drehstuhl-bomstad-schwarz__AA-2347829-1-2.pdf",
+          "label": "RENBERGET Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired; tilt limit and pivot geometry remain uninspected."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_60538955",
+      "title": "HATTEFJÄLL Drehstuhl mit Armlehnen - Gunnared beige/weiß",
+      "variant_id": "60538955",
+      "candidate_path": "data/catalogue/candidates/ikea_60538955.json",
+      "candidate_sha256_at_review": "sha256:ebdfb73cd2bf7d47be7fa701292ce6c87a1cd189d3ffb0dc5f6a33e131d5c75c",
+      "original_acquisition_candidate_sha256": "sha256:ad375c5410fe9c63c416b66fba2c8d79d8c8d49a359927e45c23ad4b1f2031da",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+        "observed_at": "2026-11-28T17:41:26.137414+00:00",
+        "source_sha256": "sha256:afeb0909cedd61161af9eb4cf481942bfe0033162756c42929c1c82331bff7d0",
+        "cache_key": "72df02c2232017dd5436657b9f7361898ea25b508cbbe3e61b84da7b874f24d4"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/72df02c2232017dd5436657b9f7361898ea25b508cbbe3e61b84da7b874f24d4.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "68 cm",
+        "Tiefe": "68 cm",
+        "Höhe max.": "114 cm",
+        "Sitzbreite": "50 cm",
+        "Sitztiefe": "40 cm",
+        "Sitzhöhe mind.": "46 cm",
+        "Sitzhöhe max.": "56 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar."
+        },
+        {
+          "locator": "Exact product details paragraph 7 (1-based scoped paragraph order)",
+          "text": "Rückenlehne mit verstellbarer Höhe (5 Positionen): Passt sich deinem Rücken an und verbessert deine Sitzhaltung."
+        },
+        {
+          "locator": "Exact product details paragraph 10 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung."
+        },
+        {
+          "locator": "Exact product details paragraph 11 (1-based scoped paragraph order)",
+          "text": "Verstellbare Sitztiefe – anpassbar für eine bessere Unterstützung von Oberschenkeln und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 13 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, seat height/depth, five-position back height, lumbar, 2D arms, synchronized tilt and three lock positions.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss__AA-2258168-4-2.pdf",
+          "label": "HATTEFJÄLL Drehstuhl mit Armlehnen - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss__AA-2097252-6-2.pdf",
+          "label": "HATTEFJÄLL Drehstuhl mit Armlehnen - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss__AA-2097258-4-2.pdf",
+          "label": "HATTEFJÄLL Drehstuhl mit Armlehnen - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired; position counts do not give numeric travel or tilt bounds."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_70261150",
+      "title": "MARKUS Drehstuhl - Vissle dunkelgrau Mittelgroß",
+      "variant_id": "70261150",
+      "candidate_path": "data/catalogue/candidates/ikea_70261150.json",
+      "candidate_sha256_at_review": "sha256:05a06c2073e211de14aae1a44b21e782ea628cf6455fbb165949e45e9f9becb1",
+      "original_acquisition_candidate_sha256": "sha256:96ff11133051cb1ee30444eb98dde8d3752fd6992f87ac580b0a20f55ad36c8b",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+        "observed_at": "2026-11-28T17:41:40.691870+00:00",
+        "source_sha256": "sha256:8fb4a2068765562013923e64090615661ba9cbd4d282489c44ab05641d67b77b",
+        "cache_key": "2fac02e0b7aa2fb74f8e6ce9be1657a2f92cbbb35cd40a0a9422e8f265d5cbdd"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/2fac02e0b7aa2fb74f8e6ce9be1657a2f92cbbb35cd40a0a9422e8f265d5cbdd.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "62 cm",
+        "Tiefe": "60 cm",
+        "Höhe mind.": "129 cm",
+        "Höhe max.": "140 cm",
+        "Sitzbreite": "53 cm",
+        "Sitztiefe": "47 cm",
+        "Sitzhöhe mind.": "46 cm",
+        "Sitzhöhe max.": "57 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne."
+        },
+        {
+          "locator": "Exact product details paragraph 10 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung."
+        },
+        {
+          "locator": "Exact product details paragraph 12 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Seat height, synchronized tilt with manual tension and stated three lock positions; fixed attached arms in inspected assembly.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-251870-22-2.pdf",
+          "label": "MARKUS Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "9011cb9492797010",
+          "sha256": "sha256:c2ddd6f4132dfaa15eaafd0929aa1736f50c0828951bb3f5422adad2c0402fe8"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/markus-drehstuhl-vissle-dunkelgrau__AA-2097252-6-2.pdf",
+          "label": "MARKUS Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/markus-drehstuhl-vissle-dunkelgrau__AA-2097254-3-2.pdf",
+          "label": "MARKUS Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Do not transfer the large MARKUS footprint or manual to this medium variant."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_70367458",
+      "title": "ALEFJÄLL Drehstuhl - Glose schwarz",
+      "variant_id": "70367458",
+      "candidate_path": "data/catalogue/candidates/ikea_70367458.json",
+      "candidate_sha256_at_review": "sha256:c66dc3b8bac63d0d0e69a9871370cbe0f452e5c6f6b9c7be29d6d7c8bc737fe6",
+      "original_acquisition_candidate_sha256": "sha256:74a03ef1add5d17180fbc1ee3eba8bbb24c9d190d0a055fc15e70741b8ca0c9d",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+        "observed_at": "2026-11-28T17:41:22.418374+00:00",
+        "source_sha256": "sha256:4187df11188c5c870a1bb9705de94a76165db8b60feb47d0621bbe71def3093a",
+        "cache_key": "6c7fcbc6183fe674ce135c0a59b12eb6d267cf4343129cd9cce05b7e6cce77c2"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/6c7fcbc6183fe674ce135c0a59b12eb6d267cf4343129cd9cce05b7e6cce77c2.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "64 cm",
+        "Tiefe": "64 cm",
+        "Höhe max.": "95 cm",
+        "Sitzbreite": "51 cm",
+        "Sitztiefe": "42 cm",
+        "Sitzhöhe max.": "56 cm",
+        "Sitzhöhe mind.": "45 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Rückenlehne mit verstellbarer Höhe: Passt sich deinem Rücken an und verbessert deine Sitzhaltung."
+        },
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Synchronisierter Wippmechanismus – bewegt sich mit dir, wenn du dich zurücklehnst, öffnet den Hüftwinkel und verbessert die Durchblutung. So ist das Sitzen weniger ermüdend."
+        },
+        {
+          "locator": "Exact product details paragraph 9 (1-based scoped paragraph order)",
+          "text": "Verstellbare Sitztiefe – anpassbar für eine bessere Unterstützung von Oberschenkeln und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 11 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, seat height/depth, back height, automatic synchronized tilt and padded arms.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/alefjaell-drehstuhl-glose-schwarz__AA-2023992-10-2.pdf",
+          "label": "ALEFJÄLL Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/alefjaell-drehstuhl-glose-schwarz__AA-2097252-6-2.pdf",
+          "label": "ALEFJÄLL Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/alefjaell-drehstuhl-glose-schwarz__AA-2097254-3-2.pdf",
+          "label": "ALEFJÄLL Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired for this variant; identical family name is not validation of the other finish or adjustment envelope."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_70489389",
+      "title": "MILLBERGET Drehstuhl - Murum beige",
+      "variant_id": "70489389",
+      "candidate_path": "data/catalogue/candidates/ikea_70489389.json",
+      "candidate_sha256_at_review": "sha256:7dd99252f372706a9fa1d748b0b9786f079b59c72c70c3014151400b388d04b2",
+      "original_acquisition_candidate_sha256": "sha256:6e10081d17f99b5c145aab4a420f4fc6926d4ea12c30e58698549427786d2b76",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+        "observed_at": "2026-11-28T17:41:39.118964+00:00",
+        "source_sha256": "sha256:c4b32eef556e5a2ae5b5610b8f5912f0c660616adb46e75604abe5388b20e688",
+        "cache_key": "1646c3e450a6209f6d74c8af9f3f8faeab47630472ea36f5ffe2b866cf4dd2e6"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/1646c3e450a6209f6d74c8af9f3f8faeab47630472ea36f5ffe2b866cf4dd2e6.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "70 cm",
+        "Tiefe": "70 cm",
+        "Höhe max.": "123 cm",
+        "Sitzbreite": "50 cm",
+        "Sitztiefe": "46 cm",
+        "Sitzhöhe max.": "58 cm",
+        "Sitzhöhe mind.": "45 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 4 (1-based scoped paragraph order)",
+          "text": "Armlehnen stützen deine Unterarme und verringern bei längerem Sitzen die Belastung von Schultern und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne."
+        },
+        {
+          "locator": "Exact product details paragraph 7 (1-based scoped paragraph order)",
+          "text": "Um die Neigungsspannung einzustellen und den Widerstand zu erhöhen oder zu verringern, drehe den Knopf unter dem Sitz."
+        },
+        {
+          "locator": "Exact product details paragraph 9 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, height adjustment, padded arms and manual tilt tension knob under seat.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/millberget-drehstuhl-murum-beige__AA-2269641-5-2.pdf",
+          "label": "MILLBERGET Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/millberget-drehstuhl-murum-beige__AA-2097252-6-2.pdf",
+          "label": "MILLBERGET Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/millberget-drehstuhl-murum-beige__AA-2117663-1-2.pdf",
+          "label": "MILLBERGET Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/millberget-drehstuhl-murum-beige__AA-2211889-5-2.pdf",
+          "label": "MILLBERGET Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired; tilt limit and pivot geometry remain uninspected."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_70492202",
+      "title": "FLINTAN Drehstuhl - beige",
+      "variant_id": "70492202",
+      "candidate_path": "data/catalogue/candidates/ikea_70492202.json",
+      "candidate_sha256_at_review": "sha256:49624e477cac2a6892f25fc3a05fec91fa57b843cb6ccc77c2811a8f296d68bd",
+      "original_acquisition_candidate_sha256": "sha256:093f76b5dc7ccebbffa55aef141eaca45863c6d58c535d0a529a57316a1b411a",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+        "observed_at": "2026-11-28T17:41:24.614208+00:00",
+        "source_sha256": "sha256:87c8f9dc58f57221cef08a7d39c7ed9c2590d774bf25316d874f91943cfa09b2",
+        "cache_key": "d4e92a522485a929f6c7ecbfddeb9bd9e032b3093fa007874148e8eb6dd5589d"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/d4e92a522485a929f6c7ecbfddeb9bd9e032b3093fa007874148e8eb6dd5589d.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Tiefe": "71 cm",
+        "Höhe max.": "114 cm",
+        "Sitzhöhe max.": "58 cm",
+        "Sitzhöhe mind.": "45 cm",
+        "Sitztiefe": "49 cm",
+        "Sitzbreite": "46 cm",
+        "Breite": "71 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Synchronisierter Wippmechanismus – bewegt sich mit dir, wenn du dich zurücklehnst, öffnet den Hüftwinkel und verbessert die Durchblutung. So ist das Sitzen weniger ermüdend."
+        },
+        {
+          "locator": "Exact product details paragraph 7 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position."
+        },
+        {
+          "locator": "Exact product details paragraph 10 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        },
+        {
+          "locator": "Exact product details paragraph 11 (1-based scoped paragraph order)",
+          "text": "Zur Entlastung von Armen und Schultern sind Armlehnen separat erhältlich."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, seat height, synchronized tilt and upright tilt lock; selected variant excludes separately sold arms.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/flintan-drehstuhl-beige__AA-2246476-2-2.pdf",
+          "label": "FLINTAN Drehstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/flintan-drehstuhl-beige__AA-2097252-6-2.pdf",
+          "label": "FLINTAN Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/flintan-drehstuhl-beige__AA-2097254-3-2.pdf",
+          "label": "FLINTAN Drehstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired; adding optional arms changes configuration and needs new dimensional/movement evidence."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_80510639",
+      "title": "JÄRVFJÄLLET Drehstuhl mit Armlehnen - Glose schwarz",
+      "variant_id": "80510639",
+      "candidate_path": "data/catalogue/candidates/ikea_80510639.json",
+      "candidate_sha256_at_review": "sha256:98a8d48f915c4dedf1ccd59aef815682e501ff9fb0a48e3cd7f03e49d5ef0777",
+      "original_acquisition_candidate_sha256": "sha256:21a06a07cfed23f19153892a0f256c5002a613f2812a3b4f5ace6c16ef83e38e",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+        "observed_at": "2026-11-28T17:41:29.470593+00:00",
+        "source_sha256": "sha256:3ddad599e34ffc3a74a0b64af91179bd8918e0091a3ae9ca6a991514cf7e3bdb",
+        "cache_key": "1becdce49a2f00a382ccfd2edfd6694549221f710580d3a2d4c9754bb4ee89a0"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/1becdce49a2f00a382ccfd2edfd6694549221f710580d3a2d4c9754bb4ee89a0.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "68 cm",
+        "Tiefe": "68 cm",
+        "Höhe max.": "140 cm",
+        "Sitzbreite": "52 cm",
+        "Sitztiefe": "46 cm",
+        "Sitzhöhe max.": "56 cm",
+        "Sitzhöhe mind.": "45 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Verstellbare Kopfstütze – entspannt Nacken und Schultern."
+        },
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar."
+        },
+        {
+          "locator": "Exact product details paragraph 11 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung."
+        },
+        {
+          "locator": "Exact product details paragraph 12 (1-based scoped paragraph order)",
+          "text": "Verstellbare Sitztiefe – anpassbar für eine bessere Unterstützung von Oberschenkeln und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 14 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: swivel/casters, seat height/depth, adjustable headrest/lumbar, 2D arms, synchronized tilt and three lock positions.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz__AA-2263067-4-2.pdf",
+          "label": "JÄRVFJÄLLET Drehstuhl mit Armlehnen - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz__AA-2097252-6-2.pdf",
+          "label": "JÄRVFJÄLLET Drehstuhl mit Armlehnen - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz__AA-2097258-4-2.pdf",
+          "label": "JÄRVFJÄLLET Drehstuhl mit Armlehnen - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired; headrest, arm and tilt maximum projections are unknown."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_80613393",
+      "title": "UTKLASSNING Gamingstuhl - Gräsnäs anthrazit/schwarz",
+      "variant_id": "80613393",
+      "candidate_path": "data/catalogue/candidates/ikea_80613393.json",
+      "candidate_sha256_at_review": "sha256:a0399baa6d198e84ee7be7ada87fdd0634bdf1e3f17506548398304593cc7655",
+      "original_acquisition_candidate_sha256": "sha256:f12c53337b0b7432359f8e0b491ba34dba43da2bb921f121263663f9886d23b9",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+        "observed_at": "2026-11-28T17:41:48.722248+00:00",
+        "source_sha256": "sha256:1c4300b8fbac93441fdc01d847601193451b981134df3f6ef242eaa4297410c4",
+        "cache_key": "037390577d7e8ddb641363e1ca0065bc625fa23511a797c9f45f608d81dd0c88"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/037390577d7e8ddb641363e1ca0065bc625fa23511a797c9f45f608d81dd0c88.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Tiefe": "61 cm",
+        "Höhe max.": "142 cm",
+        "Sitzhöhe max.": "58 cm",
+        "Sitzhöhe mind.": "47 cm",
+        "Sitztiefe": "42 cm",
+        "Sitzbreite": "50 cm",
+        "Breite": "68 cm",
+        "Höhe mind.": "125 cm",
+        "Armlehnenhöhe max.": "81 cm",
+        "Armlehnenhöhe mind.": "63 cm",
+        "Kopfstützenhöhe max.": "142 cm",
+        "Kopfstützenhöhe mind.": "125 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 3 (1-based scoped paragraph order)",
+          "text": "Verstellbare Kopfstütze – entspannt Nacken und Schultern."
+        },
+        {
+          "locator": "Exact product details paragraph 5 (1-based scoped paragraph order)",
+          "text": "Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position."
+        },
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Height-adjustable swivel/caster chair with tilt lock, adjustable headrest/lumbar and 2D arms.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2666759-3-2.pdf",
+          "label": "UTKLASSNING Gamingstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "0ffd54a4c32f8706",
+          "sha256": "sha256:1381cb4712eeed2beee3ca7b86a0797c3c33b68c009d408d53ee70263f98927a"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2085138-5-2.pdf",
+          "label": "UTKLASSNING Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2097252-6-2.pdf",
+          "label": "UTKLASSNING Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__AA-2097258-4-2.pdf",
+          "label": "UTKLASSNING Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Page calls arm axes height/width; manual pp20–21 shows height and fore/aft pad movement. Preserve both; no numeric travel established.",
+        "Manual shows headrest height and tilt; height labels do not bound all horizontal projections."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_89177566",
+      "title": "LÅNGFJÄLL Konferenzstuhl - Gunnared beige/schwarz",
+      "variant_id": "89177566",
+      "candidate_path": "data/catalogue/candidates/ikea_89177566.json",
+      "candidate_sha256_at_review": "sha256:55886e4f83d679615bd75a2b1cb485130771f650aea99297be60dbe3170710ac",
+      "original_acquisition_candidate_sha256": "sha256:40a823a89682b38a6e3cff3277b9755afd87433014865fa1a038e302371b77c2",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+        "observed_at": "2026-11-28T17:41:33.015163+00:00",
+        "source_sha256": "sha256:127b0565b249da134eec200602e8c364781b25c0f5db94411ead6287dcff1948",
+        "cache_key": "f5f14981b0ed4d95926578762335c33b6fa4b1b1b700d3f9960b0817b64eb2f5"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/f5f14981b0ed4d95926578762335c33b6fa4b1b1b700d3f9960b0817b64eb2f5.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "68 cm",
+        "Tiefe": "68 cm",
+        "Höhe max.": "92 cm",
+        "Sitzbreite": "53 cm",
+        "Sitztiefe": "41 cm",
+        "Sitzhöhe mind.": "43 cm",
+        "Sitzhöhe max.": "53 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 4 (1-based scoped paragraph order)",
+          "text": "Dieser Drehstuhl hat viele Funktionen, mit denen du den Sitzkomfort an deinen Körper anpassen kannst."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne."
+        },
+        {
+          "locator": "Exact product details paragraph 7 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position."
+        },
+        {
+          "locator": "Exact product details paragraph 9 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: armless LÅNGFJÄLL shell on five-leg caster base, seat height, manual tilt tension and upright lock.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [
+        {
+          "source_locator": "#SEC_measurements-packaging / 203.205.19 / Paket 1",
+          "component_article_number": "203.205.19",
+          "component_quantity": 1,
+          "package_index": 1,
+          "component_package_cards": 1
+        },
+        {
+          "source_locator": "#SEC_measurements-packaging / 803.204.94 / Paket 1",
+          "component_article_number": "803.204.94",
+          "component_quantity": 1,
+          "package_index": 1,
+          "component_package_cards": 2
+        },
+        {
+          "source_locator": "#SEC_measurements-packaging / 803.204.94 / Paket 2",
+          "component_article_number": "803.204.94",
+          "component_quantity": 1,
+          "package_index": 2,
+          "component_package_cards": 2
+        }
+      ],
+      "complete_for_use_review": "Selected shell/base package components identified; no runtime completeness approval.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/langfjaell-untergestell-5-beine-rollen-schwarz__AA-1833526-8-2.pdf",
+          "label": "LÅNGFJÄLL Untergestell 5 Beine/Rollen - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/langfjaell-sitzschale-gunnared-beige__AA-2087119-4-2.pdf",
+          "label": "LÅNGFJÄLL Sitzschale - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/langfjaell-untergestell-5-beine-rollen-schwarz__AA-2097252-6-2.pdf",
+          "label": "LÅNGFJÄLL Untergestell 5 Beine/Rollen - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/langfjaell-untergestell-5-beine-rollen-schwarz__AA-2171471-4-2.pdf",
+          "label": "LÅNGFJÄLL Untergestell 5 Beine/Rollen - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired for this exact combination; do not transfer alternate TOSSBERG/LÅNGFJÄLL instructions.",
+        "Base article 803.204.94 has two package cards but component quantity one; do not count two purchased bases."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_90507603",
+      "title": "HUVUDSPELARE Gamingstuhl - schwarz",
+      "variant_id": "90507603",
+      "candidate_path": "data/catalogue/candidates/ikea_90507603.json",
+      "candidate_sha256_at_review": "sha256:88c2357255319643dd018c8c4faff58c2c1638fcf8eca7fdefdf66db818af6d2",
+      "original_acquisition_candidate_sha256": "sha256:8ccc0dd53ce8a0c50ede6ea558f3b3caa51d2e8eb14e9afe8b28aebcf8c1d167",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+        "observed_at": "2026-11-28T17:41:27.949802+00:00",
+        "source_sha256": "sha256:ec930db260d728a27b4e05c58ef7ac96e73967b2a22da7a108d94051587a189c",
+        "cache_key": "24a590c1548d91efb3e06d78dcfb181e923b5605499a7ec56e413dfcefeaefd5"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/24a590c1548d91efb3e06d78dcfb181e923b5605499a7ec56e413dfcefeaefd5.html",
+      "review_coverage": "page-only triage; no manual acquired",
+      "assembled_measurements_source_cm": {
+        "Breite": "60 cm",
+        "Tiefe": "54 cm",
+        "Höhe max.": "123 cm",
+        "Höhe mind.": "113 cm",
+        "Sitzbreite": "46 cm",
+        "Sitztiefe": "42 cm",
+        "Sitzhöhe max.": "53 cm",
+        "Sitzhöhe mind.": "43 cm",
+        "Armlehnenhöhe max.": "72 cm",
+        "Armlehnenhöhe mind.": "62 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 4 (1-based scoped paragraph order)",
+          "text": "Armlehnen stützen deine Unterarme und verringern bei längerem Sitzen die Belastung von Schultern und Rücken."
+        },
+        {
+          "locator": "Exact product details paragraph 5 (1-based scoped paragraph order)",
+          "text": "Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne."
+        },
+        {
+          "locator": "Exact product details paragraph 6 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position."
+        },
+        {
+          "locator": "Exact product details paragraph 8 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Page: caster gaming chair, height adjustment, arms, manual tilt and upright lock.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/huvudspelare-gamingstuhl-schwarz__AA-2281339-6-2.pdf",
+          "label": "HUVUDSPELARE Gamingstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/huvudspelare-gamingstuhl-schwarz__AA-2097252-6-2.pdf",
+          "label": "HUVUDSPELARE Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/huvudspelare-gamingstuhl-schwarz__AA-2211889-5-2.pdf",
+          "label": "HUVUDSPELARE Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "No manual acquired; no adjustable-arm mechanism is specified by page text; fixed attachment still needs assembly confirmation."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    },
+    {
+      "product_id": "ikea_90571528",
+      "title": "MATCHSPEL Gamingstuhl - Bomstad hellgrau",
+      "variant_id": "90571528",
+      "candidate_path": "data/catalogue/candidates/ikea_90571528.json",
+      "candidate_sha256_at_review": "sha256:dbcad4aa01e0622af191251f181bf08c72cbf20c3e8ebbddbc0dfd542dfa67a7",
+      "original_acquisition_candidate_sha256": "sha256:ebc98722702ee15f60413e2b4fb166f1de4cd013b3eb0b1f48f087e38443397c",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+        "observed_at": "2026-11-28T17:41:37.448293+00:00",
+        "source_sha256": "sha256:13faaf74f9b47182e340eae93fdae058de0002d8045460f46048e74fbdbcfa53",
+        "cache_key": "de4d53aeffd4196329a986b6e319d569ca4158d0d25a849d50937c65bb907826"
+      },
+      "source_cache_path": ".roomcraft-cache/catalogue-pages/de4d53aeffd4196329a986b6e319d569ca4158d0d25a849d50937c65bb907826.html",
+      "review_coverage": "page plus selected assembly manual(s)",
+      "assembled_measurements_source_cm": {
+        "Breite": "66 cm",
+        "Tiefe": "66 cm",
+        "Höhe max.": "132 cm",
+        "Höhe mind.": "120 cm",
+        "Sitzbreite": "54 cm",
+        "Sitztiefe": "48 cm",
+        "Sitzhöhe max.": "59 cm",
+        "Sitzhöhe mind.": "47 cm"
+      },
+      "measurement_interpretation": "Source widths/depths and height/seat-height labels retained; not a rotation diameter or full swept-volume bound. Seat height is not overall height.",
+      "page_excerpts": [
+        {
+          "locator": "Exact product details paragraph 5 (1-based scoped paragraph order)",
+          "text": "Verstellbare Kopfstütze – entspannt Nacken und Schultern."
+        },
+        {
+          "locator": "Exact product details paragraph 7 (1-based scoped paragraph order)",
+          "text": "Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar."
+        },
+        {
+          "locator": "Exact product details paragraph 10 (1-based scoped paragraph order)",
+          "text": "Feststellbarer Wippmechanismus (4 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung."
+        },
+        {
+          "locator": "Exact product details paragraph 12 (1-based scoped paragraph order)",
+          "text": "Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten."
+        }
+      ],
+      "construction_and_adjustment_review": "Swivel/caster chair with seat height, synchronized tilt, adjustable headrest and 2D arms.",
+      "base_configuration": "selected caster base; unoccupied caster brake is not occupied-use fixation",
+      "canonical_front": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions.",
+      "combination_package_evidence": [],
+      "complete_for_use_review": "Selected exact chair variant; no runtime completeness approval. Optional accessories are not implicitly included.",
+      "pdf_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/matchspel-gamingstuhl-bomstad-hellgrau__AA-2255306-6-2.pdf",
+          "label": "MATCHSPEL Gamingstuhl - Montageanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "acquired; see manual_receipts",
+          "receipt_id": "516c0c415e61bc2f",
+          "sha256": "sha256:f42dc081e23a311d1106bf088c1aaf91eb0548f2e24349781af5e39242a6a17d"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/matchspel-gamingstuhl-bomstad-hellgrau__AA-2097252-6-2.pdf",
+          "label": "MATCHSPEL Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/matchspel-gamingstuhl-bomstad-hellgrau__AA-2097258-4-2.pdf",
+          "label": "MATCHSPEL Gamingstuhl - Hinweise & Pflegeanleitung (wird in einem neuen Tab geöffnet)",
+          "acquisition_status": "not acquired; not inspected",
+          "receipt_id": null,
+          "sha256": null
+        }
+      ],
+      "quantified_complete_movement_envelope": null,
+      "directional_clearance_recommendation": null,
+      "source_ambiguities_and_specific_gaps": [
+        "Page says four lock positions but three angles in the same sentence; angles are not quantified.",
+        "Page calls arm axes height/width; manual pp20–21 shows height and fore/aft pad movement. Preserve both; no numeric travel established."
+      ],
+      "remaining_use_gaps": [
+        "Exact swivel pivot location, maximum projections of all moving parts and continuous swept region are not quantified by reviewed evidence.",
+        "Selected operating model still needs defined pull-back/rolling limits and usable approach, knee, shoulder and standing space; no physical validation performed.",
+        "No directional numeric clearance or maximum 3D use envelope established; do not apply the draft fixed-chair straight-pullback rule."
+      ],
+      "candidate_approval_at_review": null,
+      "candidate_mutated_by_review": false,
+      "promotion_recommendation": "Keep candidate in research; do not approve solver use from this review."
+    }
+  ],
+  "reviewed_by": "Codex catalogue_readiness agent; exact model ID unknown",
+  "human_review": "pending",
+  "excluded_fixed_chair_ids": [
+    "ikea_00457235",
+    "ikea_00590480",
+    "ikea_00635167",
+    "ikea_10576718",
+    "ikea_10605424",
+    "ikea_30576717",
+    "ikea_30605423",
+    "ikea_60446786"
+  ]
+}

@@ -57,6 +57,8 @@ jobs:
       - name: Reviewed catalogue integrity on Windows
         if: hashFiles('api/tests/test_expanded_catalogue_artifact.py') != ''
         run: uv run pytest api/tests/test_expanded_catalogue_artifact.py
+      - name: Historical catalogue artifact contracts on Windows
+        run: uv run pytest api/tests/test_catalogue_artifacts.py
       - name: Evaluation artifact and baseline boundaries on Windows
         run: >-
           uv run pytest evaluation/tests/test_portability.py

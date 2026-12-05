@@ -1,0 +1,197 @@
+{
+  "id": "ikea_40596159",
+  "retailer_id": "ikea_de",
+  "variant_id": "40596159",
+  "product_url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+  "title": "HEMNES Bücherregal - graugrün/hellbraun lasiert 90x197 cm",
+  "category": "shelf",
+  "style_tags": [
+    "colour_grey_green",
+    "colour_light_brown",
+    "finish_lasiert"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-graugruen-hellbraun-lasiert__1590305_pe1038944_s5.jpg",
+  "image_sha256": "sha256:09ea08a2572871a4b9746ee51279757593c0fe029cc8151f8990094fc03e7ef8",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+    "observed_at": "2026-11-28T17:41:59.864453Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"405.961.59\",\"name\":\"HEMNES Bücherregal - graugrün/hellbraun lasiert 90x197 cm\",\"width\":\"90 cm\",\"depth\":\"37 cm\",\"height\":\"197 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "90",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "37",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "197",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"37 cm\",\"height\":\"197 cm\"},\"assembled_measurements\":{\"Tiefe\":\"37 cm\",\"Höhe\":\"197 cm\",\"max. Belastung/Regalboden\":\"30 kg\",\"Breite\":\"90 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "169",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"169\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "fixed_allowance",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "fixed_storage_front_approach_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
+      "observed_at": "2026-11-28T21:42:33.153734+00:00",
+      "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; normal-use body mechanisms only; proposed fixed front approach under unapproved policy",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\", \"proposed_human_approach\": {\"prepared_at\": \"2026-11-29T10:37:09.827770+00:00\", \"policy_id\": \"beta_catalogue_policy_proposal_v2\", \"heuristic_id\": \"fixed_storage_front_approach_v1\", \"side\": \"front\", \"allowance_cm\": 60, \"status\": \"Unapproved engineering assumption; not an IKEA measurement or human test.\", \"scope\": \"Single-user retrieval strip in front of the fixed open configuration only. No extra mechanism bound, mounting clearance, body width, standing headroom, accessibility or physical usability is established.\"}}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
+    "observed_at": "2026-11-28T21:42:33.153734+00:00",
+    "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Mit einem festen und 4 versetzbaren Böden. Bitte beachten, dass zwischen der Oberseite des Möbelstücks und der Decke genügend Platz sein muss, damit das Produkt an der Wand verankert werden kann. Alle Produkte der Serie HEMNES passen gut dazu. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
+      "observed_at": "2026-11-28T21:42:33.153734+00:00",
+      "locator": "Official manual AA-2326990-3-2; completed review of all 28 pages; parts pp. [6], anchoring pp. [23, 24], configuration pp. [25, 26, 27, 28]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two L-brackets fasten through the top panel to the rear wall; levelling feet are adjusted before fixing. Fixed frame/back plus open shelves; shelf-position adjustment is assembly/configuration, not a normal-use extension.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "observed_at": "2026-11-28T17:41:59.864453+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40596159 / style-review-2026-11-28.json records[46] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40596159, field name\",\"value\":\"HEMNES Bücherregal - graugrün/hellbraun lasiert 90x197 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey_green\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"graugrün\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_light_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"hellbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_lasiert\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"lasiert\",\"normalization\":\"Retain the German retailer finish term without assuming a coating recipe.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "94",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+            "observed_at": "2026-11-28T17:41:59.864453Z",
+            "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"94 cm\",\"Gewicht\":\"18.08 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "18.08",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+          "observed_at": "2026-11-28T17:41:59.864453Z",
+          "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"94 cm\",\"Gewicht\":\"18.08 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "44",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+            "observed_at": "2026-11-28T17:41:59.864453Z",
+            "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"13.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+          "observed_at": "2026-11-28T17:41:59.864453Z",
+          "locator": "#SEC_measurements-packaging / 405.961.59 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"405.961.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"13.90 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

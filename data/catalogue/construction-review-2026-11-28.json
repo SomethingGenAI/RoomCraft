@@ -1,0 +1,489 @@
+{
+  "kind": "unapproved_construction_review",
+  "reviewed_at": "2026-11-28T20:21:32.526659+00:00",
+  "reviewed_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "based_on_commit": "cd4740880ec3ddd60d3c9fe7fc56246ed0d2d8b4",
+  "note": "AI source curation, not product/policy/delivery approval. PDF diagrams visually inspected. No price, image, availability, packaging, delivery or style observation advanced. Operational zeros describe fixed construction during normal use; access and policy review remain distinct. No physical or ergonomic validation.",
+  "records": [
+    {
+      "product_id": "ikea_90493955",
+      "candidate_file": "data/catalogue/candidates/ikea_90493955.json",
+      "previous_candidate_sha256": "sha256:d812a0b3a91b6b8a1b097a8c11a49531d448ec60a70ba141eabee3fd2031d60b",
+      "candidate_sha256": "sha256:91b4d92c0daf85e9421d0618099e4fcf1b5aafa8688ca5c9198c8c4e038d8b44",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "normalized_axes": false,
+      "linked_from_source": {
+        "cache_key": "36490eba8ce983959e647966560d8075bccbfb858f79b54ea077186209717520",
+        "source_sha256": "sha256:308906e0010a9830acdc1195041e6ab654fda5404d6a2d22106a133e4e9aa492",
+        "observed_at": "2026-11-28T17:41:03.990959+00:00"
+      },
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+        "observed_at": "2026-11-28T20:13:53.701593+00:00",
+        "bytes": 1137149,
+        "sha256": "sha256:a7fa72fa0af939830595a49f5764d5ea79d341add1938bba16c7776ee8d682de",
+        "revision": "AA-2292844-5",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "configuration": "Bare TORALD desk with its supplied open shelf; no optional storage accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_00582442",
+      "candidate_file": "data/catalogue/candidates/ikea_00582442.json",
+      "previous_candidate_sha256": "sha256:48bb9b19c7e8d6ed5b49cf754f6edf0a4cca082f623e10c729595784a5b57372",
+      "candidate_sha256": "sha256:ce892b82afad18b11afbfad1a901c65fb4c69eed47fdbb6c79c1a061b67dfaca",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "normalized_axes": false,
+      "linked_from_source": {
+        "cache_key": "6c87fad2b443c9f8e214f5032dd537e0784fb1775731ff288239d67a84b0cff0",
+        "source_sha256": "sha256:10a49bdbf79c9cd3d641412f0ceddad00e7da6291a0af8d2f1ffa471a7f0b15b",
+        "observed_at": "2026-11-28T17:41:20.769494+00:00"
+      },
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-schreibtisch-schwarzbraun__AA-2713546-1-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/kallax-schreibtisch-schwarzbraun__AA-2713546-1-2.pdf",
+        "observed_at": "2026-11-28T20:13:53.924033+00:00",
+        "bytes": 3425215,
+        "sha256": "sha256:b78c41a0f22b1df7e041213a9b8b86bfed90f8469ea3fcc0a8ce3b10025cc4b5",
+        "revision": "AA-2713546-1",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "configuration": "Bare KALLAX desk with open cubbies; optional KALLAX doors, drawers and inserts are excluded.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_59417252",
+      "candidate_file": "data/catalogue/candidates/ikea_59417252.json",
+      "previous_candidate_sha256": "sha256:711c218830e5b690985f8073d4ffebb9e372191c94b8aad0822134038931e96a",
+      "candidate_sha256": "sha256:ab8f72409a217f9a35f4b0ddfbbed550d3908a7b9b03b5b5b3a58fdeff9d7978",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence",
+        "dimensions"
+      ],
+      "normalized_axes": true,
+      "linked_from_source": {
+        "cache_key": "11e220fde9bc755595d2a305a1f4db45d83e05f215e364b802714495dfb577a1",
+        "source_sha256": "sha256:5c8898eaa483b2d35ba269181d5c3165244015049d7861f94b957db64bb03b0f",
+        "observed_at": "2026-11-28T17:40:54.235575+00:00"
+      },
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+        "observed_at": "2026-11-28T20:13:53.682152+00:00",
+        "bytes": 1142487,
+        "sha256": "sha256:4f0f150cb15b26a08564e0c5e6aa50f4d7b97c3bce42c72f36ea7e08d6d06127",
+        "revision": "AA-844478-7",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "configuration": "Exact sold LAGKAPTEN/ADILS combination: one 140×60 cm top and four legs, levelled at the declared 73 cm height; no drawer unit or other optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_69416884",
+      "candidate_file": "data/catalogue/candidates/ikea_69416884.json",
+      "previous_candidate_sha256": "sha256:5c2f1e4e41e70c7f0c0f425319a64e4919dff17b0c4d5dd96704662d1978a0e9",
+      "candidate_sha256": "sha256:5774e5fb721bb2e60b1ea0dfa63afbb1e36900299e888c08e00f4433b1d26f42",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "normalized_axes": false,
+      "linked_from_source": {
+        "cache_key": "2884da9a7c1d6ccd4268c5069078508779be9c7b41a59166fa30f535ba37d874",
+        "source_sha256": "sha256:f15964eb8d1fc8b68970fcf3161d9dbe48350898c452cedbf7ade47a9137b01f",
+        "observed_at": "2026-11-28T17:41:11.184996+00:00"
+      },
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/adils-bein-schwarz__AA-844478-7-2.pdf",
+        "observed_at": "2026-11-28T20:13:53.682152+00:00",
+        "bytes": 1142487,
+        "sha256": "sha256:4f0f150cb15b26a08564e0c5e6aa50f4d7b97c3bce42c72f36ea7e08d6d06127",
+        "revision": "AA-844478-7",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "configuration": "Exact sold LAGKAPTEN/ADILS combination: one 120×60 cm top and four legs, levelled at the declared 73 cm height; no drawer unit or other optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3650044",
+      "candidate_file": "data/catalogue/candidates/jysk_3650044.json",
+      "previous_candidate_sha256": "sha256:718196444acc110de467bcdca2d34b83ed29e053bb86246dd5ba82a215a8895b",
+      "candidate_sha256": "sha256:08f1461ce83ff3af928c63ce472d7adb249f1e4aefc748d725e9e8a0bf39f6c9",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence",
+        "dimensions"
+      ],
+      "normalized_axes": true,
+      "linked_from_source": {
+        "cache_key": "618b55dfc0ee5da595d319bf10c771f98d3ce07968d2559957f374b94b845a8a",
+        "source_sha256": "sha256:2c678fe0338786ead98c7510dd4b4d713ef1431e0150ce224c9a443cfaa6c782",
+        "observed_at": "2026-11-28T17:40:57.280377+00:00"
+      },
+      "manual": {
+        "url": "https://cdn3.jysk.com/ttr/ai/5246701.pdf",
+        "final_url": "https://cdn3.jysk.com/ttr/ai/5246701.pdf",
+        "observed_at": "2026-11-28T20:13:54.276329+00:00",
+        "bytes": 4948371,
+        "sha256": "sha256:90c28f9793dd168f111e4906a6c361b0e3a42df8d8ede1997dae4d3363f012cf",
+        "revision": "5246701; 29-01-2024 Rev.1",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "configuration": "Bare ASTRUP 3650044 desk with all components shown in its one-box assembly inventory; no optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3650045",
+      "candidate_file": "data/catalogue/candidates/jysk_3650045.json",
+      "previous_candidate_sha256": "sha256:79c94a4059aaf26c25668c81c769c26c7f8ce273443c0ba83dece49d1635b03d",
+      "candidate_sha256": "sha256:e33fdeddd5d1ab7339ab792669889e6d973f01bfa452839f28d6081038c594be",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence",
+        "dimensions"
+      ],
+      "normalized_axes": true,
+      "linked_from_source": {
+        "cache_key": "bee83fb6c84e20e854fcf199533ebc0904cbe2380b25d43d197e657fc7a9691e",
+        "source_sha256": "sha256:c94bd033eb7730075bf6e12bcca222270298c4ffa58bb975971f8fb654639230",
+        "observed_at": "2026-11-28T17:40:55.927403+00:00"
+      },
+      "manual": {
+        "url": "https://cdn2.jysk.com/ttr/ai/5246702.pdf",
+        "final_url": "https://cdn2.jysk.com/ttr/ai/5246702.pdf",
+        "observed_at": "2026-11-28T20:13:55.561603+00:00",
+        "bytes": 4905773,
+        "sha256": "sha256:f75caa9749a61b1a1e8da570eee0a7b28b2963a418252c213f779dfcabf5bc6e",
+        "revision": "5246702; 29-01-2024 Rev.1",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "configuration": "Bare ASTRUP 3650045 desk with all components shown in its one-box assembly inventory; no optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3670089",
+      "candidate_file": "data/catalogue/candidates/jysk_3670089.json",
+      "previous_candidate_sha256": "sha256:c9116cd9b35bf134c715be504f7da17f4e3deb350209cafd61c71f0cd6642da6",
+      "candidate_sha256": "sha256:0270235fb1a8e36c0e4c598116b3b4d580155837da858a6bf2298f6a9ee9e8e4",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence",
+        "dimensions"
+      ],
+      "normalized_axes": true,
+      "linked_from_source": {
+        "cache_key": "88b1061034e796bdf4e6948f71a1e63f127f95af6c06b51214a7e770ee225322",
+        "source_sha256": "sha256:deeb81459210293d1c7092c391cd949aa2a5481b9b8e0f1bb711dcf6e0baa2ed",
+        "observed_at": "2026-11-28T17:41:02.478380+00:00"
+      },
+      "manual": {
+        "url": "https://cdn4.jysk.com/ttr/ai/8150358.pdf",
+        "final_url": "https://cdn4.jysk.com/ttr/ai/8150358.pdf",
+        "observed_at": "2026-11-28T20:13:55.119484+00:00",
+        "bytes": 4262458,
+        "sha256": "sha256:2634882dbee0a7ee4d543f71296ca2c5789ebbdec0942c5e55029456b1a4ef1d",
+        "revision": "8150358; 04.11.2025 Rev.5",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "configuration": "Bare STAUNING 3670089 desk with the complete top/frame assembly, levelled at its declared 75 cm height; no optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_80507627",
+      "candidate_file": "data/catalogue/candidates/ikea_80507627.json",
+      "previous_candidate_sha256": "sha256:7adb2c70647626369374ff2fcb628ea33da3a42bf2cf58b3226e01f8671fc5e0",
+      "candidate_sha256": "sha256:f27f032a1c3454d84804312f77575a8c347571474d0ab32795aebea8199967d7",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "normalized_axes": false,
+      "linked_from_source": {
+        "cache_key": "643a951d6134a3d22db00647e310821f203eddcc32b09a08e4f5401d2db564c9",
+        "source_sha256": "sha256:10e8c023c836668eb359aa282115c8ad0155e18395996ebc1afa973319cf44d2",
+        "observed_at": "2026-11-28T17:41:19.222619+00:00"
+      },
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-schwarz__AA-2262321-2-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-schwarz__AA-2262321-2-2.pdf",
+        "observed_at": "2026-11-28T20:20:02.839650+00:00",
+        "bytes": 1221589,
+        "sha256": "sha256:0fd105f92d1b536642e5f14a8642a79a979925433c6e5739c1f7826b681aa755",
+        "revision": "AA-2262321-2",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "note": "Black/grey linked documents have identical bytes; visual inspection uses the black-variant rendering."
+      },
+      "additional_manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/utespelare-gamingschreibtisch-schwarz__AA-2179340-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/utespelare-gamingschreibtisch-schwarz__AA-2179340-4-2.pdf",
+          "observed_at": "2026-11-28T20:20:03.089567+00:00",
+          "bytes": 294446,
+          "sha256": "sha256:388474c7c3ba0121853ea0978669aaa6bbb9524e2c88a3b6b1b9f8f7b56d0565",
+          "revision": "AA-2179340-4",
+          "pages_read": [
+            1
+          ]
+        }
+      ],
+      "configuration": "Complete bare desk at one of the six source height settings, using the 78 cm maximum height; no optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_10571532",
+      "candidate_file": "data/catalogue/candidates/ikea_10571532.json",
+      "previous_candidate_sha256": "sha256:a5c02d341332a4df5daf79c16695cd27c2adfe26977326153ab83992a0bdd366",
+      "candidate_sha256": "sha256:cdf1e359d1913b57491e17b7f2634cddb964c0bed6680487857597bfda6c8715",
+      "changed_fields": [
+        "clearance",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "normalized_axes": false,
+      "linked_from_source": {
+        "cache_key": "d376c50a5a32f8eb39c08742fd91be542a273e27ccb8874810df91e2d2dac483",
+        "source_sha256": "sha256:2922c9cf39925426cfc85fc423975a0bf6e3578f1bc887a47e2a13b0efb68c44",
+        "observed_at": "2026-11-28T17:41:05.872808+00:00"
+      },
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-eschenachbildung-grau__AA-2262321-2-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-eschenachbildung-grau__AA-2262321-2-2.pdf",
+        "observed_at": "2026-11-28T20:20:02.839560+00:00",
+        "bytes": 1221589,
+        "sha256": "sha256:0fd105f92d1b536642e5f14a8642a79a979925433c6e5739c1f7826b681aa755",
+        "revision": "AA-2262321-2",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "note": "Black/grey linked documents have identical bytes; visual inspection uses the black-variant rendering."
+      },
+      "additional_manuals": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/utespelare-gamingschreibtisch-eschenachbildung-grau__AA-2179340-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/utespelare-gamingschreibtisch-eschenachbildung-grau__AA-2179340-4-2.pdf",
+          "observed_at": "2026-11-28T20:20:03.105685+00:00",
+          "bytes": 294446,
+          "sha256": "sha256:388474c7c3ba0121853ea0978669aaa6bbb9524e2c88a3b6b1b9f8f7b56d0565",
+          "revision": "AA-2179340-4",
+          "pages_read": [
+            1
+          ]
+        }
+      ],
+      "configuration": "Complete bare desk at one of the six source height settings, using the 78 cm maximum height; no optional accessories.",
+      "human_review": "pending",
+      "approval": null
+    }
+  ],
+  "additional_source_observations": [
+    {
+      "url": "https://cdn4.jysk.com/ttr/ai/4497997.pdf",
+      "final_url": "https://cdn4.jysk.com/ttr/ai/4497997.pdf",
+      "observed_at": "2026-11-28T20:13:54.788967+00:00",
+      "bytes": 6979064,
+      "sha256": "sha256:73ac209267abb593ce9592745c4f770ca65ff9a3ab71594db41dad7688dc18d1",
+      "revision": "4497997; 09-03-2023 Rev.1",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "note": "Older assembly manual also linked by exact STAUNING source page; same fixed footprint and assembly structure. Primary candidate evidence references the newer Rev.5 manual."
+    }
+  ]
+}

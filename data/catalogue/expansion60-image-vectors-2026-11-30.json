@@ -1,0 +1,398 @@
+{
+  "started_at": "2026-11-30T15:20:42.048647+00:00",
+  "source_manifest_sha256": "sha256:b2c2c080fded1ba34b67d2a2105d042689c7af0da1124172f1e3c7c6dd4396f8",
+  "products": [
+    {
+      "product_id": "ikea_30152638",
+      "image_sha256": "sha256:f59b7bf3b70d324da15685d079232dbc8c903bc24fef91893ff8764be62c8e5f",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/c2cac4a7d66596997226b90ae8e1d8ed5aaa7de0da0e1aad8d65b065834e69b3.json",
+      "gemini_vector_sha256": "sha256:363bcac4b2c77a40c112fcb39dff6c58cbd7e278175fad20227dbc6513e6b4de",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/0821a5b740eda9506d967f17967447e24c833e0eaef9369678356f590a733bc9.json",
+      "clip_vector_sha256": "sha256:66b40393189ff71e8604bf84b2349f9006dc3cef4ee0a611615072ab4ffe0c47"
+    },
+    {
+      "product_id": "ikea_50152703",
+      "image_sha256": "sha256:7ce11d4befdd006beca54615a2a30560f4ac74770e5757ddefc80de71be86372",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/8408d5c1d64d25836e08073a9f5cbf927fe1fe8edaae1ee70825668e4638d7fb.json",
+      "gemini_vector_sha256": "sha256:bd956979de9be67f9971bcbc6ef39d8d7f06f747e0888a6026b0677d1bc2dbf8",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/09be8d3d373e6faf6d6d327bdd0a1617597f5a52f862463cd0573c851c126ec1.json",
+      "clip_vector_sha256": "sha256:30965644803abc46d97dddb3e4deffec14d30bfb5c6419979ddc2aca5a565257"
+    },
+    {
+      "product_id": "ikea_70152702",
+      "image_sha256": "sha256:e51a0c7283663cb90ea3c5a0bffbbd2694ca2f5eadc2d9f337f0d75521435110",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/0e93407d483d5834fc8b5f1b1e60782fee6f7c728cc64c767b952fdbbb2e58b8.json",
+      "gemini_vector_sha256": "sha256:3274c7213a8358f13a348f0c5fa66cb9e3c98299ae69b64a30f772d379c217e6",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/1f1bfc7c4d13a8efc11b55719be2758482e6168479dc0a1edc8cbab68d2e2a7e.json",
+      "clip_vector_sha256": "sha256:db34fe4b92c53845e2485e21928b3af3e14961c49964f65f9e16002e3f755291"
+    },
+    {
+      "product_id": "ikea_40177233",
+      "image_sha256": "sha256:46b76407aefe780f5c6338c147b598165ac4694887e1da74fcdfd7511cdae55e",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/81defd6512661e2b91bbebfb83f2deab580a97c812bdc15e529d941facace09e.json",
+      "gemini_vector_sha256": "sha256:27bb2351804bf88a4f2e6e207fd6be873dc4270d30618041f674e4a4fa845599",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/61695b28f72024e9e7affda2b1968d3f1f99f357e1fb02bfb1bfc36d056175fd.json",
+      "clip_vector_sha256": "sha256:a79a2e29aa85b60c66992545ce5622ec4f13f3bd2be2a8e47f958ca32b69f4c4"
+    },
+    {
+      "product_id": "ikea_10415594",
+      "image_sha256": "sha256:c15d31d791f74a6bc26bfda4314e18f67144b83bb6c3432d4729df44f202569f",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/378c193a4a473872469746f891549fa2ffff8272dd2e5cc64db33f2f67e5865f.json",
+      "gemini_vector_sha256": "sha256:bd61585f1cd38a3694d8d42bd0b0736f59c46a5621e7ffd16750b5dd8ea1901e",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/4840a748d70d4f25d2b373ec97a4c08e0a0a16740040ce0b67867f8c4ff49d8c.json",
+      "clip_vector_sha256": "sha256:4718e3acd131f257012f2bb1017b0b94171ff79a546b655d0a61cf12aeb35fdd"
+    },
+    {
+      "product_id": "ikea_20585883",
+      "image_sha256": "sha256:6ad23a3b11a51420a27d42de5692111e858e9326fc6ba839668468f0ac58a5d6",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/4f3f74917ace09c54854873f166e312ace2ffcb90b126a2ceb6186971f2f05b3.json",
+      "gemini_vector_sha256": "sha256:8250a7009ee35e8c70313bb57be6826a0838144590f24d926269b1629512ec53",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/490454d5a872a197776a3840aa797fa1f01a885693234caa9d5dc51b5c98ba31.json",
+      "clip_vector_sha256": "sha256:15ed302d7a07c67642301334f618b09727c8d357232bbe07b63153662de47c2b"
+    },
+    {
+      "product_id": "ikea_60549416",
+      "image_sha256": "sha256:33ad3a954b657e29d7ac81fd1ae00d23d75230a613ce93ee4accc28b15ae90af",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/787fbcddea480993d3b6f853bc6d35885b36efa513b543ed25fa09be15a419ce.json",
+      "gemini_vector_sha256": "sha256:67ed04b831b756bf3d023e3eeb1457aaa9d6347038faf260a6fa85e5b552f591",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/2c7a884a2908a60f9acf94acdc0c4153b29760227058895b73592cf47d0a9be7.json",
+      "clip_vector_sha256": "sha256:42734e78ee4c899700839dd1968c515e029131ea0a21defce223c99086b255ff"
+    },
+    {
+      "product_id": "ikea_20576162",
+      "image_sha256": "sha256:c83cac87e43be1418eac79d0a40c147665ddcfebaee8b4819b0f6d19376ad3c7",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/6aa70927285c96f8c5a19529b922b67a5d9f530a949088fb77d147a11aaf937b.json",
+      "gemini_vector_sha256": "sha256:f9e6d5da470d738a7d018953b05cae8ee900d833a3f34f761aeae276cc190ac4",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/4ef0687ddbb1c57f33e07be4e852dc64e87dbb92f46eeedeb3da3c84a06ff4bb.json",
+      "clip_vector_sha256": "sha256:66c4e244cbddc795a73eeb2e3a9ce58f6d4f901380b95d40015a734fcb5fdc16"
+    },
+    {
+      "product_id": "ikea_50345957",
+      "image_sha256": "sha256:661fad3d2b2668af52e5b61db64b6c1d26c0f39878db6d1b136b998731721b3e",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/7b6f188be591f0983af60f8ae2e94ff161b3bc212add71473dd1c28ff9812eb0.json",
+      "gemini_vector_sha256": "sha256:f8e7cac651d20ee38e22522205fbe393f44451bc069d7d60b3da47b7ef1c5b80",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/f5b88f9ac4260719c3ae2036d4bc63adba1754311ce88b7a1196e10838de1bfe.json",
+      "clip_vector_sha256": "sha256:3efd9e221a94e4154d17cc59642005c63463c2a89a6852c5c2dd5c548be292b2"
+    },
+    {
+      "product_id": "ikea_90570246",
+      "image_sha256": "sha256:6dfc74732decf4a1c111c1b9c3f4380f5b0e00ff1f59308ec242c53ea46bdd36",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/4aa906dd987b7ec68efae3cc2e49596f50caa087a9d6b343286bb404ced37399.json",
+      "gemini_vector_sha256": "sha256:cbea6f4cedaff0ce383e1f867d15c204d6162358a65ea8611c4a9135e4a33471",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/58201d40b066626cbae1b4d63e3823dff3a07afb7ddce09c43f26240dbbc635c.json",
+      "clip_vector_sha256": "sha256:710a47d84044365b9c5e112c23f98b7d2573213cd36e95ce18404348c945fcd2"
+    },
+    {
+      "product_id": "ikea_90525961",
+      "image_sha256": "sha256:5049d5a358bb2367f1bd2e018f62518c4d1c474b6ad3f69414188945d7dbb25a",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/bb6b40710c08014ef3894887a50076ff4023ad66b83840ff6681f10dea34dabb.json",
+      "gemini_vector_sha256": "sha256:1a2c8f3baea8ac25b9fa71310a3300a71ecf7f0ca3d1a28969a4f6cdd34d8958",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/bbb7e691e912aaca6a2317f689b1ee808affa1f56c3f8269b76422a18e9410af.json",
+      "clip_vector_sha256": "sha256:eb61c8db33be67fa13cedf402c2ad25bb36fee2f8efcbc8b5a562866fa741fa4"
+    },
+    {
+      "product_id": "ikea_20573286",
+      "image_sha256": "sha256:2aa5905e060c85ba33d2d4c5a12407a1e9c70214c785a626807b90e795a9e7d4",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/758c8f58c9b85582298d9763f66d798fd72a62078e29249d165797cb83babd96.json",
+      "gemini_vector_sha256": "sha256:69bb3b2a455bd8a6e79c798b794048c54c1817e8f7073fa78dbe20f608c8e296",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/24d2b74f6884e5bc49b7176c98684239d86f757dc0f240e1db2aee55020933e3.json",
+      "clip_vector_sha256": "sha256:bbd960a554f8d750a862be6d5233c302548c5bc1e74019a723cba9106c8b0b2b"
+    },
+    {
+      "product_id": "ikea_10624413",
+      "image_sha256": "sha256:39930bfd160e93bdf39aa4913a6c9af5d4496485b6390debbc07b986f6e66610",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/e9b477695df9079e651d06c29e097e877343a26c7858a27b081596af7a9cbd04.json",
+      "gemini_vector_sha256": "sha256:2bdaa998690a40245a6cbeb6153c12897e640c0817cf96722e7c4c8e54b0a7ce",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/b728a8289b673c8436c8747013ef0028fd553f765b62bd6d5e437c9075be5acc.json",
+      "clip_vector_sha256": "sha256:d31e89da6993b115cdaf6dd17dd5b3eb09b502f98aedf66c136e016c7e1dfb75"
+    },
+    {
+      "product_id": "ikea_90624428",
+      "image_sha256": "sha256:fc09e4ab543324550bb055e618bc04f08853a59aec8ed08581b42f002cd10aa1",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/dc6ac733b6c362797fd5748f00f5ba469eb43295d41005d36ade730b969c86f4.json",
+      "gemini_vector_sha256": "sha256:e05d32367b67de2299d8a9630a0247315d13f6823e403213e73d64ea93676df4",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/411611c0802a0ac2880a1b09fb3ad8429ae73929209f82d744d26783fd64a8fe.json",
+      "clip_vector_sha256": "sha256:d1a1172d3d1a2bcbb5c168f7fde76096d434a57798d25022747975173c58b771"
+    },
+    {
+      "product_id": "ikea_60506898",
+      "image_sha256": "sha256:b8875c8054146c449d9d96cd119d83eba548f2a179dc61b78895ae226a3139d4",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/60bc1c76a703ab790d0cbb9c439fab3f709cf2f9c0564280e392cd1dc2cff878.json",
+      "gemini_vector_sha256": "sha256:5911a98e8d5229493bdd5ed45297d82bec98e7bbdfb76a78b497d45ebe5a396e",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/52961f3575414808b37aeed1edeb3c0292eea6019c3efa6e7f40a0ff07e90070.json",
+      "clip_vector_sha256": "sha256:b2cb611e3941eba940b3809c23215298dea33e909a02223080d09ad15ebe0092"
+    },
+    {
+      "product_id": "ikea_40517906",
+      "image_sha256": "sha256:d89e4006901f4710ee637e77b6e9a51883c1e68100a0b65ed2ffedc120e180d5",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/ebb9e02d553b5d72e22ccccb16a921a8ee6f39ec37ae2518197b1f97ec453a92.json",
+      "gemini_vector_sha256": "sha256:d48bea91bf8c3f6cf259f4ed402b74ba76df4aac642914024667532648d71b49",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/cea7d781d0b49d8f69fe20b8b045bed85f8bb44ac70146d96a13348057d5ea1c.json",
+      "clip_vector_sha256": "sha256:e442aed70894da29102faab01c07a399ef67390301d77de0d6c3d15be5561c2b"
+    },
+    {
+      "product_id": "ikea_20343224",
+      "image_sha256": "sha256:2f6b048bda6ec4b4a6945ec25d8ddfc04807345efa3f0dabf7f6910665860d9d",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/4fbb471ef4b1b12cc794ee6bb0c698a21eb65e7325d318fb81d0740ca986fbc7.json",
+      "gemini_vector_sha256": "sha256:d3a9e30b04432b8fbb7a9843244293c85e4c84489da714fbea3a91cd7d8940b9",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/8a56626571713a2770f472d0820108975f42d64e0720f81cc70a5bce9d39f899.json",
+      "clip_vector_sha256": "sha256:d9175bd53ac7d4ae807b1ae6b679b9587398be9091a5e0e6daf2ee34f0be7f59"
+    },
+    {
+      "product_id": "ikea_00613165",
+      "image_sha256": "sha256:1804329faa3a2422a4c22d329820198f32d74b6eb1a7bed0581f9d9552c83a3b",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/58309efc23aac60a2c7dfd144d48a5d4167a3bf19eb57c7a3f3992022eb68640.json",
+      "gemini_vector_sha256": "sha256:7ed8da357ec0234a5ca5250237aa797d803c7ddc7aeec124543cf895c6c12876",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/a283cf622be56020688d4ff4be23a580cb4503b8ee4127882f5f90dee0d3bcbd.json",
+      "clip_vector_sha256": "sha256:9d6d0c2c038ef713ac108fc390c11435fcb1f9dd9ea4bda9111bf889ade55ba5"
+    },
+    {
+      "product_id": "ikea_20523611",
+      "image_sha256": "sha256:475a16e1c9de726a9a4e863876ec888e8ad9a11bb5013bbbc86f96fb77a619a3",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/8992f8f60604a18d4644e9936df5969d07bdcba4f3c6c8587a63bd552d812433.json",
+      "gemini_vector_sha256": "sha256:b8f8b651eb5cbd5c89734951a25c9afeadc8b2669ec02903053a4ddf528718f6",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/33e46a5e92d8b8955dfaecea18f0814815ef7435978da5c869a62deb3d0d03bc.json",
+      "clip_vector_sha256": "sha256:7b100d7793d37e9267bd03d6678549753e3ca92c7437f16f93248bd4c429b3b9"
+    },
+    {
+      "product_id": "ikea_50521682",
+      "image_sha256": "sha256:9cde9bb162b7441019cea864fe3966ffba5204d6374793439da371bb337d7dad",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/4d35b0a95873a233497f09a263a35c7c3e06e20df2da890d162ee21a265c59bf.json",
+      "gemini_vector_sha256": "sha256:4f549b03a3e4f33d7794c822a438c9c556cd1686d5b4906123f4584d0b99fdb0",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/42ae4bda7971e6a77c600228f29bdf1fe791d4556eb9ffa24bb91370bd817df4.json",
+      "clip_vector_sha256": "sha256:0f919ea1e62d74f13cd34b9f014c2ac986c278de13f0a3eaf1a9332d11a841b5"
+    },
+    {
+      "product_id": "ikea_10152639",
+      "image_sha256": "sha256:73309dcc5e10006df210cac97ec767ae24f1ab0d8e2c01b0c4df4e54ebd2f1e6",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/50ec218e73d6b6f718b05653cf5298b1be29d5944a7da2fc90665a228f78e334.json",
+      "gemini_vector_sha256": "sha256:ef4d573a1fc6e695d9d08e18c9c82a600ad451375f5a6b8570ae451c58078cc0",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/f877c5e642bb34a5ada3ea17c5076dacd44eafbc813cff925686d58b729f6afa.json",
+      "clip_vector_sha256": "sha256:50074c4b89b3597dc6969f51a7f43085b8205bd425ad8e633d274adb1818527d"
+    },
+    {
+      "product_id": "ikea_60179434",
+      "image_sha256": "sha256:49e931d2496774d27f851596ed9ed773440ed554018bdb3a2130d0179ddea6ff",
+      "gemini_cache_path": ".roomcraft-cache/embeddings/598f09dbcf38c1f41cf8c9728845427fe8f5404118210b81d104526da293c2c3.json",
+      "gemini_vector_sha256": "sha256:5fe4a9ac9b52d1721430ab5798ace1fbc4ffe3daf2ce48aa4b1f940ce1f75c94",
+      "clip_cache_path": ".roomcraft-cache/clip/vectors/cac0d0c5b3ebccfa97325c5c8d16d05789a5069b2eae1c38ba1f363a962981df.json",
+      "clip_vector_sha256": "sha256:18a47ed896a081b09dbe8b730ace82da7cff3f303caf021421b582043674d070"
+    }
+  ],
+  "gemini": {
+    "space": {
+      "provider": "google",
+      "model": "gemini-embedding-2",
+      "model_revision": "2",
+      "dimensions": 768,
+      "recipe_id": "image-raw-text-retrieval-v1"
+    },
+    "calls": [
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9521468750026543,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.8601293329847977,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9288780000060797,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.7782980829942971,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.6554110830184072,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 1.0373925830062944,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.7822917079902254,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9118184160033707,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.7616474999813363,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.967802125000162,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 1.0749380410125013,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9295905829931144,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.8991957079852,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.8395710000186227,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 1.3850380840012804,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9631640830193646,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9444789169938304,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.8495218330062926,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 1.1974496670009103,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 1.1361398750159424,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.9539732090197504,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      },
+      {
+        "input_kind": "image",
+        "outcome": "ok",
+        "elapsed_s": 0.6554556670016609,
+        "input_tokens": 258,
+        "accounted_usd": "0.0001161",
+        "cost_basis": "reported_tokens"
+      }
+    ],
+    "accounted_usd": "0.0025542"
+  },
+  "clip": {
+    "space": {
+      "repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+      "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+      "bundle_hash": "sha256:bf227584efba65b98c7f5d5ddc976b56a42321550786ca40c1589874fd86bcc0",
+      "recipe": "clip-eval-v1-exif-rgb-pinned-center-crop-raw-text-no-truncation",
+      "dimensions": 512,
+      "device": "cpu",
+      "dtype": "float32",
+      "attention": "eager",
+      "threads": 1,
+      "runtime": {
+        "transformers": "4.57.6",
+        "torch": "2.15.0",
+        "pillow": "13.0.0",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0",
+        "numpy": "2.5.5",
+        "python": "3.13.13",
+        "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+      }
+    }
+  },
+  "completed_at": "2026-11-30T15:21:06.898619+00:00",
+  "gemini_count": 22,
+  "clip_count": 22,
+  "source_manifest_sha256_at_embedding": "sha256:5524a0cc138528708a0ccfe18c55a2dd040d85839c0e4f776d037a500cff3344",
+  "metadata_review_note": "Final source manifest adds care evidence, source-scoped oak labels and image-configuration note. Exact source-image bytes/hashes unchanged; actual vectors are still content-bound."
+}
