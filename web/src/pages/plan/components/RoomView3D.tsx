@@ -31,8 +31,8 @@ const M = .01
 const WALL_NORMALS = [new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)]
 const SELECTABLE = new Set<Solid['kind']>(['door', 'glass', 'sill', 'obstacle', 'reserved', 'furniture'])
 
-/** Selection uses the app's accent (outline and a soft glow); conflicts use the 2D plan's red. */
-const ACCENT = new THREE.Color('#6b4a2f')
+/** Selection is a soft blue (tint, glow and outline); conflicts use the 2D plan's red and win over selection. */
+const SELECTED = new THREE.Color('#4a8fe0')
 const CONFLICT = new THREE.Color('#d85b5b')
 
 function boxMesh(solid: Solid, state: 'normal' | 'selected' | 'conflict'): THREE.Mesh {
@@ -40,16 +40,17 @@ function boxMesh(solid: Solid, state: 'normal' | 'selected' | 'conflict'): THREE
   const colour = new THREE.Color(`rgb(${solid.colour.join(',')})`)
   // A conflicting piece is tinted red even while selected, so the cause of an error is never hidden.
   if (state === 'conflict') colour.lerp(CONFLICT, .55)
+  else if (state === 'selected') colour.lerp(SELECTED, .3)
   const material = new THREE.MeshStandardMaterial({
     color: colour, roughness: solid.kind === 'glass' ? .1 : .85,
     transparent: solid.opacity !== undefined, opacity: solid.opacity ?? 1, depthWrite: solid.opacity === undefined,
-    emissive: state === 'normal' ? new THREE.Color(0) : state === 'conflict' ? CONFLICT : ACCENT,
-    emissiveIntensity: state === 'conflict' ? .35 : state === 'selected' ? .18 : 0,
+    emissive: state === 'normal' ? new THREE.Color(0) : state === 'conflict' ? CONFLICT : SELECTED,
+    emissiveIntensity: state === 'conflict' ? .35 : state === 'selected' ? .22 : 0,
   })
   const geometry = new THREE.BoxGeometry(size[0], size[1], size[2])
   const mesh = new THREE.Mesh(geometry, material)
   if (state !== 'normal' && solid.kind !== 'reserved') {
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: state === 'conflict' ? CONFLICT : ACCENT }))
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: state === 'conflict' ? CONFLICT : SELECTED }))
     edges.userData = { outline: true }
     mesh.add(edges)
   }
