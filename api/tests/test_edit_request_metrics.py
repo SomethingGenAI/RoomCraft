@@ -332,7 +332,7 @@ def test_compound_and_general_edits_use_existing_loop_and_keep_required_pinned_i
         runtime=runtime(),
         settings=SETTINGS,
         ledger=ledger,
-        producer_factory=lambda settings, used: producer,
+        producer_factory=lambda settings, used, deadline=None: producer,
         now=lambda: as_of,
     )
     assert result.outcome.released, result.outcome.reason

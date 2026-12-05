@@ -46,7 +46,8 @@ def test_known_invalid_input_never_constructs_a_producer(
                 vote="like",
             )
         ]
-        reason, status = "invalid_catalogue_feedback", "invalid_input"
+        # #56 refuses unknown products/variants first, before catalogue validation.
+        reason, status = "unknown_feedback_product", "invalid_input"
     else:
         _, old, _ = make_real_candidate()
         item = old.items[0]
@@ -59,7 +60,7 @@ def test_known_invalid_input_never_constructs_a_producer(
         reason, status = "pin_pass_conflict", "user_action_required"
     calls = []
 
-    def forbidden(settings: object, ledger: object) -> FakeProducer:
+    def forbidden(settings: object, ledger: object, **_: object) -> FakeProducer:
         calls.append(True)
         raise AssertionError("producer must not be constructed for known invalid input")
 
@@ -118,7 +119,9 @@ def test_default_http_dependency_constructs_cold_client_and_closes_it(
     app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_catalogue] = runtime
     app.dependency_overrides[get_clock] = lambda: lambda: as_of
-    app.dependency_overrides[get_producer_factory] = lambda: lambda s, ledger: FakeProducer(queries)
+    app.dependency_overrides[get_producer_factory] = lambda: (
+        lambda s, ledger, deadline=None: FakeProducer(queries)
+    )
     try:
         with TestClient(app) as http:
             reply = http.post("/api/plans", json=body())
@@ -193,7 +196,7 @@ def test_unverified_previous_pin_position_cannot_release_a_plan() -> None:
         LedgerModel([*proposal(products, search=False), []], refuse_after=99),
         runtime=runtime(),
         settings=SETTINGS,
-        producer_factory=lambda s, ledger: FakeProducer(queries),
+        producer_factory=lambda s, ledger, deadline=None: FakeProducer(queries),
         now=lambda: as_of,
     )
     assert result.outcome.status == "not_verified" and result.outcome.plan is None
@@ -210,7 +213,7 @@ def test_expired_previous_product_stops_before_producer_construction() -> None:
     _, _, _, _, as_of = load_real_inputs()
     calls = []
 
-    def forbidden(s: object, ledger: object) -> FakeProducer:
+    def forbidden(s: object, ledger: object, **_: object) -> FakeProducer:
         calls.append(True)
         raise AssertionError("expired pinned product must not construct a producer")
 
@@ -244,7 +247,7 @@ def test_previous_pin_cannot_reuse_a_retained_owned_item_id() -> None:
     data.owned_item_categories = {pin.id: "bed"}
     calls = []
 
-    def forbidden(s: object, ledger: object) -> FakeProducer:
+    def forbidden(s: object, ledger: object, **_: object) -> FakeProducer:
         calls.append(True)
         raise AssertionError("conflicting item IDs must not construct a producer")
 
