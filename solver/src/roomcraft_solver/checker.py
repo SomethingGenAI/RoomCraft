@@ -7,8 +7,6 @@ report, but must not import these predicates when constructing its constraints.
 
 from __future__ import annotations
 
-import hashlib
-import json
 import math
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -28,6 +26,7 @@ from roomcraft_schema import (
     WindowOpening,
     compute_input_hash,
 )
+from roomcraft_schema.checking import context_hash
 
 # Fraction coordinates also cover diagonal entrance threshold sweeps.
 from .checker_polygon import Rect, inside_polygon, opening_overlaps
@@ -45,25 +44,6 @@ class _Item:
     occupied: Rect
     anchored: bool
     installation_height: int
-
-
-def context_hash(context: VerificationContext) -> str:
-    """Bind a result to trusted requirements and the complete constraint policy."""
-    data = context.model_dump(mode="json")
-    if data["policy"]["standing_headroom_cm"] is None:
-        del data["policy"]["standing_headroom_cm"]
-    if data["feng_shui"] is None:
-        del data["feng_shui"]  # Preserve historical identities when this mode is off.
-    if data["delivery"] is not None:
-        for rule in data["delivery"]["rules"].values():
-            if rule["exact_basket"] is None:
-                del rule["exact_basket"]
-    for product in data["products"].values():
-        for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
-            if product[field] == 0:
-                del product[field]
-    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
-    return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
 
 
 def report_is_current(

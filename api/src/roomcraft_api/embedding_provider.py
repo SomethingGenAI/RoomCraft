@@ -2,8 +2,8 @@
 
 One producer owns one sequential precomputation/query budget. The application must
 reuse its budget for the whole operation, not construct a fresh producer per retry.
-It returns estimates in USD; B must include all providers and a configured currency
-conversion in the plan-wide EUR ledger before enabling paid style queries in the UI.
+Attach the same PlanCostLedger used by generation before enabling live style queries.
+Offline precomputation may omit it and retains the separate producer USD ceiling.
 """
 
 from __future__ import annotations
@@ -22,13 +22,17 @@ from typing import Literal
 from google import genai
 from google.genai import types
 
-from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
+from roomcraft_schema.catalogue import CatalogueProduct
+from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector, ProductEmbeddingInput
+from roomcraft_schema.media import ProductMedia
 
+from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
+from .embedding_profiles import IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, product_embedding_input
 from .embeddings import ImageEmbeddingCache, content_hash
 
 # Changing preprocessing must change this identity to invalidate cached vectors.
-RECIPE_ID = "image-raw-text-retrieval-v1"
+RECIPE_ID = IMAGE_RECIPE_ID
 QUERY_TEMPLATE = (
     files("roomcraft_api")
     .joinpath("prompts/embedding_query_v1.txt")
@@ -47,22 +51,34 @@ class EmbeddingFailure(Exception):
 
 @dataclass(frozen=True)
 class EmbeddingCall:
-    input_kind: Literal["image", "text"]
+    input_kind: Literal["image", "image_text", "text"]
     outcome: str
     elapsed_s: float
     input_tokens: int | None
     accounted_usd: str
-    cost_basis: Literal["reported_tokens", "conservative_reservation"]
+    cost_basis: Literal[
+        "reported_tokens", "reported_tokens_upper_bound", "conservative_reservation"
+    ]
 
 
 class GeminiEmbeddingProducer:
     """Context-managed, sequential producer. Text and style vectors are never persisted."""
 
-    def __init__(self, settings: Settings, cache: ImageEmbeddingCache) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        cache: ImageEmbeddingCache,
+        *,
+        ledger: PlanCostLedger | None = None,
+        recipe_id: str = IMAGE_RECIPE_ID,
+    ) -> None:
+        if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID}:
+            raise EmbeddingFailure("UNSUPPORTED_RECIPE")
         if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
             raise EmbeddingFailure("MISSING_CREDENTIAL")
         self.settings = settings
         self.cache = cache
+        self.ledger = ledger
         self.calls: list[EmbeddingCall] = []
         self.accounted_usd = Decimal(0)
         self._terminal_error: str | None = None
@@ -71,7 +87,7 @@ class GeminiEmbeddingProducer:
             model=settings.embedding_model,
             model_revision=settings.embedding_model_revision,
             dimensions=settings.embedding_dimensions,
-            recipe_id=RECIPE_ID,
+            recipe_id=recipe_id,
         )
         self._client = genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
@@ -99,6 +115,45 @@ class GeminiEmbeddingProducer:
 
     def embed_image(self, data: bytes, *, expected_hash: str) -> EmbeddingVector:
         """Embed local catalogue bytes only when they match the recorded source hash."""
+        if self.space.recipe_id != IMAGE_RECIPE_ID:
+            raise EmbeddingFailure("PROFILE_REQUIRES_DOCUMENT")
+        mime_type = self._image_type(data, expected_hash)
+        cached = self.cache.get(self.space, expected_hash)
+        if cached is not None:
+            return cached
+        vector = self._embed("image", data, [types.Part.from_bytes(data=data, mime_type=mime_type)])
+        self.cache.put(vector)
+        return vector
+
+    def embed_product(
+        self, data: bytes, product: CatalogueProduct, media: ProductMedia | None = None
+    ) -> EmbeddingVector:
+        """Aggregate exactly one image and one sourced descriptor in one Content."""
+        if self.space.recipe_id != PROFILE_RECIPE_ID:
+            raise EmbeddingFailure("PROFILE_RECIPE_REQUIRED")
+        try:
+            provenance = product_embedding_input(product, media)
+        except ValueError:
+            raise EmbeddingFailure("INVALID_PRODUCT_DESCRIPTOR") from None
+        mime_type = self._image_type(data, provenance.image_hash)
+        if len(provenance.descriptor_text.encode("utf-8")) > self.settings.embedding_max_text_bytes:
+            raise EmbeddingFailure("DESCRIPTOR_SIZE")
+        cached = self.cache.get(self.space, provenance.source_hash)
+        if cached is not None:
+            if cached.product_input != provenance:
+                raise EmbeddingFailure("CACHE_PROVENANCE_MISMATCH")
+            return cached
+        # Direct parts use the documented aggregation path; separate Content objects
+        # would create separate vectors and are deliberately never constructed here.
+        contents = [
+            types.Part.from_text(text=provenance.descriptor_text),
+            types.Part.from_bytes(data=data, mime_type=mime_type),
+        ]
+        vector = self._embed("image_text", b"", contents, product_input=provenance)
+        self.cache.put(vector)
+        return vector
+
+    def _image_type(self, data: bytes, expected_hash: str) -> str:
         if (
             not isinstance(data, bytes)
             or not 0 < len(data) <= self.settings.embedding_max_image_bytes
@@ -115,12 +170,7 @@ class GeminiEmbeddingProducer:
         else:
             # This is a format gate, not a decoder; Gemini must also accept the image.
             raise EmbeddingFailure("IMAGE_FORMAT")
-        cached = self.cache.get(self.space, expected_hash)
-        if cached is not None:
-            return cached
-        vector = self._embed("image", data, [types.Part.from_bytes(data=data, mime_type=mime_type)])
-        self.cache.put(vector)
-        return vector
+        return mime_type
 
     def embed_text(self, text: str) -> EmbeddingVector:
         """Encode taste as delimited data; this cannot produce fit/budget decisions."""
@@ -142,7 +192,12 @@ class GeminiEmbeddingProducer:
         )
 
     def _embed(
-        self, kind: Literal["image", "text"], raw: bytes, contents: str | list[types.Part]
+        self,
+        kind: Literal["image", "image_text", "text"],
+        raw: bytes,
+        contents: str | list[types.Part] | types.Content,
+        *,
+        product_input: ProductEmbeddingInput | None = None,
     ) -> EmbeddingVector:
         settings = self.settings
         rate = (
@@ -150,6 +205,10 @@ class GeminiEmbeddingProducer:
             if kind == "image"
             else settings.embedding_text_usd_per_million_tokens
         )
+        if kind == "image_text":
+            # SDK reports aggregate tokens, not a modality split. Apply the higher tariff
+            # to all tokens rather than undercounting images at the cheaper text rate.
+            rate = max(rate, settings.embedding_image_usd_per_million_tokens)
         reservation = Decimal(settings.embedding_reservation_tokens) * rate / 1_000_000
         deadline = time.monotonic() + settings.embedding_timeout_s
         for attempt in range(settings.embedding_max_retries + 1):
@@ -162,6 +221,16 @@ class GeminiEmbeddingProducer:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise EmbeddingFailure("DEADLINE")
+            ticket = None
+            if self.ledger is not None:
+                try:
+                    ticket = self.ledger.reserve(
+                        "embedding", self.ledger.euros_from_usd(reservation)
+                    )
+                except ApiCostLimit:
+                    raise EmbeddingFailure("PLAN_API_SPEND_LIMIT") from None
+                except ValueError:
+                    raise EmbeddingFailure("COST_CONFIGURATION") from None
             self.accounted_usd += reservation
             start = time.monotonic()
             try:
@@ -176,7 +245,9 @@ class GeminiEmbeddingProducer:
                 )
             except Exception as exc:
                 code = _failure_code(exc)
-                self._record(kind, code, start, None, reservation, "conservative_reservation")
+                self._record(
+                    kind, code, start, None, reservation, "conservative_reservation", ticket
+                )
                 if code in {"CREDITS_EXHAUSTED", "AUTHENTICATION", "MODEL_UNAVAILABLE"}:
                     self._terminal_error = code
                 retryable = code in {"RATE_LIMIT", "PROVIDER_UNAVAILABLE"}
@@ -192,6 +263,8 @@ class GeminiEmbeddingProducer:
                 tokens = None
             charge = Decimal(tokens) * rate / 1_000_000 if tokens is not None else reservation
             basis = "reported_tokens" if tokens is not None else "conservative_reservation"
+            if kind == "image_text" and tokens is not None:
+                basis = "reported_tokens_upper_bound"
             self.accounted_usd += charge - reservation
             try:
                 if tokens is not None and tokens > settings.embedding_reservation_tokens:
@@ -204,30 +277,49 @@ class GeminiEmbeddingProducer:
                 vector = EmbeddingVector(
                     space=self.space,
                     input_kind=kind,
-                    source_hash=content_hash(raw),
+                    source_hash=product_input.source_hash if product_input else content_hash(raw),
+                    product_input=product_input,
                     values=result.embeddings[0].values,
                     created_at=datetime.now(UTC),
                 )
             except Exception as exc:
                 code = exc.code if isinstance(exc, EmbeddingFailure) else "INVALID_RESPONSE"
-                self._record(kind, code, start, tokens, charge, basis)
+                self._record(kind, code, start, tokens, charge, basis, ticket)
                 raise EmbeddingFailure(code) from None
-            self._record(kind, "ok", start, tokens, charge, basis)
+            self._record(kind, "ok", start, tokens, charge, basis, ticket)
             return vector
         raise EmbeddingFailure("RETRIES_EXHAUSTED")
 
     def _record(
         self,
-        kind: Literal["image", "text"],
+        kind: Literal["image", "image_text", "text"],
         outcome: str,
         start: float,
         tokens: int | None,
         charge: Decimal,
-        basis: Literal["reported_tokens", "conservative_reservation"],
+        basis: Literal[
+            "reported_tokens", "reported_tokens_upper_bound", "conservative_reservation"
+        ],
+        ticket: CostReservation | None,
     ) -> None:
+        overrun = False
+        if self.ledger is not None and ticket is not None:
+            actual = (
+                self.ledger.euros_from_usd(charge)
+                if basis in {"reported_tokens", "reported_tokens_upper_bound"}
+                else None
+            )
+            try:
+                self.ledger.settle(ticket, actual)
+            except ApiCostLimit:
+                self._terminal_error = "PLAN_API_SPEND_LIMIT"
+                outcome = self._terminal_error
+                overrun = True
         self.calls.append(
             EmbeddingCall(kind, outcome, time.monotonic() - start, tokens, str(charge), basis)
         )
+        if overrun:
+            raise EmbeddingFailure("PLAN_API_SPEND_LIMIT") from None
 
 
 def _failure_code(exc: Exception) -> str:

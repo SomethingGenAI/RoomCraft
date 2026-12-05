@@ -11,6 +11,7 @@ from google.genai import types
 from pydantic import SecretStr, ValidationError
 
 from roomcraft_api import embedding_provider
+from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
 from roomcraft_api.embeddings import ImageEmbeddingCache, content_hash
@@ -106,6 +107,86 @@ def test_returned_vectors_share_space_cache_only_images(
     for request in sdk.requests:
         assert request["config"].task_type is None
         assert request["config"].http_options.retry_options.attempts == 1
+
+
+def test_shared_generation_spend_blocks_embedding_before_provider(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    ledger = PlanCostLedger(Decimal("0.01"), usd_to_eur=Decimal("1"))
+    generation = ledger.reserve("generation", Decimal("0.009"))
+    ledger.settle(generation, None)
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("warm wood")
+    assert not sdk.requests and ledger.accounted_eur == Decimal("0.009")
+
+
+def test_shared_ledger_counts_retry_and_unknown_usage_without_reset(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    settings.embedding_max_retries = 1
+    settings.embedding_retry_delay_s = 0
+    sdk.responses = [FakeError(503), _response(tokens=None)]
+    ledger = PlanCostLedger(Decimal("0.003"), usd_to_eur=Decimal("0.9"))
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        producer.embed_text("warm wood")
+    assert ledger.accounted_eur == Decimal("0.00294912")
+    assert len(ledger.entries) == len(sdk.requests) == 2
+    assert all(e.basis == "conservative_reservation" for e in ledger.entries)
+    # Rebuilding a producer for another tool/revision cannot reset the shared operation cap.
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("minimal")
+    assert len(sdk.requests) == 2
+
+
+def test_cache_hits_do_not_charge_and_reported_usage_reconciles_reservations(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    ledger = PlanCostLedger(Decimal("0.01"), usd_to_eur=Decimal("0.9"))
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        producer.embed_text("warm wood")
+    assert ledger.accounted_eur == Decimal("0.0000585")
+    assert len(ledger.entries) == len(sdk.requests) == 2
+
+
+def test_missing_conversion_blocks_paid_query(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    ledger = PlanCostLedger(Decimal("0.5"))
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        with pytest.raises(EmbeddingFailure, match="COST_CONFIGURATION"):
+            producer.embed_text("warm wood")
+    assert not sdk.requests and ledger.accounted_eur == 0
+
+
+def test_provider_overrun_is_accounted_but_no_vector_is_released(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    ledger = PlanCostLedger(Decimal("0.0017"), usd_to_eur=Decimal("1"))
+    sdk.responses = [_response(tokens=9000)]
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("warm wood")
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("minimal")
+    assert ledger.accounted_eur == Decimal("0.0018")
+    assert len(sdk.requests) == 1
+    assert producer.calls[-1].outcome == "PLAN_API_SPEND_LIMIT"
 
 
 def test_metadata_mismatch_stops_before_embedding(
@@ -206,6 +287,19 @@ def test_retry_is_counted_and_cannot_reset_request_budget(
         with pytest.raises(EmbeddingFailure, match="REQUEST_LIMIT"):
             producer.embed_text("white bookshelf")
         assert len(producer.calls) == len(sdk.requests) == 1
+
+
+def test_zero_shared_allowance_makes_no_paid_embedding_request(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    ledger = PlanCostLedger(Decimal(0), usd_to_eur=Decimal("0.9"))
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("white bookshelf")
+        assert producer.calls == [] and producer.accounted_usd == 0
+    assert sdk.requests == [] and ledger.entries == ()
 
 
 def test_transient_failure_retry_retains_possible_spend(

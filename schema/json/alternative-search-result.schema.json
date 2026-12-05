@@ -1436,6 +1436,9 @@
           ],
           "type": "string"
         },
+        "title": {
+          "type": "string"
+        },
         "status": {
           "enum": [
             "satisfied",
@@ -2055,6 +2058,11 @@
           "minimum": 1,
           "type": "integer"
         },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
         "product_url": {
           "format": "uri",
           "maxLength": 2083,
@@ -2257,6 +2265,19 @@
           "description": "compute_input_hash() of the room and plan inputs this result was made for.",
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
+        },
+        "context_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trusted verification context identity. Legacy records require rechecking."
         },
         "total_cents": {
           "description": "Product prices plus order charges or legacy per-item delivery.",

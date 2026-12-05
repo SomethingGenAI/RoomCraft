@@ -1,0 +1,2030 @@
+{
+  "scope": "same_inputs_development_engine_comparison_not_K1",
+  "previous_directory": "dev-core-2026-12-04",
+  "current_directory": "dev-core-full-remaining-2026-12-04",
+  "previous_git_head": "7365410cca14177ebcbb1c2c7c888d3a9704f474",
+  "current_git_head": "fbcb39d06d2ab85d5109ef6708fc4be7671655c9",
+  "merged_core_commit": "edd3e609308f872be6026230266be53adf12e21e",
+  "current_manifest_git_dirty": false,
+  "limits": {
+    "time_limit_s": 3.0,
+    "max_candidates": 40,
+    "random_seed": 0,
+    "num_workers": 1
+  },
+  "matched_case_input_hashes": 60,
+  "matched_raw_input_file_hashes": 22,
+  "changed_recorded_source_hashes": {
+    "solver/src/roomcraft_solver/recovery.py": {
+      "previous": "sha256:9eeef1dc50c33ee5b877d5aa18baeb945efc2cfd1e822b5ee3d915c93dc45d98",
+      "current": "sha256:294ad4c86878e5da71752b8852b2141c2b41b4c5c432adbd01f27dc46b50396b"
+    }
+  },
+  "previous_released": 60,
+  "current_released": 58,
+  "released_to_unreleased": 2,
+  "unreleased_to_released": 0,
+  "changed_outcome_case_ids": [
+    "hf_gen003715_radiator_50000",
+    "hf_gen003715_radiator_90000"
+  ],
+  "improved_optional_retention_case_ids": [
+    "hf_gen001282_slope_50000",
+    "hf_gen001282_slope_90000"
+  ],
+  "rows": [
+    {
+      "case_id": "hf_gen000000_flat_25000",
+      "input_hash": "sha256:399ba53fa708c53b8cd81497714a01b244d27b1731567b631676106aed2b6cd5",
+      "source_group": "gen000000_Bedroom-000000",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen000000_flat_50000",
+      "input_hash": "sha256:6fa746c295363b89da1ea90d33eef2547bda9d88b1a895c3726acb72e2ce068f",
+      "source_group": "gen000000_Bedroom-000000",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000000_flat_90000",
+      "input_hash": "sha256:6f5423eacd8740010a763cd660d4297ce55009c3b4b41d5dea0f9c24dc6f5177",
+      "source_group": "gen000000_Bedroom-000000",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000690_slope_25000",
+      "input_hash": "sha256:69147974d524341e9deb0ad99ab70e93a97a1ab29844ccdd7a6be9c99895a1a6",
+      "source_group": "gen000690_Bedroom-000690",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000690_slope_50000",
+      "input_hash": "sha256:6298cf826807fc8971ece5f93f187530505e42b776de3631516d504fcace6f10",
+      "source_group": "gen000690_Bedroom-000690",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      }
+    },
+    {
+      "case_id": "hf_gen000690_slope_90000",
+      "input_hash": "sha256:329d617bb2047288448897629a0eae4e1ea9849dea288064840be44accb1948b",
+      "source_group": "gen000690_Bedroom-000690",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      }
+    },
+    {
+      "case_id": "hf_gen002226_radiator_25000",
+      "input_hash": "sha256:67a454917be83d5aed43cf489f9eaf7dfde92f253e77123307d070c6b0e83431",
+      "source_group": "gen002226_Bedroom-002226",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen002226_radiator_50000",
+      "input_hash": "sha256:38df7d7b3b40e7c541be8e86c4295fe8a08cf0b8cd44d3a6a59e6f1109bd8712",
+      "source_group": "gen002226_Bedroom-002226",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen002226_radiator_90000",
+      "input_hash": "sha256:e4f3666ea3f95b54fd3907f4ee44792a6e070e41fff153e3bd65cf8e4bff6b69",
+      "source_group": "gen002226_Bedroom-002226",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000207_keep_free_25000",
+      "input_hash": "sha256:7493d330f5f6f3719b5f8a3adbba18990ada0538b1c777cff3834a6217e28f5e",
+      "source_group": "gen000207_Bedroom-000207",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen000207_keep_free_50000",
+      "input_hash": "sha256:1a3e96fe1f2b1bb2031bc3dd7aa48e769d433406abc7fdcbe57bca9b478af22c",
+      "source_group": "gen000207_Bedroom-000207",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000207_keep_free_90000",
+      "input_hash": "sha256:4369538f2b691910623732356554380fa273a6883515fed9580908fc3347e5aa",
+      "source_group": "gen000207_Bedroom-000207",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003990_flat_25000",
+      "input_hash": "sha256:bd3db2fcd3ee4de8f508c28d7f69470af93b32d24cde111c4094e54e1c3cfa3d",
+      "source_group": "gen003990_Bedroom-003990",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003990_flat_50000",
+      "input_hash": "sha256:4f34cda9252631f98587d9fed75df3230f09a6800f7707a9619664f99ce1cda3",
+      "source_group": "gen003990_Bedroom-003990",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003990_flat_90000",
+      "input_hash": "sha256:dd9fad4262d0be8d113deafd088d8908302a6d301f26af35d16e3951f2b20c40",
+      "source_group": "gen003990_Bedroom-003990",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003203_slope_25000",
+      "input_hash": "sha256:062547af8e4deb17d6c68e7743227da700cc02d81be3e6a4d2664a24e940ac22",
+      "source_group": "gen003203_Bedroom-003203",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003203_slope_50000",
+      "input_hash": "sha256:6169b881fec8ac68173f3374736c79de9f5ec1dd875ad42a6ecbac7a668541a6",
+      "source_group": "gen003203_Bedroom-003203",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003203_slope_90000",
+      "input_hash": "sha256:bc8d0be36e572254068b3d449360cbb6c209d94db6430e62951d5555dc84cea4",
+      "source_group": "gen003203_Bedroom-003203",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003715_radiator_25000",
+      "input_hash": "sha256:5e6fde07d9bc24452b277c38a815218047c3b7aa5cc1bb5c408de8c674acf752",
+      "source_group": "gen003715_Bedroom-003715",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      }
+    },
+    {
+      "case_id": "hf_gen003715_radiator_50000",
+      "input_hash": "sha256:74ea66b9046c674eba75bfbc9134fe391c894be0086cdb34560cfa2f0c233a22",
+      "source_group": "gen003715_Bedroom-003715",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 13,
+        "remaining_candidates": 27
+      },
+      "current": {
+        "outcome": "search_limit",
+        "released": false,
+        "revision_rounds": 0,
+        "resolved_by": null,
+        "retained_item_ids": null,
+        "total_candidate_attempts": 40,
+        "remaining_candidates": 0
+      }
+    },
+    {
+      "case_id": "hf_gen003715_radiator_90000",
+      "input_hash": "sha256:62d293bd5a68fa0df76be5884ed9d2b1543fc596d7a595381e42516c3661d8c6",
+      "source_group": "gen003715_Bedroom-003715",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 13,
+        "remaining_candidates": 27
+      },
+      "current": {
+        "outcome": "search_limit",
+        "released": false,
+        "revision_rounds": 0,
+        "resolved_by": null,
+        "retained_item_ids": null,
+        "total_candidate_attempts": 40,
+        "remaining_candidates": 0
+      }
+    },
+    {
+      "case_id": "hf_gen000542_keep_free_25000",
+      "input_hash": "sha256:93eb988009aceee91569293ff15bf2ec321c0602475501f3c385e80327f840ed",
+      "source_group": "gen000542_Bedroom-000542",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000542_keep_free_50000",
+      "input_hash": "sha256:5a9d45c750f53888c8dd86fad1c256f22e6b40f20c919403bc07818c3e8c0819",
+      "source_group": "gen000542_Bedroom-000542",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000542_keep_free_90000",
+      "input_hash": "sha256:c52132d5d1318a852a40ac44516fe8d3923b9bab003cc233a6bad914b3c6df05",
+      "source_group": "gen000542_Bedroom-000542",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001295_flat_25000",
+      "input_hash": "sha256:7d3d3d6501bbf76e171be19de0da59b2a3896f3fac1d175896a71f3baf652e42",
+      "source_group": "gen001295_Bedroom-001295",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001295_flat_50000",
+      "input_hash": "sha256:19189edb677fb733d1dc1cd9c5bffd8fe30ef7553bb0da627792d49d9722536d",
+      "source_group": "gen001295_Bedroom-001295",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001295_flat_90000",
+      "input_hash": "sha256:228d68e83ede2e97e3f4e175de2da29cd6c44aee5f90a3b8be0eec80ca8e6f5f",
+      "source_group": "gen001295_Bedroom-001295",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001172_slope_25000",
+      "input_hash": "sha256:853b2b0419763447da1222c5f2e02f882ddbbc4abd011a530604ad3a155c3429",
+      "source_group": "gen001172_Bedroom-001172",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen001172_slope_50000",
+      "input_hash": "sha256:0838b5af919c2146852eae522509bd765e955bc20ce5883205f5ad27d06d5f55",
+      "source_group": "gen001172_Bedroom-001172",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen001172_slope_90000",
+      "input_hash": "sha256:457ed3302c1318e9489850ca2b6b5c607102abb5d015ecd9d82885b54c03924a",
+      "source_group": "gen001172_Bedroom-001172",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen001198_radiator_25000",
+      "input_hash": "sha256:e2499802d8bb7e42e0b9f24a6892b60a9464c3a175b1ed4551070e46e757e209",
+      "source_group": "gen001198_Bedroom-001198",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 4,
+        "remaining_candidates": 36
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 4,
+        "remaining_candidates": 36
+      }
+    },
+    {
+      "case_id": "hf_gen001198_radiator_50000",
+      "input_hash": "sha256:9d9ceda15da25e41912e8cea6b59f718f748cae07c7b4327f406cc4dc3e1da7a",
+      "source_group": "gen001198_Bedroom-001198",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      }
+    },
+    {
+      "case_id": "hf_gen001198_radiator_90000",
+      "input_hash": "sha256:9f7ac83ded9f12a1a454e138558b30fb8817a21f3ae6b03baa92de948ef93803",
+      "source_group": "gen001198_Bedroom-001198",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      }
+    },
+    {
+      "case_id": "hf_gen000596_keep_free_25000",
+      "input_hash": "sha256:fdab6d37ad8e11a1bde34326d7855ea269ef2fff17d4985fc77118e9ab36c570",
+      "source_group": "gen000596_Bedroom-000596",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000596_keep_free_50000",
+      "input_hash": "sha256:8932b526497130db57385be86bd399943b522ee3fa920ec72442fb1b6bd2e886",
+      "source_group": "gen000596_Bedroom-000596",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000596_keep_free_90000",
+      "input_hash": "sha256:c4552a21455beb062095e894f09e1d5c1bf7e9349f085e9e46989f5f319deb85",
+      "source_group": "gen000596_Bedroom-000596",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000640_flat_25000",
+      "input_hash": "sha256:4aadb2c13833a6e6d1951f93aad8f5cb92e22c32c9feefab2be84d7acc783843",
+      "source_group": "gen000640_Bedroom-000640",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000640_flat_50000",
+      "input_hash": "sha256:296f4764f259d9e5aee89e1d1cb3f03716908914ec64906830a1665813b2b846",
+      "source_group": "gen000640_Bedroom-000640",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000640_flat_90000",
+      "input_hash": "sha256:abc54f18b0a97e5a45e0b6a047b404073ab3c2587159d80ab0f4b06369b5bb27",
+      "source_group": "gen000640_Bedroom-000640",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000840_slope_25000",
+      "input_hash": "sha256:d20c8c1eac5b494ded572d083b09ee860b16118727152ded3909b5950ef562e1",
+      "source_group": "gen000840_Bedroom-000840",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen000840_slope_50000",
+      "input_hash": "sha256:47fe3f0fbea6b3e25ebb16c336d7fdc08fd17f7a212a52984cf68e11ccb1f747",
+      "source_group": "gen000840_Bedroom-000840",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      }
+    },
+    {
+      "case_id": "hf_gen000840_slope_90000",
+      "input_hash": "sha256:c981f540ebb206171b65fc01d91d5e50e7e0bf4cebef2d56223262c4dfaed849",
+      "source_group": "gen000840_Bedroom-000840",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 5,
+        "remaining_candidates": 35
+      }
+    },
+    {
+      "case_id": "hf_gen001188_radiator_25000",
+      "input_hash": "sha256:20d14c97771c2336a9219ed3f4eb6925b05afbec2f3acbc7fdd0d930ecd93eeb",
+      "source_group": "gen001188_Bedroom-001188",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001188_radiator_50000",
+      "input_hash": "sha256:8b20cd7e0f58e50b2c52cb7b16fcc8c11d9082a5d94da3618f22a30091a5c91d",
+      "source_group": "gen001188_Bedroom-001188",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001188_radiator_90000",
+      "input_hash": "sha256:3b906cff08c2c2acc9997a8968eba2fe6a3111c679e2942cd57759390d638905",
+      "source_group": "gen001188_Bedroom-001188",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003880_keep_free_25000",
+      "input_hash": "sha256:ae8ba54de1c1af713d6fde55ba413c322efb711e282eae2f30836a63e5582b49",
+      "source_group": "gen003880_Bedroom-003880",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003880_keep_free_50000",
+      "input_hash": "sha256:8ace48011921dfb9e09c394d1664525b14cb84ca0e8bce08ee660adb9549d963",
+      "source_group": "gen003880_Bedroom-003880",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen003880_keep_free_90000",
+      "input_hash": "sha256:c3df3ad6c2bd2a9e6ea9264d6517a2f83df3b3060e982c939e486f78d1b82573",
+      "source_group": "gen003880_Bedroom-003880",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000912_flat_25000",
+      "input_hash": "sha256:fb3012fe4e0b77417d295668ea451e19a014978af51f1863405d8ae3e6abd40e",
+      "source_group": "gen000912_Bedroom-000912",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000912_flat_50000",
+      "input_hash": "sha256:f8eff49776c7d64216266d9d3dc4fba799830a351bce6897be31cdce06687a2b",
+      "source_group": "gen000912_Bedroom-000912",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen000912_flat_90000",
+      "input_hash": "sha256:b28a1be1b5db31eebb11279a9d78bf73acf2142308eb6b244c05f2a348bf8dba",
+      "source_group": "gen000912_Bedroom-000912",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001282_slope_25000",
+      "input_hash": "sha256:d599a4fe061579e35d89400bf501e5d76c2b3820ccb5709837de85285825c5a1",
+      "source_group": "gen001282_Bedroom-001282",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 3,
+        "remaining_candidates": 37
+      }
+    },
+    {
+      "case_id": "hf_gen001282_slope_50000",
+      "input_hash": "sha256:013345513f5d8ed3cee4fe31730ea2be73b35ddffbbbbab5de9c9e181f71fcc7",
+      "source_group": "gen001282_Bedroom-001282",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 13,
+        "remaining_candidates": 27
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 11,
+        "remaining_candidates": 29
+      }
+    },
+    {
+      "case_id": "hf_gen001282_slope_90000",
+      "input_hash": "sha256:1df1f623b1097ae6182bc5516dc2a8cc5d77f8c43a77c8ead5b8765ca247541b",
+      "source_group": "gen001282_Bedroom-001282",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 13,
+        "remaining_candidates": 27
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 11,
+        "remaining_candidates": 29
+      }
+    },
+    {
+      "case_id": "hf_gen002354_radiator_25000",
+      "input_hash": "sha256:96e20cfccfa956c306f8c8cc68ddc8a93439303b8ff6a3fdea795848bc7425e9",
+      "source_group": "gen002354_Bedroom-002354",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen002354_radiator_50000",
+      "input_hash": "sha256:f5514a9056d9df7f6a19f856636359dab99c5dcc8869796081447feb17477f22",
+      "source_group": "gen002354_Bedroom-002354",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen002354_radiator_90000",
+      "input_hash": "sha256:4ebf72a64490de519b2a590ea27918c8ab953cd6d8b1b63710afe3547d4094f3",
+      "source_group": "gen002354_Bedroom-002354",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001804_keep_free_25000",
+      "input_hash": "sha256:5f01f5e8f72076ff7933654752811a8ad671ddc78707e3082720f1ffdde3ae78",
+      "source_group": "gen001804_Bedroom-001804",
+      "budget_cents": 25000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 1,
+        "resolved_by": "rule",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair"
+        ],
+        "total_candidate_attempts": 2,
+        "remaining_candidates": 38
+      }
+    },
+    {
+      "case_id": "hf_gen001804_keep_free_50000",
+      "input_hash": "sha256:c8a879aeff2b1850e2a340cfc8b9925dbaff245100d268117d989bee47ca7229",
+      "source_group": "gen001804_Bedroom-001804",
+      "budget_cents": 50000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    },
+    {
+      "case_id": "hf_gen001804_keep_free_90000",
+      "input_hash": "sha256:9e89580cc8a831d0e88239bbc178b6500042b742a64af985a1ae8e46586939e7",
+      "source_group": "gen001804_Bedroom-001804",
+      "budget_cents": 90000,
+      "previous": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      },
+      "current": {
+        "outcome": "verified",
+        "released": true,
+        "revision_rounds": 0,
+        "resolved_by": "initial",
+        "retained_item_ids": [
+          "bed",
+          "desk",
+          "chair",
+          "wardrobe"
+        ],
+        "total_candidate_attempts": 1,
+        "remaining_candidates": 39
+      }
+    }
+  ],
+  "limitations": [
+    "One observation per code version; elapsed times vary with machine load.",
+    "Current full remaining allowance restores complete-selection search but may leave no candidate budget for recovery.",
+    "Search-limit results are unknown feasibility; rejected candidate walkway findings are not global proof.",
+    "All 60 requests remain in the denominator; no tuning, dropped cases, new source/provider calls or held-out access.",
+    "Repeated release checker is consistency evidence, not another independent K1 experiment."
+  ]
+}

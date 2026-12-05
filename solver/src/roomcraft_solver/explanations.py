@@ -41,7 +41,7 @@ class ExplanationFact:
     """
 
     template_id: str
-    source: Literal["total", "violation"]
+    source: Literal["total", "violation", "solve_conflict"]
     violation_index: int | None
     code: ViolationCode | None
     items: tuple[str, ...]
@@ -262,6 +262,44 @@ def render_verification_explanation(
     return _packet("rejected", report=fresh, facts=facts)
 
 
+def _solve_conflict_fact(violation: Violation, index: int) -> ExplanationFact:
+    """Render a backend-proven selection/fixed-placement fact, not a trial rejection."""
+    code = violation.code
+    value, unit = None, None
+    text = _QUALITATIVE[code]
+    cm, cents = violation.amount_cm, violation.amount_cents
+    if code == "OVER_BUDGET" and cents is not None and cm is None and cents > 0:
+        value, unit = cents, "cents"
+        text = f"Over budget by {_euros(cents)}."
+    elif cm is not None and cents is None and cm > 0:
+        value, unit = cm, "cm"
+        if code in _SEPARATION_CODES:
+            text += f" Minimum axis-aligned separation for this conflict: {cm} cm (rounded up)."
+        elif code in _HEIGHT_CODES:
+            text += f" Required height exceeds the available height by {cm} cm (rounded up)."
+        elif code == "OUT_OF_ROOM":
+            text = f"The item envelope exceeds the room bounds by at least {cm} cm."
+        elif code == "NO_WALKWAY":
+            text = f"The entrance is {cm} cm narrower than the required access route."
+        else:
+            # CLEARANCE_BLOCKED can be horizontal or vertical: retain a qualitative
+            # fact until the producer supplies an unambiguous measurement kind.
+            value, unit = None, None
+    elif cm is not None or cents is not None:
+        raise ValueError("unsupported conflict measurement")
+    return ExplanationFact(
+        template_id="solve_" + code.lower(),
+        source="solve_conflict",
+        violation_index=index,
+        code=code,
+        items=tuple(violation.items),
+        target=violation.target,
+        value=value,
+        unit=unit,
+        text=text,
+    )
+
+
 def render_solve_explanation(
     room: Room, context: VerificationContext, result: SolveResult
 ) -> Explanation:
@@ -275,6 +313,10 @@ def render_solve_explanation(
     except (ValidationError, AttributeError, TypeError, ValueError):
         return _packet("unavailable", "invalid_result")
     if result.status != "verified":
-        return _packet(result.status)
+        try:
+            facts = tuple(_solve_conflict_fact(v, i) for i, v in enumerate(result.conflicts))
+        except (KeyError, ValueError):
+            return _packet("unavailable", "unsupported_finding")
+        return _packet(result.status, facts=facts)
     assert result.plan is not None and result.report is not None
     return render_verification_explanation(room, result.plan, context, result.report)

@@ -92,10 +92,12 @@
             "MISSING_IMAGE_HASH",
             "MISSING_EMBEDDING",
             "STALE_IMAGE",
+            "STALE_DESCRIPTOR",
             "WRONG_SPACE",
             "WRONG_INPUT_KIND",
             "CATEGORY_FILTER",
-            "PRICE_FILTER"
+            "PRICE_FILTER",
+            "USER_EXCLUDED"
           ],
           "type": "string"
         }

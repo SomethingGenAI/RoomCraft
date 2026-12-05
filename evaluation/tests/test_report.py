@@ -402,11 +402,17 @@ def test_cli_errors_are_concise_and_do_not_echo_source(
     assert "Traceback" not in captured.err
 
 
-def test_symlink_and_nested_output_refused(engine: Path, tmp_path: Path) -> None:
+def test_symlink_output_refused(engine: Path, tmp_path: Path) -> None:
     link = tmp_path / "linked"
-    link.symlink_to(engine, target_is_directory=True)
+    try:
+        link.symlink_to(engine, target_is_directory=True)
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip(f"Symlink creation is unavailable: {exc}")
     with pytest.raises(report.ReportError, match="symlink"):
         report.export_report(link, tmp_path / "output", kind="engine-dev")
+
+
+def test_nested_output_refused(engine: Path) -> None:
     with pytest.raises(report.ReportError, match="outside"):
         report.export_report(engine, engine / "report", kind="engine-dev")
 

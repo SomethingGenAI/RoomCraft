@@ -19,6 +19,14 @@ class SolveLimits(StrictModel):
 
     time_limit_s: Annotated[float, Field(gt=0, allow_inf_nan=False)]
     max_candidates: Annotated[StrictInt, Field(ge=1)]
+    max_recovery_candidates: Annotated[StrictInt, Field(ge=0)] = Field(
+        default=0,
+        description=(
+            "Additional candidates shared by recovery revisions only. The initial solve keeps "
+            "max_candidates; all revisions share the same overall time limit and a total of "
+            "max_candidates + max_recovery_candidates. Standalone solves ignore this allowance."
+        ),
+    )
     random_seed: Annotated[StrictInt, Field(ge=0, le=2_147_483_647)] = 0
     num_workers: Annotated[StrictInt, Field(ge=1, le=16)] = 1
 

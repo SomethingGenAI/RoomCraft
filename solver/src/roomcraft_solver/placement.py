@@ -219,6 +219,7 @@ def solve_layout(
                 checker_version=report.checker_version,
                 checked_at=report.checked_at,
                 input_hash=report.input_hash,
+                context_hash=report.context_hash,
                 total_cents=report.total_cents,
                 violations=[],
             )
