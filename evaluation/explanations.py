@@ -98,7 +98,7 @@ def _reference_identity() -> dict[str, str]:
     paths = [Path(__file__), root / "evaluation/freeze.py", root / "evaluation/dataset.py"]
     paths.extend((root / "solver/src/roomcraft_solver").glob("checker*.py"))
     paths.extend((root / "schema/roomcraft_schema").glob("*.py"))
-    return {str(path.relative_to(root)): sha256(path.read_bytes()) for path in sorted(paths)}
+    return {path.relative_to(root).as_posix(): sha256(path.read_bytes()) for path in sorted(paths)}
 
 
 def _money(cents: int) -> str:

@@ -67,7 +67,7 @@ def _code_identity() -> dict[str, str]:
     ]
     paths.extend((root / "schema/roomcraft_schema").rglob("*.py"))
     paths.extend(root / name for name in ("pyproject.toml", "uv.lock"))
-    return {str(p.relative_to(root)): sha256(p.read_bytes()) for p in sorted(paths)}
+    return {p.relative_to(root).as_posix(): sha256(p.read_bytes()) for p in sorted(paths)}
 
 
 def _invalid_row(case_id: str, kind: str) -> dict:

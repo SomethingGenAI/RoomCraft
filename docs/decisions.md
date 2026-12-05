@@ -1,5 +1,21 @@
 # Decisions
 
+## 5 December 2026 — baseline integrity and portable evidence (Nam)
+
+The LLM-only generation input must be unsolved. A filled initial placement list or any
+verification rejects generation before provider construction; legitimate owned/pinned
+positions remain trusted room/context constraints. The original three published development
+inputs have no placements/verification, and their raw replies, grades and hashes are retained.
+No prompt promotion, paid run, actual held-out access or KPI result is implied by these fixes.
+
+The report consumes actual benchmark metadata; the alternatives auditor distinguishes
+quote-only skips from placement submissions and retains its product/result caps. Portable
+bounded binary reads, UTF-8/LF output and POSIX manifest keys replace inconsistent artifact
+handling. Generation CLIs share an operational-failure rule that preserves usable replies
+and grades while flagging provider/limit/usage issues. Nam implements the corrections to
+Dennis's PR21 review; Dennis retains final-evaluation ownership. Human review, frozen data,
+raters, physical checks and UAT remain separate work.
+
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 
@@ -492,3 +508,18 @@ Exact integer/square-root comparisons are shared only by the soft objective and
 its score; the independent hard checker remains separate. This correction does
 not promote optional work into the active application, change a shared contract
 or establish Feng Shui efficacy or a KPI. See [scope and regression cases](feng-shui.md#parked-diagonal-window-correction-4-december-2026).
+
+## 4 December raw development baseline publication
+
+Publish byte-preserved existing development baseline inputs, prompts, raw calls
+and grades separately from the lean ROO-22 core evidence slice. The saved
+29 November run remains zero passing raw layouts out of three requests for one
+room, with its original US$0.00961050 reported-token estimate. Do not repair or
+reinterpret historical failures as a paired real-agent or final KPI result.
+
+Preserve the historical 58/60 engine requests and summary; sanitize only the
+22 private absolute input-file keys in that run's manifest, retaining both hashes
+and every digest value. Null historical optional-schema fields remain in raw
+baseline records even when a current lean replay validator rejects them.
+See [publication evidence](../evaluation/evidence/README.md). No production policy,
+held-out access, new call, prompt promotion or final-evaluation acceptance follows.

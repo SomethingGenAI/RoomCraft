@@ -2,10 +2,10 @@ name: backend
 
 on:
   pull_request:
-    paths: ["api/**", "solver/**", "schema/**", "data/catalogue/**", "pyproject.toml", "uv.lock", ".gitattributes", ".github/workflows/backend.yml"]
+    paths: ["api/**", "solver/**", "schema/**", "evaluation/**", "data/catalogue/**", "pyproject.toml", "uv.lock", ".gitattributes", ".github/workflows/backend.yml"]
   push:
     branches: [main]
-    paths: ["api/**", "solver/**", "schema/**", "data/catalogue/**", "pyproject.toml", "uv.lock", ".gitattributes", ".github/workflows/backend.yml"]
+    paths: ["api/**", "solver/**", "schema/**", "evaluation/**", "data/catalogue/**", "pyproject.toml", "uv.lock", ".gitattributes", ".github/workflows/backend.yml"]
 
 permissions:
   contents: read
@@ -54,3 +54,9 @@ jobs:
       - name: Reviewed catalogue integrity on Windows
         if: hashFiles('api/tests/test_expanded_catalogue_artifact.py') != ''
         run: uv run pytest api/tests/test_expanded_catalogue_artifact.py
+      - name: Evaluation artifact and baseline boundaries on Windows
+        run: >-
+          uv run pytest evaluation/tests/test_portability.py
+          evaluation/tests/test_baseline.py evaluation/tests/test_baseline_quotes.py
+          evaluation/tests/test_k4_pairing.py
+          evaluation/tests/test_report.py evaluation/tests/test_alternatives_evaluation.py

@@ -19,6 +19,7 @@ from roomcraft_solver.checker import context_hash
 
 from .benchmark import BenchmarkCase, CaseResult
 from .benchmark import summarize as summarize_engine
+from .dataset import read_regular_bytes
 from .feng_shui import RULE_IDS, PairEvaluation, assert_input_parity
 from .feng_shui import summarize as summarize_pairs
 from .final import LIMITATIONS as FINAL_LIMITATIONS
@@ -67,6 +68,9 @@ class _ManifestBase(BaseModel):
     full_case_count: Count
     limits: SolveLimits
     python: str
+    platform: str | None = None
+    machine: str | None = None
+    logical_cpus: Annotated[int, Field(ge=1)] | None = None
     ortools: str
     git_head: str
     git_dirty: bool
@@ -176,10 +180,12 @@ class _Capture:
             raise ReportError("artifact path must stay inside the declared run")
         path = self.root / relative
         _nonsymlink(path)
-        if not path.is_file() or path.stat().st_size > MAX_FILE_BYTES:
-            raise ReportError("required artifact missing or exceeds the file size cap")
-        with path.open("rb") as stream:
-            raw = stream.read(MAX_FILE_BYTES + 1)
+        try:
+            raw = read_regular_bytes(path, max_bytes=MAX_FILE_BYTES)
+        except (OSError, ValueError) as exc:
+            raise ReportError(
+                "required artifact missing, unsafe or exceeds the file size cap"
+            ) from exc
         if (
             len(raw) > MAX_FILE_BYTES
             or sum(map(len, self.files.values())) + len(raw) > MAX_TOTAL_BYTES

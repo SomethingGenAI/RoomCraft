@@ -35,6 +35,9 @@ not placeholders. No fixture catalogue or fabricated vector is supplied by this 
   `limits.max_results` must be 3; this requests **up to** three verified replacements.
   `max_products` and shared solver time/candidate limits are explicit. The original plan is
   rechecked, including pins, owned furniture, requirements and current catalogue facts.
+  The product cap counts submissions to placement, including zero-candidate failures;
+  quote-only skips do not consume it. The auditor checks that cap separately from rank
+  order and still rejects more offers than the requested limits permit.
 - `as_of` is the explicit catalogue assessment instant, not an invented current observation.
   Choose it before running; do not move it backward to make stale live facts pass.
 - Use `authored_smoke` for artificial fixtures and `provided_development` for actual retained

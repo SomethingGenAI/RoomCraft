@@ -67,7 +67,7 @@ def _identity() -> dict[str, str]:
     ]
     paths.extend((ROOT / "schema/roomcraft_schema").rglob("*.py"))
     paths.extend(ROOT / name for name in ("pyproject.toml", "uv.lock"))
-    return {str(path.relative_to(ROOT)): sha256(path.read_bytes()) for path in sorted(paths)}
+    return {path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()) for path in sorted(paths)}
 
 
 def _capture(

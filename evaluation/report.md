@@ -108,6 +108,17 @@ flags. A changed identity produces an explicit **positive results unusable** dia
 it cannot present those counts as usable positive evidence. The simpler benchmark did not record
 after-run identities, so its stability is explicitly unknown.
 
+The development manifest accepts the actual benchmark's platform, machine and logical-CPU
+metadata, while retaining compatibility with older manifests that omit it. A regression
+executes the real benchmark writer and exports its output, rather than using only a
+simplified manifest fixture. Captured reads use the same portable bounded binary reader
+as freeze/alternatives; aggregate report byte limits remain enforced.
+
+The exporter uses benchmark.summarize or final.summarize_final, then requires exact
+agreement with the claimed summary. The simpler benchmark did not record after-run identities,
+so its stability is explicitly unknown. Final-engine records retain captured code identity and
+suppress positive rates when that recorded evidence changed.
+
 All failed requests stay in the all-request denominator. Released-plan rates remain undefined
 when no plan was released. Explicit partial selections are labelled partial. The penalty comparison
 keeps its narrower denominator of pairs where both plans passed and every rule was assessed;
