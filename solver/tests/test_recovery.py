@@ -6,6 +6,9 @@ import pytest
 
 from roomcraft_schema import (
     CatalogueItem,
+    ItemPlacement,
+    OwnedItem,
+    OwnedRef,
     Plan,
     Preference,
     RecoveryFeedback,
@@ -78,6 +81,140 @@ def test_initial_solve_keeps_fitting_optional_items_with_full_candidate_budget(
     final = recovered.attempts[0].result.plan
     assert {item.id for item in final.items} == {"cabinet", "opt1", "opt2"}
     assert recovered.attempts[0].result.attempts == standalone.attempts
+    assert verify_plan(room, final, context).passed
+
+
+@pytest.mark.parametrize("extra_candidates,expected", [(0, "stopped"), (5, "verified")])
+def test_bounded_reserve_recovers_after_real_candidate_exhaustion(
+    room: Room, plan: Plan, context: VerificationContext, extra_candidates: int, expected: str
+) -> None:
+    for name, priority in [("opt1", 2), ("opt2", 3)]:
+        _add_optional(plan, context, name, priority, 0)
+        snapshot = context.products[name]
+        snapshot.w_cm, snapshot.d_cm, snapshot.front_clearance_cm = 150, 100, 20
+        plan.items[-1].snapshot = snapshot.model_copy(deep=True)
+    limits = SolveLimits(time_limit_s=5, max_candidates=5, max_recovery_candidates=extra_candidates)
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == expected, result
+    assert result.attempts[0].result.status == "search_limit"
+    assert result.attempts[0].result.attempts == limits.max_candidates
+    assert result.attempts[0].result.conflicts == []  # Exhaustion is not proven infeasibility.
+    assert sum(a.result.attempts for a in result.attempts) <= 5 + extra_candidates
+    if extra_candidates:
+        assert [a.removed_item_id for a in result.attempts] == [None, "opt2"]
+        final = result.attempts[-1].result.plan
+        assert {i.id for i in final.items} == {"cabinet", "opt1"}
+        assert verify_plan(room, final, context).passed
+    else:
+        assert len(result.attempts) == 1 and result.feedback.remaining_candidates == 0
+
+
+def test_recovery_reserve_is_shared_and_does_not_reset_after_removal(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _add_optional(plan, context, "first", 2, 0)
+    _add_optional(plan, context, "last", 3, 0)
+    limits = SolveLimits(time_limit_s=5, max_candidates=3, max_recovery_candidates=2)
+    calls = []
+
+    def crowded(
+        room: Room, selection: Plan, trusted: VerificationContext, current: SolveLimits
+    ) -> SolveResult:
+        calls.append((current.max_candidates, {i.id for i in selection.items}))
+        return SolveResult(
+            status="search_limit",
+            reason="Authored candidate exhaustion",
+            attempts=current.max_candidates,
+            elapsed_s=0,
+        )
+
+    def forbidden(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        pytest.fail("exhausted total allowance must stop before substitution")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", crowded)
+    result = solve_with_recovery(room, plan, context, limits, substitute=forbidden)
+    assert result.status == "stopped"
+    assert calls == [(3, {"cabinet", "first", "last"}), (2, {"cabinet", "first"})]
+    assert sum(a.result.attempts for a in result.attempts) == 5
+    assert result.feedback.remaining_candidates == 0
+    assert result.feedback.reason.startswith("Feasibility is unknown (search_limit):")
+
+
+def test_recovery_reserve_does_not_extend_the_request_deadline(
+    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _add_optional(plan, context, "extra", 2, 0)
+    limits = SolveLimits(time_limit_s=5, max_candidates=3, max_recovery_candidates=2)
+    clock, calls = [0.0], []
+    monkeypatch.setattr("roomcraft_solver.recovery.monotonic", lambda: clock[0])
+
+    def late(
+        room: Room, selection: Plan, trusted: VerificationContext, current: SolveLimits
+    ) -> SolveResult:
+        calls.append(current)
+        clock[0] += current.time_limit_s
+        return SolveResult(status="timeout", reason="deadline", attempts=1, elapsed_s=5)
+
+    def forbidden(proposal: Plan, feedback: RecoveryFeedback) -> Plan:
+        pytest.fail("recovery candidates cannot buy more elapsed time")
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", late)
+    result = solve_with_recovery(room, plan, context, limits, substitute=forbidden)
+    assert result.status == "stopped" and len(calls) == len(result.attempts) == 1
+    assert result.feedback.remaining_time_s == 0 and result.feedback.remaining_candidates == 4
+    assert result.attempts[0].removed_item_id is None
+
+
+@pytest.mark.parametrize("bad", [-1, 0.5, True])
+def test_recovery_candidates_require_a_nonnegative_whole_count(bad: object) -> None:
+    with pytest.raises(ValueError):
+        SolveLimits(time_limit_s=5, max_candidates=3, max_recovery_candidates=bad)
+
+
+def test_reserve_removal_preserves_must_have_required_pinned_and_owned_items(
+    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for name, priority in [("required", 2), ("pinned", 3), ("optional", 4)]:
+        _add_optional(plan, context, name, priority, 0)
+    context.required_item_ids.append("required")
+    plan.items[2].pinned = True
+    context.pinned_placements = [ItemPlacement(item="pinned", x_cm=200, y_cm=200, rotation=0)]
+    context.pinned_product_ids = {"pinned": "pinned"}
+    room.owned_items = [
+        OwnedItem(
+            id="owned",
+            label="Existing piece",
+            w_cm=20,
+            d_cm=20,
+            height_cm=50,
+            mode="place_anywhere",
+        )
+    ]
+    plan.items.append(OwnedRef(id="kept", source="owned", owned_item_id="owned"))
+    context.access_sides["kept"] = ["front"]
+    limits = SolveLimits(time_limit_s=5, max_candidates=3, max_recovery_candidates=5)
+    calls = []
+
+    def first_exhausted(
+        room: Room, selection: Plan, trusted: VerificationContext, current: SolveLimits
+    ) -> SolveResult:
+        calls.append(True)
+        if len(calls) == 1:
+            return SolveResult(
+                status="search_limit", reason="Authored exhaustion", attempts=3, elapsed_s=0
+            )
+        return solve_layout(room, selection, trusted, current)
+
+    monkeypatch.setattr("roomcraft_solver.placement.solve_layout", first_exhausted)
+    result = solve_with_recovery(room, plan, context, limits)
+    assert result.status == "verified", result
+    assert [a.removed_item_id for a in result.attempts] == [None, "optional"]
+    final = result.attempts[-1].result.plan
+    assert {i.id for i in final.items} == {"cabinet", "required", "pinned", "kept"}
+    assert context.pinned_placements[0] in final.placements
     assert verify_plan(room, final, context).passed
 
 

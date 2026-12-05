@@ -81,6 +81,11 @@ The browser's structural display gate cannot authenticate trusted product facts.
 and user intake. It is never supplied by a model as evidence that its own selection fits.
 `SolveResult` releases a plan only with an independently passed report; timeout, exhausted
 search and errors release no plan. `RecoveryResult` records at most three revisions.
+`SolveLimits.max_candidates` remains the complete initial/standalone allowance.
+Optional `max_recovery_candidates` defaults to 0 and adds a shared revision-only pool;
+the total request bound is their sum, with one unchanged deadline. The application
+configures five extra candidates; the development CLI exposes the setting explicitly.
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); combined policy review is pending.
 `SolveResult.conflicts` is optional for existing callers and holds proven selection/fixed
 placement violations only on an infeasible outcome. Its `report` instead describes the
 particular checked placements; unplaced items are not proof of a geometric conflict.
