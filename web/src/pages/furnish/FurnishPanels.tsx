@@ -3,7 +3,7 @@ import { priceCheckedLabel } from '../../api/priceDate'
 import type { CatalogueProductView } from '../../../../schema/ts/roomcraft'
 import { PlanIcon } from '../plan/components/PlanIcon'
 import type { CataloguePiece } from './cataloguePreview'
-import { compatibleVariants, euro, productDragType, type ProductChoice } from './products'
+import { classroomPhotoCredit, compatibleVariants, euro, productDragType, type ProductChoice } from './products'
 import './furnish.css'
 
 type Props = {
@@ -86,7 +86,7 @@ export function FinishPicker({ product, products, name, value, onChange }: { pro
 
 function ProductImage({ product, small = false }: { product: CatalogueProductView; small?: boolean }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
-  return product.image_url && product.image_url !== failedUrl ? <img src={product.image_url} alt={product.image_alt} draggable={false} onError={() => setFailedUrl(product.image_url)} /> :
+  return product.image_url && product.image_url !== failedUrl ? <img src={product.image_url} alt={product.image_alt} title={classroomPhotoCredit(product) ?? undefined} draggable={false} referrerPolicy="no-referrer" onError={() => setFailedUrl(product.image_url)} /> :
     <div role="img" aria-label={'Photo unavailable for ' + product.title} style={{ width: small ? 65 : 96, height: small ? 78 : 120, fontSize: 10 }}>Photo unavailable</div>
 }
 
@@ -98,7 +98,7 @@ function ProductCard({ product, products, selectedVariantId, onColourChoice, onA
     event.dataTransfer.setData(productDragType, JSON.stringify({ productId: exact.facts.product_id })); event.dataTransfer.effectAllowed = 'copy'
   }}><ProductImage product={exact} />
     <div className="studio-product-copy"><a href={exact.facts.product_url} target="_blank" rel="noreferrer">{exact.title} <span aria-hidden="true">↗</span></a>
-      <p>{exact.facts.configuration_note ?? exact.colour_label}</p><small>{exact.retailer_id} · {exact.facts.width_cm} × {exact.facts.depth_cm} cm · {euro(exact.facts.merchandise_cents)}</small>
+      <p>{exact.facts.configuration_note ?? exact.colour_label}</p>{classroomPhotoCredit(exact) && <small className="photo-credit">{classroomPhotoCredit(exact)}</small>}<small>{exact.retailer_id} · {exact.facts.width_cm} × {exact.facts.depth_cm} cm · {euro(exact.facts.merchandise_cents)}</small>
       <small>{priceCheckedLabel(exact.price_checked_at)}</small>
       <FinishPicker product={product} products={products} name={product.facts.product_id} value={exact.facts.product_id} onChange={id => { onColourChoice?.(exact.facts.product_id, id); setVariantId(id) }} />
       <div className="studio-product-actions"><button type="button" onClick={() => onAsk(choice)}>Ask</button><button type="button" onClick={() => onAdd(choice)}><PlanIcon name="plus" />Add to plan</button></div>

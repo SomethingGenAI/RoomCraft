@@ -5,6 +5,8 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .access import install_access_middleware
+from .access import router as access_router
 from .catalogue_routes import router as catalogue_router
 from .config import get_settings
 from .db import close_pool, get_pool
@@ -35,6 +37,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="RoomCraft API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, allow_methods=["*"])
+install_access_middleware(app)
 
 # Every route lives under /api: Vercel forwards /api/* to this service, and the Vite dev proxy
 # keeps the prefix too, so paths are identical locally and in the deployment.
@@ -53,6 +56,7 @@ def health() -> dict[str, str]:
     return {"status": "ok", "database": db}
 
 
+router.include_router(access_router)
 router.include_router(intake_router)
 router.include_router(planning_router)
 router.include_router(catalogue_router)
