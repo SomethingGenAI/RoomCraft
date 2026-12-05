@@ -11,7 +11,7 @@ export function floorLayout(room: RoomDraft, width: number, availableHeight?: nu
 }
 
 /** Draw the draft in centimetres; canvas scaling is presentation only. */
-export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true) {
+export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true, furnitureOnly = false) {
   const [w, d] = roomSize(room)
   const invalid = new Set(roomIssues(room).flatMap(issue => issue.ids))
   const { height, scale: s, left, top } = layout
@@ -95,7 +95,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     line(x, 0, x, d)
     for (const y of [0, d]) line(x - 5 / s, y, x + 5 / s, y)
   }
-  for (const handle of resizeHandles(room, selected)) {
+  for (const handle of furnitureOnly ? [] : resizeHandles(room, selected)) {
     ctx.beginPath(); ctx.roundRect(X(handle.x) - 5, Y(handle.y) - 5, 10, 10, 3)
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#9497a1'; ctx.lineWidth = 1.3; ctx.stroke()
   }

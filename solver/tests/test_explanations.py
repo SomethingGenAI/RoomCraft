@@ -580,3 +580,33 @@ def test_body_ceiling_shortfall_and_anchor_failure_have_distinct_text(
     fact = next(f for f in panel.facts if f.code == "ANCHOR_WALL_UNAVAILABLE")
     assert panel.state == "rejected" and fact.value is None and fact.unit is None
     assert fact.text == "The required wall anchoring is unavailable."
+
+
+def test_proven_fixed_door_conflict_is_rendered_without_a_trial_plan(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    from roomcraft_schema import SolveLimits
+    from roomcraft_solver.placement import solve_layout
+
+    room.openings.append(
+        DoorOpening(
+            id="blocked_door",
+            kind="door",
+            wall=0,
+            offset_cm=100,
+            width_cm=80,
+            hinge="end",
+            swing="inward",
+        )
+    )
+    plan.placements[0].y_cm = 68
+    context.pinned_placements = [plan.placements[0].model_copy()]
+    context.pinned_product_ids = {"cabinet": "test_product"}
+    plan.items[0].pinned = True
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=5, max_candidates=30))
+    assert result.status == "infeasible"
+    panel = render_solve_explanation(room, context, result)
+    fact = next(f for f in panel.facts if f.code == "DOOR_SWING_BLOCKED")
+    assert fact.value == 12 and fact.unit == "cm"
+    assert "12 cm" in fact.text
+    assert result.plan is None and panel.state == "infeasible"

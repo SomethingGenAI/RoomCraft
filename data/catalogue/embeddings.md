@@ -1,5 +1,10 @@
 # Image retrieval and checked alternatives
 
+An optional [sourced image/text profile recipe](../../docs/product-profile-embeddings.md)
+is implemented and tested offline. Its 20-query source-bound development labels are
+provisional, registered before ranks. No profile vectors or promotion are claimed here;
+the existing image-only export remains unchanged and provides reproducible rollback.
+
 The current 80-selection file includes actual Gemini image vectors and independent CLIP
 vectors with source hashes/model identities. They were acquired before this review split;
 no new inference or retailer observation is claimed. The two spaces are incompatible and

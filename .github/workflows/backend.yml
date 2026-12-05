@@ -47,6 +47,9 @@ jobs:
           m=cp_model.CpModel(); x=m.new_int_var(0,1,'x'); m.add(x==1);
           s=cp_model.CpSolver(); assert s.solve(m)==cp_model.OPTIMAL and s.value(x)==1"
       - run: uv run pytest api/tests/test_catalogue_acquire_platform.py schema/tests
+
+      - name: Agent input and catalogue recovery
+        run: uv run pytest api/tests/test_intake_boundary.py api/tests/test_agent_loop.py api/tests/test_agent_catalogue_flow.py
       - name: Conflict diagnostics and UTF-8 output
         run: >-
           uv run pytest solver/tests/test_conflict_diagnostics.py
@@ -56,3 +59,9 @@ jobs:
         run: uv run pytest api/tests/test_expanded_catalogue_artifact.py
       - name: Historical catalogue artifact contracts on Windows
         run: uv run pytest api/tests/test_catalogue_artifacts.py
+      - name: Evaluation artifact and baseline boundaries on Windows
+        run: >-
+          uv run pytest evaluation/tests/test_portability.py
+          evaluation/tests/test_baseline.py evaluation/tests/test_baseline_quotes.py
+          evaluation/tests/test_k4_pairing.py
+          evaluation/tests/test_report.py evaluation/tests/test_alternatives_evaluation.py

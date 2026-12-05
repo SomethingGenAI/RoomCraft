@@ -39,9 +39,44 @@ class Settings(BaseSettings):
     embedding_image_usd_per_million_tokens: Decimal = Field(default=Decimal("0.45"), gt=0)
     # Reserve at least the documented per-request token ceiling, even if usage is absent.
     embedding_reservation_tokens: int = Field(default=8192, ge=8192)
+    catalogue_like_weight: float = Field(default=0.5, ge=0, le=5, allow_inf_nan=False)
+    catalogue_pass_weight: float = Field(default=0.25, ge=0, le=5, allow_inf_nan=False)
+    catalogue_path: Path = Path("data/catalogue/expanded-beta-catalogue.json")
+    # Picks media and the precomputed image vectors the planning service ranks with (ROO-94).
+    # Relative paths resolve from the repository root, like catalogue_path.
+    catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
+    catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
+    # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
+    llm_primary_cooldown_s: float = Field(default=60.0, ge=0)
+    # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
+    agent_max_steps: int = Field(default=6, ge=1, le=20)
+    agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
+    # One planning request (orchestrator): agent rounds, solve, checks and substitutions share
+    # the time limit. K6: first plan <= 120 s, edit <= 30 s, so the two get separate limits.
+    # 110 s leaves room under 120 s for intake and the response; Vercel's function limit must
+    # be at least as long, or the platform cuts the request off first.
+    plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
+    plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
+    # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
+    agent_prompt_version: int = Field(default=2, ge=1)
+    plan_max_candidates: int = Field(default=20, ge=1, le=200)
+    # Extra model calls when the reply does not match the schema (separate from HTTP retries).
+    llm_max_malformed_retries: int = 1
+    llm_temperature: float = 0.2
+    llm_max_output_tokens: int = 2048
+    # Prices for cost logging (K6); cost is logged as unknown while these are unset.
+    llm_price_input_eur_per_mtok: float | None = None
+    llm_price_output_eur_per_mtok: float | None = None
+    wish_intake_prompt_version: str = "v2"
     session_spend_cap_eur: float = 0.50
+    # Reserved from the operation's ledger before every generation attempt (retries and
+    # fallback included); a reviewed upper bound for one call. Paid calls with a ledger are
+    # blocked while unset. Settled down to the real cost when usage and prices are known.
+    llm_attempt_reserve_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
+    # Operator-reviewed conversion for shared embedding/generation accounting; no assumed rate.
+    api_usd_to_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     cors_origins: list[str] = ["http://localhost:5173"]
 
     @field_validator("embedding_dimensions")
@@ -50,6 +85,12 @@ class Settings(BaseSettings):
         if value not in {768, 1536, 3072}:
             raise ValueError("embedding dimensions must be 768, 1536 or 3072")
         return value
+
+    @field_validator("gemini_api_key", mode="before")
+    @classmethod
+    def _empty_key_is_unset(cls, value: object) -> object:
+        """`GEMINI_API_KEY=` copied from .env.example means no key, not an empty one."""
+        return None if isinstance(value, str) and not value.strip() else value
 
 
 @lru_cache

@@ -319,13 +319,12 @@
     },
     {
       "id": "picks-themes",
-      "activate_when": "picks-theme-hints.json",
+      "activate_when": "picks-theme-coverage.md",
       "files": [
-        "picks-theme-hints.json",
         "picks-theme-coverage.md"
       ],
-      "role": "Source/image-bound proposed theme coordination hints and readable coverage.",
-      "validation": "File/envelope coverage here; CatalogueThemeHints, eligibility and complete-price coverage in feature tests. No human style approval."
+      "role": "Historical proposed theme coverage; runtime theme hints remain parked outside main.",
+      "validation": "File inventory only; no runtime theme labels or human style approval."
     },
     {
       "id": "picks-rag-dev",
@@ -336,6 +335,25 @@
       ],
       "role": "Actual authored Gemini query vectors and an independently checked authored room flow.",
       "validation": "File/envelope coverage here; model/template/identity and independent-checker regressions in feature tests. No live B UI/agent, physical or UAT claim."
+    },
+    {
+      "id": "product-profile-dev",
+      "activate_when": "product-profile-vectors-2026-12-03.json",
+      "files": [
+        "product-profile-dev-queries-v1.json",
+        "product-profile-vectors-2026-12-03.json",
+        "product-profile-dev-2026-12-03/descriptors.json",
+        "product-profile-dev-2026-12-03/image-raw-text-retrieval-v1-report.json",
+        "product-profile-dev-2026-12-03/image-raw-text-retrieval-v1-run.json",
+        "product-profile-dev-2026-12-03/image-sourced-profile-retrieval-v1-report.json",
+        "product-profile-dev-2026-12-03/image-sourced-profile-retrieval-v1-run.json",
+        "product-profile-dev-2026-12-03/README.md",
+        "product-profile-dev-2026-12-03/receipts.json",
+        "product-profile-dev-2026-12-03/registration.json",
+        "product-profile-dev-2026-12-03/summary.json"
+      ],
+      "role": "Existing main image/text development vectors, descriptors, receipts and reports.",
+      "validation": "File/envelope inventory here; source/model/hash and development scoring contracts remain in feature tests. No human review, production promotion or final KPI claim."
     }
   ]
 }

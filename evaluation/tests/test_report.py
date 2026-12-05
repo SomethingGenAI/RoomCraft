@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from evaluation import report
+from evaluation import benchmark, report
 from evaluation.benchmark import BenchmarkCase, CaseResult, summarize
 from evaluation.feng_shui import (
     ModeEvaluation,
@@ -19,6 +21,7 @@ from evaluation.feng_shui import (
 from evaluation.feng_shui import summarize as summarize_pairs
 from roomcraft_schema import (
     CheckPolicy,
+    DoorOpening,
     Plan,
     Room,
     SolveLimits,
@@ -174,6 +177,38 @@ def paired(tmp_path: Path) -> Path:
         | dict(code_unchanged_during_run=True, input_files_unchanged_during_run=True),
     )
     return run
+
+
+def test_actual_benchmark_output_can_be_exported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    case = replace(_case(), limits=SolveLimits(time_limit_s=10, max_candidates=2))
+    case.room.openings = [
+        DoorOpening(
+            id="entry",
+            kind="door",
+            wall=3,
+            offset_cm=20,
+            width_cm=80,
+            hinge="start",
+            swing="inward",
+        )
+    ]
+    monkeypatch.setattr(benchmark, "validate_development", lambda *_: [])
+    monkeypatch.setattr(benchmark, "build_cases", lambda *_: [case])
+    output = tmp_path / "benchmark"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["benchmark", "--time-limit", "10", "--max-cases", "1", "--output", str(output)],
+    )
+    assert benchmark.main() == 0
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert {"platform", "machine", "logical_cpus"} <= manifest.keys()
+    destination = tmp_path / "report"
+    report.export_report(output, destination, kind="engine-dev")
+    summary = json.loads((destination / "summary.json").read_bytes())
+    assert summary["requests"] == summary["released_plans"] == 1
 
 
 def test_repeatable_outputs_and_hashes_ignore_destination(engine: Path, tmp_path: Path) -> None:
@@ -367,11 +402,17 @@ def test_cli_errors_are_concise_and_do_not_echo_source(
     assert "Traceback" not in captured.err
 
 
-def test_symlink_and_nested_output_refused(engine: Path, tmp_path: Path) -> None:
+def test_symlink_output_refused(engine: Path, tmp_path: Path) -> None:
     link = tmp_path / "linked"
-    link.symlink_to(engine, target_is_directory=True)
+    try:
+        link.symlink_to(engine, target_is_directory=True)
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip(f"Symlink creation is unavailable: {exc}")
     with pytest.raises(report.ReportError, match="symlink"):
         report.export_report(link, tmp_path / "output", kind="engine-dev")
+
+
+def test_nested_output_refused(engine: Path) -> None:
     with pytest.raises(report.ReportError, match="outside"):
         report.export_report(engine, engine / "report", kind="engine-dev")
 

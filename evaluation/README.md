@@ -1,27 +1,49 @@
 # Development data and engine evaluation
 
-The corrected development benchmark releases **58/60 plans**;
-all released plans pass a repeat of the release checker. This is a consistency check,
+## 5 December review fixes
+
+The baseline rejects solved initial selections before provider construction, while keeping
+legitimate owned/pinned positions in the room/context. The report reads actual benchmark
+metadata, and the alternatives audit counts placement submissions separately from quote-only
+skips. Artifact reads/writes and manifest keys are portable; Git preserves byte-hashed
+evidence across Windows checkout. Generation CLIs flag operational codes without discarding
+usable raw replies or their grades. No new model run or held-out evaluation is claimed.
+
+These fixes reuse existing contracts and one bounded byte reader; they do not add an
+evaluation service or expand the feature scope. Published raw evidence and hashes remain
+unchanged. Test/review results are recorded in PR21 and the AI usage log.
+
+The latest explicit five-candidate recovery reserve releases **60/60 development plans**
+with either 40 or 20 initial candidates. The reserve-0 comparison remains 58/60; all
+historical evidence is preserved. [Limits, retention and raw results](data/dev-core-recovery-2026-12-04/README.md)
+report these different configurations. All released plans pass a repeat of the release checker. This is a consistency check,
 **not an additional independent K1 experiment**. The checker itself is separate from
 CP-SAT. The source-rule audit below is a separate implementation of the source rules,
 not evidence that RoomCraft passes every original layout or every product constraint.
 
-| Current run: 2 December 2026 | Measured result |
+| Preserved previous run: 4 December 2026, full remaining allowance | Measured result |
 | --- | --- |
 | Inputs | 20 development rooms × 3 budgets; four authored test products |
 | Plans released / requests | 58/60 |
 | Repeat release-check passes / released | 58/58 |
-| Requests with no verified plan | 2; gen003715 radiator at EUR500/EUR900 |
-| Median / p95 engine time | 0.0412 s / 0.2219 s |
+| Requests with no verified plan | 2; gen003715 radiator at EUR500/EUR900, search limit |
+| Recovery | 38 initial; 20 after one deterministic optional-item removal |
+| Median / p95 engine time | 0.0692 s / 0.3765 s |
 | Limits | 3 seconds, 40 candidates, one worker, seed 0 |
 | Environment | Python 3.13.13, OR-Tools 9.15.6755, arm64, 12 logical CPUs |
 | Model calls / engine-only API cost | 0 / EUR0; excludes the live application |
 
-Recorded on macOS-26.7.3-arm64-arm-64bit-Mach-O, base commit 37c6195 with the benchmark fix uncommitted;
-the immutable local manifest records exact Python source and input hashes. Raw requests,
-manifest and summary: artifacts/evaluation/review-20261202-door-safe (ignored local evidence).
-Reproduce with the benchmark command below; timings and timeout/search-limit labels vary
-with machine load. The two unresolved cases are not proven infeasible.
+Recorded on macOS-26.7.3-arm64-arm-64bit-Mach-O at merge commit fbcb39d, containing
+core edd3e60; the saved
+manifest records exact Python source and input hashes. The committed
+[development evidence](evidence/README.md) preserves requests, manifests, source diagnosis
+and access-side probes. The earlier 4 December run remains 60/60 with the same 60
+request/input hashes and limits. Giving the initial selection the full remaining
+allowance now retains the optional wardrobe in two gen001282 slope requests, but
+exhausts all 40 candidates in two gen003715 radiator requests before optional removal.
+This is a two-request plan-found regression, not proven infeasibility. The earlier
+2 December run remains 58/60 as a separate observation. No history was overwritten;
+timings and timeout/search-limit labels vary with machine load.
 
 The slope augmentation now selects a non-door wall only when the entire doorway and walking
 approach stay outside the low-roof band. If no such wall exists it retains the room with an

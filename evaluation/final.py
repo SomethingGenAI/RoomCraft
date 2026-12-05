@@ -109,7 +109,7 @@ def _write_bytes(path: Path, content: bytes) -> None:
 
 
 def _write_json(path: Path, value: object) -> None:
-    _write_bytes(path, (json.dumps(value, indent=2, allow_nan=False) + "\n").encode())
+    _write_bytes(path, (json.dumps(value, indent=2, allow_nan=False) + "\n").encode("utf-8"))
 
 
 def _code_identity() -> dict[str, object]:
@@ -127,7 +127,9 @@ def _code_identity() -> dict[str, object]:
     paths.extend((ROOT / "schema/roomcraft_schema").rglob("*.py"))
     paths.extend(ROOT / name for name in ("pyproject.toml", "uv.lock"))
     return {
-        "source_hashes": {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sorted(paths)},
+        "source_hashes": {
+            p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()) for p in sorted(paths)
+        },
         "python": platform.python_version(),
         "packages": {name: version(name) for name in ("ortools", "pydantic")},
         "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT)
@@ -382,7 +384,7 @@ def run_final(
     }
     _write_json(output / "run.json", run)
     results = []
-    with (output / "requests.jsonl").open("x") as stream:
+    with (output / "requests.jsonl").open("x", encoding="utf-8", newline="\n") as stream:
         for case in rooms:
             for result in _evaluate_room(case, captured, limits, output):
                 results.append(result)

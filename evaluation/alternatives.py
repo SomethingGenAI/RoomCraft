@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import platform
-import stat
 import statistics
 import subprocess
 import sys
@@ -36,7 +34,7 @@ from roomcraft_schema.common import Id, StrictModel
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_solver.checker import CHECKER_VERSION, report_is_current, verify_plan
 
-from .dataset import Digest, sha256
+from .dataset import Digest, read_regular_bytes, sha256
 from .freeze import MAX_BYTES, EvaluationCase, _json_object
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,17 +132,7 @@ class RatingBatch(StrictModel):
 
 
 def _bytes(path: Path) -> bytes:
-    if any(p.is_symlink() for p in (path, *path.parents)):
-        raise ValueError("symlink inputs are not allowed")
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(descriptor, "rb") as handle:
-        info = os.fstat(handle.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES:
-            raise ValueError("input must be a bounded regular file")
-        raw = handle.read(MAX_BYTES + 1)
-    if len(raw) > MAX_BYTES:
-        raise ValueError("input exceeds size limit")
-    return raw
+    return read_regular_bytes(path, max_bytes=MAX_BYTES)
 
 
 def _encoded(value: object) -> bytes:
@@ -169,7 +157,9 @@ def _identity() -> dict[str, object]:
         paths.extend((ROOT / folder).rglob("*.py"))
     paths.extend([ROOT / "uv.lock", ROOT / "pyproject.toml"])
     return {
-        "source_hashes": {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sorted(paths)},
+        "source_hashes": {
+            p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()) for p in sorted(paths)
+        },
         "checker_version": CHECKER_VERSION,
         "python": platform.python_version(),
         "packages": {name: version(name) for name in ("pydantic", "ortools")},
@@ -260,9 +250,20 @@ def audit_result(
         issues.append("source_verification_not_current")
     if result.status in {"complete", "limited"} and not ranking_valid:
         issues.append("invalid_ranking_source")
-    if attempts != pool_ids[: len(attempts)] or len(attempts) > target.limits.max_products:
+    if attempts != pool_ids[: len(attempts)]:
         issues.append("attempts_do_not_match_ranked_pool")
-    if len(result.alternatives) > 3:
+    # Quote-only skips emit no solver report, candidates or elapsed time. Zero-candidate
+    # infeasible/error results still represent a product submitted to placement.
+    submitted = sum(
+        attempt.outcome not in {"not_cheaper", "invalid_input"}
+        or attempt.report is not None
+        or attempt.solver_candidates > 0
+        or attempt.elapsed_s > 0
+        for attempt in result.attempts
+    )
+    if submitted > target.limits.max_products:
+        issues.append("placement_product_limit_exceeded")
+    if len(result.alternatives) > min(3, target.limits.max_results, target.limits.max_products):
         issues.append("too_many_offers")
     offered_ids = [option.product_id for option in result.alternatives]
     if len(offered_ids) != len(set(offered_ids)):
@@ -498,7 +499,7 @@ def run_development(registry_path: Path, output: Path) -> dict[str, object]:
     }
     _write(output / "run.json", _encoded(run))
     rows = []
-    with (output / "targets.jsonl").open("x") as stream:
+    with (output / "targets.jsonl").open("x", encoding="utf-8", newline="\n") as stream:
         for registered in registry.targets:
             row = {
                 "target_id": registered.id,
@@ -610,7 +611,7 @@ def run_development(registry_path: Path, output: Path) -> dict[str, object]:
         "version": "alternative-evidence-1",
         "code_after": after,
         "files": {
-            str(p.relative_to(output)): sha256(p.read_bytes())
+            p.relative_to(output).as_posix(): sha256(p.read_bytes())
             for p in sorted(output.rglob("*"))
             if p.is_file()
         },

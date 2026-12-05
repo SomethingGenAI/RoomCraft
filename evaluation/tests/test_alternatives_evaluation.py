@@ -221,6 +221,34 @@ def _ratings(output: Path, digest: str, row: dict, *, all_offers: bool = True) -
     return path
 
 
+def test_audit_does_not_count_quote_only_skips_against_the_placement_limit() -> None:
+    catalogue = _catalogue(1)
+    expensive = next(product for product in catalogue.products if product.id == "huge")
+    expensive.price.amount = "100.00"
+    approve_record(expensive)
+    target, vectors = _target(catalogue)
+    target.limits.max_products = 1
+    raw = _search(catalogue, target, vectors)
+    assert [attempt["outcome"] for attempt in raw["attempts"]] == ["not_cheaper", "verified"]
+    assert len(raw["alternatives"]) == 1
+    audited = _audit(catalogue, target, vectors, raw)
+    assert audited["audit_passed"]
+    assert audited["offers"][0]["valid_cheaper_offer"]
+
+
+def test_audit_rejects_actual_placement_work_over_the_registered_limit() -> None:
+    catalogue = _catalogue(3)
+    target, vectors = _target(catalogue)
+    raw = _search(catalogue, target, vectors)
+    assert len(raw["attempts"]) == 4
+    assert raw["attempts"][0]["outcome"] == "infeasible"
+    assert raw["attempts"][0]["solver_candidates"] == 0
+    target.limits.max_products = 3
+    audited = _audit(catalogue, target, vectors, raw)
+    assert not audited["audit_passed"]
+    assert "placement_product_limit_exceeded" in audited["audit_issues"]
+
+
 def test_actual_service_top_three_preserves_inputs_pins_and_independent_reports(
     prepared: tuple,
 ) -> None:
@@ -605,7 +633,10 @@ def test_symlink_target_is_error_and_symlink_shared_input_is_setup_failure(
     target_path.unlink()
     other = path.parent / "other.json"
     other.write_text(target.model_dump_json())
-    target_path.symlink_to(other)
+    try:
+        target_path.symlink_to(other)
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip(f"Symlink creation is unavailable: {exc}")
     _, result, row = _run(prepared)
     assert row["state"] == "invalid_input"
     assert result["summary"]["registered_targets"] == 1

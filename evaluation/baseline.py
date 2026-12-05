@@ -25,6 +25,21 @@ from .benchmark import ROOT, CaseResult, SyntheticProfile, build_cases, evaluate
 from .dataset import SourceSplit, sha256
 from .prepare_data import validate_development, write_immutable
 
+GRADED_OUTCOMES = {"valid", "invalid", "no_plan", "malformed", "invalid_selection"}
+
+
+def _operational_failure(summary: dict) -> bool:
+    outcomes = (
+        summary["registered_outcomes"] if "registered_outcomes" in summary else summary["outcomes"]
+    )
+    return bool(
+        not summary.get("evidence_valid", True)
+        or summary.get("invalid_registered_inputs", 0)
+        or summary.get("unknown_provider_call_outcomes", 0)
+        or summary["provider_or_limit_codes"]
+        or any(count and state not in GRADED_OUTCOMES for state, count in outcomes.items())
+    )
+
 
 class BaselineResult(StrictModel):
     case: BaselineCase
@@ -106,7 +121,7 @@ def _directory(path: Path | None, prefix: str) -> Path:
 
 def _code_hashes() -> dict[str, str]:
     return {
-        str(path.relative_to(ROOT)): sha256(path.read_bytes())
+        path.relative_to(ROOT).as_posix(): sha256(path.read_bytes())
         for folder in ("api/src", "evaluation", "solver/src", "schema/roomcraft_schema")
         for path in sorted((ROOT / folder).rglob("*.py"))
     }
@@ -115,16 +130,28 @@ def _code_hashes() -> dict[str, str]:
 def run_development(output: Path | None, max_cases: int, trials: int) -> Path:
     """Run bounded paid dev attempts; save raw calls before grading or engine comparison."""
     split = SourceSplit.model_validate_json(
-        (ROOT / "evaluation/data/source-split.json").read_text()
+        (ROOT / "evaluation/data/source-split.json").read_text(encoding="utf-8")
     )
     rooms = validate_development(ROOT / "evaluation/data/dev", split)
     profile = SyntheticProfile.model_validate_json(
-        (ROOT / "evaluation/data/synthetic-engine-profile.json").read_text()
+        (ROOT / "evaluation/data/synthetic-engine-profile.json").read_text(encoding="utf-8")
     )
     engine_cases = build_cases(
         rooms, profile, SolveLimits(time_limit_s=3, max_candidates=40), split
     )
     chosen = engine_cases[:max_cases]
+    prepared = []
+    for engine_case in chosen:
+        case = BaselineCase(
+            id=engine_case.id,
+            source_group=engine_case.source_group,
+            room=engine_case.room,
+            initial_selection=engine_case.selection,
+            context=engine_case.context,
+            allowed_products={item.id: [item.product_id] for item in engine_case.selection.items},
+            wish_text="Use the required items and layout preferences.",
+        )
+        prepared.append((engine_case, case, render_prompt(case)))
     config = BaselineSettings()
     directory = _directory(output, "baseline-dev-")
     application = get_settings()
@@ -151,20 +178,8 @@ def run_development(output: Path | None, max_cases: int, trials: int) -> Path:
         }
         write_immutable(directory / "manifest.json", json.dumps(manifest, indent=2) + "\n")
         results = []
-        with (directory / "results.jsonl").open("x") as handle:
-            for engine_case in chosen:
-                case = BaselineCase(
-                    id=engine_case.id,
-                    source_group=engine_case.source_group,
-                    room=engine_case.room,
-                    initial_selection=engine_case.selection,
-                    context=engine_case.context,
-                    allowed_products={
-                        item.id: [item.product_id] for item in engine_case.selection.items
-                    },
-                    wish_text="Use the required items and layout preferences.",
-                )
-                prompt = render_prompt(case)
+        with (directory / "results.jsonl").open("x", encoding="utf-8", newline="\n") as handle:
+            for engine_case, case, prompt in prepared:
                 write_immutable(
                     directory / "inputs" / (case.id + ".json"),
                     case.model_dump_json(indent=2) + "\n",
@@ -226,7 +241,7 @@ def replay(source: Path, output: Path | None) -> Path:
         )
         + "\n",
     )
-    with (directory / "results.jsonl").open("x") as handle:
+    with (directory / "results.jsonl").open("x", encoding="utf-8", newline="\n") as handle:
         for record in records:
             record.grade = grade_call(record.case, record.call)
             handle.write(record.model_dump_json() + "\n")
@@ -389,20 +404,14 @@ def main() -> int:
             value = run_registered(args.registry, args.output)
             print(json.dumps(value, indent=2, allow_nan=False))
             summary = value["summary"]
-            return int(
-                not summary["evidence_valid"]
-                or summary["invalid_registered_inputs"]
-                or summary["unknown_provider_call_outcomes"]
-                or any(
-                    state not in {"valid", "invalid", "no_plan", "malformed", "invalid_selection"}
-                    and count
-                    for state, count in summary["registered_outcomes"].items()
-                )
-            )
+            return int(_operational_failure(summary))
         if args.command == "run-dev":
             if not 1 <= args.max_cases <= 60 or not 1 <= args.trials <= 10:
                 parser.error("choose 1–60 development cases and 1–10 trials")
             directory = run_development(args.output, args.max_cases, args.trials)
+            summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+            print(directory)
+            return int(_operational_failure(summary))
         else:
             directory = replay(args.results, args.output)
         print(directory)

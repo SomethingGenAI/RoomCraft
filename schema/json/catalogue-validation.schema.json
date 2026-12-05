@@ -794,6 +794,11 @@
           "minimum": 1,
           "type": "integer"
         },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
         "product_url": {
           "format": "uri",
           "maxLength": 2083,

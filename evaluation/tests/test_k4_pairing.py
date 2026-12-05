@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,8 +19,9 @@ from evaluation.baseline_provider import GenerationCall, GenerationFailure
 from evaluation.style_clip import ClipSpace, ClipVector
 from evaluation.tests.test_alternatives_evaluation import _catalogue, _target
 from roomcraft_api.catalogue import validate_catalogue
-from roomcraft_schema import OwnedItem, OwnedRef, Placement, SolveResult
+from roomcraft_schema import OwnedItem, OwnedRef, Placement, SolveLimits, SolveResult
 from roomcraft_solver.checker import verify_plan
+from roomcraft_solver.placement import solve_layout
 
 
 class AuthoredFinalCase(BaselineCase):
@@ -60,6 +62,13 @@ class Study:
 
     def join(self, run: Path, digest: str) -> Path:
         captured = k4.capture_study(self.registry_path)
+        solved = solve_layout(
+            self.case.room,
+            self.case.initial_selection,
+            self.case.context,
+            self.registry.presentation_limits,
+        )
+        code_plan = solved.plan or self.case.initial_selection
         entries = []
         for entry in self.registry.entries:
             if entry.id not in captured.cases:
@@ -68,9 +77,9 @@ class Study:
                 input_sha256=captured.input_hash(entry.id),
                 purpose="authored_smoke",
                 provenance="Authored selection, no B agent or actual human review.",
-                plan=self.case.initial_selection,
+                plan=code_plan,
                 context=self.case.context,
-                report=verify_plan(self.case.room, self.case.initial_selection, self.case.context),
+                report=verify_plan(self.case.room, code_plan, self.case.context),
                 model="synthetic-test",
                 model_revision="fixture",
             )
@@ -81,7 +90,8 @@ class Study:
                 k4.JoinedPair(
                     id=entry.id,
                     baseline_manifest=k4.EvidenceFile(
-                        path=str((run / "manifest.json").relative_to(self.directory)), sha256=digest
+                        path=(run / "manifest.json").relative_to(self.directory).as_posix(),
+                        sha256=digest,
                     ),
                     roomcraft=k4.EvidenceFile(path=filename, sha256=k4.sha256(raw)),
                 )
@@ -109,7 +119,9 @@ def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Study:
         id="multi_option",
         source_group="authored-k4-dev",
         room=target.room,
-        initial_selection=target.source,
+        initial_selection=target.source.model_copy(
+            deep=True, update={"placements": [], "verification": None}
+        ),
         context=target.context,
         allowed_products={"target": ["test_product", "cheap_0"], "kept": ["test_product"]},
         wish_text="An authored cozy white room with an affordable cabinet.",
@@ -216,6 +228,60 @@ def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Study:
     result = Study(tmp_path, tmp_path / "registry.json", case, registry, calls, response)
     result.save()
     return result
+
+
+def test_registered_solved_input_is_rejected_before_provider_construction(
+    study: Study, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    solved = solve_layout(
+        study.case.room,
+        study.case.initial_selection,
+        study.case.context,
+        SolveLimits(time_limit_s=5, max_candidates=40),
+    )
+    assert solved.status == "verified"
+    study.case.initial_selection = solved.plan
+
+    def forbidden(*_: object) -> None:
+        pytest.fail("the baseline must reject the solved input before constructing a provider")
+
+    monkeypatch.setattr(baseline, "GeminiBaseline", forbidden)
+    with pytest.raises(ValueError, match="unsolved initial"):
+        study.generate()
+    assert not study.calls and not (study.directory / "baseline").exists()
+
+
+def test_registered_cli_keeps_a_valid_reply_but_flags_unconfirmed_usage(
+    study: Study, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    provider = baseline.GeminiBaseline
+
+    class UnconfirmedUsage(provider):
+        def generate(self, prompt: str) -> GenerationCall:
+            call = super().generate(prompt)
+            call.error_code = "USAGE_UNCONFIRMED"
+            return call
+
+    study.response["placements"][0]["x_cm"] = 100
+    study.save()
+    monkeypatch.setattr(baseline, "GeminiBaseline", UnconfirmedUsage)
+    output = study.directory / "unconfirmed"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "baseline",
+            "run-registered-dev",
+            "--registry",
+            str(study.registry_path),
+            "--output",
+            str(output),
+        ],
+    )
+    assert baseline.main() == 1
+    record = json.loads((output / "results/first.json").read_bytes())
+    assert record["grade"]["outcome"] == "valid"
+    assert record["call"]["error_code"] == "USAGE_UNCONFIRMED"
 
 
 def test_registered_inputs_bind_raw_failure_to_valid_exact_presentations_and_clip(

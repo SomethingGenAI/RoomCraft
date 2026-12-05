@@ -64,7 +64,7 @@ RESEARCH = sorted(
 )
 
 
-def _read(name: str) -> dict[str, Any]:
+def _read(name: str) -> dict[str, Any] | list[dict[str, Any]]:
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
@@ -172,9 +172,14 @@ def test_partial_picks_stage_is_not_silently_ignored(tmp_path: Path) -> None:
         if name.endswith(".json")
     ),
 )
-def test_json_artifacts_have_object_envelopes_only(name: str) -> None:
+def test_json_artifacts_have_registered_envelopes(name: str) -> None:
     # Syntax/envelope coverage only. This is NOT a schema for research prose/receipts.
-    assert isinstance(_read(name), dict)
+    payload = _read(name)
+    if name == "product-profile-dev-2026-12-03/receipts.json":
+        assert isinstance(payload, list) and payload
+        assert all(isinstance(receipt, dict) for receipt in payload)
+    else:
+        assert isinstance(payload, dict)
 
 
 @pytest.mark.parametrize("name", sorted(CONTRACTS))

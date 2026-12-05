@@ -1,6 +1,9 @@
 """Synthetic baseline contracts and SDK doubles. No live API calls or invented evaluations."""
 
+from __future__ import annotations
+
 import json
+import sys
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -10,7 +13,7 @@ import pytest
 from google.genai import types
 from pydantic import SecretStr
 
-from evaluation import baseline_contract, baseline_provider
+from evaluation import baseline, baseline_contract, baseline_provider
 from evaluation.baseline import BaselineResult, grade_call, replay, summarize
 from evaluation.baseline_contract import BaselineCase, grade_raw, render_prompt
 from evaluation.baseline_provider import (
@@ -19,6 +22,7 @@ from evaluation.baseline_provider import (
     GenerationCall,
     GenerationFailure,
 )
+from evaluation.benchmark import BenchmarkCase
 from evaluation.dataset import sha256
 from roomcraft_api.config import Settings
 from roomcraft_schema import (
@@ -33,10 +37,12 @@ from roomcraft_schema import (
     Point,
     ProductSnapshot,
     Room,
+    SolveLimits,
     VerificationContext,
 )
 from roomcraft_schema.commerce import DeliveryBand, DeliveryContext, DeliveryRule
 from roomcraft_solver.costing import quote_delivery
+from roomcraft_solver.placement import solve_layout
 
 
 @pytest.fixture
@@ -121,6 +127,141 @@ def _reply(**fields: object) -> str:
             **fields,
         }
     )
+
+
+@pytest.mark.parametrize("verified", [False, True])
+def test_generation_rejects_solved_initial_layouts_without_mutating_them(
+    case: BaselineCase, verified: bool
+) -> None:
+    solved = solve_layout(
+        case.room,
+        case.initial_selection,
+        case.context,
+        SolveLimits(time_limit_s=5, max_candidates=20),
+    )
+    assert solved.status == "verified"
+    case.initial_selection = solved.plan
+    if not verified:
+        case.initial_selection.verification = None
+    before = case.model_dump_json()
+    with pytest.raises(ValueError, match="unsolved initial"):
+        render_prompt(case)
+    assert case.model_dump_json() == before
+
+
+def test_dev_runner_rejects_solved_input_before_provider_construction(
+    case: BaselineCase, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    limits = SolveLimits(time_limit_s=5, max_candidates=20)
+    solved = solve_layout(case.room, case.initial_selection, case.context, limits)
+    assert solved.status == "verified"
+    engine = BenchmarkCase(
+        case.id, case.source_group, "flat", case.room, solved.plan, case.context, limits
+    )
+    monkeypatch.setattr(baseline, "validate_development", lambda *_: [])
+    monkeypatch.setattr(baseline, "build_cases", lambda *_: [engine])
+
+    def forbidden(*_: object) -> None:
+        pytest.fail("solved input must be rejected before provider construction")
+
+    monkeypatch.setattr(baseline, "GeminiBaseline", forbidden)
+    output = tmp_path / "baseline"
+    with pytest.raises(ValueError, match="unsolved initial"):
+        baseline.run_development(output, 1, 1)
+    assert not output.exists()
+
+
+def test_generation_retains_legitimate_pin_and_owned_positions(case: BaselineCase) -> None:
+    case.initial_selection.items[0].pinned = True
+    pin = ItemPlacement(item="desk", x_cm=50, y_cm=100, rotation=0)
+    case.context.pinned_product_ids = {"desk": "test_product"}
+    case.context.pinned_placements = [pin]
+    owned = OwnedItem(
+        id="owned",
+        label="Authored existing item",
+        w_cm=30,
+        d_cm=30,
+        height_cm=30,
+        mode="fixed",
+        placement=Placement(x_cm=300, y_cm=300, rotation=0),
+    )
+    case.room.owned_items.append(owned)
+    case.initial_selection.items.append(OwnedRef(id="owned", source="owned", owned_item_id="owned"))
+    case.context.access_sides["owned"] = ["front"]
+    prompt = render_prompt(case)
+    payload = json.loads(
+        prompt.split("<baseline-reference-data>", 1)[1].split("</baseline-reference-data>", 1)[0]
+    )
+    assert payload["initial_selection"]["placements"] == []
+    assert payload["initial_selection"]["verification"] is None
+    assert payload["context"]["pinned_placements"] == [pin.model_dump(mode="json")]
+    assert payload["room"]["owned_items"][0]["placement"] == owned.placement.model_dump(mode="json")
+
+
+@pytest.mark.parametrize(
+    "raw,code,expected",
+    [
+        (None, None, 1),
+        ("not JSON", None, 0),
+        (_reply(), None, 0),
+        (_reply(), "USAGE_UNCONFIRMED", 1),
+    ],
+)
+def test_run_dev_exit_status_distinguishes_provider_failure_from_model_quality(
+    case: BaselineCase,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    raw: str | None,
+    code: str | None,
+    expected: int,
+) -> None:
+    engine = BenchmarkCase(
+        case.id,
+        case.source_group,
+        "flat",
+        case.room,
+        case.initial_selection,
+        case.context,
+        SolveLimits(time_limit_s=5, max_candidates=20),
+    )
+    monkeypatch.setattr(baseline, "validate_development", lambda *_: [])
+    monkeypatch.setattr(baseline, "build_cases", lambda *_: [engine])
+
+    class Provider:
+        model = "synthetic-test"
+
+        def __init__(self, *_: object) -> None:
+            pass
+
+        def __enter__(self) -> Provider:
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            pass
+
+        def generate(self, prompt: str) -> GenerationCall:
+            return GenerationCall(
+                outcome="error" if raw is None else "ok",
+                prompt_sha256=sha256(prompt.encode()),
+                elapsed_s=0,
+                generation_attempted=True,
+                raw_text=raw,
+                error_code="PROVIDER_UNAVAILABLE" if raw is None else code,
+            )
+
+    monkeypatch.setattr(baseline, "GeminiBaseline", Provider)
+    output = tmp_path / "baseline-dev"
+    monkeypatch.setattr(
+        sys, "argv", ["baseline", "run-dev", "--max-cases", "1", "--output", str(output)]
+    )
+    assert baseline.main() == expected
+    summary = json.loads((output / "summary.json").read_bytes())
+    assert summary["requests_including_not_attempted"] == 1
+    assert (summary["independent_checks_completed"] == 0) == (raw is None or raw == "not JSON")
+    assert (output / "results.jsonl").exists()
+    if code:
+        assert summary["provider_or_limit_codes"] == {code: 1}
+        assert summary["valid_plans"] == 1
 
 
 def test_valid_output_uses_trusted_facts_and_actual_checker(case: BaselineCase) -> None:
