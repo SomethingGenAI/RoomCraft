@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/style-recommendations-request.schema.json",
+  "$defs": {
+    "ProductFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "vote": {
+          "enum": [
+            "like",
+            "pass"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "vote"
+      ],
+      "title": "ProductFeedback",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "catalogue_snapshot": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "preference_revision": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "style_text": {
+      "maxLength": 3000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "budget_cents": {
+      "description": "Amount in whole euro cents.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "categories": {
+      "items": {
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[a-z][a-z_ ]*$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "limit": {
+      "default": 2,
+      "maximum": 20,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "feedback": {
+      "items": {
+        "$ref": "#/$defs/ProductFeedback"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "exclude_product_ids": {
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "disliked_attribute_tags": {
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "postal_code": {
+      "default": "80331",
+      "pattern": "^[0-9]{5}$",
+      "type": "string"
+    },
+    "fulfilment_mode": {
+      "default": "delivery",
+      "enum": [
+        "delivery",
+        "self_transport"
+      ],
+      "type": "string"
+    },
+    "pickup_store_id": {
+      "anyOf": [
+        {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "catalogue_snapshot",
+    "preference_revision",
+    "style_text",
+    "budget_cents"
+  ],
+  "title": "StyleRecommendationsRequest",
+  "type": "object"
+}

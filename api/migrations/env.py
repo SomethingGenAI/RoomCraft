@@ -9,7 +9,7 @@ from sqlalchemy.engine import Connection
 from roomcraft_api.config import get_settings
 
 if context.config.config_file_name is not None:
-    fileConfig(context.config.config_file_name)
+    fileConfig(context.config.config_file_name, disable_existing_loggers=False)
 
 
 def database_url() -> str:

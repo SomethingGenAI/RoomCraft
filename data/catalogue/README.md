@@ -17,6 +17,13 @@ retailer review or approval. Other historical snapshots and research remain on t
 
 See [retrieval and vector validation](embeddings.md) and [supported furniture](../../docs/furniture-support.md).
 
+The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
+[media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
+[historical theme gap analysis](picks-theme-coverage.md) and real-vector headless checks.
+Unused theme types, hints and helper are preserved on PR28, outside the retrieval path.
+These sidecars
+do not renew catalogue observations or approve image reuse. Full B integration remains open.
+
 ```mermaid
 flowchart LR
     A[Dated retailer facts] --> B[Schema and provenance validation]
@@ -68,11 +75,9 @@ uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-bet
 uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
 ```
 
-The three-product file above is illustrative only: it serves tests and the import example.
-The demo, the Neon import and the planning integration use the 80-product
-`expanded-beta-catalogue.json` from [#19](https://github.com/SomethingGenAI/RoomCraft/pull/19)
-once it is merged. Its Germany-wide subtotal tariff prices partial baskets; the exact-basket
-quote here fails as soon as the revision rule drops an item.
+The minimal store import above is an isolated historical example. The active foundation
+uses the 80-product catalogue plus exact media/vectors through the bundle import in
+[the current runbook](../../docs/live-catalogue.md). Its import does not grant image rights.
 
 `none` is valid only for the initial import. Later imports require the actual current snapshot
 ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be

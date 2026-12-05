@@ -6,7 +6,7 @@ import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
 import ReviewPage from './pages/review/ReviewPage'
 import type { MockFurniture } from './pages/furnish/mocks'
-import { createPicks } from './pages/picks/picks'
+import { useCataloguePicks } from './api/useCataloguePicks'
 import IdeasPage from './pages/ideas/IdeasPage'
 import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
@@ -29,9 +29,10 @@ export default function App() {
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
-  const [picks, setPicks] = useState(createPicks)
   const [mocks, setMocks] = useState<MockFurniture>({ items: [], pins: [] })
   const [wishes, setWishes] = useState(emptyWishes)
+  const catalogue = useCataloguePicks(wishes, step >= 3)
+  const picks = catalogue.picks
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
@@ -64,7 +65,7 @@ export default function App() {
     if (!room || example !== useExample) {
       setRoom(createRoom(example))
       setPhotos([])
-      setPicks(createPicks())
+      catalogue.reset()
       setMocks({ items: [], pins: [] })
       setFurthestStep(0)
     }
@@ -75,7 +76,7 @@ export default function App() {
   function resetRoom() {
     setRoom(createRoom(true))
     setPhotos([])
-    setPicks(createPicks())
+    catalogue.reset()
     setMocks({ items: [], pins: [] })
     setUseExample(true)
     setEditorSession(previous => previous + 1)
@@ -134,7 +135,7 @@ export default function App() {
             ) : step === 2 ? (
               <IdeasPage wishes={wishes} onChange={setWishes} />
             ) : step === 3 ? (
-              <PicksPage picks={picks} onChange={setPicks} />
+              <PicksPage picks={picks} onChange={catalogue.change} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry} />
             ) : step === 4 && room ? (
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
             ) : step === 5 && room ? (

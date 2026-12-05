@@ -13,12 +13,13 @@ of workers; course practices, Agent design):
 
 The model's own turn is appended to the history unchanged, so Gemini's thought signatures are
 kept. ``LLMUnavailableError`` and ``LLMRequestError`` propagate: an outage is an unknown outcome,
-not an empty plan.
+not an empty plan. A used-up time budget (``LLMDeadlineError``) ends the round as ``time_limit``.
 """
 
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -26,12 +27,14 @@ from google.genai import types
 
 from .agent_tools import ToolDispatcher, agent_generate_config
 from .config import Settings, get_settings
-from .llm_client import LLMResult
+from .llm_client import LLMDeadlineError, LLMResult
 from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
 
-StopReason = Literal["complete", "step_limit", "no_tool_call", "incomplete", "input_rejected"]
+StopReason = Literal[
+    "complete", "step_limit", "no_tool_call", "incomplete", "user_action_required", "time_limit"
+]
 
 
 @dataclass
@@ -44,6 +47,8 @@ class AgentRoundResult:
     # before changing prompts (course practices, Evaluation; L5 p85).
     history: list[types.Content] = field(default_factory=list)
     prompt_id: str | None = None
+    # Requests sent by a call that ended without an answer (time budget used up), for K6 logs.
+    failed_llm_requests: int = 0
 
     @property
     def complete(self) -> bool:
@@ -73,8 +78,14 @@ def run_agent_round(
     user_message: str = "Plan my room.",
     prompt_id: str | None = None,
     settings: Settings | None = None,
+    deadline: float | None = None,
 ) -> AgentRoundResult:
-    """Run the agent until it has proposed a selection and preferences, or a limit is hit."""
+    """Run the agent until it has proposed a selection and preferences, or a limit is hit.
+
+    ``deadline`` is a ``time.monotonic()`` value: no new model call starts after it, so the
+    agent shares the request's time budget with the solver. The client also cuts each call's
+    timeout to the time left, so a call in flight cannot overrun it by ``LLM_TIMEOUT_S``.
+    """
     limits = settings or get_settings()  # AGENT_MAX_STEPS, AGENT_MAX_CALLS_PER_STEP
     config = agent_generate_config(system_prompt)
     history: list[types.Content] = [
@@ -84,11 +95,21 @@ def run_agent_round(
         stop_reason="step_limit", steps=0, history=history, prompt_id=prompt_id
     )
     for _ in range(limits.agent_max_steps):
+        if deadline is not None and time.monotonic() >= deadline:
+            result.stop_reason = "time_limit"
+            break
         if rejection := dispatcher.input_rejection():
-            result.stop_reason = "input_rejected"
+            result.stop_reason = "user_action_required"
             result.rejections.append(str(rejection["reason"]))
             break
-        llm = client.generate(history, purpose="agent", config=config, prompt_id=prompt_id)
+        try:
+            llm = client.generate(
+                history, purpose="agent", config=config, prompt_id=prompt_id, deadline=deadline
+            )
+        except LLMDeadlineError as exc:
+            result.stop_reason = "time_limit"
+            result.failed_llm_requests += exc.requests_sent
+            break
         result.llm_results.append(llm)
         result.steps += 1
         response = llm.response
@@ -111,6 +132,12 @@ def run_agent_round(
                 result.rejections.append(str(response_json.get("reason")))
             parts.append(part)
         history.append(types.Content(role="user", parts=parts))
+        if rejection := dispatcher.input_rejection():
+            result.stop_reason = "user_action_required"
+            reason = str(rejection["reason"])
+            if reason not in result.rejections:
+                result.rejections.append(reason)
+            break
         if dispatcher.state.selection is not None and dispatcher.state.preferences is not None:
             result.stop_reason = "complete"
             break

@@ -1,5 +1,6 @@
 """Bounded agent round (Tutorial 04: step limit and capped calls). Scripted model, no network."""
 
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -8,7 +9,7 @@ from google.genai import types
 from roomcraft_api.agent_loop import run_agent_round
 from roomcraft_api.agent_tools import CatalogHit, SearchCatalogArgs, ToolDispatcher, TurnState
 from roomcraft_api.config import Settings
-from roomcraft_api.llm_client import LLMResult, Usage
+from roomcraft_api.llm_client import Attempt, LLMDeadlineError, LLMResult, Usage
 
 
 def call(name: str, **args: object) -> types.FunctionCall:
@@ -31,6 +32,7 @@ class ScriptedModel:
         self.finish = finish
         self.histories: list[list[types.Content]] = []
         self.prompt_ids: list[str | None] = []
+        self.deadlines: list[float | None] = []
         self.contents: list[types.Content] = []
 
     def generate(
@@ -40,9 +42,11 @@ class ScriptedModel:
         purpose: str,
         config: object = None,
         prompt_id: str | None = None,
+        deadline: float | None = None,
     ) -> LLMResult:
         assert purpose == "agent"
         self.prompt_ids.append(prompt_id)
+        self.deadlines.append(deadline)
         self.histories.append(list(contents))  # type: ignore[call-overload]
         calls = self.turns.pop(0) if self.turns else []
         content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
@@ -167,13 +171,137 @@ def test_round_keeps_the_full_transcript_and_prompt_version() -> None:
     assert set(model.prompt_ids) == {"agent_system.v1"}
 
 
+def test_known_pin_pass_conflict_stops_before_any_model_or_search_call() -> None:
+    result, model, dispatcher, search = run(
+        [[SEARCH], [SELECT], [PREFS]],
+        pinned_product_ids=frozenset({"desk-1"}),
+        excluded_product_ids=frozenset({"desk-1"}),
+    )
+    assert result.stop_reason == "user_action_required" and not result.complete
+    assert result.steps == 0 and result.llm_results == []
+    assert result.rejections == ["pin_pass_conflict"]
+    assert not model.histories and search.calls == 0
+    assert dispatcher.state.pinned_product_ids == frozenset({"desk-1"})
+
+
+def test_pin_pass_conflict_arriving_during_search_stops_without_model_retry() -> None:
+    state = TurnState(pinned_product_ids=frozenset({"desk-1"}))
+    model = ScriptedModel([[SEARCH, SEARCH, SELECT, PREFS], [SELECT], [PREFS]])
+    searches = []
+
+    def search(_: object) -> list[CatalogHit]:
+        searches.append(1)
+        # Simulate a mid-round edit; production search callbacks must not mutate turn state.
+        state.excluded_product_ids = frozenset({"desk-1"})
+        return [CatalogHit("desk-1", "desk", (), 5000, delivery_fee_cents=0)]
+
+    result = run_agent_round(
+        model, ToolDispatcher(state, search), "system prompt", settings=Settings(_env_file=None)
+    )
+    assert result.stop_reason == "user_action_required" and result.steps == 1
+    assert set(result.rejections) == {"pin_pass_conflict"}
+    assert searches == [1]  # remaining calls in the same model turn cannot pay for searches
+    assert state.selection is None
+    assert len(result.history) == 3  # the dispatched search still has its tool response
+
+
+def test_user_undoes_pass_and_the_existing_pin_can_be_kept() -> None:
+    state = TurnState(
+        pinned_product_ids=frozenset({"desk-1"}),
+        excluded_product_ids=frozenset({"desk-1"}),
+        product_categories={"desk-1": "desk"},
+    )
+    dispatcher = ToolDispatcher(state)
+    assert dispatcher.input_rejection()["reason"] == "pin_pass_conflict"
+    state.excluded_product_ids = frozenset()  # explicit caller-recorded user action
+    model = ScriptedModel([[SELECT], [PREFS]])
+    result = run_agent_round(model, dispatcher, "system prompt", settings=Settings(_env_file=None))
+    assert result.complete and not result.rejections
+    assert state.pinned_product_ids == frozenset({"desk-1"})
+
+
 def test_known_unsupported_must_have_sends_no_model_or_search_request() -> None:
     result, model, dispatcher, search = run(
         [[SEARCH]],
         must_have_categories=frozenset({"wardrobe"}),
         unsupported_must_have_categories=frozenset({"wardrobe"}),
     )
-    assert result.stop_reason == "input_rejected"
+    assert result.stop_reason == "user_action_required"
     assert result.steps == 0 and model.histories == [] and search.calls == 0
     assert result.rejections == ["unsupported_must_have"]
     assert dispatcher.state.selection is None
+    assert dispatcher.input_rejection()["recovery"] == "remove_or_change_must_have"
+    assert dispatcher.input_rejection()["requires_user_action"] is True
+
+
+def test_passed_deadline_starts_no_model_call() -> None:
+    # Ishani's #36 review: the agent shares the request's time budget with the solver.
+    model = ScriptedModel([[call("search_catalog", category="desk", style="oak")]])
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    result = run_agent_round(
+        model,
+        dispatcher,
+        "system prompt",
+        settings=Settings(_env_file=None),
+        deadline=time.monotonic() - 1,
+    )
+    assert result.stop_reason == "time_limit" and not result.complete
+    assert model.histories == []
+
+
+def test_deadline_reached_during_a_round_stops_before_the_next_call() -> None:
+    model = ScriptedModel([[call("search_catalog", category="desk", style="oak")]] * 6)
+    real = model.generate
+
+    def slow(contents: object, **kwargs: object) -> LLMResult:
+        time.sleep(0.05)
+        return real(contents, **kwargs)  # type: ignore[arg-type]
+
+    model.generate = slow  # type: ignore[method-assign]
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    result = run_agent_round(
+        model,
+        dispatcher,
+        "system prompt",
+        settings=Settings(_env_file=None),
+        deadline=time.monotonic() + 0.01,
+    )
+    assert result.stop_reason == "time_limit"
+    assert len(model.histories) == 1  # the call in flight finished; no new one started
+
+
+def test_deadline_is_passed_to_every_model_call() -> None:
+    # The client cuts each call's timeout to the time left, so it needs the same deadline.
+    model = ScriptedModel([[SEARCH], [SELECT, PREFS]])
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    deadline = time.monotonic() + 60
+    run_agent_round(
+        model, dispatcher, "system prompt", settings=Settings(_env_file=None), deadline=deadline
+    )
+    assert model.deadlines and set(model.deadlines) == {deadline}
+
+
+def test_call_cut_off_by_the_deadline_ends_the_round_as_time_limit() -> None:
+    model = ScriptedModel([[SEARCH]])
+    real = model.generate
+    calls = 0
+
+    def cut_off_second(contents: object, **kwargs: object) -> LLMResult:
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise LLMDeadlineError([Attempt(model="fake", error="ReadTimeout")])
+        return real(contents, **kwargs)  # type: ignore[arg-type]
+
+    model.generate = cut_off_second  # type: ignore[method-assign]
+    dispatcher = ToolDispatcher(TurnState(), search=CountingSearch())
+    result = run_agent_round(
+        model,
+        dispatcher,
+        "system prompt",
+        settings=Settings(_env_file=None),
+        deadline=time.monotonic() + 60,
+    )
+    assert result.stop_reason == "time_limit" and not result.complete
+    assert result.steps == 1 and len(result.llm_results) == 1
+    assert result.failed_llm_requests == 1

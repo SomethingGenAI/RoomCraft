@@ -1,5 +1,6 @@
 """Fallback rules of the Gemini client, with a fake SDK client (no key, network or cost)."""
 
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any
 
@@ -7,12 +8,17 @@ import httpx
 import pytest
 from google.genai import _extra_utils, errors, types
 
+from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.llm_client import (
+    MIN_ATTEMPT_S,
     GeminiClient,
     LLMConfigError,
+    LLMDeadlineError,
     LLMRequestError,
+    LLMSpendLimitError,
     LLMUnavailableError,
+    plan_cost_ledger,
 )
 
 PRIMARY = "gemini-3.8-flash"
@@ -330,3 +336,202 @@ def test_prompt_id_is_kept_on_the_result() -> None:
     assert client.generate("hi", purpose="agent", prompt_id="agent_system.v1").prompt_id == (
         "agent_system.v1"
     )
+
+
+# --- API spend ledger (ROO-109, Dennis's PR31 R2) -----------------------------------------
+
+
+def ledger(cap: str) -> PlanCostLedger:
+    return PlanCostLedger(Decimal(cap))
+
+
+def priced(client: GeminiClient, reserve: str = "0.01") -> GeminiClient:
+    """Configure the per-attempt bound and prices (EUR per million tokens)."""
+    client.settings = client.settings.model_copy(
+        update={
+            "llm_attempt_reserve_eur": Decimal(reserve),
+            "llm_price_input_eur_per_mtok": 1.0,
+            "llm_price_output_eur_per_mtok": 4.0,
+        }
+    )
+    return client
+
+
+def test_exhausted_allowance_sends_no_request() -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    with pytest.raises(LLMSpendLimitError) as caught:
+        priced(client).generate("hello", purpose="agent", ledger=ledger("0"))
+    assert caught.value.sent is False
+    assert models.calls == []
+
+
+def test_missing_attempt_bound_blocks_paid_calls() -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    with pytest.raises(LLMConfigError, match="LLM_ATTEMPT_RESERVE_EUR"):
+        client.generate("hello", purpose="agent", ledger=ledger("1"))
+    assert models.calls == []
+
+
+def test_answered_call_settles_to_reported_cost() -> None:
+    client, _ = make({PRIMARY: [ok("hi")]})
+    spend = ledger("1")
+    priced(client).generate("hello", purpose="agent", ledger=spend)
+    # (100 prompt + 7 tool-use) * 1.0 + (20 output + 5 thinking) * 4.0, per million tokens
+    assert spend.accounted_eur == Decimal("0.000207")
+    assert [e.basis for e in spend.entries] == ["reported_usage"]
+
+
+def test_missing_usage_keeps_the_reservation() -> None:
+    response = ok("hi")
+    response.usage_metadata = None
+    client, _ = make({PRIMARY: [response]})
+    spend = ledger("1")
+    priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert spend.accounted_eur == Decimal("0.01")
+    assert [e.basis for e in spend.entries] == ["conservative_reservation"]
+
+
+def test_every_busy_retry_reserves_and_cannot_bypass_the_cap() -> None:
+    busy = api_error(503, "UNAVAILABLE")
+    client, models = make({PRIMARY: [busy, busy, ok("late")], FALLBACK: [ok("unused")]})
+    spend = ledger("0.02")  # room for two attempts of 0.01
+    with pytest.raises(LLMSpendLimitError) as caught:
+        priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert caught.value.sent is False
+    assert models.calls == [PRIMARY, PRIMARY]  # the third attempt was never sent
+    assert spend.accounted_eur == Decimal("0.02")  # failed calls keep their reservation
+
+
+def test_fallback_attempt_reserves_from_the_same_ledger() -> None:
+    client, models = make({PRIMARY: [api_error(504, "DEADLINE_EXCEEDED")], FALLBACK: [ok("hi")]})
+    spend = ledger("1")
+    result = priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert (models.calls, result.used_fallback) == ([PRIMARY, FALLBACK], True)
+    assert len(spend.entries) == 2
+    assert spend.entries[0].basis == "conservative_reservation"  # the timed-out primary
+
+
+def test_overrun_after_answer_keeps_it_and_blocks_further_calls() -> None:
+    client, models = make({PRIMARY: [ok("hi"), ok("unused")]})
+    spend = ledger("0.0002")  # the reservation fits, the reported cost (0.000207) does not
+    result = priced(client, reserve="0.0001").generate("hello", purpose="agent", ledger=spend)
+    assert result.text == "hi"  # already paid for, so it is not thrown away
+    assert spend.accounted_eur == Decimal("0.000207")  # the overrun stays charged
+    with pytest.raises(LLMSpendLimitError) as caught:  # and nothing further is allowed
+        client.generate("again", purpose="agent", ledger=spend)
+    assert caught.value.sent is False
+    assert models.calls == [PRIMARY]
+
+
+def test_embedding_spend_reduces_the_generation_allowance() -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    spend = ledger("0.015")
+    spend.reserve("embedding", Decimal("0.01"))  # e.g. a catalogue query on the same request
+    with pytest.raises(LLMSpendLimitError):
+        priced(client).generate("hello", purpose="agent", ledger=spend)
+    assert models.calls == []
+
+
+def test_ledger_bound_client_charges_every_call() -> None:
+    client, models = make({PRIMARY: [ok("a"), ok("b")]})
+    spend = ledger("1")
+    bound = priced(client).with_ledger(spend)
+    bound.generate("one", purpose="agent")
+    bound.generate("two", purpose="agent")
+    assert len(spend.entries) == 2 and models.calls == [PRIMARY, PRIMARY]
+
+
+def test_plan_cost_ledger_uses_the_session_cap() -> None:
+    settings = Settings(_env_file=None, session_spend_cap_eur=0.5)
+    assert plan_cost_ledger(settings).cap_eur == Decimal("0.5")
+    assert plan_cost_ledger(settings.model_copy(update={"session_spend_cap_eur": 0})).cap_eur == 0
+
+
+# --- per-call timeout bounded by the request's deadline (K6, Ishani's #36 follow-up) ------
+
+
+def sent_timeout_ms(config: object) -> int | None:
+    options = getattr(config, "http_options", None)
+    return None if options is None else options.timeout
+
+
+def test_far_deadline_keeps_the_client_timeout() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    client.generate("hello", purpose="agent", deadline=clock.now + 100)
+    assert sent_timeout_ms(models.configs[0]) is None  # the client default LLM_TIMEOUT_S
+
+
+def test_near_deadline_cuts_the_call_timeout_to_the_time_left() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    client.generate("hello", purpose="agent", deadline=clock.now + 12.5)
+    assert client.settings.llm_timeout_s == 30
+    assert sent_timeout_ms(models.configs[0]) == 12_500
+
+
+def test_too_little_time_left_sends_and_reserves_nothing() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    spend = ledger("1")
+    with pytest.raises(LLMDeadlineError) as caught:
+        priced(client).generate(
+            "hello", purpose="agent", ledger=spend, deadline=clock.now + MIN_ATTEMPT_S / 2
+        )
+    assert caught.value.requests_sent == 0
+    assert models.calls == [] and not spend.entries
+
+
+def test_cut_short_timeout_stops_without_fallback_or_cooldown() -> None:
+    # The model was only given the time left, so its timeout says nothing about the model.
+    clock = Clock()
+    client, models = make(
+        {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("unused")]}, clock=clock
+    )
+    with pytest.raises(LLMDeadlineError) as caught:
+        client.generate("hello", purpose="agent", deadline=clock.now + 5)
+    assert caught.value.requests_sent == 1
+    assert models.calls == [PRIMARY]
+    assert not client.is_cooling_down(PRIMARY)
+
+
+def test_full_length_timeout_still_switches_to_the_fallback() -> None:
+    clock = Clock()
+    client, models = make(
+        {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("from lite")]}, clock=clock
+    )
+    result = client.generate("hello", purpose="agent", deadline=clock.now + 100)
+    assert (models.calls, result.used_fallback) == ([PRIMARY, FALLBACK], True)
+    assert sent_timeout_ms(models.configs[1]) is None
+
+
+def test_busy_retry_backoff_does_not_run_past_the_deadline() -> None:
+    clock = Clock()
+    busy = api_error(503, "UNAVAILABLE")
+    client, models = make({PRIMARY: [busy, ok("late")], FALLBACK: [ok("unused")]}, clock=clock)
+    with pytest.raises(LLMDeadlineError) as caught:
+        # 1.5 s left: the first attempt runs; after the 1 s backoff less than MIN_ATTEMPT_S is left
+        client.generate("hello", purpose="agent", deadline=clock.now + 1.5)
+    assert caught.value.requests_sent == 1
+    assert models.calls == [PRIMARY]
+
+
+def test_caller_http_options_are_kept_when_the_timeout_is_cut() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    config = types.GenerateContentConfig(
+        http_options=types.HttpOptions(headers={"x-test": "1"}), temperature=0.2
+    )
+    client.generate("hello", purpose="agent", config=config, deadline=clock.now + 8)
+    sent = models.configs[0]
+    assert sent.http_options.timeout == 8_000 and sent.http_options.headers == {"x-test": "1"}
+    assert sent.temperature == 0.2
+    assert config.http_options.timeout is None  # the caller's config is not changed
+
+
+def test_ledger_bound_client_passes_the_deadline() -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
+    bound = priced(client).with_ledger(ledger("1"))
+    bound.generate("hello", purpose="agent", deadline=clock.now + 4)
+    assert sent_timeout_ms(models.configs[0]) == 4_000

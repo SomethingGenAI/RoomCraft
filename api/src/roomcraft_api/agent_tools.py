@@ -26,18 +26,24 @@ from __future__ import annotations
 
 import copy
 import logging
-import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Self
 
 from google.genai import types
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 
+from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
+from roomcraft_schema.recommendations import GroundedCatalogueProduct
 from roomcraft_schema.room import Room
 
-from .intake.catalogue_terms import CATEGORY_TO_CATALOGUE
+from .embedding_provider import EmbeddingFailure
+from .intake.catalogue_terms import (
+    CATEGORY_ALTERNATIVES,
+    CATEGORY_TO_CATALOGUE,
+    read_catalogue_categories,
+)
 from .intake.models import CatalogueTerms, WishProfile
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
@@ -50,6 +56,45 @@ class CatalogQueryError(ValueError):
 
 
 _ID_PATTERN = r"^[a-z][a-z0-9_-]{0,63}$"
+_OWNED_CATEGORIES = TypeAdapter(dict[Id, Id])
+
+
+class TurnStateError(ValueError):
+    """Invalid caller-owned context, with a stable recovery result for the orchestrator."""
+
+    def __init__(
+        self,
+        reason: Literal[
+            "owned_item_not_retained", "invalid_owned_category_mapping", "pin_pass_conflict"
+        ],
+        *,
+        ids: tuple[str, ...] = (),
+    ) -> None:
+        messages = {
+            "owned_item_not_retained": "owned mapping must reference measured retained room items",
+            "invalid_owned_category_mapping": "owned mapping needs stable item and category IDs",
+            "pin_pass_conflict": "Pinned products also have current Pass/exclusion feedback",
+        }
+        super().__init__(messages[reason])
+        self.reason = reason
+        self.ids = ids
+
+    def as_result(self) -> dict[str, object]:
+        """Return safe metadata; never include raw user text or a validation traceback."""
+        if self.reason == "pin_pass_conflict":
+            return {
+                "status": "rejected",
+                "reason": self.reason,
+                "product_ids": list(self.ids),
+                "requires_user_action": True,
+                "recovery": "resolve_pin_or_pass",
+            }
+        return {
+            "status": "rejected",
+            "reason": self.reason,
+            "owned_item_ids": list(self.ids),
+            "recovery": "rebuild_owned_categories_from_current_room",
+        }
 
 
 def _product_id(description: str) -> object:
@@ -187,6 +232,7 @@ class CatalogHit:
     # retailer quotes delivery for the whole order, so the plan check prices it, not the agent.
     delivery_fee_cents: int | None = field(kw_only=True)
     size_cm: tuple[int, int, int] | None = field(default=None, kw_only=True)  # w, d, h
+    facts: GroundedCatalogueProduct | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -291,6 +337,7 @@ def turn_state_for(
     pinned_product_ids: frozenset[str] = frozenset(),
     excluded_product_ids: frozenset[str] = frozenset(),
     owned_item_categories: Mapping[str, str] | None = None,
+    catalogue_categories: Collection[str] | None = None,
 ) -> TurnState:
     """Turn state from the checked wish intake and the measured room (shared schema).
 
@@ -300,11 +347,24 @@ def turn_state_for(
     """
     unsupported = set(terms.unsupported_categories)
     owned_ids = frozenset(i.id for i in room.owned_items if i.mode != "replace")
-    categories = owned_item_categories or {}
-    if not set(categories) <= owned_ids:
-        raise ValueError("owned categories must reference measured retained room items")
-    if any(not isinstance(c, str) or not re.fullmatch(_ID_PATTERN, c) for c in categories.values()):
-        raise ValueError("owned categories must use stable catalogue category IDs")
+    try:
+        categories = _OWNED_CATEGORIES.validate_python(
+            owned_item_categories if owned_item_categories is not None else {}
+        )
+    except ValidationError as exc:
+        raise TurnStateError("invalid_owned_category_mapping") from exc
+    if invalid_ids := sorted(set(categories) - owned_ids):
+        raise TurnStateError("owned_item_not_retained", ids=tuple(invalid_ids))
+    if categories:
+        # Owned furniture may satisfy a supported need even when the shop has none.
+        known = {c for values in CATEGORY_TO_CATALOGUE.values() for c in values}
+        known.update(c for values in CATEGORY_ALTERNATIVES.values() for c in values)
+        if not set(categories.values()).issubset(known):
+            if catalogue_categories is None:
+                catalogue_categories = read_catalogue_categories()
+            known.update(catalogue_categories)
+        if not set(categories.values()).issubset(known):
+            raise TurnStateError("invalid_owned_category_mapping")
     owned = frozenset(categories.values())
     return TurnState(
         pinned_product_ids=pinned_product_ids,
@@ -337,12 +397,20 @@ class ToolDispatcher:
         self._search = search
 
     def input_rejection(self) -> dict[str, object] | None:
-        """Known unsupported requirements cannot be resolved by more model calls."""
+        """Known user-input conflicts must not be retried or resolved by the model."""
+        conflicts = sorted(self.state.pinned_product_ids & self.state.excluded_product_ids)
+        if conflicts:
+            return {
+                "tool": "propose_selection",
+                **TurnStateError("pin_pass_conflict", ids=tuple(conflicts)).as_result(),
+            }
         if self.state.unsupported_must_have_categories:
             return _rejected(
                 "propose_selection",
                 "unsupported_must_have",
                 categories=sorted(self.state.unsupported_must_have_categories),
+                requires_user_action=True,
+                recovery="remove_or_change_must_have",
             )
         return None
 
@@ -359,6 +427,8 @@ class ToolDispatcher:
                 {"field": ".".join(map(str, e["loc"])), "problem": e["msg"]} for e in exc.errors()
             ]
             return _rejected(tool, "invalid_arguments", errors=errors)
+        if rejection := self.input_rejection():
+            return {**rejection, "tool": tool}
         handler = getattr(self, f"_{tool}")
         return handler(parsed)
 
@@ -388,6 +458,10 @@ class ToolDispatcher:
             }
         except CatalogQueryError:
             return _rejected("search_catalog", "invalid_catalogue_query")
+        except EmbeddingFailure:
+            # The orchestrator owns terminal provider/spend outcomes. Returning an ordinary
+            # tool failure here would let the agent retry a request whose allowance is gone.
+            raise
         except Exception as exc:
             # Log classification only: exception text may contain user or retailer data.
             logger.warning("catalogue_search_failed error_type=%s", type(exc).__name__)
@@ -413,6 +487,15 @@ class ToolDispatcher:
             "results": [
                 {
                     "product_id": h.product_id,
+                    **(
+                        {
+                            "variant_id": h.facts.variant_id,
+                            "product_url": str(h.facts.product_url),
+                            "configuration_note": h.facts.configuration_note,
+                        }
+                        if h.facts is not None
+                        else {}
+                    ),
                     "category": h.category,
                     "style_tags": list(h.style_tags),
                     "price_cents": h.price_cents,
@@ -436,6 +519,18 @@ class ToolDispatcher:
                 categories=sorted(self.state.unsupported_must_have_categories),
             )
         ids = [i.product_id for i in args.items]
+        owned = sorted(set(ids) & self.state.owned_item_ids)
+        if owned:
+            # Seen in the dev set (dev-p06): the model listed the user's own bed and, told only
+            # "unknown_product", repeated the same proposal until the step limit.
+            return _rejected(
+                "propose_selection",
+                "owned_item_in_selection",
+                ids=owned,
+                hint=(
+                    "owned furniture stays in the plan automatically; list only catalogue products"
+                ),
+            )
         excluded = sorted(set(ids) & self.state.excluded_product_ids)
         if excluded:
             return _rejected("propose_selection", "excluded_product", product_ids=excluded)
