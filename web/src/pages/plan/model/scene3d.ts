@@ -25,6 +25,12 @@ export type Solid = {
   /** For wall pieces: which wall (0 top, 1 right, 2 bottom, 3 left), so the viewer can cut it away. */
   wall?: number
 }
+/**
+ * The floor area an inward door sweeps: a quarter circle around the hinge, from the wall
+ * (towards the free edge) to the inward normal. Drawn while a door is shown closed, so it stays
+ * visible that this area must remain free.
+ */
+export type DoorSwing = { id: string; hinge: { x: number; y: number }; along: { x: number; y: number }; inward: { x: number; y: number }; radius_cm: number }
 /** A sloped ceiling as a plane from the knee wall up to full height. */
 export type Slope = { id: string; wall: number; low_cm: number; full_at_cm: number; ceiling_cm: number }
 
@@ -119,7 +125,31 @@ function walls(room: RoomDraft): Solid[] {
   return solids
 }
 
-function openings(room: RoomDraft): Solid[] {
+/** Point on a wall's inner face, `t` cm along it (clockwise), in plan cm. */
+function wallPoint(room: RoomDraft, wall: number, t: number) {
+  const rect = wallRect(room, wall, t, 0, 0)
+  return { x: rect.x_cm, y: rect.y_cm }
+}
+
+const INWARD = [{ x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }, { x: 1, y: 0 }]
+
+/**
+ * Swing areas of inward doors. Showing a door open or closed is only a picture: these areas stay
+ * blocked either way, because the draft check (overlapsBlockedArea) reads the room, not the view.
+ */
+export function doorSwings(room: RoomDraft): DoorSwing[] {
+  return room.openings.flatMap(opening => {
+    if (opening.kind !== 'door' || opening.swing !== 'inward') return []
+    const start = wallPoint(room, opening.wall, opening.offset_cm)
+    const end = wallPoint(room, opening.wall, opening.offset_cm + opening.width_cm)
+    const hingeEnd = opening.hinge === 'end'
+    const hinge = hingeEnd ? end : start, free = hingeEnd ? start : end
+    const along = { x: (free.x - hinge.x) / opening.width_cm, y: (free.y - hinge.y) / opening.width_cm }
+    return [{ id: opening.id, hinge, along, inward: INWARD[opening.wall], radius_cm: opening.width_cm }]
+  })
+}
+
+function openings(room: RoomDraft, closed: ReadonlySet<string>): Solid[] {
   return room.openings.flatMap((opening): Solid[] => {
     const [z0, z1] = openingSpan(room, opening)
     if (opening.kind === 'window') {
@@ -136,15 +166,25 @@ function openings(room: RoomDraft): Solid[] {
       band(room, opening.wall, opening.offset_cm + opening.width_cm, opening.offset_cm + opening.width_cm + FRAME_CM, 0, 2),
       band(room, opening.wall, opening.offset_cm - FRAME_CM, opening.offset_cm + opening.width_cm + FRAME_CM, 0, 2),
     ].map((rect, index) => ({ id: opening.id, kind: 'door' as const, ...rect, z0: index === 2 ? z1 : 0, z1: index === 2 ? Math.min(z1 + FRAME_CM, wallHeight(room, opening.wall)) : z1, colour: FRAME }))
-    if (opening.swing === 'outward') return frame
-    // An inward door is shown open at 90°, its leaf standing on the hinge side of the opening,
-    // with a handle on both faces near the free edge.
     const hingeStart = opening.hinge === 'start'
+    const handleZ = Math.min(HANDLE_HEIGHT_CM, z1 - 10)
+    if (closed.has(opening.id)) {
+      // Closed: the leaf fills the doorway, flush with the room side, handle near the free edge.
+      const free = hingeStart ? opening.offset_cm + opening.width_cm : opening.offset_cm
+      const [h0, h1] = hingeStart ? [free - 22, free - 10] : [free + 10, free + 22]
+      return [
+        ...frame,
+        { id: opening.id, kind: 'door', ...band(room, opening.wall, opening.offset_cm, opening.offset_cm + opening.width_cm, 0, LEAF_CM), z0, z1, colour: DOOR },
+        { id: opening.id, kind: 'door', ...band(room, opening.wall, h0, h1, LEAF_CM, LEAF_CM + 3), z0: handleZ, z1: handleZ + 3, colour: HANDLE },
+      ]
+    }
+    if (opening.swing === 'outward') return frame
+    // An open inward door stands at 90°, its leaf on the hinge side of the opening,
+    // with a handle on both faces near the free edge.
     const t0 = hingeStart ? opening.offset_cm : opening.offset_cm + opening.width_cm - LEAF_CM
     const leaf = band(room, opening.wall, t0, t0 + LEAF_CM, 0, opening.width_cm)
     const handleAt = opening.width_cm - 10
     const handle = band(room, opening.wall, t0 - 3, t0 + LEAF_CM + 3, handleAt - 12, handleAt)
-    const handleZ = Math.min(HANDLE_HEIGHT_CM, z1 - 10)
     return [
       ...frame,
       { id: opening.id, kind: 'door', ...leaf, z0, z1, colour: DOOR },
@@ -161,12 +201,13 @@ function furniture(room: RoomDraft): Solid[] {
   })
 }
 
-export function roomSolids(room: RoomDraft): Solid[] {
+/** `closed`: doors to show closed (a view choice only; it never changes the room or its checks). */
+export function roomSolids(room: RoomDraft, closed: ReadonlySet<string> = new Set()): Solid[] {
   const [w, d] = roomSize(room)
   return [
     { id: 'floor', kind: 'floor', x0: -WALL_CM, y0: -WALL_CM, x1: w + WALL_CM, y1: d + WALL_CM, z0: -2, z1: 0, colour: FLOOR },
     ...walls(room),
-    ...openings(room),
+    ...openings(room, closed),
     ...room.obstacles.map(item => ({ id: item.id, kind: 'obstacle' as const, x0: item.x_cm, y0: item.y_cm, x1: item.x_cm + item.w_cm, y1: item.y_cm + item.d_cm, z0: 0, z1: item.height_cm, colour: RADIATOR })),
     // Keep-free areas lie flat on the floor, as in the 2D plan.
     ...room.keep_free_zones.map(zone => ({ id: zone.id, kind: 'reserved' as const, x0: zone.x_cm, y0: zone.y_cm, x1: zone.x_cm + zone.w_cm, y1: zone.y_cm + zone.d_cm, z0: 0, z1: .6, colour: RESERVED, opacity: .3 })),

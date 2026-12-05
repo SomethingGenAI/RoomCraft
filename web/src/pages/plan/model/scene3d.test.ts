@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRoom } from './sample'
 import { ownedRects, roomSize } from './room'
 import type { RoomDraft } from './room'
-import { conflictIds, DOOR_HEIGHT_CM, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
+import { conflictIds, DOOR_HEIGHT_CM, doorSwings, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
 import type { Solid } from './scene3d'
 
 const room = createRoom(true)
@@ -95,6 +95,37 @@ describe('roomSolids', () => {
     const outward: RoomDraft = { ...room, openings: room.openings.map(opening => opening.kind === 'door' ? { ...opening, swing: 'outward' } : opening) }
     const door = outward.openings.find(opening => opening.kind === 'door')!
     expect(roomSolids(outward).filter(solid => solid.id === door.id)).toHaveLength(3)
+  })
+
+  it('shows a closed door filling its doorway, with the handle near the free edge', () => {
+    const door = room.openings.find(opening => opening.kind === 'door')!
+    const [w, d] = roomSize(room)
+    const pieces = roomSolids(room, new Set([door.id])).filter(solid => solid.kind === 'door' && solid.id === door.id)
+    const leaf = pieces.find(solid => Math.abs(solid.x1 - solid.x0 - door.width_cm) < .01)!
+    // Door on the bottom wall: the leaf spans the opening and stays within 4 cm of the wall.
+    expect(leaf.x0).toBeCloseTo(w - door.offset_cm - door.width_cm)
+    expect(leaf.y0).toBeCloseTo(d - 4)
+    expect(leaf.y1).toBeCloseTo(d)
+    expect(leaf.z1).toBe(DOOR_HEIGHT_CM)
+    // Hinge at the end (left on the bottom wall), so the handle is near the right edge.
+    const handle = pieces.find(solid => solid.z1 - solid.z0 === 3)!
+    expect(leaf.x1 - handle.x1).toBeCloseTo(10)
+    expect(handle.y1).toBeLessThanOrEqual(leaf.y0)
+    // Other doors and the default stay open.
+    expect(roomSolids(room).find(solid => solid.id === door.id && Math.abs(solid.x1 - solid.x0 - door.width_cm) < .01 && solid.z1 === DOOR_HEIGHT_CM)).toBeUndefined()
+  })
+
+  it('keeps the swing area blocked whether the door is shown open or closed', () => {
+    const door = room.openings.find(opening => opening.kind === 'door')!
+    const [swing] = doorSwings(room)
+    // Bottom wall, hinge at the end: the hinge is on the left of the opening, the arc opens upwards.
+    expect(swing).toEqual({ id: door.id, hinge: { x: roomSize(room)[0] - door.offset_cm - door.width_cm, y: roomSize(room)[1] }, along: { x: 1, y: 0 }, inward: { x: 0, y: -1 }, radius_cm: door.width_cm })
+    // A small table just inside the swing area is a conflict; the check reads the room, not the view.
+    const table = { id: 'mock_table', label: 'Side table', w_cm: 30, d_cm: 30, height_cm: 50, mode: 'fixed' as const, placement: { x_cm: swing.hinge.x + 4, y_cm: swing.hinge.y - 60, rotation: 0 as const } }
+    const blocked: RoomDraft = { ...room, owned_items: [...room.owned_items, table] }
+    expect(conflictIds(blocked)).toEqual(new Set([table.id, door.id]))
+    expect(roomSolids(blocked, new Set([door.id])).some(solid => solid.id === table.id)).toBe(true)
+    expect(doorSwings({ ...room, openings: room.openings.map(opening => opening.kind === 'door' ? { ...opening, swing: 'outward' } : opening) })).toEqual([])
   })
 
   it('marks only the pieces in conflict, and clears them once the draft is valid again', () => {

@@ -4,8 +4,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import type { Rect, RoomDraft } from '../model/room'
 import { snapToWalls } from '../interaction/snapToWalls'
-import { conflictIds, roomSlopes, roomSolids } from '../model/scene3d'
-import type { Slope, Solid } from '../model/scene3d'
+import { conflictIds, doorSwings, roomSlopes, roomSolids } from '../model/scene3d'
+import type { DoorSwing, Slope, Solid } from '../model/scene3d'
 
 type Props = {
   room: RoomDraft; saved: RoomDraft; selected?: string
@@ -77,6 +77,27 @@ function slopeMesh(slope: Slope, w: number, d: number): THREE.Mesh {
   return mesh
 }
 
+/**
+ * A closed door's swing area as a flat quarter circle on the floor, so it stays visible that the
+ * area must be kept free. Red when something stands in it (same check as the 2D plan).
+ */
+function swingMesh(swing: DoorSwing, conflict: boolean): THREE.Mesh {
+  const { hinge, along, inward, radius_cm: r } = swing
+  const points = [new THREE.Vector2(hinge.x, hinge.y)]
+  for (let step = 0; step <= 24; step++) {
+    const angle = step / 24 * Math.PI / 2
+    points.push(new THREE.Vector2(hinge.x + (along.x * Math.cos(angle) + inward.x * Math.sin(angle)) * r, hinge.y + (along.y * Math.cos(angle) + inward.y * Math.sin(angle)) * r))
+  }
+  const geometry = new THREE.ShapeGeometry(new THREE.Shape(points))
+  // Shape x, y are plan cm; turn them into the floor plane (x, z) just above the floor.
+  geometry.rotateX(Math.PI / 2)
+  geometry.scale(M, M, M)
+  geometry.translate(0, .004, 0)
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: conflict ? CONFLICT : '#de8c66', side: THREE.DoubleSide, transparent: true, opacity: conflict ? .45 : .28, depthWrite: false }))
+  mesh.userData = { id: swing.id, kind: 'swing' }
+  return mesh
+}
+
 function dispose(group: THREE.Group) {
   group.traverse(object => {
     if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
@@ -109,6 +130,13 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
   const select = useRef(onSelect)
   const latest = useRef({ room, saved, selected, onPreview, onCommit, canSelect, canMove })
   const [failed, setFailed] = useState(() => !webglAvailable())
+  // Doors shown closed. Only the picture changes: the room, its swing areas and checks do not.
+  const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set())
+  const toggleDoor = useRef((id: string) => setClosed(current => {
+    const next = new Set(current)
+    if (!next.delete(id)) next.add(id)
+    return next
+  }))
   const [w, d] = roomSize(room)
   const size = useRef({ w, d, h: room.ceiling_height_cm })
 
@@ -179,7 +207,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
 
     // Press on a piece to select it; drag to move it over the floor. Orbit pauses meanwhile.
     const ray = new THREE.Raycaster()
-    let press: { x: number; y: number; pointer: number } | null = null
+    let press: { x: number; y: number; pointer: number; door?: string } | null = null
     let drag: Drag | null = null
     const aim = (event: PointerEvent) => {
       const bounds = renderer.domElement.getBoundingClientRect()
@@ -212,6 +240,8 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       if (!hit) return
       const id = hit.object.userData.id as string
       const { room, saved, selected, canSelect, canMove } = latest.current
+      // A click (not a drag) on a door opens or closes it, in every step.
+      if (hit.object.userData.kind === 'door' && room.openings.some(opening => opening.id === id && opening.kind === 'door')) press.door = id
       // Continue from an unsaved preview only for the piece already being edited, as in 2D.
       const source = id === selected ? room : saved
       const item = editableRects(source).find(piece => piece.id === id || `${piece.id}_clearance` === id)
@@ -241,6 +271,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     const onUp = (event: PointerEvent) => {
       if (press && event.pointerId !== press.pointer) return
       const clicked = press && Math.hypot(event.clientX - press.x, event.clientY - press.y) <= DRAG_PX
+      if (clicked && press?.door) toggleDoor.current(press.door)
       if (drag?.next) latest.current.onCommit(drag.next)
       else if (clicked && !drag) {
         // A click on empty floor or a wall clears the selection, as in 2D.
@@ -299,7 +330,8 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       size.current = { w, d, h: room.ceiling_height_cm }
       const conflicts = conflictIds(room)
       dispose(current.content)
-      for (const solid of roomSolids(room)) {
+      for (const swing of doorSwings(room)) if (closed.has(swing.id)) current.content.add(swingMesh(swing, conflicts.has(swing.id)))
+      for (const solid of roomSolids(room, closed)) {
         const id = solid.id.replace(/_clearance$/, '')
         const state = conflicts.has(id) ? 'conflict' : id === selected ? 'selected' : 'normal'
         current.content.add(boxMesh(solid, state))
@@ -311,13 +343,16 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       current.render()
     })
     return () => cancelAnimationFrame(frame)
-  }, [room, selected, w, d, failed])
+  }, [room, selected, w, d, failed, closed])
+
+  const doors = room.openings.filter(opening => opening.kind === 'door').map(opening => opening.id)
+  const allClosed = doors.length > 0 && doors.every(id => closed.has(id))
 
   if (failed) return <p className="view-3d-fallback" role="status">The 3D view needs WebGL, which is turned off or was reset in this browser. The 2D plan shows the same room.</p>
 
   return <div className="view-3d">
     <div ref={host} className="view-3d-canvas" role="application" aria-roledescription="3D room view" tabIndex={0}
-      aria-label={`3D view of the room: ${w} by ${d} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} pieces of furniture. Drag a piece to move it, drag empty space to orbit, scroll to zoom. With a piece selected, arrow keys move it and Delete removes it.`}
+      aria-label={`3D view of the room: ${w} by ${d} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} pieces of furniture. Drag a piece to move it, click a door to open or close it, drag empty space to orbit, scroll to zoom. With a piece selected, arrow keys move it and Delete removes it.`}
       onKeyDown={onKeyDown}
       onDragOver={event => {
         if (!canDrop(event.dataTransfer)) return
@@ -333,6 +368,8 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     <div className="view-3d-actions">
       <button type="button" className="secondary" onClick={() => resetCamera()}>Corner view</button>
       <button type="button" className="secondary" onClick={() => resetCamera(true)}>Top view</button>
+      {doors.length > 0 && <button type="button" className="secondary"
+        onClick={() => setClosed(allClosed ? new Set() : new Set(doors))}>{allClosed ? 'Open doors' : 'Close doors'}</button>}
     </div>
   </div>
 }
