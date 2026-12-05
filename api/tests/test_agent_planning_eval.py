@@ -30,7 +30,7 @@ def test_unsupported_must_have_cases_stop_before_any_model_call(case_id: str) ->
         model,
         runtime=runtime(),
         settings=Settings(_env_file=None, plan_time_limit_s=30),
-        producer_factory=lambda settings, ledger: FakeProducer(queries),
+        producer_factory=lambda settings, ledger, deadline: FakeProducer(queries),
         now=lambda: as_of,
     )
     assert result.status == case["expect_status"] == "user_action_required"

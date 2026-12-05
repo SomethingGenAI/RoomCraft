@@ -37,6 +37,10 @@ RECIPE_ID = IMAGE_RECIPE_ID
 QUERY_TEMPLATE = (PROMPT_DIR / "embedding_query_v1.txt").read_text(encoding="utf-8").strip()
 
 
+# The SDK takes whole milliseconds, so a timeout can fire just before the limit it was cut to.
+_TIMEOUT_MARGIN_S = 0.05
+
+
 class EmbeddingFailure(Exception):
     """Sanitized failure; SDK messages/headers/inputs never enter application logs."""
 
@@ -67,7 +71,11 @@ class GeminiEmbeddingProducer:
         *,
         ledger: PlanCostLedger | None = None,
         recipe_id: str = IMAGE_RECIPE_ID,
+        deadline: float | None = None,
     ) -> None:
+        """``deadline`` is the planning request's time budget (a ``time.monotonic()`` value).
+        With it, every call's timeout is cut to the time left, and running out of that time
+        fails with ``REQUEST_DEADLINE`` rather than the per-call ``DEADLINE`` (K6)."""
         if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID}:
             raise EmbeddingFailure("UNSUPPORTED_RECIPE")
         if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
@@ -75,6 +83,7 @@ class GeminiEmbeddingProducer:
         self.settings = settings
         self.cache = cache
         self.ledger = ledger
+        self.deadline = deadline
         self.calls: list[EmbeddingCall] = []
         self.accounted_usd = Decimal(0)
         self._terminal_error: str | None = None
@@ -85,9 +94,12 @@ class GeminiEmbeddingProducer:
             dimensions=settings.embedding_dimensions,
             recipe_id=recipe_id,
         )
+        limit, code = self._limit()
+        if limit <= time.monotonic():
+            raise EmbeddingFailure(code)
         self._client = genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
-            http_options=self._http_options(settings.embedding_timeout_s),
+            http_options=self._http_options(limit - time.monotonic()),
         )
         try:
             model = self._client.models.get(model=settings.embedding_model)
@@ -180,6 +192,13 @@ class GeminiEmbeddingProducer:
             raise EmbeddingFailure("QUERY_SIZE")
         return self._embed("text", raw, prepared)
 
+    def _limit(self) -> tuple[float, str]:
+        """When the next call must end, and the failure code if it does not."""
+        own = time.monotonic() + self.settings.embedding_timeout_s
+        if self.deadline is not None and self.deadline < own:
+            return self.deadline, "REQUEST_DEADLINE"
+        return own, "DEADLINE"
+
     def _http_options(self, timeout_s: float) -> types.HttpOptions:
         return types.HttpOptions(
             timeout=max(1, int(timeout_s * 1000)),
@@ -206,7 +225,7 @@ class GeminiEmbeddingProducer:
             # to all tokens rather than undercounting images at the cheaper text rate.
             rate = max(rate, settings.embedding_image_usd_per_million_tokens)
         reservation = Decimal(settings.embedding_reservation_tokens) * rate / 1_000_000
-        deadline = time.monotonic() + settings.embedding_timeout_s
+        deadline, late = self._limit()
         for attempt in range(settings.embedding_max_retries + 1):
             if self._terminal_error:
                 raise EmbeddingFailure(self._terminal_error)
@@ -216,7 +235,7 @@ class GeminiEmbeddingProducer:
                 raise EmbeddingFailure("SPEND_LIMIT")
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise EmbeddingFailure("DEADLINE")
+                raise EmbeddingFailure(late)
             ticket = None
             if self.ledger is not None:
                 try:
@@ -240,7 +259,9 @@ class GeminiEmbeddingProducer:
                     ),
                 )
             except Exception as exc:
-                code = _failure_code(exc)
+                # A call that ran until its limit timed out: say which limit, not "provider".
+                late_now = time.monotonic() >= deadline - _TIMEOUT_MARGIN_S
+                code = late if late_now else _failure_code(exc)
                 self._record(
                     kind, code, start, None, reservation, "conservative_reservation", ticket
                 )
@@ -250,7 +271,7 @@ class GeminiEmbeddingProducer:
                 delay = settings.embedding_retry_delay_s
                 if retryable and attempt < settings.embedding_max_retries:
                     if time.monotonic() + delay >= deadline:
-                        raise EmbeddingFailure("DEADLINE") from None
+                        raise EmbeddingFailure(late) from None
                     time.sleep(delay)
                     continue
                 raise EmbeddingFailure(code) from None
@@ -267,7 +288,7 @@ class GeminiEmbeddingProducer:
                     self._terminal_error = "TOKEN_BOUND_EXCEEDED"
                     raise EmbeddingFailure(self._terminal_error)
                 if time.monotonic() > deadline:
-                    raise EmbeddingFailure("DEADLINE")
+                    raise EmbeddingFailure(late)
                 if result.truncated or not result.embeddings or len(result.embeddings) != 1:
                     raise EmbeddingFailure("INVALID_RESPONSE")
                 vector = EmbeddingVector(
