@@ -4,7 +4,7 @@
 .review-blocked { padding: 28px; border: 1px solid var(--line); border-radius: 9px; background: white; }
 .review-blocked h2 { margin: 0 0 8px; }
 .review-blocked button { margin-top: 16px; }
-.review-ai { font-size: 10px; font-weight: 400; color: #86796c; white-space: nowrap; }
+.review-demo { font-size: 10px; font-weight: 400; color: #86796c; white-space: nowrap; }
 .review-overview, .review-panel { background: white; border: 1px solid #dedad3; border-radius: 9px; overflow: hidden; min-width: 0; }
 .review-story { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; padding: 24px 28px; align-items: center; }
 .review-kicker { font-size: 10px; font-weight: 650; color: #8a7461; margin-bottom: 8px; }
@@ -102,3 +102,5 @@
   .review-totals > div { max-width: none; }
   .review-pdf-summary { border-top: 1px solid var(--line); padding-top: 20px; }
 }
+
+.review-budget > .review-price-note { margin: 3px 0 7px; color: var(--accent); font-size: 11px; }

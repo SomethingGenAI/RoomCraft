@@ -1,7 +1,7 @@
 import type { RoomDraft } from '../plan/model/room'
 import type { ReviewRow } from './preview'
 import { floorArea } from './preview'
-import { conceptText, conceptTitle, concepts, styleTags } from './copy'
+import { conceptText, conceptTitle, concepts, styleTags, samplePriceNote } from './copy'
 import { dimensions, euro } from './review'
 
 type PdfInput = {
@@ -46,10 +46,10 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
     pdf.setDrawColor('#b09a85').line(14, 44, 196, 44)
   }
   header(room.name || 'My room', 'Your room, brought together in one plan.')
-  text('Your room concept (AI)', 14, 56, 8, accent)
-  text(`${conceptTitle} (AI)`, 14, 66, 15, ink, true, 182)
-  text(`${conceptText} (AI)`, 14, 75, 9, muted, false, 178)
-  text(`${styleTags} (AI)`, 14, 94, 8, muted)
+  text('Your room concept (Demo)', 14, 56, 8, accent)
+  text(`${conceptTitle} (Demo)`, 14, 66, 15, ink, true, 182)
+  text(`${conceptText} (Demo)`, 14, 75, 9, muted, false, 178)
+  text(`${styleTags} (Demo)`, 14, 94, 8, muted)
 
   const width = Math.max(...room.outline.map(point => point.x_cm)), depth = Math.max(...room.outline.map(point => point.y_cm))
   box(14, 102, 182, 18, '#faf9f7')
@@ -57,7 +57,7 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
     [`${floorArea(room).toFixed(2)} m\u00b2`, 'Floor area'],
     [`${width} \u00d7 ${depth} cm`, 'Room dimensions'],
     [`${room.ceiling_height_cm} cm`, 'Ceiling height'],
-    ['Scandinavian', 'Room style'],
+    ['Scandinavian (Demo)', 'Room style'],
   ].entries()) {
     text(value, 18 + index * 45.5, 110, 10, ink, true)
     text(label, 18 + index * 45.5, 116, 7.5, muted)
@@ -67,8 +67,8 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   pdf.addImage(planImage, 'PNG', 14, 135, 182, 118.3)
   concepts.forEach(([title, detail], index) => {
     const x = 14 + index * 62
-    text(`${title} (AI)`, x, 262, 8, accent, true, 58)
-    text(`${detail} (AI)`, x, 269, 8, muted, false, 57)
+    text(`${title} (Demo)`, x, 262, 8, accent, true, 58)
+    text(`${detail} (Demo)`, x, 269, 8, muted, false, 57)
   })
 
   pdf.addPage()
@@ -86,6 +86,8 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   pdf.setFillColor(total > budget ? '#af5544' : '#997656').rect(116, 73, Math.min(1, ratio) * 73, 1.5, 'F')
   text(budget > 0 ? `${Math.round(ratio * 100)}% of budget` : 'No budget set', 116, 83, 8, muted)
   text(`${euro(Math.abs(budget - total))} ${total > budget ? 'over budget' : 'remaining'}`, 116, 94, 9, total > budget ? '#a04434' : accent, true)
+
+  if (draft) text(samplePriceNote, 14, 109, 8, accent)
 
   text('Your shopping list', 14, 119, 12, ink, true)
   let bottom = 127
@@ -120,6 +122,7 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   if (added.some(item => item.unpriced)) text('Some pieces are not priced; totals include priced pieces only.', 14, bottom + 37, 7, muted)
   for (let page = 1; page <= pdf.getNumberOfPages(); page++) {
     pdf.setPage(page); text('RoomCraft / My room', 14, 289, 7, muted)
+    if (draft) text(samplePriceNote, 91, 289, 7, muted)
     text(`${page} / ${pdf.getNumberOfPages()}`, 185, 289, 7, muted)
   }
   return pdf

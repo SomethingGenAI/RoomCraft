@@ -23,3 +23,12 @@ test('long shopping lists paginate instead of clipping the remaining rows', asyn
   const pdf = await createReviewPdf({ room, planImage, rows: Array.from({ length: 24 }, (_, i) => ({ ...row, id: String(i) })), total: 119736, budget: 45000, draft: true })
   expect(pdf.getNumberOfPages()).toBeGreaterThan(2)
 })
+
+test.each([true, false])('visible demo and sample-price labels respect draft=%s', async draft => {
+  const pdf = await createReviewPdf({ room, planImage, rows: [row], total: 4989, budget: 45000, draft })
+  const pages = pdf.internal.pages.flat().join('\n')
+  expect(pages).toContain('Demo')
+  expect(pages).not.toContain('\\(AI\\)')
+  if (draft) expect(pages).toContain('Sample prices, not verified')
+  else expect(pages).not.toContain('Sample prices, not verified')
+})

@@ -61,6 +61,9 @@ test('downloads the same snapshot with unrotated product dimensions and exact ce
   await waitFor(() => expect(savePdf).toHaveBeenCalledOnce())
   expect(createReviewPdf).toHaveBeenCalledWith(expect.objectContaining({ total: 20498, budget: 50000, draft: false }))
   expect(print).not.toHaveBeenCalled()
+  expect(screen.queryByText('Sample prices, not verified')).not.toBeInTheDocument()
+  expect(screen.queryByText('(AI)')).not.toBeInTheDocument()
+  expect(screen.getAllByText('(Demo)').length).toBeGreaterThan(0)
 })
 
 test.each(['missing', 'failed', 'stale', 'total', 'placement'])('blocks final content and PDF for a %s result', async kind => {
@@ -134,6 +137,9 @@ function mockItem(productId: string, index = 0): MockItem {
 test('adapts the requested draft, shopping list and over-budget total to current furniture', () => {
   const items = ['lagkapten', 'vadehavet', 'trappedal-shelf'].map(mockItem)
   const { rerender } = render(<ReviewPage room={room} mocks={{ items, pins: [] }} budgetCents={20000} onBack={vi.fn()} />)
+  expect(screen.getByText('Sample prices, not verified')).toBeInTheDocument()
+  expect(screen.queryByText('(AI)')).not.toBeInTheDocument()
+  expect(screen.getAllByText('(Demo)').length).toBeGreaterThan(0)
   expect(screen.getAllByText('313,70 €')).toHaveLength(2)
   expect(screen.getByText('113,70 € over budget')).toBeInTheDocument()
   expect(screen.getByText('157% of budget')).toBeInTheDocument()

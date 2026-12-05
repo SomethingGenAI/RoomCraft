@@ -10,7 +10,7 @@ import { ReviewPlan } from './ReviewPlan'
 import { PlanIcon } from '../plan/components/PlanIcon'
 import { loadFurniture } from '../plan/drawing/furniture'
 import { createReviewPdf } from './pdf'
-import { concepts, conceptText, conceptTitle, styleTags } from './copy'
+import { concepts, conceptText, conceptTitle, styleTags, samplePriceNote } from './copy'
 import './review.css'
 
 type Props = {
@@ -18,7 +18,7 @@ type Props = {
   mocks?: MockFurniture; photos?: File[]; budgetCents?: number
   actionsContainer?: HTMLElement | null
 }
-const Ai = () => <small className="review-ai">(AI)</small>
+const Demo = () => <small className="review-demo">(Demo)</small>
 const views = [{ label: '2D', icon: 'floorplan' }, { label: '3D', icon: 'cube' }, { label: 'Photos', icon: 'photo' }] as const
 
 /** A requested mock preview can be exported, but never becomes a verified plan. */
@@ -74,14 +74,14 @@ export default function ReviewPage({ room, plan = null, mocks, photos = [], budg
     {exportError && <p className="review-export-error" role="alert">{exportError}</p>}
     {!printable ? <div className="review-blocked" role="status"><h2>Your plan is not ready to export</h2><p>{issue}</p><button className="secondary" type="button" onClick={onBack}>Return to Furnish</button></div> : <article className="review-document">
       <section className="review-overview" aria-label="Room summary">
-        <div className="review-story"><div><p className="review-kicker">Your room concept <Ai /></p><h2>{conceptTitle} <Ai /></h2><p>{conceptText} <Ai /></p>
-          <div className="review-style"><span className="review-palette" aria-hidden="true">{['#d8b992', '#e8dfd3', '#f8f6f1', '#77756f'].map(color => <i key={color} style={{ background: color }} />)}</span><span>{styleTags} <Ai /></span></div>
+        <div className="review-story"><div><p className="review-kicker">Your room concept <Demo /></p><h2>{conceptTitle} <Demo /></h2><p>{conceptText} <Demo /></p>
+          <div className="review-style"><span className="review-palette" aria-hidden="true">{['#d8b992', '#e8dfd3', '#f8f6f1', '#77756f'].map(color => <i key={color} style={{ background: color }} />)}</span><span>{styleTags} <Demo /></span></div>
         </div><div className={`review-budget${remaining < 0 ? ' over-budget' : ''}`}>
-          <p>Estimated total incl. delivery</p><div className="review-budget-main"><strong>{euro(total)}</strong><span>of {euro(budget)} budget</span></div>
+          <p>Estimated total incl. delivery</p>{draft && <p className="review-price-note">{samplePriceNote}</p>}<div className="review-budget-main"><strong>{euro(total)}</strong><span>of {euro(budget)} budget</span></div>
           <div className="review-budget-track" role="meter" aria-label="Budget used" aria-valuemin={0} aria-valuemax={Math.max(budget, total, 1)} aria-valuenow={total} aria-valuetext={percent === null ? 'No budget set' : `${percent}% of budget`}><span style={{ width: `${budget > 0 ? Math.min(100, total / budget * 100) : total ? 100 : 0}%` }} /></div>
           <div className="review-budget-bottom"><span>{percent === null ? 'No budget set' : `${percent}% of budget`}</span><strong>{euro(Math.abs(remaining))} {remaining < 0 ? 'over budget' : 'remaining'}</strong></div>
         </div></div>
-        <div className="review-stats"><div><strong>{floorArea(room).toFixed(2)} m²</strong><span>Floor area</span></div><div><strong>{added.length}</strong><span>New furniture pieces</span></div><div><strong>Scandinavian</strong><span>Room style</span></div></div>
+        <div className="review-stats"><div><strong>{floorArea(room).toFixed(2)} m²</strong><span>Floor area</span></div><div><strong>{added.length}</strong><span>New furniture pieces</span></div><div><strong>Scandinavian <Demo /></strong><span>Room style</span></div></div>
       </section>
       <div className="review-grid"><section className="review-panel" aria-label="Your final room plan">
         <header className="review-panel-head"><h2>Your final room plan</h2><div className="review-view-tabs" role="group" aria-label="Room views">{views.map(({ label, icon }) => <button key={label} type="button" aria-pressed={view === label} onClick={() => setView(label)}><PlanIcon name={icon} />{label}</button>)}</div></header>
@@ -89,7 +89,7 @@ export default function ReviewPage({ room, plan = null, mocks, photos = [], budg
           {view === 'Photos' && <div className="review-other-view"><RoomPhotos files={photos} /></div>}
           {view === '3D' && <p className="review-other-view review-3d" role="status">Your 3D view will appear here.</p>}
         </div>
-      </section><section className="review-panel"><header className="review-panel-head"><h2>From ideas to your room <Ai /></h2></header><div className="review-outcomes"><p>Here is how your room concept comes together. <Ai /></p>{concepts.map(([title, text], index) => <div className="review-outcome" key={title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title} <Ai /></h3><p>{text} <Ai /></p></div></div>)}
+      </section><section className="review-panel"><header className="review-panel-head"><h2>From ideas to your room <Demo /></h2></header><div className="review-outcomes"><p>Here is how your room concept comes together. <Demo /></p>{concepts.map(([title, text], index) => <div className="review-outcome" key={title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title} <Demo /></h3><p>{text} <Demo /></p></div></div>)}
         <dl className="review-room-facts"><div><dt>Room dimensions</dt><dd>{width} × {depth} cm</dd></div><div><dt>Ceiling height</dt><dd>{room.ceiling_height_cm} cm</dd></div></dl>
       </div></section></div>
       <section className="review-panel review-shopping"><header className="review-panel-head"><h2>Your shopping list</h2></header>
