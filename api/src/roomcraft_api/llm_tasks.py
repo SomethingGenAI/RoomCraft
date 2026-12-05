@@ -52,6 +52,7 @@ class TextGenerator(Protocol):
         purpose: str,
         config: object = ...,
         prompt_id: str | None = ...,
+        deadline: float | None = ...,
     ) -> LLMResult: ...
 
 
@@ -109,10 +110,28 @@ class ExplanationDraft(_Out):
 # --- shared JSON call ---------------------------------------------------------------------
 
 
+def _require_every_field(schema: object) -> object:
+    """Mark every property required, at every level; null stays allowed where the model has it.
+
+    Pydantic leaves fields with a default out of ``required``, and Gemini's structured output
+    may then drop them. Live on 2026-12-04, "I'd like a cheaper desk please" got
+    ``{"action":"swap","category":null,"change":"cheaper"}`` with no ``item_id`` in about one
+    reply in seven. The prompt already asks for every field.
+    """
+    if isinstance(schema, list):
+        return [_require_every_field(s) for s in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: _require_every_field(v) for k, v in schema.items()}
+    if isinstance(out.get("properties"), dict):
+        out["required"] = list(out["properties"])
+    return out
+
+
 def json_config(model: type[_Out]) -> types.GenerateContentConfig:
+    schema = _require_every_field(_inline_refs(model.model_json_schema()))
     return types.GenerateContentConfig(
-        response_mime_type="application/json",
-        response_json_schema=_inline_refs(model.model_json_schema()),
+        response_mime_type="application/json", response_json_schema=schema
     )
 
 

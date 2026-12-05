@@ -49,6 +49,10 @@ jobs:
       - run: uv run pytest api/tests/test_catalogue_acquire_platform.py schema/tests
       - name: Agent input and catalogue recovery
         run: uv run pytest api/tests/test_intake_boundary.py api/tests/test_agent_loop.py api/tests/test_agent_catalogue_flow.py
+      - name: Conflict diagnostics and UTF-8 output
+        run: >-
+          uv run pytest solver/tests/test_conflict_diagnostics.py
+          api/tests/test_catalogue_refresh.py api/tests/test_catalogue_availability.py
       - name: Reviewed catalogue integrity on Windows
         if: hashFiles('api/tests/test_expanded_catalogue_artifact.py') != ''
         run: uv run pytest api/tests/test_expanded_catalogue_artifact.py
