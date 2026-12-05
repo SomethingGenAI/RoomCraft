@@ -1,0 +1,177 @@
+{
+  "id": "ikea_70609914",
+  "retailer_id": "ikea_de",
+  "variant_id": "70609914",
+  "product_url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+  "title": "KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/kilberget-kommode-mit-3-schubladen-weiss__1590150_pe1038790_s5.jpg",
+  "image_sha256": "sha256:53f7eacc9b00395bfb8815ff186d62d5c4cc09994f6e8157de2d10b098d8948c",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+    "observed_at": "2026-11-28T17:42:49.034231Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"706.099.14\",\"name\":\"KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm\",\"width\":\"86 cm\",\"depth\":\"41 cm\",\"height\":\"78 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "86",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "41",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "78",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"86 cm\",\"depth\":\"41 cm\",\"height\":\"78 cm\"},\"assembled_measurements\":{\"Tiefe\":\"41 cm\",\"Schubladentiefe (innen)\":\"33 cm\",\"freie Höhe unter d. Möbel\":\"11 cm\",\"Höhe\":\"78 cm\",\"Breite\":\"86 cm\",\"Schubladenbreite (innen)\":\"71 cm\",\"Fassungsvermögen\":\"98 l\",\"Schubladenauszug\":\"21.9 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Bevor die Kommode an der Wand verankert wird, kann jeweils nur eine Schublade geöffnet werden. Die Kommode bietet Platz für ca. 75 mittelgroße T-Shirts. Um Kratzer zu vermeiden, selbstklebende TRIXIG Bodengleiter ergänzen, die separat erhältlich sind. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt enthält eine Lösung, die eine Wandverankerung des Produkts erforderlich macht, um mehr als eine Schublade gleichzeitig öffnen zu können.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 21.9 cm. Schubladentiefe (innen): 33 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kilberget-kommode-mit-3-schubladen-weiss__AA-2622577-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:56.100875+00:00",
+      "locator": "ikea_70609914-1 / PDF pages 8, 12, 30, 31, 36, 38 / AI source interpretation, human review pending",
+      "excerpt": "Three sets of separate cabinet/drawer roller rails with control features are supplied (p8). Fixed legs receive four floor caps in p12. Page36 attaches matching drawer rails and included knobs. Pages30-31 show different wall-fixing arrangements with/without a baseboard spacer; neither drawing supplies numeric gap limits. Page38 depicts the anchoring-linked drawer-control release. The complete chest includes legs/caps, fronts, knobs and rails. The interlock still does not remove mandatory anchoring, and the unanchored one-drawer restriction is not a substitute for a travel measurement."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "observed_at": "2026-11-28T17:42:49.034231+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70609914 / style-review-2026-11-28.json records[73] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70609914, field name\",\"value\":\"KILBERGET Kommode mit 3 Schubladen - weiß 86x78 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70609914, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70609914, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "44",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "93",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+            "observed_at": "2026-11-28T17:42:49.034231Z",
+            "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"93 cm\",\"Gewicht\":\"25.35 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.35",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+          "observed_at": "2026-11-28T17:42:49.034231Z",
+          "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"93 cm\",\"Gewicht\":\"25.35 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "82",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+            "observed_at": "2026-11-28T17:42:49.034231Z",
+            "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"82 cm\",\"Gewicht\":\"13.45 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.45",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+          "observed_at": "2026-11-28T17:42:49.034231Z",
+          "locator": "#SEC_measurements-packaging / 706.099.14 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"706.099.14\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"82 cm\",\"Gewicht\":\"13.45 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

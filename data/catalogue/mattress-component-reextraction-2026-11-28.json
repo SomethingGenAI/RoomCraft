@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "kind": "unapproved_component_reextraction",
+  "prepared_at": "2026-11-28T21:31:57.111057+00:00",
+  "prepared_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "approval": null,
+  "purpose": "Re-extract saved ÅGOTNES source after category-scoped thickness and cylindrical-package parser support. Not a standalone solver product or complete AssemblyPart.",
+  "based_on_commit": "5b092fe2dfa440bc4dc62ff55912ce6f555629bf",
+  "source": {
+    "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+    "final_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+    "observed_at": "2026-11-28T21:20:17.581836+00:00",
+    "sha256": "sha256:ca5fa375eed329fbccad270721d10759dda0b31ee7f2daf949e3efd979db5d8b",
+    "bytes": 1171931,
+    "cache_path": ".roomcraft-cache/neiden-assembly-2026-11-28/00480858.html",
+    "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/00480858.receipt.json",
+    "receipt_sha256": "sha256:01afaf5d34cfae17f125072a82294e6bae960c411b533558d6553ecc327ebe7d"
+  },
+  "prior_research": {
+    "path": "data/catalogue/neiden-assembly-research-2026-11-28.json",
+    "sha256": "sha256:f6a512bf61f8dd3c64e3f963feb0cc0830cd22638565d66758eb3a2a1f191402",
+    "scope": "Historical research preserved unchanged, including original importer gaps and manually extracted mattress observation."
+  },
+  "parser_source_hashes": {
+    "api/src/roomcraft_api/catalogue_sources.py": "sha256:69a2e76023201283c1ab22486db59fa96c285a37c2fa033816ba996b9612f579",
+    "api/src/roomcraft_api/catalogue_packaging.py": "sha256:9a5300eb6c70dc1f9557337ea492b1f5dc0d99965ebf6ec8c79576028c61aa57",
+    "schema/json/catalogue.schema.json": "sha256:0d1687c74a4ddbe3642eac89bfc698eddb549cf73b66ecb9a36c5390faa8aa68"
+  },
+  "extraction": {
+    "entrypoint": "roomcraft_api.catalogue_sources.extract_ikea_candidate",
+    "variant_id": "00480858",
+    "category": "bed_mattress",
+    "observed_at": "2026-11-28T21:20:17.581836+00:00",
+    "timestamp_policy": "Original acquisition timestamp retained; local re-extraction is not a fresh retailer observation."
+  },
+  "record": {
+    "product_id": "ikea_00480858",
+    "candidate_path": "data/catalogue/components/ikea_00480858.json",
+    "candidate_sha256": "sha256:7f3937a581b3c9cd8c41c5a3c40d1fb0614c4ed0a237c5e840859938bc35da9f",
+    "eligibility": "unreviewed; not eligible solver input"
+  },
+  "derived_interpretations": {
+    "assembled_height": {
+      "source_label": "Stärke",
+      "raw_value": "10 cm",
+      "explicit_category": "bed_mattress",
+      "mapping": "Mattress assembled thickness is overall flat mattress height; conflicting supplied height fails extraction."
+    },
+    "packaging": {
+      "shape": "cylinder",
+      "raw_measurements": {
+        "Länge": "104 cm",
+        "Gewicht": "5.20 kg",
+        "Durchmesser": "30 cm"
+      },
+      "conservative_enclosing_box_cm": [
+        30,
+        104,
+        30
+      ],
+      "box_volume_cm3": 93600,
+      "meaning": "Diameter × length × diameter transport envelope. Not an actual rectangular carton or a claim of physical cylindrical volume."
+    }
+  },
+  "remaining": [
+    "Review exact mattress/base/frame compatibility, quantities and full assembly envelope",
+    "Review bed access/use policy and style evidence",
+    "Obtain destination availability and applicable delivery terms",
+    "Content-bound product and policy review; no approvals invented",
+    "Physical usability and mattress comfort remain untested"
+  ],
+  "changes_not_made": [
+    "No schema change",
+    "No existing frame or slat candidate mutation",
+    "No raw source pages or customer reviews added to version control",
+    "No paid model calls or new retailer acquisition",
+    "No delivery, stock or completeness guesses"
+  ]
+}

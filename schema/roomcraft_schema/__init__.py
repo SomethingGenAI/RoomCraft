@@ -18,6 +18,20 @@ from .commerce import (
 )
 from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
+from .feng_shui import (
+    FengShuiBed,
+    FengShuiConfig,
+    FengShuiFacts,
+    FengShuiRelationship,
+    FengShuiReport,
+    FengShuiRoomConfig,
+    FengShuiRoomFacts,
+    FengShuiRoomPolicy,
+    FengShuiRoomReport,
+    FengShuiRoomRuleResult,
+    FengShuiRuleResult,
+    FengShuiTarget,
+)
 from .installation import WallAnchoring, WallAnchorPermission
 from .intake import CatalogueTerms, IntakeRequest, IntakeResponse, WishProfile
 from .media import (
@@ -113,6 +127,18 @@ __all__ = [
     "DeliveryOrder",
     "DeliveryRule",
     "DeliverySummary",
+    "FengShuiBed",
+    "FengShuiConfig",
+    "FengShuiFacts",
+    "FengShuiReport",
+    "FengShuiRuleResult",
+    "FengShuiTarget",
+    "FengShuiRelationship",
+    "FengShuiRoomConfig",
+    "FengShuiRoomFacts",
+    "FengShuiRoomPolicy",
+    "FengShuiRoomReport",
+    "FengShuiRoomRuleResult",
     "EmbeddingSpace",
     "EmbeddingVector",
     "ItemPlacement",

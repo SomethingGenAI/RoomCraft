@@ -1,0 +1,163 @@
+{
+  "id": "ikea_90493955",
+  "retailer_id": "ikea_de",
+  "variant_id": "90493955",
+  "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+  "title": "TORALD Schreibtisch - weiß 65x40 cm",
+  "category": "desk",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/torald-schreibtisch-weiss__1055403_pe847976_s5.jpg",
+  "image_sha256": "sha256:fd557c4708d6d4de23560598897598e6a35513fb444f92d9f2992e0d40d7780f",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+    "observed_at": "2026-11-28T17:41:03.990959Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"904.939.55\",\"name\":\"TORALD Schreibtisch - weiß 65x40 cm\",\"width\":\"65 cm\",\"depth\":\"40 cm\",\"height\":\"75 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "65",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "40",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "observed_at": "2026-11-28T17:41:03.990959Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"65 cm\",\"depth\":\"40 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Regalboden\":\"5 kg\",\"Breite\":\"65 cm\",\"Tiefe\":\"40 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"65 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "20",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "observed_at": "2026-11-28T17:41:03.990959Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"20\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
+    "evidence": {
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+      "observed_at": "2026-11-28T22:50:08.843000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:1d41dfc3ed26052c3678ba1e7230cfbf7888c57cfe9605913e19027700d7a95c\",\"acquired_at\":\"2026-11-28T22:51:42+00:00\",\"response_timestamp\":\"2026-11-28T22:50:08.843000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90493955\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-10-10T05:37:43.783000Z\"},\"updateDateTime\":\"2026-10-30T12:44:15.488000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+      "observed_at": "2026-11-28T20:13:53.701593+00:00",
+      "locator": "Official assembly manual AA-2292844-5; pages 1–8; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3–8 show the supplied top, fixed open shelf, two side panels, rear cross braces and fasteners assembled into a floor-standing desk. No doors, drawers, hinges, sliders or wall attachment are shown in the complete assembly sequence.\",\"configured_use\":\"Bare TORALD desk with its supplied open shelf; no optional storage accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+    "observed_at": "2026-11-28T20:13:53.701593+00:00",
+    "locator": "Official assembly manual AA-2292844-5; pages 1–8; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"Front is the 65 cm open long edge facing the shelf opening, opposite the rear cross braces; depth is 40 cm.\",\"interpretation\":\"Canonical front is the seated approach side. This records a required reachable side, not a sourced numerical chair-use clearance or an ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "observed_at": "2026-11-28T17:41:03.990959Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "observed_at": "2026-11-28T17:41:03.990959Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+      "observed_at": "2026-11-28T20:13:53.701593+00:00",
+      "locator": "Official assembly manual AA-2292844-5; pages 1–8; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3–8 show the supplied top, fixed open shelf, two side panels, rear cross braces and fasteners assembled into a floor-standing desk. No doors, drawers, hinges, sliders or wall attachment are shown in the complete assembly sequence.\",\"configured_use\":\"Bare TORALD desk with its supplied open shelf; no optional storage accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "observed_at": "2026-11-28T17:41:03.990959+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90493955 / style-review-2026-11-28.json records[95] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493955, field name\",\"value\":\"TORALD Schreibtisch - weiß 65x40 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "79",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "observed_at": "2026-11-28T17:41:03.990959Z",
+            "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.01",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-28T17:41:03.990959Z",
+          "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

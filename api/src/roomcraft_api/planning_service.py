@@ -57,6 +57,7 @@ from roomcraft_solver.explanations import (
     render_verification_explanation,
 )
 
+from .agent_selection import check_product_exclusions, required_products_for
 from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_for
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
@@ -365,6 +366,12 @@ def offer_earlier_products(
     ]
 
 
+# Conflicts between the current plan and the user's current requirements.
+_CURRENT_PLAN_CONFLICTS = frozenset(
+    {"missing_must_have", "passed_product_selected", "disliked_attribute_selected"}
+)
+
+
 def _cheaper_edit(
     data: PlanRequestData,
     previous: PreviousPlan,
@@ -387,6 +394,28 @@ def _cheaper_edit(
         outcome.alternative_attempts = alternative_attempts
         outcome.alternative_search_status = alternative_status
         return outcome
+
+    # #51: check the current plan against current must-haves, Passes and dislikes before
+    # any paid interpretation. Requirement conflicts are the user's to resolve.
+    from .manual_planning import check_manual_plan
+
+    source = previous.plan.model_copy(
+        update={
+            "verification": None,
+            "items": [
+                item.model_copy(update={"pinned": item.id in previous.pinned_item_ids})
+                if isinstance(item, CatalogueItem)
+                else item
+                for item in previous.plan.items
+            ],
+        }
+    )
+    current = check_manual_plan(data, source, runtime, now=now)
+    if not current.outcome.released:
+        outcome = current.outcome
+        if outcome.status == "selection_rejected" and outcome.reason in _CURRENT_PLAN_CONFLICTS:
+            outcome.status = "user_action_required"
+        return done(outcome)
 
     products = {p.id: p for p in runtime.catalogue.products}
     categories = {
@@ -480,22 +509,6 @@ def _cheaper_edit(
     if target in previous.pinned_item_ids:
         return done(PlanningOutcome("user_action_required", "Unpin the item before replacing it."))
 
-    source = previous.plan.model_copy(
-        update={
-            "verification": None,
-            "items": [
-                item.model_copy(update={"pinned": item.id in previous.pinned_item_ids})
-                if isinstance(item, CatalogueItem)
-                else item
-                for item in previous.plan.items
-            ],
-        }
-    )
-    from .manual_planning import check_manual_plan
-
-    current = check_manual_plan(data, source, runtime, now=now)
-    if not current.outcome.released:
-        return done(current.outcome)
     assert current.outcome.plan is not None and current.outcome.context is not None
     trusted = current.outcome.plan
     old_items = {item.id: item for item in source.items}
@@ -561,6 +574,18 @@ def _cheaper_edit(
     alternative_status = alternatives.status
     if alternatives.alternatives:
         option = alternatives.alternatives[0]
+        # #51: the released swap must still meet the current exclusions and must-haves.
+        final_ids = [i.product_id for i in option.result.plan.items if isinstance(i, CatalogueItem)]
+        try:
+            check_product_exclusions(state, final_ids, runtime.catalogue)
+            required_products_for(state, final_ids, runtime.catalogue)
+        except ValueError:
+            return done(
+                PlanningOutcome(
+                    "release_check_failed",
+                    "The replacement does not meet the current requirements.",
+                )
+            )
         return done(
             PlanningOutcome(
                 "verified",

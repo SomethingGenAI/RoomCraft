@@ -15,7 +15,10 @@ human source/use and physical review remain at 0, and all 80 unconfirmed photo g
 display URLs. Image+text vectors/dev comparison are implemented but unpromoted; live retrieval
 remains image-only. A bounded real Gemini/Neon generation passed fit/access/budget in a synthetic
 room; a later pinned cheaper edit kept the pin but failed cheaper intent. Human review, edit-intent
-follow-up and final KPI evaluation remain open; optional Feng Shui stays outside the active app.
+follow-up and final KPI evaluation remain open. Development/freeze/benchmark tooling, the isolated
+LLM-only baseline and gated final/reporting tools are included; the required measured-room
+held-out set is not prepared or frozen. Optional Feng Shui spatial preferences are implemented in
+the solver but stay outside the active app.
 Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources
