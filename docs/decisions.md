@@ -1,5 +1,18 @@
 # Decisions
 
+## 2 December 2026 — owned-item and pin/Pass backend follow-up
+
+Owners: Nam/Luis (A), Zishan/Ishani (B).
+
+- Owned categories are confirmed caller metadata keyed by retained measured item IDs, never
+  inferred. Validate canonical requirement categories plus current catalogue categories;
+  no new shared-schema field. Uncategorised owned items remain without requirement credit.
+- A simultaneous pin and Pass needs explicit user resolution and stops the agent round.
+  **Open product decision:** whether a future combined Pass action should explicitly unpin.
+- Priority 1 is most important; conversion preserves that ordering.
+
+[Caller contract and recovery](owned-pin-recovery.md). Review history stays in the PR.
+
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 
@@ -20,6 +33,25 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 4 Dec 2026, Nam (A), Zishan's [PR33 R1 review](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7418494990) (B) | Scoped intake alias boundary accepted: Ideas request IDs `shelf`/`lamp` map to canonical `shelving`/`lighting`; responses and model profiles retain canonical IDs. This implements Dennis's 3 Dec R1 request and Zishan's ownership confirmation. Unknown/non-string values and more than seven raw selections still fail; duplicate canonical/alias choices are now removed in input order before the prompt. No broader vocabulary, eligibility, unsupported-requirement substitution or UI change is accepted here. Zishan read the existing diff only and did not run tests; renewed combined-head review of this merge/deduplication remains pending. |
 
 ## Proposed
+
+- 2 December, ROO-109 / Luis's PR19 review: one sequential EUR ledger covers generation and
+  embedding attempts across a planning operation; reserve before calls and retain estimates
+  when usage is missing. USD conversion is explicit operator configuration, with no default
+  parity or live-rate service. A's embedding hook is implemented; B attachment to its existing
+  generation/orchestrator lifecycle remains pending. Owners Nam/Luis (A), Zishan/Ishani (B).
+  See [accounting contract and limits](api-cost-accounting.md).
+  3 December, Dennis R2: zero allowance is a valid no-spend state, not a configuration
+  error. Every paid reservation fails before a call. The contract remains sequential;
+  B owns shared request/session allowance and concurrency before claiming live enforcement.
+
+Awaiting review; move to Accepted when approved.
+
+- 3 December, Dennis's PR31 R1 and Zishan's ownership confirmation: Nam's shared intake
+  request accepts Ideas `shelf`/`lamp` as aliases for canonical `shelving`/`lighting`.
+  Responses/model profiles retain canonical IDs; B maps them back for its controls.
+  Unknown IDs still fail, and eligibility/requirements are unchanged. Implemented with
+  generated contracts and fake-provider regressions; Nam (A), Dennis/Zishan (B) review
+  the changed boundary. No frontend wiring or broader vocabulary approval is implied.
 
 - 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
   bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
@@ -118,6 +150,38 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Furnish workspace (2026-12-01, Dennis request)
+
+UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
+panels, canvas, toolbar, furniture properties, history and confirmation dialog.
+Furnish omits room/architecture editing and the owned-furniture palette, shows
+liked Picks as style references and reserves the right panel for furniture and
+the shopping cart (ROO-43/67/68/69/70). Invalid furniture edits are rejected with
+a message above the workspace (ROO-44/72/73); these draft checks do not verify
+the 60 cm walkway. Catalogue selection, pinning new products, chat, solver
+verification and cart totals still require the application/backend integration.
+No fictional Pick is promoted into catalogue data or solver input.
+
+When room photos exist, show Photos beside 2D and the existing inactive 3D
+control. Browse original uploads using Previous/Next or the left/right keys.
+Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
+to the future backend: this PR performs no alignment, projection, photo editing
+or overlays. Existing owned furniture is not rendered onto photos again.
+The original-photo caption remains until actual furnished images are available.
+Room and photos remain in memory; no upload or storage is added.
+
+Dennis's follow-up adds the eight existing Plan presets as explicit mock
+furnishings for interaction testing. Reuse the same palette and drawings;
+mock selections have no prices, delivery fees or verified product identity.
+Keep mock items and their pins in separate session state, combining them with
+owned items only inside the Furnish preview and filtering them out before
+updating the measured room. They survive step navigation and clear on room
+replacement/reset. New mock items must also respect user-reserved areas;
+owned furniture keeps the existing Plan draft policy. Keep in place blocks
+mock movement, resizing and rotation until the user chooses Allow moving.
+This is a local UI fixture, excluded from catalogue and solver input. Photo
+mapping/rendering remains backend work, including mock furnishings.
+
 ### Reviewed catalogue and retrieval slice (1 December 2026)
 
 Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
@@ -200,37 +264,6 @@ See [catalogue contract and storage](../data/catalogue/README.md). API collectio
 the repo root on Python's test path because existing integration fixtures import `api.tests`.
 Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
 
-### Furnish workspace (2026-12-01, Dennis request)
-
-UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
-panels, canvas, toolbar, furniture properties, history and confirmation dialog.
-Furnish omits room/architecture editing and the owned-furniture palette, shows
-liked Picks as style references and reserves the right panel for furniture and
-the shopping cart (ROO-43/67/68/69/70). Invalid furniture edits are rejected with
-a message above the workspace (ROO-44/72/73); these draft checks do not verify
-the 60 cm walkway. Catalogue selection, pinning new products, chat, solver
-verification and cart totals still require the application/backend integration.
-No fictional Pick is promoted into catalogue data or solver input.
-
-When room photos exist, show Photos beside 2D and the existing inactive 3D
-control. Browse original uploads using Previous/Next or the left/right keys.
-Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
-to the future backend: this PR performs no alignment, projection, photo editing
-or overlays. Existing owned furniture is not rendered onto photos again.
-The original-photo caption remains until actual furnished images are available.
-Room and photos remain in memory; no upload or storage is added.
-
-Dennis's follow-up adds the eight existing Plan presets as explicit mock
-furnishings for interaction testing. Reuse the same palette and drawings;
-mock selections have no prices, delivery fees or verified product identity.
-Keep mock items and their pins in separate session state, combining them with
-owned items only inside the Furnish preview and filtering them out before
-updating the measured room. They survive step navigation and clear on room
-replacement/reset. New mock items must also respect user-reserved areas;
-owned furniture keeps the existing Plan draft policy. Keep in place blocks
-mock movement, resizing and rotation until the user chooses Allow moving.
-This is a local UI fixture, excluded from catalogue and solver input. Photo
-mapping/rendering remains backend work, including mock furnishings.
 
 ### Core engine extraction and boundary (1 December 2026)
 
@@ -280,6 +313,8 @@ These implemented outcomes supersede the earlier open solver-outcome/revision im
 proposals above; broader B intake/persistence decisions and human boundary review remain open.
 See [engine interface and limits](../solver/README.md). Physical tests, measured rooms, UAT
 and the held-out final evaluation are not supplied by this extraction.
+
+
 
 ### Ideas intake (2026-12-01, Dennis request)
 
@@ -434,9 +469,35 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
 
-### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
+### Exact catalogue media and implementation scope (1 December 2026)
 
-Intake request/response shapes move into schema with backward-compatible API imports. Wardrobe remains a distinct requirement; a clothes rail is an explicitly reported alternative. Unsupported must-haves cannot be silently dropped. Only a caller-supplied category mapping to measured retained owned IDs may satisfy ownership; model-extracted categories alone do not. Budget/geometry remain outside the intake model request. Proposed boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review pending. See [boundary handoff](intake-catalogue-boundary.md).
+Media lives in an additive shared sidecar, bound to the unchanged catalogue snapshot;
+image rights are distinct from source identity and planning eligibility. Exact variant
+photos are references, not permission claims. Only explicit sourced compatible groups
+may drive colour choices; aesthetic family labels do not prove interchangeability.
+
+Nam resumed implementation and requested usable backend RAG support. He later allowed
+only indispensable minimal frontend adaptations, isolated for review; data/backend is
+the default and B's design/workflow remain owned by B. No frontend change is required
+for this media slice. Proposed boundary reviewers: Nam/Luis (A), Ishani/Zishan (B), with
+Dennis for any later UI adaptation. Human review remains pending. See the
+[goal implementation plan](roo-101-102-plan.md).
+
+### Picks retrieval/feedback and human boundary (1 December 2026)
+
+Nam requested usable backend RAG support while preserving B's AI mapper, design and workflow.
+One current eligible catalogue path now serves Picks/replacements/Furnish and compact grounded
+facts for B's agent. It reuses actual compatible image/query vectors and source facts; Like
+is soft, Pass excludes its exact variant, and code retains plan/budget/pin authority.
+
+The independently checked authored example totals EUR304.94 for six selections. It is not
+physical/UAT or live B integration evidence. Photo reuse remains unconfirmed and no current
+photo is labelled display-ready; proposed themes are not human/retailer-approved facts.
+The sole frontend exception is an empty wall-anchor default needed to compile PR15 with A's
+schema, permitted by Nam's later minimal-necessary-change instruction. No design/workflow
+change or wall-fixing permission is introduced. See [handoff](picks-rag-handoff.md) for the
+remaining source/rights and B integration work; boundary review remains pending.
+
 ### Furnish Studio refinement (2026-12-01, Dennis request)
 
 Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
@@ -447,10 +508,17 @@ The AI Assistant is scripted preview UI: sample prompts, product attachments and
 
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 
-
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
+
+Intake request/response shapes move into schema with backward-compatible API imports. Wardrobe remains a distinct requirement; a clothes rail is an explicitly reported alternative. Unsupported must-haves cannot be silently dropped. Only a caller-supplied category mapping to measured retained owned IDs may satisfy ownership; model-extracted categories alone do not. Budget/geometry remain outside the intake model request. Proposed boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review pending. See [boundary handoff](intake-catalogue-boundary.md).
+
+### Backend feedback completion boundary (2 December 2026, Nam)
+
+Nam chose backend/catalogue work only. The existing agent now has a real catalogue search/selection adapter; intake reads the configured source vocabulary, while request-time eligibility remains separate. Current exclusions and unmeasured ownership cannot silently remove requirements. The priority conversion preserves the established agent/solver conventions. No UI adaptation, new agent tool, catalogue approval without evidence or theme-assignment filtering was introduced. B owns live cards/state/Furnish wiring, and humans supply missing installed specifications/permission and UAT. See [review handoff](pr-feedback-handoff.md).
 
 ### Retailer access review (2 December 2026)
 
@@ -485,15 +553,9 @@ schema, retaining its byte identity; solver predicates remain independent.
 
 Unresolved search is unknown feasibility. Recovery may remove an eligible optional
 item and retry within at most three revisions, without inventing a geometric cause.
-Without an adapter, code may remove up to three eligible optional items, one per
-revision. Time and candidates remain one total request allowance. The initial
-apportioning across rounds is superseded by Nam's 4 December correction following
-Luis's re-review: every solve gets the full remaining allowance, including the first
-attempt. Exhausted time/candidates stop before any removal or adapter call; only work
-actually left over can fund a revision. Early unresolved results may request a
-substitution with feedback explicitly labelled unknown feasibility. If the adapter
-returns no proposal, recovery stops with the original timeout/search-limit outcome;
-it does not claim a proven substitution need. Invalid input and errors still stop. These code
+Historical 3 December wording: time and candidates were apportioned across remaining
+rounds. This apportioning is superseded by the full-initial-allowance correction below.
+Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
 
 Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
@@ -511,3 +573,63 @@ Do not claim agent authorship until actual agent output supplies the content. Fo
 explicit unverified mock preview, show "Sample prices, not verified" beside screen totals,
 above the PDF shopping list and in the PDF page footers. A verified Plan does not get the
 sample-price note. This supersedes the earlier request to hide the preview-price warning.
+
+## 3 December: live catalogue storage and minimal UI integration (Nam)
+
+Nam authorized real catalogue data in the existing Picks/Furnish UI while preserving
+Dennis's design, with Neon development imported first and local PostgreSQL second.
+Reuse immutable JSONB catalogue storage and the existing in-memory cosine recommender;
+store snapshot-bound media/vectors in one immutable retrieval bundle, published atomically
+with expected-current pointers. No new vector database or fictional runtime fallback.
+Only current eligible variants supply display/solver facts. Unconfirmed image rights
+remain explicit and supply no display URL; database import does not grant permission.
+
+Shared owners: Nam (A), Zishan/Ishani (B), Dennis for UI review. Nam also authorized
+up to EUR5 total for image-plus-sourced-text embeddings, a development comparison and
+small live smoke tests. The image-only vectors stay intact; no paid call or promotion
+has occurred yet. This allowance excludes final held-out/KPI/baseline runs.
+
+### 4 December — remove optional themes from retrieval review prerequisites
+
+Nam explicitly chose to preserve optional theme work outside the critical verified-flow
+merge path. The PR29 retrieval slice now removes the unused theme schema, hint JSON,
+helper and their isolated tests, while retaining the dated coverage markdown and all
+original PR28 history. Existing source-tag filters and compatible image-vector ranking
+remain unchanged. This makes the intended PR29 review base PR27 directly; it is not a
+claim that retargeting or downstream propagation already occurred.
+
+Boundary owners: Nam/Luis (A), Zishan/Ishani (B). Human vocabulary acceptance remains
+open under ROO-107. The retained gap analysis does not approve labels, stock, source
+facts or photo rights. No schema for verified plans, geometry or budget was relaxed.
+
+### Furnish Studio refinement (2026-12-01, Dennis request)
+
+Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
+
+The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
+
+The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
+
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
+
+## 3 December review correction: release context and bounded recovery
+
+Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
+Ishani must review the changed contract. Verification.context_hash binds the full
+trusted policy, products, access, delivery, required items and pins. Legacy records
+remain readable but cannot pass can_show_plan without a new context-bound check.
+The existing independent checker context serialization is moved into the shared
+schema, retaining its byte identity; solver predicates remain independent.
+
+Unresolved search is unknown feasibility. Recovery may remove an eligible optional
+item and retry within at most three revisions, without inventing a geometric cause.
+Without an adapter, code may remove up to three eligible optional items, one per
+revision. Time and candidates remain one total request allowance. The initial
+apportioning across rounds is superseded by Nam's 4 December correction following
+Luis's re-review: every solve gets the full remaining allowance, including the first
+attempt. Exhausted time/candidates stop before any removal or adapter call; only work
+actually left over can fund a revision. Early unresolved results may request a
+substitution with feedback explicitly labelled unknown feasibility. If the adapter
+returns no proposal, recovery stops with the original timeout/search-limit outcome;
+it does not claim a proven substitution need. Invalid input and errors still stop. These code
+corrections do not establish human source validation, live integration or K2 results.

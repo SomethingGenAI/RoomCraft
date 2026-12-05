@@ -11,7 +11,7 @@ The LLM selects products and preferences; a solver places them and code verifies
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
 [schema](schema/README.md) and [planning engine](solver/README.md) implement placement,
 independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
-is present; the HTTP application still exposes health checks. Production planning integration
+is present; the HTTP application exposes health and wish-intake endpoints. Production planning integration
 and evaluation tooling are separate follow-up work.
 [Catalogue validation/storage](data/catalogue/README.md) includes a dated three-selection real
 input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable
@@ -19,6 +19,13 @@ image vectors, style retrieval and checked cheaper alternatives. [Operator sourc
 with bounded acquisition and immutable evidence. Engine/source tests need no credentials or
 retailer access; store integration tests require an explicit local disposable database. Software
 checks do not establish physical fit or UAT.
+
+The [Picks/RAG handoff](docs/picks-rag-handoff.md) adds exact-variant media, historical theme
+coverage and one source-bound recommendation/context library for Likes, Passes and Furnish.
+The [backend feedback handoff](docs/pr-feedback-handoff.md) connects that library to the existing
+agent search and trusted selection, with current catalogue intake categories and explicit failures.
+PR #15 retains its draft workflow; live AI/photo/planning wiring and image-use permission
+remain open. One empty room wall-permission default supplies schema compatibility.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.

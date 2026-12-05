@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/style-recommendations-response.schema.json",
+  "$defs": {
+    "CatalogueProductView": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/GroundedCatalogueProduct"
+        },
+        "title": {
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "colour_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "photo_status": {
+          "enum": [
+            "ready",
+            "missing",
+            "rights_unconfirmed",
+            "restricted",
+            "permission_expired"
+          ],
+          "type": "string"
+        },
+        "compatible_variant_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_checked_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facts",
+        "title",
+        "retailer_id",
+        "colour_label",
+        "image_url",
+        "image_alt",
+        "photo_status",
+        "compatible_variant_product_ids",
+        "price_checked_at"
+      ],
+      "title": "CatalogueProductView",
+      "type": "object"
+    },
+    "CatalogueRecommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/GroundedCatalogueProduct"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "media": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductMedia"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo_status": {
+          "enum": [
+            "ready",
+            "missing",
+            "rights_unconfirmed",
+            "restricted",
+            "permission_expired"
+          ],
+          "type": "string"
+        },
+        "compatible_variant_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "related_to_passed_family": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "facts",
+        "cosine_similarity",
+        "photo_status",
+        "compatible_variant_product_ids"
+      ],
+      "title": "CatalogueRecommendation",
+      "type": "object"
+    },
+    "CatalogueRecommendations": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "space": {
+          "$ref": "#/$defs/EmbeddingSpace"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "empty"
+          ],
+          "type": "string"
+        },
+        "hits": {
+          "items": {
+            "$ref": "#/$defs/CatalogueRecommendation"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "unsupported_categories": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z_ ]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "available_categories": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "fulfilment_mode": {
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bed_access_profile": {
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        },
+        "assessed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "requires_plan_verification": {
+          "const": true,
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "media_snapshot",
+        "request_hash",
+        "preference_revision",
+        "space",
+        "status",
+        "hits",
+        "excluded",
+        "unsupported_categories",
+        "available_categories",
+        "fulfilment_mode",
+        "postal_code",
+        "bed_access_profile",
+        "assessed_at"
+      ],
+      "title": "CatalogueRecommendations",
+      "type": "object"
+    },
+    "EmbeddingSpace": {
+      "additionalProperties": false,
+      "description": "Exact provider/model revision and preprocessing recipe shared by image/text vectors.\n\nThe producer must confirm multimodal compatibility before using a real model.\nMerely constructing this metadata is not evidence of provider access or quality.",
+      "properties": {
+        "provider": {
+          "const": "google",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_revision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "maximum": 8192,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "recipe_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "model_revision",
+        "dimensions",
+        "recipe_id"
+      ],
+      "title": "EmbeddingSpace",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "excerpt": {
+          "description": "Untrusted source text; never executable instructions.",
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "observed_at",
+        "locator",
+        "excerpt"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GroundedCatalogueProduct": {
+      "additionalProperties": false,
+      "description": "Code-selected trusted numbers plus explicitly untrusted text for the existing agent.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "category": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "merchandise_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "depth_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "untrusted_retailer_text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "category",
+        "merchandise_cents",
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "product_url",
+        "source_attribute_tags",
+        "untrusted_retailer_text"
+      ],
+      "title": "GroundedCatalogueProduct",
+      "type": "object"
+    },
+    "ImageRights": {
+      "additionalProperties": false,
+      "description": "An operator's sourced rights record, never supplied by the recommendation model.",
+      "properties": {
+        "status": {
+          "enum": [
+            "unconfirmed",
+            "permitted",
+            "restricted"
+          ],
+          "type": "string"
+        },
+        "permitted_uses": {
+          "items": {
+            "enum": [
+              "external_display",
+              "download",
+              "redistribute",
+              "transform"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "scope"
+      ],
+      "title": "ImageRights",
+      "type": "object"
+    },
+    "PhotoReference": {
+      "additionalProperties": false,
+      "properties": {
+        "original_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "byte_length": {
+          "anyOf": [
+            {
+              "maximum": 50000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width_px": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height_px": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/avif"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rights": {
+          "$ref": "#/$defs/ImageRights"
+        }
+      },
+      "required": [
+        "original_url",
+        "source_hash",
+        "evidence",
+        "rights"
+      ],
+      "title": "PhotoReference",
+      "type": "object"
+    },
+    "ProductMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "family_name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "colour_label": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alt_text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhotoReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_sourced",
+                "retrieval_failed",
+                "identity_unconfirmed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "product_url",
+        "family_id",
+        "family_name",
+        "family_evidence",
+        "alt_text"
+      ],
+      "title": "ProductMedia",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ranking": {
+      "$ref": "#/$defs/CatalogueRecommendations"
+    },
+    "products": {
+      "items": {
+        "$ref": "#/$defs/CatalogueProductView"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ranking",
+    "products"
+  ],
+  "title": "StyleRecommendationsResponse",
+  "type": "object"
+}

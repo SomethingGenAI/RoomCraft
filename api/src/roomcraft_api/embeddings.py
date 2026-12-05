@@ -193,6 +193,7 @@ class CatalogueVectorIndex:
         limit: int,
         category: str | None = None,
         max_unit_price_cents: int | None = None,
+        exclude_product_ids: Sequence[str] = (),
     ) -> RankingResult:
         """Rank candidates only; unit-price filtering does not claim cheaper delivered fit."""
         query = EmbeddingVector.model_validate(query.model_dump())
@@ -212,7 +213,9 @@ class CatalogueVectorIndex:
         excluded = dict(self._excluded)
         hits = []
         for product_id, product_category, price, unit in self._entries:
-            if category is not None and product_category != category:
+            if product_id in exclude_product_ids:
+                excluded[product_id] = "USER_EXCLUDED"
+            elif category is not None and product_category != category:
                 excluded[product_id] = "CATEGORY_FILTER"
             elif max_unit_price_cents is not None and price > max_unit_price_cents:
                 excluded[product_id] = "PRICE_FILTER"

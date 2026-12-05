@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal, Protocol, Self
 
 from google.genai import types
@@ -30,7 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from roomcraft_schema.plan import Violation, ViolationCode
 
 from .agent_tools import _inline_refs
-from .intake.catalogue_terms import KNOWN_CATALOGUE_CATEGORIES
+from .intake.catalogue_terms import read_catalogue_categories
 from .llm_client import LLMResult
 from .prompts import PromptValue, load_prompt
 
@@ -52,6 +52,7 @@ class TextGenerator(Protocol):
         purpose: str,
         config: object = ...,
         prompt_id: str | None = ...,
+        deadline: float | None = ...,
     ) -> LLMResult: ...
 
 
@@ -109,10 +110,28 @@ class ExplanationDraft(_Out):
 # --- shared JSON call ---------------------------------------------------------------------
 
 
+def _require_every_field(schema: object) -> object:
+    """Mark every property required, at every level; null stays allowed where the model has it.
+
+    Pydantic leaves fields with a default out of ``required``, and Gemini's structured output
+    may then drop them. Live on 2026-12-04, "I'd like a cheaper desk please" got
+    ``{"action":"swap","category":null,"change":"cheaper"}`` with no ``item_id`` in about one
+    reply in seven. The prompt already asks for every field.
+    """
+    if isinstance(schema, list):
+        return [_require_every_field(s) for s in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: _require_every_field(v) for k, v in schema.items()}
+    if isinstance(out.get("properties"), dict):
+        out["required"] = list(out["properties"])
+    return out
+
+
 def json_config(model: type[_Out]) -> types.GenerateContentConfig:
+    schema = _require_every_field(_inline_refs(model.model_json_schema()))
     return types.GenerateContentConfig(
-        response_mime_type="application/json",
-        response_json_schema=_inline_refs(model.model_json_schema()),
+        response_mime_type="application/json", response_json_schema=schema
     )
 
 
@@ -146,7 +165,7 @@ class PlanContext:
     owned_items: Mapping[str, str]  # owned item ID -> category
     pinned_item_ids: frozenset[str] = frozenset()
     # Catalogue categories with products (live snapshot's available_categories once on main).
-    addable_categories: frozenset[str] = KNOWN_CATALOGUE_CATEGORIES
+    addable_categories: frozenset[str] = field(default_factory=read_catalogue_categories)
 
 
 @dataclass(frozen=True)
@@ -240,9 +259,14 @@ class ConflictFacts:
         if self.amount_cm is not None:
             values["amount_cm"] = f"{self.amount_cm} cm"
         if self.amount_cents is not None:
-            euros, cents = divmod(self.amount_cents, 100)
-            values["amount_cents"] = f"{euros:,}".replace(",", ".") + f",{cents:02d}\u00a0€"
+            values["amount_cents"] = format_eur(self.amount_cents)
         return values
+
+
+def format_eur(cents: int) -> str:
+    """Money as on the Review page (PR #30): de-DE, e.g. "1.234,50 €"."""
+    euros, rest = divmod(cents, 100)
+    return f"{euros:,}".replace(",", ".") + f",{rest:02d}\u00a0€"
 
 
 def fill_explanation(draft: str, facts: ConflictFacts) -> str:

@@ -75,3 +75,16 @@ test('cleans up feedback timers when leaving during a vote', () => {
   unmount()
   expect(vi.getTimerCount()).toBe(0)
 })
+
+test('keeps choices usable with a failed image and tries a different variant image', () => {
+  const pick = createPicks()[0]
+  pick.product = { ...pick.product, variants: pick.product.variants.map((variant, index) =>
+    index === 1 ? { ...variant, image: '/different-source.jpg' } : variant) }
+  render(<Demo initial={[pick]} />)
+  fireEvent.error(screen.getByRole('img'))
+  expect(screen.queryByRole('img')).not.toBeInTheDocument()
+  expect(screen.getByText('Illustration unavailable')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('radio', { name: 'Charcoal' }))
+  expect(screen.getByRole('img')).toHaveAttribute('src', '/different-source.jpg')
+  expect(screen.getByRole('button', { name: 'Like · Lounge chair' })).toBeEnabled()
+})
