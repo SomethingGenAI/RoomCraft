@@ -10,6 +10,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["api/tests", "solver/tests", "schema/tests"]
+pythonpath = ["."]
 
 # `uv run ruff check` lints, `uv run ruff format` formats. ANN enforces annotated public functions.
 [tool.ruff]

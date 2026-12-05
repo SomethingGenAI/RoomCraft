@@ -21,8 +21,32 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
+  bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
+  desks 12, chairs 12, wardrobes 8, shelves/bookcases 10, drawers 8, bedside/side tables 12,
+  other seating 8, coffee/dining tables 6, lamps 6, rails/other 6. Nam owns the data work;
+  Luis reviews A coverage and Zishan/Ishani review category compatibility. Target before
+  the midterm freeze; the official date remains unconfirmed (ROO-22 currently targets
+  8 December). This is a proposed future mix, not 100 approved products or permission to
+  delete current useful entries before replacements are eligible. Prioritise new useful
+  families and affordable combinations over colour variants. Storage facts and a second
+  retailer remain ROO-104/106 dependencies.
+- 2 December, ROO-107: retain sourced colour/material exclusions and image/text embedding
+  ranking; PR28's Scandinavian/minimal/cosy/industrial themes remain proposed audit labels,
+  not runtime hard filters. Nam proposes this existing four-theme vocabulary for B's wish
+  examples, with subjective product labels requiring human review. No second taxonomy or
+  mandatory theme-tag gate; Zishan/Ishani alignment remains open.
+- 2 December, PR19 storage deviation: image vectors currently live in a versioned JSON
+  artifact plus local cache and are loaded for in-memory cosine ranking, instead of being
+  stored alongside products in PostgreSQL as proposed. Keep this bounded 80-product path
+  for the beta, pending team acceptance. Snapshot/model/image hashes prevent stale joins;
+  operators must deploy the compatible vector file with catalogue updates. Missing or
+  incompatible vectors exclude retrieval hits. A database move is not required for this
+  review pass. Owners Nam/Luis (A), Zishan/Ishani (B); Neon population remains ROO-35.
+
 Awaiting review; move to Accepted when approved.
 
+- Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
 - 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
   flow as the implementation priority. The active catalogue uses the normal German
   subtotal tariff; ordinary-price checks enforce its actual conditions. Exact-basket
@@ -78,7 +102,7 @@ reserved zones remain clear. These are frontend draft rules awaiting backend rec
 | When / owners | Open choice |
 | --- | --- |
 | First running flow — architects | Package/test/deployment tools; reproducible DB migrations/seed and isolated test data. An API importing a solver package is a candidate; no separate solver service is required. |
-| Catalogue/verification — A+B | Clearance assumptions, freshness/availability, delivery aggregation, embedding invalidation, geometry tolerances and failure statuses. Timeout must remain distinct from infeasibility. |
+| Catalogue/verification — A+B | Review the provisional beta rules in Proposed above; decide production freshness, destination-stock coverage and delivery aggregation. Existing code enforces explicit snapshots and assumed/sourced clearances; this does not imply A+B approval or measured usability. |
 | LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers are not approved replacements. |
 | Persistence/UAT — B and report owners | Consent/deletion lifecycle and participant-data handling; confirm UAT owner and official dates. |
 | Solver outcome — A, before the orchestrator | ROO-16 review item 5: how "no layout found" is represented. Today only `UNPLACED_ITEM` can express it. Proposal: `solver_status: solved \| infeasible \| timeout` next to the verification, and a structured hint for the agent on `infeasible` (e.g. the area/budget pre-check, or items that fail when solved one at a time). |
@@ -93,6 +117,88 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Reviewed catalogue and retrieval slice (1 December 2026)
+
+Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
+while splitting PR #7 for review. These are the existing source bytes from `4f4fa68`,
+not new product approvals, model runs or stock observations. Boundary owners: Nam/Luis (A),
+Ishani (B); human source/use and integration review remain pending.
+
+`CatalogueVectorIndex` ranks eligible source/image/model-bound candidates. Unit-price
+filters do not establish cheaper delivered fit; `find_similar_for_less` re-solves and
+independently checks the complete basket while retaining required, owned and pinned items.
+Code owns budget and release, including assembly purchases and delivery/self-transport.
+
+The embedded catalogue policy retains the accepted 30-day demo tolerance, actual source
+dates, complete lamp packs and stationary cart configurations. All 80 support self-transport
+planning with unconfirmed store stock; 78 have dated delivery availability at 80331.
+Unknown drawer travel or installed wall gaps stay excluded. Source hashes cannot substitute
+for human/physical validation or guarantee checkout/store availability.
+
+The current portable checks bind catalogue approvals, recorded eligibility and expiry,
+purchase-pack arithmetic, Gemini vectors and store identities. Full CLIP schema checks land
+with independent evaluation; some raw source images/manifests remain cache-only. Historical
+research files are a separate review slice, preserving original dates/assertions.
+
+Nam also approved a temporary review stack on 1 December: each dependent PR compares to
+its preceding feature branch, then is retargeted to `main` as dependencies merge. This is
+a session exception to the default main-target workflow; it does not authorize merging.
+Original source history and authors remain intact; integration commits are authored by Nam.
+
+### Operator source acquisition and refresh slice (1 December 2026)
+
+Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's
+authorized PR split. Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This
+implements the existing operator workflow without new observations, policy acceptance or
+product approvals.
+
+- Source acquisition selects exact IKEA Germany/JYSK Germany products and public HTTPS paths,
+  bounds requests/bytes/time/products and preserves immutable input/response/receipt evidence
+  in a new run directory. No retries or background scheduling; denial responses stop the batch.
+- Offline parsing verifies product/offer identity and assembled dimensions independently of
+  packaging. Package counts/components must reconcile; missing source facts remain missing.
+- Source refresh requires an aware actual acquisition time, rejects backward/future dates and
+  clears approval, image hashes, assembly/completeness, installation and reviewed bed profiles.
+  Failed acquisition/parsing leaves the prior input intact; successful candidates need review.
+- Postcode stock refresh changes availability and clears approval while retaining other facts.
+  Its provider response timestamp controls age, so a later capture cannot renew cached stock.
+  Stock does not prove a delivery fee, complete-basket fulfilment or quantity reservation.
+- Freshness thresholds remain explicit catalogue policy. Bounded acquisition configuration
+  stays in `AcquisitionLimits`; no model/provider configuration or schema expansion is required.
+  These are operator commands, not agent tools or implicit permission for recurring scraping.
+
+See [acquisition/refresh](../data/catalogue/refresh.md) and [availability](../data/catalogue/availability.md).
+Ordinary checks inject source fragments/transport and make no retailer or model calls.
+
+### Catalogue validation and immutable storage slice (1 December 2026)
+
+Extracted from engineering `4f4fa68` after the core slice, under Nam's authorized PR split.
+Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This retains existing schema
+and implementation choices rather than granting new retailer/product approvals.
+
+- Source records and policies remain separate from trusted solver snapshots. Content-bound
+  review, source dates/expiry, destination availability, complete recipe cost and installation/
+  motion evidence all gate eligibility. Imported but incomplete research records remain blocked.
+- Mechanical travel and provisional human-use allowances are distinct. Exact rational conversion
+  precedes outward rounding; missing motion cannot become zero or be filled by an ergonomic
+  heuristic. Bed-access profiles change only explicit reviewed approach sides.
+- Complete assemblies retain required purchase lines and review identities. Backend code
+  resolves validated exact-basket delivery options before every solve/revision; the unchanged
+  independent checker reconstructs the full total. Self-transport is an explicit user choice.
+- PostgreSQL stores immutable typed catalogue snapshots and an atomic current pointer.
+  Imports require the expected current identity, retain historical facts and never renew
+  source timestamps. Every current request rechecks freshness and destination.
+- This slice carries only the unchanged minimal three-selection catalogue and its historical
+  evidence. Existing accepted demo policy/approval assertions are preserved, not renewed.
+  Research archives, larger catalogues, retrieval and evaluation remain separate PRs.
+- Source parsing, acquisition and refresh follow separately. No public import/approval route
+  or new agent tool is introduced. Tests use authored source fixtures and an isolated `_test`
+  database; the artifact regression checks the dated real file without network acquisition.
+
+See [catalogue contract and storage](../data/catalogue/README.md). API collection now includes
+the repo root on Python's test path because existing integration fixtures import `api.tests`.
+Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
 
 ### Furnish workspace (2026-12-01, Dennis request)
 
@@ -125,6 +231,7 @@ owned furniture keeps the existing Plan draft policy. Keep in place blocks
 mock movement, resizing and rotation until the user chooses Allow moving.
 This is a local UI fixture, excluded from catalogue and solver input. Photo
 mapping/rendering remains backend work, including mock furnishings.
+
 ### Core engine extraction and boundary (1 December 2026)
 
 Implemented in this slice; boundary owners Nam/Luis (A), Ishani (B), human review pending.
@@ -340,6 +447,33 @@ The AI Assistant is scripted preview UI: sample prompts, product attachments and
 
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 
+
+### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
+
+Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
+
+### Retailer access review (2 December 2026)
+
+An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
+[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
+[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
+[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
+groups do not disallow the simple product URL paths used by the adapters, but disallow
+search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
+Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
+
+The inspected terms concern purchases/services and privacy; no observed grant establishes
+RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
+ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
+the team still needs to agree the permitted operating method under ROO-35/106. No retailer
+contact or rights approval occurred. Use existing evidence and permitted sources; do not
+extend automated acquisition or turn robots access into an approval claim.
+
+A saved successful 28 November HTTPS acquisition is linked from
+[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
+This is historical access evidence, distinct from live source freshness and human review.
+Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
 ## 3 December review correction: release context and bounded recovery
 
 Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
@@ -361,3 +495,19 @@ substitution with feedback explicitly labelled unknown feasibility. If the adapt
 returns no proposal, recovery stops with the original timeout/search-limit outcome;
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
+
+Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
+reference layout. Give the room its own first A4 page: concept, room measurements,
+full-width 2D plan and supporting idea notes. Begin furniture selection, budget and
+costs on page two, with larger product images and more table spacing. Long shopping
+lists can continue onto further pages without truncation. Screen Review is unchanged.
+This update is local for review; Dennis explicitly requested no direct push.
+
+Review provenance labels (2026-12-05, Dennis request): label the fixed concept, style and
+ideas copy (Demo) on screen and in the PDF, including the fixed Scandinavian room style.
+Do not claim agent authorship until actual agent output supplies the content. For the
+explicit unverified mock preview, show "Sample prices, not verified" beside screen totals,
+above the PDF shopping list and in the PDF page footers. A verified Plan does not get the
+sample-price note. This supersedes the earlier request to hide the preview-price warning.

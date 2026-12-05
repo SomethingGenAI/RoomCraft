@@ -5,6 +5,247 @@ export interface RoomCraftSchema {
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AlternativeAttempt".
+ */
+export interface AlternativeAttempt {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  outcome: string;
+  reason?: string | null;
+  report?: CheckReport | null;
+  solver_candidates?: number;
+  elapsed_s?: number;
+}
+/**
+ * An incomplete check or input mismatch never passes.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CheckReport".
+ */
+export interface CheckReport {
+  checker_version: string;
+  checked_at: string;
+  input_hash: string;
+  context_hash: string;
+  complete: boolean;
+  passed: boolean;
+  total_cents: number | null;
+  input_issues?: InputIssue[];
+  violations?: Violation[];
+}
+/**
+ * A mismatch with trusted state, distinct from a measured geometric violation.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "InputIssue".
+ */
+export interface InputIssue {
+  code:
+    | "ROOM_MISMATCH"
+    | "BUDGET_CHANGED"
+    | "CATALOGUE_MISMATCH"
+    | "UNKNOWN_PRODUCT"
+    | "PRODUCT_CHANGED"
+    | "MISSING_REQUIRED_ITEM"
+    | "OWNED_ITEM_CHANGED"
+    | "PIN_CHANGED"
+    | "ROTATION_NOT_ALLOWED"
+    | "MISSING_ACCESS_SIDE"
+    | "MISSING_ANCHOR_PERMISSION"
+    | "INVALID_ENTRANCE"
+    | "GRID_LIMIT"
+    | "DELIVERY_MISMATCH";
+  item?: string | null;
+  detail: string;
+}
+/**
+ * Structured finding. User-facing text is written from these numbers, never generated.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Violation".
+ */
+export interface Violation {
+  code:
+    | "OUT_OF_ROOM"
+    | "ITEM_OVERLAP"
+    | "OBSTACLE_OVERLAP"
+    | "KEEP_FREE_BLOCKED"
+    | "DOOR_SWING_BLOCKED"
+    | "CLEARANCE_BLOCKED"
+    | "WINDOW_BLOCKED"
+    | "CEILING_TOO_LOW"
+    | "ANCHOR_WALL_UNAVAILABLE"
+    | "INSTALLATION_CLEARANCE_BLOCKED"
+    | "NO_WALKWAY"
+    | "OVER_BUDGET"
+    | "MISSING_MUST_HAVE"
+    | "UNPLACED_ITEM";
+  items?: string[];
+  /**
+   * Opening, obstacle or item the violation is against.
+   */
+  target?: string | null;
+  /**
+   * E.g. how far a wardrobe reaches into a door swing.
+   */
+  amount_cm?: number | null;
+  /**
+   * E.g. how far the plan is over budget.
+   */
+  amount_cents?: number | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AlternativeSearchResult".
+ */
+export interface AlternativeSearchResult {
+  status: "complete" | "limited" | "invalid_input" | "error";
+  reason: string;
+  source_report?: CheckReport | null;
+  alternatives?: CheaperAlternative[];
+  attempts?: AlternativeAttempt[];
+  excluded?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string;
+  };
+  elapsed_s: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CheaperAlternative".
+ */
+export interface CheaperAlternative {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  cosine_similarity: number;
+  delivered_savings_cents: number;
+  unit_price_difference_cents: number;
+  size_difference: SizeDifference;
+  result: SolveResult;
+  context: VerificationContext;
+}
+/**
+ * Replacement minus original dimensions; positive means larger.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SizeDifference".
+ */
+export interface SizeDifference {
+  w_cm: number;
+  d_cm: number;
+  height_cm: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SolveResult".
+ */
+export interface SolveResult {
+  status: "verified" | "infeasible" | "timeout" | "search_limit" | "invalid_input" | "error";
+  plan?: Plan | null;
+  report?: CheckReport | null;
+  attempts: number;
+  elapsed_s: number;
+  reason: string;
+  /**
+   * Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.
+   */
+  conflicts?: Violation[];
+  /**
+   * A bounded grid-aligned feasibility search followed a failed walkway check.
+   */
+  grid_search_attempted?: boolean;
+  rejected_candidates?: number;
+  first_candidate_rejection?: CheckReport | null;
+  candidate_rejection_codes?: {
+    [k: string]: number;
+  };
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Plan".
+ */
+export interface Plan {
+  schema_version: "1.0";
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  room_id: string;
+  room_revision: number;
+  /**
+   * Identifies the catalogue version used (format: see docs/decisions.md).
+   */
+  catalogue_snapshot: string;
+  /**
+   * Amount in whole euro cents.
+   */
+  budget_cents: number;
+  /**
+   * Order-level delivery. None retains legacy per-item snapshot fees.
+   */
+  delivery?: DeliverySummary | null;
+  items: (CatalogueItem | OwnedRef)[];
+  preferences?: Preference[];
+  placements?: ItemPlacement[];
+  /**
+   * Empty until the plan has been checked.
+   */
+  verification?: Verification | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliverySummary".
+ */
+export interface DeliverySummary {
+  postal_code: string;
+  orders: DeliveryOrder[];
+  fulfilment_mode?: "delivery" | "self_transport";
+  product_subtotal_cents?: number | null;
+  pickup_store_id?: string | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryOrder".
+ */
+export interface DeliveryOrder {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  rule_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  /**
+   * @minItems 1
+   */
+  item_ids: [string, ...string[]];
+  /**
+   * Amount in whole euro cents.
+   */
+  subtotal_cents: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  fee_cents: number;
+  tariff_subtotal_cents?: number | null;
+  /**
+   * Amount in whole euro cents.
+   */
+  surcharge_cents?: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "CatalogueItem".
  */
 export interface CatalogueItem {
@@ -28,11 +269,11 @@ export interface CatalogueItem {
 /**
  * Product data as it was when the plan was made. Prices change; plans stay reproducible.
  *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "ProductSnapshot".
- *
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductSnapshot".
  */
 export interface ProductSnapshot {
   /**
@@ -152,18 +393,132 @@ export interface DeliveryPackage {
   quantity?: number;
 }
 /**
- * Wish profile in catalogue vocabulary, mapped by code (see catalogue_terms.py).
+ * Reference to an owned item in the room. Its size and position come from the room.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "CatalogueTerms".
+ * via the `definition` "OwnedRef".
  */
-export interface CatalogueTerms {
-  categories: string[];
-  unsupported_categories: ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting")[];
-  disliked_attribute_tags: string[];
-  alternative_categories?: {
-    [k: string]: string[];
+export interface OwnedRef {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  source: "owned";
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  owned_item_id: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Preference".
+ */
+export interface Preference {
+  type: "near" | "far_from" | "facing" | "against_wall";
+  /**
+   * Plan item the preference is about.
+   */
+  item: string;
+  /**
+   * Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.
+   */
+  target?: string | null;
+  weight: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ItemPlacement".
+ */
+export interface ItemPlacement {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  item: string;
+  /**
+   * Left edge of the footprint after rotation.
+   */
+  x_cm: number;
+  /**
+   * Top edge of the footprint after rotation.
+   */
+  y_cm: number;
+  /**
+   * Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.
+   */
+  rotation: 0 | 90 | 180 | 270;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Verification".
+ */
+export interface Verification {
+  passed: boolean;
+  checker_version: string;
+  checked_at: string;
+  /**
+   * compute_input_hash() of the room and plan inputs this result was made for.
+   */
+  input_hash: string;
+  /**
+   * Trusted verification context identity. Legacy records require rechecking.
+   */
+  context_hash?: string | null;
+  /**
+   * Product prices plus order charges or legacy per-item delivery.
+   */
+  total_cents: number;
+  violations?: Violation[];
+}
+/**
+ * Authoritative constraints, independent of what a candidate plan claims.
+ *
+ * Only eligible, already validated catalogue entries belong in products. This is a
+ * checker input, not a catalogue importer or a shortcut around catalogue eligibility.
+ * Access sides are in each item's local frame and rotate with the furniture.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "VerificationContext".
+ */
+export interface VerificationContext {
+  policy: CheckPolicy;
+  /**
+   * Amount in whole euro cents.
+   */
+  budget_cents: number;
+  catalogue_snapshot: string;
+  products: {
+    [k: string]: ProductSnapshot;
   };
+  delivery?: DeliveryContext | null;
+  required_item_ids?: string[];
+  pinned_placements?: ItemPlacement[];
+  pinned_product_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     *
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string;
+  };
+  pinned_assemblies?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: PurchaseIdentity[];
+  };
+  access_sides: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: ("front" | "left" | "back" | "right")[];
+  };
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  entrance_id: string;
 }
 /**
  * Explicit, versioned domain choices; no implicit production defaults.
@@ -200,118 +555,6 @@ export interface CheckPolicy {
   max_grid_nodes?: number;
 }
 /**
- * An incomplete check or input mismatch never passes.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "CheckReport".
- */
-export interface CheckReport {
-  checker_version: string;
-  checked_at: string;
-  input_hash: string;
-  context_hash: string;
-  complete: boolean;
-  passed: boolean;
-  total_cents: number | null;
-  input_issues?: InputIssue[];
-  violations?: Violation[];
-}
-/**
- * A mismatch with trusted state, distinct from a measured geometric violation.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "InputIssue".
- */
-export interface InputIssue {
-  code:
-    | "ROOM_MISMATCH"
-    | "BUDGET_CHANGED"
-    | "CATALOGUE_MISMATCH"
-    | "UNKNOWN_PRODUCT"
-    | "PRODUCT_CHANGED"
-    | "MISSING_REQUIRED_ITEM"
-    | "OWNED_ITEM_CHANGED"
-    | "PIN_CHANGED"
-    | "ROTATION_NOT_ALLOWED"
-    | "MISSING_ACCESS_SIDE"
-    | "MISSING_ANCHOR_PERMISSION"
-    | "INVALID_ENTRANCE"
-    | "GRID_LIMIT"
-    | "DELIVERY_MISMATCH";
-  item?: string | null;
-  detail: string;
-}
-/**
- * Structured finding. User-facing text is written from these numbers, never generated.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Violation".
- */
-export interface Violation {
-  code:
-    | "OUT_OF_ROOM"
-    | "ITEM_OVERLAP"
-    | "OBSTACLE_OVERLAP"
-    | "KEEP_FREE_BLOCKED"
-    | "DOOR_SWING_BLOCKED"
-    | "CLEARANCE_BLOCKED"
-    | "WINDOW_BLOCKED"
-    | "CEILING_TOO_LOW"
-    | "ANCHOR_WALL_UNAVAILABLE"
-    | "INSTALLATION_CLEARANCE_BLOCKED"
-    | "NO_WALKWAY"
-    | "OVER_BUDGET"
-    | "MISSING_MUST_HAVE"
-    | "UNPLACED_ITEM";
-  items?: string[];
-  /**
-   * Opening, obstacle or item the violation is against.
-   */
-  target?: string | null;
-  /**
-   * E.g. how far a wardrobe reaches into a door swing.
-   */
-  amount_cm?: number | null;
-  /**
-   * E.g. how far the plan is over budget.
-   */
-  amount_cents?: number | null;
-}
-/**
- * An explicit half-open price interval; a gap means no supported quote.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryBand".
- */
-export interface DeliveryBand {
-  /**
-   * Amount in whole euro cents.
-   */
-  min_subtotal_cents: number;
-  max_subtotal_cents?: number | null;
-  /**
-   * Amount in whole euro cents.
-   */
-  fee_cents: number;
-}
-/**
- * One purchased SKU in an exact retailer basket quote; money is EUR cents.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryBasketLine".
- */
-export interface DeliveryBasketLine {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  product_id: string;
-  quantity: number;
-  /**
-   * Amount in whole euro cents.
-   */
-  unit_price_cents: number;
-}
-/**
  * Backend-owned tariffs and product grouping, never supplied by an agent.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -339,6 +582,9 @@ export interface DeliveryContext {
 }
 /**
  * One validated fulfilment group; unsupported conditional tariffs remain ineligible.
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
  *
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
@@ -396,6 +642,23 @@ export interface DeliveryRule {
   exact_basket?: [DeliveryBasketLine, ...DeliveryBasketLine[]] | null;
 }
 /**
+ * An explicit half-open price interval; a gap means no supported quote.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DeliveryBand".
+ */
+export interface DeliveryBand {
+  /**
+   * Amount in whole euro cents.
+   */
+  min_subtotal_cents: number;
+  max_subtotal_cents?: number | null;
+  /**
+   * Amount in whole euro cents.
+   */
+  fee_cents: number;
+}
+/**
  * Inclusive ceilings, all enforced simultaneously against packed goods.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -410,46 +673,513 @@ export interface DeliveryLimits {
   max_package_dimensions_cm?: [unknown, unknown, unknown] | null;
 }
 /**
+ * One purchased SKU in an exact retailer basket quote; money is EUR cents.
+ *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliveryOrder".
+ * via the `definition` "DeliveryBasketLine".
  */
-export interface DeliveryOrder {
+export interface DeliveryBasketLine {
   /**
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
-  rule_id: string;
+  product_id: string;
+  quantity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+}
+/**
+ * Original SKU and quantity bound to a user-pinned assembly, independent of prices.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PurchaseIdentity".
+ */
+export interface PurchaseIdentity {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  quantity: number;
+}
+/**
+ * An assertion from the catalogue review process, not an agent tool argument.
+ *
+ * A hash binds the assertion to the exact content reviewed. It is not a signature;
+ * the import/API boundary must control who can supply approval records.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Approval".
+ */
+export interface Approval {
+  content_hash: string;
+  reviewed_by: string;
+  reviewed_at: string;
+  rationale: string;
+}
+/**
+ * One reviewed use configuration, including the base product and all required parts.
+ *
+ * Dimensions describe the complete usable assembly in the base product's axes. Source
+ * evidence must establish compatibility and the complete envelope; frame height alone
+ * or the sum of unrelated component heights does not establish it.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AssemblyEvidence".
+ */
+export interface AssemblyEvidence {
+  configuration: string;
+  dimensions: DimensionsEvidence;
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  parts: [AssemblyPart, ...AssemblyPart[]];
+  /**
+   * @minItems 1
+   * @maxItems 32
+   */
+  compatibility_evidence: [Evidence, ...Evidence[]];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DimensionsEvidence".
+ */
+export interface DimensionsEvidence {
+  width: SourceLength;
+  depth: SourceLength;
+  height: SourceLength;
+  kind: "assembled" | "packaging";
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceLength".
+ */
+export interface SourceLength {
+  value: string;
+  unit: "mm" | "cm" | "m";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Evidence".
+ */
+export interface Evidence {
+  url: string;
+  observed_at: string;
+  locator: string;
+  /**
+   * Untrusted source text; never executable instructions.
+   */
+  excerpt: string;
+}
+/**
+ * Additional purchase, embedded in the parent product's content-bound review.
+ *
+ * This is not a standalone solver item. All facts, quantity and compatibility must be
+ * reviewed with the complete assembly. Parts cannot contain further assemblies.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AssemblyPart".
+ */
+export interface AssemblyPart {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
   /**
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  quantity: number;
+  identity_evidence: Evidence;
+  dimensions: DimensionsEvidence;
+  price: PriceEvidence;
+  availability: AvailabilityEvidence;
   /**
    * @minItems 1
+   * @maxItems 32
    */
-  item_ids: [string, ...string[]];
+  use_evidence: [Evidence, ...Evidence[]];
+  fulfilment?: FulfilmentEvidence | null;
   /**
-   * Amount in whole euro cents.
+   * Unknown delivery may be retained in research; it blocks assembly eligibility.
    */
-  subtotal_cents: number;
+  delivery_rule_id?: string | null;
   /**
-   * Amount in whole euro cents.
+   * @maxItems 100
    */
-  fee_cents: number;
-  tariff_subtotal_cents?: number | null;
-  /**
-   * Amount in whole euro cents.
-   */
-  surcharge_cents?: number;
+  delivery_rule_ids?: string[];
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "DeliverySummary".
+ * via the `definition` "PriceEvidence".
  */
-export interface DeliverySummary {
-  postal_code: string;
-  orders: DeliveryOrder[];
-  fulfilment_mode?: "delivery" | "self_transport";
-  product_subtotal_cents?: number | null;
-  pickup_store_id?: string | null;
+export interface PriceEvidence {
+  amount: string;
+  currency: string;
+  evidence: Evidence;
+  valid_from?: string | null;
+  /**
+   * Exclusive end of a sourced price validity interval.
+   */
+  valid_until?: string | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "AvailabilityEvidence".
+ */
+export interface AvailabilityEvidence {
+  state: "available" | "unavailable" | "unknown";
+  postal_codes?: string[];
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "FulfilmentEvidence".
+ */
+export interface FulfilmentEvidence {
+  reference_price?: PriceEvidence | null;
+  surcharge?: PriceEvidence | null;
+  /**
+   * @maxItems 100
+   */
+  packages?: PackageEvidence[];
+  /**
+   * Source package enumeration is complete; product approval is still required.
+   */
+  packages_complete?: boolean;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PackageEvidence".
+ */
+export interface PackageEvidence {
+  dimensions: DimensionsEvidence;
+  weight: SourceMass;
+  quantity?: number;
+  evidence: Evidence;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "SourceMass".
+ */
+export interface SourceMass {
+  value: string;
+  unit: "g" | "kg";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueDelivery".
+ */
+export interface CatalogueDelivery {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  rule?: DeliveryRule | null;
+  evidence: Evidence;
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueFile".
+ */
+export interface CatalogueFile {
+  schema_version: "1.0";
+  policy: CataloguePolicy;
+  products: CatalogueProduct[];
+  delivery_rules: CatalogueDelivery[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CataloguePolicy".
+ */
+export interface CataloguePolicy {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  max_price_age_hours: number;
+  max_availability_age_hours: number;
+  max_delivery_age_hours: number;
+  /**
+   * @minItems 1
+   */
+  style_tags: [string, ...string[]];
+  heuristics?: {
+    [k: string]: ClearanceHeuristic;
+  };
+  allowed_bed_access_profiles?: ("single_left" | "single_right")[];
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ClearanceHeuristic".
+ */
+export interface ClearanceHeuristic {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  method: "equal_leaves" | "depth_ratio" | "fixed_allowance";
+  /**
+   * @minItems 1
+   */
+  categories: [string, ...string[]];
+  numerator?: number | null;
+  denominator?: number | null;
+  /**
+   * Explicit policy minimum for a depth-derived use allowance.
+   */
+  minimum_cm?: number;
+  /**
+   * Explicit assumed human-use space on a source-reviewed mechanically fixed side, or the human term of motion_with_allowance. Only fixed_allowance rules use this field; unknown movement remains unknown.
+   */
+  allowance_cm?: number | null;
+  rationale: string;
+  /**
+   * @minItems 1
+   */
+  validation_evidence: [string, ...string[]];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueProduct".
+ */
+export interface CatalogueProduct {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  product_url: string;
+  /**
+   * Reviewed use configuration or a material difference from the retailer image.
+   */
+  configuration_note?: string | null;
+  category?: string | null;
+  style_tags?: string[];
+  image_url?: string | null;
+  image_sha256?: string | null;
+  identity_evidence?: Evidence | null;
+  dimensions?: DimensionsEvidence | null;
+  price?: PriceEvidence | null;
+  availability?: AvailabilityEvidence | null;
+  clearance?: ClearanceEvidence | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
+  /**
+   * Reviewed one-person access choices for this exact complete fixed bed. Only the unused human-use allowance may be removed; source mechanics stay enforced.
+   */
+  allowed_bed_access_profiles?: ("single_left" | "single_right")[];
+  access_evidence?: Evidence | null;
+  complete_for_use?: boolean | null;
+  required_component_ids?: string[];
+  assembly?: AssemblyEvidence | null;
+  installation?: ("freestanding" | "wall_anchored" | "wall_mounted" | "other") | null;
+  wall_anchoring?: WallAnchoringEvidence | null;
+  /**
+   * Source notes for component and installation review; not approval.
+   *
+   * @maxItems 32
+   */
+  use_evidence?: Evidence[];
+  fulfilment?: FulfilmentEvidence | null;
+  delivery_rule_id?: string | null;
+  /**
+   * Explicit alternative exact-basket quote references. Use this list or the legacy single reference, never both. Selection must resolve a complete current quote.
+   *
+   * @maxItems 100
+   */
+  delivery_rule_ids?: string[];
+  approval?: Approval | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ClearanceEvidence".
+ */
+export interface ClearanceEvidence {
+  /**
+   * fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; motion_with_allowance adds an explicit source-reviewed mechanical upper bound to that policy's fixed human-use allowance. Neither method bounds unknown mechanism movement.
+   */
+  method:
+    | "measured"
+    | "no_motion"
+    | "door_leaf"
+    | "equal_leaves"
+    | "depth_ratio"
+    | "fixed_allowance"
+    | "motion_with_allowance";
+  /**
+   * For motion_with_allowance, the reviewed upper bound on mechanical extension beyond the complete closed assembly, distinct from human-use space. Explicit zero requires review establishing internally sliding motion with no external extension; missing or unknown motion is not zero.
+   */
+  extent?: SourceLength | null;
+  leaf_count?: number | null;
+  equal_leaves_confirmed?: boolean;
+  heuristic_id?: string | null;
+  other_sides_cm?: {
+    /**
+     * Length in whole centimetres.
+     */
+    [k: string]: number;
+  };
+  /**
+   * Policy use allowance for a side without a direct measurement. A fixed allowance requires source-reviewed no-motion construction on that side.
+   */
+  side_heuristic_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     */
+    [k: string]: string;
+  };
+  evidence: Evidence;
+}
+/**
+ * Sourced final wall gaps and any additional permanent installed headroom.
+ *
+ * clearance_above preserves a known manufacturer minimum-ceiling requirement as
+ * its excess above assembled height. None records no additional installed limit;
+ * temporary assembly/tool workspace is outside the final-layout contract.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "WallAnchoringEvidence".
+ */
+export interface WallAnchoringEvidence {
+  side: "front" | "left" | "back" | "right";
+  min_gap: SourceLength;
+  max_gap: SourceLength;
+  clearance_above?: SourceLength | null;
+  evidence: Evidence;
+}
+/**
+ * Current approved quote choices, deliberately not a resolved DeliveryContext.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueQuoteOptions".
+ */
+export interface CatalogueQuoteOptions {
+  rules: {
+    [k: string]: DeliveryRule;
+  };
+  product_rule_ids: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: string[];
+  };
+  rejected?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]: {
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+       */
+      [k: string]: EligibilityIssue[];
+    };
+  };
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EligibilityIssue".
+ */
+export interface EligibilityIssue {
+  field: string;
+  code:
+    | "MISSING"
+    | "UNREVIEWED"
+    | "REVIEW_OUTDATED"
+    | "FUTURE_EVIDENCE"
+    | "STALE"
+    | "UNSUPPORTED"
+    | "UNAVAILABLE"
+    | "DESTINATION"
+    | "INCOMPLETE_PRODUCT"
+    | "INVALID_VALUE";
+  detail: string;
+}
+/**
+ * Wish profile in catalogue vocabulary, mapped by code (see catalogue_terms.py).
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueTerms".
+ */
+export interface CatalogueTerms {
+  categories: string[];
+  unsupported_categories: ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting")[];
+  disliked_attribute_tags: string[];
+  alternative_categories?: {
+    [k: string]: string[];
+  };
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "CatalogueValidation".
+ */
+export interface CatalogueValidation {
+  snapshot_id: string;
+  validated_at: string;
+  assessments: ProductAssessment[];
+  delivery: DeliveryContext;
+  quote_options?: CatalogueQuoteOptions | null;
+  bed_access_profile?: "catalogue_default" | "single_left" | "single_right";
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductAssessment".
+ */
+export interface ProductAssessment {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  eligible: boolean;
+  issues: EligibilityIssue[];
+  clearance?: DerivedClearance | null;
+  snapshot?: ProductSnapshot | null;
+  access_sides?: ("front" | "left" | "back" | "right")[];
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "DerivedClearance".
+ */
+export interface DerivedClearance {
+  /**
+   * Length in whole centimetres.
+   */
+  front_cm: number;
+  other_sides_cm?: {
+    /**
+     * Length in whole centimetres.
+     */
+    [k: string]: number;
+  };
+  side_heuristic_ids?: {
+    /**
+     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+     */
+    [k: string]: string;
+  };
+  method: string;
+  assumed: boolean;
+  heuristic_id: string | null;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  policy_id: string;
+  source_url: string;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -481,6 +1211,40 @@ export interface DoorOpening {
    * Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.
    */
   swing: "inward" | "outward";
+}
+/**
+ * Exact provider/model revision and preprocessing recipe shared by image/text vectors.
+ *
+ * The producer must confirm multimodal compatibility before using a real model.
+ * Merely constructing this metadata is not evidence of provider access or quality.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EmbeddingSpace".
+ */
+export interface EmbeddingSpace {
+  provider: "google";
+  model: string;
+  model_revision: string;
+  dimensions: number;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  recipe_id: string;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "EmbeddingVector".
+ */
+export interface EmbeddingVector {
+  space: EmbeddingSpace;
+  input_kind: "image" | "text" | "style_mix";
+  source_hash: string;
+  /**
+   * @minItems 1
+   * @maxItems 8192
+   */
+  values: [number, ...number[]];
+  created_at: string;
 }
 /**
  * One intake turn: all wishes so far plus the current Ideas selections.
@@ -1526,28 +2290,6 @@ export interface WishProfile {
       ];
 }
 /**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "ItemPlacement".
- */
-export interface ItemPlacement {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  item: string;
-  /**
-   * Left edge of the footprint after rotation.
-   */
-  x_cm: number;
-  /**
-   * Top edge of the footprint after rotation.
-   */
-  y_cm: number;
-  /**
-   * Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.
-   */
-  rotation: 0 | 90 | 180 | 270;
-}
-/**
  * Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
  *
  * Not a physical object (unlike an obstacle): no furniture footprint may overlap it, but door
@@ -1684,96 +2426,6 @@ export interface Placement {
   rotation: 0 | 90 | 180 | 270;
 }
 /**
- * Reference to an owned item in the room. Its size and position come from the room.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "OwnedRef".
- */
-export interface OwnedRef {
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  id: string;
-  source: "owned";
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  owned_item_id: string;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Plan".
- */
-export interface Plan {
-  schema_version: "1.0";
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  id: string;
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  room_id: string;
-  room_revision: number;
-  /**
-   * Identifies the catalogue version used (format: see docs/decisions.md).
-   */
-  catalogue_snapshot: string;
-  /**
-   * Amount in whole euro cents.
-   */
-  budget_cents: number;
-  /**
-   * Order-level delivery. None retains legacy per-item snapshot fees.
-   */
-  delivery?: DeliverySummary | null;
-  items: (CatalogueItem | OwnedRef)[];
-  preferences?: Preference[];
-  placements?: ItemPlacement[];
-  /**
-   * Empty until the plan has been checked.
-   */
-  verification?: Verification | null;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Preference".
- */
-export interface Preference {
-  type: "near" | "far_from" | "facing" | "against_wall";
-  /**
-   * Plan item the preference is about.
-   */
-  item: string;
-  /**
-   * Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.
-   */
-  target?: string | null;
-  weight: number;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Verification".
- */
-export interface Verification {
-  passed: boolean;
-  checker_version: string;
-  checked_at: string;
-  /**
-   * compute_input_hash() of the room and plan inputs this result was made for.
-   */
-  input_hash: string;
-  /**
-   * Trusted verification context identity. Legacy records require rechecking.
-   */
-  context_hash?: string | null;
-  /**
-   * Product prices plus order charges or legacy per-item delivery.
-   */
-  total_cents: number;
-  violations?: Violation[];
-}
-/**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "Point".
  */
@@ -1788,17 +2440,43 @@ export interface Point {
   y_cm: number;
 }
 /**
- * Original SKU and quantity bound to a user-pinned assembly, independent of prices.
- *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "PurchaseIdentity".
+ * via the `definition` "RankedProduct".
  */
-export interface PurchaseIdentity {
+export interface RankedProduct {
   /**
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   product_id: string;
-  quantity: number;
+  cosine_similarity: number;
+  /**
+   * Amount in whole euro cents.
+   */
+  unit_price_cents: number;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "RankingResult".
+ */
+export interface RankingResult {
+  catalogue_snapshot: string;
+  space: EmbeddingSpace;
+  hits: RankedProduct[];
+  excluded: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+     */
+    [k: string]:
+      | "INELIGIBLE"
+      | "MISSING_IMAGE_HASH"
+      | "MISSING_EMBEDDING"
+      | "STALE_IMAGE"
+      | "WRONG_SPACE"
+      | "WRONG_INPUT_KIND"
+      | "CATEGORY_FILTER"
+      | "PRICE_FILTER";
+  };
 }
 /**
  * Facts for a backend substitution adapter, not permission to relax constraints.
@@ -1845,31 +2523,6 @@ export interface RevisionAttempt {
   resolved_by: "initial" | "rule" | "agent";
   removed_item_id?: string | null;
   result: SolveResult;
-}
-/**
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "SolveResult".
- */
-export interface SolveResult {
-  status: "verified" | "infeasible" | "timeout" | "search_limit" | "invalid_input" | "error";
-  plan?: Plan | null;
-  report?: CheckReport | null;
-  attempts: number;
-  elapsed_s: number;
-  reason: string;
-  /**
-   * Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.
-   */
-  conflicts?: Violation[];
-  /**
-   * A bounded grid-aligned feasibility search followed a failed walkway check.
-   */
-  grid_search_attempted?: boolean;
-  rejected_candidates?: number;
-  first_candidate_rejection?: CheckReport | null;
-  candidate_rejection_codes?: {
-    [k: string]: number;
-  };
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -1994,55 +2647,4 @@ export interface SolveLimits {
   max_candidates: number;
   random_seed?: number;
   num_workers?: number;
-}
-/**
- * Authoritative constraints, independent of what a candidate plan claims.
- *
- * Only eligible, already validated catalogue entries belong in products. This is a
- * checker input, not a catalogue importer or a shortcut around catalogue eligibility.
- * Access sides are in each item's local frame and rotate with the furniture.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "VerificationContext".
- */
-export interface VerificationContext {
-  policy: CheckPolicy;
-  /**
-   * Amount in whole euro cents.
-   */
-  budget_cents: number;
-  catalogue_snapshot: string;
-  products: {
-    [k: string]: ProductSnapshot;
-  };
-  delivery?: DeliveryContext | null;
-  required_item_ids?: string[];
-  pinned_placements?: ItemPlacement[];
-  pinned_product_ids?: {
-    /**
-     * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-     *
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
-     */
-    [k: string]: string;
-  };
-  pinned_assemblies?: {
-    /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
-     */
-    [k: string]: PurchaseIdentity[];
-  };
-  access_sides: {
-    /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
-     */
-    [k: string]: ("front" | "left" | "back" | "right")[];
-  };
-  /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
-   */
-  entrance_id: string;
 }

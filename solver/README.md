@@ -1,8 +1,9 @@
 # Planning engine
 
 CP-SAT placement, an independent geometry/access/budget checker and bounded protected-item
-recovery run as in-process Python libraries. This core slice does not add production planning
-HTTP routes, catalogue approval/import, a model adapter or evaluation runners. The shared
+recovery run as in-process Python libraries. [Catalogue validation and immutable
+storage](../data/catalogue/README.md) now provide trusted source snapshots. Production planning
+HTTP routes, a model adapter and evaluation runners remain separate work. The shared
 Pydantic schema is the single contract for subgroup A and B.
 
 ## Backend integration
