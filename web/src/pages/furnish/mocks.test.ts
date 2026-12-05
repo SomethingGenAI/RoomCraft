@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import { createRoom } from '../plan/model/sample'
 import { addFurniture, furniturePresets } from '../plan/model/furniture'
 import { furnishIssue } from './mocks'
+import { moveItem } from '../plan/model/room'
 
 test('new mock pieces cannot occupy reserved space; touching its edge is allowed', () => {
   const room = createRoom(false)
@@ -38,4 +39,22 @@ test('edits that resolve an existing conflict are allowed; edits that add a new 
   // A fourth piece dropped onto them is a new conflict and is still rejected.
   const fourth = addFurniture(stuck, furniturePresets[5], { x: 122, y: 122 }, 'mock_').room
   expect(furnishIssue(stuck, fourth, [])).toMatch(/overlaps/)
+})
+
+test('removing the first of three overlapping pieces does not invent a conflict', () => {
+  let room = createRoom(false)
+  for (let i = 0; i < 3; i++) room = addFurniture(room, furniturePresets[5], { x: 120, y: 120 }, 'mock_').room
+  const first = room.owned_items[0].id
+  expect(furnishIssue(room, { ...room, owned_items: room.owned_items.slice(1) }, [])).toBe('')
+  expect(furnishIssue(room, moveItem(room, first, 300, 200), [])).toBe('')
+  const renamed = structuredClone(room)
+  renamed.owned_items[0].label = 'Changed name'
+  expect(furnishIssue(room, renamed, [])).toBe('')
+})
+
+test('a pre-existing reserved overlap cannot authorize a different reserved area', () => {
+  const added = addFurniture(createRoom(false), furniturePresets[5], { x: 23, y: 23 }, 'mock_')
+  added.room.keep_free_zones = [0, 200].map(x => ({ id: `zone-${x}`, x_cm: x, y_cm: 0, w_cm: 80, d_cm: 80 }))
+  expect(furnishIssue(added.room, moveItem(added.room, added.id, 200, 0), [])).toContain('reserved area')
+  expect(furnishIssue(added.room, moveItem(added.room, added.id, 100, 100), [])).toBe('')
 })

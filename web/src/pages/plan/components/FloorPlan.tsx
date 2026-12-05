@@ -56,6 +56,8 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
   const [photoReset, setPhotoReset] = useState(0)
   const zoomPhoto = (value: number) => { if (Number.isFinite(value)) setPhotoZoom(Math.max(.4, Math.min(3, value))) }
   const photoOnly = viewMode === 'photo' && showingPhotos
+  const [zoomTarget, setZoomTarget] = useState<'plan' | 'photo'>('plan')
+  const controllingPhoto = photoOnly || (viewMode === 'split' && zoomTarget === 'photo')
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
@@ -127,20 +129,20 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
   }
 
   return <div className="drawing-column">
-    <PlanToolbar zoom={photoOnly ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
-      threeD={viewMode === '3d'} onThreeD={furnitureOnly ? () => setViewMode('3d') : undefined} onPlanView={() => setViewMode('plan')} photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
+    <PlanToolbar zoom={controllingPhoto ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
+      threeD={viewMode === '3d'} onThreeD={furnitureOnly ? () => setViewMode('3d') : undefined} onPlanView={() => { setViewMode('plan'); setZoomTarget('plan') }} photoView={photoOnly} onPhotoView={photos.length ? active => { setViewMode(active ? 'photo' : 'plan'); setZoomTarget(active ? 'photo' : 'plan') } : undefined}
       splitView={showingPhotos && viewMode === 'split'} onSplitView={photos.length ? () => setViewMode('split') : undefined}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
-      onZoom={photoOnly ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (photoOnly) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
+      onZoom={controllingPhoto ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (controllingPhoto) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
-    <div className="surface" hidden={photoOnly || viewMode === '3d'}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className="surface" hidden={photoOnly || viewMode === '3d'} onPointerDownCapture={() => setZoomTarget('plan')} onWheelCapture={() => setZoomTarget('plan')} onFocusCapture={() => setZoomTarget('plan')}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !isMockFurniture(item.id)).length} owned items. ${room.owned_items.filter(item => isMockFurniture(item.id)).length} mock items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
       {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {viewMode === '3d' && <div className="studio-3d" role="status"><PlanIcon name="cube" /><p>Your 3D view will appear here.</p></div>}
-    {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
+    {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} onActivate={() => setZoomTarget('photo')} />}
     </div>
     {!furnitureOnly && <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state">Unverified draft</span></div>}
   </div>

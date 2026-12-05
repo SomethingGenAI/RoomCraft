@@ -14,7 +14,8 @@ export default function FurnishPage({ room, onChange, picks, photos, mocks, onMo
   const preview = { ...room, owned_items: [...room.owned_items, ...mocks.items] }
   function save(next: RoomDraft) {
     const items = next.owned_items.filter(item => isMockFurniture(item.id))
-    onMocksChange({ items, pins: mocks.pins.filter(id => items.some(item => item.id === id)) })
+    // Keep pin identities for deleted items while Undo can restore them.
+    onMocksChange({ items, pins: mocks.pins })
     onChange({ ...next, owned_items: next.owned_items.filter(item => !isMockFurniture(item.id)) })
   }
   return <PlanPage room={preview} onChange={save} picks={picks} photos={photos} pins={mocks.pins}

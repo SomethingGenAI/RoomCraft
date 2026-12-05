@@ -2,7 +2,11 @@ import type { KeepFreeZone, Room } from '../../../../../schema/ts/roomcraft'
 
 export type PieceShape = 'rectangle' | 'rounded' | 'oval'
 // Illustration choices belong to the editor, not the shared geometry contract.
-export type RoomDraft = Required<Room> & { piece_shapes?: Record<string, PieceShape> }
+export type RoomDraft = Required<Room> & {
+  piece_shapes?: Record<string, PieceShape>
+  radiator_walls?: Record<string, number>
+  origin_offset?: { x_cm: number; y_cm: number }
+}
 export type Rect = Pick<KeepFreeZone, 'id' | 'label' | 'x_cm' | 'y_cm' | 'w_cm' | 'd_cm'>
 export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture'
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
@@ -58,9 +62,10 @@ function updateWindowClearance(room: RoomDraft, opening: RoomDraft['openings'][n
 /** Give a new piece a free starting spot; the user can then drag it. */
 export function freePosition(room: RoomDraft, width: number, depth: number) {
   const [w, d] = roomSize(room)
+  if (![w, d, width, depth].every(value => Number.isSafeInteger(value) && value > 0 && value <= 850)) return null
   const occupied = [...blockedAreas(room), ...ownedRects(room)]
-  for (let y = 0; y + depth <= d; y += 10) {
-    for (let x = 0; x + width <= w; x += 10) {
+  for (let y = 0; y + depth <= d; y++) {
+    for (let x = 0; x + width <= w; x++) {
       const candidate = { id: '', x_cm: x, y_cm: y, w_cm: width, d_cm: depth }
       if (!occupied.some(item => overlapsBlockedArea(room, candidate, item))) return { x_cm: x, y_cm: y }
     }
@@ -86,7 +91,9 @@ export function editableRects(room: RoomDraft): Rect[] {
 
 /** Openings remain clickable on both sides of their thin painted wall line. */
 export function elementAt(room: RoomDraft, x: number, y: number, tolerance: number): Rect | undefined {
-  const items = editableRects(room)
+  const furniture = ownedRects(room).reverse()
+  const rest = editableRects(room).filter(item => !furniture.some(piece => piece.id === item.id))
+  const items = [...furniture, ...room.obstacles.toReversed(), ...rest.filter(item => !room.obstacles.some(obstacle => obstacle.id === item.id)).reverse()]
   return items.find(item => x >= item.x_cm && x <= item.x_cm + item.w_cm && y >= item.y_cm && y <= item.y_cm + item.d_cm) ??
     room.openings.map(opening => ({ ...wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 0), id: opening.id })).find(item =>
       x >= item.x_cm - tolerance && x <= item.x_cm + item.w_cm + tolerance && y >= item.y_cm - tolerance && y <= item.y_cm + item.d_cm + tolerance)
@@ -102,9 +109,11 @@ export function moveItem(room: RoomDraft, id: string, x: number, y: number): Roo
   if (owned?.placement) { owned.placement.x_cm = x; owned.placement.y_cm = y }
   else if (zone) { zone.x_cm = x; zone.y_cm = y }
   else if (radiator) {
-    const width = Math.max(radiator.w_cm, radiator.d_cm), depth = Math.min(radiator.w_cm, radiator.d_cm)
+    const horizontal = radiatorWall(room, id) % 2 === 0
+    const width = horizontal ? radiator.w_cm : radiator.d_cm, depth = horizontal ? radiator.d_cm : radiator.w_cm
     const snapped = snapToWall(room, { x: x + radiator.w_cm / 2, y: y + radiator.d_cm / 2 }, width, depth)
     Object.assign(radiator, snapped.rect, { id })
+    next.radiator_walls = { ...next.radiator_walls, [id]: snapped.wall }
   } else if (opening) {
     const footprint = editableRects(room).find(item => item.id === id)!
     const snapped = snapToWall(room, { x: x + footprint.w_cm / 2, y: y + footprint.d_cm / 2 }, opening.width_cm, 0)
@@ -127,8 +136,9 @@ export function resizeRoom(room: RoomDraft, width: number, depth: number): RoomD
     updateWindowClearance(next, opening)
   }
   for (const radiator of next.obstacles) {
-    if (radiator.x_cm + radiator.w_cm === w) radiator.x_cm = width - radiator.w_cm
-    if (radiator.y_cm + radiator.d_cm === d) radiator.y_cm = depth - radiator.d_cm
+    const wall = radiatorWall(room, radiator.id)
+    if (wall === 1) radiator.x_cm = width - radiator.w_cm
+    if (wall === 2) radiator.y_cm = depth - radiator.d_cm
   }
   return next
 }
@@ -140,6 +150,7 @@ export function resizeWall(room: RoomDraft, wall: number, delta: number): RoomDr
   const depth = Math.max(1, d + (wall === 2 ? delta : wall === 0 ? -delta : 0))
   const x = wall === 3 ? w - width : 0, y = wall === 0 ? d - depth : 0
   const next = resizeRoom(room, width, depth)
+  next.origin_offset = { x_cm: (room.origin_offset?.x_cm ?? 0) + x, y_cm: (room.origin_offset?.y_cm ?? 0) + y }
   for (const item of next.owned_items) {
     if (item.placement) { item.placement.x_cm -= x; item.placement.y_cm -= y }
   }
@@ -148,14 +159,25 @@ export function resizeWall(room: RoomDraft, wall: number, delta: number): RoomDr
   }
   next.obstacles.forEach((item, index) => {
     const original = room.obstacles[index]
-    if (original.x_cm !== 0 && original.x_cm + original.w_cm !== w) item.x_cm -= x
-    if (original.y_cm !== 0 && original.y_cm + original.d_cm !== d) item.y_cm -= y
+    const wall = radiatorWall(room, original.id)
+    if (wall % 2 === 0) item.x_cm -= x
+    else item.y_cm -= y
   })
   for (const opening of next.openings) {
     opening.offset_cm += [-x, -y, x, y][opening.wall]
     updateWindowClearance(next, opening)
   }
   return next
+}
+
+/** Preserve the wall identity even for deep radiators and corner contact. */
+export function radiatorWall(room: RoomDraft, id: string): number {
+  const stored = room.radiator_walls?.[id]
+  if (stored !== undefined) return stored
+  const item = room.obstacles.find(item => item.id === id)!
+  const [width, depth] = roomSize(room)
+  if (item.w_cm >= item.d_cm) return item.y_cm === 0 ? 0 : item.y_cm + item.d_cm === depth ? 2 : item.x_cm === 0 ? 3 : 1
+  return item.x_cm === 0 ? 3 : item.x_cm + item.w_cm === width ? 1 : item.y_cm === 0 ? 0 : 2
 }
 
 /** Resize the displayed footprint while preserving an item's rotation. */

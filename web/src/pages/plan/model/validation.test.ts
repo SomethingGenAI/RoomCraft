@@ -18,7 +18,7 @@ test('keeps IDs for each invalid item and its window clearance', () => {
   room.keep_free_zones = [{ id: 'window_clearance', x_cm: 50, y_cm: 0, w_cm: 80, d_cm: 10 }]
   room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 40, d_cm: 40, height_cm: 80,
     mode: 'fixed', placement: { x_cm: 60, y_cm: 5, rotation: 0 } }]
-  expect(roomIssues(room)).toContainEqual({ message: 'Chair overlaps a blocked area.', ids: ['chair', 'window_clearance'] })
+  expect(roomIssues(room)).toContainEqual({ code: 'blocked-area', message: 'Chair overlaps a blocked area.', ids: ['chair', 'window_clearance'] })
   room.owned_items[0].placement!.x_cm = 380
   expect(roomIssues(room)).toContainEqual({ message: 'Every item and blocked area must stay inside the room.', ids: ['chair'] })
 })

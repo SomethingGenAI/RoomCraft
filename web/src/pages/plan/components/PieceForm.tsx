@@ -31,7 +31,10 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
   }, [width, depth, height, x, y, right, bottom])
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
-    if (!form.current?.checkValidity()) { setError('Check the measurements.'); return }
+    if (!form.current) return
+    const changed = (event.target as HTMLInputElement).name
+    const fields = Array.from(form.current?.elements ?? []).filter((item): item is HTMLInputElement => item instanceof HTMLInputElement)
+    if (!fields.every(field => (changed === 'right' && field.name === 'x') || (changed === 'bottom' && field.name === 'y') || field.checkValidity())) { setError('Check the measurements.'); return }
     const next = readPiece(room, selection, new FormData(form.current), (event.target as HTMLInputElement).name)
     if (typeof next === 'string') setError(next)
     else { onSave(next); setError('') }
