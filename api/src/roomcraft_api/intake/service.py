@@ -8,14 +8,17 @@ import html
 import json
 import logging
 import re
+import time
+from collections.abc import Collection
 from importlib import resources
 from string import Template
 from typing import Any
 
 from pydantic import ValidationError
 
+from ..api_cost import PlanCostLedger
 from ..config import Settings
-from ..llm import JsonLLM, LLMResult, cost_eur
+from ..llm import JsonLLM, LLMError, LLMResult, SpendLimitReached, cost_eur
 from .catalogue_terms import catalogue_terms
 from .models import Category, IntakeRequest, IntakeResponse, WishExtraction, WishProfile
 
@@ -91,6 +94,7 @@ def check_extraction(
     reasons: list[str],
     version: str,
     selected: list[Category] | None = None,
+    available_categories: Collection[str] | None = None,
 ) -> IntakeResponse:
     """Code-side rules; each correction is recorded as a rejection reason for the logs.
 
@@ -111,62 +115,118 @@ def check_extraction(
         reasons.append("selected_must_have_kept")
     if set(chosen) & set(extraction.owned_items):
         reasons.append("selected_removed_from_owned")
-    owned = set(extraction.owned_items) - set(chosen)
-    if owned & set(extraction.must_haves + extraction.nice_to_haves):
-        reasons.append("owned_removed_from_wanted")
-    must_haves = _unique(chosen + extraction.must_haves, owned)
+    must_haves = _unique(chosen + extraction.must_haves)
+    if (set(extraction.must_haves) & set(extraction.owned_items)) - set(chosen):
+        reasons.append("must_have_kept_over_unmeasured_owned")
+    owned = set(extraction.owned_items) - set(must_haves)
+    if owned & set(extraction.nice_to_haves):
+        reasons.append("nice_to_have_kept_over_unmeasured_owned")
     data = extraction.model_dump(include=set(WishProfile.model_fields))
     profile = WishProfile.model_validate(
         {
             **{key: _unique(value) for key, value in data.items()},
             "must_haves": must_haves,
-            "nice_to_haves": _unique(extraction.nice_to_haves, owned | set(must_haves)),
-            "owned_items": _unique(extraction.owned_items, set(chosen)),
+            "nice_to_haves": _unique(extraction.nice_to_haves, set(must_haves)),
+            "owned_items": _unique(extraction.owned_items, set(must_haves)),
         }
     )
     return IntakeResponse(
         reply=reply,
         follow_up_question=question,
         profile=profile,
-        catalogue=catalogue_terms(profile),
+        catalogue=catalogue_terms(profile, available=available_categories),
         prompt_version=version,
     )
 
 
-def run_intake(request: IntakeRequest, llm: JsonLLM, settings: Settings) -> IntakeResponse:
+def run_intake(
+    request: IntakeRequest,
+    llm: JsonLLM,
+    settings: Settings,
+    *,
+    available_categories: Collection[str] | None = None,
+    ledger: PlanCostLedger | None = None,
+) -> IntakeResponse:
+    """One intake turn. With ``ledger``, every model attempt reserves from it first."""
     version = settings.wish_intake_prompt_version
     prompt = render_prompt(request, load_prompt(version))
     schema = response_schema()
     reasons: list[str] = []
     calls: list[LLMResult] = []
+    # Requests sent to Gemini: the client's busy retries and fallback included, and failed
+    # calls too (their count comes with the error). A refused attempt sent nothing.
+    requests, failure, started = 0, None, time.monotonic()
     try:
         for _ in range(1 + settings.llm_max_malformed_retries):
-            calls.append(llm.generate_json(prompt, schema))
+            try:
+                calls.append(llm.generate_json(prompt, schema, ledger=ledger))
+            except SpendLimitReached as error:
+                failure = "spend_limit"
+                requests += error.requests_sent
+                raise
+            except LLMError as error:
+                failure = f"llm_error:{type(error.__cause__ or error).__name__}"
+                requests += error.requests_sent
+                raise
+            requests += calls[-1].requests
             try:
                 extraction = WishExtraction.model_validate_json(calls[-1].text)
                 break
             except ValidationError:
                 reasons.append("malformed_output")
         else:
+            failure = "malformed_output_exhausted"
             raise IntakeFailed
-        return check_extraction(extraction, reasons, version, request.must_have)
+        return check_extraction(
+            extraction, reasons, version, request.must_have, available_categories
+        )
     finally:
-        _log(version, calls, reasons, settings)
+        elapsed_ms = round((time.monotonic() - started) * 1000)
+        _log(version, calls, requests, elapsed_ms, reasons, failure, settings, ledger)
 
 
-def _log(version: str, calls: list[LLMResult], reasons: list[str], settings: Settings) -> None:
-    """Per-request metrics for K6. No wish text or other personal data."""
+def _known_sum(values: list[int | None], complete: bool) -> int | None:
+    """Sum of measured values, or None when any attempt's value is unknown (never a fake 0)."""
+    if not complete or not values or None in values:
+        return None
+    return sum(value for value in values if value is not None)
+
+
+def _log(
+    version: str,
+    calls: list[LLMResult],
+    requests: int,
+    elapsed_ms: int,
+    reasons: list[str],
+    failure: str | None,
+    settings: Settings,
+    ledger: PlanCostLedger | None = None,
+) -> None:
+    """Per-request metrics for K6. No wish text or other personal data.
+
+    ``model_calls`` counts every request sent, including the client's busy retries, the
+    fallback and calls that failed before a response. Usage and cost are None (unknown) when
+    any request returned no usage, e.g. a retried or timed-out one; ``ledger_eur`` still holds
+    the conservative reservation for it.
+    """
+    complete = len(calls) == requests
     costs = [cost_eur(call, settings) for call in calls]
     record = {
         "event": "wish_intake",
         "prompt_version": version,
         "model": calls[-1].model if calls else settings.llm_model,
-        "model_calls": len(calls),
-        "latency_ms": sum(call.latency_ms for call in calls),
-        "prompt_tokens": sum(call.prompt_tokens or 0 for call in calls),
-        "output_tokens": sum(call.output_tokens or 0 for call in calls),
-        "cost_eur": None if None in costs or not costs else round(sum(costs), 6),
+        "model_calls": requests,
+        "latency_ms": elapsed_ms,
+        "model_latency_ms": sum(call.latency_ms for call in calls),
+        "prompt_tokens": _known_sum([call.prompt_tokens for call in calls], complete),
+        "output_tokens": _known_sum([call.output_tokens for call in calls], complete),
+        "cost_eur": None
+        if not complete or not costs or None in costs
+        else round(sum(c for c in costs if c is not None), 6),
         "rejection_reasons": reasons,
-        "resolved_by": "rule" if reasons else None,
+        "failure": failure,
+        # Reserved plus settled EUR on this request's ledger: an upper bound, not an invoice.
+        "ledger_eur": None if ledger is None else str(ledger.accounted_eur),
+        "resolved_by": "rule" if reasons and failure is None else None,
     }
     log.info(json.dumps(record))

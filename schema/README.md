@@ -1,7 +1,18 @@
 # RoomCraft shared schema (v1)
 
+The additive CatalogueMedia and recommendation/RAG request/result
+contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
+media rights and style ranking remain distinct; none replaces plan verification. The unused
+proposed theme schema/tooling is preserved on [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
+with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
+Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
+
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
+
+`CatalogueView` and `StyleRecommendationsRequest/Response` also define the database-backed
+HTTP boundary for Picks/Furnish. The browser sends style text, IDs and revisions; it never
+supplies vectors or approved facts. See [the import and HTTP runbook](../docs/live-catalogue.md).
 
 **Source of truth: the Pydantic models in `roomcraft_schema/`.** Everything in
 `json/` and `ts/` is generated. Don't edit it by hand; CI fails if it is out of date.
@@ -16,6 +27,7 @@ roomcraft_schema/   Pydantic models (edit these)
   solving.py        bounded placement/recovery outcomes and structured feedback
   commerce.py       trusted purchase lines, delivery rules and order summaries
   installation.py   quantified wall anchors and user-confirmed permitted wall spans
+  catalogue.py      source evidence, review policy, eligibility and complete assembly recipes
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
 examples/           a valid room, a verified plan and a rejected plan
@@ -78,12 +90,36 @@ full-side anchors currently require horizontal/vertical walls even inside diagon
 Purchase lines keep complete assemblies indivisible. Trusted delivery rules support order
 pricing, package limits and exact basket quotes; explicit self-transport is a separate mode.
 Missing delivery evidence never means free shipping. Changes to source facts, mode/store or
-protected assemblies invalidate verification. Source acquisition and approval policy are
-separate catalogue work; these contract types do not approve retailer data.
+protected assemblies invalidate verification. Source acquisition is separate work; these
+contract types do not approve retailer data.
 
 Boundary owners: Nam/Luis (A), Ishani (B); human boundary review remains pending.
 
+## Catalogue intake
+
+`CatalogueFile` contains typed source records, policy and delivery evidence. Missing/unverified
+required facts remain ineligible research data. `CatalogueValidation` releases trusted snapshots
+only after content-bound review, expiry, destination, assembly and clearance checks. A record
+can be structurally valid while releasing no solver product. See [intake and local
+storage](../data/catalogue/README.md).
+
+Mechanical motion and provisional human-use allowances remain distinct. `motion_with_allowance`
+requires an explicit supported extension bound plus a category-matched fixed allowance; exact
+rational conversion precedes outward rounding. Neither the source depth nor a drawer stop alone
+establishes travel. Accepted one-person bed profiles change only reviewed approach-side use
+space; they do not erase moving/installation facts or renew source timestamps.
+
+Complete assemblies charge every required component and keep original purchase identities.
+Several exact basket quotes remain separate validated options until backend selection resolves
+one complete basket. All resulting plans still require the independent engine checks. No
+new agent-facing catalogue approval or policy tool is introduced.
+
 ## Commands
+
+Intake request/response contracts are shared in roomcraft_schema/intake.py and generated
+into JSON/TypeScript with the room/plan contracts. API compatibility imports use the same
+classes. The private model extraction and prompts remain API-owned; see the
+[intake/catalogue boundary](../docs/intake-catalogue-boundary.md).
 
 ```bash
 uv sync                      # from the repo root; schema/ is a uv workspace member
@@ -97,3 +133,15 @@ npm ci && npm run gen:ts
 
 Frontend: `import type { Room, Plan } from "../schema/ts/roomcraft";`
 Python: `from roomcraft_schema import Room, Plan`
+
+## Catalogue retrieval contracts (ROO-34)
+
+The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
+model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds
+its complete replacement plan to independent verification and delivered savings. These are
+validated backend results; a model may propose IDs/preferences but cannot supply fit or budget
+acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
+Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
+Ishani (B); human integration review is pending.
+
+Request-only normalized aliases are deduplicated in input order only for at most seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.

@@ -16,12 +16,28 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from roomcraft_schema import (  # noqa: E402
+    AlternativeSearchResult,
+    CatalogueFile,
+    CatalogueMedia,
+    CatalogueRAGContext,
+    CatalogueRecommendationRequest,
+    CatalogueRecommendations,
+    CatalogueValidation,
+    CatalogueView,
     CheckReport,
+    EmbeddingVector,
+    IntakeRequest,
+    IntakeResponse,
     Plan,
+    PlanRequest,
+    PlanResponse,
+    RankingResult,
     RecoveryResult,
     Room,
     SolveLimits,
     SolveResult,
+    StyleRecommendationsRequest,
+    StyleRecommendationsResponse,
     VerificationContext,
 )
 
@@ -40,6 +56,10 @@ def _strip_field_titles(node: object, keep: bool = True):
                 continue
             if key == "$defs":
                 out[key] = {name: _strip_field_titles(d, keep=True) for name, d in value.items()}
+            elif key == "properties":
+                # Property names are data, including a real field named "title". Only
+                # strip the metadata inside each property's schema descriptor.
+                out[key] = {name: _strip_field_titles(d, keep=False) for name, d in value.items()}
             else:
                 out[key] = _strip_field_titles(value, keep=False)
         return out
@@ -53,11 +73,27 @@ def render() -> dict[str, str]:
     models = (
         (Room, "room"),
         (Plan, "plan"),
+        (IntakeRequest, "intake-request"),
+        (IntakeResponse, "intake-response"),
+        (PlanRequest, "plan-request"),
+        (PlanResponse, "plan-response"),
         (VerificationContext, "verification-context"),
         (CheckReport, "check-report"),
         (SolveLimits, "solve-limits"),
         (SolveResult, "solve-result"),
         (RecoveryResult, "recovery-result"),
+        (CatalogueFile, "catalogue"),
+        (CatalogueView, "catalogue-view"),
+        (StyleRecommendationsRequest, "style-recommendations-request"),
+        (StyleRecommendationsResponse, "style-recommendations-response"),
+        (CatalogueMedia, "catalogue-media"),
+        (CatalogueRecommendationRequest, "catalogue-recommendation-request"),
+        (CatalogueRecommendations, "catalogue-recommendations"),
+        (CatalogueRAGContext, "catalogue-rag-context"),
+        (CatalogueValidation, "catalogue-validation"),
+        (EmbeddingVector, "embedding-vector"),
+        (RankingResult, "ranking-result"),
+        (AlternativeSearchResult, "alternative-search-result"),
     )
     for model, name in models:
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))
@@ -89,10 +125,10 @@ def main() -> int:
     for name, text in render().items():
         path = OUT / name
         if check:
-            if not path.exists() or path.read_text() != text:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(name)
         else:
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8", newline="\n")
     if stale:
         print(
             f"Out of date: {', '.join(stale)}. Run: python scripts/export_json_schema.py",

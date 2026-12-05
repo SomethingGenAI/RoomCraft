@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/ranking-result.schema.json",
+  "$defs": {
+    "EmbeddingSpace": {
+      "additionalProperties": false,
+      "description": "Exact provider/model revision and preprocessing recipe shared by image/text vectors.\n\nThe producer must confirm multimodal compatibility before using a real model.\nMerely constructing this metadata is not evidence of provider access or quality.",
+      "properties": {
+        "provider": {
+          "const": "google",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_revision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "maximum": 8192,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "recipe_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "model_revision",
+        "dimensions",
+        "recipe_id"
+      ],
+      "title": "EmbeddingSpace",
+      "type": "object"
+    },
+    "RankedProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "cosine_similarity",
+        "unit_price_cents"
+      ],
+      "title": "RankedProduct",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "catalogue_snapshot": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "space": {
+      "$ref": "#/$defs/EmbeddingSpace"
+    },
+    "hits": {
+      "items": {
+        "$ref": "#/$defs/RankedProduct"
+      },
+      "type": "array"
+    },
+    "excluded": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "enum": [
+            "INELIGIBLE",
+            "MISSING_IMAGE_HASH",
+            "MISSING_EMBEDDING",
+            "STALE_IMAGE",
+            "WRONG_SPACE",
+            "WRONG_INPUT_KIND",
+            "CATEGORY_FILTER",
+            "PRICE_FILTER",
+            "USER_EXCLUDED"
+          ],
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "catalogue_snapshot",
+    "space",
+    "hits",
+    "excluded"
+  ],
+  "title": "RankingResult",
+  "type": "object"
+}

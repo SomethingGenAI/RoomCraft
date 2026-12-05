@@ -2,10 +2,10 @@ name: backend
 
 on:
   pull_request:
-    paths: ["api/**", "solver/**", "schema/**", "pyproject.toml", "uv.lock", ".github/workflows/backend.yml"]
+    paths: ["api/**", "solver/**", "schema/**", "data/catalogue/**", "pyproject.toml", "uv.lock", ".gitattributes", ".github/workflows/backend.yml"]
   push:
     branches: [main]
-    paths: ["api/**", "solver/**", "schema/**", "pyproject.toml", "uv.lock", ".github/workflows/backend.yml"]
+    paths: ["api/**", "solver/**", "schema/**", "data/catalogue/**", "pyproject.toml", "uv.lock", ".gitattributes", ".github/workflows/backend.yml"]
 
 permissions:
   contents: read
@@ -13,6 +13,19 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: roomcraft
+          POSTGRES_PASSWORD: roomcraft
+          POSTGRES_DB: roomcraft_catalogue_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U roomcraft -d roomcraft_catalogue_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ROOMCRAFT_TEST_DATABASE_URL: postgresql://roomcraft:roomcraft@127.0.0.1:5432/roomcraft_catalogue_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -20,3 +33,26 @@ jobs:
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run pytest
+
+  windows-smoke:
+    runs-on: windows-latest
+    steps:
+      - run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Native OR-Tools load and solve
+        run: >-
+          uv run python -c "from ortools.sat.python import cp_model;
+          m=cp_model.CpModel(); x=m.new_int_var(0,1,'x'); m.add(x==1);
+          s=cp_model.CpSolver(); assert s.solve(m)==cp_model.OPTIMAL and s.value(x)==1"
+      - run: uv run pytest api/tests/test_catalogue_acquire_platform.py schema/tests
+      - name: Agent input and catalogue recovery
+        run: uv run pytest api/tests/test_intake_boundary.py api/tests/test_agent_loop.py api/tests/test_agent_catalogue_flow.py
+      - name: Conflict diagnostics and UTF-8 output
+        run: >-
+          uv run pytest solver/tests/test_conflict_diagnostics.py
+          api/tests/test_catalogue_refresh.py api/tests/test_catalogue_availability.py
+      - name: Reviewed catalogue integrity on Windows
+        if: hashFiles('api/tests/test_expanded_catalogue_artifact.py') != ''
+        run: uv run pytest api/tests/test_expanded_catalogue_artifact.py

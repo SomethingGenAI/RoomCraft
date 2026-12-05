@@ -1,0 +1,1764 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/alternative-search-result.schema.json",
+  "$defs": {
+    "AlternativeAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "solver_candidates": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "elapsed_s": {
+          "default": 0,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "product_id",
+        "outcome"
+      ],
+      "title": "AlternativeAttempt",
+      "type": "object"
+    },
+    "CatalogueItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source": {
+          "const": "catalogue",
+          "type": "string"
+        },
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/ProductSnapshot"
+        },
+        "role": {
+          "enum": [
+            "must_have",
+            "optional"
+          ],
+          "type": "string"
+        },
+        "priority": {
+          "description": "1 = most important. Unique within a plan. The revision rule drops the optional item with the highest number first.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pinned": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "product_id",
+        "snapshot",
+        "role",
+        "priority"
+      ],
+      "title": "CatalogueItem",
+      "type": "object"
+    },
+    "CheaperAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "delivered_savings_cents": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_difference_cents": {
+          "type": "integer"
+        },
+        "size_difference": {
+          "$ref": "#/$defs/SizeDifference"
+        },
+        "result": {
+          "$ref": "#/$defs/SolveResult"
+        },
+        "context": {
+          "$ref": "#/$defs/VerificationContext"
+        }
+      },
+      "required": [
+        "product_id",
+        "cosine_similarity",
+        "delivered_savings_cents",
+        "unit_price_difference_cents",
+        "size_difference",
+        "result",
+        "context"
+      ],
+      "title": "CheaperAlternative",
+      "type": "object"
+    },
+    "CheckPolicy": {
+      "additionalProperties": false,
+      "description": "Explicit, versioned domain choices; no implicit production defaults.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "walkway_width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "standing_headroom_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres, > 0.",
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom."
+        },
+        "grid_cm": {
+          "const": 5,
+          "default": 5,
+          "type": "integer"
+        },
+        "window_clearance_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "radiator_clearance_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "allowed_rotations": {
+          "items": {
+            "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "max_grid_nodes": {
+          "default": 250000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "walkway_width_cm",
+        "window_clearance_cm",
+        "radiator_clearance_cm",
+        "allowed_rotations"
+      ],
+      "title": "CheckPolicy",
+      "type": "object"
+    },
+    "CheckReport": {
+      "additionalProperties": false,
+      "description": "An incomplete check or input mismatch never passes.",
+      "properties": {
+        "checker_version": {
+          "type": "string"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "input_hash": {
+          "type": "string"
+        },
+        "context_hash": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "total_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_issues": {
+          "items": {
+            "$ref": "#/$defs/InputIssue"
+          },
+          "type": "array"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Violation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "checker_version",
+        "checked_at",
+        "input_hash",
+        "context_hash",
+        "complete",
+        "passed",
+        "total_cents"
+      ],
+      "title": "CheckReport",
+      "type": "object"
+    },
+    "DeliveryBand": {
+      "additionalProperties": false,
+      "description": "An explicit half-open price interval; a gap means no supported quote.",
+      "properties": {
+        "min_subtotal_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_subtotal_cents",
+        "fee_cents"
+      ],
+      "title": "DeliveryBand",
+      "type": "object"
+    },
+    "DeliveryBasketLine": {
+      "additionalProperties": false,
+      "description": "One purchased SKU in an exact retailer basket quote; money is EUR cents.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "unit_price_cents"
+      ],
+      "title": "DeliveryBasketLine",
+      "type": "object"
+    },
+    "DeliveryContext": {
+      "additionalProperties": false,
+      "description": "Backend-owned tariffs and product grouping, never supplied by an agent.",
+      "properties": {
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "rules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryRule"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_rule_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_terms": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryProductTerms"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "postal_code",
+        "rules",
+        "product_rule_ids"
+      ],
+      "title": "DeliveryContext",
+      "type": "object"
+    },
+    "DeliveryLimits": {
+      "additionalProperties": false,
+      "description": "Inclusive ceilings, all enforced simultaneously against packed goods.",
+      "properties": {
+        "max_order_weight_g": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_order_volume_cm3": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_weight_g": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_volume_cm3": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_length_cm": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_package_dimensions_cm": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "DeliveryLimits",
+      "type": "object"
+    },
+    "DeliveryOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "subtotal_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fee_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tariff_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge_cents": {
+          "default": 0,
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "retailer_id",
+        "item_ids",
+        "subtotal_cents",
+        "fee_cents"
+      ],
+      "title": "DeliveryOrder",
+      "type": "object"
+    },
+    "DeliveryPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "w_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "d_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "h_cm": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weight_g": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "h_cm",
+        "weight_g"
+      ],
+      "title": "DeliveryPackage",
+      "type": "object"
+    },
+    "DeliveryProductTerms": {
+      "additionalProperties": false,
+      "description": "Trusted sourced terms for one sellable unit, including all of its packages.",
+      "properties": {
+        "reference_price_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/DeliveryPackage"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "title": "DeliveryProductTerms",
+      "type": "object"
+    },
+    "DeliveryRule": {
+      "additionalProperties": false,
+      "description": "One validated fulfilment group; unsupported conditional tariffs remain ineligible.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "country": {
+          "const": "DE",
+          "default": "DE",
+          "type": "string"
+        },
+        "postal_codes": {
+          "description": "Listed destinations; empty only with country_scope.",
+          "items": {
+            "pattern": "^[0-9]{5}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "country_scope": {
+          "anyOf": [
+            {
+              "const": "DE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit Germany-wide tariff scope instead of listed postcodes."
+        },
+        "postal_code_surcharges": {
+          "description": "Additional EUR cents charged once per order at a listed postcode, on top of the base tariff and any per-unit product surcharges.",
+          "patternProperties": {
+            "^[0-9]{5}$": {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "mode": {
+          "enum": [
+            "per_order",
+            "per_item"
+          ],
+          "type": "string"
+        },
+        "fee_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "free_at_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "subtotal_bands": {
+          "items": {
+            "$ref": "#/$defs/DeliveryBand"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "subtotal_basis": {
+          "default": "purchase",
+          "enum": [
+            "purchase",
+            "reference"
+          ],
+          "type": "string"
+        },
+        "regular_price_only": {
+          "default": false,
+          "description": "Require each purchase price to equal its sourced regular/reference price; discounted or second-chance purchases cannot inherit this tariff.",
+          "type": "boolean"
+        },
+        "product_surcharges": {
+          "default": false,
+          "type": "boolean"
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryLimits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exact_basket": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DeliveryBasketLine"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact purchased SKU quantities and unit prices for this retailer's entire selected basket, after expanding assemblies. None means a general sourced tariff. An exact quote cannot cover subsets, supersets, changed prices or split service groups."
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "mode"
+      ],
+      "title": "DeliveryRule",
+      "type": "object"
+    },
+    "DeliverySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/DeliveryOrder"
+          },
+          "type": "array"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "product_subtotal_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "postal_code",
+        "orders"
+      ],
+      "title": "DeliverySummary",
+      "type": "object"
+    },
+    "InputIssue": {
+      "additionalProperties": false,
+      "description": "A mismatch with trusted state, distinct from a measured geometric violation.",
+      "properties": {
+        "code": {
+          "enum": [
+            "ROOM_MISMATCH",
+            "BUDGET_CHANGED",
+            "CATALOGUE_MISMATCH",
+            "UNKNOWN_PRODUCT",
+            "PRODUCT_CHANGED",
+            "MISSING_REQUIRED_ITEM",
+            "OWNED_ITEM_CHANGED",
+            "PIN_CHANGED",
+            "ROTATION_NOT_ALLOWED",
+            "MISSING_ACCESS_SIDE",
+            "MISSING_ANCHOR_PERMISSION",
+            "INVALID_ENTRANCE",
+            "GRID_LIMIT",
+            "DELIVERY_MISMATCH"
+          ],
+          "type": "string"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "title": "InputIssue",
+      "type": "object"
+    },
+    "ItemPlacement": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "x_cm": {
+          "description": "Left edge of the footprint after rotation.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y_cm": {
+          "description": "Top edge of the footprint after rotation.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rotation": {
+          "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item",
+        "x_cm",
+        "y_cm",
+        "rotation"
+      ],
+      "title": "ItemPlacement",
+      "type": "object"
+    },
+    "OwnedRef": {
+      "additionalProperties": false,
+      "description": "Reference to an owned item in the room. Its size and position come from the room.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source": {
+          "const": "owned",
+          "type": "string"
+        },
+        "owned_item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "owned_item_id"
+      ],
+      "title": "OwnedRef",
+      "type": "object"
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "room_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "room_revision": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "catalogue_snapshot": {
+          "description": "Identifies the catalogue version used (format: see docs/decisions.md).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "budget_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliverySummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Order-level delivery. None retains legacy per-item snapshot fees."
+        },
+        "items": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "catalogue": "#/$defs/CatalogueItem",
+                "owned": "#/$defs/OwnedRef"
+              },
+              "propertyName": "source"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/CatalogueItem"
+              },
+              {
+                "$ref": "#/$defs/OwnedRef"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "preferences": {
+          "items": {
+            "$ref": "#/$defs/Preference"
+          },
+          "type": "array"
+        },
+        "placements": {
+          "items": {
+            "$ref": "#/$defs/ItemPlacement"
+          },
+          "type": "array"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Empty until the plan has been checked."
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "room_id",
+        "room_revision",
+        "catalogue_snapshot",
+        "budget_cents",
+        "items"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "Preference": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "near",
+            "far_from",
+            "facing",
+            "against_wall"
+          ],
+          "type": "string"
+        },
+        "item": {
+          "description": "Plan item the preference is about.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+        },
+        "weight": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "item",
+        "weight"
+      ],
+      "title": "Preference",
+      "type": "object"
+    },
+    "ProductSnapshot": {
+      "additionalProperties": false,
+      "description": "Product data as it was when the plan was made. Prices change; plans stay reproducible.",
+      "properties": {
+        "w_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "d_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoring"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "front_clearance_cm": {
+          "description": "Free space needed in front, e.g. for doors or drawers. 0 if none.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local left edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "back_clearance_cm": {
+          "default": 0,
+          "description": "Operating space behind the true local front.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right_clearance_cm": {
+          "default": 0,
+          "description": "Operating space outside the local right edge.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delivery_mode": {
+          "default": "per_item",
+          "enum": [
+            "per_item",
+            "order"
+          ],
+          "type": "string"
+        },
+        "delivery_fee_cents": {
+          "description": "Per-item fee in legacy mode. Must be zero in order mode; the trusted order quotation then supplies delivery charges.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "purchase_lines": {
+          "items": {
+            "$ref": "#/$defs/PurchaseLine"
+          },
+          "maxItems": 33,
+          "type": "array"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "height_cm",
+        "front_clearance_cm",
+        "price_cents",
+        "delivery_fee_cents",
+        "price_checked_at"
+      ],
+      "title": "ProductSnapshot",
+      "type": "object"
+    },
+    "PurchaseIdentity": {
+      "additionalProperties": false,
+      "description": "Original SKU and quantity bound to a user-pinned assembly, independent of prices.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity"
+      ],
+      "title": "PurchaseIdentity",
+      "type": "object"
+    },
+    "PurchaseLine": {
+      "additionalProperties": false,
+      "description": "One exact SKU in an indivisible, reviewed furniture assembly.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_checked_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "delivery_terms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryProductTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "title",
+        "product_url",
+        "unit_price_cents",
+        "price_checked_at"
+      ],
+      "title": "PurchaseLine",
+      "type": "object"
+    },
+    "SizeDifference": {
+      "additionalProperties": false,
+      "description": "Replacement minus original dimensions; positive means larger.",
+      "properties": {
+        "w_cm": {
+          "type": "integer"
+        },
+        "d_cm": {
+          "type": "integer"
+        },
+        "height_cm": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "height_cm"
+      ],
+      "title": "SizeDifference",
+      "type": "object"
+    },
+    "SolveResult": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "infeasible",
+            "timeout",
+            "search_limit",
+            "invalid_input",
+            "error"
+          ],
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "attempts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "elapsed_s": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "conflicts": {
+          "description": "Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.",
+          "items": {
+            "$ref": "#/$defs/Violation"
+          },
+          "type": "array"
+        },
+        "grid_search_attempted": {
+          "default": false,
+          "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",
+          "type": "boolean"
+        },
+        "rejected_candidates": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_candidate_rejection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "candidate_rejection_codes": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "OUT_OF_ROOM",
+              "ITEM_OVERLAP",
+              "OBSTACLE_OVERLAP",
+              "KEEP_FREE_BLOCKED",
+              "DOOR_SWING_BLOCKED",
+              "CLEARANCE_BLOCKED",
+              "WINDOW_BLOCKED",
+              "CEILING_TOO_LOW",
+              "ANCHOR_WALL_UNAVAILABLE",
+              "INSTALLATION_CLEARANCE_BLOCKED",
+              "NO_WALKWAY",
+              "OVER_BUDGET",
+              "MISSING_MUST_HAVE",
+              "UNPLACED_ITEM"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "elapsed_s",
+        "reason"
+      ],
+      "title": "SolveResult",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "checker_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "input_hash": {
+          "description": "compute_input_hash() of the room and plan inputs this result was made for.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "context_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trusted verification context identity. Legacy records require rechecking."
+        },
+        "total_cents": {
+          "description": "Product prices plus order charges or legacy per-item delivery.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Violation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "checker_version",
+        "checked_at",
+        "input_hash",
+        "total_cents"
+      ],
+      "title": "Verification",
+      "type": "object"
+    },
+    "VerificationContext": {
+      "additionalProperties": false,
+      "description": "Authoritative constraints, independent of what a candidate plan claims.\n\nOnly eligible, already validated catalogue entries belong in products. This is a\nchecker input, not a catalogue importer or a shortcut around catalogue eligibility.\nAccess sides are in each item's local frame and rotate with the furniture.",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/CheckPolicy"
+        },
+        "budget_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "catalogue_snapshot": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "products": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/ProductSnapshot"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_item_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pinned_placements": {
+          "items": {
+            "$ref": "#/$defs/ItemPlacement"
+          },
+          "type": "array"
+        },
+        "pinned_product_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "pinned_assemblies": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "$ref": "#/$defs/PurchaseIdentity"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "access_sides": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "enum": [
+                  "front",
+                  "left",
+                  "back",
+                  "right"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "entrance_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy",
+        "budget_cents",
+        "catalogue_snapshot",
+        "products",
+        "access_sides",
+        "entrance_id"
+      ],
+      "title": "VerificationContext",
+      "type": "object"
+    },
+    "Violation": {
+      "additionalProperties": false,
+      "description": "Structured finding. User-facing text is written from these numbers, never generated.",
+      "properties": {
+        "code": {
+          "enum": [
+            "OUT_OF_ROOM",
+            "ITEM_OVERLAP",
+            "OBSTACLE_OVERLAP",
+            "KEEP_FREE_BLOCKED",
+            "DOOR_SWING_BLOCKED",
+            "CLEARANCE_BLOCKED",
+            "WINDOW_BLOCKED",
+            "CEILING_TOO_LOW",
+            "ANCHOR_WALL_UNAVAILABLE",
+            "INSTALLATION_CLEARANCE_BLOCKED",
+            "NO_WALKWAY",
+            "OVER_BUDGET",
+            "MISSING_MUST_HAVE",
+            "UNPLACED_ITEM"
+          ],
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Opening, obstacle or item the violation is against."
+        },
+        "amount_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "E.g. how far a wardrobe reaches into a door swing."
+        },
+        "amount_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "E.g. how far the plan is over budget."
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Violation",
+      "type": "object"
+    },
+    "WallAnchoring": {
+      "additionalProperties": false,
+      "description": "Floor-standing furniture with one wall restraint side and explicit wall gaps.\n\nThe entire side and the gap to the wall are reserved, conservatively. An explicit\nclearance_above_cm adds a permanent installed-headroom/manufacturer minimum-ceiling\nrequirement across that envelope. None records no additional installed constraint,\nnot a sourced zero. Temporary assembly/tool space and the assembly/tilting path\nare outside final-layout verification; geometry does not certify fixing strength.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_gap_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "clearance_above_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "side",
+        "min_gap_cm",
+        "max_gap_cm"
+      ],
+      "title": "WallAnchoring",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "complete",
+        "limited",
+        "invalid_input",
+        "error"
+      ],
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "source_report": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CheckReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "alternatives": {
+      "items": {
+        "$ref": "#/$defs/CheaperAlternative"
+      },
+      "type": "array"
+    },
+    "attempts": {
+      "items": {
+        "$ref": "#/$defs/AlternativeAttempt"
+      },
+      "type": "array"
+    },
+    "excluded": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+      },
+      "type": "object"
+    },
+    "elapsed_s": {
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "required": [
+    "status",
+    "reason",
+    "elapsed_s"
+  ],
+  "title": "AlternativeSearchResult",
+  "type": "object"
+}

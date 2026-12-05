@@ -1,5 +1,6 @@
 """All runtime settings come from environment variables or .env (see .env.example)."""
 
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,6 +24,28 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-3.8-flash"
     llm_fallback_model: str | None = None
     embedding_model: str = "gemini-embedding-2"
+    # This adapter requires the confirmed multimodal model revision, not an alias alone.
+    embedding_model_revision: str = "2"
+    embedding_dimensions: int = 768
+    embedding_timeout_s: float = Field(default=20, gt=0, le=120, allow_inf_nan=False)
+    embedding_max_retries: int = Field(default=0, ge=0, le=2)
+    embedding_retry_delay_s: float = Field(default=1, ge=0, le=10, allow_inf_nan=False)
+    embedding_max_image_bytes: int = Field(default=2_000_000, gt=0, le=10_000_000)
+    embedding_max_text_bytes: int = Field(default=8_000, gt=0, le=8_000)
+    embedding_max_requests: int = Field(default=200, gt=0, le=10_000)
+    # Offline precomputation budget in USD; this is not the full plan's EUR/K6 cost.
+    embedding_spend_cap_usd: Decimal = Field(default=Decimal("0.05"), gt=0)
+    embedding_text_usd_per_million_tokens: Decimal = Field(default=Decimal("0.20"), gt=0)
+    embedding_image_usd_per_million_tokens: Decimal = Field(default=Decimal("0.45"), gt=0)
+    # Reserve at least the documented per-request token ceiling, even if usage is absent.
+    embedding_reservation_tokens: int = Field(default=8192, ge=8192)
+    catalogue_like_weight: float = Field(default=0.5, ge=0, le=5, allow_inf_nan=False)
+    catalogue_pass_weight: float = Field(default=0.25, ge=0, le=5, allow_inf_nan=False)
+    catalogue_path: Path = Path("data/catalogue/expanded-beta-catalogue.json")
+    # Picks media and the precomputed image vectors the planning service ranks with (ROO-94).
+    # Relative paths resolve from the repository root, like catalogue_path.
+    catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
+    catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
@@ -30,6 +53,15 @@ class Settings(BaseSettings):
     # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
     agent_max_steps: int = Field(default=6, ge=1, le=20)
     agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
+    # One planning request (orchestrator): agent rounds, solve, checks and substitutions share
+    # the time limit. K6: first plan <= 120 s, edit <= 30 s, so the two get separate limits.
+    # 110 s leaves room under 120 s for intake and the response; Vercel's function limit must
+    # be at least as long, or the platform cuts the request off first.
+    plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
+    plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
+    # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
+    agent_prompt_version: int = Field(default=2, ge=1)
+    plan_max_candidates: int = Field(default=20, ge=1, le=200)
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
@@ -37,9 +69,22 @@ class Settings(BaseSettings):
     # Prices for cost logging (K6); cost is logged as unknown while these are unset.
     llm_price_input_eur_per_mtok: float | None = None
     llm_price_output_eur_per_mtok: float | None = None
-    wish_intake_prompt_version: str = "v1"
+    wish_intake_prompt_version: str = "v2"
     session_spend_cap_eur: float = 0.50
+    # Reserved from the operation's ledger before every generation attempt (retries and
+    # fallback included); a reviewed upper bound for one call. Paid calls with a ledger are
+    # blocked while unset. Settled down to the real cost when usage and prices are known.
+    llm_attempt_reserve_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
+    # Operator-reviewed conversion for shared embedding/generation accounting; no assumed rate.
+    api_usd_to_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     cors_origins: list[str] = ["http://localhost:5173"]
+
+    @field_validator("embedding_dimensions")
+    @classmethod
+    def supported_embedding_dimensions(cls, value: int) -> int:
+        if value not in {768, 1536, 3072}:
+            raise ValueError("embedding dimensions must be 768, 1536 or 3072")
+        return value
 
     @field_validator("gemini_api_key", mode="before")
     @classmethod
