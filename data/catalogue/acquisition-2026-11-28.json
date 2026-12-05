@@ -1,0 +1,1771 @@
+{
+  "kind": "unapproved_retailer_candidates",
+  "acquisition": "One-time public page research; source dates/hashes retained. No recurring acquisition authorization implied.",
+  "records": [
+    {
+      "product_id": "ikea_50609750",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:40:50.885721+00:00",
+      "source_sha256": "sha256:cce257c5a54b8a088aff04cc231a3909c4297972a1ef3b41fd9af3d2b72c3fcb",
+      "cache_key": "303a359494578b11ac5e49412ba418f2793e9897ae167cdfe9d3db58fb489332",
+      "candidate_file": "data/catalogue/candidates/ikea_50609750.json",
+      "variant_id": "50609750",
+      "candidate_sha256": "sha256:22ad57f72f85fad5fdbd074a740a9c12fe21978a65471822001bfc11a56a761b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brytning-schreibtisch-gruen__1515768_pe1011581_s5.jpg",
+        "observed_at": "2026-11-28T17:47:59.323138+00:00",
+        "sha256": "sha256:5e896b5361fac91c3235aff0a300d1cb92dab83e6b391f97e7bdcf46aedddf02",
+        "bytes": 66126
+      }
+    },
+    {
+      "product_id": "ikea_59481667",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:40:52.598171+00:00",
+      "source_sha256": "sha256:2e17463e33c7cacd9c45e87c51f792bd17d50005db10417625d7dc055184b66b",
+      "cache_key": "dbc921fe5559b03b2150fba0d1585d4dc419064743d4e9f57da2aadb9448fee2",
+      "candidate_file": "data/catalogue/candidates/ikea_59481667.json",
+      "variant_id": "59481667",
+      "candidate_sha256": "sha256:b04d2098c86b7b38f982fa4a1121fbc54ee845c14dd281f0e39e681e148ff581",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas__1090549_pe862086_s5.jpg",
+        "observed_at": "2026-11-28T17:48:04.724003+00:00",
+        "sha256": "sha256:fad4bd91267191ddc6789a72055106dbc8f1792cfcbe96f9a5778a93224c3cb4",
+        "bytes": 112899
+      }
+    },
+    {
+      "product_id": "ikea_59417252",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s59417252/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:40:54.235575+00:00",
+      "source_sha256": "sha256:5c8898eaa483b2d35ba269181d5c3165244015049d7861f94b957db64bb03b0f",
+      "cache_key": "11e220fde9bc755595d2a305a1f4db45d83e05f215e364b802714495dfb577a1",
+      "candidate_file": "data/catalogue/candidates/ikea_59417252.json",
+      "variant_id": "59417252",
+      "candidate_sha256": "sha256:8b9d4958c86428f1ac7962a5a987027079db1df1cc4957793c5dc851686a57d3",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz__0976094_pe812992_s5.jpg",
+        "observed_at": "2026-11-28T17:48:03.330084+00:00",
+        "sha256": "sha256:df2a00ad911fdb179a9ae7a98fca8a80448e92b32fbd74a26d183bdce6b64197",
+        "bytes": 54697
+      }
+    },
+    {
+      "product_id": "ikea_70214192",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:40:55.659080+00:00",
+      "source_sha256": "sha256:c4bef62de951c5887a1be314e8d8df63efa357745f27fde7517578c7513ace76",
+      "cache_key": "adec4e6d18125d374622499d767bde7fa3816fe5802fcac7fa3f4a6a12ed3bef",
+      "candidate_file": "data/catalogue/candidates/ikea_70214192.json",
+      "variant_id": "70214192",
+      "candidate_sha256": "sha256:8ae70a5221885780322b7bb7223c45a66386f1ebdee2b3d932eef3f7c3830bce",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/malm-schreibtisch-mit-ausziehplatte-weiss__0735980_pe740314_s5.jpg",
+        "observed_at": "2026-11-28T17:48:16.629718+00:00",
+        "sha256": "sha256:6b5a63e19daec1fddcb3f040998869010d7e48447f926ea40acd975c00e04d5a",
+        "bytes": 43173
+      }
+    },
+    {
+      "product_id": "ikea_60484764",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:40:57.605906+00:00",
+      "source_sha256": "sha256:5e9e1964e3d9d4a1c7c7e20c0ac13a3086ee027e94f721fd85b9db03d1acda3d",
+      "cache_key": "2231bec1853b1eeefb610083b8747d1c2ad4f3cf629c0b47e5b719b8355e648c",
+      "candidate_file": "data/catalogue/candidates/ikea_60484764.json",
+      "variant_id": "60484764",
+      "candidate_sha256": "sha256:1400a6382eab1b31516d6cf5734b21cccb2af69a180aeaf6dcde837c179a10c4",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/micke-schreibtisch-eicheneff-wlas__0921229_pe787728_s5.jpg",
+        "observed_at": "2026-11-28T17:48:10.632772+00:00",
+        "sha256": "sha256:c01e9665ed5867aeed781c49ae9a2fa6e4776daed600868b6ac5721d2e4a48fc",
+        "bytes": 116614
+      }
+    },
+    {
+      "product_id": "ikea_39525851",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:00.110389+00:00",
+      "source_sha256": "sha256:d706aea53989bf4f8a5d5860b602c24d5da5b4ea2a3b3fd6213e62077a6e9b51",
+      "cache_key": "504db6d95ebdd2d7efa085981de30b356065b5fa2a28936ca1cea44078b9a36a",
+      "candidate_file": "data/catalogue/candidates/ikea_39525851.json",
+      "variant_id": "39525851",
+      "candidate_sha256": "sha256:1c0768a0b180edfdb3b22a5152be77edcdcc4ba71fa7bd21e96336eb6d85ded2",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-birkenfurnier-weiss__1206000_pe907334_s5.jpg",
+        "observed_at": "2026-11-28T17:47:39.959511+00:00",
+        "sha256": "sha256:0c7e97e3af8861ae584a5f828dd1cbab5f69e13f5677a75c0c85b03f759540b9",
+        "bytes": 50006
+      }
+    },
+    {
+      "product_id": "ikea_20538212",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:02.116473+00:00",
+      "source_sha256": "sha256:56c970c186154db8be070fe7213956fc21f73315dd7d91bf6a1fcfe37ed4d65e",
+      "cache_key": "d34edc673fe33d0d39b908656f2dce20bf8895ef4ae25ace926f667b1f483180",
+      "candidate_file": "data/catalogue/candidates/ikea_20538212.json",
+      "variant_id": "20538212",
+      "candidate_sha256": "sha256:32123bad0b449d884d2bcd931360500e517e4ae9ea3a905e8fe1273e8c85b2e4",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__1329845_pe945275_s5.jpg",
+        "observed_at": "2026-11-28T17:47:20.101869+00:00",
+        "sha256": "sha256:7738625af573597a84840822bcd8d9456da064cdd2a5a2f36b3eab385fefc5e6",
+        "bytes": 89585
+      }
+    },
+    {
+      "product_id": "ikea_90493955",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:03.990959+00:00",
+      "source_sha256": "sha256:308906e0010a9830acdc1195041e6ab654fda5404d6a2d22106a133e4e9aa492",
+      "cache_key": "36490eba8ce983959e647966560d8075bccbfb858f79b54ea077186209717520",
+      "candidate_file": "data/catalogue/candidates/ikea_90493955.json",
+      "variant_id": "90493955",
+      "candidate_sha256": "sha256:7dd4f97f30c3162c86eef3794b712e1475ad25e831c7a6cb6b8b630dbfbf76a9",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/torald-schreibtisch-weiss__1055403_pe847976_s5.jpg",
+        "observed_at": "2026-11-28T17:49:00.379420+00:00",
+        "sha256": "sha256:fd557c4708d6d4de23560598897598e6a35513fb444f92d9f2992e0d40d7780f",
+        "bytes": 58032
+      }
+    },
+    {
+      "product_id": "ikea_10571532",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-eschenachbildung-grau-10571532/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:05.872808+00:00",
+      "source_sha256": "sha256:2922c9cf39925426cfc85fc423975a0bf6e3578f1bc887a47e2a13b0efb68c44",
+      "cache_key": "d376c50a5a32f8eb39c08742fd91be542a273e27ccb8874810df91e2d2dac483",
+      "candidate_file": "data/catalogue/candidates/ikea_10571532.json",
+      "variant_id": "10571532",
+      "candidate_sha256": "sha256:ffc41bebf61d99b7f7a0b1462bf000a0efd2bc43f4aa6e840b28599ef1f02fcc",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/utespelare-gamingschreibtisch-eschenachbildung-grau__1238416_pe918475_s5.jpg",
+        "observed_at": "2026-11-28T17:47:04.236159+00:00",
+        "sha256": "sha256:5a5033c961393f2fadf118aacba21f043f7e3ed8dca9f8081592b931184e0e04",
+        "bytes": 73966
+      }
+    },
+    {
+      "product_id": "ikea_80609744",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:07.374279+00:00",
+      "source_sha256": "sha256:a7326b2d0fdabe03433286d80e0584c14459f50b4fd3f3dbb196264173354ce2",
+      "cache_key": "cd142838b00c2788dcf84667c1d2a0d1bff602bf93fd98498b596c14e3de3584",
+      "candidate_file": "data/catalogue/candidates/ikea_80609744.json",
+      "variant_id": "80609744",
+      "candidate_sha256": "sha256:06dc00f2594e4f0728e24f4bf6014ff6e096bd061c96e4a3f55184e7aa098125",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brytning-schreibtisch-weiss__1515725_pe1011553_s5.jpg",
+        "observed_at": "2026-11-28T17:48:44.671090+00:00",
+        "sha256": "sha256:2b062d3ff595cd54b33d7bcef619a5cf324e050b8f885e32176f2220be65606a",
+        "bytes": 45423
+      }
+    },
+    {
+      "product_id": "ikea_29481659",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:09.138335+00:00",
+      "source_sha256": "sha256:09e460c18b326865d523aca3206099908c53b2077dd6d84cc04d704f30941a0f",
+      "cache_key": "a3794757412261733e1fea83b23fcd27dbfe9af984c10dfd85ce480439f2c6fb",
+      "candidate_file": "data/catalogue/candidates/ikea_29481659.json",
+      "variant_id": "29481659",
+      "candidate_sha256": "sha256:055cc8467d9c022dacbcb08c03faf6a2b1a15c4548c9b9cccda989b6afae74dc",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss__1090539_pe862076_s5.jpg",
+        "observed_at": "2026-11-28T17:47:27.299952+00:00",
+        "sha256": "sha256:5c8ee168ce9442acb5c9f55e6cc57ce6f5472d97e0a2a2a4029a16dfc746897f",
+        "bytes": 60745
+      }
+    },
+    {
+      "product_id": "ikea_69416884",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:11.184996+00:00",
+      "source_sha256": "sha256:f15964eb8d1fc8b68970fcf3161d9dbe48350898c452cedbf7ade47a9137b01f",
+      "cache_key": "2884da9a7c1d6ccd4268c5069078508779be9c7b41a59166fa30f535ba37d874",
+      "candidate_file": "data/catalogue/candidates/ikea_69416884.json",
+      "variant_id": "69416884",
+      "candidate_sha256": "sha256:d5b628a499ea105a2e88552a8f5bd58b8da2b96fdad7c49f9555b9ee42c8f2b0",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz__0977227_pe813470_s5.jpg",
+        "observed_at": "2026-11-28T17:48:15.352246+00:00",
+        "sha256": "sha256:7c2284c70ca628ab82625276bc9bc7cc2e45079a7a4fce7a6ce0563b1ea0cd35",
+        "bytes": 59947
+      }
+    },
+    {
+      "product_id": "ikea_60214159",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:12.957686+00:00",
+      "source_sha256": "sha256:e9a98f017663feedae52960f069de4dff22ec5c9b32df80aacad10a35768177b",
+      "cache_key": "2ecf1c36cce173d2b303b4fdadcb4505cbd5d39d53aee1db0b9b0698fa8fbb82",
+      "candidate_file": "data/catalogue/candidates/ikea_60214159.json",
+      "variant_id": "60214159",
+      "candidate_sha256": "sha256:8466b6262f6a31a2016bc5f26f24d86316cb1619bae5cb8ed0a87f22e658cc4b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/malm-schreibtisch-weiss__0735975_pe740309_s5.jpg",
+        "observed_at": "2026-11-28T17:48:06.177300+00:00",
+        "sha256": "sha256:7c859c890fea98c1b0cda3d66fa8ba1fed2f6928c1aba3c888dce3aefa3bb271",
+        "bytes": 72759
+      }
+    },
+    {
+      "product_id": "ikea_80484763",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:14.720736+00:00",
+      "source_sha256": "sha256:af7084ecfc34913d4bbadf80ffde2a1631bb3955e82c058b8b397767d2096d4b",
+      "cache_key": "7dbdd8eaf2024c44391bfe01ddb9c04bb7efc88dda38a5238dfa2aa57d516903",
+      "candidate_file": "data/catalogue/candidates/ikea_80484763.json",
+      "variant_id": "80484763",
+      "candidate_sha256": "sha256:e3f0bea503c20cabaa6102064c06271b4c0b6f1a33e79d203cb61cbcd43d15a7",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/micke-schreibtisch-eicheneff-wlas__0921206_pe787707_s5.jpg",
+        "observed_at": "2026-11-28T17:48:36.163516+00:00",
+        "sha256": "sha256:1c3b9e7fb515da2305f9dcfadba4b55c3315040009c5f55ff0512773ea329c63",
+        "bytes": 138172
+      }
+    },
+    {
+      "product_id": "ikea_49528118",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:16.328217+00:00",
+      "source_sha256": "sha256:be0f2c0be853a8702de1299a4f74c5434c769d0d5998ea80bd1feb39e2f80072",
+      "cache_key": "d7eee507f4167dfd42620b52b85d7dd538778cd4f4956a8cd3de194d09714df2",
+      "candidate_file": "data/catalogue/candidates/ikea_49528118.json",
+      "variant_id": "49528118",
+      "candidate_sha256": "sha256:59361f07b9506bb9bbcfab7b2115cf61341757afe243c097191731dccf3cb6a3",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-birkenfurnier-weiss__1206045_pe907365_s5.jpg",
+        "observed_at": "2026-11-28T17:47:53.256099+00:00",
+        "sha256": "sha256:9ebe7fa51d3056854297756f052d5dc34f3ca8d646c9bbab3e7892c1084c7189",
+        "bytes": 44354
+      }
+    },
+    {
+      "product_id": "ikea_30538198",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:17.777575+00:00",
+      "source_sha256": "sha256:1f5b54b35ef24591af934290cdfa8e7114466a64b2545b6634a2e92e3611ca2f",
+      "cache_key": "b913debe5ea3b70bbfee3c89ae9c000bdbca561435bbe7de864a8a08a2aad898",
+      "candidate_file": "data/catalogue/candidates/ikea_30538198.json",
+      "variant_id": "30538198",
+      "candidate_sha256": "sha256:58e5dee17346a9db8a5d6ce0756bfdf82e1b300ada8d81cc97d747a38be54279",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/tonstad-schreibtisch-eichenfurnier__1243902_pe921029_s5.jpg",
+        "observed_at": "2026-11-28T17:47:32.126823+00:00",
+        "sha256": "sha256:de4a6ad9d101b9578e085f98743b3fbc9637f9768b1ede01d2fc483766f6e254",
+        "bytes": 77326
+      }
+    },
+    {
+      "product_id": "ikea_80507627",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:19.222619+00:00",
+      "source_sha256": "sha256:10e8c023c836668eb359aa282115c8ad0155e18395996ebc1afa973319cf44d2",
+      "cache_key": "643a951d6134a3d22db00647e310821f203eddcc32b09a08e4f5401d2db564c9",
+      "candidate_file": "data/catalogue/candidates/ikea_80507627.json",
+      "variant_id": "80507627",
+      "candidate_sha256": "sha256:b8cd736fdd52083e4956b632f6ce69c9eb594dccc427b51088d22946dff23b4b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/utespelare-gamingschreibtisch-schwarz__0985179_pe816538_s5.jpg",
+        "observed_at": "2026-11-28T17:48:37.618614+00:00",
+        "sha256": "sha256:36a026fac4f483fee967247d8f6f876ddc54e049d6c3f531ddfeea82af17e2f4",
+        "bytes": 88609
+      }
+    },
+    {
+      "product_id": "ikea_00582442",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "source_category": "ikea-desks",
+      "observed_at": "2026-11-28T17:41:20.769494+00:00",
+      "source_sha256": "sha256:10a49bdbf79c9cd3d641412f0ceddad00e7da6291a0af8d2f1ffa471a7f0b15b",
+      "cache_key": "6c87fad2b443c9f8e214f5032dd537e0784fb1775731ff288239d67a84b0cff0",
+      "candidate_file": "data/catalogue/candidates/ikea_00582442.json",
+      "variant_id": "00582442",
+      "candidate_sha256": "sha256:372341c47b98ce7ad10f8374818eb81c81f21dd3a1555febc3304aee40f7ad66",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/kallax-schreibtisch-schwarzbraun__1327541_pe944488_s5.jpg",
+        "observed_at": "2026-11-28T17:46:58.183986+00:00",
+        "sha256": "sha256:85b56acac89d572e4bcec98a53f1a2f71a476d57aa1e509a40045752abe744a7",
+        "bytes": 97758
+      }
+    },
+    {
+      "product_id": "ikea_70367458",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-glose-schwarz-70367458/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:22.418374+00:00",
+      "source_sha256": "sha256:4187df11188c5c870a1bb9705de94a76165db8b60feb47d0621bbe71def3093a",
+      "cache_key": "6c7fcbc6183fe674ce135c0a59b12eb6d267cf4343129cd9cce05b7e6cce77c2",
+      "candidate_file": "data/catalogue/candidates/ikea_70367458.json",
+      "variant_id": "70367458",
+      "candidate_sha256": "sha256:74a03ef1add5d17180fbc1ee3eba8bbb24c9d190d0a055fc15e70741b8ca0c9d",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/alefjaell-drehstuhl-glose-schwarz__0724715_pe734598_s5.jpg",
+        "observed_at": "2026-11-28T17:48:20.940011+00:00",
+        "sha256": "sha256:6f6cb330532727f2ddf2cbf1f5f732671b762488a8c249d75ecf26ad93ac2f40",
+        "bytes": 113751
+      }
+    },
+    {
+      "product_id": "ikea_70492202",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "source_sha256": "sha256:87c8f9dc58f57221cef08a7d39c7ed9c2590d774bf25316d874f91943cfa09b2",
+      "cache_key": "d4e92a522485a929f6c7ecbfddeb9bd9e032b3093fa007874148e8eb6dd5589d",
+      "candidate_file": "data/catalogue/candidates/ikea_70492202.json",
+      "variant_id": "70492202",
+      "candidate_sha256": "sha256:093f76b5dc7ccebbffa55aef141eaca45863c6d58c535d0a529a57316a1b411a",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/flintan-drehstuhl-beige__1007198_pe825954_s5.jpg",
+        "observed_at": "2026-11-28T17:48:25.534244+00:00",
+        "sha256": "sha256:c310ed1ed21949ec50be42e5ba11725c381579b24706439f4447f0807512e02b",
+        "bytes": 106642
+      }
+    },
+    {
+      "product_id": "ikea_60538955",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:26.137414+00:00",
+      "source_sha256": "sha256:afeb0909cedd61161af9eb4cf481942bfe0033162756c42929c1c82331bff7d0",
+      "cache_key": "72df02c2232017dd5436657b9f7361898ea25b508cbbe3e61b84da7b874f24d4",
+      "candidate_file": "data/catalogue/candidates/ikea_60538955.json",
+      "variant_id": "60538955",
+      "candidate_sha256": "sha256:ad375c5410fe9c63c416b66fba2c8d79d8c8d49a359927e45c23ad4b1f2031da",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss__1019089_pe831297_s5.jpg",
+        "observed_at": "2026-11-28T17:48:13.947227+00:00",
+        "sha256": "sha256:c034ad4dcc9b8d0feb4e1c692f73dd77f16cdd73769a221deb433e117aacdd1a",
+        "bytes": 146049
+      }
+    },
+    {
+      "product_id": "ikea_90507603",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:27.949802+00:00",
+      "source_sha256": "sha256:ec930db260d728a27b4e05c58ef7ac96e73967b2a22da7a108d94051587a189c",
+      "cache_key": "24a590c1548d91efb3e06d78dcfb181e923b5605499a7ec56e413dfcefeaefd5",
+      "candidate_file": "data/catalogue/candidates/ikea_90507603.json",
+      "variant_id": "90507603",
+      "candidate_sha256": "sha256:8ccc0dd53ce8a0c50ede6ea558f3b3caa51d2e8eb14e9afe8b28aebcf8c1d167",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/huvudspelare-gamingstuhl-schwarz__1039672_pe840417_s5.jpg",
+        "observed_at": "2026-11-28T17:49:01.829425+00:00",
+        "sha256": "sha256:ad6228afaff608068272b3556827c3562774dbcfacd7c7dcc6710ee7834b4f08",
+        "bytes": 188753
+      }
+    },
+    {
+      "product_id": "ikea_80510639",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz-80510639/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:29.470593+00:00",
+      "source_sha256": "sha256:3ddad599e34ffc3a74a0b64af91179bd8918e0091a3ae9ca6a991514cf7e3bdb",
+      "cache_key": "1becdce49a2f00a382ccfd2edfd6694549221f710580d3a2d4c9754bb4ee89a0",
+      "candidate_file": "data/catalogue/candidates/ikea_80510639.json",
+      "variant_id": "80510639",
+      "candidate_sha256": "sha256:21a06a07cfed23f19153892a0f256c5002a613f2812a3b4f5ace6c16ef83e38e",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/jaervfjaellet-drehstuhl-mit-armlehnen-glose-schwarz__1009906_pe827773_s5.jpg",
+        "observed_at": "2026-11-28T17:48:40.486806+00:00",
+        "sha256": "sha256:a993e8c0c688a9673b87a824813d5b744ea18cd687832dd26e354a82a873d601",
+        "bytes": 162896
+      }
+    },
+    {
+      "product_id": "ikea_50573591",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/krylbo-drehstuhl-tonerud-blau-50573591/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "source_sha256": "sha256:df3f5db11f1b02478c5983648d636c0bb21d2d336f88e2e33f231b64a1485da9",
+      "cache_key": "3767a768cb48eeee034627cfc20eefb8737a0fd0772de67b798608aee5bb9a0d",
+      "candidate_file": "data/catalogue/candidates/ikea_50573591.json",
+      "variant_id": "50573591",
+      "candidate_sha256": "sha256:d28f434648f4e09f3e23c728f31ec24ed7b90991ecd443e287c71a40fbb02457",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/krylbo-drehstuhl-tonerud-blau__1429046_pe981760_s5.jpg",
+        "observed_at": "2026-11-28T17:47:57.802592+00:00",
+        "sha256": "sha256:b94204de18a2714b823f515870ff85e0723d58a25d19f7a854d3ab7b304ca94b",
+        "bytes": 180373
+      }
+    },
+    {
+      "product_id": "ikea_89177566",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/langfjaell-konferenzstuhl-gunnared-beige-schwarz-s89177566/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:33.015163+00:00",
+      "source_sha256": "sha256:127b0565b249da134eec200602e8c364781b25c0f5db94411ead6287dcff1948",
+      "cache_key": "f5f14981b0ed4d95926578762335c33b6fa4b1b1b700d3f9960b0817b64eb2f5",
+      "candidate_file": "data/catalogue/candidates/ikea_89177566.json",
+      "variant_id": "89177566",
+      "candidate_sha256": "sha256:40a823a89682b38a6e3cff3277b9755afd87433014865fa1a038e302371b77c2",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/langfjaell-konferenzstuhl-gunnared-beige-schwarz__0725426_pe734858_s5.jpg",
+        "observed_at": "2026-11-28T17:48:51.764236+00:00",
+        "sha256": "sha256:5a1f1702420f467a126fa2f968f096fe4fa0f2cc663fb2143f432b40152e0510",
+        "bytes": 147496
+      }
+    },
+    {
+      "product_id": "ikea_19445469",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/loberget-malskaer-drehstuhl-weiss-s19445469/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:34.568217+00:00",
+      "source_sha256": "sha256:d7c72bd0fe72d530046b68c9fcae9ca22d71fe393ee8745337318a31dd34a0d0",
+      "cache_key": "7aab4e4553aa9aa188016f17b557c2be1b792fd4325caac3348d6336f9dd6cc8",
+      "candidate_file": "data/catalogue/candidates/ikea_19445469.json",
+      "variant_id": "19445469",
+      "candidate_sha256": "sha256:12d44cbf96a1c0de4d02fa1227d172b7d1beb1aea1f8aefd4b329e82ef2cb5a8",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/loberget-malskaer-drehstuhl-weiss__1078458_pe857202_s5.jpg",
+        "observed_at": "2026-11-28T17:47:08.460234+00:00",
+        "sha256": "sha256:b0e52099aeeb1b47b5b936498d49e9abef21e45d9166d09235c33e16472fee7b",
+        "bytes": 55298
+      }
+    },
+    {
+      "product_id": "ikea_10588801",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:35.982262+00:00",
+      "source_sha256": "sha256:f662cbe09e637ecbb7d2387d7ba30e2bd1a69e2687fcb5adfb0af0148bd4bce6",
+      "cache_key": "af92719a2b0e3e6c580593a8015443c0a7cb1d8057fd4b8f3915017d865dda88",
+      "candidate_file": "data/catalogue/candidates/ikea_10588801.json",
+      "variant_id": "10588801",
+      "candidate_sha256": "sha256:099b3adc98f3b5c4cc93f64895bd3e0b203237ed071f9ca7153c7eccefac5359",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/markus-drehstuhl-vissle-dunkelgrau__1415299_pe975233_s5.jpg",
+        "observed_at": "2026-11-28T17:47:05.655304+00:00",
+        "sha256": "sha256:2e69389d1cc9dc28bd88d3159df24b73cc7f35af3ca01c92abaf052c9faeb099",
+        "bytes": 180434
+      }
+    },
+    {
+      "product_id": "ikea_90571528",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/matchspel-gamingstuhl-bomstad-hellgrau-90571528/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:37.448293+00:00",
+      "source_sha256": "sha256:13faaf74f9b47182e340eae93fdae058de0002d8045460f46048e74fbdbcfa53",
+      "cache_key": "de4d53aeffd4196329a986b6e319d569ca4158d0d25a849d50937c65bb907826",
+      "candidate_file": "data/catalogue/candidates/ikea_90571528.json",
+      "variant_id": "90571528",
+      "candidate_sha256": "sha256:ebc98722702ee15f60413e2b4fb166f1de4cd013b3eb0b1f48f087e38443397c",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/matchspel-gamingstuhl-bomstad-hellgrau__1248931_pe923288_s5.jpg",
+        "observed_at": "2026-11-28T17:49:03.187451+00:00",
+        "sha256": "sha256:c949f2ae8c9f035494448b09fad89f19aa93e576b804d4650d91ed8725e0b175",
+        "bytes": 115526
+      }
+    },
+    {
+      "product_id": "ikea_70489389",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/millberget-drehstuhl-murum-beige-70489389/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:39.118964+00:00",
+      "source_sha256": "sha256:c4b32eef556e5a2ae5b5610b8f5912f0c660616adb46e75604abe5388b20e688",
+      "cache_key": "1646c3e450a6209f6d74c8af9f3f8faeab47630472ea36f5ffe2b866cf4dd2e6",
+      "candidate_file": "data/catalogue/candidates/ikea_70489389.json",
+      "variant_id": "70489389",
+      "candidate_sha256": "sha256:6e10081d17f99b5c145aab4a420f4fc6926d4ea12c30e58698549427786d2b76",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/millberget-drehstuhl-murum-beige__1020141_pe831795_s5.jpg",
+        "observed_at": "2026-11-28T17:48:24.048491+00:00",
+        "sha256": "sha256:1b6578caf8cfb3ff5a4c9d984dda473def8e78e50296211fd30d040ffb11b076",
+        "bytes": 136442
+      }
+    },
+    {
+      "product_id": "ikea_70261150",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "source_category": "ikea-chair",
+      "observed_at": "2026-11-28T17:41:40.691870+00:00",
+      "source_sha256": "sha256:8fb4a2068765562013923e64090615661ba9cbd4d282489c44ab05641d67b77b",
+      "cache_key": "2fac02e0b7aa2fb74f8e6ce9be1657a2f92cbbb35cd40a0a9422e8f265d5cbdd",
+      "candidate_file": "data/catalogue/candidates/ikea_70261150.json",
+      "variant_id": "70261150",
+      "candidate_sha256": "sha256:96ff11133051cb1ee30444eb98dde8d3752fd6992f87ac580b0a20f55ad36c8b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/markus-drehstuhl-vissle-dunkelgrau__0724714_pe734597_s5.jpg",
+        "observed_at": "2026-11-28T17:48:19.466480+00:00",
+        "sha256": "sha256:ad40df0b6bc60084ca41eb07a8e50796c2d9f6e29b3682fa01ebcde6f450d144",
+        "bytes": 177841
+      }
+    },
+    {
+      "product_id": "ikea_60493546",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/renberget-drehstuhl-bomstad-schwarz-60493546/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:42.263434+00:00",
+      "source_sha256": "sha256:82a3c106a59bb9d4a651ad14f354cd99653d4639893bb288bbd192a9d278e708",
+      "cache_key": "94fc46acb2e08bb455654a53b48f02844d995587034590332163bde8a06c5f6b",
+      "candidate_file": "data/catalogue/candidates/ikea_60493546.json",
+      "variant_id": "60493546",
+      "candidate_sha256": "sha256:acd7c8de5fee037d28942ed4158a9de2e03277c897ed84889b6a7694d16e88ff",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/renberget-drehstuhl-bomstad-schwarz__1020135_pe831794_s5.jpg",
+        "observed_at": "2026-11-28T17:48:12.131294+00:00",
+        "sha256": "sha256:510426531495ebf1a214d63f4a12182b8524230ab147f8acbabcbe6e10f723f6",
+        "bytes": 217048
+      }
+    },
+    {
+      "product_id": "ikea_30280004",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/skruvsta-drehstuhl-vissle-grau-30280004/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:44.189508+00:00",
+      "source_sha256": "sha256:5057460402cd2b99fb95473ba02a8541f193866759d9ea7175f53dba56f320a1",
+      "cache_key": "bb2ebd33ea0e7cac22f8ec4acb5c5059f4ad8f4f9569565daf0583ce19d750e8",
+      "candidate_file": "data/catalogue/candidates/ikea_30280004.json",
+      "variant_id": "30280004",
+      "candidate_sha256": "sha256:fe0591e1e4576ad638c2306a1365adb977c5c51bb3fbcf3aa9a21093715be773",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/skruvsta-drehstuhl-vissle-grau__0724705_pe734587_s5.jpg",
+        "observed_at": "2026-11-28T17:47:28.877466+00:00",
+        "sha256": "sha256:7a8b97c49d9f71374bbe8678eda69c412810f789f9cbf40763dd7f0b8376e6c9",
+        "bytes": 225552
+      }
+    },
+    {
+      "product_id": "ikea_20522032",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/styrspel-gamingstuhl-dunkelgrau-grau-20522032/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:45.612524+00:00",
+      "source_sha256": "sha256:2cc17dc30167c651c2a573a2bf0d767459b8b8cd0aa9f98aa6e1741e9534e0f6",
+      "cache_key": "d4c85a5009c88347d844f2891588d43d93c54fc0f25205e6bfcc1e8281d1ee12",
+      "candidate_file": "data/catalogue/candidates/ikea_20522032.json",
+      "variant_id": "20522032",
+      "candidate_sha256": "sha256:928cf8dfd8f1d72f6a628ddd2b082eb653360691abd9c7d508d0bc3d6b2c81ea",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/styrspel-gamingstuhl-dunkelgrau-grau__1115362_pe872046_s5.jpg",
+        "observed_at": "2026-11-28T17:47:18.685653+00:00",
+        "sha256": "sha256:45f2cc7f8000f680b1bceb5d82c695107dd48589ddba9bbf8d37f61a8afbe399",
+        "bytes": 126573
+      }
+    },
+    {
+      "product_id": "ikea_49508200",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz-s49508200/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:47.275664+00:00",
+      "source_sha256": "sha256:6e8b9035f8ae13661708874bcc1a27ae0d4d7fa18f169fe4446b30e622c224a1",
+      "cache_key": "230633afd22c15df9226c99a9c293fe603c143278320c4ce1fd76dbec71af78d",
+      "candidate_file": "data/catalogue/candidates/ikea_49508200.json",
+      "variant_id": "49508200",
+      "candidate_sha256": "sha256:17598513a4d3ea3c984b542e084cd96b034c419f6272c75e79b45b990ea340a9",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/tossberg-malskaer-drehstuhl-grann-hellbraun-schwarz__1199989_pe904797_s5.jpg",
+        "observed_at": "2026-11-28T17:47:51.753763+00:00",
+        "sha256": "sha256:a6947a442f7f63de81689ab33ac51d25f5aeb7d9dcbef54f20452ea98363c475",
+        "bytes": 144938
+      }
+    },
+    {
+      "product_id": "ikea_80613393",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz-80613393/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:48.722248+00:00",
+      "source_sha256": "sha256:1c4300b8fbac93441fdc01d847601193451b981134df3f6ef242eaa4297410c4",
+      "cache_key": "037390577d7e8ddb641363e1ca0065bc625fa23511a797c9f45f608d81dd0c88",
+      "candidate_file": "data/catalogue/candidates/ikea_80613393.json",
+      "variant_id": "80613393",
+      "candidate_sha256": "sha256:f12c53337b0b7432359f8e0b491ba34dba43da2bb921f121263663f9886d23b9",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/utklassning-gamingstuhl-graesnaes-anthrazit-schwarz__1562249_pe1025951_s5.jpg",
+        "observed_at": "2026-11-28T17:48:47.231385+00:00",
+        "sha256": "sha256:e1343297dad2527eb637987e0827754fa7cce197d04ae5ed03332685b1766dba",
+        "bytes": 142413
+      }
+    },
+    {
+      "product_id": "ikea_50308686",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/alefjaell-drehstuhl-grann-beige-50308686/",
+      "source_category": "ikea-chairs",
+      "observed_at": "2026-11-28T17:41:50.359636+00:00",
+      "source_sha256": "sha256:05438d05968e499755409e31ea359dd1679d9e786332cb624ce33e4969f3f22e",
+      "cache_key": "7e4f9cb7a8908b0062c6d393c4da981d5598f0fedd93f006c5cb6671b5796c27",
+      "candidate_file": "data/catalogue/candidates/ikea_50308686.json",
+      "variant_id": "50308686",
+      "candidate_sha256": "sha256:d39dba7606eaba62be3ab66202f898ae54c61ba0330d43a9471638ac51114fc2",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/alefjaell-drehstuhl-grann-beige__0724710_pe734592_s5.jpg",
+        "observed_at": "2026-11-28T17:47:54.620305+00:00",
+        "sha256": "sha256:c8b91bf39145a12975440c497fc9f7db039377a9a891c2e05eeb7884c1cd6630",
+        "bytes": 95739
+      }
+    },
+    {
+      "product_id": "ikea_20436713",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/baggebo-buecherregal-weiss-20436713/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:41:51.823928+00:00",
+      "source_sha256": "sha256:65ebc44e4f41fce3aaf682477fbd06aa3e37ca3288f655293b3f3b1b6e7cffd6",
+      "cache_key": "341f897f0c156df8370fc873d3a23befc63cb0aa53f95acfb2ea53648ba80b1f",
+      "candidate_file": "data/catalogue/candidates/ikea_20436713.json",
+      "variant_id": "20436713",
+      "candidate_sha256": "sha256:e89c153e686b394e7e1bbab823bcf2f3d71c2f7576c1eef3836c4d2666ebc45a",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/baggebo-buecherregal-weiss__1590284_pe1038923_s5.jpg",
+        "observed_at": "2026-11-28T17:47:12.830371+00:00",
+        "sha256": "sha256:5ed02c88e62c7a6904cde8818f0c5f4f7e7fc5952c2e2b6f6b20a4f578198681",
+        "bytes": 67027
+      }
+    },
+    {
+      "product_id": "ikea_40594928",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-blau-40594928/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:41:53.685141+00:00",
+      "source_sha256": "sha256:0a1daaa4709467fdefa206c9cc5e25cef9907034e566ec40d22dc792a2f8b980",
+      "cache_key": "574ae61136120edcee496b5503e899ae3c7b22588d263257f0428417c1180b8f",
+      "candidate_file": "data/catalogue/candidates/ikea_40594928.json",
+      "variant_id": "40594928",
+      "candidate_sha256": "sha256:535b05f3016db1d142aed9c4b67260d123ce4b0e09135e50730cb876e031db2b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-blau__1590294_pe1038933_s5.jpg",
+        "observed_at": "2026-11-28T17:47:48.987298+00:00",
+        "sha256": "sha256:3b796dbc0a74e44739d838ebd7148dd635c95f7e26e84f27f2a43a76acf78d4e",
+        "bytes": 70258
+      }
+    },
+    {
+      "product_id": "ikea_40301223",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:41:55.209364+00:00",
+      "source_sha256": "sha256:17a75b0d19f10b187367ce450e9530f1e0642e8d23bdcd73cfa3503b4972b123",
+      "cache_key": "0a06aba4b7f4899f77b6d6761d07bfd9166f8fa526e2333cb92283470f4c0eb2",
+      "candidate_file": "data/catalogue/candidates/ikea_40301223.json",
+      "variant_id": "40301223",
+      "candidate_sha256": "sha256:7f2fae2594d616e6245cb883354bcccff348e0c2977fe37097a26e59e220534a",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brimnes-buecherregal-schwarz__1590307_pe1038946_s5.jpg",
+        "observed_at": "2026-11-28T17:47:44.706588+00:00",
+        "sha256": "sha256:ccadc443c8ded29fde39b0f9d4afae2b8cf0e78990e8d00329c47068857d2b59",
+        "bytes": 77448
+      }
+    },
+    {
+      "product_id": "ikea_70261131",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:41:56.621998+00:00",
+      "source_sha256": "sha256:f24fe2049daa3eaa4d9ab5c2a357fd8abc10d120986b0e70bf85fed88ef400a3",
+      "cache_key": "961d9331b2c3ebbbb14730df34a0bf38f76f7472b66880a5664af33a192b79a0",
+      "candidate_file": "data/catalogue/candidates/ikea_70261131.json",
+      "variant_id": "70261131",
+      "candidate_sha256": "sha256:a8bc675f491f9a555c772c32ae5511f22d05a9e63b663bf3dd6d4791c59ba969",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/gersby-buecherregal-weiss__1590290_pe1038929_s5.jpg",
+        "observed_at": "2026-11-28T17:48:17.962791+00:00",
+        "sha256": "sha256:dfd0c3b236ab0c5a32911b3a483a13a395fb3e13db0e2b33d5c4c94e495a2bac",
+        "bytes": 71516
+      }
+    },
+    {
+      "product_id": "ikea_40277143",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/gnedby-regal-weiss-40277143/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:41:58.269712+00:00",
+      "source_sha256": "sha256:45896e63781ec5fe7cc973ba6a821d4f3a85ae39f7a4128a272e51f62056aecf",
+      "cache_key": "02d87b9b41e1aee4c1d0d42844dfaf5b31b7dba15ebf79215588df7e8e7cdbcc",
+      "candidate_file": "data/catalogue/candidates/ikea_40277143.json",
+      "variant_id": "40277143",
+      "candidate_sha256": "sha256:53e5fd4f76643c1b97fe50e4fa5d86f7e1fecd6ba1eae8cb40674c751feb6a4a",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/gnedby-regal-weiss__1602135_pe1043227_s5.jpg",
+        "observed_at": "2026-11-28T17:47:43.384665+00:00",
+        "sha256": "sha256:2fb3a28effcbebe174337db193cd3bf9f51a393c699d25e35548db6987cbc617",
+        "bytes": 45392
+      }
+    },
+    {
+      "product_id": "ikea_40596159",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-graugruen-hellbraun-lasiert-40596159/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:41:59.864453+00:00",
+      "source_sha256": "sha256:9d17d3dbd035047ad5d3fd556770455a797cc96142bf6048cff68aa081c613bf",
+      "cache_key": "34dd3c93f1562c7b713bd8adb6cee102252ce253c6b639955e62fdf2a10b18ba",
+      "candidate_file": "data/catalogue/candidates/ikea_40596159.json",
+      "variant_id": "40596159",
+      "candidate_sha256": "sha256:9448781a30061cd524fe500f200b47a0f67e13987a83279f0d2fb5eaaaf56b75",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-graugruen-hellbraun-lasiert__1590305_pe1038944_s5.jpg",
+        "observed_at": "2026-11-28T17:47:50.411329+00:00",
+        "sha256": "sha256:09ea08a2572871a4b9746ee51279757593c0fe029cc8151f8990094fc03e7ef8",
+        "bytes": 102946
+      }
+    },
+    {
+      "product_id": "ikea_20520354",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-schwarzblau-20520354/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:01.758398+00:00",
+      "source_sha256": "sha256:ffdf15182e66589ac25e6f51fa737e141194303de4baaf26d70f4347b6d346c0",
+      "cache_key": "7de1d59a656ad328c419958a51e06f63579b9605a9d3e5edbb98c01cda10519c",
+      "candidate_file": "data/catalogue/candidates/ikea_20520354.json",
+      "variant_id": "20520354",
+      "candidate_sha256": "sha256:1768e17f3e482d60ca137e3e1e85fb20f351c903dd0987e86c7b0063c6601edb",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/skruvby-buecherregal-schwarzblau__1590303_pe1038942_s5.jpg",
+        "observed_at": "2026-11-28T17:47:17.296616+00:00",
+        "sha256": "sha256:da8f857ea77a2fc6c7c52e4430b0ee487f5bd8b4b14cb64f038221e9ad8c904e",
+        "bytes": 87949
+      }
+    },
+    {
+      "product_id": "ikea_10508625",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:03.759328+00:00",
+      "source_sha256": "sha256:63e2c93cd00b4c896df1926336094547d83523e99c0a0ca49c48ea1c34e78ebd",
+      "cache_key": "f40154d38665f27ba59556aa51af12550d468e8d7459e998312ea93baf2ccb7a",
+      "candidate_file": "data/catalogue/candidates/ikea_10508625.json",
+      "variant_id": "10508625",
+      "candidate_sha256": "sha256:9014cdd6cdbe64067b4dbbcbef6989bcc7e7a5fb607381cbe58e01597cb12832",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-braun-nussbaumnachbildung__1590285_pe1038924_s5.jpg",
+        "observed_at": "2026-11-28T17:47:01.067697+00:00",
+        "sha256": "sha256:54a1ec40e9f5e9e7174241cbe212e348de655d7f65f14027c9786f123cfff15b",
+        "bytes": 130908
+      }
+    },
+    {
+      "product_id": "ikea_90301225",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-weiss-90301225/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:05.335913+00:00",
+      "source_sha256": "sha256:9c478c62a88c369bc516a0514d7f537da4937227848bf1b3be2920c82c02ff7e",
+      "cache_key": "3b08aed665fb2c2ec13235b00e8a0aba88fa9d7511f91b0f2d52c375e18e8612",
+      "candidate_file": "data/catalogue/candidates/ikea_90301225.json",
+      "variant_id": "90301225",
+      "candidate_sha256": "sha256:6555324a2e432e82a4091b20da4682638ab5bb903f41dc174734fe89f290cf80",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brimnes-buecherregal-weiss__1590279_pe1038918_s5.jpg",
+        "observed_at": "2026-11-28T17:48:54.591714+00:00",
+        "sha256": "sha256:c5b339ff9bb5e41fce2bcde69f30359686eb4a7cee2e729f2d183da952fa250f",
+        "bytes": 65094
+      }
+    },
+    {
+      "product_id": "ikea_20452294",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-schwarzbraun-hellbraun-20452294/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:07.017787+00:00",
+      "source_sha256": "sha256:0e4299adf468fffea3e03d7069b39401669d4a3a0f31d6c147d5b27cd772806f",
+      "cache_key": "b75f82d5a415365c4692ac138f69fb15fe826288a8702a2521a40f4a79ebb829",
+      "candidate_file": "data/catalogue/candidates/ikea_20452294.json",
+      "variant_id": "20452294",
+      "candidate_sha256": "sha256:5f65728f83b68f551cca3e7e621961cd6420833df0f69ce32f62573370f9b185",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-schwarzbraun-hellbraun__1590299_pe1038938_s5.jpg",
+        "observed_at": "2026-11-28T17:47:14.290086+00:00",
+        "sha256": "sha256:449530e96d953c87e84937c00e412075ab5e823a3d6bcbac99925c6cd607fb07",
+        "bytes": 119991
+      }
+    },
+    {
+      "product_id": "ikea_40503546",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/skruvby-buecherregal-weiss-40503546/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:08.484148+00:00",
+      "source_sha256": "sha256:8f1d19a273da0e9990a1ec3bdcbaf529248ee634ad644a03d962bc4b90d73074",
+      "cache_key": "c94fd01b3247be11f5c609c767eb711744455e582e4557a8828b9efb02766bbd",
+      "candidate_file": "data/catalogue/candidates/ikea_40503546.json",
+      "variant_id": "40503546",
+      "candidate_sha256": "sha256:8e2e073e610a4b54f597fb61b9bdc692b51f99b274c2216837cd1a34960a165b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/skruvby-buecherregal-weiss__1590276_pe1038915_s5.jpg",
+        "observed_at": "2026-11-28T17:47:47.551567+00:00",
+        "sha256": "sha256:f8e63a747eecd5364f26c1fd07922e9a26207fdc2cf58b81d5adc0233f2070cf",
+        "bytes": 70688
+      }
+    },
+    {
+      "product_id": "ikea_30508648",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-30508648/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:10.051954+00:00",
+      "source_sha256": "sha256:d778373adc0a130a6ca6e919cc4e805c64c29ed2c466e5b788a6f03ac4310b1a",
+      "cache_key": "c40e7468f930dbe3d5914a146b4bb50f3a8a28dc25f197cef88c9dfde68461f0",
+      "candidate_file": "data/catalogue/candidates/ikea_30508648.json",
+      "variant_id": "30508648",
+      "candidate_sha256": "sha256:800cfe6e59ca71df39758a0464e91535469d3fa6aaf4b120622c96bb8bb18566",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-braun-nussbaumnachbildung__1590286_pe1038925_s5.jpg",
+        "observed_at": "2026-11-28T17:47:30.473479+00:00",
+        "sha256": "sha256:7c65297ebdfe11fd5adb9de56bf547f5c44b28ef9feb96c23ef4395820333433",
+        "bytes": 200204
+      }
+    },
+    {
+      "product_id": "ikea_90371765",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-90371765/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:11.626267+00:00",
+      "source_sha256": "sha256:fa6fa9e8f3625e9d1413a2470829a9a8f8aa0aaf18eedf5e976b3e07868d7016",
+      "cache_key": "3f9cdde58ea2eaf2d97e86f163903137370222a03f1f31e3781f0eb53c3c247d",
+      "candidate_file": "data/catalogue/candidates/ikea_90371765.json",
+      "variant_id": "90371765",
+      "candidate_sha256": "sha256:ce01d6a64ef849ddfec143f627d51fa9d0f42c190613ea5917eec6ddf23f4cd7",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-weiss-gebeizt__1602136_pe1043228_s5.jpg",
+        "observed_at": "2026-11-28T17:48:57.530822+00:00",
+        "sha256": "sha256:5acff012210dec87277bcf8c2e9cf554cab6d8302eeb4010fa514bb7c0052712",
+        "bytes": 76186
+      }
+    },
+    {
+      "product_id": "ikea_50508652",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-50508652/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:13.201186+00:00",
+      "source_sha256": "sha256:c0f8d9acd7383cfba49d49eda83620837c98a30d67af58b215740cee92f541d3",
+      "cache_key": "acc553b3b12774472a6645187007cf27988e83c46c152fa1e1d739b80a1d47e6",
+      "candidate_file": "data/catalogue/candidates/ikea_50508652.json",
+      "variant_id": "50508652",
+      "candidate_sha256": "sha256:a8b2968890ac0f11d3b1ba0005e9d72fed1e3b5e619e04370e1ec8903c1d11f0",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-braun-nussbaumnachbildung__1590308_pe1038947_s5.jpg",
+        "observed_at": "2026-11-28T17:47:56.262386+00:00",
+        "sha256": "sha256:3f5bc6e99d00d24395f8a9cb5e70a181e05f331159a69d30660e33d75f580914",
+        "bytes": 142038
+      }
+    },
+    {
+      "product_id": "ikea_60413502",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hemnes-buecherregal-weiss-gebeizt-hellbraun-60413502/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:14.620234+00:00",
+      "source_sha256": "sha256:5b61444d503f36c4a597516081f84ac658dfe6d710d34e813b96d94f52cbeb95",
+      "cache_key": "0cf0349c53a1f95fba87f65542246d198c46d3a2afeabe2794e5503cbed3fab5",
+      "candidate_file": "data/catalogue/candidates/ikea_60413502.json",
+      "variant_id": "60413502",
+      "candidate_sha256": "sha256:7c85603f1e880547ba24c7d02a63f1b97ca552c2de3ac18afec0158295c2278b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hemnes-buecherregal-weiss-gebeizt-hellbraun__1590316_pe1038955_s5.jpg",
+        "observed_at": "2026-11-28T17:48:09.072959+00:00",
+        "sha256": "sha256:25b251bdd5e1ab585a1e9a45481254929bafe64c9c75cd0b2d3299a8be3abc6f",
+        "bytes": 109795
+      }
+    },
+    {
+      "product_id": "ikea_80508641",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-80508641/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:16.447577+00:00",
+      "source_sha256": "sha256:1a6ace52f8975cfc1315d63dbb0538dc62d8825f1e3faa95bcf24de6e1ea6fa9",
+      "cache_key": "1936e7c6628cba025fe7a41f2417d09be6bda7cfce12e485fef30f66dbf85347",
+      "candidate_file": "data/catalogue/candidates/ikea_80508641.json",
+      "variant_id": "80508641",
+      "candidate_sha256": "sha256:ac24be36f053a2b7f83094213b0e3a185cc1b3d5173335a3fa1e0e69fbfcd4d4",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-braun-nussbaumnachbildung__1590293_pe1038932_s5.jpg",
+        "observed_at": "2026-11-28T17:48:39.091973+00:00",
+        "sha256": "sha256:162c006fd5463d2d88af881a52dc01cf7bead2541b0f3ec1f8cdeeddd773824c",
+        "bytes": 105427
+      }
+    },
+    {
+      "product_id": "ikea_10508932",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:18.070053+00:00",
+      "source_sha256": "sha256:a364ad18976d85c0f1413df607f23f60b80358153796ae3166b66f04ffef4743",
+      "cache_key": "6981680a309bf31c154efefa92b6dd1918c9f12a8aedb2dc5c8ac1c0d2d491b5",
+      "candidate_file": "data/catalogue/candidates/ikea_10508932.json",
+      "variant_id": "10508932",
+      "candidate_sha256": "sha256:aa3a8d5ba76c5766c77d5c3b413b6bbddfe6126d7c244e25a5e5df35378a2a56",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-eichenachbildung__1590287_pe1038926_s5.jpg",
+        "observed_at": "2026-11-28T17:47:02.640620+00:00",
+        "sha256": "sha256:45cea893929b1e9db038158a9e167d2144291771e4525e6c1620ea7200bd0421",
+        "bytes": 135116
+      }
+    },
+    {
+      "product_id": "ikea_20477379",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-20477379/",
+      "source_category": "ikea-shelves",
+      "observed_at": "2026-11-28T17:42:19.680559+00:00",
+      "source_sha256": "sha256:84577bac6a5d3cc9e114e655e024daf5f084ab118fddc4e9d9f54aa8bbcca311",
+      "cache_key": "4d48db7a80ece7942341456b18729032a2edf3ba1785b87b1226494b62859a14",
+      "candidate_file": "data/catalogue/candidates/ikea_20477379.json",
+      "variant_id": "20477379",
+      "candidate_sha256": "sha256:d41c3e7d89df6208ae585164119f79eb23ad5f72e59939df7c2d1a087ca81d2f",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-eichenachbildung__1590301_pe1038940_s5.jpg",
+        "observed_at": "2026-11-28T17:47:15.825088+00:00",
+        "sha256": "sha256:e2c839fa17da3c19a03b85b0e314f7e1fc7e7350e6955be1d2b55d47de36fe3d",
+        "bytes": 139788
+      }
+    },
+    {
+      "product_id": "ikea_50626250",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:21.427740+00:00",
+      "source_sha256": "sha256:636f938e18edb27664be6033a8d5e45c37cf43679fb92c1c741835f93d5b2577",
+      "cache_key": "667ea0d0a05f234ecf1f6b21e1b326ab5e0fd6da44ddf6409e532ecc1b42d9f6",
+      "candidate_file": "data/catalogue/candidates/ikea_50626250.json",
+      "variant_id": "50626250",
+      "candidate_sha256": "sha256:db3947422c3c1638c4f60a18bdbe678d8a825fa31b3f9b2b72d6635c94045555",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__1486730_pe1002550_s5.jpg",
+        "observed_at": "2026-11-28T17:48:00.630779+00:00",
+        "sha256": "sha256:ed91e2ed7e8ceb721ecdbe09603ea7de778e03db77c3e7ea680a3f74209ad0da",
+        "bytes": 192211
+      }
+    },
+    {
+      "product_id": "ikea_90602803",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:22.905422+00:00",
+      "source_sha256": "sha256:f560172e34200b8ba2dfa1b461b7eb97b13955e5679c8606ebbb373952a7fa42",
+      "cache_key": "f8c765b4a75f018eb34a5c7683348dff0d44b38b717bdc465995f857aad12d15",
+      "candidate_file": "data/catalogue/candidates/ikea_90602803.json",
+      "variant_id": "90602803",
+      "candidate_sha256": "sha256:d3b043556db0b531e1c553b52c040ee7458db4fa8e87cc4b5849f1f2c9a8a5d4",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brimnes-kleiderschrank-2-tuerig-grau__1411088_pe973077_s5.jpg",
+        "observed_at": "2026-11-28T17:49:04.447635+00:00",
+        "sha256": "sha256:6f9794027d09b7d9c7286fae19db8849424b6443833634d8e1d67c74bebf7ed0",
+        "bytes": 76124
+      }
+    },
+    {
+      "product_id": "ikea_80575881",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/bruksvara-kleiderschrank-mit-schiebetueren-weiss-80575881/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:24.374778+00:00",
+      "source_sha256": "sha256:2d180331a578026f159088fdafe418843744f0ae5a446caedf993c8cad70986f",
+      "cache_key": "91d9e975015ee2eff284fa3bf2a129eda37c46c4c766126a7995ddb639735602",
+      "candidate_file": "data/catalogue/candidates/ikea_80575881.json",
+      "variant_id": "80575881",
+      "candidate_sha256": "sha256:c3018d2574f306e194fe9137ca79856fff0e76ade49d921a3c24309007cd05c7",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/bruksvara-kleiderschrank-mit-schiebetueren-weiss__1264932_pe927466_s5.jpg",
+        "observed_at": "2026-11-28T17:48:41.886694+00:00",
+        "sha256": "sha256:4efc17f50335f95e7bdf3efda3e1351a11cc0ee82699c304746ce30b961c06ff",
+        "bytes": 51984
+      }
+    },
+    {
+      "product_id": "ikea_00609903",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-grau-00609903/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:25.848778+00:00",
+      "source_sha256": "sha256:c75bddc562f19411e9774c8f09324792b6e3af024ef5c6b37f5401e6e85f709d",
+      "cache_key": "f2ccecd5bcb82509c04ec596b2c999687a60c8b09bd5eaf084b11c035c51abfc",
+      "candidate_file": "data/catalogue/candidates/ikea_00609903.json",
+      "variant_id": "00609903",
+      "candidate_sha256": "sha256:8779b1dec7d2caaccfa8c10f69e13f69649322a3e29b08477382a0de6db5a580",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/gullaberg-kleiderschrank-grau__1435752_pe983925_s5.jpg",
+        "observed_at": "2026-11-28T17:46:59.575679+00:00",
+        "sha256": "sha256:c82f46b8b83a86e02e2f853851dc9b52957e2de92bf6e68d3692e66e1a9ca40d",
+        "bytes": 98028
+      }
+    },
+    {
+      "product_id": "ikea_60407271",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hauga-kleiderschrank-mit-schiebetueren-grau-60407271/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:27.360228+00:00",
+      "source_sha256": "sha256:7d3e146e7cce5722ddad80c9a76d71eca4d4f66115d11fe9505ba0c0646706ec",
+      "cache_key": "5b719942f1ca50d90552432d684d6eaa1bdbc1b61fb86e2a35c5abc94e8a45a8",
+      "candidate_file": "data/catalogue/candidates/ikea_60407271.json",
+      "variant_id": "60407271",
+      "candidate_sha256": "sha256:e19db586879f99c6fff19d9cea1012674c7f65134b67e83c3d423c495a210a77",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hauga-kleiderschrank-mit-schiebetueren-grau__0898795_pe782656_s5.jpg",
+        "observed_at": "2026-11-28T17:48:07.614754+00:00",
+        "sha256": "sha256:84acb48aed583e88936fb3a6212a539bb7f7a23b4a74b4b70633f5f1616c2885",
+        "bytes": 59995
+      }
+    },
+    {
+      "product_id": "ikea_00441758",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:28.809627+00:00",
+      "source_sha256": "sha256:b65e50fd527f6be447a7571590c9225579be1acd8c979707d7ec7cb48b2c07fc",
+      "cache_key": "f388f81bf078c4959b76823db581d47aa8451fd34aa462bda1460f240de3870f",
+      "candidate_file": "data/catalogue/candidates/ikea_00441758.json",
+      "variant_id": "00441758",
+      "candidate_sha256": "sha256:a2e24bbdc4d34f7dcfbbf0c3e6bb904c6c8753b2629b12b62d2cf519ae3bc34c",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/kleppstad-kleiderschrank-mit-3-tueren-weiss__0753594_pe748782_s5.jpg",
+        "observed_at": "2026-11-28T17:46:55.262895+00:00",
+        "sha256": "sha256:d303e341a867b142cdcddbb68e862da3b2a35408791e05d4dd858466dbfa620f",
+        "bytes": 62639
+      }
+    },
+    {
+      "product_id": "ikea_39501440",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau-s39501440/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:30.697478+00:00",
+      "source_sha256": "sha256:8b2d0c6c77b1a964932ffab7594742785fd5f533789a738586f420c4fac40f20",
+      "cache_key": "e0db03d3055288a0ea12cd87afef2f890985585e8c23d483cd21c8601283bde2",
+      "candidate_file": "data/catalogue/candidates/ikea_39501440.json",
+      "variant_id": "39501440",
+      "candidate_sha256": "sha256:89e631877c43fe13559137fa5aa41edf4c34ee2504006a7f7168b35b0ba9fb46",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/pax-bergsbo-kleiderschrank-dunkelgrau-dunkelgrau__1197835_pe903778_s5.jpg",
+        "observed_at": "2026-11-28T17:47:38.429341+00:00",
+        "sha256": "sha256:66ba091d1176c1b19321aa1922029f7f1fd17743c3055bc777263958dca4805f",
+        "bytes": 112983
+      }
+    },
+    {
+      "product_id": "ikea_70593606",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "source_sha256": "sha256:63aceb778142f7243a8058660f1ce2a113f7d3678628b61b3ee97a56bfb97512",
+      "cache_key": "1453645f2ba060e815b195695f1541a7aa2b3ea9367f54b84a724c2cf64ad93c",
+      "candidate_file": "data/catalogue/candidates/ikea_70593606.json",
+      "variant_id": "70593606",
+      "candidate_sha256": "sha256:df61ca755dee77e2b99533e49b448291568d09447c5f3444f92e94004d15c0f0",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/radmansoe-kleiderschrank-braun-nussbaumnachbildung__1384140_pe962861_s5.jpg",
+        "observed_at": "2026-11-28T17:48:26.882103+00:00",
+        "sha256": "sha256:1093afec3297c1950a4a31b14a8bebbcabab98606da5de11ba5bdf9b85699c85",
+        "bytes": 176870
+      }
+    },
+    {
+      "product_id": "ikea_70453762",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:33.797961+00:00",
+      "source_sha256": "sha256:3f136be5cd5467aab6354e3d4afb5da325b7ca83c6276d982c9344fba613013d",
+      "cache_key": "5e49f302a98d32fedd13d734cc9245778a5829bf75704102f7dc12b13de10282",
+      "candidate_file": "data/catalogue/candidates/ikea_70453762.json",
+      "variant_id": "70453762",
+      "candidate_sha256": "sha256:0e03a6543f723bfed32d3b61d154cda52887cd4d1e64f38bc52b8d15da34d9c8",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__0823987_pe776018_s5.jpg",
+        "observed_at": "2026-11-28T17:48:22.440904+00:00",
+        "sha256": "sha256:7e9e838e58b264673d0249f17e68e9ab9bcfb69d169feb87a278f19606b561d7",
+        "bytes": 190849
+      }
+    },
+    {
+      "product_id": "ikea_90493446",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "source_sha256": "sha256:02547168b414c735ff075052f6b1c1ea03270768ab8e3ca551f2480f6267c022",
+      "cache_key": "664b80b653417d59df5c33075247e5622693c83823a44834967e1a2a5a55a587",
+      "candidate_file": "data/catalogue/candidates/ikea_90493446.json",
+      "variant_id": "90493446",
+      "candidate_sha256": "sha256:0f15fef98169e9b8e8267f2a23229974aba08194fdbbe97b084cc8f3e56606e3",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/visthus-kleiderschrank-grau-weiss__0592302_pe674454_s5.jpg",
+        "observed_at": "2026-11-28T17:48:59.121287+00:00",
+        "sha256": "sha256:cd1f4cd2e09f1cdd737f2f631db4bbd03bf7951f6e9a1f8aeb1cfbee16d1665b",
+        "bytes": 50275
+      }
+    },
+    {
+      "product_id": "ikea_80400476",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:37.327335+00:00",
+      "source_sha256": "sha256:e942cf298a488d3c497bc2a5905bfe42f6b2168e161c42dc83805ba08714cd2a",
+      "cache_key": "5754f6b7fe4584db3bd1dfc6cb68d87f7172a4b4eb341bc82e282ec7132c0793",
+      "candidate_file": "data/catalogue/candidates/ikea_80400476.json",
+      "variant_id": "80400476",
+      "candidate_sha256": "sha256:60cbf46d5ecac96671db71ac567831822319907c695bb1aed67815023af3f192",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brimnes-kleiderschrank-2-tuerig-schwarz__0417153_pe574714_s5.jpg",
+        "observed_at": "2026-11-28T17:48:33.305153+00:00",
+        "sha256": "sha256:36b1eb2f474898d4d8b52d3c3754d0e3a873dfe37896bdfbcbf40f5036980405",
+        "bytes": 47392
+      }
+    },
+    {
+      "product_id": "ikea_80609904",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+      "source_category": "ikea-wardrobes",
+      "observed_at": "2026-11-28T17:42:38.886174+00:00",
+      "source_sha256": "sha256:e01bd6cc9cbee6b7e6a92eaab3583c4f9db00090c49d3a7be78cc12fff5604e8",
+      "cache_key": "7ae3998177f8d19e83ff6ba5e92bfd4f7a51209b692bcfe007df3b5557ae3d2e",
+      "candidate_file": "data/catalogue/candidates/ikea_80609904.json",
+      "variant_id": "80609904",
+      "candidate_sha256": "sha256:acd9486b33a423f037ab8dc047edafc1d7160dc95e1ebb08c5be847a282db580",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/gullaberg-kleiderschrank-weiss__1384133_pe962851_s5.jpg",
+        "observed_at": "2026-11-28T17:48:45.979341+00:00",
+        "sha256": "sha256:8b409aae9673091f2ed2e9826b18c9b462bd921471016129e35d16b19463a60c",
+        "bytes": 62647
+      }
+    },
+    {
+      "product_id": "ikea_80627149",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/ankarudden-kommode-mit-4-schubladen-eichenachbildung-80627149/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:40.628845+00:00",
+      "source_sha256": "sha256:2b3033872977ec45e40ba043a3ac31cc78a5d8e3f53ffbaabed7458da6954de4",
+      "cache_key": "011aa17c2dfa9db640d95192186e5bbf2ad43852bd417e8542e0734fdad1f700",
+      "candidate_file": "data/catalogue/candidates/ikea_80627149.json",
+      "variant_id": "80627149",
+      "candidate_sha256": "sha256:c94e642f8a42ea7f46bf364f799f158b68f1c53535e139753a91d1d960f86c25",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/ankarudden-kommode-mit-4-schubladen-eichenachbildung__1486782_pe1002586_s5.jpg",
+        "observed_at": "2026-11-28T17:48:48.644461+00:00",
+        "sha256": "sha256:b3aeba5428584b77dd2ffa933f2c694168ae183b6ccdeb39ba46980f5dda964e",
+        "bytes": 279076
+      }
+    },
+    {
+      "product_id": "ikea_30602801",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brimnes-kommode-mit-3-schubladen-grau-frostglas-30602801/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:42.277102+00:00",
+      "source_sha256": "sha256:52cc9db99a321e9b1069b62b10d258cd145298c32e12097aec9307d249752e97",
+      "cache_key": "6cb23d220bb2fa02f6506f00df046294fa266bf0755efdf6c7dc4bacadd19620",
+      "candidate_file": "data/catalogue/candidates/ikea_30602801.json",
+      "variant_id": "30602801",
+      "candidate_sha256": "sha256:fad9848928345dfa2a4f30eba844662e0cd95bec0dceba556d25536ff97021bf",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brimnes-kommode-mit-3-schubladen-grau-frostglas__1590156_pe1038796_s5.jpg",
+        "observed_at": "2026-11-28T17:47:36.845449+00:00",
+        "sha256": "sha256:9b6fa09d2471d88bfa8b481072513388e826f0bfce1e7d132f44ff4d2dbedd3c",
+        "bytes": 105964
+      }
+    },
+    {
+      "product_id": "ikea_20598606",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau-20598606/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:44.165592+00:00",
+      "source_sha256": "sha256:1b008ec0ac79076a882d7b4917d11fb1b190013d1776a24d4fc25de4218d79f5",
+      "cache_key": "48d3893a693465a1a62bb39cb8565b84014038976fac43c80cb3e415a35240b1",
+      "candidate_file": "data/catalogue/candidates/ikea_20598606.json",
+      "variant_id": "20598606",
+      "candidate_sha256": "sha256:f9674b65e1badf6b3ae3f7b9f0f711efdbf57c291b036cdab7c2552a90e710d7",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/fagelfjaellet-kommode-mit-4-schubladen-dunkel-graublau__1509902_pe1009903_s5.jpg",
+        "observed_at": "2026-11-28T17:47:23.303847+00:00",
+        "sha256": "sha256:256ead02ff7d6e294fc0616d64a36aae4f233643b67caba4ad9afa1b4bbc95ce",
+        "bytes": 98661
+      }
+    },
+    {
+      "product_id": "ikea_30599479",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/havsta-kommode-mit-6-schubladen-graubeige-30599479/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:45.702281+00:00",
+      "source_sha256": "sha256:3569fff6f87745ebeef5990e715c1d803e284055f97401626cf62c727d02d2a7",
+      "cache_key": "35d9dac85b8ec02c5b2587bacdb39d8c3db7852f184dbe54922d23752eeb74b0",
+      "candidate_file": "data/catalogue/candidates/ikea_30599479.json",
+      "variant_id": "30599479",
+      "candidate_sha256": "sha256:52773aea6acab72292bb3f9659381c4255024f1c5655d38117b39a8e18fb3438",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/havsta-kommode-mit-6-schubladen-graubeige__1426886_pe980054_s5.jpg",
+        "observed_at": "2026-11-28T17:47:35.249147+00:00",
+        "sha256": "sha256:c56ebffccf456c1fafac9470149f93e285dcd4e2ce6c5e2c314a1f3a8309c9e2",
+        "bytes": 138244
+      }
+    },
+    {
+      "product_id": "ikea_70610738",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert-70610738/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:47.278172+00:00",
+      "source_sha256": "sha256:fdd1e5786e189687b84bd98c1b08c2eeafb8f9e3dec836db938033cdb2e266a6",
+      "cache_key": "32618c23f7568a18847fd18ce682065e46123bfd4e71f30eb3bbfa64fee4f2be",
+      "candidate_file": "data/catalogue/candidates/ikea_70610738.json",
+      "variant_id": "70610738",
+      "candidate_sha256": "sha256:5a16fd8bb796af7841d8bc34f0ebef0ed6172083d306b135beed4507d585627c",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hemnes-kommode-mit-3-schubladen-graugruen-hellbraun-lasiert__1421231_pe977594_s5.jpg",
+        "observed_at": "2026-11-28T17:48:30.202203+00:00",
+        "sha256": "sha256:620d44c78f65bf1b53798863fec7a207bf9e0c08a7289da8b233c5e01b54949d",
+        "bytes": 149278
+      }
+    },
+    {
+      "product_id": "ikea_70609914",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/kilberget-kommode-mit-3-schubladen-weiss-70609914/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:49.034231+00:00",
+      "source_sha256": "sha256:a6dbe1952009a74540afcfd82e60023c0482fe2e17ed7181fdc31d0049f96cde",
+      "cache_key": "433d4686092d12749039426d9a57684c6465dc3cf1401f42e9103561bb6a930a",
+      "candidate_file": "data/catalogue/candidates/ikea_70609914.json",
+      "variant_id": "70609914",
+      "candidate_sha256": "sha256:80e302fc801de42808d34a35443b9459a99ea7fa8aff57ca2257a0c0b1e96e1b",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/kilberget-kommode-mit-3-schubladen-weiss__1590150_pe1038790_s5.jpg",
+        "observed_at": "2026-11-28T17:48:28.705476+00:00",
+        "sha256": "sha256:53f7eacc9b00395bfb8815ff186d62d5c4cc09994f6e8157de2d10b098d8948c",
+        "bytes": 69008
+      }
+    },
+    {
+      "product_id": "ikea_00309235",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:50.948610+00:00",
+      "source_sha256": "sha256:0211505627471873d942de53d1e85a8ba4820ffe290de2e90bd34967adc1b309",
+      "cache_key": "78db6af66f42f63f303eae280d9e930672b78aeab425663edd3eb10b44f29b1c",
+      "candidate_file": "data/catalogue/candidates/ikea_00309235.json",
+      "variant_id": "00309235",
+      "candidate_sha256": "sha256:b40431a8e088907bb0e610d1da2cc9b672a593f30c8042a2dd4562d84d95af8d",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/kullen-kommode-mit-6-schubladen-schwarzbraun__0651638_pe706983_s5.jpg",
+        "observed_at": "2026-11-28T17:46:53.488091+00:00",
+        "sha256": "sha256:5207f6d047c055dab83b587eb3ffd28393774fa87024e80ab50dcd2c7a572259",
+        "bytes": 82833
+      }
+    },
+    {
+      "product_id": "ikea_20599352",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:52.635439+00:00",
+      "source_sha256": "sha256:d35f6e828470069df699c9ed69d27a299675e905dab6f9fe406ebba629e05a7a",
+      "cache_key": "36f7c925f6d7a407c44b877b237c1550565056db2f172beea8b6165856414153",
+      "candidate_file": "data/catalogue/candidates/ikea_20599352.json",
+      "variant_id": "20599352",
+      "candidate_sha256": "sha256:395c52f4ff0b588732858a612b6957d5f40091df9a76fe576439f44d6b4a5f8e",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/lastare-kommode-mit-4-schubladen-weiss__1473016_pe997658_s5.jpg",
+        "observed_at": "2026-11-28T17:47:24.724642+00:00",
+        "sha256": "sha256:1eca55b11a08283326758af58d0bfa0dcfd563e828e4d3a671f1039b87b5c5eb",
+        "bytes": 33227
+      }
+    },
+    {
+      "product_id": "ikea_80630477",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:54.111563+00:00",
+      "source_sha256": "sha256:78f2e5c34aaf1125af33ee6c510456075422eff388a0e8870f231710cd3d2dd4",
+      "cache_key": "72d8c360dbf395384fb30eee5168a09a2756506b67d34829f5af432d81e555f2",
+      "candidate_file": "data/catalogue/candidates/ikea_80630477.json",
+      "variant_id": "80630477",
+      "candidate_sha256": "sha256:3c2d365a06f055f03184a3808c05e4e970e03e296f3af77dbd713a953e7e0e65",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/lillberget-kommode-mit-3-schubladen-weiss__1590147_pe1038787_s5.jpg",
+        "observed_at": "2026-11-28T17:48:50.201986+00:00",
+        "sha256": "sha256:196f718b0a740f36cea0a716add4b102fb57b77a7321952773c011d569f9df7c",
+        "bytes": 66011
+      }
+    },
+    {
+      "product_id": "ikea_79211702",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "source_sha256": "sha256:8578030c72fbd8a31239e5bab3dafbfa89e03336fd4110f70ce6b7f2ccfd6964",
+      "cache_key": "2f8b2da9d2e2dcf48255b399ad84d489c4ddd073a9822509de9269495650a305",
+      "candidate_file": "data/catalogue/candidates/ikea_79211702.json",
+      "variant_id": "79211702",
+      "candidate_sha256": "sha256:3ec35fc7998e91f03093a9763c8a483df261774a2d8629e8ae7f4644df413ef6",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/nordli-kommode-mit-8-schubladen-anthrazit__0555376_pe660454_s5.jpg",
+        "observed_at": "2026-11-28T17:48:31.811066+00:00",
+        "sha256": "sha256:cbc3bf52d19c5aaf60ba2d24683b76d1b1f781f6d6e8110ae5bc78a926da9d28",
+        "bytes": 53365
+      }
+    },
+    {
+      "product_id": "ikea_20593604",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung-20593604/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:57.238748+00:00",
+      "source_sha256": "sha256:c1fd522b638cfc1a9598ccb63af264af62d299a49c96ca4068dc7e2dc8f05fa1",
+      "cache_key": "96364873fd3a028b5e085547c7e87365501a0e216d5eade1a8290c0044444e35",
+      "candidate_file": "data/catalogue/candidates/ikea_20593604.json",
+      "variant_id": "20593604",
+      "candidate_sha256": "sha256:1b45159a2eefae7a309ba71ffc1bdda469665f8268c1364f4e2b8f65d0740736",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/radmansoe-kommode-mit-3-schubladen-braun-nussbaumnachbildung__1384138_pe962857_s5.jpg",
+        "observed_at": "2026-11-28T17:47:21.590455+00:00",
+        "sha256": "sha256:ff4de7d7a20683bcfabce502faf7dfe0739abf133f25955a1274ab5d5efe357c",
+        "bytes": 259749
+      }
+    },
+    {
+      "product_id": "ikea_30571772",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "source_category": "ikea-drawers",
+      "observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "source_sha256": "sha256:ec1dc32cd5d306ecd326c4bca1d9020bfaa7b84e98c648af48d5831923c8776b",
+      "cache_key": "0d17d8de621a304fbcabe109c2cb5ff22f6543adb1043a88d4e59a1cd306be10",
+      "candidate_file": "data/catalogue/candidates/ikea_30571772.json",
+      "variant_id": "30571772",
+      "candidate_sha256": "sha256:4cced48319d9a1273428b4d764d153a4906b3c002a8692552e818c6ebbdf50a8",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__1602298_pe1043388_s5.jpg",
+        "observed_at": "2026-11-28T17:47:33.534896+00:00",
+        "sha256": "sha256:d0de2c5134a472b6ccac2d5887382f799e13756eed5b2e1bf6332fe7aa2a1d5c",
+        "bytes": 148123
+      }
+    },
+    {
+      "product_id": "ikea_59099136",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:00.664144+00:00",
+      "source_sha256": "sha256:f3ac20dbfe53fca7977c38f320398b16b950d085cce504660ba224d081a677e0",
+      "cache_key": "a3ac5d92dfcea6d6f73367c5330207b838e62d3a4a51c7e0bed46c51a5bf4c6d",
+      "candidate_file": "data/catalogue/candidates/ikea_59099136.json",
+      "variant_id": "59099136",
+      "candidate_sha256": "sha256:dc0f3547a68e5f51236ce30b4ccf1d848f31e3185d335f3c588666c9bc539c6e",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/brimnes-bettgestell-kopfteil-und-schublade-weiss__1151032_pe884763_s5.jpg",
+        "observed_at": "2026-11-28T17:48:02.060091+00:00",
+        "sha256": "sha256:0ae073ebaf7b854804996fbd2e8278ad7704642adcb93e5d00d8d7cf8440d1ca",
+        "bytes": 43164
+      }
+    },
+    {
+      "product_id": "ikea_20607154",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:02.375033+00:00",
+      "source_sha256": "sha256:c13ed73e3ecfaea112f3251e0c1a66dea6eb47b3d0bb2096849d65d8269aaed8",
+      "cache_key": "1d947ba42f99d2cc5241a91c4bab74e46ad28621f2c3331961c89927164fef58",
+      "candidate_file": "data/catalogue/candidates/ikea_20607154.json",
+      "variant_id": "20607154",
+      "candidate_sha256": "sha256:bd9f6cedc99f1f33dbe846cd361b740f490ed75cb8a296eb09042b49254d53c3",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__1508988_pe1009638_s5.jpg",
+        "observed_at": "2026-11-28T17:47:25.956576+00:00",
+        "sha256": "sha256:43f49de5048cc478de921a7d59eaf769cd92eda42d2e3b8f864e5ea1d3eb0dcb",
+        "bytes": 39023
+      }
+    },
+    {
+      "product_id": "ikea_80608122",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:03.901669+00:00",
+      "source_sha256": "sha256:458d0eaa8661c2a0269f87d5b980e028ee0c650056f96c7d8917a064335b8005",
+      "cache_key": "5d0a974ba839c041da186720498e849c805d855bb574b4579bd5ed5e0cab13c7",
+      "candidate_file": "data/catalogue/candidates/ikea_80608122.json",
+      "variant_id": "80608122",
+      "candidate_sha256": "sha256:9e675e704f2464edd7fe4e4df6fca8080efad948db0ee1a303917d0461996570",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/gullaberg-bettgestell-mittelbalken-weiss__1488529_pe1003369_s5.jpg",
+        "observed_at": "2026-11-28T17:48:43.176190+00:00",
+        "sha256": "sha256:9ae57211a1feed4069deacd6a8c1dcc7fe6c9c5cdb126c16601a5d4abe7007d4",
+        "bytes": 38165
+      }
+    },
+    {
+      "product_id": "ikea_90349326",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:05.378586+00:00",
+      "source_sha256": "sha256:ad3b1353e2b8a82a18d875a210f94d3c70320ead3bfb3c4a906cbf31ba8dfca6",
+      "cache_key": "ab84d13cff266dde9c246d19003ba99d24483f855fb50113cd86cb35a129afbd",
+      "candidate_file": "data/catalogue/candidates/ikea_90349326.json",
+      "variant_id": "90349326",
+      "candidate_sha256": "sha256:6313013e9d7da38a691aacaa0274759325f048e860cbe583c0605741bc5b9c76",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hemnes-tagesbettgestell-3-schubladen-weiss__1180454_pe896328_s5.jpg",
+        "observed_at": "2026-11-28T17:48:56.132187+00:00",
+        "sha256": "sha256:50f19281995199c3fc7103abc88c1e7d48f51bbdb086029ba6b9266720db25fd",
+        "bytes": 81460
+      }
+    },
+    {
+      "product_id": "ikea_80458976",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:06.862137+00:00",
+      "source_sha256": "sha256:9b0cf703ac4c1a6c925542697fe50f8e7c76bc69aaba6c22bcd19d1f9d231552",
+      "cache_key": "4aa03f367fe83bb5dfc2884b1d213202a53f2595d17dd20494282d921af1446b",
+      "candidate_file": "data/catalogue/candidates/ikea_80458976.json",
+      "variant_id": "80458976",
+      "candidate_sha256": "sha256:37448a73a0adff592b0b7fa3507c3339427da0436f4313b55c74ce6838d65851",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__1012432_pe829085_s5.jpg",
+        "observed_at": "2026-11-28T17:48:34.667719+00:00",
+        "sha256": "sha256:6b8e32c171f604da568f6527f043b84c95e0b42f7cd3a71f3b4ae28c5b7c07d5",
+        "bytes": 196313
+      }
+    },
+    {
+      "product_id": "ikea_19175976",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "source_sha256": "sha256:0c50e9d82535a15ef10dcb250138bdd8581286fd471fd3ddb1b824a94dd0ef73",
+      "cache_key": "62614df9b2ca198ad64e5de20754dc5458698c8e918c38195db13e6d1001a93c",
+      "candidate_file": "data/catalogue/candidates/ikea_19175976.json",
+      "variant_id": "19175976",
+      "candidate_sha256": "sha256:3437b884572b108a50a9396bee2ad87888c8838b6ee0ab30a6b30b222ec1b316",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey__1154393_pe886042_s5.jpg",
+        "observed_at": "2026-11-28T17:47:07.146483+00:00",
+        "sha256": "sha256:0fce7a52d85360c40ff16dfe8b0d921e8eac15fd7a57f91d2c264bc9c78e5c08",
+        "bytes": 46945
+      }
+    },
+    {
+      "product_id": "ikea_40395245",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:10.024904+00:00",
+      "source_sha256": "sha256:bcb00ca862873e3ee7dcdd9a017a5e399d47189c95c68b5d34036d29a5b33f49",
+      "cache_key": "c6836393bc183aaed8adc595df4aa7e18eb18c7eb97ce4c9e290bdc69200b0d6",
+      "candidate_file": "data/catalogue/candidates/ikea_40395245.json",
+      "variant_id": "40395245",
+      "candidate_sha256": "sha256:b4ecceb829675dae96c951995e34d3c80ce9004adee33e8c5b964ad18be1e18c",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg",
+        "observed_at": "2026-11-28T17:47:46.181938+00:00",
+        "sha256": "sha256:c357bc68a67c599f80f858d5171805a3b3d29f86ca2fc01f38e3e3317bdcb2c7",
+        "bytes": 74111
+      }
+    },
+    {
+      "product_id": "ikea_19627247",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "source_sha256": "sha256:6fd47346f13b022a16ed744369aecb88592a89f4650f934f549e775c2197e006",
+      "cache_key": "68418eb99b5ccbb2c157b8ece9ffe091eab718e10ab780a3be513b8d0505dd33",
+      "candidate_file": "data/catalogue/candidates/ikea_19627247.json",
+      "variant_id": "19627247",
+      "candidate_sha256": "sha256:8cc43670b69b59d9b51a6f39f48d743d17e50150c81c361177815eb582f6f7cb",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey__1540717_pe1017855_s5.jpg",
+        "observed_at": "2026-11-28T17:47:11.256436+00:00",
+        "sha256": "sha256:99cb1f0141b0641dd9591610ecab7300dd73d82664391f5765138eb43e6b720d",
+        "bytes": 68966
+      }
+    },
+    {
+      "product_id": "ikea_89227731",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:13.489361+00:00",
+      "source_sha256": "sha256:f584e62a9b918fbbbe7af778b1887d3f8bf7d3e7761232577d11b2cce7f32b4e",
+      "cache_key": "7215438b8a62d72ab7217b5927b59d406646b8b27029701f8bca702db6473c32",
+      "candidate_file": "data/catalogue/candidates/ikea_89227731.json",
+      "variant_id": "89227731",
+      "candidate_sha256": "sha256:d567375ac953523d3201a11c207f0b292cd38f0bc96e006146d8a129f0be50d2",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/slaekt-bettgestell-unterbett-aufbewahrung-weiss__0637775_pe698535_s5.jpg",
+        "observed_at": "2026-11-28T17:48:53.131619+00:00",
+        "sha256": "sha256:e3c1759c2d6b9951ceed59928292756dcd33464871f6901ba392538035389b4a",
+        "bytes": 40845
+      }
+    },
+    {
+      "product_id": "ikea_00571245",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:14.975232+00:00",
+      "source_sha256": "sha256:03419adc9138d244afaf14dd4336ba79527731186f5acab111d3323457e64bb4",
+      "cache_key": "6daecd42b1218525ff65ad0708419865d5c0c38b73de71aa59fd9494484670bf",
+      "candidate_file": "data/catalogue/candidates/ikea_00571245.json",
+      "variant_id": "00571245",
+      "candidate_sha256": "sha256:a287bcb49a587a814af64229281a2864d051720890ce738d678fd039cc240baa",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/slattum-bettgestell-gepolstert-vissle-dunkelgrau__1259335_pe926650_s5.jpg",
+        "observed_at": "2026-11-28T17:46:56.837035+00:00",
+        "sha256": "sha256:5b1d1f532c9a311896568baffe1a7a539bed3f304dd3e9fff68f02af3c8492bb",
+        "bytes": 87438
+      }
+    },
+    {
+      "product_id": "ikea_39626765",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:16.635680+00:00",
+      "source_sha256": "sha256:2488d54ee5528c2e8a3f2868650235170439f2df64937718b576a30e005f61e9",
+      "cache_key": "127cd59f68a97e0989798bf3f76fa94ce0f1fa8ea608e1197a0ea028810660e2",
+      "candidate_file": "data/catalogue/candidates/ikea_39626765.json",
+      "variant_id": "39626765",
+      "candidate_sha256": "sha256:08abf32d6e73f3b8d07f1b20c15eb47dff47cf52f16e7e8c60cc8ea98af0113d",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey__1542238_pe1018344_s5.jpg",
+        "observed_at": "2026-11-28T17:47:41.499830+00:00",
+        "sha256": "sha256:8f915f7f3b04574aabd8e3de6134681d93d4f2f590111cb7a8101318608daed0",
+        "bytes": 34489
+      }
+    },
+    {
+      "product_id": "ikea_19564339",
+      "retailer_id": "ikea_de",
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "source_category": "ikea-beds",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "source_sha256": "sha256:44fb5007907f34e479cc9aa0d109e569268fbedd1b8bb41eab13a82cb9548450",
+      "cache_key": "839941bbb650042a5894a6af99521ef45e8ca755cc9b713ec1c39bda3365c454",
+      "candidate_file": "data/catalogue/candidates/ikea_19564339.json",
+      "variant_id": "19564339",
+      "candidate_sha256": "sha256:87a9e74624f683d1e8567f8c2fc8fb238b37a9be6732266497b3038cae1793f7",
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey__1323491_pe942718_s5.jpg",
+        "observed_at": "2026-11-28T17:47:09.817753+00:00",
+        "sha256": "sha256:d1aa30d53f76a7b11b64e25389f5a8add87424913e83c8e23953e2ebb9a1e8ff",
+        "bytes": 136696
+      }
+    },
+    {
+      "product_id": "jysk_3630134",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:40:53.312346+00:00",
+      "source_sha256": "sha256:7ac69d6f8f33fa27da5d9662e06b3c64c3ee6b4f5248b6f88ed29f18695bce32",
+      "cache_key": "8f97590356845c631ed3084642782a3d141bf64bcf3091986bf3327bb96e9cf6",
+      "candidate_file": "data/catalogue/candidates/jysk_3630134.json",
+      "variant_id": "3630134",
+      "candidate_sha256": "sha256:bb4eaee76d8ad36fed0587d7356830167fc5d117b20b4e501196ed8c6431b199",
+      "image_evidence": {
+        "url": "https://cdn3.jysk.com/getimage/wd3.medium/263757",
+        "observed_at": "2026-11-28T17:49:08.610485+00:00",
+        "sha256": "sha256:39d33f54a95d5bb4d20bdbf1aff7a54e6f5a5cdf0bcae1607d7b6cf05142942d",
+        "bytes": 23315
+      }
+    },
+    {
+      "product_id": "jysk_3630135",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:40:54.693682+00:00",
+      "source_sha256": "sha256:ea4949b601fd3a54766fe4108431048c985505a519069c465f7fda389e18f7dd",
+      "cache_key": "c9982251b12af09ee4ad361521149953edad8244b9135ed9fc8cf9f88c091a70",
+      "candidate_file": "data/catalogue/candidates/jysk_3630135.json",
+      "variant_id": "3630135",
+      "candidate_sha256": "sha256:363c497939d3f53ca9075e904b6e74ad1c97b7d772afe4d1caa8fee456d11306",
+      "image_evidence": {
+        "url": "https://cdn2.jysk.com/getimage/wd3.medium/263752",
+        "observed_at": "2026-11-28T17:49:09.777638+00:00",
+        "sha256": "sha256:06ef88f87f1f5c8d2ff28c42ef8249fdde41f906ef00a7e251b9568dacb90d28",
+        "bytes": 10625
+      }
+    },
+    {
+      "product_id": "jysk_3650045",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-40x60-schwarz",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:40:55.927403+00:00",
+      "source_sha256": "sha256:c94bd033eb7730075bf6e12bcca222270298c4ffa58bb975971f8fb654639230",
+      "cache_key": "bee83fb6c84e20e854fcf199533ebc0904cbe2380b25d43d197e657fc7a9691e",
+      "candidate_file": "data/catalogue/candidates/jysk_3650045.json",
+      "variant_id": "3650045",
+      "candidate_sha256": "sha256:45e9004968749f7e6c832db697960dd0896d748c6882a1bd3fbe278e1238747d",
+      "image_evidence": {
+        "url": "https://cdn2.jysk.com/getimage/wd3.medium/237619",
+        "observed_at": "2026-11-28T17:49:11.979028+00:00",
+        "sha256": "sha256:98cbedcf589898c6aa0a251594e6871fe5d6c7d431fdefc4c7abcb3bd6655d8e",
+        "bytes": 26115
+      }
+    },
+    {
+      "product_id": "jysk_3650044",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-astrup-60x120-schwarz",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:40:57.280377+00:00",
+      "source_sha256": "sha256:2c678fe0338786ead98c7510dd4b4d713ef1431e0150ce224c9a443cfaa6c782",
+      "cache_key": "618b55dfc0ee5da595d319bf10c771f98d3ce07968d2559957f374b94b845a8a",
+      "candidate_file": "data/catalogue/candidates/jysk_3650044.json",
+      "variant_id": "3650044",
+      "candidate_sha256": "sha256:87259953ab784bef1c18dffef2009fd9018c929343e8d5ce8d7b19a9515c45c8",
+      "image_evidence": {
+        "url": "https://cdn3.jysk.com/getimage/wd3.medium/237612",
+        "observed_at": "2026-11-28T17:49:10.912524+00:00",
+        "sha256": "sha256:ac04c46d97100c6e24a75c74d30823cff16556b3b6a1e2ff34f1b47d69e0a8c4",
+        "bytes": 20561
+      }
+    },
+    {
+      "product_id": "jysk_3601264",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:40:59.899800+00:00",
+      "source_sha256": "sha256:ed2ae97d4ba83cd24b1b60d9b7c12976f918e3c5f4bb61636d7295532e8e1a1c",
+      "cache_key": "2ccb623289b3419f1909ab52b5c8a882ec5a5dd72072205c36e3d1d0905aec38",
+      "candidate_file": "data/catalogue/candidates/jysk_3601264.json",
+      "variant_id": "3601264",
+      "candidate_sha256": "sha256:5a3b995f99eb46ca844bd1ad9d3acd8087c458b2f0a3338c9a9c6b91e240db8d",
+      "image_evidence": {
+        "url": "https://cdn1.jysk.com/getimage/wd3.medium/268348",
+        "observed_at": "2026-11-28T17:49:07.283262+00:00",
+        "sha256": "sha256:81fb77982a26f9b9a92551a97b9c42a74db6d5ec37fbd74427eb6fded97331dc",
+        "bytes": 20081
+      }
+    },
+    {
+      "product_id": "jysk_3601094",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:41:01.144164+00:00",
+      "source_sha256": "sha256:f26a7ce54c5f39882af093abdbd542372e03cbee6dff07836200c35df25bece8",
+      "cache_key": "3361b84cd66bfd2e11f37757acd722ee6ee6799264fd1fb59b64131dbb8788d4",
+      "candidate_file": "data/catalogue/candidates/jysk_3601094.json",
+      "variant_id": "3601094",
+      "candidate_sha256": "sha256:3a870f98c689555a5241cd2e9ed5eff55e2984be44be6afa42a6040dbaed21b7",
+      "image_evidence": {
+        "url": "https://cdn2.jysk.com/getimage/wd3.medium/268322",
+        "observed_at": "2026-11-28T17:49:06.072769+00:00",
+        "sha256": "sha256:d082196ca033f59e8f34e6fe08cb1ae2a85ae2bfe8b548889f9195aa27e1cf29",
+        "bytes": 26091
+      }
+    },
+    {
+      "product_id": "jysk_3670089",
+      "retailer_id": "jysk_de",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-stauning-60x120-schwarz",
+      "source_category": "jysk-desks",
+      "observed_at": "2026-11-28T17:41:02.478380+00:00",
+      "source_sha256": "sha256:deeb81459210293d1c7092c391cd949aa2a5481b9b8e0f1bb711dcf6e0baa2ed",
+      "cache_key": "88b1061034e796bdf4e6948f71a1e63f127f95af6c06b51214a7e770ee225322",
+      "candidate_file": "data/catalogue/candidates/jysk_3670089.json",
+      "variant_id": "3670089",
+      "candidate_sha256": "sha256:d8e1681d90d5abfbeff9aaed0bec29aea322c7d98e37a1e5144b22e6a2d305ef",
+      "image_evidence": {
+        "url": "https://cdn4.jysk.com/getimage/wd3.medium/268321",
+        "sha256": "sha256:70998aaaae13f4cebfd88138d32c13810a61d502f6a847549a4292cfc2f203ff",
+        "bytes": 14303,
+        "observed_at": "2026-11-28T17:50:37.035935+00:00"
+      }
+    }
+  ],
+  "failed_extractions": [
+    {
+      "url": "https://jysk.de/buro/schreibtische/gaming-schreibtisch-halsted-60x120-m-getraenkekopfhoererhalt",
+      "error": "ValueError",
+      "reason": "price validity timestamp requires timezone"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-hage-60x130-2-schubladen-eiche-natur",
+      "error": "ValueError",
+      "reason": "price validity timestamp requires timezone"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-vandborg-60x120-eiche-beige",
+      "error": "ValueError",
+      "reason": "price validity timestamp requires timezone"
+    }
+  ],
+  "parser_source_sha256": "sha256:caf4189cc5c8459594fdb32d63332ca8aabc96df6d55e77665082e157e64f767",
+  "existing_candidate_outside_batch": "ikea_00263850"
+}

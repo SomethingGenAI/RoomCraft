@@ -1,0 +1,172 @@
+{
+  "id": "ikea_80619880",
+  "retailer_id": "ikea_de",
+  "variant_id": "80619880",
+  "product_url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+  "title": "BORGEBY Beistelltisch - Birkenfurnier 46 cm",
+  "category": "side_table",
+  "style_tags": [
+    "surface_birch_veneer"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/borgeby-beistelltisch-birkenfurnier__1472146_pe997462_s5.jpg",
+  "image_sha256": "sha256:47bdacb8a696cfa796709bed017be7d8e976947bf95b77ed9f9d7a136e9f6fc4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+    "observed_at": "2026-11-29T23:47:11.951858Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"806.198.80\",\"name\":\"BORGEBY Beistelltisch - Birkenfurnier 46 cm\",\"width\":null,\"depth\":null,\"height\":\"55 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "46",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "46",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "55",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "Assembled Maße / Durchmesser,Höhe; conservative square enclosing published circular overall footprint",
+      "excerpt": "{\"source_measurements\": {\"Durchmesser\": \"46 cm\", \"freie Höhe unter d. Möbel\": \"6 cm\", \"Höhe\": \"55 cm\", \"Max Belastung\": \"15 kg\", \"max. Belastung/Regalboden\": \"8 kg\"}, \"derivation\": \"width=depth=published overall diameter; height=published overall height; not an image estimate or actual square product\"}"
+    }
+  },
+  "price": {
+    "amount": "79.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"79.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-beistelltisch-birkenfurnier__AA-2593343-2-2.pdf",
+      "observed_at": "2026-11-29T23:47:35.964518Z",
+      "locator": "Complete manual fixed-mechanism review; zero means no furniture extension only, human-use policy remains separate",
+      "excerpt": "Round fixed top and lower round storage shelf fastened to four fixed curved legs with12 screws. Full8-page manual has no wall fixing, drawer, door, caster or removable tray mechanism. Bare mechanical motion only. A provisional human-use approach allowance must be supplied by the accepted policy before beta release."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-beistelltisch-birkenfurnier__AA-2593343-2-2.pdf",
+    "observed_at": "2026-11-29T23:47:35.964518Z",
+    "locator": "Source-reviewed open approach side; declared one-side planning configuration",
+    "excerpt": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Max. Belastung der Tischplatte: 15 kg IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Max. Belastung/Boden: 8 kg.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-beistelltisch-birkenfurnier__AA-2593343-2-2.pdf",
+      "observed_at": "2026-11-29T23:47:35.964518Z",
+      "locator": "Complete official assembly instructions; automated visual source review of all pages; exact linked variant and retained PDF hash",
+      "excerpt": "Round fixed top and lower round storage shelf fastened to four fixed curved legs with12 screws. Full8-page manual has no wall fixing, drawer, door, caster or removable tray mechanism."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "RoomCraft declared fixed-use configuration; source reviewed, no physical-user validation",
+      "excerpt": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+      "observed_at": "2026-11-29T23:47:11.951858Z",
+      "locator": "Literal exact product-title finish/colour/material tokens; proposed vocabulary, no subjective style claim",
+      "excerpt": "{\"title\": \"BORGEBY Beistelltisch - Birkenfurnier 46 cm\", \"tokens\": [\"surface_birch_veneer\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "55",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+            "observed_at": "2026-11-29T23:47:11.951858Z",
+            "locator": "#SEC_measurements-packaging / 806.198.80 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"806.198.80\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"55 cm\",\"Gewicht\":\"5.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+          "observed_at": "2026-11-29T23:47:11.951858Z",
+          "locator": "#SEC_measurements-packaging / 806.198.80 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"806.198.80\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"55 cm\",\"Gewicht\":\"5.30 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

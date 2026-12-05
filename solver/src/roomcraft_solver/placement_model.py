@@ -19,6 +19,7 @@ from roomcraft_schema import (
     WallAnchorPermission,
 )
 
+from .feng_shui import HEADBOARD_GAP_CM, LOCAL_SIDE, OBJECTIVE_SCALE, RULE_WEIGHTS, target_issue
 from .placement_polygon import PolygonPlacement
 
 Expr = cp_model.LinearExpr | int
@@ -173,7 +174,7 @@ class PlacementModel:
             previous_placements, fixed.keys(), context.policy.grid_cm
         )
         self.has_movement_preference = movement_bound > 0
-        if plan.preferences or self.has_movement_preference:
+        if self.has_soft_preferences or self.has_movement_preference:
             # Integer preference scores: one unit beats the complete possible movement
             # cost, irrespective of room size or retained-item count.
             self.model.minimize(preferences * (movement_bound + 1) + movement)
@@ -458,7 +459,102 @@ class PlacementModel:
                         value = self._max([0, expression], bound)
                         self.model.add(penalty == value).only_enforce_if(active)
             penalties.append(pref.weight * penalty)
-        return sum(penalties)
+        # #22 Feng Shui costs join explicit preferences, above advisory movement.
+        feng_shui = self._feng_shui_penalties(room, plan, context)
+        self.has_soft_preferences = bool(plan.preferences or feng_shui)
+        return sum(penalties) + sum(feng_shui)
+
+    def _truth(self, comparison: cp_model.BoundedLinearExpression) -> cp_model.IntVar:
+        result = self.model.new_bool_var(self._name("spatial_test"))
+        self.model.add(comparison).only_enforce_if(result)
+        expression = cp_model.LinearExpr.weighted_sum(comparison.vars, comparison.coeffs)
+        self.model.add_linear_expression_in_domain(
+            expression + comparison.offset, comparison.bounds.complement()
+        ).only_enforce_if(result.Not())
+        return result
+
+    def _all(self, terms: list[cp_model.IntVar]) -> cp_model.IntVar:
+        result = self.model.new_bool_var(self._name("spatial_all"))
+        self.model.add_bool_and(terms).only_enforce_if(result)
+        self.model.add_bool_or([t.Not() for t in terms]).only_enforce_if(result.Not())
+        return result
+
+    def _any(self, terms: list[cp_model.IntVar]) -> cp_model.IntVar:
+        result = self.model.new_bool_var(self._name("spatial_any"))
+        self.model.add_bool_or(terms).only_enforce_if(result)
+        self.model.add_bool_and([t.Not() for t in terms]).only_enforce_if(result.Not())
+        return result
+
+    def _feng_shui_penalties(
+        self, room: Room, plan: Plan, context: VerificationContext
+    ) -> list[Expr]:
+        """Reified spatial rules: only objective costs, never required satisfaction."""
+        if context.feng_shui is None:
+            return []
+        if context.feng_shui.profile == "spatial-room-v2":
+            from .feng_shui_room import room_soft_penalties
+
+            return room_soft_penalties(self, room, plan, context)
+        penalties = []
+        for bed in context.feng_shui.beds:
+            if target_issue(bed, room, plan, context) is not None:
+                continue
+            item = self.items[bed.item_id]
+            local = LOCAL_SIDE[bed.headboard_side]
+            x0, y0, x1, y1 = item.box
+            supported, window_conflicts, door_conflicts = [], [], []
+            for wall, a in enumerate(room.outline):
+                b = room.outline[(wall + 1) % len(room.outline)]
+                if b.x_cm > a.x_cm:
+                    direction, gap = 180, y0 - a.y_cm
+                    lo, hi, length = x0 - a.x_cm, x1 - a.x_cm, b.x_cm - a.x_cm
+                elif b.y_cm > a.y_cm:
+                    direction, gap = 270, a.x_cm - x1
+                    lo, hi, length = y0 - a.y_cm, y1 - a.y_cm, b.y_cm - a.y_cm
+                elif b.x_cm < a.x_cm:
+                    direction, gap = 0, a.y_cm - y1
+                    lo, hi, length = a.x_cm - x1, a.x_cm - x0, a.x_cm - b.x_cm
+                else:
+                    direction, gap = 90, x0 - a.x_cm
+                    lo, hi, length = a.y_cm - y1, a.y_cm - y0, a.y_cm - b.y_cm
+                head_near = self._all(
+                    [
+                        self._truth(item.rotation == (direction - local) % 360),
+                        self._truth(gap >= 0),
+                        self._truth(gap <= HEADBOARD_GAP_CM),
+                    ]
+                )
+                foot_forward = self._all(
+                    [
+                        self._truth(item.rotation == (direction - local + 180) % 360),
+                        self._truth(gap >= 0),
+                    ]
+                )
+                wall_support = [head_near, self._truth(lo >= 0), self._truth(hi <= length)]
+                for opening in room.openings:
+                    if opening.wall != wall:
+                        continue
+                    overlap = self._all(
+                        [
+                            self._truth(lo < opening.offset_cm + opening.width_cm),
+                            self._truth(hi > opening.offset_cm),
+                        ]
+                    )
+                    wall_support.append(overlap.Not())
+                    if isinstance(opening, DoorOpening):
+                        door_conflicts.append(self._all([foot_forward, overlap]))
+                    else:
+                        window_conflicts.append(self._all([head_near, overlap]))
+                supported.append(self._all(wall_support))
+            failures = {
+                "solid_headboard_support": 1 - self._any(supported),
+                "avoid_headboard_window": self._any(window_conflicts),
+                "avoid_foot_door_alignment": self._any(door_conflicts),
+            }
+            penalties.extend(
+                OBJECTIVE_SCALE * RULE_WEIGHTS[rule] * failure for rule, failure in failures.items()
+            )
+        return penalties
 
     def _access_approaches(
         self, room: Room, context: VerificationContext, outside: list[Box]

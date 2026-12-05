@@ -25,6 +25,7 @@ from roomcraft_schema.solving import SolveStatus
 
 from .checker import report_is_current, verify_plan
 from .costing import DeliveryConstraintError, quote_delivery
+from .feng_shui import score_feng_shui
 from .placement_model import PlacementModel
 from .placement_precheck import entrance_conflict
 
@@ -49,6 +50,7 @@ def solve_layout(
     started = monotonic()
     attempts = 0
     report = None
+    feng_shui = None
     grid_search_attempted = False
     rejected_candidates = 0
     first_rejection = None
@@ -62,6 +64,7 @@ def solve_layout(
             conflicts=conflicts if status == "infeasible" else [],
             plan=plan,
             report=report,
+            feng_shui=feng_shui,
             attempts=attempts,
             elapsed_s=monotonic() - started,
             grid_search_attempted=grid_search_attempted,
@@ -230,6 +233,17 @@ def solve_layout(
                 context_hash=report.context_hash,
                 total_cents=report.total_cents,
                 violations=[],
+            )
+            feng_shui = score_feng_shui(
+                room,
+                candidate,
+                context,
+                report,
+                objective_mode=(
+                    "grid_feasibility_without_soft_objective"
+                    if search_model is grid_model and not model.has_movement_preference
+                    else "spatial_soft_objective"
+                ),
             )
             return outcome("verified", "Placement passed every independent check.", candidate)
         rejected_candidates += 1

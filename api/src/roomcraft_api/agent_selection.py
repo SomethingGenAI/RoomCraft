@@ -2,12 +2,47 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection, Sequence
+
 from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Preference
 from roomcraft_schema.catalogue import CatalogueValidation
 
 from .agent_tools import ProposeSelectionArgs, TurnState, TurnStateError
 from .catalogue import catalogue_snapshot_id
 from .intake.catalogue_terms import CATEGORY_TO_CATALOGUE
+
+
+def check_product_exclusions(
+    state: TurnState, product_ids: Collection[str], catalogue: CatalogueFile
+) -> None:
+    """Apply current explicit exclusions to a complete or retained selection."""
+    if set(product_ids) & state.excluded_product_ids:
+        raise ValueError("Agent selection contains a currently excluded product")
+    if any(
+        set(product.style_tags) & state.disliked_attribute_tags
+        for product in catalogue.products
+        if product.id in product_ids
+    ):
+        raise ValueError("Agent selection contains a currently disliked sourced attribute")
+
+
+def required_products_for(
+    state: TurnState, ranked_product_ids: Sequence[str], catalogue: CatalogueFile
+) -> set[str]:
+    """Require every current must-have, with credit only for confirmed retained owned items."""
+    if state.unsupported_must_have_categories:
+        raise ValueError("Unsupported must-haves remain unmet")
+    categories = {product.id: product.category for product in catalogue.products}
+    required = set()
+    for must in sorted(state.must_have_categories):
+        serves = set(CATEGORY_TO_CATALOGUE.get(must, (must,)))
+        if serves & state.owned_categories:
+            continue
+        matches = [key for key in ranked_product_ids if categories.get(key) in serves]
+        if not matches:
+            raise ValueError("Agent selection omits a required furniture category")
+        required.add(matches[0])
+    return required
 
 
 def selection_from_agent(
@@ -44,8 +79,7 @@ def selection_from_agent(
     ):
         raise ValueError("Selection and current catalogue snapshots differ")
     ids = [item.product_id for item in proposal.items]
-    if set(ids) & state.excluded_product_ids:
-        raise ValueError("Agent selection contains a currently excluded product")
+    check_product_exclusions(state, ids, catalogue)
     if len(ids) != len(set(ids)) or len({item.priority for item in proposal.items}) != len(ids):
         raise ValueError("Agent selection needs unique products and priorities")
     if not set(ids) <= state.seen_product_ids | state.pinned_product_ids:
@@ -62,23 +96,9 @@ def selection_from_agent(
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
     if not set(ids) <= eligible.keys():
         raise ValueError("Agent selection has missing or currently ineligible products")
-    categories = {product.id: product.category for product in catalogue.products}
-    if any(
-        set(product.style_tags) & state.disliked_attribute_tags
-        for product in catalogue.products
-        if product.id in ids
-    ):
-        raise ValueError("Agent selection contains a currently disliked sourced attribute")
     ranked = sorted(proposal.items, key=lambda item: item.priority)
     required = {key for key, item in previous.items() if item.role == "must_have"}
-    for must in sorted(state.must_have_categories):
-        serves = set(CATEGORY_TO_CATALOGUE.get(must, (must,)))
-        if serves & state.owned_categories:
-            continue
-        matches = [item.product_id for item in ranked if categories[item.product_id] in serves]
-        if not matches:
-            raise ValueError("Agent selection omits a required furniture category")
-        required.add(matches[0])
+    required.update(required_products_for(state, [item.product_id for item in ranked], catalogue))
     items = [item.model_copy(deep=True) for item in original.items if isinstance(item, OwnedRef)]
     for rank, proposed in enumerate(ranked):
         old = previous.get(proposed.product_id)

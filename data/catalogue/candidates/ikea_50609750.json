@@ -1,0 +1,156 @@
+{
+  "id": "ikea_50609750",
+  "retailer_id": "ikea_de",
+  "variant_id": "50609750",
+  "product_url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+  "title": "BRYTNING Schreibtisch - grün 110x53x75 cm",
+  "category": "desk",
+  "style_tags": [
+    "colour_green"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/brytning-schreibtisch-gruen__1515768_pe1011581_s5.jpg",
+  "image_sha256": "sha256:5e896b5361fac91c3235aff0a300d1cb92dab83e6b391f97e7bdcf46aedddf02",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+    "observed_at": "2026-11-28T17:40:50.885721Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"506.097.50\",\"name\":\"BRYTNING Schreibtisch - grün 110x53x75 cm\",\"width\":\"110 cm\",\"depth\":\"53 cm\",\"height\":\"75 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "110",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "53",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"110 cm\",\"depth\":\"53 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"3 kg\",\"Breite\":\"110 cm\",\"Tiefe\":\"53 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"93 cm\",\"Schubladentiefe (innen)\":\"38 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "89.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"89.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+    "observed_at": "2026-11-28T21:40:51.925456+00:00",
+    "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel.\", \"canonical_front\": \"Drawer face and knee opening on the 110 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Den Schreibtisch nicht in Nähe eines Rollos, einer Treppe oder eines anderen Objekts stellen, das für dein Kind eine Gefahr darstellen könnte. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Gebrauch durch Kinder getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gem. EN 16122 und EN 1730. Empfohlen ab 7 Jahren. ACHTUNG: Muss von Erwachsenen montiert werden. Vorsicht beim Auspacken. Enthält Kleinteile, die im unmontierten Zustand eine Gefahr für Kinder darstellen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:51.925456+00:00",
+      "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28",
+      "excerpt": "Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-gruen__AA-2622959-3-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.969415+00:00",
+      "locator": "English/German pp. 4-5",
+      "excerpt": "Manufacturer safety notes: recommended from age 7; do not place near blind, stairs or other child hazard; maximum 50 kg evenly distributed and 15 kg concentrated; retighten screws after about two weeks. No independent compliance claim is made by this review."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:51.925456+00:00",
+      "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed side frames, top and cable shelf with one drawer on telescopic ball-bearing runners.\", \"configuration\": \"Bare desk including supplied drawer; separately sold upper add-on and rolling storage excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk assembly is structurally complete. Optional add-ons alter the configuration and are not silently included.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"110\", \"depth_cm\": \"53\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on the 110 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"unknown; telescopic construction does not justify generic T <= D\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+      "observed_at": "2026-11-28T17:40:50.885721+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 50609750 / style-review-2026-11-28.json records[52] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 50609750, field name\",\"value\":\"BRYTNING Schreibtisch - grün 110x53x75 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_green\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grün\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "116",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+            "observed_at": "2026-11-28T17:40:50.885721Z",
+            "locator": "#SEC_measurements-packaging / 506.097.50 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"506.097.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"22.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+          "observed_at": "2026-11-28T17:40:50.885721Z",
+          "locator": "#SEC_measurements-packaging / 506.097.50 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"506.097.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"22.80 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

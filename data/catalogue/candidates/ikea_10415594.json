@@ -1,0 +1,178 @@
+{
+  "id": "ikea_10415594",
+  "retailer_id": "ikea_de",
+  "variant_id": "10415594",
+  "product_url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+  "title": "EKRAR Garderobenständer - weiß 169 cm",
+  "category": "coat_rack",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/ekrar-garderobenstaender-weiss__0710637_pe727670_s5.jpg",
+  "image_sha256": "sha256:c15d31d791f74a6bc26bfda4314e18f67144b83bb6c3432d4729df44f202569f",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+    "observed_at": "2026-11-30T15:12:59.923211Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"104.155.94\",\"name\":\"EKRAR Garderobenständer - weiß 169 cm\",\"width\":null,\"depth\":null,\"height\":\"169 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "63",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "63",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "169",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "Assembled Maße / overall Durchmesser,Höhe; conservative square envelope",
+      "excerpt": "{\"measurements\": {\"Höhe\": \"169 cm\", \"Max Belastung\": \"12 kg\", \"Durchmesser\": \"63 cm\"}, \"derivation\": \"width=depth=published overall diameter; not image scaling\"}"
+    }
+  },
+  "price": {
+    "amount": "19.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"19.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ekrar-garderobenstaender-weiss__AA-2060193-4-2.pdf",
+      "observed_at": "2026-11-30T15:13:19.194446Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Three fixed angled leg/top poles joined by six screws at a central bracket and threaded pole connections; hooks fixed to poles. Full four-page construction shows no moving hook or wall fixing. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/ekrar-garderobenstaender-weiss__AA-2060193-4-2.pdf",
+    "observed_at": "2026-11-30T15:13:19.194446Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One stationary coat rack in conservative63x63cm square from published unqualified overall diameter63. Dimension drawing also labels51cm between leg endpoints, not a smaller overall diameter. Fit claim covers complete frame; optional clothing projecting beyond it is outside claim. Approach from a chosen open sector."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Nur für Innenräume geeignet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ekrar-garderobenstaender-weiss__AA-2060193-4-2.pdf",
+      "observed_at": "2026-11-30T15:13:19.194446Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Three fixed angled leg/top poles joined by six screws at a central bracket and threaded pole connections; hooks fixed to poles. Full four-page construction shows no moving hook or wall fixing."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One stationary coat rack in conservative63x63cm square from published unqualified overall diameter63. Dimension drawing also labels51cm between leg endpoints, not a smaller overall diameter. Fit claim covers complete frame; optional clothing projecting beyond it is outside claim. Approach from a chosen open sector."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/images/products/ekrar-garderobenstaender-weiss__1591594_pe1039576_s5.jpg",
+      "observed_at": "2026-11-30T15:18:46.036624Z",
+      "locator": "Exact manufacturer dimensional drawing, inspected visually; retained image hash in manifest",
+      "excerpt": "One stationary coat rack in conservative63x63cm square from published unqualified overall diameter63. Dimension drawing also labels51cm between leg endpoints, not a smaller overall diameter. Fit claim covers complete frame; optional clothing projecting beyond it is outside claim. Approach from a chosen open sector."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+      "observed_at": "2026-11-30T15:12:59.923211Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"EKRAR Garderobenständer - weiß 169 cm\", \"tokens\": [\"colour_white\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "17",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "100",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+            "observed_at": "2026-11-30T15:12:59.923211Z",
+            "locator": "#SEC_measurements-packaging / 104.155.94 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"104.155.94\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"17 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"2.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ekrar-garderobenstaender-weiss-10415594/",
+          "observed_at": "2026-11-30T15:12:59.923211Z",
+          "locator": "#SEC_measurements-packaging / 104.155.94 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"104.155.94\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"17 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"100 cm\",\"Gewicht\":\"2.90 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

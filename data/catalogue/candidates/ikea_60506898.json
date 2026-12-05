@@ -1,0 +1,186 @@
+{
+  "id": "ikea_60506898",
+  "retailer_id": "ikea_de",
+  "variant_id": "60506898",
+  "product_url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+  "title": "EKENÄSET Sessel - Eiche/Gunnared beige",
+  "category": "armchair",
+  "style_tags": [
+    "material_oak",
+    "colour_beige",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/ekenaeset-sessel-eiche-gunnared-beige__1046621_pe843077_s5.jpg",
+  "image_sha256": "sha256:b8875c8054146c449d9d96cd119d83eba548f2a179dc61b78895ae226a3139d4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+    "observed_at": "2026-11-30T15:13:08.141429Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"605.068.98\",\"name\":\"EKENÄSET Sessel - Eiche/Gunnared beige\",\"width\":\"64 cm\",\"depth\":\"78 cm\",\"height\":\"76 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "64",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "78",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "76",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"64 cm\",\"depth\":\"78 cm\",\"height\":\"76 cm\"},\"assembled_measurements\":{\"Höhe Rückenstütze\":\"46 cm\",\"Breite\":\"64 cm\",\"Tiefe\":\"78 cm\",\"Höhe\":\"76 cm\",\"freie Höhe unter d. Möbel\":\"22 cm\",\"Armlehnenbreite\":\"3 cm\",\"Armlehnenhöhe\":\"63 cm\",\"Sitzbreite\":\"56 cm\",\"Sitztiefe\":\"50 cm\",\"Sitzhöhe\":\"45 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-sessel-eiche-gunnared-beige__AA-2332891-1-2.pdf",
+      "observed_at": "2026-11-30T15:13:23.871293Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Fixed upholstered seat/back bolted to fixed arm/leg sideframes. All12 pages reviewed, including final back fasteners under zips. No recline, rocker, swivel, storage or wall fixing. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-sessel-eiche-gunnared-beige__AA-2332891-1-2.pdf",
+    "observed_at": "2026-11-30T15:13:23.871293Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One stationary armchair with all back/arm bolts tightened and covers zipped. Local front is the64cm seat edge opposite backrest. Fixed furniture body64x78x76; not a translating desk chair."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Fester Bezug. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Sitzmöbel sind geprüft und entsprechen den relevanten Normen für Festigkeit und Haltbarkeit. Die Tests simulieren den typischen Gebrauch des Produkts und basieren auf der Nutzung durch Personen mit einem Gewicht von bis zu 110 kg. Die Abriebfestigkeit dieses Bezugs wurde in 55.000 Zyklen getestet. 15.000 Zyklen und mehr sind angemessen für Möbelstücke, die der täglichen Benutzung in Haushalten standhalten sollen. Werte über 30.000 bedeuten gute Abriebfestigkeit. Der Bezug hat einen Lichtechtheitswert (Widerstandskraft gegen Ausbleichen) von 6 auf einer Skala von 1 bis 8. Im Branchenstandard gelten Werte ab 4 und höher als angemessen für den Hausgebrauch.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ekenaeset-sessel-eiche-gunnared-beige__AA-2332891-1-2.pdf",
+      "observed_at": "2026-11-30T15:13:23.871293Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Fixed upholstered seat/back bolted to fixed arm/leg sideframes. All12 pages reviewed, including final back fasteners under zips. No recline, rocker, swivel, storage or wall fixing."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One stationary armchair with all back/arm bolts tightened and covers zipped. Local front is the64cm seat edge opposite backrest. Fixed furniture body64x78x76; not a translating desk chair."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"EKENÄSET Sessel - Eiche/Gunnared beige\", \"tokens\": [\"material_oak\", \"colour_beige\", \"construction_upholstered\"], \"material_scope\": \"Armlehngestell: massive Eiche, klarer Acryllack; literal product-title Eiche. This is real solid-oak armframe, not oak-effect decor and not an all-components oak claim.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+      "observed_at": "2026-11-30T15:13:08.141429Z",
+      "locator": "#SEC_product-details-material-and-care / Armlehngestell",
+      "excerpt": "Armlehngestell: massive Eiche, klarer Acryllack. Gestell: Massivholz, Stahl. material_oak describes the sourced solid-oak armframe; it is not appearance_oak_effect."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/ekenaeset-sessel-eiche-gunnared-beige__AA-2666808-2-2.pdf",
+      "observed_at": "2026-11-30T15:22:25.002300Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "Two-page multilingual manufacturer statement: seating for domestic/home use, tested according to EN12520. This is not independent RoomCraft testing or ergonomic certification."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "66",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "76",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+            "observed_at": "2026-11-30T15:13:08.141429Z",
+            "locator": "#SEC_measurements-packaging / 605.068.98 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"605.068.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"66 cm\",\"Höhe\":\"37 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"14.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+          "observed_at": "2026-11-30T15:13:08.141429Z",
+          "locator": "#SEC_measurements-packaging / 605.068.98 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"605.068.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"66 cm\",\"Höhe\":\"37 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"14.50 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

@@ -1,0 +1,667 @@
+{
+  "scope": "source_development_discrepancy_diagnostic",
+  "comparison_manifest_sha256": "sha256:0090123b8b1950f66eb3a54a3237e09103bafd4206701492057b5d8e9091566f",
+  "comparison_results_sha256": "sha256:f02b0af822273e493a52fbd6e22c218a336c08613b5d4bbd433ce4aab19058a8",
+  "git_head": "7365410cca14177ebcbb1c2c7c888d3a9704f474",
+  "source_containment_tolerance_m": 1e-06,
+  "production_predicates_changed": false,
+  "rows": [
+    {
+      "source_id": "gen000000_Bedroom-000000",
+      "source_passed": true,
+      "raw_room_cm": [
+        472.90000000000003,
+        519.02
+      ],
+      "inward_room_cm": [
+        472,
+        519
+      ],
+      "status": "failed",
+      "rounding_boundary_items": [],
+      "access_failures": [
+        {
+          "item": 7,
+          "category": "chair",
+          "source_access_target_exempt": true,
+          "product_access_sides": [
+            "front"
+          ],
+          "position_cm": {
+            "item": "source_7",
+            "x_cm": 326,
+            "y_cm": 98,
+            "rotation": 270
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "gen000690_Bedroom-000690",
+      "source_passed": true,
+      "raw_room_cm": [
+        314.18,
+        445.5
+      ],
+      "inward_room_cm": [
+        314,
+        445
+      ],
+      "status": "passed",
+      "rounding_boundary_items": [],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen002226_Bedroom-002226",
+      "source_passed": true,
+      "raw_room_cm": [
+        347.6,
+        333.34000000000003
+      ],
+      "inward_room_cm": [
+        347,
+        333
+      ],
+      "status": "failed",
+      "rounding_boundary_items": [],
+      "access_failures": [
+        {
+          "item": 1,
+          "category": "nightstand",
+          "source_access_target_exempt": true,
+          "product_access_sides": [
+            "front"
+          ],
+          "position_cm": {
+            "item": "source_1",
+            "x_cm": 31,
+            "y_cm": 287,
+            "rotation": 180
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "gen000207_Bedroom-000207",
+      "source_passed": true,
+      "raw_room_cm": [
+        315.12,
+        454.34000000000003
+      ],
+      "inward_room_cm": [
+        315,
+        454
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "double_bed",
+          "original_extrema_cm": [
+            143.6799975013733,
+            2.9199933242797904,
+            315.12000280380244,
+            227.37999908447267
+          ],
+          "outward_extrema_cm": [
+            143,
+            2,
+            316,
+            228
+          ],
+          "raw_outside_room_cm": 2.8038024311172194e-06
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen003990_Bedroom-003990",
+      "source_passed": true,
+      "raw_room_cm": [
+        311.3,
+        268.38
+      ],
+      "inward_room_cm": [
+        311,
+        268
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            9.209992360978504,
+            -3.825906280674474e-06,
+            225.28000531205618,
+            106.91000785041192
+          ],
+          "outward_extrema_cm": [
+            9,
+            -1,
+            226,
+            107
+          ],
+          "raw_outside_room_cm": 3.825906280674474e-06
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen003203_Bedroom-003203",
+      "source_passed": true,
+      "raw_room_cm": [
+        384.92,
+        424.97999999999996
+      ],
+      "inward_room_cm": [
+        384,
+        424
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            188.03999909017634,
+            90.00000108507234,
+            384.33000453378605,
+            189.81000169965662
+          ],
+          "outward_extrema_cm": [
+            188,
+            90,
+            385,
+            190
+          ],
+          "raw_outside_room_cm": 0
+        },
+        {
+          "item": 1,
+          "category": "nightstand",
+          "original_extrema_cm": [
+            339.87000502039626,
+            31.080002986939313,
+            384.33000424931805,
+            83.180006282775
+          ],
+          "outward_extrema_cm": [
+            339,
+            31,
+            385,
+            84
+          ],
+          "raw_outside_room_cm": 0
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen003715_Bedroom-003715",
+      "source_passed": true,
+      "raw_room_cm": [
+        284.5,
+        287.28
+      ],
+      "inward_room_cm": [
+        284,
+        287
+      ],
+      "status": "passed",
+      "rounding_boundary_items": [],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen000542_Bedroom-000542",
+      "source_passed": true,
+      "raw_room_cm": [
+        292.78,
+        439.29999999999995
+      ],
+      "inward_room_cm": [
+        292,
+        439
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "double_bed",
+          "original_extrema_cm": [
+            79.16999956997964,
+            272.0099969531848,
+            292.6700006112185,
+            439.2999956463025
+          ],
+          "outward_extrema_cm": [
+            79,
+            272,
+            293,
+            440
+          ],
+          "raw_outside_room_cm": 0
+        },
+        {
+          "item": 1,
+          "category": "nightstand",
+          "original_extrema_cm": [
+            252.03000430264976,
+            225.85999908057767,
+            292.67000435671304,
+            271.57999864014073
+          ],
+          "outward_extrema_cm": [
+            252,
+            225,
+            293,
+            272
+          ],
+          "raw_outside_room_cm": 0
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen001295_Bedroom-001295",
+      "source_passed": true,
+      "raw_room_cm": [
+        386.94,
+        407.44
+      ],
+      "inward_room_cm": [
+        386,
+        407
+      ],
+      "status": "failed",
+      "rounding_boundary_items": [],
+      "access_failures": [
+        {
+          "item": 1,
+          "category": "nightstand",
+          "source_access_target_exempt": true,
+          "product_access_sides": [
+            "front"
+          ],
+          "position_cm": {
+            "item": "source_1",
+            "x_cm": 40,
+            "y_cm": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "item": 4,
+          "category": "bookshelf",
+          "source_access_target_exempt": false,
+          "product_access_sides": [
+            "front"
+          ],
+          "position_cm": {
+            "item": "source_4",
+            "x_cm": 10,
+            "y_cm": 53,
+            "rotation": 270
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "gen001172_Bedroom-001172",
+      "source_passed": true,
+      "raw_room_cm": [
+        509.02000000000004,
+        381.8
+      ],
+      "inward_room_cm": [
+        509,
+        381
+      ],
+      "status": "failed",
+      "rounding_boundary_items": [],
+      "access_failures": [
+        {
+          "item": 7,
+          "category": "chair",
+          "source_access_target_exempt": true,
+          "product_access_sides": [
+            "front"
+          ],
+          "position_cm": {
+            "item": "source_7",
+            "x_cm": 35,
+            "y_cm": 75,
+            "rotation": 180
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "gen001198_Bedroom-001198",
+      "source_passed": true,
+      "raw_room_cm": [
+        301.96,
+        248.62
+      ],
+      "inward_room_cm": [
+        301,
+        248
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            102.27999756906581,
+            -2.9012862778898807e-06,
+            298.57000301267556,
+            99.80999771329803
+          ],
+          "outward_extrema_cm": [
+            102,
+            -1,
+            299,
+            100
+          ],
+          "raw_outside_room_cm": 2.9012862778898807e-06
+        },
+        {
+          "item": 2,
+          "category": "wardrobe",
+          "original_extrema_cm": [
+            122.1694217733151,
+            188.18999812748783,
+            222.16942701780735,
+            248.1800075945581
+          ],
+          "outward_extrema_cm": [
+            122,
+            188,
+            223,
+            249
+          ],
+          "raw_outside_room_cm": 0
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen000596_Bedroom-000596",
+      "source_passed": true,
+      "raw_room_cm": [
+        284.96000000000004,
+        340.9
+      ],
+      "inward_room_cm": [
+        284,
+        340
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 2,
+          "category": "cabinet",
+          "original_extrema_cm": [
+            246.33000085822783,
+            300.8927666305784,
+            282.33000276573455,
+            340.8927676559206
+          ],
+          "outward_extrema_cm": [
+            246,
+            300,
+            283,
+            341
+          ],
+          "raw_outside_room_cm": 0
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen000640_Bedroom-000640",
+      "source_passed": true,
+      "raw_room_cm": [
+        253.08,
+        382.92
+      ],
+      "inward_room_cm": [
+        253,
+        382
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            -4.8464737778530775e-06,
+            186.3699914314629,
+            99.81001058759318,
+            382.6600044105171
+          ],
+          "outward_extrema_cm": [
+            -1,
+            186,
+            100,
+            383
+          ],
+          "raw_outside_room_cm": 4.8464737778530775e-06
+        },
+        {
+          "item": 1,
+          "category": "nightstand",
+          "original_extrema_cm": [
+            100.42999892070863,
+            344.65999855750846,
+            145.43000105068117,
+            382.66000201469615
+          ],
+          "outward_extrema_cm": [
+            100,
+            344,
+            146,
+            383
+          ],
+          "raw_outside_room_cm": 0
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen000840_Bedroom-000840",
+      "source_passed": true,
+      "raw_room_cm": [
+        247.28,
+        386.1
+      ],
+      "inward_room_cm": [
+        247,
+        386
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            -8.201599177581897e-07,
+            4.939994144439708,
+            106.91000141143799,
+            221.0100024223328
+          ],
+          "outward_extrema_cm": [
+            -1,
+            4,
+            107,
+            222
+          ],
+          "raw_outside_room_cm": 8.201599177581897e-07
+        },
+        {
+          "item": 2,
+          "category": "wardrobe",
+          "original_extrema_cm": [
+            55.17787895830806,
+            328.0900017578106,
+            153.1778859361774,
+            386.09000865631293
+          ],
+          "outward_extrema_cm": [
+            55,
+            328,
+            154,
+            387
+          ],
+          "raw_outside_room_cm": 0
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen001188_Bedroom-001188",
+      "source_passed": true,
+      "raw_room_cm": [
+        349.16,
+        395.65999999999997
+      ],
+      "inward_room_cm": [
+        349,
+        395
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            -1.8310546856525889e-06,
+            7.809993104934687,
+            103.18000133514404,
+            230.57000287055968
+          ],
+          "outward_extrema_cm": [
+            -1,
+            7,
+            104,
+            231
+          ],
+          "raw_outside_room_cm": 1.8310546856525889e-06
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen003880_Bedroom-003880",
+      "source_passed": true,
+      "raw_room_cm": [
+        255.22,
+        318.71999999999997
+      ],
+      "inward_room_cm": [
+        255,
+        318
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "single_bed",
+          "original_extrema_cm": [
+            148.31000171661378,
+            4.179995760917654,
+            255.22000394821168,
+            220.25000403881072
+          ],
+          "outward_extrema_cm": [
+            148,
+            4,
+            256,
+            221
+          ],
+          "raw_outside_room_cm": 3.948211684701164e-06
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen000912_Bedroom-000912",
+      "source_passed": true,
+      "raw_room_cm": [
+        402.74,
+        509.84
+      ],
+      "inward_room_cm": [
+        402,
+        509
+      ],
+      "status": "unrepresentable",
+      "rounding_boundary_items": [
+        {
+          "item": 0,
+          "category": "double_bed",
+          "original_extrema_cm": [
+            175.6600004007511,
+            343.5300040480854,
+            398.829996738226,
+            509.84000712897756
+          ],
+          "outward_extrema_cm": [
+            175,
+            343,
+            399,
+            510
+          ],
+          "raw_outside_room_cm": 7.128977586035035e-06
+        }
+      ],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen001282_Bedroom-001282",
+      "source_passed": true,
+      "raw_room_cm": [
+        314.24,
+        300.68
+      ],
+      "inward_room_cm": [
+        314,
+        300
+      ],
+      "status": "passed",
+      "rounding_boundary_items": [],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen002354_Bedroom-002354",
+      "source_passed": true,
+      "raw_room_cm": [
+        338.34,
+        427.7
+      ],
+      "inward_room_cm": [
+        338,
+        427
+      ],
+      "status": "passed",
+      "rounding_boundary_items": [],
+      "access_failures": []
+    },
+    {
+      "source_id": "gen001804_Bedroom-001804",
+      "source_passed": true,
+      "raw_room_cm": [
+        386.5,
+        374.38
+      ],
+      "inward_room_cm": [
+        386,
+        374
+      ],
+      "status": "passed",
+      "rounding_boundary_items": [],
+      "access_failures": []
+    }
+  ]
+}
