@@ -2,51 +2,44 @@ import { useState } from 'react'
 import type { RoomDraft } from '../model/room'
 
 type Direction = 'undo' | 'redo'
+type History = { key: string; past: RoomDraft[]; future: RoomDraft[]; pending: Direction | null }
 
-/** Store whole drafts so each gesture or field edit can be undone together. */
-export function useRoomHistory(room: RoomDraft, onChange: (room: RoomDraft) => void, clearSelection: () => void) {
-  const [past, setPast] = useState<RoomDraft[]>([])
-  const [future, setFuture] = useState<RoomDraft[]>([])
-  const [pending, setPending] = useState<Direction | null>(null)
+/** A history belongs to its exact saved revision; external edits invalidate it. */
+export function useRoomHistory(room: RoomDraft, onChange: (room: RoomDraft) => void, clearSelection: () => void, accept: (next: RoomDraft) => boolean = () => true) {
+  const key = `${room.id}:${room.revision}`
+  const [stored, setStored] = useState<History>({ key, past: [], future: [], pending: null })
+  const current: History = stored.key === key ? stored : { key, past: [], future: [], pending: null }
+  const { past, future, pending } = current
 
   function save(next: RoomDraft) {
-    setPast(previous => [...previous.slice(-49), room])
-    setFuture([])
-    onChange({ ...next, revision: room.revision + 1 })
+    const revision = room.revision + 1
+    setStored({ key: `${next.id}:${revision}`, past: [...past.slice(-49), room], future: [], pending: null })
+    onChange({ ...next, revision })
   }
 
   function restore(direction: Direction, confirmed = false) {
     const source = direction === 'undo' ? past : future
     const next = source.at(-1)
-    if (!next) return
-
-    // History must also confirm when it would remove owned furniture.
+    if (!next || !accept(next)) return
     const removesFurniture = room.owned_items.some(item => !next.owned_items.some(other => other.id === item.id))
     if (removesFurniture && !confirmed) {
-      setPending(direction)
+      setStored({ ...current, pending: direction })
       return
     }
-
-    if (direction === 'undo') {
-      setPast(past.slice(0, -1))
-      setFuture([...future, room])
-    } else {
-      setFuture(future.slice(0, -1))
-      setPast([...past, room])
-    }
-    onChange({ ...next, revision: room.revision + 1 })
+    const revision = room.revision + 1
+    setStored({
+      key: `${next.id}:${revision}`, pending: null,
+      past: direction === 'undo' ? past.slice(0, -1) : [...past.slice(-49), room],
+      future: direction === 'undo' ? [...future.slice(-49), room] : future.slice(0, -1),
+    })
+    onChange({ ...next, revision })
     clearSelection()
-    setPending(null)
-  }
-
-  function confirm() {
-    if (pending) restore(pending, true)
   }
 
   return {
-    save, restore, confirm, pending,
-    cancel: () => setPending(null),
-    canUndo: past.length > 0,
-    canRedo: future.length > 0,
+    save, restore, pending,
+    confirm: () => { if (pending) restore(pending, true) },
+    cancel: () => setStored({ ...current, pending: null }),
+    canUndo: past.length > 0, canRedo: future.length > 0,
   }
 }

@@ -6,7 +6,7 @@ import { useCanvasZoom } from '../plan/interaction/useCanvasZoom'
 export type PhotoProductRequest = { file: File; choice: ProductChoice }
 
 /** Display source photos only; the backend will supply furnished photo views. */
-export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode = false, resetKey = 0 }: { files: File[]; onProductRequest?: (request: PhotoProductRequest) => void; zoom?: number; onZoom?: (zoom: number) => void; panMode?: boolean; resetKey?: number }) {
+export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode = false, resetKey = 0, onActivate }: { files: File[]; onProductRequest?: (request: PhotoProductRequest) => void; zoom?: number; onZoom?: (zoom: number) => void; panMode?: boolean; resetKey?: number; onActivate?: () => void }) {
   const [selected, setSelected] = useState<File | null>(null)
   const active = files.find(file => file === selected) ?? files[0]
   const index = files.indexOf(active)
@@ -15,7 +15,7 @@ export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode 
   function move(direction: -1 | 1) {
     setSelected(files[Math.max(0, Math.min(files.length - 1, index + direction))])
   }
-  return <section className="furnish-photos" aria-label="Room photos" onDragOver={event => {
+  return <section className="furnish-photos" aria-label="Room photos" onPointerDownCapture={onActivate} onWheelCapture={onActivate} onFocusCapture={onActivate} onDragOver={event => {
     if (event.dataTransfer.types.includes(productDragType)) event.preventDefault()
   }} onDrop={event => {
     event.preventDefault(); const choice = readProductDrop(event.dataTransfer)
