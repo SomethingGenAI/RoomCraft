@@ -92,7 +92,8 @@ selection is performed by this tool. These commands use macOS/Linux shell syntax
    Full refresh/new products require missing source/configuration/use facts resolved in
    a SEPARATE unapproved product JSON. Use review ... --details completed-product.json
    without approval to inspect its hash/diff, then supply its matching actual review.
-   ID/retailer/variant/product URL cannot change. Code checks content and chronology;
+   ID/retailer/variant/product URL cannot change, nor can the sourced price, availability
+   or dimensions; price/stock renewals accept no details file. Code checks content and chronology;
    it cannot establish human review, source truth or permission. Approval supplies no
    missing dimensions, mechanical travel, installation facts, stock or photo grant.
 

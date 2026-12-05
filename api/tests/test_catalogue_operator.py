@@ -469,3 +469,45 @@ def test_enriched_review_details_cannot_change_exact_identity(
     with pytest.raises(ValueError, match="exact product identity"):
         operator.record_review(run, reviewed.products[0].id, details=details)
     assert not (run / "000.review.json").exists()
+
+
+def test_price_renewal_rejects_review_details(tmp_path: Path, reviewed: CatalogueFile) -> None:
+    # Review of PR53: a details file changed a parsed 59.99 price to 1.00 while its
+    # evidence still quoted 59.99.
+    run = stage(tmp_path, reviewed, page())
+    product = json.loads((run / "000.json").read_bytes())["product"]
+    product["price"]["amount"] = "1.00"
+    details = tmp_path / "details.json"
+    details.write_text(json.dumps(product), encoding="utf-8")
+    with pytest.raises(ValueError, match="details are not accepted"):
+        operator.record_review(run, reviewed.products[0].id, details=details)
+    assert not (run / "000.review.json").exists()
+
+
+@pytest.mark.parametrize("field", ["price", "availability", "dimensions"])
+def test_refresh_review_details_cannot_change_sourced_facts(
+    tmp_path: Path, reviewed: CatalogueFile, field: str
+) -> None:
+    run = stage(tmp_path, reviewed, page(), kind="refresh")
+    product = json.loads((run / "000.json").read_bytes())["product"]
+    assert product[field] is not None
+    product[field] = None
+    details = tmp_path / "details.json"
+    details.write_text(json.dumps(product), encoding="utf-8")
+    with pytest.raises(ValueError, match="cannot change sourced"):
+        operator.record_review(run, reviewed.products[0].id, details=details)
+    assert not (run / "000.review.json").exists()
+
+
+def test_refresh_review_details_may_complete_other_facts(
+    tmp_path: Path, reviewed: CatalogueFile
+) -> None:
+    # Boundary: details can still complete non-sourced review facts.
+    run = stage(tmp_path, reviewed, page(), kind="refresh")
+    product = json.loads((run / "000.json").read_bytes())["product"]
+    product["configuration_note"] = "Reviewed: sold as one complete unit."
+    details = tmp_path / "details.json"
+    details.write_text(json.dumps(product), encoding="utf-8")
+    result = operator.record_review(run, reviewed.products[0].id, details=details)
+    assert result["status"] == "needs_review"
+    assert [c["field"] for c in result["review_changes"]] == ["configuration_note"]

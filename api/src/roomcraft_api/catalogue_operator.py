@@ -37,6 +37,9 @@ from .catalogue_store import CatalogueStoreError, read_catalogue_file
 from .config import get_settings
 from .embeddings import content_hash
 
+# Facts that only the captured source may supply; review details must keep them as staged.
+SOURCED_FIELDS = ("price", "availability", "dimensions")
+
 
 class MaintenanceTask(StrictModel):
     """Private operator input; paths are relative to the task file, not the checkout."""
@@ -310,6 +313,12 @@ def record_review(
         for field in ("id", "retailer_id", "variant_id", "product_url")
     ):
         raise ValueError("review cannot switch exact product identity")
+    if details is not None and batch.tasks[index].kind in ("price", "stock"):
+        raise ValueError("price/stock renewals are reviewed as staged; details are not accepted")
+    # Sourced commercial/geometry facts come only from the captured bytes; details may
+    # complete other review facts but cannot replace, add or remove these.
+    if any(getattr(product, field) != getattr(staged, field) for field in SOURCED_FIELDS):
+        raise ValueError("review details cannot change sourced price, availability or dimensions")
     pending = _replace(catalogue, product)
     if approval is None:
         return {
@@ -346,6 +355,7 @@ def reviewed_catalogue(run: Path) -> tuple[CatalogueFile, CatalogueFile]:
                 getattr(product, field) != getattr(staged, field)
                 for field in ("id", "retailer_id", "variant_id", "product_url")
             )
+            or any(getattr(product, field) != getattr(staged, field) for field in SOURCED_FIELDS)
             or product.approval is None
         ):
             raise ValueError("review must retain identity and exact approval")
