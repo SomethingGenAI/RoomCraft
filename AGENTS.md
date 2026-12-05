@@ -9,7 +9,8 @@ Priorities, in order: the verified planning flow, a working live demo, evaluatio
 
 Current state: shared schema and an in-process placement/checker/recovery library are implemented
 (see `solver/README.md`). The web welcome/navigation flow is present; production planning API/UI
-integration and evaluation tooling are separate follow-up work. Catalogue validation, exact
+integration and final evaluation are separate follow-up work. Development/freeze/benchmark
+tooling is included; the required measured-room held-out set is not prepared or frozen. Catalogue validation, exact
 selection quotes and immutable storage are implemented with a minimal three-selection input
 (see `data/catalogue/README.md`). Operator acquisition and offline source/availability refresh
 produce unapproved candidates. The reviewed 80-selection catalogue, image vectors and

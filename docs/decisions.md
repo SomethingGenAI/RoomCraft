@@ -78,6 +78,9 @@ Awaiting review; move to Accepted when approved.
 
 Awaiting review; move to Accepted when approved.
 
+- 2 December, PR20 review — **proposed dataset-validation deviation**, owners Nam/Luis (A), Ishani (B): the proposal's zero product-checker violations on source layouts is unmet. The source-rule audit passed 20/20; only 9/20 layouts are representable after conversion, and 5/9 pass the stricter product checker. Preserve both denominators and failures; team acceptance is pending, not inferred from this documentation.
+- 2 December, PR20 review — **proposed language-data deviation**, owners Nam (A), Ishani/Zishan (B): the 20 dev wishes/20 edits and expected answers are AI-authored, unlike the proposal's team/pilot-user origin. Require two actual human label reviews before treating these as reference truth for prompt tuning. Align the evaluation projections with B's existing WishProfile/EditCommand through a reviewed adapter; do not add a competing application schema. ROO-22 tracks measured rooms, independent held-out authoring and the actual freeze; individual collectors/reviewers and the official date remain unconfirmed.
+
 - Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
 - 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
   flow as the implementation priority. The active catalogue uses the normal German
@@ -150,6 +153,21 @@ work or authorize scope changes. Keep architecture/Gantt evidence with the relev
 
 ## Details
 
+### Development and freeze tooling slice (1 December 2026)
+
+This slice restores original allocated development rooms, attribution/source split, authored
+challenge variants and wish/edit labels from `4f4fa68`; it does not curate or inspect a new
+held-out set. NumPy is now an explicit development dependency. Dataset/freeze/benchmark,
+adversarial, source comparison and language scorers use their existing implementations.
+
+Disjoint development/held-out allocation, immutable manifests and final authorization gates
+remain required. The proposal's measured rooms and held-out wishes/edits are not prepared or
+frozen by this change. Historical failures and policy-dependent development results remain
+unaltered; software tests do not establish final K1–K6 or physical/user outcomes.
+
+Boundary owners: Nam/Luis (A), Ishani (B); human curation, source/physical review, ratings and
+final-run authorization remain pending. Baseline/final reporting and optional Feng Shui
+are separate review slices.
 ### Furnish workspace (2026-12-01, Dennis request)
 
 UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
@@ -276,7 +294,6 @@ and implementation choices rather than granting new retailer/product approvals.
 See [catalogue contract and storage](../data/catalogue/README.md). API collection now includes
 the repo root on Python's test path because existing integration fixtures import `api.tests`.
 Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
-
 
 ### Core engine extraction and boundary (1 December 2026)
 
@@ -511,6 +528,8 @@ schema, permitted by Nam's later minimal-necessary-change instruction. No design
 change or wall-fixing permission is introduced. See [handoff](picks-rag-handoff.md) for the
 remaining source/rights and B integration work; boundary review remains pending.
 
+### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
+
 ### Furnish Studio refinement (2026-12-01, Dennis request)
 
 Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
@@ -520,6 +539,7 @@ The product panel contains 16 explicit mock fixtures with copied reference image
 The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
 
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
+
 
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
@@ -566,11 +586,70 @@ schema, retaining its byte identity; solver predicates remain independent.
 
 Unresolved search is unknown feasibility. Recovery may remove an eligible optional
 item and retry within at most three revisions, without inventing a geometric cause.
+Without an adapter, code may remove up to three eligible optional items, one per
+revision. Time and candidates remain one total request allowance. The initial
+apportioning across rounds is superseded by Nam's 4 December correction following
+Luis's re-review: every solve gets the full remaining allowance, including the first
+attempt. Exhausted time/candidates stop before any removal or adapter call; only work
+actually left over can fund a revision. Early unresolved results may request a
+substitution with feedback explicitly labelled unknown feasibility. If the adapter
+returns no proposal, recovery stops with the original timeout/search-limit outcome;
+it does not claim a proven substitution need. Invalid input and errors still stop. These code
 Historical 3 December wording: time and candidates were apportioned across remaining
 rounds. This apportioning is superseded by the full-initial-allowance correction below.
 Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
 
+## 4 December development evidence publication
+
+Publish the saved 60/60 development engine run and its source diagnosis with exact
+denominators and unchanged artifact bytes. Repeated release checking is consistency
+evidence, not another independent K1 experiment. The original source-policy audit
+passes 20/20, while the unchanged product diagnostic passes 5/9 representable layouts
+and 11/20 remain unrepresentable after conservative integer-centimetre conversion.
+Access-side probes are counterfactual diagnosis only; they authorize no production
+access exception or checker relaxation. Faithful source coverage remains an unmet
+proposal requirement for team review. See [evidence](../evaluation/evidence/README.md).
+
+Keep raw baseline development evidence on the compatible ROO-40 branch, preserving
+responses, historical failures and original grades. Publication is offline and
+does not authorize new calls, held-out access, final evaluation or a freeze claim.
+
+## 4 December full-allowance development remeasurement
+
+Following core `edd3e60`, the explicitly authorized existing 60-request development
+benchmark was run once with unchanged cases, input hashes and 3-second/40-candidate/
+one-worker/seed-zero limits. It releases 58/60, compared with the preserved earlier
+60/60. Two gen001282 slope requests retain their optional wardrobe; two gen003715
+radiator requests exhaust all candidates before optional removal and remain unknown
+feasibility. Both effects are reported; no cases, limits or production predicates
+were tuned to restore the earlier count. This evidence does not approve a policy
+change or demonstrate final K1/K2/K6. The source diagnostic and raw baseline history
+remain unchanged. See [comparison](../evaluation/evidence/README.md).
+
+## 4 December bounded recovery candidate reserve
+
+Nam requested implementing Luis's remaining PR16 recovery follow-up. Preserve the
+full initial candidate allowance and expose `max_recovery_candidates`, default 0 in
+the common schema, as an additional pool shared by all revisions. The application
+configures five extra candidates through `PLAN_MAX_RECOVERY_CANDIDATES`; the existing
+development CLI leaves its default at 0 and accepts an explicit reserve. Total
+candidates are bounded by initial plus reserve, the deadline never restarts, and
+must-have/owned/pinned protections and the three-revision cap remain unchanged.
+Exhausted search remains unknown feasibility. This supersedes the earlier statement
+that candidate exhaustion always stops before any removal.
+
+On the unchanged 60 development room/selection/context/budget inputs, initial 40
+candidates plus reserve 0 reproduces 58/60; reserves 5 and 10 each produce 60/60.
+Initial 20 plus reserve 5 also produces 60/60, with all 38 initial successes and
+38 retained optional items. Five is the smallest tested nonzero reserve, selected
+for the development application; smaller nonzero values were not compared. These
+runs vary explicit candidate limits. Legacy hashes match only after excluding the
+new reserve field for the 40-candidate comparison; new full request hashes remain
+different. No held-out, physical, model or final KPI result is inferred. See
+[raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
+remains pending. Earlier evidence and author claims are preserved.
 Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
 
 Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
@@ -678,16 +757,6 @@ Boundary owners: Nam/Luis (A), Zishan/Ishani (B). Human vocabulary acceptance re
 open under ROO-107. The retained gap analysis does not approve labels, stock, source
 facts or photo rights. No schema for verified plans, geometry or budget was relaxed.
 
-### Furnish Studio refinement (2026-12-01, Dennis request)
-
-Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
-
-The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
-
-The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
-
-Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
-
 ## 3 December review correction: release context and bounded recovery
 
 Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
@@ -709,3 +778,35 @@ substitution with feedback explicitly labelled unknown feasibility. If the adapt
 returns no proposal, recovery stops with the original timeout/search-limit outcome;
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
+
+## 3 December: optional sourced image/text embedding profile (Nam)
+
+Nam's authorized amendment is implemented as the optional
+`image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
+actual descriptor/image hashes and content-bound cache reuse in the existing producer.
+Legacy image-only vectors/receipts/bundle identities remain intact. One immutable retrieval
+bundle holds one exact recipe; query/feedback/index compatibility fails closed. No second
+vector database or new agent tool. Shared owners: Nam (A), Zishan/Ishani (B); human review
+pending. Aggregate multimodal token accounting uses the higher modality tariff as a
+conservative upper bound when the SDK lacks a modality split.
+
+The [20-query provisional dev set and predeclared scorer/promotion rule](product-profile-embeddings.md)
+were authored before observing real ranks. No paid call, shared database mutation, enriched
+production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
+Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
+
+## 3 December: actual image/text development run and shared allowance (Nam)
+
+The optional profile recipe now has 80 real image-plus-sourced-text Gemini vectors and
+two registered 20-query development runs. Labelled precision@5 is equal (41/90 slots,
+45.56%); required-category recall is 86.57% image-only versus 88.43% profile. The labels
+are provisional and AI-authored; this does not establish K4, human style preference or
+held-out performance. [Raw evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+
+Nam authorized EUR5 total for this pass. The same ignored POSIX operator journal persists
+reservations before calls and rejects allowance/configuration resets; interrupted usage
+remains charged. Accounted spend including the initial probe is EUR0.0155208245 at
+USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance excludes
+final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
+occurred in the run. The November image-only export stays intact. Human label review and
+Nam's beta-default preference remain pending; publication alone changes no current bundle.
