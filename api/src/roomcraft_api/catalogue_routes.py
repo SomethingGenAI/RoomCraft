@@ -70,10 +70,23 @@ def get_current_catalogue() -> CatalogueData:
         ) from None
 
 
-def get_style_embedder(settings: Annotated[Settings, Depends(get_settings)]) -> EmbedStyle:
+def get_style_embedder(
+    settings: Annotated[Settings, Depends(get_settings)],
+    data: Annotated[CatalogueData, Depends(get_current_catalogue)],
+) -> EmbedStyle:
+    _, bundle = data
+    if (
+        settings.embedding_model,
+        settings.embedding_model_revision,
+        settings.embedding_dimensions,
+    ) != (bundle.space.model, bundle.space.model_revision, bundle.space.dimensions):
+        raise HTTPException(503, "The style model configuration does not match the catalogue.")
+
     def embed(text: str, ledger: PlanCostLedger) -> EmbeddingVector:
         cache = ImageEmbeddingCache(REPO_ROOT / ".roomcraft-cache/image-embeddings")
-        with GeminiEmbeddingProducer(settings, cache, ledger=ledger) as producer:
+        with GeminiEmbeddingProducer(
+            settings, cache, ledger=ledger, recipe_id=bundle.space.recipe_id
+        ) as producer:
             return producer.embed_text(text)
 
     return embed

@@ -17,9 +17,10 @@ from roomcraft_api import catalogue_routes
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.catalogue_bundle import CatalogueBundleStore, RetrievalBundle
 from roomcraft_api.config import Settings, get_settings
+from roomcraft_api.embedding_profiles import PROFILE_RECIPE_ID, product_embedding_input
 from roomcraft_api.embedding_provider import EmbeddingFailure
 from roomcraft_api.main import app
-from roomcraft_schema import CatalogueFile, EmbeddingVector
+from roomcraft_schema import CatalogueFile, EmbeddingSpace, EmbeddingVector
 
 HttpFixture = tuple[TestClient, list[str], RetrievalBundle]
 
@@ -103,6 +104,84 @@ def test_browse_rejects_invalid_destination_without_model_calls(client: HttpFixt
     http, calls, _ = client
     assert http.get("/api/catalogue?postal_code=Munich").status_code == 422
     assert calls == []
+
+
+def test_model_space_mismatch_stops_before_any_provider_request(
+    client: HttpFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    http, _, bundle = client
+    app.dependency_overrides.pop(catalogue_routes.get_style_embedder)
+
+    def unexpected(*args: object, **kwargs: object) -> None:
+        raise AssertionError("wrong-space query must never construct a provider")
+
+    monkeypatch.setattr(catalogue_routes, "GeminiEmbeddingProducer", unexpected)
+    response = http.post("/api/catalogue/recommendations", json=payload(bundle))
+    assert response.status_code == 503
+    assert "configuration" in response.json()["detail"]
+
+
+def test_query_producer_uses_the_current_profile_bundle_recipe(
+    client: HttpFixture, catalogue: CatalogueFile, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Valid sourced fixture records plus invented vectors test HTTP wiring, not model quality.
+    http, _, legacy = client
+    settings = Settings(_env_file=None)
+    space = EmbeddingSpace(
+        provider="google",
+        model=settings.embedding_model,
+        model_revision=settings.embedding_model_revision,
+        dimensions=settings.embedding_dimensions,
+        recipe_id=PROFILE_RECIPE_ID,
+    )
+    vectors = {
+        product.id: EmbeddingVector(
+            space=space,
+            input_kind="image_text",
+            source_hash=(
+                provenance := product_embedding_input(product, legacy.media.products[0])
+            ).source_hash,
+            product_input=provenance,
+            values=[1.0] * space.dimensions,
+            created_at=NOW,
+        )
+        for product in catalogue.products
+    }
+    bundle = RetrievalBundle(
+        catalogue_snapshot=legacy.catalogue_snapshot,
+        media=legacy.media,
+        space=space,
+        vectors=vectors,
+    )
+    bundle.validate_against(catalogue)
+    recipes = []
+
+    class FixtureProducer:
+        def __init__(self, *args: object, recipe_id: str, **kwargs: object) -> None:
+            recipes.append(recipe_id)
+
+        def __enter__(self) -> FixtureProducer:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            pass
+
+        def embed_text(self, text: str) -> EmbeddingVector:
+            return EmbeddingVector(
+                space=space,
+                input_kind="text",
+                source_hash="sha256:" + "a" * 64,
+                values=[1.0] * space.dimensions,
+                created_at=NOW,
+            )
+
+    app.dependency_overrides[catalogue_routes.get_current_catalogue] = lambda: (catalogue, bundle)
+    app.dependency_overrides.pop(catalogue_routes.get_style_embedder)
+    monkeypatch.setattr(catalogue_routes, "GeminiEmbeddingProducer", FixtureProducer)
+    response = http.post("/api/catalogue/recommendations", json=payload(bundle))
+    assert response.status_code == 200
+    assert response.json()["ranking"]["space"]["recipe_id"] == PROFILE_RECIPE_ID
+    assert recipes == [PROFILE_RECIPE_ID]
 
 
 @pytest.mark.parametrize("field,value", [("query", {}), ("price_cents", 1), ("verified", True)])

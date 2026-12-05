@@ -2650,6 +2650,7 @@
         "input_kind": {
           "enum": [
             "image",
+            "image_text",
             "text",
             "style_mix"
           ],
@@ -2658,6 +2659,17 @@
         "source_hash": {
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
+        },
+        "product_input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductEmbeddingInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "values": {
           "items": {
@@ -4169,6 +4181,32 @@
       "title": "ProductAssessment",
       "type": "object"
     },
+    "ProductEmbeddingInput": {
+      "additionalProperties": false,
+      "description": "Actual bounded document text and image identity, preserved with the vector.",
+      "properties": {
+        "image_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_hash",
+        "descriptor_hash",
+        "descriptor_text"
+      ],
+      "title": "ProductEmbeddingInput",
+      "type": "object"
+    },
     "ProductFeedback": {
       "additionalProperties": false,
       "properties": {
@@ -4531,6 +4569,7 @@
                 "MISSING_IMAGE_HASH",
                 "MISSING_EMBEDDING",
                 "STALE_IMAGE",
+                "STALE_DESCRIPTOR",
                 "WRONG_SPACE",
                 "WRONG_INPUT_KIND",
                 "CATEGORY_FILTER",

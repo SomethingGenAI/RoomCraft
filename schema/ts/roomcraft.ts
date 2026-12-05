@@ -1723,8 +1723,9 @@ export interface CatalogueRecommendationRequest {
  */
 export interface EmbeddingVector {
   space: EmbeddingSpace;
-  input_kind: "image" | "text" | "style_mix";
+  input_kind: "image" | "image_text" | "text" | "style_mix";
   source_hash: string;
+  product_input?: ProductEmbeddingInput | null;
   /**
    * @minItems 1
    * @maxItems 8192
@@ -1750,6 +1751,17 @@ export interface EmbeddingSpace {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   recipe_id: string;
+}
+/**
+ * Actual bounded document text and image identity, preserved with the vector.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductEmbeddingInput".
+ */
+export interface ProductEmbeddingInput {
+  image_hash: string;
+  descriptor_hash: string;
+  descriptor_text: string;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4785,6 +4797,7 @@ export interface RankingResult {
       | "MISSING_IMAGE_HASH"
       | "MISSING_EMBEDDING"
       | "STALE_IMAGE"
+      | "STALE_DESCRIPTOR"
       | "WRONG_SPACE"
       | "WRONG_INPUT_KIND"
       | "CATEGORY_FILTER"
