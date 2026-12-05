@@ -1,5 +1,11 @@
 # Development data and engine evaluation
 
+**3 December preparation:** [30 synthetic rooms and 90 engine requests](prefreeze.md)
+were prepared privately, without scoring, human review or sealing. Human measurements and
+language inputs are still missing; the full held-out inventory remains incomplete.
+Development readers continue to reject held-out IDs before access.
+
+
 ## 5 December review fixes
 
 The baseline rejects solved initial selections before provider construction, while keeping

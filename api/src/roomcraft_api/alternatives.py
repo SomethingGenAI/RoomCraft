@@ -7,7 +7,7 @@ chosen by the user. No other item is removed or substituted, and pins cannot be 
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from datetime import datetime
 from time import monotonic
 
@@ -45,6 +45,8 @@ def find_similar_for_less(
     as_of: datetime,
     bed_access_profile: BedAccessProfile = "catalogue_default",
     media: Mapping[str, ProductMedia] | None = None,
+    require_lower_item_price: bool = False,
+    exclude_product_ids: Collection[str] = (),
 ) -> AlternativeSearchResult:
     """Return verified same-category alternatives with strictly lower delivered totals.
 
@@ -123,8 +125,14 @@ def find_similar_for_less(
     vector = EmbeddingVector.model_validate(vector.model_dump())
     if product_vector_issue(original, vector, space, media.get(original.id) if media else None):
         return finish("invalid_input", "The target embedding has stale or incompatible provenance.")
+    if require_lower_item_price and target.snapshot.price_cents == 0:
+        return finish("complete", "The target is already free.")
     ranking = CatalogueVectorIndex(catalogue, validation, space, vectors, media=media).rank(
-        vector, limit=len(catalogue.products), category=original.category
+        vector,
+        limit=len(catalogue.products),
+        category=original.category,
+        max_unit_price_cents=target.snapshot.price_cents - 1 if require_lower_item_price else None,
+        exclude_product_ids=tuple(exclude_product_ids),
     )
     excluded.update(ranking.excluded)
     candidates = [hit for hit in ranking.hits if hit.product_id != original.id]

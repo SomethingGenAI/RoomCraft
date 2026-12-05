@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterator
 from decimal import Decimal
 
@@ -11,7 +12,11 @@ from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
 from test_orchestrator import WISH, LedgerModel, proposal
 from test_planning_service import FakeProducer, runtime
 
+from roomcraft_api.api_cost import PlanCostLedger
+from roomcraft_api.catalogue import validate_catalogue
+from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.config import Settings, get_settings
+from roomcraft_api.llm_client import Usage
 from roomcraft_api.llm_tasks import LLMResult
 from roomcraft_api.main import app
 from roomcraft_api.planning_routes import (
@@ -21,7 +26,8 @@ from roomcraft_api.planning_routes import (
     get_plan_client,
     get_producer_factory,
 )
-from roomcraft_schema import PlanResponse
+from roomcraft_schema import CatalogueItem, PlanResponse, SolveLimits
+from roomcraft_solver.placement import solve_layout
 
 SETTINGS = Settings(
     _env_file=None,
@@ -316,3 +322,100 @@ def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.Monke
         assert planning_routes.get_plan_client(settings) == ("client", settings)
     finally:
         planning_routes._gemini.cache_clear()
+
+
+class CheaperDeskInterpreter:
+    def __init__(self, item_id: str) -> None:
+        self.item_id = item_id
+
+    def with_ledger(self, ledger: PlanCostLedger) -> CheaperDeskInterpreter:
+        return self
+
+    def generate(self, contents: object, *, purpose: str, **kwargs: object) -> LLMResult:
+        assert purpose == "edit" and "cheaper desk" in str(contents)
+        return LLMResult(
+            text=json.dumps(
+                {
+                    "operations": [
+                        {"action": "swap", "item_id": self.item_id, "change": "cheaper"}
+                    ],
+                    "clarification_question": None,
+                }
+            ),
+            model="scripted",
+            purpose=purpose,
+            usage=Usage(),
+            latency_s=0,
+            used_fallback=False,
+            finish_reason="STOP",
+        )
+
+
+@pytest.mark.parametrize("blocked", [None, "pinned", "passed", "forged_price", "wrong_item"])
+def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
+    client: tuple[TestClient, LedgerModel],
+    blocked: str | None,
+) -> None:
+    http, _ = client
+    room, source, context = make_real_candidate()
+    catalogue, _, _, _, as_of = load_real_inputs()
+    validation = validate_catalogue(
+        catalogue,
+        postal_code="80331",
+        as_of=as_of,
+        fulfilment_mode="self_transport",
+        pickup_store_id="ikea_de_066",
+        bed_access_profile="single_left",
+    )
+    desk = next(item for item in source.items if item.id == "item_desk")
+    desk.product_id = "ikea_69416884"
+    desk.snapshot = context.products[desk.product_id]
+    assert desk.snapshot.price_cents == 3999
+    context.delivery = resolve_delivery(source, validation)
+    before = solve_layout(room, source, context, SolveLimits(time_limit_s=10, max_candidates=20))
+    assert before.status == "verified" and before.plan is not None
+    original = {item.id: item for item in before.plan.items if isinstance(item, CatalogueItem)}
+    bed = original["item_bed"]
+    previous = before.plan.model_dump(mode="json")
+    if blocked == "forged_price":
+        next(item for item in previous["items"] if item["id"] == desk.id)["snapshot"][
+            "price_cents"
+        ] = 10000
+        previous["delivery"]["product_subtotal_cents"] += 6001
+        previous["verification"]["total_cents"] += 6001
+    pins = [bed.id, desk.id] if blocked == "pinned" else [bed.id]
+    changed = (
+        {"feedback": [{"product_id": "ikea_90493955", "variant_id": "90493955", "vote": "pass"}]}
+        if blocked == "passed"
+        else {}
+    )
+    target = bed.id if blocked == "wrong_item" else desk.id
+    app.dependency_overrides[get_plan_client] = lambda: CheaperDeskInterpreter(target)
+    reply = http.post(
+        "/api/plans",
+        json=body(
+            previous={
+                "plan": previous,
+                "pinned_item_ids": pins,
+                "change_request": "a cheaper desk",
+            },
+            **changed,
+        ),
+    )
+    assert reply.status_code == 200, reply.text
+    result = PlanResponse.model_validate(reply.json())
+    if blocked:
+        assert result.status == ("not_verified" if blocked == "passed" else "user_action_required")
+        assert result.plan is None
+        return
+    assert result.status == "verified" and result.plan is not None, result.reason
+    assert result.total_cents is not None and result.total_cents < before.plan.total_cents()
+    after = {item.id: item for item in result.plan.items if isinstance(item, CatalogueItem)}
+    assert after.keys() == original.keys()
+    assert after[desk.id].product_id == "ikea_90493955"
+    assert after[desk.id].snapshot.price_cents == 2000
+    assert all(after[key].product_id == original[key].product_id for key in after if key != desk.id)
+    assert after[bed.id].pinned
+    assert next(p for p in before.plan.placements if p.item == bed.id) == next(
+        p for p in result.plan.placements if p.item == bed.id
+    )

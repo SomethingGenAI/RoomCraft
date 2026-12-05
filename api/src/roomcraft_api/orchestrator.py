@@ -52,7 +52,13 @@ from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
 from .embedding_provider import EmbeddingFailure
-from .llm_client import LLMConfigError, LLMRequestError, LLMSpendLimitError, LLMUnavailableError
+from .llm_client import (
+    LLMConfigError,
+    LLMRequestError,
+    LLMResult,
+    LLMSpendLimitError,
+    LLMUnavailableError,
+)
 from .llm_tasks import TextGenerator, format_eur
 from .prompts import load_prompt
 
@@ -106,6 +112,10 @@ class PlanningOutcome:
     elapsed_s: float = 0.0
     # Safe structured rejection (reason, IDs, recovery) for the caller; never raw user text.
     rejection: dict[str, object] | None = None
+    # Non-agent edit interpretation and deterministic search evidence.
+    llm_results: list[LLMResult] = field(default_factory=list)
+    failed_llm_requests: int = 0
+    solve_statuses: list[str] = field(default_factory=list)
 
     @property
     def released(self) -> bool:
@@ -352,7 +362,7 @@ def plan_room(
         )
         for key, value in values.items():
             setattr(outcome, key, value)
-        _log(outcome, ledger)
+        log_planning_outcome(outcome, ledger)
         return outcome
 
     try:
@@ -437,10 +447,10 @@ def input_status(exc: TurnStateError) -> PlanningStatus:
     return "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
 
 
-def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
+def log_planning_outcome(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
     """K2/K6 request log: timing, rounds, resolution source, rejections, tokens. No content."""
     attempts = outcome.recovery.attempts if outcome.recovery else []
-    llm = [r for a in outcome.agent_rounds for r in a.llm_results]
+    llm = [r for a in outcome.agent_rounds for r in a.llm_results] + outcome.llm_results
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
         "solve_statuses=%s tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
@@ -450,7 +460,7 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
         len(outcome.agent_rounds),
         max(0, len(attempts) - 1),
         [a.resolved_by for a in attempts],
-        [a.result.status for a in attempts],
+        [a.result.status for a in attempts] + outcome.solve_statuses,
         [reason for a in outcome.agent_rounds for reason in a.rejections],
         outcome.rejection["reason"] if outcome.rejection else None,
         len(llm),
@@ -459,7 +469,8 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
         # the token sums cover answered calls only (the ledger keeps their reservation).
         # A call cut off by the time budget has no result; its round counts its requests.
         sum(len(r.failed_attempts) for r in llm)
-        + sum(a.failed_llm_requests for a in outcome.agent_rounds),
+        + sum(a.failed_llm_requests for a in outcome.agent_rounds)
+        + outcome.failed_llm_requests,
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),

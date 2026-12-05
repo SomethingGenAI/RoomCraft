@@ -292,10 +292,12 @@ def test_higher_unit_price_can_still_reduce_delivered_total(scenario: Scenario) 
     approve_record(tariff)
     approve_record(cheap)
     catalogue.delivery_rules.append(tariff)
-    result = _setup(catalogue, keep_other=False).search()
+    edited = _setup(catalogue, keep_other=False)
+    result = edited.search()
     option = result.alternatives[0]
     assert option.unit_price_difference_cents == 500
     assert option.delivered_savings_cents == 500
+    assert not edited.search(require_lower_item_price=True).alternatives
 
 
 @pytest.mark.parametrize("target", ["kept", "absent"])

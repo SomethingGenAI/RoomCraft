@@ -120,7 +120,9 @@ def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
         owned_access_sides={k: list(v.access_sides) for k, v in request.owned_items.items()},
         plan_id=previous.plan.id if previous is not None else "plan",
         previous=(
-            PreviousPlan(previous.plan, frozenset(previous.pinned_item_ids))
+            PreviousPlan(
+                previous.plan, frozenset(previous.pinned_item_ids), previous.change_request
+            )
             if previous is not None
             else None
         ),
