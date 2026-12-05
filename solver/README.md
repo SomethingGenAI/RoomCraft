@@ -1,0 +1,121 @@
+# Planning engine
+
+CP-SAT placement, an independent geometry/access/budget checker and bounded protected-item
+recovery run as in-process Python libraries. This core slice does not add production planning
+HTTP routes, catalogue approval/import, a model adapter or evaluation runners. The shared
+Pydantic schema is the single contract for subgroup A and B.
+
+## Backend integration
+
+1. Validate room/user input and resolve selection IDs against an approved catalogue snapshot.
+   Assemble `VerificationContext` in code, including budget, access sides, entrance, policy,
+   original pins and required items. Candidate-provided facts do not grant authority.
+2. Call `roomcraft_solver.placement.solve_layout(room, selection, context, limits)`. Code
+   decides placement and verifies each candidate. Only `status=verified` contains a plan.
+3. Require a complete, passed report and
+   `roomcraft_solver.checker.report_is_current(report, room, plan, context)` before release.
+   Identity checks alone do not mean the report passed. The plan's structural `can_show_plan`
+   gate is an additional consumer check.
+4. After a drag/rotation, call `checker.preview_placement` or `checker.verify_plan` with the
+   unchanged trusted context. A failed preview does not mutate the accepted plan. Keep pins
+   across re-solves; room/budget changes require fresh verification, not dropping pin state.
+5. Use `roomcraft_solver.explanations.render_verification_explanation` for code-bound numeric
+   facts. Model prose cannot change fit, prices, measurements or acceptance.
+
+`SolveLimits` supplies a positive time budget, candidate cap, deterministic seed and worker
+count. `infeasible` means proved infeasible under the model; `timeout`, `search_limit`,
+`invalid_input` and `error` are separate outcomes. None releases a partial plan. The time
+budget includes preprocessing and checks; a checker call is synchronous and its grid size
+is separately bounded by policy. Rejection counts/codes and first rejection are returned.
+
+`SolveResult.conflicts` contains proven facts about the selection or its fixed placements.
+For example, a fixed cabinet penetrating the door reservation by 12 cm returns
+`DOOR_SWING_BLOCKED`, its item/door IDs and `amount_cm=12`, without a search. Budget
+overruns, excessive dimensions and an entrance with insufficient width/headroom also
+have measured facts. Recovery passes these through `feedback.violations`. B can explain
+them using code-bound numbers and offer changes; it cannot move protected items itself.
+
+The entrance precheck maximises a conservative height bound across continuous threshold
+positions. It ignores obstacles and partially covering roof bands, so it may leave a
+failure for the full checker, but cannot reject a usable high side merely because the
+other side is low. Diagonal entrances use the full checker. Roof shortfalls are rounded
+up to whole centimetres, matching the checker; that value is not an exact measured ceiling
+height. Fixed collisions refer to the saved position. A generic globally infeasible result
+may have no measured cause; an arbitrary rejected trial or timeout cannot invent one.
+In particular, generic packing/access failures for unpinned items do not yet have
+quantified explanations. The 300 × 250 cm item in the synthetic 300 × 300 cm room
+returns infeasible without conflict amounts. This limit is recorded for team review in
+[decisions](../docs/decisions.md); proposal §5 / K2 explanation coverage remains partial.
+
+`roomcraft_solver.recovery.solve_with_recovery` first removes the lowest-priority eligible
+optional item, then requests a substitution through the caller's validated adapter if needed.
+It preserves must-have, owned and pinned items and their purchase identities, never raises
+budget, and stops after three revision rounds. The optional delivery resolver must re-price
+each exact revised basket; it cannot change fulfilment mode, chosen store or destination.
+This hook is backend code, not a new agent tool.
+Every solve, including the initial selection, gets the full remaining time and candidate
+allowance. Recovery does not reserve fractions for later rounds. Exhaustion stops before
+removal or substitution. Without an adapter, up to three eligible optional items may be
+removed, one per revision. An early timeout/search-limit result that leaves resources
+can still try a simpler selection or substitute; its feedback explicitly says feasibility
+is unknown. Returning no substitute then stops rather than claiming proven infeasibility.
+
+Re-solving currently places unpinned items from scratch. A previous-position soft penalty
+is a separate K3 follow-up in decisions; movement stability is not implemented here.
+
+## Geometry and independent checks
+
+Lengths use whole centimetres; money uses integer EUR cents. Room coordinates have origin at
+the bounding minimum, x right and y down. Furniture remains rectangular and axis-aligned;
+0/90/180/270 degrees describe its front. The solver and independent checker separately enforce:
+
+- Complete footprint inside a simple polygon, body separation, fixed owned/pinned positions,
+  explicit keep-free zones, obstacles and door/window reservations.
+- Four directional operation/use rectangles, room ceiling, sloped roofs and optional standing
+  headroom across required use and walking envelopes. Positive side clearances rotate with
+  the item; an absent retailer fact cannot be treated as a validated zero by intake.
+- Quantified permanent wall-anchor gaps and user-confirmed permission for the exact item.
+  Extra installed height is applied when recorded; temporary assembly/tilting space, wall
+  strength and choice of physical fixings are outside final-layout verification.
+- Continuous access from the selected entrance to every declared access side. The policy
+  sets walking width and a 5 cm search grid; the whole moving square and sweeps are checked.
+  Grid exhaustion is unknown, not a valid plan or proof of infeasibility.
+- Complete purchase and delivery totals reconstructed from trusted facts, including package
+  limits, applicable ordinary-price rules and postcode surcharges. Exact basket quotes fail
+  after a SKU, quantity or unit-price change. Explicit self-transport carries goods cost and
+  no retailer shipping fee; it establishes neither store stock nor personal transport cost.
+
+The checker uses raw inputs and schema, not solver predicates or triangulation. Diagonal-room
+placement uses triangle/segment constraints; checking uses independent edge/rational geometry.
+Doors/windows follow the actual wall direction. Diagonal-wall sloped roofs and full-side wall
+anchors are rejected; horizontal/vertical ones inside mixed polygons remain supported.
+
+The walking-square policy is conservative and does not simulate a human body. For example,
+a 60 cm square requires about 85 cm of opening on a 45-degree wall. Generic weighted `near`,
+`far_from`, `facing` and `against_wall` preferences are soft; approximate diagonal-wall scores
+never establish fit or anchoring. Curved walls, multiple rooms, elevated/support-surface items,
+transforming furniture and physical usability are not validated by this model.
+
+A fixed desk's zero mechanical extension does not mean zero approach space: the declared
+front still needs the continuous walkway. It also does not verify a seated workstation.
+The engine currently has no hard desk–chair pairing, knee-space or shared-use-area constraint;
+a separately placed purchased or owned chair does not establish that relationship. In an
+authored 2 December check, a desk with a 60 cm front gap passed and the same 59 cm gap failed
+with NO_WALKWAY. This is access evidence only. A sitting/pull-back rule needs an explicit
+paired configuration and reviewed measurements; adding a full desk strip alone can double
+count the chair's use area. Physical product checks are tracked in ROO-108 and room checks
+in ROO-38. Neither has been performed by this software check.
+
+## Local verification and provenance
+
+Run `uv sync` then `uv run pytest` from the repo root. Tests use authored synthetic room and
+product facts; they need no database, Gemini key or real catalogue. Tests include violations
+and valid boundary cases for hard geometry, access, delivery and protected recovery. They do
+not establish real-room measurements, physical fit, retailer truth or user acceptance.
+
+This slice extracts the hard engine from engineering commit
+`4f4fa68ec993deaef6888bbb4ed6904c78319389` (last engine implementation `2d94178`) onto main
+`18de075`, preserving the main web welcome/navigation work. Optional Feng Shui fields/scoring
+and their exclusive tests are deferred to their own PR; core hard semantics are retained.
+Original contribution history remains on `ROO-19/verified-engine`.
+Boundary owners: Nam/Luis (A), Ishani (B); human review and production integration are pending.

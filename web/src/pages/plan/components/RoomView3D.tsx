@@ -15,6 +15,9 @@ type Props = {
   /** Drops from the library: which data the plan accepts, and where on the floor (cm) it landed. */
   canDrop: (data: DataTransfer) => boolean
   onDropAt: (data: DataTransfer, point: { x: number; y: number }) => void
+  /** Which pieces a click may select (Furnish: furniture only) and which may be dragged (not locked ones). */
+  canSelect?: (id: string) => boolean
+  canMove?: (id: string) => boolean
 }
 type Drag = { pointer: number; id: string; source: RoomDraft; item: Rect; start: { x: number; y: number }; next?: RoomDraft; moved: boolean }
 /** Pointer travel (px) before a press becomes a drag, and the wall-snap distance (cm), as in 2D. */
@@ -99,19 +102,19 @@ type View = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.P
  * dragging it moves it across the floor with the same model functions as the 2D plan
  * (moveItem, snapToWalls), so walls, doors and windows snap exactly as they do in 2D.
  */
-export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit, onKeyDown, canDrop, onDropAt }: Props) {
+export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit, onKeyDown, canDrop, onDropAt, canSelect = () => true, canMove = () => true }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<View | null>(null)
   const select = useRef(onSelect)
-  const latest = useRef({ room, saved, selected, onPreview, onCommit })
+  const latest = useRef({ room, saved, selected, onPreview, onCommit, canSelect, canMove })
   const [failed, setFailed] = useState(() => !webglAvailable())
   const [w, d] = roomSize(room)
   const size = useRef({ w, d, h: room.ceiling_height_cm })
 
   useEffect(() => {
     select.current = onSelect
-    latest.current = { room, saved, selected, onPreview, onCommit }
-  }, [onSelect, room, saved, selected, onPreview, onCommit])
+    latest.current = { room, saved, selected, onPreview, onCommit, canSelect, canMove }
+  }, [onSelect, room, saved, selected, onPreview, onCommit, canSelect, canMove])
 
   useEffect(() => {
     const element = host.current
@@ -207,13 +210,16 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       const hit = ray.intersectObjects(content.children).find(item => item.object.visible && SELECTABLE.has(item.object.userData.kind))
       if (!hit) return
       const id = hit.object.userData.id as string
-      const { room, saved, selected } = latest.current
+      const { room, saved, selected, canSelect, canMove } = latest.current
       // Continue from an unsaved preview only for the piece already being edited, as in 2D.
       const source = id === selected ? room : saved
       const item = editableRects(source).find(piece => piece.id === id || `${piece.id}_clearance` === id)
       const start = floorPoint()
-      select.current(item?.id ?? id)
-      if (!item || !start) return
+      const target = item?.id ?? id
+      // Pieces this step does not edit (walls and openings in Furnish) clear the selection, as in 2D.
+      if (!canSelect(target)) { select.current(''); return }
+      select.current(target)
+      if (!item || !start || !canMove(target)) return
       drag = { pointer: event.pointerId, id: item.id, source, item, start, moved: false }
       controls.enabled = false
       renderer.domElement.setPointerCapture(event.pointerId)
