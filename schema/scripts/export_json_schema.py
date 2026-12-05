@@ -21,6 +21,8 @@ from roomcraft_schema import (  # noqa: E402
     CatalogueValidation,
     CheckReport,
     EmbeddingVector,
+    IntakeRequest,
+    IntakeResponse,
     Plan,
     RankingResult,
     RecoveryResult,
@@ -58,6 +60,8 @@ def render() -> dict[str, str]:
     models = (
         (Room, "room"),
         (Plan, "plan"),
+        (IntakeRequest, "intake-request"),
+        (IntakeResponse, "intake-response"),
         (VerificationContext, "verification-context"),
         (CheckReport, "check-report"),
         (SolveLimits, "solve-limits"),

@@ -111,17 +111,19 @@ def check_extraction(
         reasons.append("selected_must_have_kept")
     if set(chosen) & set(extraction.owned_items):
         reasons.append("selected_removed_from_owned")
-    owned = set(extraction.owned_items) - set(chosen)
-    if owned & set(extraction.must_haves + extraction.nice_to_haves):
-        reasons.append("owned_removed_from_wanted")
-    must_haves = _unique(chosen + extraction.must_haves, owned)
+    must_haves = _unique(chosen + extraction.must_haves)
+    if (set(extraction.must_haves) & set(extraction.owned_items)) - set(chosen):
+        reasons.append("must_have_kept_over_unmeasured_owned")
+    owned = set(extraction.owned_items) - set(must_haves)
+    if owned & set(extraction.nice_to_haves):
+        reasons.append("nice_to_have_kept_over_unmeasured_owned")
     data = extraction.model_dump(include=set(WishProfile.model_fields))
     profile = WishProfile.model_validate(
         {
             **{key: _unique(value) for key, value in data.items()},
             "must_haves": must_haves,
-            "nice_to_haves": _unique(extraction.nice_to_haves, owned | set(must_haves)),
-            "owned_items": _unique(extraction.owned_items, set(chosen)),
+            "nice_to_haves": _unique(extraction.nice_to_haves, set(must_haves)),
+            "owned_items": _unique(extraction.owned_items, set(must_haves)),
         }
     )
     return IntakeResponse(

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/intake-response.schema.json",
+  "$defs": {
+    "CatalogueTerms": {
+      "description": "Wish profile in catalogue vocabulary, mapped by code (see catalogue_terms.py).",
+      "properties": {
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unsupported_categories": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "disliked_attribute_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "alternative_categories": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "propertyNames": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "categories",
+        "unsupported_categories",
+        "disliked_attribute_tags"
+      ],
+      "title": "CatalogueTerms",
+      "type": "object"
+    },
+    "WishProfile": {
+      "description": "Typed requirements extracted from free text. Suggestions for the UI, not hard constraints.",
+      "properties": {
+        "room_use": {
+          "items": {
+            "enum": [
+              "sleep",
+              "study",
+              "work_from_home",
+              "guests",
+              "relax",
+              "hobby",
+              "storage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "style_tags": {
+          "items": {
+            "enum": [
+              "scandinavian",
+              "minimal",
+              "industrial",
+              "cosy",
+              "warm_wood",
+              "light_colours",
+              "dark_colours",
+              "natural_materials",
+              "plants",
+              "colourful",
+              "modern",
+              "vintage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "dislikes": {
+          "items": {
+            "enum": [
+              "scandinavian",
+              "minimal",
+              "industrial",
+              "cosy",
+              "warm_wood",
+              "light_colours",
+              "dark_colours",
+              "natural_materials",
+              "plants",
+              "colourful",
+              "modern",
+              "vintage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "must_haves": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "nice_to_haves": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "owned_items": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "priorities": {
+          "items": {
+            "enum": [
+              "low_price",
+              "storage",
+              "floor_space",
+              "comfort",
+              "workspace",
+              "calm"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        }
+      },
+      "title": "WishProfile",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "reply": {
+      "type": "string"
+    },
+    "follow_up_question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "profile": {
+      "$ref": "#/$defs/WishProfile"
+    },
+    "catalogue": {
+      "$ref": "#/$defs/CatalogueTerms"
+    },
+    "prompt_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reply",
+    "follow_up_question",
+    "profile",
+    "catalogue",
+    "prompt_version"
+  ],
+  "title": "IntakeResponse",
+  "type": "object"
+}

@@ -14,17 +14,18 @@ from collections.abc import Collection, Iterable
 from .models import CatalogueTerms, Category, StyleTag, WishProfile
 
 # Catalogue categories that serve each Ideas page furniture type, closest match first.
-# Choices awaiting team review: a clothes rail counts as a wardrobe; "Lighting" means floor lamps
-# because the catalogue has no other lights.
+# "Lighting" currently offers floor lamps. A rail is an alternative, not a wardrobe.
 CATEGORY_TO_CATALOGUE: dict[Category, tuple[str, ...]] = {
     "bed": ("bed",),
     "desk": ("desk",),
     "chair": ("chair",),
     "sofa": ("sofa",),
-    "wardrobe": ("wardrobe", "clothes_rail"),
+    "wardrobe": ("wardrobe",),
     "shelving": ("shelf",),
     "lighting": ("floor_lamp",),
 }
+
+CATEGORY_ALTERNATIVES: dict[Category, tuple[str, ...]] = {"wardrobe": ("clothes_rail",)}
 
 # Sourced catalogue attribute tags to exclude when the user dislikes a look. Only looks with a
 # clear tag equivalent are listed; the others stay ranking-only.
@@ -93,14 +94,19 @@ def catalogue_terms(
     """
     categories: list[str] = []
     unsupported: list[Category] = []
+    alternatives: dict[Category, list[str]] = {}
     for wanted in _ordered([*profile.must_haves, *profile.nice_to_haves]):
         matches = [c for c in CATEGORY_TO_CATALOGUE[wanted] if c in available]
         categories += matches
         if not matches:
             unsupported.append(wanted)
+            options = [c for c in CATEGORY_ALTERNATIVES.get(wanted, ()) if c in available]
+            if options:
+                alternatives[wanted] = options
     tags = [tag for look in profile.dislikes for tag in DISLIKE_TO_ATTRIBUTE_TAGS.get(look, ())]
     return CatalogueTerms(
         categories=_ordered(categories),
         unsupported_categories=unsupported,
         disliked_attribute_tags=_ordered(tags),
+        alternative_categories=alternatives,
     )

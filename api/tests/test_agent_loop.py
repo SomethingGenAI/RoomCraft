@@ -165,3 +165,15 @@ def test_round_keeps_the_full_transcript_and_prompt_version() -> None:
     assert result.history[1] is model.contents[0]
     assert result.prompt_id == "agent_system.v1"
     assert set(model.prompt_ids) == {"agent_system.v1"}
+
+
+def test_known_unsupported_must_have_sends_no_model_or_search_request() -> None:
+    result, model, dispatcher, search = run(
+        [[SEARCH]],
+        must_have_categories=frozenset({"wardrobe"}),
+        unsupported_must_have_categories=frozenset({"wardrobe"}),
+    )
+    assert result.stop_reason == "input_rejected"
+    assert result.steps == 0 and model.histories == [] and search.calls == 0
+    assert result.rejections == ["unsupported_must_have"]
+    assert dispatcher.state.selection is None

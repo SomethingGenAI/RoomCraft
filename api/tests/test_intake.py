@@ -140,7 +140,7 @@ def test_model_errors_become_502(use: Use) -> None:
     assert post(use(FakeLLM(LLMError("timeout")))).status_code == 502
 
 
-def test_owned_items_are_not_wanted_items(use: Use) -> None:
+def test_unmeasured_owned_claim_cannot_remove_extracted_must_have(use: Use) -> None:
     llm = FakeLLM(
         extraction(
             must_haves=["bed", "desk", "desk"],
@@ -149,9 +149,9 @@ def test_owned_items_are_not_wanted_items(use: Use) -> None:
         )
     )
     profile = post(use(llm)).json()["profile"]
-    assert profile["must_haves"] == ["desk"]
+    assert profile["must_haves"] == ["bed", "desk"]
     assert profile["nice_to_haves"] == ["lighting"]
-    assert profile["owned_items"] == ["bed"]
+    assert profile["owned_items"] == []
 
 
 def test_logs_metrics_without_wish_text(use: Use, caplog: pytest.LogCaptureFixture) -> None:
@@ -219,8 +219,9 @@ def test_response_maps_wishes_to_catalogue_terms(use: Use) -> None:
         )
     )
     catalogue = post(use(llm)).json()["catalogue"]
-    assert catalogue["categories"] == ["floor_lamp", "clothes_rail"]
-    assert catalogue["unsupported_categories"] == ["shelving"]
+    assert catalogue["categories"] == ["floor_lamp"]
+    assert catalogue["unsupported_categories"] == ["shelving", "wardrobe"]
+    assert catalogue["alternative_categories"] == {"wardrobe": ["clothes_rail"]}
     assert "colour_black" in catalogue["disliked_attribute_tags"]
     assert not any("vintage" in tag for tag in catalogue["disliked_attribute_tags"])
 
@@ -228,7 +229,7 @@ def test_response_maps_wishes_to_catalogue_terms(use: Use) -> None:
 def test_catalogue_terms_use_the_given_snapshot_categories() -> None:
     profile = WishProfile(must_haves=["wardrobe", "shelving"], nice_to_haves=["desk"])
     terms = catalogue_terms(profile, available={"wardrobe", "clothes_rail", "shelf"})
-    assert terms.categories == ["wardrobe", "clothes_rail", "shelf"]
+    assert terms.categories == ["wardrobe", "shelf"]
     assert terms.unsupported_categories == ["desk"]
     empty = catalogue_terms(WishProfile())
     assert (empty.categories, empty.unsupported_categories, empty.disliked_attribute_tags) == (
@@ -266,6 +267,59 @@ def test_ideas_page_payload_end_to_end(use: Use) -> None:
     assert "Style: not chosen" in llm.prompts[0]
     assert body["profile"]["must_haves"] == ["bed", "lighting"]
     assert body["catalogue"]["categories"] == ["bed", "floor_lamp"]
+
+
+@pytest.mark.parametrize("shelving,lighting", [("shelf", "lamp"), ("shelving", "lighting")])
+def test_ideas_ids_preserve_all_selected_must_haves(use: Use, shelving: str, lighting: str) -> None:
+    # Exact IDs from Ideas #13 at 8362811, plus canonical-client compatibility.
+    # Even if extraction treats the selected categories as owned, they remain required.
+    llm = FakeLLM(extraction(owned_items=["shelving", "lighting"]))
+    response = post(
+        use(llm),
+        must_have=["bed", "desk", "chair", "wardrobe", shelving, "sofa", lighting],
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["profile"]["must_haves"] == [
+        "bed",
+        "desk",
+        "chair",
+        "wardrobe",
+        "shelving",
+        "sofa",
+        "lighting",
+    ]
+    assert body["profile"]["owned_items"] == []
+    assert "floor_lamp" in body["catalogue"]["categories"]
+    assert "shelving" in body["catalogue"]["unsupported_categories"]
+    assert "wardrobe" in body["catalogue"]["unsupported_categories"]
+    assert "clothes_rail" not in body["catalogue"]["categories"]
+    assert "shelving, sofa, lighting" in llm.prompts[0]
+
+
+@pytest.mark.parametrize(
+    "selection",
+    [
+        ["shelf", "ceiling_lamp"],
+        ["lamp", {}],
+        ["bed", None],
+        ["lamp"] * 8,
+        ["bed"] * 8,
+        ["shelf", "shelving"] * 4,
+    ],
+)
+def test_aliases_do_not_broaden_request_validation(use: Use, selection: list[object]) -> None:
+    llm = FakeLLM()
+    assert post(use(llm), must_have=selection).status_code == 422
+    assert llm.prompts == []
+
+
+def test_duplicate_aliases_reach_the_prompt_once(use: Use) -> None:
+    llm = FakeLLM(extraction())
+    response = post(use(llm), must_have=["shelf", "shelving", "lamp", "lighting", "bed", "bed"])
+    assert response.status_code == 200
+    assert response.json()["profile"]["must_haves"] == ["shelving", "lighting", "bed"]
+    assert "Must-have furniture: shelving, lighting, bed" in llm.prompts[0]
 
 
 @pytest.mark.parametrize("body", [{"style": "Baroque"}, {"must_have": ["Spaceship"]}])
@@ -323,3 +377,8 @@ def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> Non
 def test_client_failures_become_intake_llm_errors(error: Exception) -> None:
     with pytest.raises(LLMError):
         gemini_json(error)[0].generate_json("prompt", {})
+
+
+def test_unmeasured_owned_claim_cannot_remove_an_optional_wish(use: Use) -> None:
+    profile = post(use(FakeLLM(extraction(nice_to_haves=["lighting"], owned_items=["lighting"]))))
+    assert profile.json()["profile"]["nice_to_haves"] == ["lighting"]
