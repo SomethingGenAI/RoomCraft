@@ -1,0 +1,179 @@
+"""Bounded agent round (Tutorial 04: step limit and capped calls). Scripted model, no network."""
+
+from types import SimpleNamespace
+
+import pytest
+from google.genai import types
+
+from roomcraft_api.agent_loop import run_agent_round
+from roomcraft_api.agent_tools import CatalogHit, SearchCatalogArgs, ToolDispatcher, TurnState
+from roomcraft_api.config import Settings
+from roomcraft_api.llm_client import LLMResult, Usage
+
+
+def call(name: str, **args: object) -> types.FunctionCall:
+    return types.FunctionCall(name=name, args=args)
+
+
+SEARCH = call("search_catalog", category="desk", style="oak")
+SELECT = call("propose_selection", items=[{"product_id": "desk-1", "priority": 1}])
+PREFS = call(
+    "set_layout_preferences",
+    preferences=[{"type": "against_wall", "item": "desk-1", "target": None, "weight": 4}],
+)
+
+
+class ScriptedModel:
+    """Each turn returns the scripted function calls; records the history it was sent."""
+
+    def __init__(self, turns: list[list[types.FunctionCall]], finish: str = "STOP") -> None:
+        self.turns = turns
+        self.finish = finish
+        self.histories: list[list[types.Content]] = []
+        self.prompt_ids: list[str | None] = []
+        self.contents: list[types.Content] = []
+
+    def generate(
+        self,
+        contents: object,
+        *,
+        purpose: str,
+        config: object = None,
+        prompt_id: str | None = None,
+    ) -> LLMResult:
+        assert purpose == "agent"
+        self.prompt_ids.append(prompt_id)
+        self.histories.append(list(contents))  # type: ignore[call-overload]
+        calls = self.turns.pop(0) if self.turns else []
+        content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
+        self.contents.append(content)
+        response = SimpleNamespace(
+            function_calls=calls,
+            candidates=[SimpleNamespace(content=content)] if calls else [],
+        )
+        return LLMResult(
+            text=None,
+            model="fake",
+            purpose=purpose,
+            usage=Usage(),
+            latency_s=0.0,
+            used_fallback=False,
+            finish_reason=self.finish,
+            response=response,
+        )
+
+
+class CountingSearch:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def __call__(self, args: SearchCatalogArgs) -> list[CatalogHit]:
+        self.calls += 1
+        return [CatalogHit("desk-1", "desk", ("oak",), 9900, "Oak desk", delivery_fee_cents=0)]
+
+
+def run(
+    turns: list[list[types.FunctionCall]],
+    *,
+    steps: int = 6,
+    per_step: int = 6,
+    finish: str = "STOP",
+    **state: object,
+) -> tuple[object, ScriptedModel, ToolDispatcher, CountingSearch]:
+    model = ScriptedModel(turns, finish)
+    search = CountingSearch()
+    dispatcher = ToolDispatcher(TurnState(**state), search=search)
+    limits = Settings(_env_file=None, agent_max_steps=steps, agent_max_calls_per_step=per_step)
+    result = run_agent_round(
+        model, dispatcher, "system prompt", prompt_id="agent_system.v1", settings=limits
+    )
+    return result, model, dispatcher, search
+
+
+def test_round_completes_after_selection_and_preferences() -> None:
+    result, model, dispatcher, _ = run([[SEARCH], [SELECT], [PREFS], [SEARCH]])
+    assert result.complete and result.steps == 3
+    assert len(model.histories) == 3  # no extra model call after completion
+    assert dispatcher.state.selection is not None and dispatcher.state.preferences is not None
+
+
+def test_model_turn_is_kept_unchanged_in_history() -> None:
+    _, model, _, _ = run([[SEARCH], [SELECT], [PREFS]])
+    # The second request must contain the model's first turn as the same object (signatures).
+    assert model.histories[1][1] is model.contents[0]
+    assert model.histories[1][2].parts[0].function_response.name == "search_catalog"
+
+
+def test_tool_calls_per_turn_are_capped() -> None:
+    result, model, _, search = run([[SEARCH] * 10, [SELECT], [PREFS]], per_step=3)
+    assert search.calls == 3  # only three searches ran
+    responses = model.histories[1][2].parts
+    assert len(responses) == 10  # every proposed call still gets an answer
+    reasons = [p.function_response.response.get("reason") for p in responses]
+    assert reasons.count("too_many_tool_calls") == 7
+    assert result.complete
+
+
+def test_step_limit_stops_a_model_that_never_finishes() -> None:
+    result, model, _, _ = run([[SEARCH]] * 50, steps=4)
+    assert result.stop_reason == "step_limit" and result.steps == 4
+    assert len(model.histories) == 4
+
+
+def test_no_tool_call_ends_the_round() -> None:
+    result, _, dispatcher, _ = run([[]])
+    assert result.stop_reason == "no_tool_call" and dispatcher.state.selection is None
+
+
+def test_blocked_or_cut_off_reply_is_incomplete() -> None:
+    result, _, _, _ = run([[]], finish="SAFETY")
+    assert result.stop_reason == "incomplete" and not result.complete
+
+
+def test_rejected_calls_are_recorded_and_the_model_can_correct() -> None:
+    forged = call("raise_budget", budget_cents=999999)
+    # Desk only: accepted, because the owned bed covers the must-have bed.
+    desk_only = call("propose_selection", items=[{"product_id": "desk-1", "priority": 1}])
+    turns = [[SEARCH, forged], [desk_only], [SELECT], [PREFS]]
+    result, _, _, _ = run(
+        turns, must_have_categories=frozenset({"desk", "bed"}), owned_categories=frozenset({"bed"})
+    )
+    assert result.complete
+    assert result.rejections == ["tool_not_authorized"]
+
+
+def test_must_have_rejection_keeps_the_round_open() -> None:
+    result, _, dispatcher, _ = run(
+        [[SEARCH], [SELECT], [PREFS]], steps=3, must_have_categories=frozenset({"desk", "bed"})
+    )
+    assert result.stop_reason == "step_limit"
+    assert "must_have_missing" in result.rejections
+    assert dispatcher.state.selection is None
+
+
+@pytest.mark.parametrize("field,value", [("agent_max_steps", 0), ("agent_max_calls_per_step", 99)])
+def test_limits_are_bounded_settings(field: str, value: int) -> None:
+    with pytest.raises(ValueError):
+        Settings(_env_file=None, **{field: value})
+
+
+def test_round_keeps_the_full_transcript_and_prompt_version() -> None:
+    result, model, _, _ = run([[SEARCH], [SELECT], [PREFS]])
+    # user turn + 3 x (model turn, tool results)
+    assert len(result.history) == 7
+    assert [c.role for c in result.history] == ["user"] + ["model", "user"] * 3
+    assert result.history[1] is model.contents[0]
+    assert result.prompt_id == "agent_system.v1"
+    assert set(model.prompt_ids) == {"agent_system.v1"}
+
+
+def test_known_unsupported_must_have_sends_no_model_or_search_request() -> None:
+    result, model, dispatcher, search = run(
+        [[SEARCH]],
+        must_have_categories=frozenset({"wardrobe"}),
+        unsupported_must_have_categories=frozenset({"wardrobe"}),
+    )
+    assert result.stop_reason == "input_rejected"
+    assert result.steps == 0 and model.histories == [] and search.calls == 0
+    assert result.rejections == ["unsupported_must_have"]
+    assert dispatcher.state.selection is None

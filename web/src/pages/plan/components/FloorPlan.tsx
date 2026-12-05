@@ -9,12 +9,21 @@ import { droppedElement } from '../model/elements'
 import type { ElementKind } from '../model/elements'
 import { loadFurniture } from '../drawing/furniture'
 import { drawMeasurements } from '../drawing/measurements'
+import { PlanIcon } from './PlanIcon'
 import { PlanToolbar } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
+import { RoomPhotos } from '../../furnish/RoomPhotos'
+import { isMockFurniture } from '../../furnish/mocks'
+import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
 
 type Props = {
+  furnitureOnly?: boolean
+  locked?: string[]
+  photos?: File[]
+  onDiscuss?: (id: string) => void
+  onProductDrop?: (choice: ProductChoice, point: { x: number; y: number }) => void
   room: RoomDraft; saved: RoomDraft; selected?: string; error: string
   measurements: boolean; onMeasurements: () => void
   onSelect: (id: string) => void; onPreview: (room: RoomDraft) => void; onCommit: (room: RoomDraft) => void
@@ -25,8 +34,8 @@ type Props = {
 }
 
 /** Use the display's pixel density without changing room coordinates. */
-function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>) {
-  const width = Math.max(300, canvas.clientWidth)
+function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>, furnitureOnly: boolean) {
+  const width = Math.max(120, canvas.clientWidth)
   const dpr = window.devicePixelRatio || 1
   const { height } = layout
   canvas.width = width * dpr
@@ -35,25 +44,35 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
   const ctx = canvas.getContext('2d')
   if (ctx) {
     ctx.scale(dpr, dpr)
-    drawFloor(ctx, room, width, selected, layout, grid)
+    drawFloor(ctx, room, width, selected, layout, grid, furnitureOnly)
     if (measurements) drawMeasurements(ctx, room, selected, layout)
   }
 }
 
-export function FloorPlan({ room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
+export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
+  const [viewMode, setViewMode] = useState('plan')
+  const showingPhotos = (viewMode === 'photo' || viewMode === 'split') && photos.length > 0
+  const [photoZoom, setPhotoZoom] = useState(1)
+  const [photoReset, setPhotoReset] = useState(0)
+  const zoomPhoto = (value: number) => { if (Number.isFinite(value)) setPhotoZoom(Math.max(.4, Math.min(3, value))) }
+  const photoOnly = viewMode === 'photo' && showingPhotos
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
-  const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit)
+  const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit, furnitureOnly, locked, onDiscuss ? (id, x, y) => {
+    if (!document.elementsFromPoint(x, y).some(element => element.closest('[data-furniture-chat]'))) return false
+    onDiscuss(id)
+    return true
+  } : undefined)
 
   useEffect(() => {
     const element = canvas.current!
     const draw = () => {
-      const next = layoutFor(Math.max(300, element.clientWidth), element.parentElement!.clientHeight || 420)
+      const next = layoutFor(Math.max(120, element.clientWidth), element.parentElement!.clientHeight || 420)
       setLayout(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next)
-      paint(element, room, selected, measurements, grid, next)
+      paint(element, room, selected, measurements, grid, next, furnitureOnly)
     }
     draw()
     let active = true
@@ -61,12 +80,12 @@ export function FloorPlan({ room, saved, selected, error, measurements, onMeasur
     const observer = new ResizeObserver(draw)
     observer.observe(element.parentElement!)
     return () => { active = false; observer.disconnect() }
-  }, [room, saved, selected, measurements, grid, layoutFor])
+  }, [room, saved, selected, measurements, grid, layoutFor, furnitureOnly])
 
   useCanvasZoom(canvas, zoom, zoomTo, zoomBy)
 
   function moveWithKeys(event: React.KeyboardEvent<HTMLCanvasElement>) {
-    if ((event.key === 'Delete' || event.key === 'Backspace') && selected) {
+    if ((event.key === 'Delete' || event.key === 'Backspace' || (furnitureOnly && event.key === '-')) && selected) {
       event.preventDefault()
       onRemove()
       return
@@ -86,32 +105,43 @@ export function FloorPlan({ room, saved, selected, error, measurements, onMeasur
 
   function drop(event: React.DragEvent<HTMLCanvasElement>) {
     event.preventDefault()
+    const product = readProductDrop(event.dataTransfer)
     const preset = droppedFurniture(event.dataTransfer)
+    if (furnitureOnly && !preset && !product) return
     const element = droppedElement(event.dataTransfer)
-    if (!preset && !element) return
+    if (!preset && !element && !product) return
     const bounds = event.currentTarget.getBoundingClientRect()
-    const layout = layoutFor(Math.max(300, bounds.width), bounds.height)
+    const layout = layoutFor(Math.max(120, bounds.width), bounds.height)
     const point = canvasPoint(event.clientX, event.clientY, bounds, layout)
-    if (preset) onAdd(preset, point)
+    if (product && onProductDrop) onProductDrop(product, point)
+    else if (preset) onAdd(preset, point)
     else if (element) onAddElement(element, point)
   }
 
   function allowDrop(event: React.DragEvent<HTMLCanvasElement>) {
+    if (onProductDrop && event.dataTransfer.types.includes(productDragType)) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; return }
+    if (furnitureOnly && !event.dataTransfer.types.includes('application/roomcraft-furniture')) return
     if (!event.dataTransfer.types.some(type => type === 'application/roomcraft-furniture' || type === 'application/roomcraft-element')) return
     event.preventDefault()
     event.dataTransfer.dropEffect = 'copy'
   }
 
   return <div className="drawing-column">
-    <PlanToolbar zoom={zoom} panMode={panMode} grid={grid} measurements={measurements}
+    <PlanToolbar zoom={photoOnly ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
+      threeD={viewMode === '3d'} onThreeD={furnitureOnly ? () => setViewMode('3d') : undefined} onPlanView={() => setViewMode('plan')} photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
+      splitView={showingPhotos && viewMode === 'split'} onSplitView={photos.length ? () => setViewMode('split') : undefined}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
-      onZoom={zoomTo} onPan={setPanMode} onFit={fit}
+      onZoom={photoOnly ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (photoOnly) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
-    <div className="surface"><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
-      onDragOver={allowDrop}
-      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} owned items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
-      {layout && <DimensionLabels room={room} selected={selected} layout={layout} onSave={onCommit} />}
+    <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
+    <div className="surface" hidden={photoOnly || viewMode === '3d'}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+      onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
+      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !isMockFurniture(item.id)).length} owned items. ${room.owned_items.filter(item => isMockFurniture(item.id)).length} mock items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
+      {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
-    <div className="drawing-status"><p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state">Unverified draft</span></div>
+    {viewMode === '3d' && <div className="studio-3d" role="status"><PlanIcon name="cube" /><p>Your 3D view will appear here.</p></div>}
+    {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
+    </div>
+    {!furnitureOnly && <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state">Unverified draft</span></div>}
   </div>
 }

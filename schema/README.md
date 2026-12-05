@@ -110,6 +110,11 @@ new agent-facing catalogue approval or policy tool is introduced.
 
 ## Commands
 
+Intake request/response contracts are shared in roomcraft_schema/intake.py and generated
+into JSON/TypeScript with the room/plan contracts. API compatibility imports use the same
+classes. The private model extraction and prompts remain API-owned; see the
+[intake/catalogue boundary](../docs/intake-catalogue-boundary.md).
+
 ```bash
 uv sync                      # from the repo root; schema/ is a uv workspace member
 cd schema

@@ -17,6 +17,7 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 26 Nov 2026, Luis (ROO-29, trial) | Trial demo hosting on Vercel (Hobby plan) as one project with two public services from `vercel.json`: `web` (Vite) at `/` and `api` (FastAPI) at `/api/*`. The solver stays an in-process library of the API, so there are no internal services or bindings. API routes live under `/api` locally and on Vercel. Neon `production` URLs are set as Vercel env vars. Not yet a final hosting choice: revisit if the Vercel build cannot bundle the uv workspace or OR-Tools, or if solves exceed function limits. |
 | 26 Nov 2026, Luis (ROO-29, previews) | Automatic Vercel preview deployments are off; production still deploys from `main`. A team member (owner, member or collaborator) triggers a preview by commenting `/preview` on a PR. The GitHub Action `preview-on-comment.yml` deploys it with the Vercel CLI and comments the URL. Fork PRs are refused because the job holds the Vercel token. This is the repo's first CI workflow; general CI (tests, lint) remains open. |
 | 24 Nov 2026, user-requested repo overhaul | One canonical skill library and one Claude directory link. Keep scope, grading, decisions and AI evidence in docs; fold team/development context into README/AGENTS. Remove setup audits and unused authoring workflows. |
+| 4 Dec 2026, Nam (A), Zishan's [PR33 R1 review](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7418494990) (B) | Scoped intake alias boundary accepted: Ideas request IDs `shelf`/`lamp` map to canonical `shelving`/`lighting`; responses and model profiles retain canonical IDs. This implements Dennis's 3 Dec R1 request and Zishan's ownership confirmation. Unknown/non-string values and more than seven raw selections still fail; duplicate canonical/alias choices are now removed in input order before the prompt. No broader vocabulary, eligibility, unsupported-requirement substitution or UI change is accepted here. Zishan read the existing diff only and did not run tests; renewed combined-head review of this merge/deduplication remains pending. |
 
 ## Proposed
 
@@ -217,6 +218,38 @@ and implementation choices rather than granting new retailer/product approvals.
 See [catalogue contract and storage](../data/catalogue/README.md). API collection now includes
 the repo root on Python's test path because existing integration fixtures import `api.tests`.
 Test-only retrieval dependencies were separated; production hard-engine behavior is unchanged.
+
+### Furnish workspace (2026-12-01, Dennis request)
+
+UI PR 6 is stacked on Picks PR #14. Reuse the Design V2 Plan editor and its
+panels, canvas, toolbar, furniture properties, history and confirmation dialog.
+Furnish omits room/architecture editing and the owned-furniture palette, shows
+liked Picks as style references and reserves the right panel for furniture and
+the shopping cart (ROO-43/67/68/69/70). Invalid furniture edits are rejected with
+a message above the workspace (ROO-44/72/73); these draft checks do not verify
+the 60 cm walkway. Catalogue selection, pinning new products, chat, solver
+verification and cart totals still require the application/backend integration.
+No fictional Pick is promoted into catalogue data or solver input.
+
+When room photos exist, show Photos beside 2D and the existing inactive 3D
+control. Browse original uploads using Previous/Next or the left/right keys.
+Dennis explicitly assigns photo/2D mapping and rendering newly furnished items
+to the future backend: this PR performs no alignment, projection, photo editing
+or overlays. Existing owned furniture is not rendered onto photos again.
+The original-photo caption remains until actual furnished images are available.
+Room and photos remain in memory; no upload or storage is added.
+
+Dennis's follow-up adds the eight existing Plan presets as explicit mock
+furnishings for interaction testing. Reuse the same palette and drawings;
+mock selections have no prices, delivery fees or verified product identity.
+Keep mock items and their pins in separate session state, combining them with
+owned items only inside the Furnish preview and filtering them out before
+updating the measured room. They survive step navigation and clear on room
+replacement/reset. New mock items must also respect user-reserved areas;
+owned furniture keeps the existing Plan draft policy. Keep in place blocks
+mock movement, resizing and rotation until the user chooses Allow moving.
+This is a local UI fixture, excluded from catalogue and solver input. Photo
+mapping/rendering remains backend work, including mock furnishings.
 
 ### Core engine extraction and boundary (1 December 2026)
 
@@ -420,6 +453,20 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
 
+### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
+
+Intake request/response shapes move into schema with backward-compatible API imports. Wardrobe remains a distinct requirement; a clothes rail is an explicitly reported alternative. Unsupported must-haves cannot be silently dropped. Only a caller-supplied category mapping to measured retained owned IDs may satisfy ownership; model-extracted categories alone do not. Budget/geometry remain outside the intake model request. Proposed boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review pending. See [boundary handoff](intake-catalogue-boundary.md).
+### Furnish Studio refinement (2026-12-01, Dennis request)
+
+Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
+
+The product panel contains 16 explicit mock fixtures with copied reference images, store links, store/category filters and mock finish preferences. Only newly added mock furnishings appear in its In plan list. Fixtures have no prices or verified clearances, stay separate from the measured room and never enter production catalogue/solver input. Asset provenance and the whole-centimetre rounding of FELIA's mock height are documented beside the images.
+
+The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
+
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
+
+
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
@@ -518,3 +565,18 @@ different. No held-out, physical, model or final KPI result is inferred. See
 [raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
 Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
 remains pending. Earlier evidence and author claims are preserved.
+Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
+
+Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
+reference layout. Give the room its own first A4 page: concept, room measurements,
+full-width 2D plan and supporting idea notes. Begin furniture selection, budget and
+costs on page two, with larger product images and more table spacing. Long shopping
+lists can continue onto further pages without truncation. Screen Review is unchanged.
+This update is local for review; Dennis explicitly requested no direct push.
+
+Review provenance labels (2026-12-05, Dennis request): label the fixed concept, style and
+ideas copy (Demo) on screen and in the PDF, including the fixed Scandinavian room style.
+Do not claim agent authorship until actual agent output supplies the content. For the
+explicit unverified mock preview, show "Sample prices, not verified" beside screen totals,
+above the PDF shopping list and in the PDF page footers. A verified Plan does not get the
+sample-price note. This supersedes the earlier request to hide the preview-price warning.

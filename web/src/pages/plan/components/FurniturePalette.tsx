@@ -20,12 +20,12 @@ export function FurniturePreview({ name, width, depth, shape }: FurniturePreset 
   return <canvas ref={canvas} width="100" height="100" aria-hidden="true" />
 }
 
-export function FurniturePalette({ onAdd }: { onAdd: (preset?: FurniturePreset) => void }) {
-  return <section className="furniture-palette" aria-label="Add furniture you own">
-    <h3>Existing furniture</h3><p>Click or drag onto the floor plan.</p>
+export function FurniturePalette({ onAdd, mock = false }: { onAdd: (preset?: FurniturePreset) => void; mock?: boolean }) {
+  return <section className="furniture-palette" aria-label={mock ? 'Add mock furniture' : 'Add furniture you own'}>
+    <h3>{mock ? 'Mock furniture' : 'Existing furniture'}</h3><p>Click or drag onto the floor plan.</p>
     <div className="preset-grid">{furniturePresets.map(preset => <button key={preset.name} type="button" draggable
       onDragStart={event => { event.dataTransfer.setData('application/roomcraft-furniture', preset.name); event.dataTransfer.effectAllowed = 'copy' }} onClick={() => onAdd(preset)}>
       <FurniturePreview {...preset} /><span><strong>{preset.name}</strong><small>{preset.width} × {preset.depth} cm</small></span><span className="add-symbol" aria-hidden="true">+</span>
-    </button>)}<button type="button" draggable onDragStart={event => { event.dataTransfer.setData('application/roomcraft-furniture', customPiece.name); event.dataTransfer.effectAllowed = 'copy' }} onClick={() => onAdd()} aria-label="Make your own piece"><span className="custom-plus">+</span><span><strong>Custom piece</strong><small>Your measurements</small></span></button></div>
+    </button>)}{!mock && <button className="custom-preset" type="button" draggable onDragStart={event => { event.dataTransfer.setData('application/roomcraft-furniture', customPiece.name); event.dataTransfer.effectAllowed = 'copy' }} onClick={() => onAdd()} aria-label="Make your own piece"><span className="custom-plus">+</span><span><strong>Custom piece</strong><small>Your measurements</small></span></button>}</div>
   </section>
 }

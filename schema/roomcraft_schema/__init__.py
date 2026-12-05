@@ -13,6 +13,7 @@ from .commerce import (
 from .common import SCHEMA_VERSION, Placement, Point, footprint
 from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
 from .installation import WallAnchoring, WallAnchorPermission
+from .intake import CatalogueTerms, IntakeRequest, IntakeResponse, WishProfile
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -44,6 +45,10 @@ __all__ = [
     "AlternativeSearchResult",
     "CheaperAlternative",
     "CatalogueItem",
+    "CatalogueTerms",
+    "IntakeRequest",
+    "IntakeResponse",
+    "WishProfile",
     "CatalogueFile",
     "CatalogueValidation",
     "CheckPolicy",
