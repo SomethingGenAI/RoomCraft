@@ -46,7 +46,8 @@ def test_known_invalid_input_never_constructs_a_producer(
                 vote="like",
             )
         ]
-        reason, status = "invalid_catalogue_feedback", "invalid_input"
+        # #56 refuses unknown products/variants first, before catalogue validation.
+        reason, status = "unknown_feedback_product", "invalid_input"
     else:
         _, old, _ = make_real_candidate()
         item = old.items[0]
