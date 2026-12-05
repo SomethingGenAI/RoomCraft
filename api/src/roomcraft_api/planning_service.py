@@ -323,6 +323,33 @@ def offer_earlier_products(
     ]
 
 
+def input_problem(data: PlanRequestData, catalogue: CatalogueFile) -> tuple[str, list[str]] | None:
+    """Request input that would otherwise only fail after paid model or embedding calls.
+
+    Returns ``(reason, ids)`` for the first problem, else None. Checked before any paid call:
+    - feedback has one vote per product (the style search refuses duplicates);
+    - feedback names catalogue products with their exact variant (as Picks requires);
+    - every retained owned item has access sides (the fit check needs them).
+    """
+    counts: dict[str, int] = {}
+    for vote in data.feedback:
+        counts[vote.product_id] = counts.get(vote.product_id, 0) + 1
+    if duplicates := sorted(key for key, count in counts.items() if count > 1):
+        return "duplicate_feedback", duplicates
+    variants = {p.id: p.variant_id for p in catalogue.products}
+    if unknown := sorted(
+        {f.product_id for f in data.feedback if variants.get(f.product_id) != f.variant_id}
+    ):
+        return "unknown_feedback_product", unknown
+    if missing := sorted(
+        item.id
+        for item in data.room.owned_items
+        if item.mode != "replace" and not data.owned_access_sides.get(item.id)
+    ):
+        return "owned_item_without_access_sides", missing
+    return None
+
+
 def _cheaper_edit(
     data: PlanRequestData,
     previous: PreviousPlan,
@@ -586,6 +613,10 @@ def run_planning(
             outcome, explanation, ledger.accounted_eur, time.monotonic() - started
         )
 
+    if problem := input_problem(data, runtime.catalogue):
+        reason, ids = problem
+        refused: dict[str, object] = {"reason": reason, "ids": ids}
+        return finish(PlanningOutcome("invalid_input", reason, rejection=refused))
     validation = validate_catalogue(
         runtime.catalogue,
         postal_code=data.destination.postal_code,
