@@ -362,8 +362,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     limits = SolveLimits(time_limit_s=args.time_limit, max_candidates=args.max_candidates)
-    split = SourceSplit.model_validate_json(args.split.read_text())
-    profile = SyntheticProfile.model_validate_json(args.profile.read_text())
+    split = SourceSplit.model_validate_json(args.split.read_text(encoding="utf-8"))
+    profile = SyntheticProfile.model_validate_json(args.profile.read_text(encoding="utf-8"))
     records = validate_development(args.rooms, split)
     cases = build_cases(records, profile, limits, split)
     full_count = len(cases)
@@ -390,13 +390,13 @@ def main() -> int:
         .strip(),
         "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
         "source_hashes": {
-            str(path.relative_to(ROOT)): sha256(path.read_bytes())
+            path.relative_to(ROOT).as_posix(): sha256(path.read_bytes())
             for folder in ("evaluation", "solver/src", "schema/roomcraft_schema")
             for path in sorted((ROOT / folder).rglob("*"))
             if path.is_file() and path.suffix == ".py"
         },
         "input_files": {
-            str(path): sha256(path.read_bytes())
+            path.as_posix(): sha256(path.read_bytes())
             for path in [
                 args.split,
                 args.profile,
@@ -407,7 +407,7 @@ def main() -> int:
     }
     write_immutable(directory / "manifest.json", json.dumps(manifest, indent=2) + "\n")
     results = []
-    with (directory / "requests.jsonl").open("x") as handle:
+    with (directory / "requests.jsonl").open("x", encoding="utf-8", newline="\n") as handle:
         for index, case in enumerate(cases, 1):
             result = evaluate_case(case)
             results.append(result)

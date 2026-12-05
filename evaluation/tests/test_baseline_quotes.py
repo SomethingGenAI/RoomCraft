@@ -29,7 +29,9 @@ def quoted_study(study: Study) -> Study:
         id=study.case.id,
         source_group=study.case.source_group,
         room=target.room,
-        initial_selection=target.source,
+        initial_selection=target.source.model_copy(
+            deep=True, update={"placements": [], "verification": None}
+        ),
         context=target.context,
         allowed_products={
             "target": ["test_product", "cheap_0", "cheap_1"],

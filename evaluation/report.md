@@ -88,6 +88,12 @@ selected/full counts, budgets, source groups, variants and input hashes must agr
 duplicate or extra rows fail before creating output. Recorded release flags, recovery history,
 plan identity and embedded report evidence must be internally consistent.
 
+The development manifest accepts the actual benchmark's platform, machine and logical-CPU
+metadata, while retaining compatibility with older manifests that omit it. A regression
+executes the real benchmark writer and exports its output, rather than using only a
+simplified manifest fixture. Captured reads use the same portable bounded binary reader
+as freeze/alternatives; aggregate report byte limits remain enforced.
+
 The exporter uses benchmark.summarize or final.summarize_final, then requires exact
 agreement with the claimed summary. The simpler benchmark did not record after-run identities,
 so its stability is explicitly unknown. Final-engine records retain captured code identity and

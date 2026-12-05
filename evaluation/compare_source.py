@@ -259,7 +259,7 @@ def main() -> int:
     parser.add_argument("--cache", type=Path, default=ROOT / ".roomcraft-cache/dataset-npz")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    split = SourceSplit.model_validate_json(args.split.read_text())
+    split = SourceSplit.model_validate_json(args.split.read_text(encoding="utf-8"))
     records = validate_development(args.rooms, split)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     directory = args.output or ROOT / "artifacts/evaluation" / ("source-" + stamp)
@@ -285,14 +285,14 @@ def main() -> int:
             for record in records
         },
         "code_hashes": {
-            str(path.relative_to(ROOT)): sha256(path.read_bytes())
+            path.relative_to(ROOT).as_posix(): sha256(path.read_bytes())
             for folder in ("evaluation", "solver/src", "schema/roomcraft_schema")
             for path in sorted((ROOT / folder).rglob("*.py"))
         },
     }
     write_immutable(directory / "manifest.json", json.dumps(manifest, indent=2) + "\n")
     results = []
-    with (directory / "rooms.jsonl").open("x") as handle:
+    with (directory / "rooms.jsonl").open("x", encoding="utf-8", newline="\n") as handle:
         for record in records:
             result = compare(record, args.cache, split)
             handle.write(result.model_dump_json() + "\n")

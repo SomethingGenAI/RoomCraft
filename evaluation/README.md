@@ -1,5 +1,18 @@
 # Development data and engine evaluation
 
+## 5 December review fixes
+
+The baseline rejects solved initial selections before provider construction, while keeping
+legitimate owned/pinned positions in the room/context. The report reads actual benchmark
+metadata, and the alternatives audit counts placement submissions separately from quote-only
+skips. Artifact reads/writes and manifest keys are portable; Git preserves byte-hashed
+evidence across Windows checkout. Generation CLIs flag operational codes without discarding
+usable raw replies or their grades. No new model run or held-out evaluation is claimed.
+
+These fixes reuse existing contracts and one bounded byte reader; they do not add an
+evaluation service or expand the feature scope. Published raw evidence and hashes remain
+unchanged. Test/review results are recorded in PR21 and the AI usage log.
+
 The corrected development benchmark releases **58/60 plans**;
 all released plans pass a repeat of the release checker. This is a consistency check,
 **not an additional independent K1 experiment**. The checker itself is separate from

@@ -170,10 +170,12 @@ def selection_context(case: BaselineCase, selection: Plan) -> VerificationContex
 def render_prompt(case: BaselineCase) -> str:
     """One-pass substitution; retailer/user strings remain escaped JSON inside data delimiters."""
     case = type(case).model_validate(case.model_dump())
+    if case.initial_selection.placements or case.initial_selection.verification is not None:
+        raise ValueError("baseline generation requires an unsolved initial selection")
     payload = json.dumps(case.model_dump(mode="json"), sort_keys=True, ensure_ascii=True)
     for char, escape in (("<", "u003c"), (">", "u003e"), ("&", "u0026")):
         payload = payload.replace(char, chr(92) + escape)
-    return Template(PROMPT_PATH.read_text()).substitute(
+    return Template(PROMPT_PATH.read_text(encoding="utf-8")).substitute(
         baseline_payload=payload,
         reply_schema=json.dumps(BaselineReply.model_json_schema(), sort_keys=True),
     )

@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
-from evaluation import report
+from evaluation import benchmark, report
 from evaluation.benchmark import BenchmarkCase, CaseResult, summarize
 from roomcraft_schema import (
     CheckPolicy,
+    DoorOpening,
     Plan,
     Room,
     SolveLimits,
@@ -110,6 +112,34 @@ def _case() -> BenchmarkCase:
     return BenchmarkCase(
         selection.id, "gen000000_Bedroom-000000", "flat", room, selection, context, LIMITS
     )
+
+
+def test_actual_benchmark_output_can_be_exported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    case = _case()
+    case.room.openings = [
+        DoorOpening(
+            id="entry",
+            kind="door",
+            wall=3,
+            offset_cm=20,
+            width_cm=80,
+            hinge="start",
+            swing="inward",
+        )
+    ]
+    monkeypatch.setattr(benchmark, "validate_development", lambda *_: [])
+    monkeypatch.setattr(benchmark, "build_cases", lambda *_: [case])
+    output = tmp_path / "benchmark"
+    monkeypatch.setattr(sys, "argv", ["benchmark", "--max-cases", "1", "--output", str(output)])
+    assert benchmark.main() == 0
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert {"platform", "machine", "logical_cpus"} <= manifest.keys()
+    destination = tmp_path / "report"
+    report.export_report(output, destination, kind="engine-dev")
+    summary = json.loads((destination / "summary.json").read_bytes())
+    assert summary["requests"] == summary["released_plans"] == 1
 
 
 def test_repeatable_outputs_and_hashes_ignore_destination(engine: Path, tmp_path: Path) -> None:

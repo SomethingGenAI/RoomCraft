@@ -311,7 +311,9 @@ def finish_output(output: Path, kind: str, before: dict, summary: dict) -> dict:
         for path in (output / "presentations").glob("*.json"):
             path.unlink()
     _write(output / "summary.json", _encoded(summary))
-    artifacts = {str(p.relative_to(output)): _bytes(p) for p in output.rglob("*") if p.is_file()}
+    artifacts = {
+        p.relative_to(output).as_posix(): _bytes(p) for p in output.rglob("*") if p.is_file()
+    }
     if sum(map(len, artifacts.values())) > MAX_CAPTURE_BYTES:
         raise ValueError("completed evidence exceeds capture limit")
     manifest = {

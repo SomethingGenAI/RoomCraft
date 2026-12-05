@@ -355,7 +355,7 @@ def run_final_internal(
         ),
     )
     rows, alternative_rows = [], []
-    with (output / "slots.jsonl").open("x") as stream:
+    with (output / "slots.jsonl").open("x", encoding="utf-8", newline="\n") as stream:
         for room_index, inventory in enumerate(rooms):
             settings, engine_requests, room = None, {}, None
             registrations = {}
@@ -516,7 +516,7 @@ def run_final_internal(
         "version": "final-internal-evidence-1",
         "code_after": after,
         "files": {
-            str(p.relative_to(output)): sha256(p.read_bytes())
+            p.relative_to(output).as_posix(): sha256(p.read_bytes())
             for p in sorted(output.rglob("*"))
             if p.is_file()
         },

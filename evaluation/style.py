@@ -188,7 +188,7 @@ def run_pairs(pairs: list[StylePair], model_dir: Path, output: Path | None = Non
         "model": model.space.model_dump(),
         "python": platform.python_version(),
         "code_hashes": {
-            str(p.relative_to(ROOT)): digest(p.read_bytes())
+            p.relative_to(ROOT).as_posix(): digest(p.read_bytes())
             for p in (
                 ROOT / "evaluation/style.py",
                 ROOT / "evaluation/style_clip.py",
@@ -303,16 +303,20 @@ def main() -> int:
     if args.command == "cache-candidates":
         output = cache_candidates(args.model_dir, args.output)
         print(output)
-        return int(json.loads((output / "summary.json").read_text())["failed_images"] > 0)
+        return int(
+            json.loads((output / "summary.json").read_text(encoding="utf-8"))["failed_images"] > 0
+        )
     if args.input is None:
         parser.error("score-dev requires --input with a JSON array of labelled dev pairs")
-    raw = json.loads(args.input.read_text())
+    raw = json.loads(args.input.read_text(encoding="utf-8"))
     if not isinstance(raw, list):
         parser.error("input must be a JSON array")
     pairs = [StylePair.model_validate(value) for value in raw]
     output = run_pairs(pairs, args.model_dir, args.output)
     print(output)
-    return int(not json.loads((output / "summary.json").read_text())["comparison_complete"])
+    return int(
+        not json.loads((output / "summary.json").read_text(encoding="utf-8"))["comparison_complete"]
+    )
 
 
 if __name__ == "__main__":

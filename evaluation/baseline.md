@@ -20,6 +20,13 @@ room/budget/catalogue identities, trusted initial snapshots, retained owned item
 access declarations and the entrance before calling the model. Invalid experiment input is not
 counted as a model mistake. The development runner uses the existing source-allocation guard.
 
+Generation requires an **unsolved initial selection**: no placements and no verification.
+Both development runners check this before constructing the provider. Genuine fixed-owned
+positions remain in the room, and pins remain in the trusted context; those are input
+constraints, not a solved layout to copy. Grading still retains the model's original
+coordinates without repair. This input guard does not change the provisional v1 template
+or normal unsolved prompt serialization.
+
 The prompt wraps JSON data in delimiters and escapes characters that could close them; one-pass
 template substitution does not expand templates embedded in user/retailer text. Version
 `llm_only_v1.txt` is **provisional**, with no model-quality score or promotion claimed.
@@ -121,6 +128,12 @@ with the checker into a new immutable artifact; original files/cost records rema
 new API calls/cost are zero. Replay requires the matching prompt/case representation. Every run
 records prompt/model/settings/code/input identity, raw calls before grading, exact candidate/check
 results, timing and cost basis. Generated evidence remains ignored under artifacts/evaluation.
+
+Both generation commands return a nonzero status for operational/provider/limit codes,
+including unconfirmed usage even when a retained reply passes geometry checks. Raw replies
+and their grades are still saved. Malformed/no-plan/invalid model answers without an
+operational error are quality observations, not command failures; they remain in the
+denominator. Offline replay preserves original call records rather than making a new call.
 
 Actual 28 Nov observations (same first dev room; no prompt/placement repairs):
 

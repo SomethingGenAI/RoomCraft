@@ -1,5 +1,21 @@
 # Decisions
 
+## 5 December 2026 — baseline integrity and portable evidence (Nam)
+
+The LLM-only generation input must be unsolved. A filled initial placement list or any
+verification rejects generation before provider construction; legitimate owned/pinned
+positions remain trusted room/context constraints. The original three published development
+inputs have no placements/verification, and their raw replies, grades and hashes are retained.
+No prompt promotion, paid run, actual held-out access or KPI result is implied by these fixes.
+
+The report consumes actual benchmark metadata; the alternatives auditor distinguishes
+quote-only skips from placement submissions and retains its product/result caps. Portable
+bounded binary reads, UTF-8/LF output and POSIX manifest keys replace inconsistent artifact
+handling. Generation CLIs share an operational-failure rule that preserves usable replies
+and grades while flagging provider/limit/usage issues. Nam implements the corrections to
+Dennis's PR21 review; Dennis retains final-evaluation ownership. Human review, frozen data,
+raters, physical checks and UAT remain separate work.
+
 Record consequential changes with date, owner/source and reason. Accepted does not mean implemented.
 The [proposal](proposal.md) is the submitted baseline; [README](../README.md) holds team/source links.
 
