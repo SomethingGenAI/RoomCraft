@@ -2,6 +2,388 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "roomcraft/bundle.schema.json",
   "$defs": {
+    "AlternativeAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "solver_candidates": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "elapsed_s": {
+          "default": 0,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "product_id",
+        "outcome"
+      ],
+      "title": "AlternativeAttempt",
+      "type": "object"
+    },
+    "AlternativeSearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "limited",
+            "invalid_input",
+            "error"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/CheaperAlternative"
+          },
+          "type": "array"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/AlternativeAttempt"
+          },
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "elapsed_s": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "elapsed_s"
+      ],
+      "title": "AlternativeSearchResult",
+      "type": "object"
+    },
+    "Approval": {
+      "additionalProperties": false,
+      "description": "An assertion from the catalogue review process, not an agent tool argument.\n\nA hash binds the assertion to the exact content reviewed. It is not a signature;\nthe import/API boundary must control who can supply approval records.",
+      "properties": {
+        "content_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_hash",
+        "reviewed_by",
+        "reviewed_at",
+        "rationale"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "AssemblyEvidence": {
+      "additionalProperties": false,
+      "description": "One reviewed use configuration, including the base product and all required parts.\n\nDimensions describe the complete usable assembly in the base product's axes. Source\nevidence must establish compatibility and the complete envelope; frame height alone\nor the sum of unrelated component heights does not establish it.",
+      "properties": {
+        "configuration": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/DimensionsEvidence"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/AssemblyPart"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "compatibility_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "configuration",
+        "dimensions",
+        "parts",
+        "compatibility_evidence"
+      ],
+      "title": "AssemblyEvidence",
+      "type": "object"
+    },
+    "AssemblyPart": {
+      "additionalProperties": false,
+      "description": "Additional purchase, embedded in the parent product's content-bound review.\n\nThis is not a standalone solver item. All facts, quantity and compatibility must be\nreviewed with the complete assembly. Parts cannot contain further assemblies.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "identity_evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/DimensionsEvidence"
+        },
+        "price": {
+          "$ref": "#/$defs/PriceEvidence"
+        },
+        "availability": {
+          "$ref": "#/$defs/AvailabilityEvidence"
+        },
+        "use_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "fulfilment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FulfilmentEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delivery_rule_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unknown delivery may be retained in research; it blocks assembly eligibility."
+        },
+        "delivery_rule_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "title",
+        "product_url",
+        "quantity",
+        "identity_evidence",
+        "dimensions",
+        "price",
+        "availability",
+        "use_evidence"
+      ],
+      "title": "AssemblyPart",
+      "type": "object"
+    },
+    "AvailabilityEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "postal_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "title": "AvailabilityEvidence",
+      "type": "object"
+    },
+    "CatalogueDelivery": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "evidence"
+      ],
+      "title": "CatalogueDelivery",
+      "type": "object"
+    },
+    "CatalogueFile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/CataloguePolicy"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/CatalogueProduct"
+          },
+          "type": "array"
+        },
+        "delivery_rules": {
+          "items": {
+            "$ref": "#/$defs/CatalogueDelivery"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "policy",
+        "products",
+        "delivery_rules"
+      ],
+      "title": "CatalogueFile",
+      "type": "object"
+    },
     "CatalogueItem": {
       "additionalProperties": false,
       "properties": {
@@ -48,6 +430,525 @@
         "priority"
       ],
       "title": "CatalogueItem",
+      "type": "object"
+    },
+    "CataloguePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "max_price_age_hours": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_availability_age_hours": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_delivery_age_hours": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "style_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "heuristics": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/ClearanceHeuristic"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "allowed_bed_access_profiles": {
+          "items": {
+            "enum": [
+              "single_left",
+              "single_right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "max_price_age_hours",
+        "max_availability_age_hours",
+        "max_delivery_age_hours",
+        "style_tags"
+      ],
+      "title": "CataloguePolicy",
+      "type": "object"
+    },
+    "CatalogueProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reviewed use configuration or a material difference from the retailer image."
+        },
+        "category": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "style_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "identity_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionsEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AvailabilityEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClearanceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "access_sides": {
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "allowed_bed_access_profiles": {
+          "description": "Reviewed one-person access choices for this exact complete fixed bed. Only the unused human-use allowance may be removed; source mechanics stay enforced.",
+          "items": {
+            "enum": [
+              "single_left",
+              "single_right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "access_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "complete_for_use": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_component_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "assembly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssemblyEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "installation": {
+          "anyOf": [
+            {
+              "enum": [
+                "freestanding",
+                "wall_anchored",
+                "wall_mounted",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_anchoring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallAnchoringEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "use_evidence": {
+          "description": "Source notes for component and installation review; not approval.",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "fulfilment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FulfilmentEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delivery_rule_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delivery_rule_ids": {
+          "description": "Explicit alternative exact-basket quote references. Use this list or the legacy single reference, never both. Selection must resolve a complete current quote.",
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "variant_id",
+        "product_url",
+        "title"
+      ],
+      "title": "CatalogueProduct",
+      "type": "object"
+    },
+    "CatalogueQuoteOptions": {
+      "additionalProperties": false,
+      "description": "Current approved quote choices, deliberately not a resolved DeliveryContext.",
+      "properties": {
+        "rules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/DeliveryRule"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "product_rule_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "rejected": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "patternProperties": {
+                "^[a-z][a-z0-9_-]{0,63}$": {
+                  "items": {
+                    "$ref": "#/$defs/EligibilityIssue"
+                  },
+                  "type": "array"
+                }
+              },
+              "propertyNames": {
+                "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+              },
+              "type": "object"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "rules",
+        "product_rule_ids"
+      ],
+      "title": "CatalogueQuoteOptions",
+      "type": "object"
+    },
+    "CatalogueValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "validated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "assessments": {
+          "items": {
+            "$ref": "#/$defs/ProductAssessment"
+          },
+          "type": "array"
+        },
+        "delivery": {
+          "$ref": "#/$defs/DeliveryContext"
+        },
+        "quote_options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CatalogueQuoteOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bed_access_profile": {
+          "default": "catalogue_default",
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "validated_at",
+        "assessments",
+        "delivery"
+      ],
+      "title": "CatalogueValidation",
+      "type": "object"
+    },
+    "CheaperAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "delivered_savings_cents": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_difference_cents": {
+          "type": "integer"
+        },
+        "size_difference": {
+          "$ref": "#/$defs/SizeDifference"
+        },
+        "result": {
+          "$ref": "#/$defs/SolveResult"
+        },
+        "context": {
+          "$ref": "#/$defs/VerificationContext"
+        }
+      },
+      "required": [
+        "product_id",
+        "cosine_similarity",
+        "delivered_savings_cents",
+        "unit_price_difference_cents",
+        "size_difference",
+        "result",
+        "context"
+      ],
+      "title": "CheaperAlternative",
       "type": "object"
     },
     "CheckPolicy": {
@@ -181,6 +1082,199 @@
         "total_cents"
       ],
       "title": "CheckReport",
+      "type": "object"
+    },
+    "ClearanceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "description": "fixed_allowance asserts a source-reviewed mechanically fixed front plus assumed human-use space; motion_with_allowance adds an explicit source-reviewed mechanical upper bound to that policy's fixed human-use allowance. Neither method bounds unknown mechanism movement.",
+          "enum": [
+            "measured",
+            "no_motion",
+            "door_leaf",
+            "equal_leaves",
+            "depth_ratio",
+            "fixed_allowance",
+            "motion_with_allowance"
+          ],
+          "type": "string"
+        },
+        "extent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLength"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For motion_with_allowance, the reviewed upper bound on mechanical extension beyond the complete closed assembly, distinct from human-use space. Explicit zero requires review establishing internally sliding motion with no external extension; missing or unknown motion is not zero."
+        },
+        "leaf_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "equal_leaves_confirmed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "heuristic_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "other_sides_cm": {
+          "additionalProperties": {
+            "description": "Length in whole centimetres.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "side_heuristic_ids": {
+          "additionalProperties": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "description": "Policy use allowance for a side without a direct measurement. A fixed allowance requires source-reviewed no-motion construction on that side.",
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "method",
+        "evidence"
+      ],
+      "title": "ClearanceEvidence",
+      "type": "object"
+    },
+    "ClearanceHeuristic": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "equal_leaves",
+            "depth_ratio",
+            "fixed_allowance"
+          ],
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "minimum_cm": {
+          "default": 0,
+          "description": "Explicit policy minimum for a depth-derived use allowance.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "allowance_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit assumed human-use space on a source-reviewed mechanically fixed side, or the human term of motion_with_allowance. Only fixed_allowance rules use this field; unknown movement remains unknown."
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "validation_evidence": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "categories",
+        "rationale",
+        "validation_evidence"
+      ],
+      "title": "ClearanceHeuristic",
       "type": "object"
     },
     "DeliveryBand": {
@@ -749,6 +1843,118 @@
       "title": "DeliverySummary",
       "type": "object"
     },
+    "DerivedClearance": {
+      "additionalProperties": false,
+      "properties": {
+        "front_cm": {
+          "description": "Length in whole centimetres.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other_sides_cm": {
+          "additionalProperties": {
+            "description": "Length in whole centimetres.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "side_heuristic_ids": {
+          "additionalProperties": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "left",
+              "back",
+              "right"
+            ]
+          },
+          "type": "object"
+        },
+        "method": {
+          "type": "string"
+        },
+        "assumed": {
+          "type": "boolean"
+        },
+        "heuristic_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "front_cm",
+        "method",
+        "assumed",
+        "heuristic_id",
+        "policy_id",
+        "source_url"
+      ],
+      "title": "DerivedClearance",
+      "type": "object"
+    },
+    "DimensionsEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "depth": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "height": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "kind": {
+          "enum": [
+            "assembled",
+            "packaging"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "width",
+        "depth",
+        "height",
+        "kind",
+        "evidence"
+      ],
+      "title": "DimensionsEvidence",
+      "type": "object"
+    },
     "DoorOpening": {
       "additionalProperties": false,
       "properties": {
@@ -803,6 +2009,193 @@
         "swing"
       ],
       "title": "DoorOpening",
+      "type": "object"
+    },
+    "EligibilityIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "MISSING",
+            "UNREVIEWED",
+            "REVIEW_OUTDATED",
+            "FUTURE_EVIDENCE",
+            "STALE",
+            "UNSUPPORTED",
+            "UNAVAILABLE",
+            "DESTINATION",
+            "INCOMPLETE_PRODUCT",
+            "INVALID_VALUE"
+          ],
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "code",
+        "detail"
+      ],
+      "title": "EligibilityIssue",
+      "type": "object"
+    },
+    "EmbeddingSpace": {
+      "additionalProperties": false,
+      "description": "Exact provider/model revision and preprocessing recipe shared by image/text vectors.\n\nThe producer must confirm multimodal compatibility before using a real model.\nMerely constructing this metadata is not evidence of provider access or quality.",
+      "properties": {
+        "provider": {
+          "const": "google",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_revision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "maximum": 8192,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "recipe_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "model_revision",
+        "dimensions",
+        "recipe_id"
+      ],
+      "title": "EmbeddingSpace",
+      "type": "object"
+    },
+    "EmbeddingVector": {
+      "additionalProperties": false,
+      "properties": {
+        "space": {
+          "$ref": "#/$defs/EmbeddingSpace"
+        },
+        "input_kind": {
+          "enum": [
+            "image",
+            "text",
+            "style_mix"
+          ],
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 8192,
+          "minItems": 1,
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "space",
+        "input_kind",
+        "source_hash",
+        "values",
+        "created_at"
+      ],
+      "title": "EmbeddingVector",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "excerpt": {
+          "description": "Untrusted source text; never executable instructions.",
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "observed_at",
+        "locator",
+        "excerpt"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "FulfilmentEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "surcharge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/PackageEvidence"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "packages_complete": {
+          "default": false,
+          "description": "Source package enumeration is complete; product approval is still required.",
+          "type": "boolean"
+        }
+      },
+      "title": "FulfilmentEvidence",
       "type": "object"
     },
     "InputIssue": {
@@ -1133,6 +2526,32 @@
       "title": "OwnedRef",
       "type": "object"
     },
+    "PackageEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {
+          "$ref": "#/$defs/DimensionsEvidence"
+        },
+        "weight": {
+          "$ref": "#/$defs/SourceMass"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "dimensions",
+        "weight",
+        "evidence"
+      ],
+      "title": "PackageEvidence",
+      "type": "object"
+    },
     "Placement": {
       "additionalProperties": false,
       "description": "Top-left corner of the item's footprint *after* rotation, plus rotation.",
@@ -1332,6 +2751,114 @@
       "title": "Preference",
       "type": "object"
     },
+    "PriceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "pattern": "^[0-9]{1,9}([.][0-9]{1,6})?$",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exclusive end of a sourced price validity interval."
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "evidence"
+      ],
+      "title": "PriceEvidence",
+      "type": "object"
+    },
+    "ProductAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/EligibilityIssue"
+          },
+          "type": "array"
+        },
+        "clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DerivedClearance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "access_sides": {
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "product_id",
+        "eligible",
+        "issues"
+      ],
+      "title": "ProductAssessment",
+      "type": "object"
+    },
     "ProductSnapshot": {
       "additionalProperties": false,
       "description": "Product data as it was when the plan was made. Prices change; plans stay reproducible.",
@@ -1499,6 +3026,80 @@
         "price_checked_at"
       ],
       "title": "PurchaseLine",
+      "type": "object"
+    },
+    "RankedProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "cosine_similarity",
+        "unit_price_cents"
+      ],
+      "title": "RankedProduct",
+      "type": "object"
+    },
+    "RankingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "space": {
+          "$ref": "#/$defs/EmbeddingSpace"
+        },
+        "hits": {
+          "items": {
+            "$ref": "#/$defs/RankedProduct"
+          },
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "enum": [
+                "INELIGIBLE",
+                "MISSING_IMAGE_HASH",
+                "MISSING_EMBEDDING",
+                "STALE_IMAGE",
+                "WRONG_SPACE",
+                "WRONG_INPUT_KIND",
+                "CATEGORY_FILTER",
+                "PRICE_FILTER"
+              ],
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "space",
+        "hits",
+        "excluded"
+      ],
+      "title": "RankingResult",
       "type": "object"
     },
     "RecoveryFeedback": {
@@ -1746,6 +3347,28 @@
       "title": "Room",
       "type": "object"
     },
+    "SizeDifference": {
+      "additionalProperties": false,
+      "description": "Replacement minus original dimensions; positive means larger.",
+      "properties": {
+        "w_cm": {
+          "type": "integer"
+        },
+        "d_cm": {
+          "type": "integer"
+        },
+        "height_cm": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "w_cm",
+        "d_cm",
+        "height_cm"
+      ],
+      "title": "SizeDifference",
+      "type": "object"
+    },
     "SlopedZone": {
       "additionalProperties": false,
       "description": "Sloped ceiling along one horizontal or vertical wall, rising linearly inward.",
@@ -1919,6 +3542,51 @@
         "reason"
       ],
       "title": "SolveResult",
+      "type": "object"
+    },
+    "SourceLength": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "pattern": "^[0-9]{1,9}([.][0-9]{1,6})?$",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "cm",
+            "m"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "SourceLength",
+      "type": "object"
+    },
+    "SourceMass": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "pattern": "^[0-9]{1,9}([.][0-9]{1,6})?$",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "g",
+            "kg"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "SourceMass",
       "type": "object"
     },
     "Verification": {
@@ -2281,6 +3949,49 @@
         "max_gap_cm"
       ],
       "title": "WallAnchoring",
+      "type": "object"
+    },
+    "WallAnchoringEvidence": {
+      "additionalProperties": false,
+      "description": "Sourced final wall gaps and any additional permanent installed headroom.\n\nclearance_above preserves a known manufacturer minimum-ceiling requirement as\nits excess above assembled height. None records no additional installed limit;\ntemporary assembly/tool workspace is outside the final-layout contract.",
+      "properties": {
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ],
+          "type": "string"
+        },
+        "min_gap": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "max_gap": {
+          "$ref": "#/$defs/SourceLength"
+        },
+        "clearance_above": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLength"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "side",
+        "min_gap",
+        "max_gap",
+        "evidence"
+      ],
+      "title": "WallAnchoringEvidence",
       "type": "object"
     },
     "WindowOpening": {

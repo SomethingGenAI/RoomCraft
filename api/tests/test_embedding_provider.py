@@ -1,0 +1,273 @@
+"""Synthetic SDK responses exercise failure boundaries, never live provider quality."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from google.genai import types
+from pydantic import SecretStr, ValidationError
+
+from roomcraft_api import embedding_provider
+from roomcraft_api.config import Settings
+from roomcraft_api.embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
+from roomcraft_api.embeddings import ImageEmbeddingCache, content_hash
+
+JPEG = bytes.fromhex("ffd8ff") + b"synthetic-test-image" + bytes.fromhex("ffd9")
+
+
+class FakeError(Exception):
+    def __init__(self, code: int) -> None:
+        self.code = code
+        super().__init__("Sensitive text and credential must never reach public output")
+
+
+class FakeClient:
+    def __init__(self) -> None:
+        self.models = self
+        self.metadata = types.Model(
+            name="models/synthetic-embedding-test",
+            version="test",
+            supported_actions=["embedContent"],
+        )
+        self.responses: list[object] = []
+        self.requests: list[dict[str, object]] = []
+        self.closed = False
+
+    def get(self, **_: object) -> types.Model:
+        return self.metadata
+
+    def embed_content(self, **kwargs: object) -> types.EmbedContentResponse:
+        self.requests.append(kwargs)
+        result = self.responses.pop(0) if self.responses else _response()
+        if isinstance(result, Exception):
+            raise result
+        return result() if callable(result) else result
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def _response(
+    values: list[float] | None = None, *, tokens: int | None = 100, truncated: bool = False
+) -> types.EmbedContentResponse:
+    return types.EmbedContentResponse(
+        embeddings=[types.ContentEmbedding(values=values if values is not None else [1.0] * 768)],
+        usage_metadata=types.UsageMetadata(prompt_token_count=tokens)
+        if tokens is not None
+        else None,
+        truncated=truncated,
+    )
+
+
+@pytest.fixture
+def settings() -> Settings:
+    return Settings(
+        _env_file=None,
+        gemini_api_key=SecretStr("synthetic-test-key"),
+        embedding_model="synthetic-embedding-test",
+        embedding_model_revision="test",
+    )
+
+
+@pytest.fixture
+def sdk(monkeypatch: pytest.MonkeyPatch) -> FakeClient:
+    fake = FakeClient()
+
+    def factory(**kwargs: object) -> FakeClient:
+        assert kwargs["http_options"].retry_options.attempts == 1
+        return fake
+
+    monkeypatch.setattr(embedding_provider.genai, "Client", factory)
+    return fake
+
+
+def test_returned_vectors_share_space_cache_only_images(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        image = producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        again = producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        query = producer.embed_text("white <bookcase> & shelves")
+        assert image == again
+        assert query.space == image.space
+        assert image.input_kind == "image" and query.input_kind == "text"
+        assert len(sdk.requests) == len(producer.calls) == 2
+        assert producer.accounted_usd == Decimal("0.000065")
+        assert all(c.cost_basis == "reported_tokens" for c in producer.calls)
+        assert len(list(tmp_path.glob("*.json"))) == 1
+    assert sdk.closed
+    assert sdk.requests[0]["contents"][0].inline_data.mime_type == "image/jpeg"
+    assert sdk.requests[1]["contents"] == (
+        "task: search result | query: <user_text>white &lt;bookcase&gt; &amp; shelves</user_text>"
+    )
+    for request in sdk.requests:
+        assert request["config"].task_type is None
+        assert request["config"].http_options.retry_options.attempts == 1
+
+
+def test_metadata_mismatch_stops_before_embedding(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    sdk.metadata.version = "changed"
+    with pytest.raises(EmbeddingFailure, match="MODEL_MISMATCH"):
+        GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path))
+    assert not sdk.requests and sdk.closed
+
+
+@pytest.mark.parametrize(
+    "data,digest,code",
+    [(JPEG, "wrong", "IMAGE_HASH_MISMATCH"), (b"bad", content_hash(b"bad"), "IMAGE_FORMAT")],
+)
+def test_reject_bad_image_without_network(
+    settings: Settings, sdk: FakeClient, tmp_path: Path, data: bytes, digest: str, code: str
+) -> None:
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        with pytest.raises(EmbeddingFailure, match=code):
+            producer.embed_image(data, expected_hash=digest)
+    assert not sdk.requests and not list(tmp_path.iterdir())
+
+
+def test_reject_oversize_inputs_without_network(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    settings.embedding_max_image_bytes = 1
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        for action, code in (
+            (lambda: producer.embed_image(JPEG, expected_hash=content_hash(JPEG)), "IMAGE_SIZE"),
+            (lambda: producer.embed_text(" "), "EMPTY_QUERY"),
+            (lambda: producer.embed_text("x" * 8000), "QUERY_SIZE"),
+        ):
+            with pytest.raises(EmbeddingFailure, match=code):
+                action()
+    assert not sdk.requests
+
+
+def test_credit_failure_is_sanitized_terminal_and_keeps_reservation(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    settings.embedding_max_retries = 2
+    sdk.responses = [FakeError(402)]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        for _ in range(2):
+            with pytest.raises(EmbeddingFailure) as failure:
+                producer.embed_text("private taste text")
+            assert str(failure.value) == "CREDITS_EXHAUSTED"
+        assert len(sdk.requests) == len(producer.calls) == 1
+        assert producer.accounted_usd == Decimal(8192) * Decimal("0.20") / 1_000_000
+        assert producer.calls[0].cost_basis == "conservative_reservation"
+        assert "private" not in repr(producer.calls) and "Sensitive" not in repr(producer.calls)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        _response([0.0] * 768),
+        _response([1.0]),
+        _response([float("nan")] * 768),
+        _response(truncated=True),
+        types.EmbedContentResponse(embeddings=[]),
+    ],
+)
+def test_bad_provider_output_never_cached(
+    settings: Settings, sdk: FakeClient, tmp_path: Path, response: types.EmbedContentResponse
+) -> None:
+    sdk.responses = [response]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        with pytest.raises(EmbeddingFailure, match="INVALID_RESPONSE"):
+            producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        assert producer.accounted_usd > 0
+        assert producer.calls[0].outcome == "INVALID_RESPONSE"
+    assert not list(tmp_path.iterdir())
+
+
+def test_spend_reservation_blocks_before_request(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    settings.embedding_spend_cap_usd = Decimal("0.001")
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        with pytest.raises(EmbeddingFailure, match="SPEND_LIMIT"):
+            producer.embed_text("white bookshelf")
+        assert producer.accounted_usd == 0
+    assert not sdk.requests
+
+
+def test_retry_is_counted_and_cannot_reset_request_budget(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    settings.embedding_max_requests = 1
+    settings.embedding_max_retries = 2
+    settings.embedding_retry_delay_s = 0
+    sdk.responses = [FakeError(503)]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        with pytest.raises(EmbeddingFailure, match="REQUEST_LIMIT"):
+            producer.embed_text("white bookshelf")
+        assert len(producer.calls) == len(sdk.requests) == 1
+
+
+def test_transient_failure_retry_retains_possible_spend(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    settings.embedding_max_retries = 1
+    settings.embedding_retry_delay_s = 0
+    sdk.responses = [FakeError(503), _response(tokens=None)]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        assert producer.embed_text("white bookshelf").input_kind == "text"
+        assert len(producer.calls) == 2
+        assert producer.accounted_usd == 2 * Decimal(8192) * Decimal("0.20") / 1_000_000
+
+
+def test_unexpected_token_bound_blocks_subsequent_requests(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    sdk.responses = [_response(tokens=9000)]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        for _ in range(2):
+            with pytest.raises(EmbeddingFailure, match="TOKEN_BOUND_EXCEEDED"):
+                producer.embed_text("white bookshelf")
+        assert producer.accounted_usd == Decimal("0.0018")
+        assert len(sdk.requests) == 1
+
+
+def test_late_success_is_not_cached(
+    settings: Settings, sdk: FakeClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = [0.0]
+    monkeypatch.setattr(embedding_provider, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+
+    def late() -> types.EmbedContentResponse:
+        clock[0] = settings.embedding_timeout_s + 1
+        return _response()
+
+    sdk.responses = [late]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path)) as producer:
+        with pytest.raises(EmbeddingFailure, match="DEADLINE"):
+            producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        assert producer.calls[0].outcome == "DEADLINE"
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"embedding_dimensions": 512},
+        {"embedding_max_retries": 99},
+        {"embedding_timeout_s": float("nan")},
+        {"embedding_spend_cap_usd": "NaN"},
+        {"embedding_reservation_tokens": 100},
+    ],
+)
+def test_settings_reject_unsupported_or_unbounded_config(changes: dict[str, object]) -> None:
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, **changes)
+
+
+def test_example_env_parses_embedding_settings() -> None:
+    example = Path(__file__).resolve().parents[2] / ".env.example"
+    configured = Settings(_env_file=example)
+    assert configured.embedding_dimensions == 768
+    assert configured.embedding_model_revision == "2"
+    assert configured.embedding_spend_cap_usd == Decimal("0.05")

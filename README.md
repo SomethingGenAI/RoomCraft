@@ -11,9 +11,14 @@ The LLM selects products and preferences; a solver places them and code verifies
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
 [schema](schema/README.md) and [planning engine](solver/README.md) implement placement,
 independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
-is present; the HTTP application still exposes health checks. Production planning integration,
-catalogue intake, embeddings and evaluation tooling are separate follow-up work. The engine
-tests run locally without database or model credentials and do not establish physical fit or UAT.
+is present; the HTTP application still exposes health checks. Production planning integration
+and evaluation tooling are separate follow-up work.
+[Catalogue validation/storage](data/catalogue/README.md) includes a dated three-selection real
+input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable
+image vectors, style retrieval and checked cheaper alternatives. [Operator source refresh](data/catalogue/refresh.md) produces unapproved review candidates
+with bounded acquisition and immutable evidence. Engine/source tests need no credentials or
+retailer access; store integration tests require an explicit local disposable database. Software
+checks do not establish physical fit or UAT.
 
 Build one room → selection → solve → verify → display flow with a small validated development
 catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
@@ -31,6 +36,9 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 | [AI usage](docs/ai-usage.md) | Evidence for each report's GenAI acknowledgement |
 
 ## Local setup
+
+See [supported backend setup](docs/backend-setup.md) for Windows/WSL2, native OR-Tools
+requirements, checkout integrity and the explicit disposable test database.
 
 Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. No accounts or keys are
 needed to run the scaffold: the defaults point at the local Docker database.

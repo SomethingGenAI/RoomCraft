@@ -16,8 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from roomcraft_schema import (  # noqa: E402
+    AlternativeSearchResult,
+    CatalogueFile,
+    CatalogueValidation,
     CheckReport,
+    EmbeddingVector,
     Plan,
+    RankingResult,
     RecoveryResult,
     Room,
     SolveLimits,
@@ -58,6 +63,11 @@ def render() -> dict[str, str]:
         (SolveLimits, "solve-limits"),
         (SolveResult, "solve-result"),
         (RecoveryResult, "recovery-result"),
+        (CatalogueFile, "catalogue"),
+        (CatalogueValidation, "catalogue-validation"),
+        (EmbeddingVector, "embedding-vector"),
+        (RankingResult, "ranking-result"),
+        (AlternativeSearchResult, "alternative-search-result"),
     )
     for model, name in models:
         schema = _strip_field_titles(model.model_json_schema(mode="validation"))
@@ -89,10 +99,10 @@ def main() -> int:
     for name, text in render().items():
         path = OUT / name
         if check:
-            if not path.exists() or path.read_text() != text:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(name)
         else:
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8", newline="\n")
     if stale:
         print(
             f"Out of date: {', '.join(stale)}. Run: python scripts/export_json_schema.py",
