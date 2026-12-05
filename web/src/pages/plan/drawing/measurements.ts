@@ -1,12 +1,12 @@
 import { itemDistances } from '../model/measurements'
 import type { RoomDraft } from '../model/room'
 import type { floorLayout } from './floor'
-import { dimensionTargets, placeLabel } from './labelLayout'
+import { dimensionTargets, elementLabelObstacles, placeLabel } from './labelLayout'
 
 /** Measurement lines are computed from the current preview, never estimated by the model. */
 export function drawMeasurements(ctx: CanvasRenderingContext2D, room: RoomDraft, selected: string | undefined, layout: ReturnType<typeof floorLayout>) {
   const { scale, left, top } = layout
-  const occupied = dimensionTargets(room, selected, layout).map(target => target.box)
+  const occupied = [...elementLabelObstacles(room, layout, selected), ...dimensionTargets(room, selected, layout).map(target => target.box)]
   for (const distance of itemDistances(room, selected)) {
     const x = left + distance.from.x * scale, y = top + distance.from.y * scale
     const endX = left + distance.to.x * scale, endY = top + distance.to.y * scale
@@ -20,6 +20,7 @@ export function drawMeasurements(ctx: CanvasRenderingContext2D, room: RoomDraft,
     ctx.font = '600 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
     const width = ctx.measureText(text).width + 10
     const label = placeLabel({ x: (x + endX) / 2, y: (y + endY) / 2 - 12, width, height: 18 }, occupied, layout.width, layout.height)
+    if (!label) continue
     occupied.push(label)
     const { x: cx, y: cy } = label
     if (cy !== (y + endY) / 2 - 12) {

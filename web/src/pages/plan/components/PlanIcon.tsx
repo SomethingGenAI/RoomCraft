@@ -1,5 +1,10 @@
 // SVG icons copied from the supplied hybrid reference.
 const icons = {
+  compare: <><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16"/></>,
+  chat: <><path d="M21 11a8 8 0 0 1-8 8H5l-3 3 2-7a8 8 0 1 1 17-4Z"/><path d="M8 10h8m-8 4h5"/></>,
+  spark: <><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></>,
+  send: <><path d="m3 3 18 9-18 9 4-9zm4 9h14"/></>,
+  photo: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></>,
   door: <><path d="M5 21V3h14v18M5 3l10 3v15H5m7-8h.1"/></>,
   window: <><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></>,
   radiator: <><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14m5-14v14m5-14v14M5 19v2m14-2v2"/></>,

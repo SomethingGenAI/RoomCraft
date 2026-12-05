@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 
 /** Handle touchpad wheel and Safari pinch events without scrolling the page. */
-export function useCanvasZoom(canvas: RefObject<HTMLCanvasElement | null>, zoom: number, zoomTo: (zoom: number) => void, zoomBy: (factor: number) => void) {
+export function useCanvasZoom(canvas: RefObject<HTMLElement | null>, zoom: number, zoomTo: (zoom: number) => void, zoomBy: (factor: number) => void) {
   const gestureZoom = useRef(1)
 
   useEffect(() => {
