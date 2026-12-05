@@ -293,6 +293,118 @@ def test_empty_capabilities_keep_legacy_hashes(catalogue: CatalogueFile) -> None
     assert catalogue_snapshot_id(legacy) == catalogue_snapshot_id(catalogue)
 
 
+@pytest.mark.parametrize("profile", PROFILES)
+def test_profile_survives_alternatives_audit_and_registered_baseline(profile: str) -> None:
+    import json
+
+    from evaluation import alternatives as evaluation
+    from evaluation.baseline_contract import BaselineCase, grade_raw, selection_context
+    from evaluation.k4_pairing import CaseRejected, _case_authority
+    from roomcraft_api.alternatives import find_similar_for_less
+    from roomcraft_api.embeddings import content_hash
+    from roomcraft_schema.alternatives import AlternativeSearchLimits
+    from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
+
+    catalogue = bed_catalogue()
+    cheap = catalogue.products[0].model_copy(deep=True)
+    cheap.id = cheap.variant_id = "cheap_bed"
+    cheap.price.amount = "29.99"
+    cheap.image_sha256 = content_hash(b"authored-cheap-bed")
+    approve_record(cheap)
+    catalogue.products.append(cheap)
+    room, plan, context, checked = bed_case(catalogue, profile)
+    plan.items[0].pinned = False
+    context.pinned_placements = []
+    context.pinned_product_ids = {}
+    context.pinned_assemblies = {}
+    assert verify_plan(room, plan, context).passed
+    space = EmbeddingSpace(
+        provider="google", model="authored", model_revision="test", recipe_id="test", dimensions=2
+    )
+    vectors = {
+        p.id: EmbeddingVector(
+            space=space,
+            input_kind="image",
+            source_hash=p.image_sha256,
+            created_at=NOW,
+            values=[1.0, 0.0],
+        )
+        for p in catalogue.products
+    }
+    limits = AlternativeSearchLimits(
+        max_results=3, max_products=5, solve=SolveLimits(time_limit_s=4, max_candidates=10)
+    )
+    result = find_similar_for_less(
+        room,
+        plan,
+        context,
+        catalogue,
+        vectors,
+        space,
+        limits,
+        target_item_id="bed",
+        as_of=NOW,
+        bed_access_profile=profile,
+    )
+    assert result.status == "complete" and len(result.alternatives) == 1, result
+    option = result.alternatives[0]
+    assert option.context.access_sides["bed"] == [profile.removeprefix("single_")]
+    assert option.delivered_savings_cents == 2000
+    target = evaluation.TargetInput(
+        room=room,
+        source=plan,
+        context=context,
+        target_item_id="bed",
+        limits=limits,
+        bed_access_profile=profile,
+    )
+    audited = evaluation.audit_result(
+        target,
+        catalogue,
+        evaluation.VectorBundle(space=space, vectors=vectors),
+        NOW,
+        result.model_dump(),
+        target_id="authored",
+        input_sha256=content_hash(b"authored-profile-input"),
+    )
+    assert audited["source_current"]
+    assert len(audited["offers"]) == 1 and audited["offers"][0]["valid_cheaper_offer"], audited
+    assert audited["audit_passed"], audited
+    case = BaselineCase(
+        id="profile_baseline",
+        source_group="authored_profile_dev",
+        room=room,
+        initial_selection=plan,
+        context=context,
+        allowed_products={"bed": list(vectors)},
+        wish_text="Authored one-person bed profile.",
+        catalogue_validation=checked,
+    )
+    _case_authority(case, catalogue, NOW)
+    candidate = option.result.plan
+    raw = json.dumps(
+        {
+            "status": "plan",
+            "items": [{"id": i.id, "product_id": i.product_id} for i in candidate.items],
+            "placements": [p.model_dump() for p in candidate.placements],
+        }
+    )
+    grade = grade_raw(case, raw)
+    assert grade.outcome == "valid", grade
+    assert selection_context(case, grade.candidate).access_sides["bed"] == [
+        profile.removeprefix("single_")
+    ]
+    mismatched = case.model_copy(deep=True)
+    mismatched.catalogue_validation.bed_access_profile = "catalogue_default"
+    with pytest.raises(CaseRejected, match="AUTHORITY_MISMATCH"):
+        _case_authority(mismatched, catalogue, NOW)
+    # Default revalidation must not silently reduce the double-sided requirement.
+    default_search = find_similar_for_less(
+        room, plan, context, catalogue, vectors, space, limits, target_item_id="bed", as_of=NOW
+    )
+    assert default_search.status == "invalid_input"
+
+
 @pytest.mark.parametrize("rotation", [0, 90, 180, 270])
 @pytest.mark.parametrize("profile", PROFILES)
 def test_single_profile_allows_unused_long_side_at_wall(rotation: int, profile: str) -> None:

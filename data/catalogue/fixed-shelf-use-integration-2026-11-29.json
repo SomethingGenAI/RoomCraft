@@ -1,0 +1,2714 @@
+{
+  "kind": "unapproved_fixed_open_shelf_approach_integration",
+  "prepared_at": "2026-11-29T10:37:09.827770+00:00",
+  "prepared_by": "Nam Tran; Codex, exact model ID unknown",
+  "human_review": "pending",
+  "policy_approval": null,
+  "product_approvals_created": 0,
+  "based_on_commit": "ae4218faca36138ddd3fffdb029d756b45c69f34",
+  "source_review": {
+    "path": "data/catalogue/storage-use-review-2026-11-28.json",
+    "sha256": "sha256:b8c61b33c3434f93f94a4827b2df1a8f19464418b0e5f6395069298a3df93d22"
+  },
+  "prior_integration": {
+    "path": "data/catalogue/reviewed-metadata-integration-2026-11-29.json",
+    "sha256": "sha256:621087faaee94a4b396e9bb2f353d26c36f8e3e58705200109f8094187208bc0"
+  },
+  "policy": {
+    "path": "data/catalogue/draft-extended-use-policy.json",
+    "sha256": "sha256:a7fb227054cc3d00c83a2178ba4dbeff984fa4520787051ab2347b6d1c603688"
+  },
+  "source_scope": "Reuses earlier exact construction/manual review; no new acquisition or visual inspection.",
+  "counts": {
+    "fixed_open_shelves": 17,
+    "drawer_shelves_unchanged": 2,
+    "released_snapshots": 0
+  },
+  "records": [
+    {
+      "product_id": "ikea_00263850",
+      "candidate_path": "data/catalogue/candidates/ikea_00263850.json",
+      "before_sha256": "sha256:dde4bde03ebd877521f5427b4f25d3eb1895d7020a0fc27e4ff8ce820041d3d5",
+      "after_sha256": "sha256:24ef05e816d68704c3539d4530abec2e98684a105ba23d0ab51d93fab7250872",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_00263850.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:fe36bc0bc03dcb6e8c9d888b8a7b7167f739f80a4227f4c6d67907ccef583ce5",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-1823127-9-2-ab27b089.pdf",
+        "sha256": "sha256:f419922a6e0ab4ba2a3ad45715cc967d9e33f4f9c6c3072b674b06e34402842e",
+        "bytes": 2094071,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-weiss__AA-1823127-9-2.pdf",
+        "observed_at": "2026-11-28T21:42:16.666494+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_10508625",
+      "candidate_path": "data/catalogue/candidates/ikea_10508625.json",
+      "before_sha256": "sha256:a46162b2a591928877a68fcb47a9af4bd25b71c8f90b531bfd1a7eccf174945c",
+      "after_sha256": "sha256:b924d454d9ea802b73c1bf1fef9b54fbcb6a77516c8d7bcff58196519ad9fe53",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_10508625.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:0dd1355bb9c4b09255837ab36023b0c6f961245a38f2588cbb3561ebb48269f5",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287622-4-2-4cdff226.pdf",
+        "sha256": "sha256:7874af2ac150da6531608cef1318c75b55114dd45f9cecf96266d95a9273b193",
+        "bytes": 2041724,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf",
+        "observed_at": "2026-11-28T21:42:18.962840+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_10508932",
+      "candidate_path": "data/catalogue/candidates/ikea_10508932.json",
+      "before_sha256": "sha256:767f258b1ac5b131cfeb7325ffd77fb102c064132d78c0b642f96bcc2af2660c",
+      "after_sha256": "sha256:a925bab1a0c781a11fc070de56a1c86940be79b593e0d1060650dab6ce885b43",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_10508932.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:3da03ae5fad6b4c38d01737e29e9050f10edc565be754715fd1ca8b59c966fe8",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2289108-3-2-8755e822.pdf",
+        "sha256": "sha256:6297cfc5e7b70c87210613b942269dafa7a8d44fb81dde2d42cbaded17495a6b",
+        "bytes": 2259360,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:23.708437+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_20436713",
+      "candidate_path": "data/catalogue/candidates/ikea_20436713.json",
+      "before_sha256": "sha256:7d9db2dcfaec3198fdee532be78d787715de83d8401241b53b7d2aef879e70bf",
+      "after_sha256": "sha256:ce8645c32df5b4efb1a59eaa2f183fe2984612deb4684ac0bcf65bbb3e82690b",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_20436713.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:f43c5c54ea1ac4fd943fc2910c1ce40b063169ff1f961ec5327545ddb90bb515",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2235394-5-2-23d64f4a.pdf",
+        "sha256": "sha256:4dcd618295816c7b32e7328d6ebc7b0d555454f5448c66a57f2980b5f73f4140",
+        "bytes": 2279398,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/baggebo-buecherregal-weiss__AA-2235394-5-2.pdf",
+        "observed_at": "2026-11-28T21:42:28.475494+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_20452294",
+      "candidate_path": "data/catalogue/candidates/ikea_20452294.json",
+      "before_sha256": "sha256:68ad762386fe0e403bb01e8baad75f2c3b4b880f4f33fdcc22231c7eea8e43df",
+      "after_sha256": "sha256:39d7abd99bfaa8e1e23143f88bfd363e9fa5c5adfa88d9c367645adb93d7ea44",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_20452294.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:2d7dc508f09afe37c9472e75db17ee73da38a7ab68040aa8bfe88417f4783b40",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-6adff5ad.pdf",
+        "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+        "bytes": 2752061,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-schwarzbraun-hellbraun__AA-2326990-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:30.834638+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_20477379",
+      "candidate_path": "data/catalogue/candidates/ikea_20477379.json",
+      "before_sha256": "sha256:5315471abea17aa63b655991a0233da64fdeaf1e51b60ce5c633f2bc66e3df70",
+      "after_sha256": "sha256:39f9549f438dd5930fac9067e35f455b7d01eb931e536f57462aa2a786633d46",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_20477379.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:d451781728014195c41fb2453e9cc890bfaa02d3b34f3b9ddd6b39b14184856d",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287622-4-2-3e410b09.pdf",
+        "sha256": "sha256:7874af2ac150da6531608cef1318c75b55114dd45f9cecf96266d95a9273b193",
+        "bytes": 2041724,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2287622-4-2.pdf",
+        "observed_at": "2026-11-28T21:42:21.405286+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_20520354",
+      "candidate_path": "data/catalogue/candidates/ikea_20520354.json",
+      "before_sha256": "sha256:09f72a2736a68f046450bac978d28e4ff7c62899a59168ed82c72340c1fece2b",
+      "after_sha256": "sha256:38c753594ee581ac60fed167be593e161b6d61d60a10107673a087cddc3c9ee5",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_20520354.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:aa4fc8994f4b998ca1b672ef87b87df8f14b9eb97b22ed541b330f441f311be8",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2313530-5-2-c45b3962.pdf",
+        "sha256": "sha256:72ff248da5804d2df3c9165ad6a95993a43a9a8e003166e9f65195300fb5e8d0",
+        "bytes": 2987994,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-schwarzblau__AA-2313530-5-2.pdf",
+        "observed_at": "2026-11-28T21:42:40.644470+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_30508648",
+      "candidate_path": "data/catalogue/candidates/ikea_30508648.json",
+      "before_sha256": "sha256:a0b76d056059e0411fe8d6aa81f66ab642ecd0c450a486661c0045af5e7d86ae",
+      "after_sha256": "sha256:67762bc3ff9cd118d65c3f0936f960add7e480c13b3304e7177753c88c2ea9c4",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_30508648.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:f405d33be02d51ff160ead639e51b196e28f6a6120a000562ade781251cfc97c",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2289105-4-2-b4606292.pdf",
+        "sha256": "sha256:e939109e21326659408fd86e852ccf86f36ba4b7f231226e614f7fa68571ea4b",
+        "bytes": 2107720,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289105-4-2.pdf",
+        "observed_at": "2026-11-28T21:42:45.234100+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_40277143",
+      "candidate_path": "data/catalogue/candidates/ikea_40277143.json",
+      "before_sha256": "sha256:57102a3fe2143d8952482228398962d8be426e3e2b1305f667a521a0d25a813c",
+      "after_sha256": "sha256:b569f7e9f394fa6f54879b48ac4f0aeb197326c925d2b1976cb755d13186086f",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_40277143.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:0cae49c6b86cc493ee5342c08d562f28b6fe532938372d40b9d854c09594be95",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-987289-9-2-355b2660.pdf",
+        "sha256": "sha256:985db67710ecc1afe62bd7fb8240d91bff97649493f32fe08a173aa34a245e41",
+        "bytes": 2155845,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf",
+        "observed_at": "2026-11-28T21:42:47.627313+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_40503546",
+      "candidate_path": "data/catalogue/candidates/ikea_40503546.json",
+      "before_sha256": "sha256:65838af3c72e90261d271ea5446281eb00862b083eb1a0951b8c68204519f4d8",
+      "after_sha256": "sha256:e582a7364f77e5ca81acfc0fe14e7bcde805ba365f2c1d1b1efae27b82e14b23",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_40503546.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:1f60986ff8dc0c4b8666f60d5e852ceca25ee8e2c99eb8fc6553bc1d1e2706af",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2313530-5-2-c67226bc.pdf",
+        "sha256": "sha256:72ff248da5804d2df3c9165ad6a95993a43a9a8e003166e9f65195300fb5e8d0",
+        "bytes": 2987994,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-weiss__AA-2313530-5-2.pdf",
+        "observed_at": "2026-11-28T21:42:42.961990+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_40594928",
+      "candidate_path": "data/catalogue/candidates/ikea_40594928.json",
+      "before_sha256": "sha256:9886ee1616ecba6be801c3d2c36024c3632f9671a0dd75b6b764c19e1e5912a7",
+      "after_sha256": "sha256:ed32f74ff5adc03463152406739a46c78eb66e6e21abf9c9e3db6c7ffb80e0eb",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_40594928.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:af0e082a90531e07600b86106b13380bc0b569e01156f218efeaefa96b931bbc",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287624-3-2-789bfc8e.pdf",
+        "sha256": "sha256:9114c25e36d6d8cda175b51e3c77a93c2c4a089f4414ea262cfd11b39e3ecf0d",
+        "bytes": 2187258,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-blau__AA-2287624-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:54.689799+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_40596159",
+      "candidate_path": "data/catalogue/candidates/ikea_40596159.json",
+      "before_sha256": "sha256:29e76de7ed7d030140f4adfc8907e620a2ddd20cdd0f2bc8f0d29029ef07b647",
+      "after_sha256": "sha256:1d112c71a042344ce2fd440f98cc7eb5c35c1ea626e0a607617ea3ad8ec6e109",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_40596159.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:acb6eab579b315d2d8c054addf7d96cee6aca830b29bfc7482cba06beac8407f",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-cba28963.pdf",
+        "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+        "bytes": 2752061,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:33.153734+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_50508652",
+      "candidate_path": "data/catalogue/candidates/ikea_50508652.json",
+      "before_sha256": "sha256:7af6fff80b5b83b051fc6160673bd105ba9bd810a427bc577b1b63b1c55fe4eb",
+      "after_sha256": "sha256:b18340654f6b89d6c42307ce60f5cee3269cde8c101d6e77568cb019f0fb7857",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_50508652.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:49525ccb63542429c3635eb057187253f34b380804c71d95bce4cd16415f02cd",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2289108-3-2-84f44545.pdf",
+        "sha256": "sha256:6297cfc5e7b70c87210613b942269dafa7a8d44fb81dde2d42cbaded17495a6b",
+        "bytes": 2259360,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289108-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:26.124812+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_60413502",
+      "candidate_path": "data/catalogue/candidates/ikea_60413502.json",
+      "before_sha256": "sha256:cb3621187d1e12db078f00c6429007573761381a0ff36dc11891eb2e4aa8c5e4",
+      "after_sha256": "sha256:4a388c88d82d0e2143945e5897b9b394730c7793e111ce983ca0b16a0b7aaf18",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_60413502.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:22c506f97b615c36d0597530c29c73c64ff4c20c7e29cba0ac954ea42d7845aa",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-ca3f4591.pdf",
+        "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+        "bytes": 2752061,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt-hellbraun__AA-2326990-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:35.564892+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_70261131",
+      "candidate_path": "data/catalogue/candidates/ikea_70261131.json",
+      "before_sha256": "sha256:bedc7e4cbf80e904733b533e0610961151b91b8994cd3a6e6374f8e36b2a73b2",
+      "after_sha256": "sha256:f8d5c144701861e032473db24d07a84eeb7d4fe5268fa19e7200e3ec198e65d2",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_70261131.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:85b030a47b5cf2dedd09e033e480a9bbfb9616db7dc899c7a31ffc36dd737023",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-987869-12-2-cd534a6a.pdf",
+        "sha256": "sha256:f645fd00943b3a1eb65762b5b4fde0998c3ec498852625deb56921f0323af212",
+        "bytes": 1327997,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf",
+        "observed_at": "2026-11-28T21:42:59.399771+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_80508641",
+      "candidate_path": "data/catalogue/candidates/ikea_80508641.json",
+      "before_sha256": "sha256:3c052a5c0fe9161d3ef63cb86f93f21ccb4f6934447551910730d9b494a01d26",
+      "after_sha256": "sha256:08e678f73c808b8f91ea3444755218c7f6e64bf698ceba125e370ea49ca3417f",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_80508641.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:b0a93059fae0d2607a894ddad74901ccd96f7af6b05637467ea95ebc97d2bbe6",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2287624-3-2-87ceac6d.pdf",
+        "sha256": "sha256:9114c25e36d6d8cda175b51e3c77a93c2c4a089f4414ea262cfd11b39e3ecf0d",
+        "bytes": 2187258,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287624-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:57.151293+00:00",
+        "kind": "manual"
+      }
+    },
+    {
+      "product_id": "ikea_90371765",
+      "candidate_path": "data/catalogue/candidates/ikea_90371765.json",
+      "before_sha256": "sha256:649ba604fa64065c8d16f785ec2ebf93fb1d663d7299f61049bbbcd7c9c4fc6d",
+      "after_sha256": "sha256:46013e956671460729f3d91baff78ecfcfbe895185d68c7b771769c990c0ea47",
+      "before_cache": ".roomcraft-cache/fixed-shelf-use-2026-11-29/ikea_90371765.before.json",
+      "changed_fields": [
+        "clearance"
+      ],
+      "prior_source_integration_sha256": "sha256:c1dd2e83e550de288e100dfb45617920b9f431472d3ced8e448e28ab8ae0abfe",
+      "source_manual": {
+        "path": ".roomcraft-cache/storage-use-review-2026-11-28/AA-2326990-3-2-d8789cb3.pdf",
+        "sha256": "sha256:82c19e6065c813a76901f5b7b5de5d7e755a83529bf901395201856f96f09ece",
+        "bytes": 2752061,
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt__AA-2326990-3-2.pdf",
+        "observed_at": "2026-11-28T21:42:38.200210+00:00",
+        "kind": "manual"
+      }
+    }
+  ],
+  "validation": {
+    "as_of": "2026-11-29T10:37:09.827770+00:00",
+    "postal_code": "80331",
+    "assessments": {
+      "before": [
+        {
+          "product_id": "ikea_00263850",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-weiss__AA-1823127-9-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_10508625",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_10508932",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20436713",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/baggebo-buecherregal-weiss__AA-2235394-5-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20452294",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-schwarzbraun-hellbraun__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20477379",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2287622-4-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20520354",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-schwarzblau__AA-2313530-5-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_30508648",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289105-4-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40277143",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40503546",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-weiss__AA-2313530-5-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40594928",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-blau__AA-2287624-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40596159",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_50508652",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289108-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_60413502",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt-hellbraun__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_70261131",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_80508641",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287624-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_90371765",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 0,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "no_motion",
+            "assumed": false,
+            "heuristic_id": null,
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "product_id": "ikea_00263850",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-weiss__AA-1823127-9-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_10508625",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_10508932",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20436713",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/baggebo-buecherregal-weiss__AA-2235394-5-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20452294",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-schwarzbraun-hellbraun__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20477379",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2287622-4-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_20520354",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-schwarzblau__AA-2313530-5-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_30508648",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289105-4-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40277143",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/gnedby-regal-weiss__AA-987289-9-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40503546",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/skruvby-buecherregal-weiss__AA-2313530-5-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40594928",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-blau__AA-2287624-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_40596159",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-graugruen-hellbraun-lasiert__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_50508652",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2289108-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_60413502",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt-hellbraun__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_70261131",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_80508641",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287624-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        },
+        {
+          "product_id": "ikea_90371765",
+          "eligible": false,
+          "issues": [
+            {
+              "field": "policy",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "product",
+              "code": "UNREVIEWED",
+              "detail": "No recorded approval for these facts."
+            },
+            {
+              "field": "delivery_rule_id",
+              "code": "MISSING",
+              "detail": "Required catalogue evidence is missing."
+            },
+            {
+              "field": "components",
+              "code": "INCOMPLETE_PRODUCT",
+              "detail": "Required components must be included and costed."
+            },
+            {
+              "field": "installation",
+              "code": "MISSING",
+              "detail": "Sourced wall gaps and overhead are required."
+            },
+            {
+              "field": "availability",
+              "code": "UNAVAILABLE",
+              "detail": "Availability is unknown or unavailable."
+            },
+            {
+              "field": "availability",
+              "code": "DESTINATION",
+              "detail": "Availability is not confirmed for the destination."
+            },
+            {
+              "field": "availability",
+              "code": "STALE",
+              "detail": "Observation exceeds the configured freshness limit."
+            },
+            {
+              "field": "delivery",
+              "code": "MISSING",
+              "detail": "A supported, sourced delivery rule is required."
+            }
+          ],
+          "clearance": {
+            "front_cm": 60,
+            "other_sides_cm": {
+              "left": 0,
+              "back": 0,
+              "right": 0
+            },
+            "side_heuristic_ids": {},
+            "method": "fixed_allowance",
+            "assumed": true,
+            "heuristic_id": "fixed_storage_front_approach_v1",
+            "policy_id": "beta_catalogue_policy_proposal_v2",
+            "source_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-buecherregal-weiss-gebeizt__AA-2326990-3-2.pdf"
+          },
+          "snapshot": null,
+          "access_sides": [
+            "front"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Policy and product approval pending.",
+    "No numeric anchoring geometry, wall suitability or missing fixing costs supplied.",
+    "All fields outside clearance, including source timestamps and completeness, preserved.",
+    "The 60cm assumption is not a manufacturer requirement or physical validation."
+  ]
+}

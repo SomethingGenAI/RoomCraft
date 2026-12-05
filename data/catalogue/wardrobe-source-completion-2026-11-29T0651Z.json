@@ -1,0 +1,1866 @@
+{
+  "review_id": "wardrobe-source-completion-2026-11-29T0651Z",
+  "created_at": "2026-11-29T06:57:40.795309+00:00",
+  "status": "source_evidence_only_no_approval",
+  "scope": {
+    "candidate_count": 9,
+    "manual_gets": 10,
+    "unique_manual_sha256_count": 8,
+    "unique_pages_visually_inspected": 388,
+    "pages_including_duplicate_variant_manuals": 472,
+    "source_acquisition": "Ten bounded read-only official PDF GETs, two concurrent workers maximum, no retries; no cart/account/provider calls. Previously saved exact product pages reused with original dates and byte hashes.",
+    "exclusions": [
+      "BRUKSVARA 80575881",
+      "HAUGA 60407271",
+      "PAX/BERGSBO 39501440",
+      "all storage/drawer-unit candidates"
+    ],
+    "no_numeric_geometry_inference": "No pixel scaling, equal-leaf assumption, unknown-as-zero, unrelated-variant transfer or floor-wheel-to-rail travel substitution."
+  },
+  "historical_manifests": [
+    {
+      "path": "data/catalogue/wardrobe-use-review-2026-11-28.json",
+      "sha256": "sha256:182d1d104514ebd6794cd84b4f1b9277773c7b88d4283303335785a7d5dfcb2d",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "data/catalogue/wardrobe-use-review-2026-11-28.md",
+      "sha256": "sha256:b7e697a3686b9715a07d0e1fe51bcbbcaa42c75249bb1d631c667525a7a9d6a4",
+      "unchanged_from_head": true
+    }
+  ],
+  "manual_receipts_and_inspection": [
+    {
+      "product_id": "ikea_00441758",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:27.207715+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 5205078,
+      "sha256": "sha256:224c969e59f194ae9279f3edf50dc44a28f2565a55883e9b989c8223a9c37e70",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_00441758_AA-2165937-4-2.pdf",
+      "pages": 36,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_00609903",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:27.208275+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 8424535,
+      "sha256": "sha256:e80619f3773dee66fd76375185430e3a917a5097c9d169a6818fea0e4bd49c05",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_00609903_AA-2667074-1-2.pdf",
+      "pages": 48,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_50626250",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:28.284560+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 11341832,
+      "sha256": "sha256:b54dda0de6b7bf9f0520f9798b5118d6167fb8983c0ad36b1c07e54fa454f499",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_50626250_AA-2615997-6-2.pdf",
+      "pages": 52,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_70453762",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:28.650018+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 5184854,
+      "sha256": "sha256:7f2bce84d3dd3c6f0fbf0f9861e45744252286785fbf338d5ab3169f21f60826",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_70453762_AA-2213860-4-2.pdf",
+      "pages": 36,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_70593606",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:29.525302+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 7782502,
+      "sha256": "sha256:0a32510a136dd7c5f5facd7ae853610dfd96f5fb5e6c1255805abdc069adf748",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_70593606_AA-2556564-5-2.pdf",
+      "pages": 44,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_80400476",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:29.638644+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 4120427,
+      "sha256": "sha256:d8a3f3bdcbe956615d10fe44613649b24452447284c351eaf4b03f8e62f708ff",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_80400476_AA-2114674-4-2.pdf",
+      "pages": 36,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_80609904",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:30.576921+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 8424535,
+      "sha256": "sha256:e80619f3773dee66fd76375185430e3a917a5097c9d169a6818fea0e4bd49c05",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_80609904_AA-2667074-1-2.pdf",
+      "pages": 48,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders. Duplicate variant bytes reuse that full-document inspection.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "duplicate_bytes_of_previously_listed_manual": true
+    },
+    {
+      "product_id": "ikea_90493446",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:30.644483+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 8675514,
+      "sha256": "sha256:5af3438002255e906dd43a20ebb6817608d1f2d7a12f7b26425b96bead686635",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_90493446_AA-2314782-1-2.pdf",
+      "pages": 68,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_90493446",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:31.715404+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 9397408,
+      "sha256": "sha256:69e84bcfe0b08619f97dc2473a52d964e1423202ee00d97cf25337d609ecfcb9",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_90493446_AA-2731432-1-2.pdf",
+      "pages": 68,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "duplicate_bytes_of_previously_listed_manual": false
+    },
+    {
+      "product_id": "ikea_90602803",
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf",
+      "method": "GET",
+      "captured_at": "2026-11-29T06:51:33.192262+00:00",
+      "byte_limit": 33554432,
+      "timeout_seconds": 30,
+      "status": 200,
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 4120427,
+      "sha256": "sha256:d8a3f3bdcbe956615d10fe44613649b24452447284c351eaf4b03f8e62f708ff",
+      "cache_path": ".roomcraft-cache/wardrobe-source-completion-2026-11-29T0651Z/ikea_90602803_AA-2114674-4-2.pdf",
+      "pages": 36,
+      "visual_scope": "Entire document via numbered contact sheets; relevant construction, mounting and mechanism details inspected on page renders. Duplicate variant bytes reuse that full-document inspection.",
+      "inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "duplicate_bytes_of_previously_listed_manual": true
+    }
+  ],
+  "products": [
+    {
+      "product_id": "ikea_00441758",
+      "candidate_path": "data/catalogue/candidates/ikea_00441758.json",
+      "title": "KLEPPSTAD Kleiderschrank mit 3 Türen - weiß 117x55x176 cm",
+      "historical_triage_candidate_sha256": "sha256:a317cb43518971ab99fcd473ee3e29f62d33a2ee895e67f2083fafe2092c147d",
+      "original_candidate_sha256": "sha256:fed4ce2a0e6a7da508d76ad56cbde6eb1bbde803d44edf1fc2baf9f34694a0b0",
+      "applied_candidate_sha256": "sha256:d9832fcd93c9bda00bfee9dc8465e3dc363a64c9f03ef3f837d774a7cf41c131",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kleppstad-kleiderschrank-mit-3-tueren-weiss-00441758/",
+        "observed_at": "2026-11-28T17:42:28.809627+00:00",
+        "source_sha256": "sha256:b65e50fd527f6be447a7571590c9225579be1acd8c979707d7ec7cb48b2c07fc",
+        "cache_key": "f388f81bf078c4959b76823db581d47aa8451fd34aa462bda1460f240de3870f"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "three_hinged_doors"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+        "observed_at": "2026-11-29T06:51:27.207715+00:00",
+        "locator": "AA-2165937-4-2; PDF pages 30-35; AI visual source interpretation",
+        "excerpt": "Visual interpretation: clothing and shelf retrieval is through the three hinged-door/knob face, recorded as canonical front. Source width runs across that face; depth runs front to back. This classifies retrieval only and supplies no door-sweep or human-use distance."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:27.207715+00:00",
+          "locator": "AA-2165937-4-2; PDF pages 7-10, 30-35; AI visual source interpretation",
+          "excerpt": "Visual interpretation: three separately hinged doors and three supplied knobs; clothing rod and shelf compartments are assembled inside the carcass. No drawer or sliding-door mechanism appears in this manual."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kleppstad-kleiderschrank-mit-3-tueren-weiss__AA-2165937-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:27.207715+00:00",
+          "locator": "AA-2165937-4-2; PDF pages 2, 24-29; AI visual source interpretation",
+          "excerpt": "Visual/text interpretation: required rear wall attachment; carcass assembled horizontally and lifted upright; rear top brackets and above-cabinet screwdriver access are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is stated in these inspected details."
+        }
+      ],
+      "complete_for_use_preserved": null,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [],
+      "unresolved_geometry": [
+        "Individual leaf widths, hinge-pivot offsets, maximum opening angles and knob projection.",
+        "Numeric rear attachment gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_00441758",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_00609903",
+      "candidate_path": "data/catalogue/candidates/ikea_00609903.json",
+      "title": "GULLABERG Kleiderschrank - grau 128x64x201 cm",
+      "historical_triage_candidate_sha256": "sha256:725eded38be5ec61726760547e2022dfab75f761cfeb022cb4a466e1224b4d0e",
+      "original_candidate_sha256": "sha256:96b998913b6d44fd0587b18da605d57d81d9885aeca0d1c0817fad22b49265e0",
+      "applied_candidate_sha256": "sha256:6b1d267509834ec541c77d8abf44ad9d98feb58d5c13fbec9fe26c59f4f627cd",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-grau-00609903/",
+        "observed_at": "2026-11-28T17:42:25.848778+00:00",
+        "source_sha256": "sha256:c75bddc562f19411e9774c8f09324792b6e3af024ef5c6b37f5401e6e85f709d",
+        "cache_key": "f2ccecd5bcb82509c04ec596b2c999687a60c8b09bd5eaf084b11c035c51abfc"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "three_hinged_doors",
+        "two_external_fixed_roller_drawers"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf",
+        "observed_at": "2026-11-29T06:51:27.208275+00:00",
+        "locator": "AA-2667074-1-2; PDF pages 40-47; AI visual source interpretation",
+        "excerpt": "Visual interpretation: retrieval uses the three hinged-door and two external lower-drawer face, recorded as canonical front. Source width is across this face and depth front to back. Both mechanisms contribute to the unresolved operating envelope."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:27.208275+00:00",
+          "locator": "AA-2667074-1-2; PDF pages 8-13, 40-47; AI visual source interpretation",
+          "excerpt": "Visual interpretation: three hinged leaves, two external lower drawers on fixed roller runners, rod, shelves and supplied knobs. Drawer rail screws appear on page 46 and tilted insertion on page 47. The two additional knobs/hooks on page 41 are inside the upper cabinet, not exterior side hooks."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-grau__AA-2667074-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:27.208275+00:00",
+          "locator": "AA-2667074-1-2; PDF pages 2, 28-39; AI visual source interpretation",
+          "excerpt": "Visual/text interpretation: required rear wall attachment; optional rear spacers accommodate wall/skirting conditions. The spacer is adjusted against the wall on page 30 without a numeric gap interval; page 32 describes supplied screws/plugs and wall-dependent suitability. No numeric overhead allowance is supplied."
+        }
+      ],
+      "complete_for_use_preserved": null,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [],
+      "unresolved_geometry": [
+        "Door-leaf sweep, pivot/knob projection and numeric drawer extension.",
+        "Rear spacer gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_00609903",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_50626250",
+      "candidate_path": "data/catalogue/candidates/ikea_50626250.json",
+      "title": "ANKARUDDEN Kleiderschrank mit Schiebetüren - Eichenachbildung 98x60x190 cm",
+      "historical_triage_candidate_sha256": "sha256:cde7d3dc98f88c28ea7c77dc6021e228792db03b27eeded46d4faa9531e461ce",
+      "original_candidate_sha256": "sha256:10112e35c734f1f5c302063ed7cff2e4fa8556865fd4545f8360b7e9ab71d9f2",
+      "applied_candidate_sha256": "sha256:2f82def6270ff4f70aa1746e992f4898b893e628890e745b95130c7d8aa437e9",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung-50626250/",
+        "observed_at": "2026-11-28T17:42:21.427740+00:00",
+        "source_sha256": "sha256:636f938e18edb27664be6033a8d5e45c37cf43679fb92c1c741835f93d5b2577",
+        "cache_key": "667ea0d0a05f234ecf1f6b21e1b326ab5e0fd6da44ddf6409e532ecc1b42d9f6"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "two_sliding_doors",
+        "two_external_fixed_roller_drawers"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+        "observed_at": "2026-11-29T06:51:28.284560+00:00",
+        "locator": "AA-2615997-6-2; PDF pages 35-52; AI visual source interpretation",
+        "excerpt": "Visual interpretation: sliding-door retrieval and both lower external drawers are on one face, recorded as canonical front. Source width runs across the two door tracks; depth is front to back. Zero front clearance is not supported for the combined configuration."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+          "observed_at": "2026-11-29T06:51:28.284560+00:00",
+          "locator": "AA-2615997-6-2; PDF pages 8-10, 13, 17, 35-52; AI visual source interpretation",
+          "excerpt": "Visual interpretation: two sliding leaves on parallel full-width tracks, track stops and retaining tabs; handles installed on page 45; rods and adjustable shelves on pages 37-39. Two separate externally accessed lower drawers run on fixed roller runners; drawer rails on page 49 and tilted insertion on page 52. Sliding doors do not remove the projecting drawer mechanism."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/ankarudden-kleiderschrank-mit-schiebetueren-eichenachbildung__AA-2615997-6-2.pdf",
+          "observed_at": "2026-11-29T06:51:28.284560+00:00",
+          "locator": "AA-2615997-6-2; PDF pages 2, 25-34; AI visual source interpretation",
+          "excerpt": "Visual/text interpretation: wall restraint is required. Rear top brackets and above-cabinet screwdriver access appear on page 26; page 28 describes supplied screws/plugs and wall-dependent suitability. No numeric bracket/overhead envelope or rear gap interval is stated."
+        }
+      ],
+      "complete_for_use_preserved": null,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [],
+      "unresolved_geometry": [
+        "Numeric drawer extension and handle/front-envelope inclusion.",
+        "Rear attachment gap interval and overhead/bracket installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_50626250",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_70453762",
+      "candidate_path": "data/catalogue/candidates/ikea_70453762.json",
+      "title": "RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm",
+      "historical_triage_candidate_sha256": "sha256:382b7b760d89a57a1c951d6e6b747d64485d5e550002e331cd4ed4e4cd073eb9",
+      "original_candidate_sha256": "sha256:c4e39549e1b1811170a49543a4fb91a7fc657de1112aa4a034e1fd9a843324ce",
+      "applied_candidate_sha256": "sha256:20af750bbbb4f5c682c968b7efe1d60f92a4de3aff44433d6944c4115b6b4693",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+        "observed_at": "2026-11-28T17:42:33.797961+00:00",
+        "source_sha256": "sha256:3f136be5cd5467aab6354e3d4afb5da325b7ca83c6276d982c9344fba613013d",
+        "cache_key": "5e49f302a98d32fedd13d734cc9245778a5829bf75704102f7dc12b13de10282"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "three_hinged_doors"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+        "observed_at": "2026-11-29T06:51:28.650018+00:00",
+        "locator": "AA-2213860-4-2; PDF pages 31-35; AI visual source interpretation",
+        "excerpt": "Visual interpretation: clothing and shelf retrieval is through the three hinged-door/knob face, recorded as canonical front. Source width runs across that face; depth runs front to back. Similarity to another wardrobe is not used to infer leaf dimensions."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:28.650018+00:00",
+          "locator": "AA-2213860-4-2; PDF pages 7-8, 31-35; AI visual source interpretation",
+          "excerpt": "Visual interpretation: three separately hinged doors, nine hinges, three supplied knobs, clothing rod and shelf compartments. Knobs are installed on page 33. No drawer or sliding-door mechanism appears in the reviewed construction."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:28.650018+00:00",
+          "locator": "AA-2213860-4-2; PDF pages 2, 24-30; AI visual source interpretation",
+          "excerpt": "Visual/text interpretation: wall restraint is required. Page 24 lifts the assembled carcass upright; pages 25-30 show rear top attachment and above-cabinet tool access. Page 27 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is given."
+        }
+      ],
+      "complete_for_use_preserved": null,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [],
+      "unresolved_geometry": [
+        "Individual leaf widths, hinge-pivot offsets, maximum opening angles and knob projection.",
+        "Numeric rear attachment gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_70453762",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_70593606",
+      "candidate_path": "data/catalogue/candidates/ikea_70593606.json",
+      "title": "RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm",
+      "historical_triage_candidate_sha256": "sha256:23d76c57b9c82a4d48eadcf270ed9a56c8945727866a337eb116e4b980889085",
+      "original_candidate_sha256": "sha256:f3576c5d7443dd47d9bb91fbd2004e1452c0cdf372b0ac8ef147820f90e60e68",
+      "applied_candidate_sha256": "sha256:cd4958e10dfbc10cac443d5f6657263eb696e40fc593230f8735148b4bd73818",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+        "observed_at": "2026-11-28T17:42:32.130382+00:00",
+        "source_sha256": "sha256:63aceb778142f7243a8058660f1ce2a113f7d3678628b61b3ee97a56bfb97512",
+        "cache_key": "1453645f2ba060e815b195695f1541a7aa2b3ea9367f54b84a724c2cf64ad93c"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "one_sliding_door",
+        "four_fixed_roller_drawers"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+        "observed_at": "2026-11-29T06:51:29.525302+00:00",
+        "locator": "AA-2556564-5-2; PDF pages 31-44; AI visual source interpretation",
+        "excerpt": "Visual interpretation: the sliding-door opening and four drawer fronts share one retrieval face, recorded as canonical front. Source width runs across that face and depth front to back. The sliding leaf does not justify zero clearance for the drawers."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+          "observed_at": "2026-11-29T06:51:29.525302+00:00",
+          "locator": "AA-2556564-5-2; PDF pages 7, 9-10, 29-44; AI visual source interpretation",
+          "excerpt": "Visual interpretation: four drawers on fixed roller runners assembled on pages 35-38; one sliding door with retainers and an included knob on pages 39-44. Stops on pages 29-30 belong to the sliding-door track, not a quantified drawer travel limit. Rod and shelf configuration appears on pages 31-34. No exterior side hook is shown."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+          "observed_at": "2026-11-29T06:51:29.525302+00:00",
+          "locator": "AA-2556564-5-2; PDF pages 2, 23-28; AI visual source interpretation",
+          "excerpt": "Visual/text interpretation: wall restraint is required; upright carcass, rear spacers and through-cabinet wall fastening are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap interval or overhead allowance is given."
+        }
+      ],
+      "complete_for_use_preserved": null,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [],
+      "unresolved_geometry": [
+        "Numeric drawer extension and knob/front-envelope inclusion.",
+        "Rear spacer gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_70593606",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_80400476",
+      "candidate_path": "data/catalogue/candidates/ikea_80400476.json",
+      "title": "BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm",
+      "historical_triage_candidate_sha256": "sha256:baf36d6184d7e55f09c070b483a38152e01915ce74974d4968ad4a73e1a41852",
+      "original_candidate_sha256": "sha256:e23904ce72ee6eeca98872bb4d110481554783b054f3a18ae9676df758f67e98",
+      "applied_candidate_sha256": "sha256:f0e0a18b8b81ad2a37982d6640f6513399c234fc3f6f7210213082f7cfb13524",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+        "observed_at": "2026-11-28T17:42:37.327335+00:00",
+        "source_sha256": "sha256:e942cf298a488d3c497bc2a5905bfe42f6b2168e161c42dc83805ba08714cd2a",
+        "cache_key": "5754f6b7fe4584db3bd1dfc6cb68d87f7172a4b4eb341bc82e282ec7132c0793"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "two_hinged_doors"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+        "observed_at": "2026-11-29T06:51:29.638644+00:00",
+        "locator": "AA-2114674-4-2; PDF pages 29-34; AI visual source interpretation",
+        "excerpt": "Visual interpretation: rod and shelf retrieval is through the two hinged-door/long-handle face, recorded as canonical front. Source width runs across that face and depth front to back. Handle projection and door sweep remain unresolved."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:29.638644+00:00",
+          "locator": "AA-2114674-4-2; PDF pages 8-9, 29-34; AI visual source interpretation",
+          "excerpt": "Visual interpretation: two hinged doors with six hinges, two supplied long handles, rod and shelf. Handles are installed on page 32. No drawer or sliding-door mechanism appears in the reviewed construction."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:29.638644+00:00",
+          "locator": "AA-2114674-4-2; PDF pages 2, 8, 23-28; AI visual source interpretation",
+          "excerpt": "Source conflict retained: the exact product page says wall screws/plugs are separately available; manual page 2 says supplied screws/plugs can be used with most solid/hollow walls, and page 8 depicts them in the hardware list. Pages 23-28 show upright lifting, rear top brackets and above-cabinet tool access. Completeness remains false pending sold-pack/manual applicability and appropriate wall-fixing review; no numeric gap/overhead allowance is established."
+        }
+      ],
+      "complete_for_use_preserved": false,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [
+        "Product page: wall screws/plugs separately available; manual page 2 and hardware list page 8: supplied. Sold-pack applicability remains unresolved."
+      ],
+      "unresolved_geometry": [
+        "Individual leaf width, hinge-pivot offsets, opening angle and long-handle projection.",
+        "Numeric rear attachment gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_80400476",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_80609904",
+      "candidate_path": "data/catalogue/candidates/ikea_80609904.json",
+      "title": "GULLABERG Kleiderschrank - weiß 128x64x201 cm",
+      "historical_triage_candidate_sha256": "sha256:75088a56077cb9d64a9118be02d73039e6f19f357deb7c5464be44d9f80ad66e",
+      "original_candidate_sha256": "sha256:8df0b266376b17a21d2e96160afad377a2d03f1210bcbe97a612bb9f46d2ee75",
+      "applied_candidate_sha256": "sha256:15157eacba4a5835c1a2676f4b06051a4b36fa76b55d29839bc8e2bc25128cc6",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/gullaberg-kleiderschrank-weiss-80609904/",
+        "observed_at": "2026-11-28T17:42:38.886174+00:00",
+        "source_sha256": "sha256:e01bd6cc9cbee6b7e6a92eaab3583c4f9db00090c49d3a7be78cc12fff5604e8",
+        "cache_key": "7ae3998177f8d19e83ff6ba5e92bfd4f7a51209b692bcfe007df3b5557ae3d2e"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "three_hinged_doors",
+        "two_external_fixed_roller_drawers"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+        "observed_at": "2026-11-29T06:51:30.576921+00:00",
+        "locator": "AA-2667074-1-2; PDF pages 40-47; AI visual source interpretation",
+        "excerpt": "Visual interpretation: retrieval uses the three hinged-door and two external lower-drawer face, recorded as canonical front. Source width is across this face and depth front to back. Both mechanisms contribute to the unresolved operating envelope."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:30.576921+00:00",
+          "locator": "AA-2667074-1-2; PDF pages 8-13, 40-47; AI visual source interpretation",
+          "excerpt": "Visual interpretation: three hinged leaves, two external lower drawers on fixed roller runners, rod, shelves and supplied knobs. Drawer rail screws appear on page 46 and tilted insertion on page 47. The two additional knobs/hooks on page 41 are inside the upper cabinet, not exterior side hooks."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-kleiderschrank-weiss__AA-2667074-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:30.576921+00:00",
+          "locator": "AA-2667074-1-2; PDF pages 2, 28-39; AI visual source interpretation",
+          "excerpt": "Visual/text interpretation: required rear wall attachment; optional rear spacers accommodate wall/skirting conditions. The spacer is adjusted against the wall on page 30 without a numeric gap interval; page 32 describes supplied screws/plugs and wall-dependent suitability. No numeric overhead allowance is supplied."
+        }
+      ],
+      "complete_for_use_preserved": null,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [],
+      "unresolved_geometry": [
+        "Door-leaf sweep, pivot/knob projection and numeric drawer extension.",
+        "Rear spacer gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_80609904",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_90493446",
+      "candidate_path": "data/catalogue/candidates/ikea_90493446.json",
+      "title": "VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm",
+      "historical_triage_candidate_sha256": "sha256:60baafae8a712a9dad383bedac26cfbe7dff093a939eb7a574f80efba9d2ab3b",
+      "original_candidate_sha256": "sha256:8bfe7ae5ac7772a2963a78953f76c1727639700c26f01335325587fbb6f302b8",
+      "applied_candidate_sha256": "sha256:b996488db21f3f98a852b90509d6834bede0d6ef2d2b34a140285b835f9e3a09",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+        "observed_at": "2026-11-28T17:42:35.331488+00:00",
+        "source_sha256": "sha256:02547168b414c735ff075052f6b1c1ea03270768ab8e3ca551f2480f6267c022",
+        "cache_key": "664b80b653417d59df5c33075247e5622693c83823a44834967e1a2a5a55a587"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+        "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "three_hinged_doors",
+        "four_fixed_roller_drawers",
+        "two_floor_wheeled_drawers"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+        "observed_at": "2026-11-29T06:51:30.644483+00:00",
+        "locator": "AA-2314782-1-2; PDF pages 12, 31-36, 60-67; AI visual source interpretation",
+        "excerpt": "Visual interpretation: hinged leaves and all six drawer fronts share one retrieval face, recorded as canonical front. The manual shows mirrored internal arrangements; both use the same front face. Source width runs across that face and depth front to back. Floor-wheeled drawers do not inherit a fixed-rail travel bound."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:30.644483+00:00",
+          "locator": "AA-2314782-1-2; PDF pages 2, 7-12, 24-36, 47-59, 60-68; AI visual source interpretation",
+          "excerpt": "Visual interpretation of AA-2314782-1: three hinged leaves (one tall and two shorter), four drawers on fixed roller runners, and two separate bottom drawers with four floor wheels each. Hardware includes nine handles, rod and shelves. Pages 62-63 show floor-wheel installation and small rear-side fittings; pages 66-67 show rail assembly/tilted insertion separately from rolling the bottom drawers straight in. No numeric stop/travel bound or positive retention mechanism for the floor-wheeled drawers is established. The STOP pictogram on page 65 concerns seating the drawer-back panel during assembly, not drawer pull-out travel."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:30.644483+00:00",
+          "locator": "AA-2314782-1-2; PDF pages 2, 24-28, 47-51; AI visual source interpretation",
+          "excerpt": "Visual interpretation of AA-2314782-1: rear wall attachment, optional rear spacers and through-cabinet fasteners are shown. The hardware list depicts wall screws/plugs, whereas the exact product page calls wall screws/plugs separately available. Retain incomplete status and the source conflict. Neither the spacer diagrams nor the drill-size labels establish a numeric rear gap interval or overhead allowance."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf",
+          "observed_at": "2026-11-29T06:51:31.715404+00:00",
+          "locator": "AA-2731432-1-2; PDF pages 2, 6-11, 23-35, 46-58, 59-67; AI visual source interpretation",
+          "excerpt": "Visual interpretation of AA-2731432-1: the same reviewed arrangement classes appear: three hinged leaves, four fixed-roller drawers and two floor-wheeled bottom drawers, with mirrored construction options. Floor wheels and rear-side fittings are on pages 61-62; fixed drawer rails and tilted insertion on pages 65-66. The STOP pictogram on page 64 is a drawer-back assembly instruction, not an operating travel stop. Pages 23-27/46-50 show rear spacer/fastener installation without a numeric gap interval. This separately linked version does not resolve sold-pack applicability, wall-fastener inclusion, drawer travel or overhead quantities."
+        }
+      ],
+      "complete_for_use_preserved": false,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [
+        "Product page: wall screws/plugs separately available; both linked manual hardware lists depict them. Keep complete_for_use false.",
+        "Two distinct manuals are linked. Both show the same reviewed door/drawer classes and mirrored arrangements, but sold-pack applicability is not confirmed."
+      ],
+      "unresolved_geometry": [
+        "Door sweep, hinge/handle projection, fixed-rail drawer travel and floor-wheeled drawer travel/retention.",
+        "Numeric rear spacer gap interval and overhead/installation allowance.",
+        "Which of the two separately linked manual versions accompanies the exact sold pack."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_90493446",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    },
+    {
+      "product_id": "ikea_90602803",
+      "candidate_path": "data/catalogue/candidates/ikea_90602803.json",
+      "title": "BRIMNES Kleiderschrank 2-türig - grau 78x50x190 cm",
+      "historical_triage_candidate_sha256": "sha256:1dd15746d6e7bb55e74c592caf28d873eac5d165645d4f24b8324afcc18a4f0e",
+      "original_candidate_sha256": "sha256:4af1f91e18d1663686279dd51ce072e14effbc949f856e9aa4bd9c81d8cdb5ee",
+      "applied_candidate_sha256": "sha256:f83a9aeac6d40f92331eefd50b4702a50fc3c5979ba19b16ea83067fb5b4308f",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-grau-90602803/",
+        "observed_at": "2026-11-28T17:42:22.905422+00:00",
+        "source_sha256": "sha256:f560172e34200b8ba2dfa1b461b7eb97b13955e5679c8606ebbb373952a7fa42",
+        "cache_key": "f8c765b4a75f018eb34a5c7683348dff0d44b38b717bdc465995f857aad12d15"
+      },
+      "manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf"
+      ],
+      "review_level": "exact_linked_manual_visual_source_review_pending_human_review",
+      "mechanisms": [
+        "two_hinged_doors"
+      ],
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf",
+        "observed_at": "2026-11-29T06:51:33.192262+00:00",
+        "locator": "AA-2114674-4-2; PDF pages 29-34; AI visual source interpretation",
+        "excerpt": "Visual interpretation: rod and shelf retrieval is through the two hinged-door/long-handle face, recorded as canonical front. Source width runs across that face and depth front to back. Handle projection and door sweep remain unresolved."
+      },
+      "added_use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:33.192262+00:00",
+          "locator": "AA-2114674-4-2; PDF pages 8-9, 29-34; AI visual source interpretation",
+          "excerpt": "Visual interpretation: two hinged doors with six hinges, two supplied long handles, rod and shelf. Handles are installed on page 32. No drawer or sliding-door mechanism appears in the reviewed construction."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-grau__AA-2114674-4-2.pdf",
+          "observed_at": "2026-11-29T06:51:33.192262+00:00",
+          "locator": "AA-2114674-4-2; PDF pages 2, 8, 23-28; AI visual source interpretation",
+          "excerpt": "Source conflict retained: the exact product page says wall screws/plugs are separately available; manual page 2 says supplied screws/plugs can be used with most solid/hollow walls, and page 8 depicts them in the hardware list. Pages 23-28 show upright lifting, rear top brackets and above-cabinet tool access. Completeness remains false pending sold-pack/manual applicability and appropriate wall-fixing review; no numeric gap/overhead allowance is established."
+        }
+      ],
+      "complete_for_use_preserved": false,
+      "completeness_limit": "Included handles/knobs, rods, shelves and mechanisms observed in exact linked manuals. Wall-specific fastening compatibility and sold-pack completeness are not approved by this source review.",
+      "source_conflicts": [
+        "Product page: wall screws/plugs separately available; manual page 2 and hardware list page 8: supplied. Sold-pack applicability remains unresolved."
+      ],
+      "unresolved_geometry": [
+        "Individual leaf width, hinge-pivot offsets, opening angle and long-handle projection.",
+        "Numeric rear attachment gap interval and overhead/installation allowance."
+      ],
+      "clearance_for_import": null,
+      "wall_anchoring_quantities": null,
+      "approval": null,
+      "changed_fields": [
+        "access_evidence",
+        "access_sides",
+        "use_evidence"
+      ],
+      "eligibility": {
+        "product_id": "ikea_90602803",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          },
+          {
+            "field": "availability",
+            "code": "DESTINATION",
+            "detail": "Availability is not confirmed for the destination."
+          },
+          {
+            "field": "availability",
+            "code": "STALE",
+            "detail": "Observation exceeds the configured freshness limit."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "as_of": "2026-11-29T06:57:40.795309+00:00",
+    "postal_code": "80331",
+    "policy_path": "data/catalogue/draft-beta-policy.json",
+    "policy_sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017",
+    "policy_approval": null,
+    "delivery_rules_supplied": 0,
+    "schema_valid": 9,
+    "eligible_products": 0,
+    "released_snapshots": 0,
+    "changed_fields_allowlist": [
+      "access_evidence",
+      "access_sides",
+      "use_evidence"
+    ],
+    "preserved": "Every other candidate field, old use-evidence entries and their observation timestamps; null approvals; historical manifests unchanged."
+  },
+  "limitations": [
+    "AI source interpretation pending human review; no physical measurements, human usability results, structural certification or approval.",
+    "No complete directional movement envelope or numeric anchoring/overhead record established for any of these nine candidates.",
+    "Policy/style/product approval, exact sold completeness, applicable destination/delivery facts and freshness remain separate eligibility requirements."
+  ]
+}

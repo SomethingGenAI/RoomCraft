@@ -94,6 +94,10 @@ does not itself grant permission. A changed manifest or held-out artifact fails.
 current development files are not reopened: their freeze-time hashes remain in the manifest.
 Verification prints no case contents and does not run a benchmark or produce a KPI result.
 
-Final-engine and human-observation tooling belong to the next evaluation slice. This slice
-provides inventory integrity and an explicit access gate. No real held-out inventory has been
-prepared, frozen, read or evaluated by this extraction.
+The [final engine runner](final.md) now binds the exact verified input bytes, manifest digest,
+request reference and actual code/configuration into its run evidence. Its capture helper
+consumes the same bytes it checked, without reopening changed files. Tests use only authored
+temporary fixtures; the actual held-out inventory and final run remain pending. The full
+production-agent/language/same-model comparison remains separate work. Human collection has
+a [draft protocol](human-evaluation.md) and [observation scorer](human-scores.md); actual
+participants, measurements and ratings are not supplied by either tool.

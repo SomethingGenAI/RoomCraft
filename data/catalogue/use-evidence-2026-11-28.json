@@ -1,0 +1,988 @@
+{
+  "kind": "unapproved_use_evidence_enrichment",
+  "based_on_commit": "c4f84cc",
+  "parser_sha256": "sha256:4166dd32ab09274ce2a66b712e92d53ae1fb459fa3150a60b329e37adc847b45",
+  "note": "Source notes added only. No policy, clearance, installation or completeness conclusion is approved. Existing observed product facts and image hashes unchanged. Earlier acquisition manifest describes pre-enrichment candidates.",
+  "records": [
+    {
+      "product_id": "ikea_00263850",
+      "candidate_file": "data/catalogue/candidates/ikea_00263850.json",
+      "previous_candidate_sha256": "sha256:1f99ab654d0799e37cad5590075c07a9b2caf6cc4ef3720faf223ccee21b9460",
+      "candidate_sha256": "sha256:e5dbb34dfff953d9a864195c35642259cd21afff93b60f989baee1015e265804",
+      "source_sha256": "sha256:a036c1499db73cc9c34b82025cbdbb9a4d0949bf16a4ea3ec54830a63c421d6e",
+      "cache_key": "5559e5b2589cca60b4677caa2ed3158561836d60ca638b0703f6e2c6abac3a32",
+      "source_observed_at": "2026-11-28T18:05:53.652261+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_00309235",
+      "candidate_file": "data/catalogue/candidates/ikea_00309235.json",
+      "previous_candidate_sha256": "sha256:b40431a8e088907bb0e610d1da2cc9b672a593f30c8042a2dd4562d84d95af8d",
+      "candidate_sha256": "sha256:b929dae0cb6d7d1ef8be115f5f9abd2c15df93c390e1be50392045561385a030",
+      "source_sha256": "sha256:0211505627471873d942de53d1e85a8ba4820ffe290de2e90bd34967adc1b309",
+      "cache_key": "78db6af66f42f63f303eae280d9e930672b78aeab425663edd3eb10b44f29b1c",
+      "source_observed_at": "2026-11-28T17:42:50.948610+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_00441758",
+      "candidate_file": "data/catalogue/candidates/ikea_00441758.json",
+      "previous_candidate_sha256": "sha256:a2e24bbdc4d34f7dcfbbf0c3e6bb904c6c8753b2629b12b62d2cf519ae3bc34c",
+      "candidate_sha256": "sha256:7ab1664e82bd8d4ed6fb4c868403293cc80adaa2e34787157aeef22f383339c9",
+      "source_sha256": "sha256:b65e50fd527f6be447a7571590c9225579be1acd8c979707d7ec7cb48b2c07fc",
+      "cache_key": "f388f81bf078c4959b76823db581d47aa8451fd34aa462bda1460f240de3870f",
+      "source_observed_at": "2026-11-28T17:42:28.809627+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_00571245",
+      "candidate_file": "data/catalogue/candidates/ikea_00571245.json",
+      "previous_candidate_sha256": "sha256:a287bcb49a587a814af64229281a2864d051720890ce738d678fd039cc240baa",
+      "candidate_sha256": "sha256:9b36662dda090d89471fe503cdfed6030ebe1481b591eb4477d639a9f23a6147",
+      "source_sha256": "sha256:03419adc9138d244afaf14dd4336ba79527731186f5acab111d3323457e64bb4",
+      "cache_key": "6daecd42b1218525ff65ad0708419865d5c0c38b73de71aa59fd9494484670bf",
+      "source_observed_at": "2026-11-28T17:43:14.975232+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_00582442",
+      "candidate_file": "data/catalogue/candidates/ikea_00582442.json",
+      "previous_candidate_sha256": "sha256:372341c47b98ce7ad10f8374818eb81c81f21dd3a1555febc3304aee40f7ad66",
+      "candidate_sha256": "sha256:f746b199f5f42f0f980cfb71fa086cea3560a76f228569c3d04836afe554f9b3",
+      "source_sha256": "sha256:10a49bdbf79c9cd3d641412f0ceddad00e7da6291a0af8d2f1ffa471a7f0b15b",
+      "cache_key": "6c87fad2b443c9f8e214f5032dd537e0784fb1775731ff288239d67a84b0cff0",
+      "source_observed_at": "2026-11-28T17:41:20.769494+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_00609903",
+      "candidate_file": "data/catalogue/candidates/ikea_00609903.json",
+      "previous_candidate_sha256": "sha256:8779b1dec7d2caaccfa8c10f69e13f69649322a3e29b08477382a0de6db5a580",
+      "candidate_sha256": "sha256:c5285f5e8644684a6620b0ea1eb99041770875c8ce5ed5c51404038a3d434d26",
+      "source_sha256": "sha256:c75bddc562f19411e9774c8f09324792b6e3af024ef5c6b37f5401e6e85f709d",
+      "cache_key": "f2ccecd5bcb82509c04ec596b2c999687a60c8b09bd5eaf084b11c035c51abfc",
+      "source_observed_at": "2026-11-28T17:42:25.848778+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_10508625",
+      "candidate_file": "data/catalogue/candidates/ikea_10508625.json",
+      "previous_candidate_sha256": "sha256:9014cdd6cdbe64067b4dbbcbef6989bcc7e7a5fb607381cbe58e01597cb12832",
+      "candidate_sha256": "sha256:52ce8551643075d28964c6a600f8cc7afe1f84eabd242a3b09902d122b1f1fe4",
+      "source_sha256": "sha256:63e2c93cd00b4c896df1926336094547d83523e99c0a0ca49c48ea1c34e78ebd",
+      "cache_key": "f40154d38665f27ba59556aa51af12550d468e8d7459e998312ea93baf2ccb7a",
+      "source_observed_at": "2026-11-28T17:42:03.759328+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_10508932",
+      "candidate_file": "data/catalogue/candidates/ikea_10508932.json",
+      "previous_candidate_sha256": "sha256:aa3a8d5ba76c5766c77d5c3b413b6bbddfe6126d7c244e25a5e5df35378a2a56",
+      "candidate_sha256": "sha256:1ddd416790268f79954f158d724a72de4c8cf1c868f7e9e45cbb70d08c8b311f",
+      "source_sha256": "sha256:a364ad18976d85c0f1413df607f23f60b80358153796ae3166b66f04ffef4743",
+      "cache_key": "6981680a309bf31c154efefa92b6dd1918c9f12a8aedb2dc5c8ac1c0d2d491b5",
+      "source_observed_at": "2026-11-28T17:42:18.070053+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_10571532",
+      "candidate_file": "data/catalogue/candidates/ikea_10571532.json",
+      "previous_candidate_sha256": "sha256:ffc41bebf61d99b7f7a0b1462bf000a0efd2bc43f4aa6e840b28599ef1f02fcc",
+      "candidate_sha256": "sha256:b780b292fe3c3b6d3083b2ca9d41b70d5412048e082286e1f1861bd2c3ab993b",
+      "source_sha256": "sha256:2922c9cf39925426cfc85fc423975a0bf6e3578f1bc887a47e2a13b0efb68c44",
+      "cache_key": "d376c50a5a32f8eb39c08742fd91be542a273e27ccb8874810df91e2d2dac483",
+      "source_observed_at": "2026-11-28T17:41:05.872808+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_10588801",
+      "candidate_file": "data/catalogue/candidates/ikea_10588801.json",
+      "previous_candidate_sha256": "sha256:099b3adc98f3b5c4cc93f64895bd3e0b203237ed071f9ca7153c7eccefac5359",
+      "candidate_sha256": "sha256:e4c155d8fe0b630f6cf12e2d7d0d782fe56df34cca9c8ca24c4fc5717bc1a92e",
+      "source_sha256": "sha256:f662cbe09e637ecbb7d2387d7ba30e2bd1a69e2687fcb5adfb0af0148bd4bce6",
+      "cache_key": "af92719a2b0e3e6c580593a8015443c0a7cb1d8057fd4b8f3915017d865dda88",
+      "source_observed_at": "2026-11-28T17:41:35.982262+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_19175976",
+      "candidate_file": "data/catalogue/candidates/ikea_19175976.json",
+      "previous_candidate_sha256": "sha256:3437b884572b108a50a9396bee2ad87888c8838b6ee0ab30a6b30b222ec1b316",
+      "candidate_sha256": "sha256:3f74ec651e41bc0c6cae97ab5d1af0db9aab20ca5cfb38c80b026b4c43f52081",
+      "source_sha256": "sha256:0c50e9d82535a15ef10dcb250138bdd8581286fd471fd3ddb1b824a94dd0ef73",
+      "cache_key": "62614df9b2ca198ad64e5de20754dc5458698c8e918c38195db13e6d1001a93c",
+      "source_observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_19445469",
+      "candidate_file": "data/catalogue/candidates/ikea_19445469.json",
+      "previous_candidate_sha256": "sha256:12d44cbf96a1c0de4d02fa1227d172b7d1beb1aea1f8aefd4b329e82ef2cb5a8",
+      "candidate_sha256": "sha256:08fff5be41e2d9dff323084ace0ca40e459d74161d6f737d1dbb1991087e62e9",
+      "source_sha256": "sha256:d7c72bd0fe72d530046b68c9fcae9ca22d71fe393ee8745337318a31dd34a0d0",
+      "cache_key": "7aab4e4553aa9aa188016f17b557c2be1b792fd4325caac3348d6336f9dd6cc8",
+      "source_observed_at": "2026-11-28T17:41:34.568217+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_19564339",
+      "candidate_file": "data/catalogue/candidates/ikea_19564339.json",
+      "previous_candidate_sha256": "sha256:87a9e74624f683d1e8567f8c2fc8fb238b37a9be6732266497b3038cae1793f7",
+      "candidate_sha256": "sha256:8daa0740e7d0e18de62a66daa36810495415cf9553f1704a32ecd7fdeba42340",
+      "source_sha256": "sha256:44fb5007907f34e479cc9aa0d109e569268fbedd1b8bb41eab13a82cb9548450",
+      "cache_key": "839941bbb650042a5894a6af99521ef45e8ca755cc9b713ec1c39bda3365c454",
+      "source_observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_19627247",
+      "candidate_file": "data/catalogue/candidates/ikea_19627247.json",
+      "previous_candidate_sha256": "sha256:8cc43670b69b59d9b51a6f39f48d743d17e50150c81c361177815eb582f6f7cb",
+      "candidate_sha256": "sha256:6c731fb9d0c178e1409c39134b73641ee6ecbde14ad721c9f475b6d13dee17cf",
+      "source_sha256": "sha256:6fd47346f13b022a16ed744369aecb88592a89f4650f934f549e775c2197e006",
+      "cache_key": "68418eb99b5ccbb2c157b8ece9ffe091eab718e10ab780a3be513b8d0505dd33",
+      "source_observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20436713",
+      "candidate_file": "data/catalogue/candidates/ikea_20436713.json",
+      "previous_candidate_sha256": "sha256:e89c153e686b394e7e1bbab823bcf2f3d71c2f7576c1eef3836c4d2666ebc45a",
+      "candidate_sha256": "sha256:a408549eb92ceff4a7a9ed717e4c0506e56738171bf16cf4ed065228ea02dde7",
+      "source_sha256": "sha256:65ebc44e4f41fce3aaf682477fbd06aa3e37ca3288f655293b3f3b1b6e7cffd6",
+      "cache_key": "341f897f0c156df8370fc873d3a23befc63cb0aa53f95acfb2ea53648ba80b1f",
+      "source_observed_at": "2026-11-28T17:41:51.823928+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20452294",
+      "candidate_file": "data/catalogue/candidates/ikea_20452294.json",
+      "previous_candidate_sha256": "sha256:5f65728f83b68f551cca3e7e621961cd6420833df0f69ce32f62573370f9b185",
+      "candidate_sha256": "sha256:1236c6ba4799c2adc120ef42693b4e9f36e90e442622c75e9112eef58e76c6e2",
+      "source_sha256": "sha256:0e4299adf468fffea3e03d7069b39401669d4a3a0f31d6c147d5b27cd772806f",
+      "cache_key": "b75f82d5a415365c4692ac138f69fb15fe826288a8702a2521a40f4a79ebb829",
+      "source_observed_at": "2026-11-28T17:42:07.017787+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20477379",
+      "candidate_file": "data/catalogue/candidates/ikea_20477379.json",
+      "previous_candidate_sha256": "sha256:d41c3e7d89df6208ae585164119f79eb23ad5f72e59939df7c2d1a087ca81d2f",
+      "candidate_sha256": "sha256:a2da27c0e941b8fd912f929885bff8fc113713379577a36b78129820c18c30e6",
+      "source_sha256": "sha256:84577bac6a5d3cc9e114e655e024daf5f084ab118fddc4e9d9f54aa8bbcca311",
+      "cache_key": "4d48db7a80ece7942341456b18729032a2edf3ba1785b87b1226494b62859a14",
+      "source_observed_at": "2026-11-28T17:42:19.680559+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20520354",
+      "candidate_file": "data/catalogue/candidates/ikea_20520354.json",
+      "previous_candidate_sha256": "sha256:1768e17f3e482d60ca137e3e1e85fb20f351c903dd0987e86c7b0063c6601edb",
+      "candidate_sha256": "sha256:109fc44d7fb971fc3fa88c4fde3735af1bd9966a785a3b7cd95719cfb452a8ad",
+      "source_sha256": "sha256:ffdf15182e66589ac25e6f51fa737e141194303de4baaf26d70f4347b6d346c0",
+      "cache_key": "7de1d59a656ad328c419958a51e06f63579b9605a9d3e5edbb98c01cda10519c",
+      "source_observed_at": "2026-11-28T17:42:01.758398+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20522032",
+      "candidate_file": "data/catalogue/candidates/ikea_20522032.json",
+      "previous_candidate_sha256": "sha256:928cf8dfd8f1d72f6a628ddd2b082eb653360691abd9c7d508d0bc3d6b2c81ea",
+      "candidate_sha256": "sha256:cd91b87f8fa99dc0f698891b60d2b7c63c94ae9801409da29e5e075a0e2a05dc",
+      "source_sha256": "sha256:2cc17dc30167c651c2a573a2bf0d767459b8b8cd0aa9f98aa6e1741e9534e0f6",
+      "cache_key": "d4c85a5009c88347d844f2891588d43d93c54fc0f25205e6bfcc1e8281d1ee12",
+      "source_observed_at": "2026-11-28T17:41:45.612524+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20538212",
+      "candidate_file": "data/catalogue/candidates/ikea_20538212.json",
+      "previous_candidate_sha256": "sha256:32123bad0b449d884d2bcd931360500e517e4ae9ea3a905e8fe1273e8c85b2e4",
+      "candidate_sha256": "sha256:1bb1b31bd5ceadebf681d9ffa712d6ad9ff9a760b2ab86f90302607cc05f57a9",
+      "source_sha256": "sha256:56c970c186154db8be070fe7213956fc21f73315dd7d91bf6a1fcfe37ed4d65e",
+      "cache_key": "d34edc673fe33d0d39b908656f2dce20bf8895ef4ae25ace926f667b1f483180",
+      "source_observed_at": "2026-11-28T17:41:02.116473+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20593604",
+      "candidate_file": "data/catalogue/candidates/ikea_20593604.json",
+      "previous_candidate_sha256": "sha256:1b45159a2eefae7a309ba71ffc1bdda469665f8268c1364f4e2b8f65d0740736",
+      "candidate_sha256": "sha256:8b42627bb2fb46b80288762dccc465656fdf787d528b9eb96ce4aa5f9a8962fc",
+      "source_sha256": "sha256:c1fd522b638cfc1a9598ccb63af264af62d299a49c96ca4068dc7e2dc8f05fa1",
+      "cache_key": "96364873fd3a028b5e085547c7e87365501a0e216d5eade1a8290c0044444e35",
+      "source_observed_at": "2026-11-28T17:42:57.238748+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20598606",
+      "candidate_file": "data/catalogue/candidates/ikea_20598606.json",
+      "previous_candidate_sha256": "sha256:f9674b65e1badf6b3ae3f7b9f0f711efdbf57c291b036cdab7c2552a90e710d7",
+      "candidate_sha256": "sha256:01672c5d98218815a0b3ee8c7bbd154a6f15f8a6fa3ca8725723c81051cd8157",
+      "source_sha256": "sha256:1b008ec0ac79076a882d7b4917d11fb1b190013d1776a24d4fc25de4218d79f5",
+      "cache_key": "48d3893a693465a1a62bb39cb8565b84014038976fac43c80cb3e415a35240b1",
+      "source_observed_at": "2026-11-28T17:42:44.165592+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20599352",
+      "candidate_file": "data/catalogue/candidates/ikea_20599352.json",
+      "previous_candidate_sha256": "sha256:395c52f4ff0b588732858a612b6957d5f40091df9a76fe576439f44d6b4a5f8e",
+      "candidate_sha256": "sha256:c39fc8ae983a1bba90a80d4466998ff2a8d4a025c5ec5d8202b4c38143bf7130",
+      "source_sha256": "sha256:d35f6e828470069df699c9ed69d27a299675e905dab6f9fe406ebba629e05a7a",
+      "cache_key": "36f7c925f6d7a407c44b877b237c1550565056db2f172beea8b6165856414153",
+      "source_observed_at": "2026-11-28T17:42:52.635439+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_20607154",
+      "candidate_file": "data/catalogue/candidates/ikea_20607154.json",
+      "previous_candidate_sha256": "sha256:bd9f6cedc99f1f33dbe846cd361b740f490ed75cb8a296eb09042b49254d53c3",
+      "candidate_sha256": "sha256:858ee22c9ba93bc66d7c8a003ced557e8da4e8d0bf8190be381079581498eff4",
+      "source_sha256": "sha256:c13ed73e3ecfaea112f3251e0c1a66dea6eb47b3d0bb2096849d65d8269aaed8",
+      "cache_key": "1d947ba42f99d2cc5241a91c4bab74e46ad28621f2c3331961c89927164fef58",
+      "source_observed_at": "2026-11-28T17:43:02.375033+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_29481659",
+      "candidate_file": "data/catalogue/candidates/ikea_29481659.json",
+      "previous_candidate_sha256": "sha256:055cc8467d9c022dacbcb08c03faf6a2b1a15c4548c9b9cccda989b6afae74dc",
+      "candidate_sha256": "sha256:16fe1457d055220edb6a1df7b68a682785ef19746a7e80d332559f6f1808f7ab",
+      "source_sha256": "sha256:09e460c18b326865d523aca3206099908c53b2077dd6d84cc04d704f30941a0f",
+      "cache_key": "a3794757412261733e1fea83b23fcd27dbfe9af984c10dfd85ce480439f2c6fb",
+      "source_observed_at": "2026-11-28T17:41:09.138335+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_30280004",
+      "candidate_file": "data/catalogue/candidates/ikea_30280004.json",
+      "previous_candidate_sha256": "sha256:fe0591e1e4576ad638c2306a1365adb977c5c51bb3fbcf3aa9a21093715be773",
+      "candidate_sha256": "sha256:3ae94c8abe49cfa3b14c13696db649c58ec9abc53c34d0ca9b6195b994a85860",
+      "source_sha256": "sha256:5057460402cd2b99fb95473ba02a8541f193866759d9ea7175f53dba56f320a1",
+      "cache_key": "bb2ebd33ea0e7cac22f8ec4acb5c5059f4ad8f4f9569565daf0583ce19d750e8",
+      "source_observed_at": "2026-11-28T17:41:44.189508+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_30508648",
+      "candidate_file": "data/catalogue/candidates/ikea_30508648.json",
+      "previous_candidate_sha256": "sha256:800cfe6e59ca71df39758a0464e91535469d3fa6aaf4b120622c96bb8bb18566",
+      "candidate_sha256": "sha256:597bc2f1c4d243b220b363f4c742563f0984cfe8a2181f73e820572cf6526a0b",
+      "source_sha256": "sha256:d778373adc0a130a6ca6e919cc4e805c64c29ed2c466e5b788a6f03ac4310b1a",
+      "cache_key": "c40e7468f930dbe3d5914a146b4bb50f3a8a28dc25f197cef88c9dfde68461f0",
+      "source_observed_at": "2026-11-28T17:42:10.051954+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_30538198",
+      "candidate_file": "data/catalogue/candidates/ikea_30538198.json",
+      "previous_candidate_sha256": "sha256:58e5dee17346a9db8a5d6ce0756bfdf82e1b300ada8d81cc97d747a38be54279",
+      "candidate_sha256": "sha256:e97b1c02a609e585a3b23bd83474090cee3c80e60af9de8897637d661462fb62",
+      "source_sha256": "sha256:1f5b54b35ef24591af934290cdfa8e7114466a64b2545b6634a2e92e3611ca2f",
+      "cache_key": "b913debe5ea3b70bbfee3c89ae9c000bdbca561435bbe7de864a8a08a2aad898",
+      "source_observed_at": "2026-11-28T17:41:17.777575+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_30571772",
+      "candidate_file": "data/catalogue/candidates/ikea_30571772.json",
+      "previous_candidate_sha256": "sha256:4cced48319d9a1273428b4d764d153a4906b3c002a8692552e818c6ebbdf50a8",
+      "candidate_sha256": "sha256:b661c82d65c0c425ebe18e147bee26b5783cc695d1dcc67a4eb723eca94d8ebc",
+      "source_sha256": "sha256:ec1dc32cd5d306ecd326c4bca1d9020bfaa7b84e98c648af48d5831923c8776b",
+      "cache_key": "0d17d8de621a304fbcabe109c2cb5ff22f6543adb1043a88d4e59a1cd306be10",
+      "source_observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_30599479",
+      "candidate_file": "data/catalogue/candidates/ikea_30599479.json",
+      "previous_candidate_sha256": "sha256:52773aea6acab72292bb3f9659381c4255024f1c5655d38117b39a8e18fb3438",
+      "candidate_sha256": "sha256:07643ffdbbac7a91021d06d0e68e2081ef77bb374f4eb0516b0c6a601328b667",
+      "source_sha256": "sha256:3569fff6f87745ebeef5990e715c1d803e284055f97401626cf62c727d02d2a7",
+      "cache_key": "35d9dac85b8ec02c5b2587bacdb39d8c3db7852f184dbe54922d23752eeb74b0",
+      "source_observed_at": "2026-11-28T17:42:45.702281+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_30602801",
+      "candidate_file": "data/catalogue/candidates/ikea_30602801.json",
+      "previous_candidate_sha256": "sha256:fad9848928345dfa2a4f30eba844662e0cd95bec0dceba556d25536ff97021bf",
+      "candidate_sha256": "sha256:7404b9b96a4d764f0f1cf4eb8a8b16788f5b39720846664227134cd2dfdae20e",
+      "source_sha256": "sha256:52cc9db99a321e9b1069b62b10d258cd145298c32e12097aec9307d249752e97",
+      "cache_key": "6cb23d220bb2fa02f6506f00df046294fa266bf0755efdf6c7dc4bacadd19620",
+      "source_observed_at": "2026-11-28T17:42:42.277102+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_39501440",
+      "candidate_file": "data/catalogue/candidates/ikea_39501440.json",
+      "previous_candidate_sha256": "sha256:89e631877c43fe13559137fa5aa41edf4c34ee2504006a7f7168b35b0ba9fb46",
+      "candidate_sha256": "sha256:a1f0301d252c46f287bedb5ada1432b4c0474b26ad826070c0dbc066eef9e3eb",
+      "source_sha256": "sha256:8b2d0c6c77b1a964932ffab7594742785fd5f533789a738586f420c4fac40f20",
+      "cache_key": "e0db03d3055288a0ea12cd87afef2f890985585e8c23d483cd21c8601283bde2",
+      "source_observed_at": "2026-11-28T17:42:30.697478+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_39525851",
+      "candidate_file": "data/catalogue/candidates/ikea_39525851.json",
+      "previous_candidate_sha256": "sha256:1c0768a0b180edfdb3b22a5152be77edcdcc4ba71fa7bd21e96336eb6d85ded2",
+      "candidate_sha256": "sha256:18c4f5b0ead7a7b1c0a5ab62c265d90675ae824686b4a655595cd0aae3e7e659",
+      "source_sha256": "sha256:d706aea53989bf4f8a5d5860b602c24d5da5b4ea2a3b3fd6213e62077a6e9b51",
+      "cache_key": "504db6d95ebdd2d7efa085981de30b356065b5fa2a28936ca1cea44078b9a36a",
+      "source_observed_at": "2026-11-28T17:41:00.110389+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_39626765",
+      "candidate_file": "data/catalogue/candidates/ikea_39626765.json",
+      "previous_candidate_sha256": "sha256:08abf32d6e73f3b8d07f1b20c15eb47dff47cf52f16e7e8c60cc8ea98af0113d",
+      "candidate_sha256": "sha256:3cad18ceb43549405e64395f7de03fb1488779cef8682a11033c8e1c13065845",
+      "source_sha256": "sha256:2488d54ee5528c2e8a3f2868650235170439f2df64937718b576a30e005f61e9",
+      "cache_key": "127cd59f68a97e0989798bf3f76fa94ce0f1fa8ea608e1197a0ea028810660e2",
+      "source_observed_at": "2026-11-28T17:43:16.635680+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_40277143",
+      "candidate_file": "data/catalogue/candidates/ikea_40277143.json",
+      "previous_candidate_sha256": "sha256:53e5fd4f76643c1b97fe50e4fa5d86f7e1fecd6ba1eae8cb40674c751feb6a4a",
+      "candidate_sha256": "sha256:c118f4430929d167192c00f4a7c1864da63a5d0dc14005e4157fe97a3bdbe49e",
+      "source_sha256": "sha256:45896e63781ec5fe7cc973ba6a821d4f3a85ae39f7a4128a272e51f62056aecf",
+      "cache_key": "02d87b9b41e1aee4c1d0d42844dfaf5b31b7dba15ebf79215588df7e8e7cdbcc",
+      "source_observed_at": "2026-11-28T17:41:58.269712+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_40301223",
+      "candidate_file": "data/catalogue/candidates/ikea_40301223.json",
+      "previous_candidate_sha256": "sha256:7f2fae2594d616e6245cb883354bcccff348e0c2977fe37097a26e59e220534a",
+      "candidate_sha256": "sha256:4bdcb9306aadf76cfb9953a95080e307cc3406f6f2b6dc1081b427673297bcac",
+      "source_sha256": "sha256:17a75b0d19f10b187367ce450e9530f1e0642e8d23bdcd73cfa3503b4972b123",
+      "cache_key": "0a06aba4b7f4899f77b6d6761d07bfd9166f8fa526e2333cb92283470f4c0eb2",
+      "source_observed_at": "2026-11-28T17:41:55.209364+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_40395245",
+      "candidate_file": "data/catalogue/candidates/ikea_40395245.json",
+      "previous_candidate_sha256": "sha256:b4ecceb829675dae96c951995e34d3c80ce9004adee33e8c5b964ad18be1e18c",
+      "candidate_sha256": "sha256:1414a98464c0efcfdcde4917a34508fc87e2e366ebf14260b5deebf48923dc79",
+      "source_sha256": "sha256:bcb00ca862873e3ee7dcdd9a017a5e399d47189c95c68b5d34036d29a5b33f49",
+      "cache_key": "c6836393bc183aaed8adc595df4aa7e18eb18c7eb97ce4c9e290bdc69200b0d6",
+      "source_observed_at": "2026-11-28T17:43:10.024904+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_40503546",
+      "candidate_file": "data/catalogue/candidates/ikea_40503546.json",
+      "previous_candidate_sha256": "sha256:8e2e073e610a4b54f597fb61b9bdc692b51f99b274c2216837cd1a34960a165b",
+      "candidate_sha256": "sha256:9d8c68d9755dfe9e4b613c2464ed38845f55744c02fd3f17fadd3ad87aac809b",
+      "source_sha256": "sha256:8f1d19a273da0e9990a1ec3bdcbaf529248ee634ad644a03d962bc4b90d73074",
+      "cache_key": "c94fd01b3247be11f5c609c767eb711744455e582e4557a8828b9efb02766bbd",
+      "source_observed_at": "2026-11-28T17:42:08.484148+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_40594928",
+      "candidate_file": "data/catalogue/candidates/ikea_40594928.json",
+      "previous_candidate_sha256": "sha256:535b05f3016db1d142aed9c4b67260d123ce4b0e09135e50730cb876e031db2b",
+      "candidate_sha256": "sha256:1b7dae330e5db560a8ad4f6d8c13b4ec11cc13f238ad49757e69226c4587b673",
+      "source_sha256": "sha256:0a1daaa4709467fdefa206c9cc5e25cef9907034e566ec40d22dc792a2f8b980",
+      "cache_key": "574ae61136120edcee496b5503e899ae3c7b22588d263257f0428417c1180b8f",
+      "source_observed_at": "2026-11-28T17:41:53.685141+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_40596159",
+      "candidate_file": "data/catalogue/candidates/ikea_40596159.json",
+      "previous_candidate_sha256": "sha256:9448781a30061cd524fe500f200b47a0f67e13987a83279f0d2fb5eaaaf56b75",
+      "candidate_sha256": "sha256:72c366686c321935d2daf0eab5a25f0fa59548d158e20d3b2eb36efaff2bcaf4",
+      "source_sha256": "sha256:9d17d3dbd035047ad5d3fd556770455a797cc96142bf6048cff68aa081c613bf",
+      "cache_key": "34dd3c93f1562c7b713bd8adb6cee102252ce253c6b639955e62fdf2a10b18ba",
+      "source_observed_at": "2026-11-28T17:41:59.864453+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_49508200",
+      "candidate_file": "data/catalogue/candidates/ikea_49508200.json",
+      "previous_candidate_sha256": "sha256:17598513a4d3ea3c984b542e084cd96b034c419f6272c75e79b45b990ea340a9",
+      "candidate_sha256": "sha256:10cb600bc378305ab7014bbc3bb68c884a8ec82aa5466671bf57ef62a81d0815",
+      "source_sha256": "sha256:6e8b9035f8ae13661708874bcc1a27ae0d4d7fa18f169fe4446b30e622c224a1",
+      "cache_key": "230633afd22c15df9226c99a9c293fe603c143278320c4ce1fd76dbec71af78d",
+      "source_observed_at": "2026-11-28T17:41:47.275664+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_49528118",
+      "candidate_file": "data/catalogue/candidates/ikea_49528118.json",
+      "previous_candidate_sha256": "sha256:59361f07b9506bb9bbcfab7b2115cf61341757afe243c097191731dccf3cb6a3",
+      "candidate_sha256": "sha256:932fdb18284ccf9a2d2ec7528abc593de2d197eb395122c0093bddc4b27dcf35",
+      "source_sha256": "sha256:be0f2c0be853a8702de1299a4f74c5434c769d0d5998ea80bd1feb39e2f80072",
+      "cache_key": "d7eee507f4167dfd42620b52b85d7dd538778cd4f4956a8cd3de194d09714df2",
+      "source_observed_at": "2026-11-28T17:41:16.328217+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_50308686",
+      "candidate_file": "data/catalogue/candidates/ikea_50308686.json",
+      "previous_candidate_sha256": "sha256:d39dba7606eaba62be3ab66202f898ae54c61ba0330d43a9471638ac51114fc2",
+      "candidate_sha256": "sha256:4e1cd7b4af33ed1cd135e0e38ee3c5e6c2fd7d6233a31a61dbf52ad968ff0d16",
+      "source_sha256": "sha256:05438d05968e499755409e31ea359dd1679d9e786332cb624ce33e4969f3f22e",
+      "cache_key": "7e4f9cb7a8908b0062c6d393c4da981d5598f0fedd93f006c5cb6671b5796c27",
+      "source_observed_at": "2026-11-28T17:41:50.359636+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_50508652",
+      "candidate_file": "data/catalogue/candidates/ikea_50508652.json",
+      "previous_candidate_sha256": "sha256:a8b2968890ac0f11d3b1ba0005e9d72fed1e3b5e619e04370e1ec8903c1d11f0",
+      "candidate_sha256": "sha256:ea989975a108225c3352ae57f9f7feded0539720635d77e7b97c92889b315364",
+      "source_sha256": "sha256:c0f8d9acd7383cfba49d49eda83620837c98a30d67af58b215740cee92f541d3",
+      "cache_key": "acc553b3b12774472a6645187007cf27988e83c46c152fa1e1d739b80a1d47e6",
+      "source_observed_at": "2026-11-28T17:42:13.201186+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_50573591",
+      "candidate_file": "data/catalogue/candidates/ikea_50573591.json",
+      "previous_candidate_sha256": "sha256:d28f434648f4e09f3e23c728f31ec24ed7b90991ecd443e287c71a40fbb02457",
+      "candidate_sha256": "sha256:9fa36e13f827af7a2f7a549de325b237433387a3f2b0765c73314346ac6eeb1b",
+      "source_sha256": "sha256:df3f5db11f1b02478c5983648d636c0bb21d2d336f88e2e33f231b64a1485da9",
+      "cache_key": "3767a768cb48eeee034627cfc20eefb8737a0fd0772de67b798608aee5bb9a0d",
+      "source_observed_at": "2026-11-28T17:41:31.102644+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_50609750",
+      "candidate_file": "data/catalogue/candidates/ikea_50609750.json",
+      "previous_candidate_sha256": "sha256:22ad57f72f85fad5fdbd074a740a9c12fe21978a65471822001bfc11a56a761b",
+      "candidate_sha256": "sha256:406fd5c8b61397fb4e4575ff1e8bbda23b3066cc0b0002efb13408dba972f98b",
+      "source_sha256": "sha256:cce257c5a54b8a088aff04cc231a3909c4297972a1ef3b41fd9af3d2b72c3fcb",
+      "cache_key": "303a359494578b11ac5e49412ba418f2793e9897ae167cdfe9d3db58fb489332",
+      "source_observed_at": "2026-11-28T17:40:50.885721+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_50626250",
+      "candidate_file": "data/catalogue/candidates/ikea_50626250.json",
+      "previous_candidate_sha256": "sha256:db3947422c3c1638c4f60a18bdbe678d8a825fa31b3f9b2b72d6635c94045555",
+      "candidate_sha256": "sha256:c9acd90fe4fca4fedfccfe3425ef6d8ee78f79e7ceb901335658bebb75353044",
+      "source_sha256": "sha256:636f938e18edb27664be6033a8d5e45c37cf43679fb92c1c741835f93d5b2577",
+      "cache_key": "667ea0d0a05f234ecf1f6b21e1b326ab5e0fd6da44ddf6409e532ecc1b42d9f6",
+      "source_observed_at": "2026-11-28T17:42:21.427740+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_59099136",
+      "candidate_file": "data/catalogue/candidates/ikea_59099136.json",
+      "previous_candidate_sha256": "sha256:dc0f3547a68e5f51236ce30b4ccf1d848f31e3185d335f3c588666c9bc539c6e",
+      "candidate_sha256": "sha256:d8bdf1a0f4b66f475e04a79a79e356eb3e737d5a82fcc4113264d3d50629cf33",
+      "source_sha256": "sha256:f3ac20dbfe53fca7977c38f320398b16b950d085cce504660ba224d081a677e0",
+      "cache_key": "a3ac5d92dfcea6d6f73367c5330207b838e62d3a4a51c7e0bed46c51a5bf4c6d",
+      "source_observed_at": "2026-11-28T17:43:00.664144+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_59417252",
+      "candidate_file": "data/catalogue/candidates/ikea_59417252.json",
+      "previous_candidate_sha256": "sha256:8b9d4958c86428f1ac7962a5a987027079db1df1cc4957793c5dc851686a57d3",
+      "candidate_sha256": "sha256:f218ad6cdcdf621e93f2eadb50b81d0b62c1f899d64c1a8c0754da67294ec711",
+      "source_sha256": "sha256:5c8898eaa483b2d35ba269181d5c3165244015049d7861f94b957db64bb03b0f",
+      "cache_key": "11e220fde9bc755595d2a305a1f4db45d83e05f215e364b802714495dfb577a1",
+      "source_observed_at": "2026-11-28T17:40:54.235575+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_59481667",
+      "candidate_file": "data/catalogue/candidates/ikea_59481667.json",
+      "previous_candidate_sha256": "sha256:b04d2098c86b7b38f982fa4a1121fbc54ee845c14dd281f0e39e681e148ff581",
+      "candidate_sha256": "sha256:cd3eb151bfcc7489ddbec6b12289a658098cb3d5a0b122cb55aa16b9eb6822e7",
+      "source_sha256": "sha256:2e17463e33c7cacd9c45e87c51f792bd17d50005db10417625d7dc055184b66b",
+      "cache_key": "dbc921fe5559b03b2150fba0d1585d4dc419064743d4e9f57da2aadb9448fee2",
+      "source_observed_at": "2026-11-28T17:40:52.598171+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_60214159",
+      "candidate_file": "data/catalogue/candidates/ikea_60214159.json",
+      "previous_candidate_sha256": "sha256:8466b6262f6a31a2016bc5f26f24d86316cb1619bae5cb8ed0a87f22e658cc4b",
+      "candidate_sha256": "sha256:a8a3e5d63353fdb7752181fa1961edca3c3d03f93db9d768e555df270e7be9cb",
+      "source_sha256": "sha256:e9a98f017663feedae52960f069de4dff22ec5c9b32df80aacad10a35768177b",
+      "cache_key": "2ecf1c36cce173d2b303b4fdadcb4505cbd5d39d53aee1db0b9b0698fa8fbb82",
+      "source_observed_at": "2026-11-28T17:41:12.957686+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_60407271",
+      "candidate_file": "data/catalogue/candidates/ikea_60407271.json",
+      "previous_candidate_sha256": "sha256:e19db586879f99c6fff19d9cea1012674c7f65134b67e83c3d423c495a210a77",
+      "candidate_sha256": "sha256:1c711602bbc89bf1fc5726a8ecc03c71445fc34e8ed25115c17c464382fe129e",
+      "source_sha256": "sha256:7d3e146e7cce5722ddad80c9a76d71eca4d4f66115d11fe9505ba0c0646706ec",
+      "cache_key": "5b719942f1ca50d90552432d684d6eaa1bdbc1b61fb86e2a35c5abc94e8a45a8",
+      "source_observed_at": "2026-11-28T17:42:27.360228+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_60413502",
+      "candidate_file": "data/catalogue/candidates/ikea_60413502.json",
+      "previous_candidate_sha256": "sha256:7c85603f1e880547ba24c7d02a63f1b97ca552c2de3ac18afec0158295c2278b",
+      "candidate_sha256": "sha256:7584f673e494db607530161b80de6a95133f3a6ad69e4c09074ddb814e2ae827",
+      "source_sha256": "sha256:5b61444d503f36c4a597516081f84ac658dfe6d710d34e813b96d94f52cbeb95",
+      "cache_key": "0cf0349c53a1f95fba87f65542246d198c46d3a2afeabe2794e5503cbed3fab5",
+      "source_observed_at": "2026-11-28T17:42:14.620234+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_60484764",
+      "candidate_file": "data/catalogue/candidates/ikea_60484764.json",
+      "previous_candidate_sha256": "sha256:1400a6382eab1b31516d6cf5734b21cccb2af69a180aeaf6dcde837c179a10c4",
+      "candidate_sha256": "sha256:f677f36cf0cca1144f8c57103324e71aed49fe16ec5d82438e225531e2f9dcab",
+      "source_sha256": "sha256:5e9e1964e3d9d4a1c7c7e20c0ac13a3086ee027e94f721fd85b9db03d1acda3d",
+      "cache_key": "2231bec1853b1eeefb610083b8747d1c2ad4f3cf629c0b47e5b719b8355e648c",
+      "source_observed_at": "2026-11-28T17:40:57.605906+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_60493546",
+      "candidate_file": "data/catalogue/candidates/ikea_60493546.json",
+      "previous_candidate_sha256": "sha256:acd7c8de5fee037d28942ed4158a9de2e03277c897ed84889b6a7694d16e88ff",
+      "candidate_sha256": "sha256:eae11da01fc0c8b991b1e58885b465f43e924dfc0f889b0c6748e05bbc87f617",
+      "source_sha256": "sha256:82a3c106a59bb9d4a651ad14f354cd99653d4639893bb288bbd192a9d278e708",
+      "cache_key": "94fc46acb2e08bb455654a53b48f02844d995587034590332163bde8a06c5f6b",
+      "source_observed_at": "2026-11-28T17:41:42.263434+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_60538955",
+      "candidate_file": "data/catalogue/candidates/ikea_60538955.json",
+      "previous_candidate_sha256": "sha256:ad375c5410fe9c63c416b66fba2c8d79d8c8d49a359927e45c23ad4b1f2031da",
+      "candidate_sha256": "sha256:5035a04405d6b84ad8d997bf3c67253e5dc61bce587df61fe7c704f9c6be9f72",
+      "source_sha256": "sha256:afeb0909cedd61161af9eb4cf481942bfe0033162756c42929c1c82331bff7d0",
+      "cache_key": "72df02c2232017dd5436657b9f7361898ea25b508cbbe3e61b84da7b874f24d4",
+      "source_observed_at": "2026-11-28T17:41:26.137414+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_69416884",
+      "candidate_file": "data/catalogue/candidates/ikea_69416884.json",
+      "previous_candidate_sha256": "sha256:d5b628a499ea105a2e88552a8f5bd58b8da2b96fdad7c49f9555b9ee42c8f2b0",
+      "candidate_sha256": "sha256:e87cc2f3ed75a4d1ccaac1e9f84b9696b393d85b705c0dc7cb187b2f1176ab72",
+      "source_sha256": "sha256:f15964eb8d1fc8b68970fcf3161d9dbe48350898c452cedbf7ade47a9137b01f",
+      "cache_key": "2884da9a7c1d6ccd4268c5069078508779be9c7b41a59166fa30f535ba37d874",
+      "source_observed_at": "2026-11-28T17:41:11.184996+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70214192",
+      "candidate_file": "data/catalogue/candidates/ikea_70214192.json",
+      "previous_candidate_sha256": "sha256:8ae70a5221885780322b7bb7223c45a66386f1ebdee2b3d932eef3f7c3830bce",
+      "candidate_sha256": "sha256:6a3899d7a3d672cc232b882f7795b63779b3e8fee7b68d2a14c2dda3a42b725b",
+      "source_sha256": "sha256:c4bef62de951c5887a1be314e8d8df63efa357745f27fde7517578c7513ace76",
+      "cache_key": "adec4e6d18125d374622499d767bde7fa3816fe5802fcac7fa3f4a6a12ed3bef",
+      "source_observed_at": "2026-11-28T17:40:55.659080+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70261131",
+      "candidate_file": "data/catalogue/candidates/ikea_70261131.json",
+      "previous_candidate_sha256": "sha256:a8bc675f491f9a555c772c32ae5511f22d05a9e63b663bf3dd6d4791c59ba969",
+      "candidate_sha256": "sha256:81952fe74d6569777f579b59b733c321ba78189e5a6f6ad679b3b60678790ee7",
+      "source_sha256": "sha256:f24fe2049daa3eaa4d9ab5c2a357fd8abc10d120986b0e70bf85fed88ef400a3",
+      "cache_key": "961d9331b2c3ebbbb14730df34a0bf38f76f7472b66880a5664af33a192b79a0",
+      "source_observed_at": "2026-11-28T17:41:56.621998+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70261150",
+      "candidate_file": "data/catalogue/candidates/ikea_70261150.json",
+      "previous_candidate_sha256": "sha256:96ff11133051cb1ee30444eb98dde8d3752fd6992f87ac580b0a20f55ad36c8b",
+      "candidate_sha256": "sha256:c21992a0261bfce2ae051ce949bfc5dd895f871c8eb938b5af0ae6052749c3d7",
+      "source_sha256": "sha256:8fb4a2068765562013923e64090615661ba9cbd4d282489c44ab05641d67b77b",
+      "cache_key": "2fac02e0b7aa2fb74f8e6ce9be1657a2f92cbbb35cd40a0a9422e8f265d5cbdd",
+      "source_observed_at": "2026-11-28T17:41:40.691870+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_70367458",
+      "candidate_file": "data/catalogue/candidates/ikea_70367458.json",
+      "previous_candidate_sha256": "sha256:74a03ef1add5d17180fbc1ee3eba8bbb24c9d190d0a055fc15e70741b8ca0c9d",
+      "candidate_sha256": "sha256:f70195a8e9b867746d255aab65fa5a5f43c952d9dee01b7a21b390906665b1ae",
+      "source_sha256": "sha256:4187df11188c5c870a1bb9705de94a76165db8b60feb47d0621bbe71def3093a",
+      "cache_key": "6c7fcbc6183fe674ce135c0a59b12eb6d267cf4343129cd9cce05b7e6cce77c2",
+      "source_observed_at": "2026-11-28T17:41:22.418374+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_70453762",
+      "candidate_file": "data/catalogue/candidates/ikea_70453762.json",
+      "previous_candidate_sha256": "sha256:0e03a6543f723bfed32d3b61d154cda52887cd4d1e64f38bc52b8d15da34d9c8",
+      "candidate_sha256": "sha256:0da291e44fbe3df8a646216b071ee2dc8c99c3e0e779798a06469b2f22f06b06",
+      "source_sha256": "sha256:3f136be5cd5467aab6354e3d4afb5da325b7ca83c6276d982c9344fba613013d",
+      "cache_key": "5e49f302a98d32fedd13d734cc9245778a5829bf75704102f7dc12b13de10282",
+      "source_observed_at": "2026-11-28T17:42:33.797961+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70489389",
+      "candidate_file": "data/catalogue/candidates/ikea_70489389.json",
+      "previous_candidate_sha256": "sha256:6e10081d17f99b5c145aab4a420f4fc6926d4ea12c30e58698549427786d2b76",
+      "candidate_sha256": "sha256:a873f9b5a4a6866768e31e60bcfac8b01d3e4c627394d1c0ea466114a6ca1485",
+      "source_sha256": "sha256:c4b32eef556e5a2ae5b5610b8f5912f0c660616adb46e75604abe5388b20e688",
+      "cache_key": "1646c3e450a6209f6d74c8af9f3f8faeab47630472ea36f5ffe2b866cf4dd2e6",
+      "source_observed_at": "2026-11-28T17:41:39.118964+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70492202",
+      "candidate_file": "data/catalogue/candidates/ikea_70492202.json",
+      "previous_candidate_sha256": "sha256:093f76b5dc7ccebbffa55aef141eaca45863c6d58c535d0a529a57316a1b411a",
+      "candidate_sha256": "sha256:053d018bc75d157d56a71073bc490c73adebe65be200cf3f9e5aee5efedb5402",
+      "source_sha256": "sha256:87c8f9dc58f57221cef08a7d39c7ed9c2590d774bf25316d874f91943cfa09b2",
+      "cache_key": "d4e92a522485a929f6c7ecbfddeb9bd9e032b3093fa007874148e8eb6dd5589d",
+      "source_observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70593606",
+      "candidate_file": "data/catalogue/candidates/ikea_70593606.json",
+      "previous_candidate_sha256": "sha256:df61ca755dee77e2b99533e49b448291568d09447c5f3444f92e94004d15c0f0",
+      "candidate_sha256": "sha256:07c02c10876b881b48a884887c85a450c20ef4d9f39bd94da75d1d6271e79b50",
+      "source_sha256": "sha256:63aceb778142f7243a8058660f1ce2a113f7d3678628b61b3ee97a56bfb97512",
+      "cache_key": "1453645f2ba060e815b195695f1541a7aa2b3ea9367f54b84a724c2cf64ad93c",
+      "source_observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70609914",
+      "candidate_file": "data/catalogue/candidates/ikea_70609914.json",
+      "previous_candidate_sha256": "sha256:80e302fc801de42808d34a35443b9459a99ea7fa8aff57ca2257a0c0b1e96e1b",
+      "candidate_sha256": "sha256:f75a7ebe2e30c4832185f59a69f4bb49d1e320406a98e97c3d7eee6f7cd2b977",
+      "source_sha256": "sha256:a6dbe1952009a74540afcfd82e60023c0482fe2e17ed7181fdc31d0049f96cde",
+      "cache_key": "433d4686092d12749039426d9a57684c6465dc3cf1401f42e9103561bb6a930a",
+      "source_observed_at": "2026-11-28T17:42:49.034231+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_70610738",
+      "candidate_file": "data/catalogue/candidates/ikea_70610738.json",
+      "previous_candidate_sha256": "sha256:5a16fd8bb796af7841d8bc34f0ebef0ed6172083d306b135beed4507d585627c",
+      "candidate_sha256": "sha256:da320cf0374b7423f54c1f688c9fd47d5a17f3caed0fd89d2a48da1f9c2e0b04",
+      "source_sha256": "sha256:fdd1e5786e189687b84bd98c1b08c2eeafb8f9e3dec836db938033cdb2e266a6",
+      "cache_key": "32618c23f7568a18847fd18ce682065e46123bfd4e71f30eb3bbfa64fee4f2be",
+      "source_observed_at": "2026-11-28T17:42:47.278172+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_79211702",
+      "candidate_file": "data/catalogue/candidates/ikea_79211702.json",
+      "previous_candidate_sha256": "sha256:3ec35fc7998e91f03093a9763c8a483df261774a2d8629e8ae7f4644df413ef6",
+      "candidate_sha256": "sha256:e01bb4f25148ff6c4afe5902390b8d1c6930029846e5c9383eb07f31cb6ec8db",
+      "source_sha256": "sha256:8578030c72fbd8a31239e5bab3dafbfa89e03336fd4110f70ce6b7f2ccfd6964",
+      "cache_key": "2f8b2da9d2e2dcf48255b399ad84d489c4ddd073a9822509de9269495650a305",
+      "source_observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80400476",
+      "candidate_file": "data/catalogue/candidates/ikea_80400476.json",
+      "previous_candidate_sha256": "sha256:60cbf46d5ecac96671db71ac567831822319907c695bb1aed67815023af3f192",
+      "candidate_sha256": "sha256:ad1bcc31072ee2b502dac0171b6735d388b7be9b61f849f6d20ab1f7dd85caab",
+      "source_sha256": "sha256:e942cf298a488d3c497bc2a5905bfe42f6b2168e161c42dc83805ba08714cd2a",
+      "cache_key": "5754f6b7fe4584db3bd1dfc6cb68d87f7172a4b4eb341bc82e282ec7132c0793",
+      "source_observed_at": "2026-11-28T17:42:37.327335+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80458976",
+      "candidate_file": "data/catalogue/candidates/ikea_80458976.json",
+      "previous_candidate_sha256": "sha256:37448a73a0adff592b0b7fa3507c3339427da0436f4313b55c74ce6838d65851",
+      "candidate_sha256": "sha256:f9257e62a116031180c28d8b2db7a86cfe188dcdff9635f82995e2c16d67f50c",
+      "source_sha256": "sha256:9b0cf703ac4c1a6c925542697fe50f8e7c76bc69aaba6c22bcd19d1f9d231552",
+      "cache_key": "4aa03f367fe83bb5dfc2884b1d213202a53f2595d17dd20494282d921af1446b",
+      "source_observed_at": "2026-11-28T17:43:06.862137+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80484763",
+      "candidate_file": "data/catalogue/candidates/ikea_80484763.json",
+      "previous_candidate_sha256": "sha256:e3f0bea503c20cabaa6102064c06271b4c0b6f1a33e79d203cb61cbcd43d15a7",
+      "candidate_sha256": "sha256:3bf21a7c3d5a2de2615d05803464bd92163bd81f7763079b8fc33dfff0284b51",
+      "source_sha256": "sha256:af7084ecfc34913d4bbadf80ffde2a1631bb3955e82c058b8b397767d2096d4b",
+      "cache_key": "7dbdd8eaf2024c44391bfe01ddb9c04bb7efc88dda38a5238dfa2aa57d516903",
+      "source_observed_at": "2026-11-28T17:41:14.720736+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80507627",
+      "candidate_file": "data/catalogue/candidates/ikea_80507627.json",
+      "previous_candidate_sha256": "sha256:b8cd736fdd52083e4956b632f6ce69c9eb594dccc427b51088d22946dff23b4b",
+      "candidate_sha256": "sha256:2af97e5e627951c8d903a70644f012180fa70e7e18454b367197f0f96de226d1",
+      "source_sha256": "sha256:10e8c023c836668eb359aa282115c8ad0155e18395996ebc1afa973319cf44d2",
+      "cache_key": "643a951d6134a3d22db00647e310821f203eddcc32b09a08e4f5401d2db564c9",
+      "source_observed_at": "2026-11-28T17:41:19.222619+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80508641",
+      "candidate_file": "data/catalogue/candidates/ikea_80508641.json",
+      "previous_candidate_sha256": "sha256:ac24be36f053a2b7f83094213b0e3a185cc1b3d5173335a3fa1e0e69fbfcd4d4",
+      "candidate_sha256": "sha256:792579c63fc27d423878468f9b8322b6a8d5b46123eda65e0b7041b96cf74e4f",
+      "source_sha256": "sha256:1a6ace52f8975cfc1315d63dbb0538dc62d8825f1e3faa95bcf24de6e1ea6fa9",
+      "cache_key": "1936e7c6628cba025fe7a41f2417d09be6bda7cfce12e485fef30f66dbf85347",
+      "source_observed_at": "2026-11-28T17:42:16.447577+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80510639",
+      "candidate_file": "data/catalogue/candidates/ikea_80510639.json",
+      "previous_candidate_sha256": "sha256:21a06a07cfed23f19153892a0f256c5002a613f2812a3b4f5ace6c16ef83e38e",
+      "candidate_sha256": "sha256:dd88521ac8a65cf98f0f4719feea2b3ae720ff35ad0e8ed994c7efec3b2ab522",
+      "source_sha256": "sha256:3ddad599e34ffc3a74a0b64af91179bd8918e0091a3ae9ca6a991514cf7e3bdb",
+      "cache_key": "1becdce49a2f00a382ccfd2edfd6694549221f710580d3a2d4c9754bb4ee89a0",
+      "source_observed_at": "2026-11-28T17:41:29.470593+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_80575881",
+      "candidate_file": "data/catalogue/candidates/ikea_80575881.json",
+      "previous_candidate_sha256": "sha256:c3018d2574f306e194fe9137ca79856fff0e76ade49d921a3c24309007cd05c7",
+      "candidate_sha256": "sha256:7186c3c41997e1078b78a28727e01545384df2854e169a4b91a69b5d1a222204",
+      "source_sha256": "sha256:2d180331a578026f159088fdafe418843744f0ae5a446caedf993c8cad70986f",
+      "cache_key": "91d9e975015ee2eff284fa3bf2a129eda37c46c4c766126a7995ddb639735602",
+      "source_observed_at": "2026-11-28T17:42:24.374778+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_80608122",
+      "candidate_file": "data/catalogue/candidates/ikea_80608122.json",
+      "previous_candidate_sha256": "sha256:9e675e704f2464edd7fe4e4df6fca8080efad948db0ee1a303917d0461996570",
+      "candidate_sha256": "sha256:e449a60a175d8e1f3ecd6f66cd9083a73ddc973b4ebf58810c4cb627218a2b9c",
+      "source_sha256": "sha256:458d0eaa8661c2a0269f87d5b980e028ee0c650056f96c7d8917a064335b8005",
+      "cache_key": "5d0a974ba839c041da186720498e849c805d855bb574b4579bd5ed5e0cab13c7",
+      "source_observed_at": "2026-11-28T17:43:03.901669+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80609744",
+      "candidate_file": "data/catalogue/candidates/ikea_80609744.json",
+      "previous_candidate_sha256": "sha256:06dc00f2594e4f0728e24f4bf6014ff6e096bd061c96e4a3f55184e7aa098125",
+      "candidate_sha256": "sha256:bada668c33c5a4c6161c48f2392645923704c03b1b779f164695b465a109e213",
+      "source_sha256": "sha256:a7326b2d0fdabe03433286d80e0584c14459f50b4fd3f3dbb196264173354ce2",
+      "cache_key": "cd142838b00c2788dcf84667c1d2a0d1bff602bf93fd98498b596c14e3de3584",
+      "source_observed_at": "2026-11-28T17:41:07.374279+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80609904",
+      "candidate_file": "data/catalogue/candidates/ikea_80609904.json",
+      "previous_candidate_sha256": "sha256:acd9486b33a423f037ab8dc047edafc1d7160dc95e1ebb08c5be847a282db580",
+      "candidate_sha256": "sha256:fd3be658f898a48ff29d5d533d68e952ad89307deec007fe0a5ea86848676996",
+      "source_sha256": "sha256:e01bd6cc9cbee6b7e6a92eaab3583c4f9db00090c49d3a7be78cc12fff5604e8",
+      "cache_key": "7ae3998177f8d19e83ff6ba5e92bfd4f7a51209b692bcfe007df3b5557ae3d2e",
+      "source_observed_at": "2026-11-28T17:42:38.886174+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80613393",
+      "candidate_file": "data/catalogue/candidates/ikea_80613393.json",
+      "previous_candidate_sha256": "sha256:f12c53337b0b7432359f8e0b491ba34dba43da2bb921f121263663f9886d23b9",
+      "candidate_sha256": "sha256:a924187829896d0b4fb90aa5a301a3d27258765a9400300b7aa914a7b1430e66",
+      "source_sha256": "sha256:1c4300b8fbac93441fdc01d847601193451b981134df3f6ef242eaa4297410c4",
+      "cache_key": "037390577d7e8ddb641363e1ca0065bc625fa23511a797c9f45f608d81dd0c88",
+      "source_observed_at": "2026-11-28T17:41:48.722248+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80627149",
+      "candidate_file": "data/catalogue/candidates/ikea_80627149.json",
+      "previous_candidate_sha256": "sha256:c94e642f8a42ea7f46bf364f799f158b68f1c53535e139753a91d1d960f86c25",
+      "candidate_sha256": "sha256:30d318165e541cbe800206a9ea4a9f609ddcef9ac5455f8b9089c748ce136632",
+      "source_sha256": "sha256:2b3033872977ec45e40ba043a3ac31cc78a5d8e3f53ffbaabed7458da6954de4",
+      "cache_key": "011aa17c2dfa9db640d95192186e5bbf2ad43852bd417e8542e0734fdad1f700",
+      "source_observed_at": "2026-11-28T17:42:40.628845+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_80630477",
+      "candidate_file": "data/catalogue/candidates/ikea_80630477.json",
+      "previous_candidate_sha256": "sha256:3c2d365a06f055f03184a3808c05e4e970e03e296f3af77dbd713a953e7e0e65",
+      "candidate_sha256": "sha256:42c6dec00237288d4125fbcc7bd4cb75b32fb21fce2968e90d0af3babe778423",
+      "source_sha256": "sha256:78f2e5c34aaf1125af33ee6c510456075422eff388a0e8870f231710cd3d2dd4",
+      "cache_key": "72d8c360dbf395384fb30eee5168a09a2756506b67d34829f5af432d81e555f2",
+      "source_observed_at": "2026-11-28T17:42:54.111563+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_89177566",
+      "candidate_file": "data/catalogue/candidates/ikea_89177566.json",
+      "previous_candidate_sha256": "sha256:40a823a89682b38a6e3cff3277b9755afd87433014865fa1a038e302371b77c2",
+      "candidate_sha256": "sha256:33c32968c4679e7c212d0028a5b5edc4ce7cc1d4df459ad42f1114093b27eb47",
+      "source_sha256": "sha256:127b0565b249da134eec200602e8c364781b25c0f5db94411ead6287dcff1948",
+      "cache_key": "f5f14981b0ed4d95926578762335c33b6fa4b1b1b700d3f9960b0817b64eb2f5",
+      "source_observed_at": "2026-11-28T17:41:33.015163+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_89227731",
+      "candidate_file": "data/catalogue/candidates/ikea_89227731.json",
+      "previous_candidate_sha256": "sha256:d567375ac953523d3201a11c207f0b292cd38f0bc96e006146d8a129f0be50d2",
+      "candidate_sha256": "sha256:f4c8b649bc9dddf6a6b827e8dcf5686ef2c30276187c972e5c9ca1b224cab07a",
+      "source_sha256": "sha256:f584e62a9b918fbbbe7af778b1887d3f8bf7d3e7761232577d11b2cce7f32b4e",
+      "cache_key": "7215438b8a62d72ab7217b5927b59d406646b8b27029701f8bca702db6473c32",
+      "source_observed_at": "2026-11-28T17:43:13.489361+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90301225",
+      "candidate_file": "data/catalogue/candidates/ikea_90301225.json",
+      "previous_candidate_sha256": "sha256:6555324a2e432e82a4091b20da4682638ab5bb903f41dc174734fe89f290cf80",
+      "candidate_sha256": "sha256:8e73e9ab0d419873fe8c3a95a879348574085ac8c17e50bbebe3c8fa9e71796b",
+      "source_sha256": "sha256:9c478c62a88c369bc516a0514d7f537da4937227848bf1b3be2920c82c02ff7e",
+      "cache_key": "3b08aed665fb2c2ec13235b00e8a0aba88fa9d7511f91b0f2d52c375e18e8612",
+      "source_observed_at": "2026-11-28T17:42:05.335913+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90349326",
+      "candidate_file": "data/catalogue/candidates/ikea_90349326.json",
+      "previous_candidate_sha256": "sha256:6313013e9d7da38a691aacaa0274759325f048e860cbe583c0605741bc5b9c76",
+      "candidate_sha256": "sha256:b257dccb19a4a6c05ee8e20401287fff2dc3e2de36debbb059fe0b6249945bb3",
+      "source_sha256": "sha256:ad3b1353e2b8a82a18d875a210f94d3c70320ead3bfb3c4a906cbf31ba8dfca6",
+      "cache_key": "ab84d13cff266dde9c246d19003ba99d24483f855fb50113cd86cb35a129afbd",
+      "source_observed_at": "2026-11-28T17:43:05.378586+00:00",
+      "evidence_sections": 1
+    },
+    {
+      "product_id": "ikea_90371765",
+      "candidate_file": "data/catalogue/candidates/ikea_90371765.json",
+      "previous_candidate_sha256": "sha256:ce01d6a64ef849ddfec143f627d51fa9d0f42c190613ea5917eec6ddf23f4cd7",
+      "candidate_sha256": "sha256:a4ca5b85bcad25a8aa00f6c1e06716a3937be10353a493a0d4d9d4542df48a3d",
+      "source_sha256": "sha256:fa6fa9e8f3625e9d1413a2470829a9a8f8aa0aaf18eedf5e976b3e07868d7016",
+      "cache_key": "3f9cdde58ea2eaf2d97e86f163903137370222a03f1f31e3781f0eb53c3c247d",
+      "source_observed_at": "2026-11-28T17:42:11.626267+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90493446",
+      "candidate_file": "data/catalogue/candidates/ikea_90493446.json",
+      "previous_candidate_sha256": "sha256:0f15fef98169e9b8e8267f2a23229974aba08194fdbbe97b084cc8f3e56606e3",
+      "candidate_sha256": "sha256:fd143b4e2651cea53dd76c0b08394e566cb6283ec572268a540ca27b62fe5abd",
+      "source_sha256": "sha256:02547168b414c735ff075052f6b1c1ea03270768ab8e3ca551f2480f6267c022",
+      "cache_key": "664b80b653417d59df5c33075247e5622693c83823a44834967e1a2a5a55a587",
+      "source_observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90493955",
+      "candidate_file": "data/catalogue/candidates/ikea_90493955.json",
+      "previous_candidate_sha256": "sha256:7dd4f97f30c3162c86eef3794b712e1475ad25e831c7a6cb6b8b630dbfbf76a9",
+      "candidate_sha256": "sha256:c9cbab6760854b972d24be15dd1e545696ee0060097e0dd8ecfb7b67cdbf2ce1",
+      "source_sha256": "sha256:308906e0010a9830acdc1195041e6ab654fda5404d6a2d22106a133e4e9aa492",
+      "cache_key": "36490eba8ce983959e647966560d8075bccbfb858f79b54ea077186209717520",
+      "source_observed_at": "2026-11-28T17:41:03.990959+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90507603",
+      "candidate_file": "data/catalogue/candidates/ikea_90507603.json",
+      "previous_candidate_sha256": "sha256:8ccc0dd53ce8a0c50ede6ea558f3b3caa51d2e8eb14e9afe8b28aebcf8c1d167",
+      "candidate_sha256": "sha256:7fc66b68be25f4e29d4d7f5010190f0600cae9b4320b21727981a7b0c737b5bf",
+      "source_sha256": "sha256:ec930db260d728a27b4e05c58ef7ac96e73967b2a22da7a108d94051587a189c",
+      "cache_key": "24a590c1548d91efb3e06d78dcfb181e923b5605499a7ec56e413dfcefeaefd5",
+      "source_observed_at": "2026-11-28T17:41:27.949802+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90571528",
+      "candidate_file": "data/catalogue/candidates/ikea_90571528.json",
+      "previous_candidate_sha256": "sha256:ebc98722702ee15f60413e2b4fb166f1de4cd013b3eb0b1f48f087e38443397c",
+      "candidate_sha256": "sha256:1368a9f8b5eb1f70832c3b3df23ce26fdf756902e7d907758558fd4161cf897d",
+      "source_sha256": "sha256:13faaf74f9b47182e340eae93fdae058de0002d8045460f46048e74fbdbcfa53",
+      "cache_key": "de4d53aeffd4196329a986b6e319d569ca4158d0d25a849d50937c65bb907826",
+      "source_observed_at": "2026-11-28T17:41:37.448293+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "ikea_90602803",
+      "candidate_file": "data/catalogue/candidates/ikea_90602803.json",
+      "previous_candidate_sha256": "sha256:d3b043556db0b531e1c553b52c040ee7458db4fa8e87cc4b5849f1f2c9a8a5d4",
+      "candidate_sha256": "sha256:613ba985a138ca3ed6f85dc62e6759660d947c1f82a4c8a7696ad33316275613",
+      "source_sha256": "sha256:f560172e34200b8ba2dfa1b461b7eb97b13955e5679c8606ebbb373952a7fa42",
+      "cache_key": "f8c765b4a75f018eb34a5c7683348dff0d44b38b717bdc465995f857aad12d15",
+      "source_observed_at": "2026-11-28T17:42:22.905422+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3601094",
+      "candidate_file": "data/catalogue/candidates/jysk_3601094.json",
+      "previous_candidate_sha256": "sha256:3a870f98c689555a5241cd2e9ed5eff55e2984be44be6afa42a6040dbaed21b7",
+      "candidate_sha256": "sha256:1105f7f0e8e7a284ae797949bf2edd510bf03a7aa7963f557a7210cfa5e82908",
+      "source_sha256": "sha256:f26a7ce54c5f39882af093abdbd542372e03cbee6dff07836200c35df25bece8",
+      "cache_key": "3361b84cd66bfd2e11f37757acd722ee6ee6799264fd1fb59b64131dbb8788d4",
+      "source_observed_at": "2026-11-28T17:41:01.144164+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3601264",
+      "candidate_file": "data/catalogue/candidates/jysk_3601264.json",
+      "previous_candidate_sha256": "sha256:5a3b995f99eb46ca844bd1ad9d3acd8087c458b2f0a3338c9a9c6b91e240db8d",
+      "candidate_sha256": "sha256:a7a81a2d0abfa90db8ed12c3cbd33a46f12e51aed76908100c574b4ddc9b895e",
+      "source_sha256": "sha256:ed2ae97d4ba83cd24b1b60d9b7c12976f918e3c5f4bb61636d7295532e8e1a1c",
+      "cache_key": "2ccb623289b3419f1909ab52b5c8a882ec5a5dd72072205c36e3d1d0905aec38",
+      "source_observed_at": "2026-11-28T17:40:59.899800+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3630134",
+      "candidate_file": "data/catalogue/candidates/jysk_3630134.json",
+      "previous_candidate_sha256": "sha256:bb4eaee76d8ad36fed0587d7356830167fc5d117b20b4e501196ed8c6431b199",
+      "candidate_sha256": "sha256:0b3fed3474b9a9b4f157425bf76373a622c09e730e65921ec2ca0bb3bba69f05",
+      "source_sha256": "sha256:7ac69d6f8f33fa27da5d9662e06b3c64c3ee6b4f5248b6f88ed29f18695bce32",
+      "cache_key": "8f97590356845c631ed3084642782a3d141bf64bcf3091986bf3327bb96e9cf6",
+      "source_observed_at": "2026-11-28T17:40:53.312346+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3630135",
+      "candidate_file": "data/catalogue/candidates/jysk_3630135.json",
+      "previous_candidate_sha256": "sha256:363c497939d3f53ca9075e904b6e74ad1c97b7d772afe4d1caa8fee456d11306",
+      "candidate_sha256": "sha256:5ed13b4226d6187d29d957176d55fb1764b0bb1a5617bf2233e598eb2d04e54e",
+      "source_sha256": "sha256:ea4949b601fd3a54766fe4108431048c985505a519069c465f7fda389e18f7dd",
+      "cache_key": "c9982251b12af09ee4ad361521149953edad8244b9135ed9fc8cf9f88c091a70",
+      "source_observed_at": "2026-11-28T17:40:54.693682+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3650044",
+      "candidate_file": "data/catalogue/candidates/jysk_3650044.json",
+      "previous_candidate_sha256": "sha256:87259953ab784bef1c18dffef2009fd9018c929343e8d5ce8d7b19a9515c45c8",
+      "candidate_sha256": "sha256:a797ad40857cd5f82c848a9bdcd0c8437ac2bfbab18aea3f628e5c16648ebc3a",
+      "source_sha256": "sha256:2c678fe0338786ead98c7510dd4b4d713ef1431e0150ce224c9a443cfaa6c782",
+      "cache_key": "618b55dfc0ee5da595d319bf10c771f98d3ce07968d2559957f374b94b845a8a",
+      "source_observed_at": "2026-11-28T17:40:57.280377+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3650045",
+      "candidate_file": "data/catalogue/candidates/jysk_3650045.json",
+      "previous_candidate_sha256": "sha256:45e9004968749f7e6c832db697960dd0896d748c6882a1bd3fbe278e1238747d",
+      "candidate_sha256": "sha256:31db480c99a8feec3e47b0407fcd15f0a67258782b1f01daf3884ba0e22541b8",
+      "source_sha256": "sha256:c94bd033eb7730075bf6e12bcca222270298c4ffa58bb975971f8fb654639230",
+      "cache_key": "bee83fb6c84e20e854fcf199533ebc0904cbe2380b25d43d197e657fc7a9691e",
+      "source_observed_at": "2026-11-28T17:40:55.927403+00:00",
+      "evidence_sections": 2
+    },
+    {
+      "product_id": "jysk_3670089",
+      "candidate_file": "data/catalogue/candidates/jysk_3670089.json",
+      "previous_candidate_sha256": "sha256:d8e1681d90d5abfbeff9aaed0bec29aea322c7d98e37a1e5144b22e6a2d305ef",
+      "candidate_sha256": "sha256:984e657d924241a69c00a38ece33d2fde31b6c6ccb845f36b0cb54aa6beb2931",
+      "source_sha256": "sha256:deeb81459210293d1c7092c391cd949aa2a5481b9b8e0f1bb711dcf6e0baa2ed",
+      "cache_key": "88b1061034e796bdf4e6948f71a1e63f127f95af6c06b51214a7e770ee225322",
+      "source_observed_at": "2026-11-28T17:41:02.478380+00:00",
+      "evidence_sections": 3
+    }
+  ]
+}

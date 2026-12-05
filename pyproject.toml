@@ -9,6 +9,12 @@ dev = [
     "numpy>=2.2,<3",
 ]
 
+evaluation = [
+    "pillow>=11,<14",
+    "torch>=2.6,<3",
+    "transformers>=4.57,<5",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["api/tests", "solver/tests", "schema/tests", "evaluation/tests"]
 pythonpath = ["."]

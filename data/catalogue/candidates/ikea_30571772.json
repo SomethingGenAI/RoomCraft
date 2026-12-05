@@ -1,0 +1,218 @@
+{
+  "id": "ikea_30571772",
+  "retailer_id": "ikea_de",
+  "variant_id": "30571772",
+  "product_url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+  "title": "STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_brown",
+    "finish_lasiert"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__1602298_pe1043388_s5.jpg",
+  "image_sha256": "sha256:d0de2c5134a472b6ccac2d5887382f799e13756eed5b2e1bf6332fe7aa2a1d5c",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+    "observed_at": "2026-11-28T17:42:58.810181Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"305.717.72\",\"name\":\"STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm\",\"width\":\"171 cm\",\"depth\":\"50 cm\",\"height\":\"91 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "171",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "50",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "91",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"171 cm\",\"depth\":\"50 cm\",\"height\":\"91 cm\"},\"assembled_measurements\":{\"Tiefe\":\"50 cm\",\"Schubladentiefe (innen)\":\"40 cm\",\"freie Höhe unter d. Möbel\":\"13 cm\",\"Höhe\":\"91 cm\",\"Breite\":\"171 cm\",\"Schubladenbreite (innen)\":\"72 cm\",\"Fassungsvermögen\":\"330 l\",\"Schubladenauszug\":\"26 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "429",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"429\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Es ist möglich, dass du die Schubladenfronten während der Montage oder nach längerem Gebrauch der Kommode anpassen musst, da die Kommode aus Massivholz besteht, einem Naturmaterial, das sich im Laufe der Zeit leicht verziehen kann. Das massive Kiefernholz ist ein lebendiges Naturmaterial – durch seine Varianten in Maserung, Farbe und Struktur wirkt jedes Stück einmalig. Lasiert und lackiert und daher langlebiger und pflegeleichter. Das Gesamtfassungsvermögen von STOREMOLLA beträgt etwa 330 Liter. Mit justierbaren Fußkappen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Wenn die Kommode nicht an der Wand verankert ist, lassen sich maximal 4 kleine Schubladen oder 2 kleine und 2 große Schubladen gleichzeitig öffnen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die STOREMOLLA Kommode ist für intensive Nutzung entwickelt und besonders langlebig. Die Schubladen sind aus robustem, massivem Kiefernholz gefertigt und laufen sanft schließend auf verdeckten Führungen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die Kommode besitzt die Funktion „Verankern und entriegeln“ – eine Stabilisierungslösung, die in Kombination mit der Wandbefestigung das Kipprisiko reduziert. Ist das Möbelstück an der Wand befestigt, kannst du alle Schubladen auf einmal öffnen.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 26 cm. Schubladentiefe (innen): 40 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/storemolla-kommode-mit-8-schubladen-graubraun-lasiert__AA-2484089-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:54.339175+00:00",
+      "locator": "ikea_30571772-1 / PDF pages 9, 24, 25, 30, 41, 44 / AI source interpretation, human review pending",
+      "excerpt": "Eight pairs of extending under-drawer guides and wall hardware are supplied (p9); drawer boxes are retained on the guides with click-in attachments (p41). Page24 shows five adjustable foot caps and requires two-person lifting rather than dragging. Pages25,30 depict wall-fixing-linked drawer unlocking and a baseboard spacer arrangement; no spacer thickness or permitted wall-gap interval is dimensioned. Page44 shows front adjustment and the control-release procedure. Included knobs, drawer boxes, guides and legs form the chest; its solid-wood front adjustment and mandatory anchoring remain applicable."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+      "observed_at": "2026-11-28T17:42:58.810181+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30571772 / style-review-2026-11-28.json records[33] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30571772, field name\",\"value\":\"STOREMOLLA Kommode mit 8 Schubladen - graubraun lasiert 171x50x91 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30571772, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30571772, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_lasiert\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"lasiert\",\"normalization\":\"Retain the German retailer finish term without assuming a coating recipe.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "108",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"108 cm\",\"Gewicht\":\"26.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+          "observed_at": "2026-11-28T17:42:58.810181Z",
+          "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"108 cm\",\"Gewicht\":\"26.70 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "175",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"175 cm\",\"Gewicht\":\"24.76 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "24.76",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+          "observed_at": "2026-11-28T17:42:58.810181Z",
+          "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"54 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"175 cm\",\"Gewicht\":\"24.76 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "88",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+            "observed_at": "2026-11-28T17:42:58.810181Z",
+            "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"88 cm\",\"Gewicht\":\"27.88 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "27.88",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/storemolla-kommode-mit-8-schubladen-graubraun-lasiert-30571772/",
+          "observed_at": "2026-11-28T17:42:58.810181Z",
+          "locator": "#SEC_measurements-packaging / 305.717.72 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"305.717.72\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"88 cm\",\"Gewicht\":\"27.88 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

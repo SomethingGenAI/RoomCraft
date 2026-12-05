@@ -1,0 +1,144 @@
+{
+  "id": "ikea_10588801",
+  "retailer_id": "ikea_de",
+  "variant_id": "10588801",
+  "product_url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+  "title": "MARKUS Drehstuhl - Vissle dunkelgrau Groß",
+  "category": "chair",
+  "style_tags": [
+    "colour_dark_grey"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/markus-drehstuhl-vissle-dunkelgrau__1415299_pe975233_s5.jpg",
+  "image_sha256": "sha256:2e69389d1cc9dc28bd88d3159df24b73cc7f35af3ca01c92abaf052c9faeb099",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+    "observed_at": "2026-11-28T17:41:35.982262Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"105.888.01\",\"name\":\"MARKUS Drehstuhl - Vissle dunkelgrau Groß\",\"width\":\"70 cm\",\"depth\":\"70 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"70 cm\",\"depth\":\"70 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"70 cm\",\"Tiefe\":\"70 cm\",\"Höhe mind.\":\"129 cm\",\"Höhe max.\":\"140 cm\",\"Sitzbreite\":\"57 cm\",\"Sitztiefe\":\"49 cm\",\"Sitzhöhe mind.\":\"47 cm\",\"Sitzhöhe max.\":\"58 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "179",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"179\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-10-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-2491290-4-2.pdf",
+    "observed_at": "2026-11-28T21:58:59.782227+00:00",
+    "locator": "Selected exact chair assembly: open seat edge and backrest orientation",
+    "excerpt": "Open seat edge opposite backrest; width is across seat, depth front-to-back; do not exchange overall and seat dimensions. This is the nominal seated front in the retained source axes, not a limit on physical swivel or a quantified use envelope."
+  },
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Als Ergänzung empfehlen wir KOLON Fußbodenschutz. Verstellbare Sitzhöhe. Neigungsspannung. Wippmechanismus. Synchronisierter Wippmechanismus. Arretierbarer Wippmechanismus. Stütze im Lendenwirbelbereich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung.\"}, {\"locator\": \"Exact product details paragraph 12 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/markus-drehstuhl-vissle-dunkelgrau__AA-2491290-4-2.pdf",
+      "observed_at": "2026-11-28T21:58:59.782227+00:00",
+      "locator": "Selected assembly review AA-2491290-4; cited finding pages only",
+      "excerpt": "{\"findings\": [{\"pages\": [4, 5, 6, 7], \"finding\": \"Caster base, lift and seat mechanism.\"}, {\"pages\": [11, 12, 13, 14], \"finding\": \"Back and attached arm assembly.\"}, {\"pages\": [15], \"finding\": \"Height lever, tilt lock/unlock and tension dial; no numeric tilt angles.\"}], \"coverage\": \"page plus selected assembly manual(s)\", \"scope\": \"Selected manual findings only, not review of every linked component. No complete movement envelope or installed-use approval.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+      "observed_at": "2026-11-28T17:41:35.982262+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10588801 / style-review-2026-11-28.json records[13] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10588801, field name\",\"value\":\"MARKUS Drehstuhl - Vissle dunkelgrau Groß\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "65",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "99",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+            "observed_at": "2026-11-28T17:41:35.982262Z",
+            "locator": "#SEC_measurements-packaging / 105.888.01 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"105.888.01\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"65 cm\",\"Höhe\":\"23 cm\",\"Länge\":\"99 cm\",\"Gewicht\":\"23.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "23.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/markus-drehstuhl-vissle-dunkelgrau-10588801/",
+          "observed_at": "2026-11-28T17:41:35.982262Z",
+          "locator": "#SEC_measurements-packaging / 105.888.01 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"105.888.01\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"65 cm\",\"Höhe\":\"23 cm\",\"Länge\":\"99 cm\",\"Gewicht\":\"23.40 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}
