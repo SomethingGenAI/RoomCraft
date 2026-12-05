@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -90,6 +90,14 @@ class Settings(BaseSettings):
     # Operator-reviewed conversion for shared embedding/generation accounting; no assumed rate.
     api_usd_to_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     cors_origins: list[str] = ["http://localhost:5173"]
+    # Shared classroom password. While set, every /api route except /api/health and
+    # /api/access needs the signed session cookie that POST /api/access issues.
+    app_access_password: SecretStr | None = None
+    app_access_session_hours: int = Field(default=12, ge=1, le=168)
+    # "classroom_demo" also shows original retailer photos whose rights are unconfirmed,
+    # labelled as such (team decision, docs/decisions.md). It never marks a photo licensed
+    # and is refused unless the app is password-protected.
+    photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
 
     @field_validator("embedding_dimensions")
     @classmethod
@@ -98,7 +106,20 @@ class Settings(BaseSettings):
             raise ValueError("embedding dimensions must be 768, 1536 or 3072")
         return value
 
-    @field_validator("gemini_api_key", mode="before")
+    @field_validator("app_access_password")
+    @classmethod
+    def _access_password_length(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is not None and not 8 <= len(value.get_secret_value()) <= 200:
+            raise ValueError("APP_ACCESS_PASSWORD must have 8 to 200 characters")
+        return value
+
+    @model_validator(mode="after")
+    def _classroom_photos_need_access_control(self) -> "Settings":
+        if self.photo_display_mode == "classroom_demo" and self.app_access_password is None:
+            raise ValueError("PHOTO_DISPLAY_MODE=classroom_demo requires APP_ACCESS_PASSWORD")
+        return self
+
+    @field_validator("gemini_api_key", "app_access_password", mode="before")
     @classmethod
     def _empty_key_is_unset(cls, value: object) -> object:
         """`GEMINI_API_KEY=` copied from .env.example means no key, not an empty one."""

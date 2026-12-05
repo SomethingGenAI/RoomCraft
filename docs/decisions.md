@@ -1177,3 +1177,33 @@ review and restricted shared custody remain pending. The expanded final denomina
 rooms ×3 budgets=120 requests; this does not rewrite the approved proposal's original target.
 [Preparation/evidence and limits](../evaluation/prefreeze.md),
 [human intake](../evaluation/test-data-intake.md).
+
+## 5 December: classroom access password and classroom photo display (Luis, proposed)
+
+**Status: proposed by Luis, implemented on `claude/gracious-babbage-0nvdns`; needs team
+confirmation, Nam's (A) review of the media boundary and Dennis's rendered-card review.**
+
+RoomCraft is used only in the course, but the Vercel deployment was publicly reachable.
+Vercel's own password protection needs a paid plan, so the API now enforces one shared
+password (`APP_ACCESS_PASSWORD`). While it is set, every `/api` route except `/api/health`
+and `/api/access` needs a signed, HttpOnly, `SameSite=Strict` session cookie
+(`APP_ACCESS_SESSION_HOURS`, default 12). Changing the password ends every session. This
+is classroom access control, not user accounts: it keeps strangers out and protects the
+paid model calls. The static frontend shell stays public but holds no catalogue data.
+
+With access closed, `PHOTO_DISPLAY_MODE=classroom_demo` additionally returns the retailer's
+original photo URL for products whose photo rights are only `rights_unconfirmed`. Settings
+refuse this mode without the password. It does **not** create or imply a licence:
+`photo_status` is unchanged, restricted/expired photos stay hidden, nothing is downloaded or
+rehosted, and the UI labels each such photo "IKEA photo · classroom use, rights not
+confirmed" next to the product link. Images load with `referrerPolicy="no-referrer"`. The
+default `licensed_only` keeps the 3 December photo gate unchanged, so any public deployment
+needs both settings removed. Rationale: course-internal illustration of the retailer's own
+product (see §60a UrhG for teaching use); this is the team's risk judgement, not legal advice
+or a rights review, and the exact-photo grant records remain the only way to mark a photo
+`ready`.
+
+Production cost settings were also added on 5 December so recommendations and planning
+could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` (from the
+3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
+(valid until 31 December). Review the rate and prices in January.
