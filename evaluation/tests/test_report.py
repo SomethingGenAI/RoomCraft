@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -181,7 +182,7 @@ def paired(tmp_path: Path) -> Path:
 def test_actual_benchmark_output_can_be_exported(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    case = _case()
+    case = replace(_case(), limits=SolveLimits(time_limit_s=10, max_candidates=2))
     case.room.openings = [
         DoorOpening(
             id="entry",
