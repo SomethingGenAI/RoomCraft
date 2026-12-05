@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/catalogue-view.schema.json",
+  "$defs": {
+    "CatalogueProductView": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/GroundedCatalogueProduct"
+        },
+        "title": {
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "colour_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "photo_status": {
+          "enum": [
+            "ready",
+            "missing",
+            "rights_unconfirmed",
+            "restricted",
+            "permission_expired"
+          ],
+          "type": "string"
+        },
+        "compatible_variant_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_checked_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facts",
+        "title",
+        "retailer_id",
+        "colour_label",
+        "image_url",
+        "image_alt",
+        "photo_status",
+        "compatible_variant_product_ids",
+        "price_checked_at"
+      ],
+      "title": "CatalogueProductView",
+      "type": "object"
+    },
+    "GroundedCatalogueProduct": {
+      "additionalProperties": false,
+      "description": "Code-selected trusted numbers plus explicitly untrusted text for the existing agent.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "category": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "merchandise_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "depth_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "untrusted_retailer_text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "category",
+        "merchandise_cents",
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "product_url",
+        "source_attribute_tags",
+        "untrusted_retailer_text"
+      ],
+      "title": "GroundedCatalogueProduct",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "catalogue_snapshot": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "bundle_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "products": {
+      "items": {
+        "$ref": "#/$defs/CatalogueProductView"
+      },
+      "type": "array"
+    },
+    "available_categories": {
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "excluded": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "propertyNames": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+      },
+      "type": "object"
+    },
+    "assessed_at": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "catalogue_snapshot",
+    "bundle_id",
+    "products",
+    "available_categories",
+    "excluded",
+    "assessed_at"
+  ],
+  "title": "CatalogueView",
+  "type": "object"
+}

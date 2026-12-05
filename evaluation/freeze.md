@@ -1,8 +1,6 @@
 # Evaluation freeze workflow
 
-Implemented tooling; **the full held-out set is not prepared or frozen**. On 3 December,
-[30 synthetic rooms and their 90 engine requests were prepared](prefreeze.md) privately;
-real measurements and reviewed human language are still missing. Tests use authored
+Implemented tooling; **the actual held-out set is not prepared or frozen**. Tests use authored
 temporary files only. This workflow makes no model calls and does not run evaluation.
 
 Before the midterm freeze, the data owner curates the remaining measured rooms and labelled
@@ -11,13 +9,6 @@ identifiers. Preserve source attribution and anonymous measurement/label provena
 existing development runner still rejects allocated held-out sources before opening them.
 
 ## Human preparation handoff (proposed, 2 December)
-
-The following is the original 2 December planning snapshot. Nam subsequently expanded the
-synthetic target to 30 and confirmed coordination of room access/authors/two later raters;
-another person supplies the 40 edits, with name/date pending. The current
-[collection/input handoff](test-data-intake.md) and [preparation report](prefreeze.md)
-supersede the older synthetic count and unconfirmed coordination status below. Full freeze
-completion still requires actual human inputs, review and agreed private custody.
 
 ROO-22 is assigned to Nam and currently targets **8 December** in Linear; this is a tracker
 target, not a confirmed official midterm date. Confirm collectors, reviewers and dates before
@@ -49,7 +40,7 @@ a `scope` of `proposal` or `partial`, and cases with these fields:
 | `input_path` | Relative JSON path under the private data root. |
 | `expected_path` | Relative JSON path with expected outcomes and grading criteria. |
 | `provenance_path` | Relative JSON path with anonymous measurement/source/label evidence. |
-| `budgets_cents` | For rooms, exactly three integer amounts: <30000, 30000–70000, >70000. Empty for language cases. |
+| `budgets_cents` | For rooms, exactly three integer amounts: <30000, 30000â€“70000, >70000. Empty for language cases. |
 
 Room inputs have the shape `{"room": {...}}`; the room is validated by the shared Room schema.
 Language inputs have `text` and optional `context`; edits require nonempty initial context.
@@ -103,7 +94,17 @@ does not itself grant permission. A changed manifest or held-out artifact fails.
 current development files are not reopened: their freeze-time hashes remain in the manifest.
 Verification prints no case contents and does not run a benchmark or produce a KPI result.
 
-Final-engine and human-observation tooling belong to the next evaluation slice. The original slice
-provides inventory integrity and an explicit access gate. No real held-out inventory has been
-prepared, frozen, read or evaluated by that original extraction. The separate 3 December
-pre-freeze preparation is documented above; it did not seal or evaluate any held-out case.
+The [final engine runner](final.md) now binds the exact verified input bytes, manifest digest,
+request reference and actual code/configuration into its run evidence. Its capture helper
+consumes the same bytes it checked, without reopening changed files. Tests use only authored
+temporary fixtures; the actual held-out inventory and final run remain pending. The full
+production-agent/language/same-model comparison remains separate work. Human collection has
+a [draft protocol](human-evaluation.md) and [observation scorer](human-scores.md); actual
+participants, measurements and ratings are not supplied by either tool.
+
+
+## Synthetic preparation update (3 December)
+
+Thirty synthetic rooms and 90 engine requests were prepared privately, without scoring,
+human review or sealing. See [preparation](prefreeze.md) and [human intake](test-data-intake.md).
+The full held-out inventory remains incomplete; the current freeze protections above apply.

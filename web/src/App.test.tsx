@@ -1,6 +1,26 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
+import type { CatalogueProductView, CatalogueView } from '../../schema/ts/roomcraft'
 import App from './App.tsx'
+import { loadCatalogue } from './api/catalogue'
+
+vi.mock('./api/catalogue', () => ({ loadCatalogue: vi.fn(), recommendFurniture: vi.fn() }))
+
+// Authored API fixtures preserve the existing navigation/colour checks. They are not
+// retailer data, provider results or runtime fallback products.
+function catalogueFixture(id: string, title: string, colour: string): CatalogueProductView {
+  return { title, retailer_id: 'synthetic', colour_label: colour, image_url: null, image_alt: title,
+    photo_status: 'rights_unconfirmed', compatible_variant_product_ids: [id], price_checked_at: '2026-12-03T00:00:00Z',
+    facts: { product_id: id, variant_id: id, category: 'chair', width_cm: 50, depth_cm: 50, height_cm: 80,
+      merchandise_cents: 5000, product_url: 'https://example.test/' + id, source_attribute_tags: [],
+      untrusted_retailer_text: title, configuration_note: null } }
+}
+const lightChair = catalogueFixture('test_chair_white', 'Lounge chair', 'Off-white')
+const darkChair = catalogueFixture('test_chair_dark', 'Lounge chair', 'Charcoal')
+lightChair.compatible_variant_product_ids = darkChair.compatible_variant_product_ids = [lightChair.facts.product_id, darkChair.facts.product_id]
+const fixtureCatalogue: CatalogueView = { catalogue_snapshot: 'sha256:' + 'a'.repeat(64), bundle_id: 'sha256:' + 'b'.repeat(64),
+  products: [lightChair, catalogueFixture('test_shelf', 'Open shelf', 'Oak'), darkChair], available_categories: ['chair'],
+  excluded: {}, assessed_at: '2026-12-03T00:00:00Z' }
 
 function openSample() {
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
@@ -163,14 +183,14 @@ test('requires confirmation when replacing a room with photos even after all fur
   expect(screen.queryByRole('img', { name: 'Room photo: room.jpg' })).not.toBeInTheDocument()
 })
 
-test('retains liked Picks and variants across navigation and clears them on room reset', () => {
+test('retains liked Picks and variants across navigation and clears them on room reset', async () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
   fireEvent.click(screen.getByRole('button', { name: /Skip photos for now/ }))
   fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
   fireEvent.click(screen.getByRole('button', { name: 'See furniture picks' }))
-  let card = within(screen.getByRole('article', { name: 'Lounge chair' }))
+  let card = within(await screen.findByRole('article', { name: 'Lounge chair' }))
   fireEvent.click(card.getByRole('radio', { name: 'Charcoal' }))
   fireEvent.click(card.getByRole('button', { name: 'Like · Lounge chair' }))
   fireEvent.click(screen.getByRole('button', { name: 'Start furnishing' }))
@@ -183,7 +203,7 @@ test('retains liked Picks and variants across navigation and clears them on room
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
   fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
   fireEvent.click(screen.getByRole('button', { name: '4 Picks' }))
-  expect(screen.getByText('0 of 2 liked')).toBeInTheDocument()
+  expect(await screen.findByText('0 of 2 liked')).toBeInTheDocument()
   expect(within(screen.getByRole('article', { name: 'Lounge chair' })).getByRole('radio', { name: 'Off-white' })).toBeChecked()
 })
 
@@ -258,6 +278,8 @@ test('adds the four prototype sample photos once and restores only a removed sam
 })
 
 test('edits room lengths directly from each canvas label in centimetres', () => {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(700)
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   for (const [wall, opposite, value] of [
@@ -274,6 +296,8 @@ test('edits room lengths directly from each canvas label in centimetres', () => 
 })
 
 test('edits a rotated furniture label without changing its name or rotation', () => {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(700)
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
   render(<App />)
   openSample()
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
@@ -296,6 +320,7 @@ beforeAll(() => Object.defineProperty(HTMLDialogElement.prototype, 'showModal', 
 }))
 afterAll(() => { Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal') })
 beforeEach(() => {
+  vi.mocked(loadCatalogue).mockResolvedValue(fixtureCatalogue)
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
 })
@@ -333,7 +358,7 @@ test('edits all four room walls and keeps opposite lengths synchronized', () => 
   expect(screen.getByLabelText('Right wall (cm)')).toHaveValue(330)
 })
 
-test('keeps the example choice through every step and revisits steps from navigation', () => {
+test('keeps the example choice through every step and revisits steps from navigation', async () => {
   render(<App />)
   openSample()
 
@@ -344,13 +369,16 @@ test('keeps the example choice through every step and revisits steps from naviga
     else if (next === 'Continue to ideas') {
       expect(screen.getByRole('heading', { name: 'What would you like to change?' })).toBeInTheDocument()
       fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
-    } else if (next === 'See furniture picks') expect(screen.getAllByRole('article')).toHaveLength(2)
+    } else if (next === 'See furniture picks') expect(await screen.findAllByRole('article')).toHaveLength(2)
+    else if (next === 'Start furnishing') expect(screen.getByRole('complementary', { name: 'AI Assistant' })).toBeInTheDocument()
+    else if (next === 'Review my room') expect(screen.getAllByRole('button', { name: 'Export PDF' })[0]).toBeEnabled()
     else expect(screen.getByText('17 m² example selected.')).toBeInTheDocument()
   }
 
   expect(screen.getByRole('button', { name: '6 Review' })).toHaveAttribute('aria-current', 'step')
-  expect(within(screen.getByRole('region', { name: 'Review preview' })).getByText(/not available yet/)).toBeInTheDocument()
-  expect(screen.getByText('No furnishing plan has been verified.')).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Room review' })).toBeInTheDocument()
+  expect(screen.getByRole('meter')).toHaveAttribute('aria-valuemax', '70000')
+  expect(screen.getAllByRole('button', { name: 'Export PDF' })[0].parentElement).toBe(screen.getByRole('button', { name: 'Back' }).parentElement)
   expect(screen.queryByRole('button', { name: 'Review my room' })).not.toBeInTheDocument()
 
   fireEvent.click(screen.getByRole('button', { name: 'Back' }))
@@ -359,6 +387,104 @@ test('keeps the example choice through every step and revisits steps from naviga
   expect(screen.getByRole('heading', { name: 'Create your room' })).toHaveFocus()
   expect(screen.getByRole('button', { name: '6 Review' })).toBeEnabled()
   expect(screen.getByRole('img', { name: /Floor plan: 340 by 500 cm/ })).toBeInTheDocument()
+})
+
+test('Furnish reuses Plan tools, rejects invalid movement and confirms owned deletion', () => {
+  render(<App />)
+  openSample()
+  for (const name of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+    fireEvent.click(screen.getByRole('button', { name }))
+  }
+  expect(screen.queryByRole('button', { name: 'Make your own piece' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /Edit .*wall.*length/ })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Photos' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
+  expect(screen.getByRole('button', { name: 'Measurements' })).toHaveAttribute('aria-pressed', 'true')
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+  fireEvent.keyDown(canvas, { key: 'ArrowLeft' })
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.getByRole('alert')).toHaveTextContent('Your last edit was not applied.')
+  fireEvent.keyDown(canvas, { key: '-' })
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+  expect(canvas).toHaveAccessibleName(/6 owned items/)
+  fireEvent.keyDown(canvas, { key: 'Delete' })
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
+  expect(canvas).toHaveAccessibleName(/5 owned items/)
+})
+
+test('Furnish shows uploaded photos beside 2D and browses them with buttons and arrow keys', () => {
+  vi.stubGlobal('URL', class extends URL {
+    static createObjectURL() { return 'blob:room' }
+    static revokeObjectURL() {}
+  })
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.change(screen.getByLabelText('Upload room photos'), { target: { files: [new File(['a'], 'first.jpg', { type: 'image/jpeg' }), new File(['b'], 'second.jpg', { type: 'image/jpeg' })] } })
+  for (const name of ['Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+    fireEvent.click(screen.getByRole('button', { name }))
+  }
+  fireEvent.click(screen.getByRole('button', { name: 'Photos' }))
+  expect(screen.getByRole('img', { name: 'Room photo 1: first.jpg' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Previous room photo' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Next room photo' }))
+  expect(screen.getByRole('img', { name: 'Room photo 2: second.jpg' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Next room photo' })).toBeDisabled()
+  fireEvent.keyDown(screen.getByRole('region', { name: 'Room photos' }), { key: 'ArrowLeft' })
+  expect(screen.getByRole('img', { name: 'Room photo 1: first.jpg' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '2D' }))
+  expect(screen.getByRole('img', { name: /Floor plan:/ })).toBeInTheDocument()
+  expect(screen.queryByRole('region', { name: 'Room photos' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '2 Photos' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
+  fireEvent.click(screen.getByRole('button', { name: '5 Furnish' }))
+  expect(screen.queryByRole('button', { name: 'Photos' })).not.toBeInTheDocument()
+})
+
+test('mock products stay separate from owned furniture and retain pins and finishes', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  for (const name of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+    fireEvent.click(screen.getByRole('button', { name }))
+  }
+  expect(screen.getAllByRole('article')).toHaveLength(16)
+  const card = within(screen.getByRole('article', { name: 'KALLAX' }))
+  fireEvent.click(card.getByRole('radio', { name: 'Oak' }))
+  fireEvent.click(card.getByRole('button', { name: 'Add to plan' }))
+  let canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  fireEvent.click(screen.getByRole('button', { name: /^In plan/ }))
+  fireEvent.click(screen.getByRole('button', { name: 'Keep in place' }))
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.getByRole('alert')).toHaveTextContent('Choose Allow moving')
+  fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
+  expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(/0 owned items\. 0 mock items/)
+  fireEvent.click(screen.getByRole('button', { name: '5 Furnish' }))
+  canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  fireEvent.click(screen.getByRole('button', { name: /^In plan/ }))
+  const plan = within(screen.getByRole('region', { name: 'Furniture in plan' }))
+  expect(plan.getByRole('radio', { name: 'Oak' })).toBeChecked()
+  expect(plan.getByRole('link', { name: /KALLAX/ })).toHaveAttribute('href', expect.stringContaining('ikea.com'))
+  expect(plan.queryByRole('button', { name: 'Adjust' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Allow moving' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Edit KALLAX' }))
+  for (let i=0;i<40;i++) fireEvent.keyDown(canvas, { key: 'ArrowDown' })
+  fireEvent.click(plan.getByRole('button', { name: 'Rotate KALLAX right' }))
+  expect(screen.getByLabelText('Rotation of KALLAX')).toHaveTextContent('90\u00b0')
+  fireEvent.click(plan.getByRole('button', { name: /Remove KALLAX from plan/ }))
+  expect(screen.getByRole('dialog')).toBeVisible()
+  expect(canvas).toHaveAccessibleName(/1 mock items/)
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
+  expect(screen.getByRole('region', { name: 'Furniture in plan' })).toHaveTextContent('Your new furniture will appear here')
 })
 
 test('returns home through the brand and allows choosing an empty room instead', () => {

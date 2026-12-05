@@ -201,6 +201,11 @@
           "minLength": 1,
           "type": "string"
         },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
         "product_url": {
           "format": "uri",
           "maxLength": 2083,
@@ -432,6 +437,40 @@
       "title": "CatalogueItem",
       "type": "object"
     },
+    "CatalogueMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/ProductMedia"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "variant_groups": {
+          "items": {
+            "$ref": "#/$defs/VariantGroup"
+          },
+          "maxItems": 250,
+          "type": "array"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "recorded_at",
+        "products"
+      ],
+      "title": "CatalogueMedia",
+      "type": "object"
+    },
     "CataloguePolicy": {
       "additionalProperties": false,
       "properties": {
@@ -524,6 +563,11 @@
         "product_url": {
           "format": "uri",
           "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
           "minLength": 1,
           "type": "string"
         },
@@ -798,6 +842,83 @@
       "title": "CatalogueProduct",
       "type": "object"
     },
+    "CatalogueProductView": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/GroundedCatalogueProduct"
+        },
+        "title": {
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "colour_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "photo_status": {
+          "enum": [
+            "ready",
+            "missing",
+            "rights_unconfirmed",
+            "restricted",
+            "permission_expired"
+          ],
+          "type": "string"
+        },
+        "compatible_variant_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_checked_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facts",
+        "title",
+        "retailer_id",
+        "colour_label",
+        "image_url",
+        "image_alt",
+        "photo_status",
+        "compatible_variant_product_ids",
+        "price_checked_at"
+      ],
+      "title": "CatalogueProductView",
+      "type": "object"
+    },
     "CatalogueQuoteOptions": {
       "additionalProperties": false,
       "description": "Current approved quote choices, deliberately not a resolved DeliveryContext.",
@@ -859,6 +980,388 @@
       "title": "CatalogueQuoteOptions",
       "type": "object"
     },
+    "CatalogueRAGContext": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/GroundedCatalogueProduct"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "available_categories": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "fulfilment_mode": {
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "requires_plan_verification": {
+          "const": true,
+          "default": true,
+          "type": "boolean"
+        },
+        "delivery_cost_status": {
+          "enum": [
+            "complete_order_quote_required",
+            "self_transport_stock_unconfirmed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "request_hash",
+        "preference_revision",
+        "products",
+        "available_categories",
+        "fulfilment_mode",
+        "delivery_cost_status"
+      ],
+      "title": "CatalogueRAGContext",
+      "type": "object"
+    },
+    "CatalogueRecommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/GroundedCatalogueProduct"
+        },
+        "cosine_similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "media": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductMedia"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo_status": {
+          "enum": [
+            "ready",
+            "missing",
+            "rights_unconfirmed",
+            "restricted",
+            "permission_expired"
+          ],
+          "type": "string"
+        },
+        "compatible_variant_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "related_to_passed_family": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "facts",
+        "cosine_similarity",
+        "photo_status",
+        "compatible_variant_product_ids"
+      ],
+      "title": "CatalogueRecommendation",
+      "type": "object"
+    },
+    "CatalogueRecommendationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "query": {
+          "$ref": "#/$defs/EmbeddingVector"
+        },
+        "categories": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z_ ]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "limit": {
+          "default": 2,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "feedback": {
+          "items": {
+            "$ref": "#/$defs/ProductFeedback"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "exclude_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "disliked_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "max_unit_price_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "preference_revision",
+        "query"
+      ],
+      "title": "CatalogueRecommendationRequest",
+      "type": "object"
+    },
+    "CatalogueRecommendations": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "space": {
+          "$ref": "#/$defs/EmbeddingSpace"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "empty"
+          ],
+          "type": "string"
+        },
+        "hits": {
+          "items": {
+            "$ref": "#/$defs/CatalogueRecommendation"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "unsupported_categories": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z_ ]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "available_categories": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "fulfilment_mode": {
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "postal_code": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bed_access_profile": {
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        },
+        "assessed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "requires_plan_verification": {
+          "const": true,
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "media_snapshot",
+        "request_hash",
+        "preference_revision",
+        "space",
+        "status",
+        "hits",
+        "excluded",
+        "unsupported_categories",
+        "available_categories",
+        "fulfilment_mode",
+        "postal_code",
+        "bed_access_profile",
+        "assessed_at"
+      ],
+      "title": "CatalogueRecommendations",
+      "type": "object"
+    },
+    "CatalogueTerms": {
+      "description": "Wish profile in catalogue vocabulary, mapped by code (see catalogue_terms.py).",
+      "properties": {
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unsupported_categories": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "disliked_attribute_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "alternative_categories": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "propertyNames": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "categories",
+        "unsupported_categories",
+        "disliked_attribute_tags"
+      ],
+      "title": "CatalogueTerms",
+      "type": "object"
+    },
     "CatalogueValidation": {
       "additionalProperties": false,
       "properties": {
@@ -907,6 +1410,61 @@
         "delivery"
       ],
       "title": "CatalogueValidation",
+      "type": "object"
+    },
+    "CatalogueView": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "bundle_id": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/CatalogueProductView"
+          },
+          "type": "array"
+        },
+        "available_categories": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "excluded": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "assessed_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "bundle_id",
+        "products",
+        "available_categories",
+        "excluded",
+        "assessed_at"
+      ],
+      "title": "CatalogueView",
       "type": "object"
     },
     "CheaperAlternative": {
@@ -2092,6 +2650,7 @@
         "input_kind": {
           "enum": [
             "image",
+            "image_text",
             "text",
             "style_mix"
           ],
@@ -2100,6 +2659,17 @@
         "source_hash": {
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
+        },
+        "product_input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductEmbeddingInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "values": {
           "items": {
@@ -2157,6 +2727,893 @@
       "title": "Evidence",
       "type": "object"
     },
+    "ExplanationFactOut": {
+      "additionalProperties": false,
+      "description": "One code-written fact, e.g. a verified total or a blocked door swing.",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "items": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "cm",
+                "cents"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ExplanationFactOut",
+      "type": "object"
+    },
+    "FengShuiBed": {
+      "additionalProperties": false,
+      "description": "User-designated bed/headboard edge, bound to the confirmed source version.",
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "catalogue_snapshot": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "room_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "headboard_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "semantics_confirmed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "FengShuiBed",
+      "type": "object"
+    },
+    "FengShuiConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "spatial-bedroom-v1",
+          "default": "spatial-bedroom-v1",
+          "type": "string"
+        },
+        "beds": {
+          "items": {
+            "$ref": "#/$defs/FengShuiBed"
+          },
+          "type": "array"
+        }
+      },
+      "title": "FengShuiConfig",
+      "type": "object"
+    },
+    "FengShuiFacts": {
+      "additionalProperties": false,
+      "description": "Measured geometry; missing semantics leaves the measurements absent.",
+      "properties": {
+        "headboard_direction": {
+          "anyOf": [
+            {
+              "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+              "enum": [
+                0,
+                90,
+                180,
+                270
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "edge_length_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "minimum_wall_gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "maximum_opening_overlap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_ids": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "opening_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "support_gap_limit_cm": {
+          "const": 5,
+          "default": 5,
+          "type": "integer"
+        }
+      },
+      "title": "FengShuiFacts",
+      "type": "object"
+    },
+    "FengShuiRelationship": {
+      "additionalProperties": false,
+      "description": "An explicit functional pairing, never an inferred nearest neighbour.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "desk_chair",
+            "conversation",
+            "coffee_table_seating",
+            "side_table_support"
+          ],
+          "type": "string"
+        },
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "target_item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "item_id",
+        "target_item_id"
+      ],
+      "title": "FengShuiRelationship",
+      "type": "object"
+    },
+    "FengShuiReport": {
+      "additionalProperties": false,
+      "description": "Soft preferences for a checked layout, separate from hard verification.",
+      "properties": {
+        "profile": {
+          "const": "spatial-bedroom-v1",
+          "type": "string"
+        },
+        "input_hash": {
+          "type": "string"
+        },
+        "context_hash": {
+          "type": "string"
+        },
+        "objective_mode": {
+          "enum": [
+            "spatial_soft_objective",
+            "grid_feasibility_without_soft_objective",
+            "recheck_only"
+          ],
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/FengShuiRuleResult"
+          },
+          "type": "array"
+        },
+        "satisfied": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unsatisfied": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "not_assessed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "weighted_penalty": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "profile",
+        "input_hash",
+        "context_hash",
+        "objective_mode",
+        "rules",
+        "satisfied",
+        "unsatisfied",
+        "not_assessed",
+        "weighted_penalty",
+        "limitations"
+      ],
+      "title": "FengShuiReport",
+      "type": "object"
+    },
+    "FengShuiRoomConfig": {
+      "additionalProperties": false,
+      "description": "Optional role-aware spatial profile. Existing bedroom-v1 remains a separate contract.",
+      "properties": {
+        "profile": {
+          "const": "spatial-room-v2",
+          "default": "spatial-room-v2",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/FengShuiTarget"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/FengShuiRelationship"
+          },
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/FengShuiRoomPolicy"
+        }
+      },
+      "title": "FengShuiRoomConfig",
+      "type": "object"
+    },
+    "FengShuiRoomFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "bed",
+                "desk",
+                "chair",
+                "sofa",
+                "stool",
+                "coffee_table",
+                "side_table",
+                "open_storage_table",
+                "storage",
+                "mirror",
+                "floor_lamp"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "related_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+              "enum": [
+                0,
+                90,
+                180,
+                270
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "minimum_gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "maximum_gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_ids": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "opening_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "FengShuiRoomFacts",
+      "type": "object"
+    },
+    "FengShuiRoomPolicy": {
+      "additionalProperties": false,
+      "description": "Provisional layout preferences, not sourced standards or hard access limits.",
+      "properties": {
+        "id": {
+          "const": "roomcraft-spatial-room-v2",
+          "default": "roomcraft-spatial-room-v2",
+          "type": "string"
+        },
+        "support_gap_cm": {
+          "default": 5,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "desk_use_offset_cm": {
+          "default": 30,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entry_depth_cm": {
+          "default": 100,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "desk_chair_max_gap_cm": {
+          "default": 80,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "conversation_max_gap_cm": {
+          "default": 250,
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "coffee_gap_min_cm": {
+          "default": 40,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "coffee_gap_max_cm": {
+          "default": 60,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "side_table_max_gap_cm": {
+          "default": 40,
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "title": "FengShuiRoomPolicy",
+      "type": "object"
+    },
+    "FengShuiRoomReport": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "spatial-room-v2",
+          "default": "spatial-room-v2",
+          "type": "string"
+        },
+        "input_hash": {
+          "type": "string"
+        },
+        "context_hash": {
+          "type": "string"
+        },
+        "objective_mode": {
+          "enum": [
+            "spatial_soft_objective",
+            "grid_feasibility_without_soft_objective",
+            "recheck_only"
+          ],
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/FengShuiRoomPolicy"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/FengShuiRoomRuleResult"
+          },
+          "type": "array"
+        },
+        "satisfied": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unsatisfied": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "not_assessed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "weighted_penalty": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_hash",
+        "context_hash",
+        "objective_mode",
+        "policy",
+        "rules",
+        "satisfied",
+        "unsatisfied",
+        "not_assessed",
+        "weighted_penalty",
+        "limitations"
+      ],
+      "title": "FengShuiRoomReport",
+      "type": "object"
+    },
+    "FengShuiRoomRuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "rule_id": {
+          "enum": [
+            "clear_entrance",
+            "headboard_support",
+            "headboard_away_from_window",
+            "feet_away_from_door",
+            "entrance_in_front",
+            "away_from_door_line",
+            "sofa_back_support",
+            "chair_at_desk",
+            "seating_faces_together",
+            "coffee_table_near_seating",
+            "side_table_beside",
+            "storage_contents",
+            "mirror_reflection",
+            "lighting_quality",
+            "role_confirmation"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "satisfied",
+            "unsatisfied",
+            "not_assessed"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "$ref": "#/$defs/FengShuiRoomFacts"
+        }
+      },
+      "required": [
+        "item_id",
+        "rule_id",
+        "title",
+        "status",
+        "reason",
+        "weight",
+        "source_ids",
+        "facts"
+      ],
+      "title": "FengShuiRoomRuleResult",
+      "type": "object"
+    },
+    "FengShuiRuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "rule_id": {
+          "enum": [
+            "solid_headboard_support",
+            "avoid_headboard_window",
+            "avoid_foot_door_alignment"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "satisfied",
+            "unsatisfied",
+            "not_assessed"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "$ref": "#/$defs/FengShuiFacts"
+        }
+      },
+      "required": [
+        "item_id",
+        "rule_id",
+        "status",
+        "reason",
+        "weight",
+        "source_ids",
+        "facts"
+      ],
+      "title": "FengShuiRuleResult",
+      "type": "object"
+    },
+    "FengShuiTarget": {
+      "additionalProperties": false,
+      "description": "Confirmed use of one current item; no role or human gaze inferred from its name.",
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "catalogue_snapshot": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "room_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "enum": [
+            "bed",
+            "desk",
+            "chair",
+            "sofa",
+            "stool",
+            "coffee_table",
+            "side_table",
+            "open_storage_table",
+            "storage",
+            "mirror",
+            "floor_lamp"
+          ],
+          "type": "string"
+        },
+        "semantics_confirmed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "support_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "facing_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "use_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item_id",
+        "role"
+      ],
+      "title": "FengShuiTarget",
+      "type": "object"
+    },
     "FulfilmentEvidence": {
       "additionalProperties": false,
       "properties": {
@@ -2196,6 +3653,286 @@
         }
       },
       "title": "FulfilmentEvidence",
+      "type": "object"
+    },
+    "GroundedCatalogueProduct": {
+      "additionalProperties": false,
+      "description": "Code-selected trusted numbers plus explicitly untrusted text for the existing agent.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "category": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "merchandise_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "depth_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "untrusted_retailer_text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "category",
+        "merchandise_cents",
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "product_url",
+        "source_attribute_tags",
+        "untrusted_retailer_text"
+      ],
+      "title": "GroundedCatalogueProduct",
+      "type": "object"
+    },
+    "ImageGrantSubject": {
+      "additionalProperties": false,
+      "description": "Exact variant/photo covered by the operator's rights assertion, not a family grant.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "original_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "original_url",
+        "source_hash"
+      ],
+      "title": "ImageGrantSubject",
+      "type": "object"
+    },
+    "ImagePermissionGrant": {
+      "additionalProperties": false,
+      "description": "Structured human/operator assertions; schema validation cannot adjudicate a licence.\n\nThe trusted intake process must restrict who supplies these assertions and confirm\nthe grantor's authority, licence applicability and all source conditions. A source\nmerely mentioning permissions cannot replace an affirmative grant assertion.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "explicit_licence",
+            "written_rights_holder_grant"
+          ],
+          "type": "string"
+        },
+        "grantor": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "grant_quote": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "affirmative_grant_confirmed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "intended_use": {
+          "const": "roomcraft_product_recommendations_and_furnishing_plans",
+          "type": "string"
+        },
+        "audiences": {
+          "items": {
+            "enum": [
+              "public_web",
+              "classroom_demo"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "conditions": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope_and_conditions_confirmed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "subject": {
+          "$ref": "#/$defs/ImageGrantSubject"
+        },
+        "reviewed_by": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "basis",
+        "grantor",
+        "grant_quote",
+        "affirmative_grant_confirmed",
+        "intended_use",
+        "audiences",
+        "conditions",
+        "scope_and_conditions_confirmed",
+        "subject",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "title": "ImagePermissionGrant",
+      "type": "object"
+    },
+    "ImageRights": {
+      "additionalProperties": false,
+      "description": "An operator's sourced rights record, never supplied by the recommendation model.",
+      "properties": {
+        "status": {
+          "enum": [
+            "unconfirmed",
+            "permitted",
+            "restricted"
+          ],
+          "type": "string"
+        },
+        "permitted_uses": {
+          "items": {
+            "enum": [
+              "external_display",
+              "download",
+              "redistribute",
+              "transform",
+              "rehost_display",
+              "derivative_display"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "grant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImagePermissionGrant"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "scope"
+      ],
+      "title": "ImageRights",
       "type": "object"
     },
     "InputIssue": {
@@ -2243,6 +3980,107 @@
         "detail"
       ],
       "title": "InputIssue",
+      "type": "object"
+    },
+    "IntakeRequest": {
+      "additionalProperties": false,
+      "description": "One intake turn: all wishes so far plus the current Ideas selections.",
+      "properties": {
+        "wishes": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "enum": [
+                "scandinavian",
+                "minimal",
+                "industrial",
+                "cosy",
+                "no_preference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "must_have": {
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "bed",
+                  "desk",
+                  "chair",
+                  "wardrobe",
+                  "shelving",
+                  "sofa",
+                  "lighting"
+                ],
+                "type": "string"
+              },
+              {
+                "enum": [
+                  "shelf",
+                  "lamp"
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 7,
+          "type": "array"
+        }
+      },
+      "required": [
+        "wishes"
+      ],
+      "title": "IntakeRequest",
+      "type": "object"
+    },
+    "IntakeResponse": {
+      "properties": {
+        "reply": {
+          "type": "string"
+        },
+        "follow_up_question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile": {
+          "$ref": "#/$defs/WishProfile"
+        },
+        "catalogue": {
+          "$ref": "#/$defs/CatalogueTerms"
+        },
+        "prompt_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reply",
+        "follow_up_question",
+        "profile",
+        "catalogue",
+        "prompt_version"
+      ],
+      "title": "IntakeResponse",
       "type": "object"
     },
     "ItemPlacement": {
@@ -2499,6 +4337,37 @@
       "title": "OwnedItem",
       "type": "object"
     },
+    "OwnedItemInfo": {
+      "additionalProperties": false,
+      "description": "What the user confirmed about a piece of owned furniture the room keeps.",
+      "properties": {
+        "category": {
+          "description": "Confirmed catalogue category, e.g. 'bed'.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "access_sides": {
+          "description": "Sides the user needs to reach, e.g. ['front'].",
+          "items": {
+            "enum": [
+              "front",
+              "left",
+              "back",
+              "right"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "access_sides"
+      ],
+      "title": "OwnedItemInfo",
+      "type": "object"
+    },
     "OwnedRef": {
       "additionalProperties": false,
       "description": "Reference to an owned item in the room. Its size and position come from the room.",
@@ -2550,6 +4419,91 @@
         "evidence"
       ],
       "title": "PackageEvidence",
+      "type": "object"
+    },
+    "PhotoReference": {
+      "additionalProperties": false,
+      "properties": {
+        "original_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "byte_length": {
+          "anyOf": [
+            {
+              "maximum": 50000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width_px": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height_px": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/avif"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rights": {
+          "$ref": "#/$defs/ImageRights"
+        }
+      },
+      "required": [
+        "original_url",
+        "source_hash",
+        "evidence",
+        "rights"
+      ],
+      "title": "PhotoReference",
       "type": "object"
     },
     "Placement": {
@@ -2685,6 +4639,296 @@
       "title": "Plan",
       "type": "object"
     },
+    "PlanDestination": {
+      "additionalProperties": false,
+      "description": "Where the products go. Decides delivery fees and which products are eligible.",
+      "properties": {
+        "postal_code": {
+          "description": "German postal code.",
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for self_transport (store pickup)."
+        },
+        "bed_access_profile": {
+          "default": "catalogue_default",
+          "enum": [
+            "catalogue_default",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "postal_code"
+      ],
+      "title": "PlanDestination",
+      "type": "object"
+    },
+    "PlanExplanation": {
+      "additionalProperties": false,
+      "description": "Code-owned facts panel for the final solve attempt; never model prose.",
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/ExplanationFactOut"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "state",
+        "message"
+      ],
+      "title": "PlanExplanation",
+      "type": "object"
+    },
+    "PlanRequest": {
+      "additionalProperties": false,
+      "description": "One planning request. The budget is the user's; the model never sees or changes it.",
+      "properties": {
+        "room": {
+          "$ref": "#/$defs/Room"
+        },
+        "profile": {
+          "$ref": "#/$defs/WishProfile",
+          "description": "The profile returned by the intake endpoint."
+        },
+        "wishes": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "style": {
+          "default": "no_preference",
+          "enum": [
+            "scandinavian",
+            "minimal",
+            "industrial",
+            "cosy",
+            "no_preference"
+          ],
+          "type": "string"
+        },
+        "budget_cents": {
+          "description": "Budget in whole euro cents.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "destination": {
+          "$ref": "#/$defs/PlanDestination"
+        },
+        "entrance_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The door walkways start from; may be omitted with one door."
+        },
+        "feedback": {
+          "description": "Like/Pass votes from Picks.",
+          "items": {
+            "$ref": "#/$defs/ProductFeedback"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "owned_items": {
+          "description": "Keyed by the room's owned item IDs.",
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/OwnedItemInfo"
+            }
+          },
+          "propertyNames": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
+          },
+          "type": "object"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreviousPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set for an edit; omitted for a first plan."
+        }
+      },
+      "required": [
+        "room",
+        "profile",
+        "wishes",
+        "budget_cents",
+        "destination"
+      ],
+      "title": "PlanRequest",
+      "type": "object"
+    },
+    "PlanResponse": {
+      "additionalProperties": false,
+      "description": "Show ``plan`` only when ``status == \"verified\"``; it is None for every other status.",
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "agent_incomplete",
+            "user_action_required",
+            "agent_unavailable",
+            "spend_limit",
+            "selection_rejected",
+            "invalid_input",
+            "not_verified",
+            "release_check_failed"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_against": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Room"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The measurements the released plan was verified against."
+        },
+        "shopping_list": {
+          "items": {
+            "$ref": "#/$defs/ShoppingLine"
+          },
+          "type": "array"
+        },
+        "delivery_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Delivery for the whole order: total minus product prices."
+        },
+        "total_cents": {
+          "anyOf": [
+            {
+              "description": "Amount in whole euro cents.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verified total incl. delivery."
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanExplanation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rejection_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rejection_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "title": "PlanResponse",
+      "type": "object"
+    },
     "Point": {
       "additionalProperties": false,
       "properties": {
@@ -2749,6 +4993,44 @@
         "weight"
       ],
       "title": "Preference",
+      "type": "object"
+    },
+    "PreviousPlan": {
+      "additionalProperties": false,
+      "description": "An edit: the last verified plan the browser holds, and what the user wants changed.\n\nNothing here is trusted. The server takes products, prices and sizes from the current\ncatalogue by ID, keeps only the pinned items' positions as solver constraints, and verifies\nthe new plan from scratch. A changed or forged plan can only fail verification.",
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Plan"
+        },
+        "pinned_item_ids": {
+          "description": "Plan items whose position stays.",
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "change_request": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The user's edit, e.g. 'a cheaper desk'."
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "title": "PreviousPlan",
       "type": "object"
     },
     "PriceEvidence": {
@@ -2857,6 +5139,169 @@
         "issues"
       ],
       "title": "ProductAssessment",
+      "type": "object"
+    },
+    "ProductEmbeddingInput": {
+      "additionalProperties": false,
+      "description": "Actual bounded document text and image identity, preserved with the vector.",
+      "properties": {
+        "image_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_hash",
+        "descriptor_hash",
+        "descriptor_text"
+      ],
+      "title": "ProductEmbeddingInput",
+      "type": "object"
+    },
+    "ProductFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "vote": {
+          "enum": [
+            "like",
+            "pass"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "vote"
+      ],
+      "title": "ProductFeedback",
+      "type": "object"
+    },
+    "ProductMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "family_name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "colour_label": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alt_text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "configuration_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhotoReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_sourced",
+                "retrieval_failed",
+                "identity_unconfirmed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "product_url",
+        "family_id",
+        "family_name",
+        "family_evidence",
+        "alt_text"
+      ],
+      "title": "ProductMedia",
       "type": "object"
     },
     "ProductSnapshot": {
@@ -2990,6 +5435,11 @@
           "minimum": 1,
           "type": "integer"
         },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
         "product_url": {
           "format": "uri",
           "maxLength": 2083,
@@ -3079,10 +5529,12 @@
                 "MISSING_IMAGE_HASH",
                 "MISSING_EMBEDDING",
                 "STALE_IMAGE",
+                "STALE_DESCRIPTOR",
                 "WRONG_SPACE",
                 "WRONG_INPUT_KIND",
                 "CATEGORY_FILTER",
-                "PRICE_FILTER"
+                "PRICE_FILTER",
+                "USER_EXCLUDED"
               ],
               "type": "string"
             }
@@ -3347,6 +5799,50 @@
       "title": "Room",
       "type": "object"
     },
+    "ShoppingLine": {
+      "additionalProperties": false,
+      "description": "One thing to buy. A plan item sold as several parts (e.g. bed frame, slats, mattress)\nhas one line per part; ``item_id`` groups them.",
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "product_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "quantity": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "unit_price_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item_id",
+        "product_id",
+        "title",
+        "product_url",
+        "quantity",
+        "unit_price_cents"
+      ],
+      "title": "ShoppingLine",
+      "type": "object"
+    },
     "SizeDifference": {
       "additionalProperties": false,
       "description": "Replacement minus original dimensions; positive means larger.",
@@ -3414,6 +5910,12 @@
           "minimum": 1,
           "type": "integer"
         },
+        "max_recovery_candidates": {
+          "default": 0,
+          "description": "Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.",
+          "minimum": 0,
+          "type": "integer"
+        },
         "random_seed": {
           "default": 0,
           "maximum": 2147483647,
@@ -3463,6 +5965,20 @@
           "anyOf": [
             {
               "$ref": "#/$defs/CheckReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "feng_shui": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FengShuiReport"
+            },
+            {
+              "$ref": "#/$defs/FengShuiRoomReport"
             },
             {
               "type": "null"
@@ -3589,6 +6105,172 @@
       "title": "SourceMass",
       "type": "object"
     },
+    "StyleRecommendationsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "preference_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "style_text": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "budget_cents": {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "categories": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z_ ]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "limit": {
+          "default": 2,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "feedback": {
+          "items": {
+            "$ref": "#/$defs/ProductFeedback"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "exclude_product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "disliked_attribute_tags": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "postal_code": {
+          "default": "80331",
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+        },
+        "fulfilment_mode": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "self_transport"
+          ],
+          "type": "string"
+        },
+        "pickup_store_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "catalogue_snapshot",
+        "preference_revision",
+        "style_text",
+        "budget_cents"
+      ],
+      "title": "StyleRecommendationsRequest",
+      "type": "object"
+    },
+    "StyleRecommendationsResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "ranking": {
+          "$ref": "#/$defs/CatalogueRecommendations"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/CatalogueProductView"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ranking",
+        "products"
+      ],
+      "title": "StyleRecommendationsResponse",
+      "type": "object"
+    },
+    "VariantGroup": {
+      "additionalProperties": false,
+      "description": "Only source-reviewed interchangeable configurations belong in a colour control.",
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "product_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 2,
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "configuration": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "product_ids",
+        "evidence",
+        "configuration"
+      ],
+      "title": "VariantGroup",
+      "type": "object"
+    },
     "Verification": {
       "additionalProperties": false,
       "properties": {
@@ -3607,6 +6289,19 @@
           "description": "compute_input_hash() of the room and plan inputs this result was made for.",
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
+        },
+        "context_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trusted verification context identity. Legacy records require rechecking."
         },
         "total_cents": {
           "description": "Product prices plus order charges or legacy per-item delivery.",
@@ -3733,6 +6428,20 @@
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
           "pattern": "^[a-z][a-z0-9_-]{0,63}$",
           "type": "string"
+        },
+        "feng_shui": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FengShuiConfig"
+            },
+            {
+              "$ref": "#/$defs/FengShuiRoomConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -4023,6 +6732,134 @@
         "sill_height_cm"
       ],
       "title": "WindowOpening",
+      "type": "object"
+    },
+    "WishProfile": {
+      "description": "Typed requirements extracted from free text. Suggestions for the UI, not hard constraints.",
+      "properties": {
+        "room_use": {
+          "items": {
+            "enum": [
+              "sleep",
+              "study",
+              "work_from_home",
+              "guests",
+              "relax",
+              "hobby",
+              "storage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "style_tags": {
+          "items": {
+            "enum": [
+              "scandinavian",
+              "minimal",
+              "industrial",
+              "cosy",
+              "warm_wood",
+              "light_colours",
+              "dark_colours",
+              "natural_materials",
+              "plants",
+              "colourful",
+              "modern",
+              "vintage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "dislikes": {
+          "items": {
+            "enum": [
+              "scandinavian",
+              "minimal",
+              "industrial",
+              "cosy",
+              "warm_wood",
+              "light_colours",
+              "dark_colours",
+              "natural_materials",
+              "plants",
+              "colourful",
+              "modern",
+              "vintage"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "must_haves": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "nice_to_haves": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "owned_items": {
+          "items": {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "priorities": {
+          "items": {
+            "enum": [
+              "low_price",
+              "storage",
+              "floor_space",
+              "comfort",
+              "workspace",
+              "calm"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        }
+      },
+      "title": "WishProfile",
       "type": "object"
     }
   },

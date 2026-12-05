@@ -36,6 +36,10 @@ is supported. The accepted 80-product target is integrated. Lamps include full b
 and conservative complete envelopes; sockets, cable routes and light output remain outside
 the model. Storage carts are stationary with brakes engaged. ALEX travel remains unresolved.
 
+The [2 December source review](catalogue-source-gaps.md) lists exact installed-gap, door-sweep
+and fixing evidence still needed for wardrobes/bookcases. Temporary assembly space is excluded
+from permanent clearance; those source gaps remain. No new category was approved in that review.
+
 Delivery mode uses a sourced tariff applicable to the selected basket and destination.
 The expanded German tariff supports ordinary full-price products with reviewed reference
 prices and complete package data; a Germany-wide tariff does not establish postcode stock.

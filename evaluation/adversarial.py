@@ -209,7 +209,7 @@ def _code_hashes() -> dict[str, str]:
     ]
     for folder in ("solver/src", "schema/roomcraft_schema"):
         paths.extend((ROOT / folder).rglob("*.py"))
-    return {str(path.relative_to(ROOT)): sha256(path.read_bytes()) for path in sorted(paths)}
+    return {path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()) for path in sorted(paths)}
 
 
 def main() -> int:
@@ -236,9 +236,9 @@ def main() -> int:
     ):
         parser.error("generated repository output must be ignored")
     output.mkdir(parents=True)
-    write_immutable(output / "profile.json", raw.decode())
+    write_immutable(output / "profile.json", raw.decode("utf-8"))
     results, input_mutations = [], []
-    with (output / "requests.jsonl").open("x") as handle:
+    with (output / "requests.jsonl").open("x", encoding="utf-8", newline="\n") as handle:
         for case in cases:
             original_hash = case.input_hash()
             write_immutable(
@@ -282,7 +282,7 @@ def main() -> int:
         code_after=after,
         profile_sha256=sha256(raw),
         files={
-            str(p.relative_to(output)): sha256(p.read_bytes())
+            p.relative_to(output).as_posix(): sha256(p.read_bytes())
             for p in sorted(output.rglob("*"))
             if p.is_file()
         },

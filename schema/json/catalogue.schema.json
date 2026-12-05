@@ -88,6 +88,11 @@
           "minLength": 1,
           "type": "string"
         },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "type": "string"
+        },
         "product_url": {
           "format": "uri",
           "maxLength": 2083,
@@ -331,6 +336,11 @@
         "product_url": {
           "format": "uri",
           "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
           "minLength": 1,
           "type": "string"
         },

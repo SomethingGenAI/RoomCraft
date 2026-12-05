@@ -7,12 +7,15 @@ trusted prices, original pins or list of required items.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from .commerce import DeliveryContext, PurchaseIdentity
 from .common import Cents, Cm, Id, PositiveCm, Rotation, StrictModel
+from .feng_shui import FengShuiConfig, FengShuiRoomConfig
 from .plan import ItemPlacement, ProductSnapshot, Violation
 
 AccessSide = Literal["front", "left", "back", "right"]
@@ -62,6 +65,7 @@ class VerificationContext(StrictModel):
     pinned_assemblies: dict[Id, list[PurchaseIdentity]] = Field(default_factory=dict)
     access_sides: dict[Id, list[AccessSide]]
     entrance_id: Id
+    feng_shui: FengShuiConfig | FengShuiRoomConfig | None = None
 
     @model_validator(mode="after")
     def _unique_references(self) -> VerificationContext:
@@ -139,3 +143,22 @@ class CheckReport(StrictModel):
         if self.passed != expected:
             raise ValueError("passed must reflect complete checks with no failures")
         return self
+
+
+def context_hash(context: VerificationContext) -> str:
+    """Bind a result to trusted requirements and the complete constraint policy."""
+    data = context.model_dump(mode="json")
+    if data["feng_shui"] is None:
+        del data["feng_shui"]  # Preserve identities when optional spatial preferences are off.
+    if data["policy"]["standing_headroom_cm"] is None:
+        del data["policy"]["standing_headroom_cm"]
+    if data["delivery"] is not None:
+        for rule in data["delivery"]["rules"].values():
+            if rule["exact_basket"] is None:
+                del rule["exact_basket"]
+    for product in data["products"].values():
+        for field in ("left_clearance_cm", "back_clearance_cm", "right_clearance_cm"):
+            if product[field] == 0:
+                del product[field]
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
+    return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()

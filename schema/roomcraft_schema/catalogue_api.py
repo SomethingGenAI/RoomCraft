@@ -1,0 +1,62 @@
+"""HTTP catalogue views and style requests; product facts stay server-owned.
+
+Boundary owners: Nam (A), Zishan/Ishani (B); Dennis reviews the existing UI wiring.
+"""
+
+from __future__ import annotations
+
+from typing import Annotated
+
+from pydantic import AwareDatetime, Field, HttpUrl
+
+from .commerce import FulfilmentMode
+from .common import Cents, Id, StrictModel
+from .embeddings import ContentHash
+from .media import PhotoStatus
+from .recommendations import (
+    CatalogueRecommendations,
+    CategoryQuery,
+    GroundedCatalogueProduct,
+    ProductFeedback,
+)
+
+
+class CatalogueProductView(StrictModel):
+    facts: GroundedCatalogueProduct
+    title: str
+    retailer_id: Id
+    colour_label: str | None
+    image_url: HttpUrl | None
+    image_alt: str
+    photo_status: PhotoStatus
+    compatible_variant_product_ids: list[Id]
+    price_checked_at: AwareDatetime
+
+
+class CatalogueView(StrictModel):
+    catalogue_snapshot: ContentHash
+    bundle_id: ContentHash
+    products: list[CatalogueProductView]
+    available_categories: list[Id]
+    excluded: dict[Id, list[str]]
+    assessed_at: AwareDatetime
+
+
+class StyleRecommendationsRequest(StrictModel):
+    catalogue_snapshot: ContentHash
+    preference_revision: Annotated[int, Field(strict=True, ge=0)]
+    style_text: str = Field(min_length=1, max_length=3000)
+    budget_cents: Cents
+    categories: list[CategoryQuery] = Field(default_factory=list, max_length=20)
+    limit: Annotated[int, Field(strict=True, ge=1, le=20)] = 2
+    feedback: list[ProductFeedback] = Field(default_factory=list, max_length=500)
+    exclude_product_ids: list[Id] = Field(default_factory=list, max_length=500)
+    disliked_attribute_tags: list[Id] = Field(default_factory=list, max_length=64)
+    postal_code: str = Field(default="80331", pattern=r"^[0-9]{5}$")
+    fulfilment_mode: FulfilmentMode = "delivery"
+    pickup_store_id: Id | None = None
+
+
+class StyleRecommendationsResponse(StrictModel):
+    ranking: CatalogueRecommendations
+    products: list[CatalogueProductView]

@@ -24,23 +24,24 @@ from .dataset import (
 
 
 def write_immutable(path: Path, content: str) -> None:
-    """Idempotent publication without overwriting a different dataset artifact."""
+    """Publish exact UTF-8 bytes without platform newline conversion or changed-byte overwrite."""
+    raw = content.encode("utf-8")
     if path.exists():
-        if path.read_text() != content:
+        if path.read_bytes() != raw:
             raise ValueError(f"existing artifact differs: {path}")
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(dir=path.parent, prefix="data-", suffix=".tmp")
     temporary = Path(name)
     try:
-        with os.fdopen(descriptor, "w") as handle:
-            handle.write(content)
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(raw)
             handle.flush()
             os.fsync(handle.fileno())
         try:
             os.link(temporary, path)
         except FileExistsError:
-            if path.read_text() != content:
+            if path.read_bytes() != raw:
                 raise ValueError(f"concurrent artifact differs: {path}") from None
     finally:
         temporary.unlink(missing_ok=True)

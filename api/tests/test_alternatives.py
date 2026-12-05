@@ -12,6 +12,7 @@ from roomcraft_api import alternatives
 from roomcraft_api.alternatives import find_similar_for_less
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_quotes import resolve_delivery
+from roomcraft_api.embedding_profiles import PROFILE_RECIPE_ID, product_embedding_input
 from roomcraft_api.embeddings import content_hash
 from roomcraft_schema import (
     CatalogueItem,
@@ -291,10 +292,12 @@ def test_higher_unit_price_can_still_reduce_delivered_total(scenario: Scenario) 
     approve_record(tariff)
     approve_record(cheap)
     catalogue.delivery_rules.append(tariff)
-    result = _setup(catalogue, keep_other=False).search()
+    edited = _setup(catalogue, keep_other=False)
+    result = edited.search()
     option = result.alternatives[0]
     assert option.unit_price_difference_cents == 500
     assert option.delivered_savings_cents == 500
+    assert not edited.search(require_lower_item_price=True).alternatives
 
 
 @pytest.mark.parametrize("target", ["kept", "absent"])
@@ -377,3 +380,41 @@ def test_replacement_without_applicable_delivery_band_is_skipped(scenario: Scena
     assert result.status == "complete" and not result.alternatives
     assert len(result.attempts) == 2 and {a.outcome for a in result.attempts} == {"invalid_input"}
     assert scenario.source.model_dump() == before
+
+
+def _profiles(scenario: Scenario) -> None:
+    # Invented vectors exercise the profile contract, not provider/subjective style quality.
+    scenario.space = scenario.space.model_copy(update={"recipe_id": PROFILE_RECIPE_ID})
+    scenario.vectors = {
+        product.id: EmbeddingVector(
+            space=scenario.space,
+            input_kind="image_text",
+            product_input=(provenance := product_embedding_input(product)),
+            source_hash=provenance.source_hash,
+            values=scenario.vectors[product.id].values,
+            created_at=NOW,
+        )
+        for product in scenario.catalogue.products
+    }
+
+
+def test_profile_ranking_still_requires_cheaper_verified_baskets(scenario: Scenario) -> None:
+    _profiles(scenario)
+    result = scenario.search()
+    assert result.status == "complete" and len(result.alternatives) == 1
+    option = result.alternatives[0]
+    assert option.product_id == "cheap" and option.delivered_savings_cents == 1000
+    assert option.result.report.passed
+    assert option.result.plan.placements[-1] == scenario.source.placements[-1]
+
+
+def test_profile_target_with_changed_descriptor_is_not_reused(scenario: Scenario) -> None:
+    _profiles(scenario)
+    product = scenario.catalogue.products[0].model_copy(update={"title": "Changed source title"})
+    provenance = product_embedding_input(product)
+    scenario.vectors[product.id] = scenario.vectors[product.id].model_copy(
+        update={"product_input": provenance, "source_hash": provenance.source_hash}
+    )
+    result = scenario.search()
+    assert result.status == "invalid_input" and not result.alternatives
+    assert not result.attempts

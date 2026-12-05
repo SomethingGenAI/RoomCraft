@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import io
 import math
+import os
+import stat
 import zipfile
 from collections.abc import Mapping
 from fractions import Fraction
@@ -106,6 +108,37 @@ def sha256(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
+def read_regular_bytes(path: Path, *, max_bytes: int) -> bytes:
+    """Read bounded binary data, rejecting links, special files and stat/open replacement."""
+    if max_bytes < 0:
+        raise ValueError("byte limit must be nonnegative")
+    if any(part.is_symlink() for part in (path, *path.parents)):
+        raise ValueError("symlink inputs or directories are not allowed")
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_size > max_bytes:
+        raise ValueError("input must be a bounded regular file")
+    flags = os.O_RDONLY
+    for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_BINARY"):
+        flags |= getattr(os, name, 0)
+    descriptor = os.open(path, flags)
+    with os.fdopen(descriptor, "rb") as handle:
+        opened = os.fstat(handle.fileno())
+        current = path.lstat()
+        if (
+            not stat.S_ISREG(opened.st_mode)
+            or not stat.S_ISREG(current.st_mode)
+            or opened.st_size > max_bytes
+            or (before.st_dev, before.st_ino) != (opened.st_dev, opened.st_ino)
+            or (current.st_dev, current.st_ino) != (opened.st_dev, opened.st_ino)
+            or any(parent.is_symlink() for parent in path.parents)
+        ):
+            raise ValueError("input changed or is not a bounded regular file")
+        content = handle.read(max_bytes + 1)
+    if len(content) > max_bytes:
+        raise ValueError("input exceeds size limit")
+    return content
+
+
 def source_id(number: int) -> str:
     return f"gen{number:06d}_Bedroom-{number:06d}"
 
@@ -127,9 +160,7 @@ def allocate_sources(seed: str, *, dev_count: int = 20, held_out_count: int = 20
 
 def read_npz(path: Path) -> dict[str, np.ndarray]:
     """Bound archive/header allocations and refuse pickle/object arrays before NumPy loads."""
-    if path.stat().st_size > 2_000_000:
-        raise ValueError("source archive exceeds 2 MB")
-    return _read_npz_bytes(path.read_bytes())
+    return _read_npz_bytes(read_regular_bytes(path, max_bytes=2_000_000))
 
 
 def _read_npz_bytes(content: bytes) -> dict[str, np.ndarray]:
@@ -180,10 +211,8 @@ def _adapt_source_room(
     source: str, boxes_path: Path, shell_path: Path, *, partition: Literal["dev", "held_out"]
 ) -> SourceRoom:
     """Shared conversion after the caller has enforced its partition/access gate."""
-    with boxes_path.open("rb") as handle:
-        boxes_content = handle.read(2_000_001)
-    with shell_path.open("rb") as handle:
-        shell_content = handle.read(2_000_001)
+    boxes_content = read_regular_bytes(boxes_path, max_bytes=2_000_000)
+    shell_content = read_regular_bytes(shell_path, max_bytes=2_000_000)
     boxes, shell = _read_npz_bytes(boxes_content), _read_npz_bytes(shell_content)
     if str(boxes["scene_uid"].item()) != source:
         raise ValueError("source room identity does not match its allocation")

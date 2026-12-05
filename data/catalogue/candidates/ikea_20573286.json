@@ -1,0 +1,179 @@
+{
+  "id": "ikea_20573286",
+  "retailer_id": "ikea_de",
+  "variant_id": "20573286",
+  "product_url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+  "title": "GLOSTAD Hocker - Knisa dunkelgrau",
+  "category": "footstool",
+  "style_tags": [
+    "colour_dark_grey",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/glostad-hocker-knisa-dunkelgrau__1577731_pe1033478_s5.jpg",
+  "image_sha256": "sha256:2aa5905e060c85ba33d2d4c5a12407a1e9c70214c785a626807b90e795a9e7d4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+    "observed_at": "2026-11-30T15:13:07.345881Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"205.732.86\",\"name\":\"GLOSTAD Hocker - Knisa dunkelgrau\",\"width\":\"58 cm\",\"depth\":\"68 cm\",\"height\":\"41 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "58",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "41",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"58 cm\",\"depth\":\"68 cm\",\"height\":\"41 cm\"},\"assembled_measurements\":{\"Höhe\":\"41 cm\",\"Länge\":\"68 cm\",\"Breite\":\"58 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "50",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"50\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/glostad-hocker-knisa-dunkelgrau__AA-2506395-2-2.pdf",
+      "observed_at": "2026-11-30T15:13:23.221024Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Fixed upholstered top with four screwed legs. Complete eight-page manual reviewed. Optional sofa-connecting brackets are removed for standalone use, as illustrated p7; no recline, lid, drawer or wall fixing. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/glostad-hocker-knisa-dunkelgrau__AA-2506395-2-2.pdf",
+    "observed_at": "2026-11-30T15:13:23.221024Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "Standalone footstool58x68x41 with optional sofa brackets removed/stored separately. No connected-sofa configuration, translation under furniture or combined-seat legroom claim. Choose one58cm edge as local front."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Fester Bezug. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Die Abriebfestigkeit dieses Bezugs wurde in 40.000 Zyklen getestet. 15.000 Zyklen und mehr sind angemessen für Möbelstücke, die der täglichen Benutzung in Haushalten standhalten sollen. Werte über 30.000 bedeuten gute Abriebfestigkeit. Der Bezug hat einen Lichtechtheitswert (Widerstandskraft gegen Ausbleichen) von 5-6 auf einer Skala von 1 bis 8. Im Branchenstandard gelten Werte ab 4 und höher als angemessen für den Hausgebrauch. Diese Sitzmöbel sind geprüft und entsprechen den relevanten Normen für Festigkeit und Haltbarkeit. Die Tests simulieren den typischen Gebrauch des Produkts und basieren auf der Nutzung durch Personen mit einem Gewicht von bis zu 110 kg.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/glostad-hocker-knisa-dunkelgrau__AA-2506395-2-2.pdf",
+      "observed_at": "2026-11-30T15:13:23.221024Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Fixed upholstered top with four screwed legs. Complete eight-page manual reviewed. Optional sofa-connecting brackets are removed for standalone use, as illustrated p7; no recline, lid, drawer or wall fixing."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "Standalone footstool58x68x41 with optional sofa brackets removed/stored separately. No connected-sofa configuration, translation under furniture or combined-seat legroom claim. Choose one58cm edge as local front."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+      "observed_at": "2026-11-30T15:13:07.345881Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"GLOSTAD Hocker - Knisa dunkelgrau\", \"tokens\": [\"colour_dark_grey\", \"construction_upholstered\"]}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/glostad-hocker-knisa-dunkelgrau__AA-2666808-2-2.pdf",
+      "observed_at": "2026-11-30T15:22:24.507311Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "Two-page multilingual manufacturer statement: seating for domestic/home use, tested according to EN12520. This is not independent RoomCraft testing or ergonomic certification."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "60",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "70",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "18",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+            "observed_at": "2026-11-30T15:13:07.345881Z",
+            "locator": "#SEC_measurements-packaging / 205.732.86 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.732.86\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"18 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"8.22 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "8.22",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/glostad-hocker-knisa-dunkelgrau-20573286/",
+          "observed_at": "2026-11-30T15:13:07.345881Z",
+          "locator": "#SEC_measurements-packaging / 205.732.86 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.732.86\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"18 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"8.22 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

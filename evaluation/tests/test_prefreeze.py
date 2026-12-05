@@ -123,9 +123,19 @@ def test_symlink_and_ancestor_seals_reject(plan: prefreeze.PreparationPlan, tmp_
     target = tmp_path / "target"
     target.mkdir()
     link = tmp_path / "link"
-    link.symlink_to(target, target_is_directory=True)
+    try:
+        link.symlink_to(target, target_is_directory=True)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Windows symlink privilege unavailable")
+        raise
     with pytest.raises(PermissionError, match="symlink"):
         prefreeze.require_unsealed(link / "staging")
+
+
+def test_ancestor_seal_rejects(tmp_path: Path) -> None:
+    target = tmp_path / "target"
+    target.mkdir()
     (target / prefreeze.MANIFEST_NAME).write_text("invented")
     with pytest.raises(PermissionError, match="sealed"):
         prefreeze.require_unsealed(target / "nested")
@@ -147,7 +157,12 @@ def test_cached_source_symlink_rejects_before_read(
     archive.parent.mkdir(parents=True)
     target = tmp_path / "outside.npz"
     target.write_bytes(b"invented bytes; must not be read")
-    archive.symlink_to(target)
+    try:
+        archive.symlink_to(target)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Windows symlink privilege unavailable")
+        raise
 
     def forbidden(*args: object, **kwargs: object) -> None:
         pytest.fail("cached archive symlink was opened")

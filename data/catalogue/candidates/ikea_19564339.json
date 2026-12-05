@@ -1,0 +1,457 @@
+{
+  "id": "ikea_19564339",
+  "retailer_id": "ikea_de",
+  "variant_id": "19564339",
+  "product_url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+  "title": "TÄRNKULLEN Bettgestell, gepolstert - Tibbleby beige/grau/Luröy 140x200 cm",
+  "category": "bed",
+  "style_tags": [
+    "colour_grey",
+    "colour_beige",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey__1323491_pe942718_s5.jpg",
+  "image_sha256": "sha256:d1aa30d53f76a7b11b64e25389f5a8add87424913e83c8e23953e2ebb9a1e8ff",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+    "observed_at": "2026-11-28T17:43:18.355415Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"195.643.39\",\"name\":\"TÄRNKULLEN Bettgestell, gepolstert - Tibbleby beige/grau/Luröy 140x200 cm\",\"width\":\"159 cm\",\"depth\":\"210 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "159",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "210",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "112",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"159 cm\",\"depth\":\"210 cm\",\"height\":null},\"assembled_measurements\":{\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\",\"Fußteilhöhe\":\"41 cm\",\"Kopfteilhöhe\":\"112 cm\",\"Länge\":\"210 cm\",\"Breite\":\"159 cm\",\"freie Höhe unter d. Bett\":\"19 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "249",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"249\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "locator": "AA-2436028-4, cumulative full assembly review 1-20; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b"
+    },
+    "other_sides_cm": {
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
+    }
+  },
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+    "observed_at": "2026-11-28T21:59:40.689122+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [
+    "ikea_20480843"
+  ],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Rückseite des Kopfteils ist mit grauem Stoff bezogen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Inkl. Mittelbalken. Matratze und Bettzeug separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "locator": "#SEC_measurements-packaging and included products; role labels corrected against original page",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"005.846.72\",\"quantity\":1,\"role\":\"Tibbleby cover\"},{\"article_number\":\"005.876.37\",\"quantity\":1,\"role\":\"TÄRNKULLEN upholstered frame with beam\"},{\"article_number\":\"501.602.08\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The source label freie Höhe unter d. Bett = 19 cm is the vertical underbed gap, not approach or operating clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "locator": "AA-2436028-4, cumulative full assembly review 1-20; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+      "observed_at": "2026-11-28T17:43:18.355415+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19564339 / style-review-2026-11-28.json records[17] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19564339, field name\",\"value\":\"TÄRNKULLEN Bettgestell, gepolstert - Tibbleby beige/grau/Luröy 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19564339, field color\",\"value\":\"beige, grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19564339, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+            "observed_at": "2026-11-28T17:43:18.355415Z",
+            "locator": "#SEC_measurements-packaging / 005.846.72 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.846.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.25 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.25",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+          "observed_at": "2026-11-28T17:43:18.355415Z",
+          "locator": "#SEC_measurements-packaging / 005.846.72 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.846.72\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.25 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+            "observed_at": "2026-11-28T17:43:18.355415Z",
+            "locator": "#SEC_measurements-packaging / 005.876.37 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.876.37\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"33.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "33.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+          "observed_at": "2026-11-28T17:43:18.355415Z",
+          "locator": "#SEC_measurements-packaging / 005.876.37 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.876.37\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"33.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "70",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+            "observed_at": "2026-11-28T17:43:18.355415Z",
+            "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.29",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+          "observed_at": "2026-11-28T17:43:18.355415Z",
+          "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null,
+  "assembly": {
+    "configuration": "TÄRNKULLEN 19564339 with one 140x200 mattress; fixed, no optional boxes",
+    "dimensions": {
+      "width": {
+        "value": "159",
+        "unit": "cm"
+      },
+      "depth": {
+        "value": "210",
+        "unit": "cm"
+      },
+      "height": {
+        "value": "126",
+        "unit": "cm"
+      },
+      "kind": "assembled",
+      "evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+        "observed_at": "2026-11-28T21:59:40.689122Z",
+        "locator": "AI source interpretation of assembly pages [15, 16, 17, 18]; fixed-bed-recipes-2026-11-29.json arithmetic",
+        "excerpt": "Conservative furniture bound, not a measured sleeping height or retailer finished-height quotation. W=max(159,2*70,140)=159; D=max(210,200,200)=210; H=max(112,112+4+10)=126. Assembly pages [15, 16, 17, 18] show two roll-slat halves side by side on ledges/centre beam inside the frame. Bound that support plane by frame maximum 112 cm, add sourced 4 cm slat height once (not twice) and 10 cm mattress. Counting included LURÖY height again is intentionally conservative and adds no purchase charge. Input records base_19564339, component_20480843, component_50160208 retain their source hashes/timestamps in the manifest."
+      }
+    },
+    "parts": [
+      {
+        "product_id": "ikea_20480843",
+        "retailer_id": "ikea_de",
+        "variant_id": "20480843",
+        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "quantity": 1,
+        "identity_evidence": {
+          "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+          "observed_at": "2026-11-29T00:05:45.350665Z",
+          "locator": "Product JSON-LD exact variant and dimensions",
+          "excerpt": "{\"mpn\":\"204.808.43\",\"name\":\"ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm\",\"width\":\"140 cm\",\"depth\":\"200 cm\",\"height\":null}"
+        },
+        "dimensions": {
+          "width": {
+            "value": "140",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+            "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"140 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+          }
+        },
+        "price": {
+          "amount": "60",
+          "currency": "EUR",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+            "excerpt": "{\"price\":\"60\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+          },
+          "valid_from": null,
+          "valid_until": null
+        },
+        "availability": {
+          "state": "unknown",
+          "postal_codes": [],
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "Product JSON-LD offers.availability",
+            "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+          }
+        },
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+          }
+        ],
+        "fulfilment": {
+          "reference_price": null,
+          "surcharge": null,
+          "packages": [
+            {
+              "dimensions": {
+                "width": {
+                  "value": "31",
+                  "unit": "cm"
+                },
+                "depth": {
+                  "value": "148",
+                  "unit": "cm"
+                },
+                "height": {
+                  "value": "31",
+                  "unit": "cm"
+                },
+                "kind": "packaging",
+                "evidence": {
+                  "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                  "observed_at": "2026-11-29T00:05:45.350665Z",
+                  "locator": "#SEC_measurements-packaging / 204.808.43 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                  "excerpt": "{\"component_article_number\":\"204.808.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"148 cm\",\"Gewicht\":\"8.93 kg\",\"Durchmesser\":\"31 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+                }
+              },
+              "weight": {
+                "value": "8.93",
+                "unit": "kg"
+              },
+              "quantity": 1,
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                "observed_at": "2026-11-29T00:05:45.350665Z",
+                "locator": "#SEC_measurements-packaging / 204.808.43 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                "excerpt": "{\"component_article_number\":\"204.808.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"148 cm\",\"Gewicht\":\"8.93 kg\",\"Durchmesser\":\"31 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+              }
+            }
+          ],
+          "packages_complete": true
+        },
+        "delivery_rule_id": null
+      }
+    ],
+    "compatibility_evidence": [
+      {
+        "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "observed_at": "2026-11-28T17:43:18.355415Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"159 cm\",\"depth\":\"210 cm\",\"height\":null},\"assembled_measurements\":{\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\",\"Fußteilhöhe\":\"41 cm\",\"Kopfteilhöhe\":\"112 cm\",\"Länge\":\"210 cm\",\"Breite\":\"159 cm\",\"freie Höhe unter d. Bett\":\"19 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "observed_at": "2026-11-28T17:43:18.355415Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Die Rückseite des Kopfteils ist mit grauem Stoff bezogen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Inkl. Mittelbalken. Matratze und Bettzeug separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "observed_at": "2026-11-28T17:43:18.355415Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "observed_at": "2026-11-29T00:05:45.350665Z",
+        "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+        "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"140 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "observed_at": "2026-11-29T00:05:45.350665Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "observed_at": "2026-11-29T00:05:45.350665Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+        "observed_at": "2026-11-28T21:59:40.689122Z",
+        "locator": "AI source interpretation of assembly pages [15, 16, 17, 18]; fixed-bed-recipes-2026-11-29.json arithmetic",
+        "excerpt": "Conservative furniture bound, not a measured sleeping height or retailer finished-height quotation. W=max(159,2*70,140)=159; D=max(210,200,200)=210; H=max(112,112+4+10)=126. Assembly pages [15, 16, 17, 18] show two roll-slat halves side by side on ledges/centre beam inside the frame. Bound that support plane by frame maximum 112 cm, add sourced 4 cm slat height once (not twice) and 10 cm mattress. Counting included LURÖY height again is intentionally conservative and adds no purchase charge. Input records base_19564339, component_20480843, component_50160208 retain their source hashes/timestamps in the manifest."
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-50160208/",
+        "observed_at": "2026-11-29T00:05:48.603479Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"70 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"70 cm\",\"Höhe\":\"4 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"70 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-50160208/",
+        "observed_at": "2026-11-29T00:05:48.603479Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Passend für ein 70x200 cm großes Bettgestell oder ein 140x200 cm großes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-50160208/",
+        "observed_at": "2026-11-29T00:05:48.603479Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Dieser Federholzrahmen ist für Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "observed_at": "2026-11-28T17:43:18.355415Z",
+        "locator": "Exact bundle subProducts/package enumeration; article quantities, not package-card count",
+        "excerpt": "{\"included_articles\": [{\"variant_id\": \"00587637\", \"quantity\": 1, \"role\": \"upholstered frame with beam\"}, {\"variant_id\": \"00584672\", \"quantity\": 1, \"role\": \"Tibbleby cover\"}, {\"variant_id\": \"50160208\", \"quantity\": 2, \"role\": \"LURÖY 70x200\"}], \"basis\": \"Source-backed interpretation; included parts are never purchased again.\"}"
+      }
+    ]
+  }
+}
