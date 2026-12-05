@@ -1,7 +1,7 @@
 # Offline evaluation report export
 
-Implemented here for the engine benchmark and gated final-engine runner. Optional paired
-Feng Shui reporting belongs to a later slice; its kind is rejected before artifact access here.
+Implemented for the engine benchmark, paired feng shui development runner and gated final-engine
+runner.
 This generates report evidence from saved artifacts, without running an engine, checker, model,
 catalogue refresh or network request. Development export reads no held-out data. Final export
 requires an explicit request before reading the saved final run and its sealed artifact copies;
@@ -15,6 +15,10 @@ uv run python -m evaluation.report \
   --run artifacts/evaluation/dev-20261128T211503614697Z \
   --output artifacts/evaluation/report-dev-20261129-engine-v4
 
+uv run python -m evaluation.report \
+  --kind feng-shui-dev \
+  --run artifacts/evaluation/feng-shui-dev-20261128T211819421531Z \
+  --output artifacts/evaluation/report-dev-20261129-feng-shui-v4
 ```
 
 The kind explicitly declares the artifact contract; there is no automatic discovery or traversal
@@ -88,6 +92,22 @@ selected/full counts, budgets, source groups, variants and input hashes must agr
 duplicate or extra rows fail before creating output. Recorded release flags, recovery history,
 plan identity and embedded report evidence must be internally consistent.
 
+For paired runs, both captured room/selection/context/limits bundles are parsed with the shared
+schema. Existing input-hash and hard-input-parity helpers check their registration; each arm must
+also match its separate raw engine artifact. Released room/plan hashes are recomputed from
+captured data, without geometry predicates. Assessment/check identities and rule uniqueness are
+checked, and recorded alternating run order is retained. Both scoring reports bind the captured
+enabled context; each engine report binds its own arm context. Claimed independent passes compare
+all stable report fields, including money totals, while allowing check timestamps to differ.
+Scoring the unchanged layout must retain the original fit findings and money. Recorded failed
+or stale rechecks stay failures; missing rule assessments remain missing.
+
+The exporter uses `benchmark.summarize`, `feng_shui.summarize` or `final.summarize_final`, then requires exact agreement
+with the claimed summary. Paired before/after code/input maps determine the recorded stability
+flags. A changed identity produces an explicit **positive results unusable** diagnostic report;
+it cannot present those counts as usable positive evidence. The simpler benchmark did not record
+after-run identities, so its stability is explicitly unknown.
+
 The development manifest accepts the actual benchmark's platform, machine and logical-CPU
 metadata, while retaining compatibility with older manifests that omit it. A regression
 executes the real benchmark writer and exports its output, rather than using only a
@@ -100,7 +120,9 @@ so its stability is explicitly unknown. Final-engine records retain captured cod
 suppress positive rates when that recorded evidence changed.
 
 All failed requests stay in the all-request denominator. Released-plan rates remain undefined
-when no plan was released. Explicit partial selections are labelled partial. Zero outcome/resolver/round
+when no plan was released. Explicit partial selections are labelled partial. The penalty comparison
+keeps its narrower denominator of pairs where both plans passed and every rule was assessed;
+incomparable pairs and every per-rule missing category remain visible. Zero outcome/resolver/round
 categories are displayed. Candidate rejection counts retain their occurrence semantics.
 
 Limits: 1,000 raw rows, 16 MiB per captured file, 64 MiB total captured bytes. Required files must
@@ -115,7 +137,7 @@ reconstruct the original inputs. Manifest source paths/hashes are retained as pr
 and never dereferenced. Unsigned artifacts could be consistently rewritten, so hashes are byte
 identities, not source authentication, catalogue approval or physical validation.
 
-No full held-out KPI, human study, buyability follows. Engine
+No full held-out KPI, human study, buyability or universal feng shui improvement follows. Engine
 timing and zero API cost exclude the production agent, embeddings, API, database and browser.
 The reports preserve the runners' original limitations and conditional comparisons.
 

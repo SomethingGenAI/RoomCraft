@@ -57,7 +57,13 @@ This slice includes the source adapter, development benchmark, [freeze tooling](
 labels remain AI-authored and human-review-pending. Ten real rooms and the held-out wishes/
 edits are still missing; tooling is not a freeze. No held-out, physical, style or UAT results
 are claimed. This slice also supplies the isolated baseline and gated final tools below.
-Optional Feng Shui remains a later slice.
+This slice also includes the [optional spatial-preference comparison](../docs/feng-shui.md#measured-development-comparison-and-local-demo).
+Its historical standing200 run released 49/60 standard and 51/60 enabled plans;
+repeat checks passed for those releases. Among 49 fully assessed pairs, the enabled
+weighted penalty improved in 19, tied in 28 and worsened in two; eleven pairs remained
+incomparable. Those authored slope inputs predate the corrected 2 December benchmark.
+No new paired run or universal improvement is claimed. Raw outcomes remain unchanged;
+see the [pre-merge scope and evidence](https://github.com/SomethingGenAI/RoomCraft/blob/c1517231ce7fc6cecdb560c747257130d4077b53/evaluation/README.md).
 
 ## Baseline and final tooling in this slice
 

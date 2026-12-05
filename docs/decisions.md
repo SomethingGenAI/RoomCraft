@@ -49,6 +49,10 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+The list below retains the original pre-implementation ROO-16 notes. The shared schema was
+subsequently merged as `8049ff2`, and Nam accepted four furniture facings for this work.
+Current implementing sections below describe this review stack; A/B review of those additions
+remains pending.
 - 2 December, ROO-109 / Luis's PR19 review: one sequential EUR ledger covers generation and
   embedding attempts across a planning operation; reserve before calls and retain estimates
   when usage is missing. USD conversion is explicit operator configuration, with no default
@@ -167,6 +171,23 @@ Close rows with the chosen implementation and real commands. These choices do no
 work or authorize scope changes. Keep architecture/Gantt evidence with the relevant course report.
 
 ## Details
+
+### Optional spatial preferences slice (1 December 2026)
+
+This slice restores the existing bedroom-v1/room-v2 source, schema and paired reporting
+from `4f4fa68`, after the independent hard engine, catalogue and evaluation prerequisites.
+All originally deferred optional tests/assertions are restored. No new principle, threshold,
+tradition or user measurement is introduced by this extraction.
+
+Roles, local sides and relationships need source-bound confirmation. Unknown facts remain
+unassessed; preferences never override fit, use/access/headroom, budget or protected items.
+Entrance direction is a 2D proxy rather than measured visibility. Compass/Bagua, lighting
+quality, reflections and health/fortune effects remain outside the verified claim.
+
+Code/scoped tests and historical development comparisons do not establish cultural or
+human acceptance. Nam/Luis (A), Ishani (B) remain boundary reviewers; human review and B UI
+integration remain pending. The current rules and numeric assumptions are documented in
+[Feng Shui](feng-shui.md).
 
 ### Isolated baseline and final-reporting slice (1 December 2026)
 
@@ -440,6 +461,10 @@ as the textarea; overlong input is retained for correction. The budget helper no
 
 ### Shared room/plan schema v1 (ROO-16)
 
+These original design notes are retained as history. The current hard engine above additionally
+supports simple diagonal polygons and the accepted use/headroom policies. Domain coordinates
+remain centimetres in the declared room frame; screen pixels are converted only in the UI.
+
 **Status:** proposed by Luis, 25 Nov 2026. Needs review by Ishani and one owner from each subgroup.
 **Code:** `schema/` (see `schema/README.md`)
 
@@ -608,6 +633,21 @@ A saved successful 28 November HTTPS acquisition is linked from
 [the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
 This is historical access evidence, distinct from live source freshness and human review.
 Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+### Parked spatial-room-v2 window overlap correction (4 December 2026)
+
+Nam's review-resolution pass preserves optional Feng Shui outside the critical merge
+path. The [PR #22 diagonal-window finding](https://github.com/SomethingGenAI/RoomCraft/pull/22#discussion_r4797685394)
+is corrected on an isolated branch: a window conflicts only when a positive-length
+part of the confirmed headboard edge simultaneously overlaps its wall projection
+and the inclusive configured near-wall band. Requiring the entire headboard edge
+to be near the wall incorrectly missed this case. Whole-edge wall support, hard
+verification, weights and policy thresholds stay unchanged.
+
+Exact integer/square-root comparisons are shared only by the soft objective and
+its score; the independent hard checker remains separate. This correction does
+not promote optional work into the active application, change a shared contract
+or establish Feng Shui efficacy or a KPI. See [scope and regression cases](feng-shui.md#parked-diagonal-window-correction-4-december-2026).
 
 ## 4 December raw development baseline publication
 

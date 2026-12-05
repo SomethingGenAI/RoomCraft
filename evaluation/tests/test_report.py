@@ -5,12 +5,20 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from evaluation import benchmark, report
 from evaluation.benchmark import BenchmarkCase, CaseResult, summarize
+from evaluation.feng_shui import (
+    ModeEvaluation,
+    PairEvaluation,
+    assert_input_parity,
+    case_payload,
+)
+from evaluation.feng_shui import summarize as summarize_pairs
 from roomcraft_schema import (
     CheckPolicy,
     DoorOpening,
@@ -20,6 +28,7 @@ from roomcraft_schema import (
     VerificationContext,
     compute_input_hash,
 )
+from roomcraft_schema.feng_shui import FengShuiConfig, FengShuiReport
 from roomcraft_solver.checker import context_hash
 
 HASH = "sha256:" + "a" * 64
@@ -114,10 +123,66 @@ def _case() -> BenchmarkCase:
     )
 
 
+@pytest.fixture
+def paired(tmp_path: Path) -> Path:
+    run = tmp_path / "paired"
+    a = _case()
+    b = BenchmarkCase(
+        a.id,
+        a.source_group,
+        a.variant,
+        a.room,
+        a.selection,
+        a.context.model_copy(update={"feng_shui": FengShuiConfig()}),
+        a.limits,
+    )
+    modes = []
+    for name, case in (("standard", a), ("enabled", b)):
+        row = _error().model_copy(update={"input_hash": case.input_hash()})
+        _write(run / "raw" / case.id / f"{name}.json", row.model_dump(mode="json"))
+        modes.append(
+            ModeEvaluation(
+                engine=row, assessment_state="no_released_plan", assessment_elapsed_s=0.1
+            )
+        )
+    pair = PairEvaluation(
+        case_id=a.id,
+        source_group=a.source_group,
+        hard_inputs_hash=assert_input_parity(a, b),
+        run_order="standard_then_enabled",
+        standard=modes[0],
+        enabled=modes[1],
+    )
+    manifest = _manifest() | dict(
+        scope="synthetic_engine_feng_shui_on_off_development_only",
+        full_case_count=1,
+        selected_pair_count=1,
+        input_file_hashes={"never/read/source.json": HASH},
+        fixture_semantics="authored error fixture only",
+        run_order="alternating",
+        cases={
+            a.id: dict(
+                standard=a.input_hash(), enabled=b.input_hash(), hard_inputs=pair.hard_inputs_hash
+            )
+        },
+    )
+    _write(run / "manifest.json", manifest)
+    _write(run / "source-hashes-after.json", manifest["source_hashes"])
+    _write(run / "input-hashes-after.json", manifest["input_file_hashes"])
+    _write(run / "inputs" / f"{a.id}.json", dict(standard=case_payload(a), enabled=case_payload(b)))
+    (run / "pairs.jsonl").write_text(pair.model_dump_json() + "\n")
+    _write(
+        run / "summary.json",
+        summarize_pairs([pair])
+        | dict(code_unchanged_during_run=True, input_files_unchanged_during_run=True),
+    )
+    return run
+
+
 def test_actual_benchmark_output_can_be_exported(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    case = _case()
+    case = replace(_case(), limits=SolveLimits(time_limit_s=10, max_candidates=2))
     case.room.openings = [
         DoorOpening(
             id="entry",
@@ -132,7 +197,11 @@ def test_actual_benchmark_output_can_be_exported(
     monkeypatch.setattr(benchmark, "validate_development", lambda *_: [])
     monkeypatch.setattr(benchmark, "build_cases", lambda *_: [case])
     output = tmp_path / "benchmark"
-    monkeypatch.setattr(sys, "argv", ["benchmark", "--max-cases", "1", "--output", str(output)])
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["benchmark", "--time-limit", "10", "--max-cases", "1", "--output", str(output)],
+    )
     assert benchmark.main() == 0
     manifest = json.loads((output / "manifest.json").read_bytes())
     assert {"platform", "machine", "logical_cpus"} <= manifest.keys()
@@ -240,16 +309,68 @@ def test_labels_cannot_create_html_or_markdown_resources(engine: Path, tmp_path:
     assert "<caption>" in page and 'scope="col"' in page and "aria-label=" in page
 
 
-@pytest.mark.parametrize("kind", ["baseline-final", "feng-shui-dev"])
+def test_paired_missing_scores_retain_all_rule_denominators(paired: Path, tmp_path: Path) -> None:
+    output = tmp_path / "report"
+    report.export_report(paired, output, kind="feng-shui-dev")
+    s = json.loads((output / "summary.json").read_text())
+    assert s["requested_pairs"] == s["incomparable_penalty_pairs"] == 1
+    assert s["conditional_penalty_comparison"]["pairs"] == 0
+    assert s["conditional_penalty_comparison"]["mean_enabled"] is None
+    for arm in ("standard", "enabled"):
+        for counts in s[arm]["rules"].values():
+            assert counts["expected"] == counts["missing_report_or_rule"] == 1
+            assert counts["satisfied"] == counts["assessed"] == 0
+
+
+@pytest.mark.parametrize("change", ["hard_hash", "input", "raw", "run_order", "summary"])
+def test_paired_tampering_refused(paired: Path, tmp_path: Path, change: str) -> None:
+    pair_path = paired / "pairs.jsonl"
+    pair = json.loads(pair_path.read_text())
+    if change == "hard_hash":
+        pair["hard_inputs_hash"] = OTHER_HASH
+    elif change == "run_order":
+        pair["run_order"] = "enabled_then_standard"
+    elif change == "input":
+        path = paired / "inputs" / (pair["case_id"] + ".json")
+        data = json.loads(path.read_text())
+        data["enabled"]["context"]["budget_cents"] += 1
+        _write(path, data)
+    elif change == "raw":
+        path = paired / "raw" / pair["case_id"] / "enabled.json"
+        data = json.loads(path.read_text())
+        data["elapsed_s"] += 1
+        _write(path, data)
+    else:
+        path = paired / "summary.json"
+        data = json.loads(path.read_text())
+        data["conditional_penalty_comparison"]["pairs"] = 1
+        _write(path, data)
+    pair_path.write_text(json.dumps(pair) + "\n")
+    with pytest.raises(ValueError):
+        report.export_report(paired, tmp_path / "report", kind="feng-shui-dev")
+    assert not (tmp_path / "report").exists()
+
+
+def test_runtime_change_is_diagnostic_not_usable(paired: Path, tmp_path: Path) -> None:
+    _write(paired / "source-hashes-after.json", {"never/dereference.py": OTHER_HASH})
+    summary = json.loads((paired / "summary.json").read_text())
+    summary["code_unchanged_during_run"] = False
+    _write(paired / "summary.json", summary)
+    output = tmp_path / "report"
+    report.export_report(paired, output, kind="feng-shui-dev")
+    assert "POSITIVE RESULTS UNUSABLE" in (output / "report.md").read_text()
+    assert json.loads((output / "provenance.json").read_text())["positive_results_usable"] is False
+
+
 def test_unsupported_kind_refused_before_any_read(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     def forbidden(*args: object, **kwargs: object) -> bytes:
         raise AssertionError("must not read final artifacts")
 
     monkeypatch.setattr(report._Capture, "read", forbidden)
     with pytest.raises(report.ReportError, match="unsupported scope"):
-        report.export_report(tmp_path / "unread", tmp_path / "output", kind=kind)
+        report.export_report(tmp_path / "unread", tmp_path / "output", kind="baseline-final")
 
 
 def test_duplicate_json_keys_and_caps_fail_closed(
@@ -369,23 +490,190 @@ def _recorded_success(case: BenchmarkCase) -> CaseResult:
     return CaseResult.model_validate(raw)
 
 
+def test_paired_changed_plan_bytes_fail_even_if_duplicate_raw_and_summary_agree(
+    paired: Path,
+    tmp_path: Path,
+) -> None:
+    pair = PairEvaluation.model_validate_json((paired / "pairs.jsonl").read_bytes())
+    row = _recorded_success(_case())
+    pair.standard = ModeEvaluation(
+        engine=row,
+        assessment_state="error",
+        assessment_error_type="AuthoredMissingAssessment",
+        assessment_elapsed_s=0.1,
+    )
+    raw = pair.model_dump(mode="json")
+    raw["standard"]["engine"]["recovery"]["attempts"][0]["result"]["plan"]["room_revision"] += 1
+    changed = PairEvaluation.model_validate(raw)
+    (paired / "pairs.jsonl").write_text(changed.model_dump_json() + "\n")
+    _write(
+        paired / "raw" / pair.case_id / "standard.json",
+        changed.standard.engine.model_dump(mode="json"),
+    )
+    _write(
+        paired / "summary.json",
+        summarize_pairs([changed])
+        | dict(code_unchanged_during_run=True, input_files_unchanged_during_run=True),
+    )
+    with pytest.raises(report.ReportError, match="plan hash"):
+        report.export_report(paired, tmp_path / "report", kind="feng-shui-dev")
+
+
 def test_export_never_invokes_solver_model_or_network(
     engine: Path,
+    paired: Path,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     import socket
 
-    from evaluation import benchmark
+    from evaluation import benchmark, feng_shui
 
     def forbidden(*args: object, **kwargs: object) -> None:
         raise AssertionError("export must only use captured artifacts")
 
-    monkeypatch.setattr(benchmark, "evaluate_case", forbidden)
-    monkeypatch.setattr(benchmark, "verify_plan", forbidden)
+    for module in (benchmark, feng_shui):
+        monkeypatch.setattr(module, "evaluate_case", forbidden)
+        monkeypatch.setattr(module, "verify_plan", forbidden)
     monkeypatch.setattr(benchmark, "solve_with_recovery", forbidden)
+    monkeypatch.setattr(feng_shui, "score_feng_shui", forbidden)
     monkeypatch.setattr(socket, "create_connection", forbidden)
     report.export_report(engine, tmp_path / "report-engine", kind="engine-dev")
+    report.export_report(paired, tmp_path / "report-paired", kind="feng-shui-dev")
+
+
+def _save_pair(run: Path, pair: PairEvaluation) -> None:
+    (run / "pairs.jsonl").write_text(pair.model_dump_json() + "\n")
+    for name in ("standard", "enabled"):
+        _write(
+            run / "raw" / pair.case_id / (name + ".json"),
+            getattr(pair, name).engine.model_dump(mode="json"),
+        )
+    _write(
+        run / "summary.json",
+        summarize_pairs([pair])
+        | dict(code_unchanged_during_run=True, input_files_unchanged_during_run=True),
+    )
+
+
+@pytest.fixture
+def scored_pair(paired: Path) -> tuple[Path, PairEvaluation]:
+    """Author recorded reports; never call a solver, scorer or geometry checker."""
+    pair = PairEvaluation.model_validate_json((paired / "pairs.jsonl").read_bytes())
+    a = _case()
+    b = BenchmarkCase(
+        a.id,
+        a.source_group,
+        a.variant,
+        a.room,
+        a.selection,
+        a.context.model_copy(update={"feng_shui": FengShuiConfig()}),
+        a.limits,
+    )
+    for name, case in (("standard", a), ("enabled", b)):
+        row = _recorded_success(case)
+        check = row.independent_recheck.model_copy(update={"context_hash": context_hash(b.context)})
+        assessment = FengShuiReport(
+            profile="spatial-bedroom-v1",
+            input_hash=check.input_hash,
+            context_hash=check.context_hash,
+            objective_mode="recheck_only",
+            rules=[],
+            satisfied=0,
+            unsatisfied=0,
+            not_assessed=0,
+            weighted_penalty=0,
+            limitations=["Authored empty-rule fixture; no geometry evaluation."],
+        )
+        setattr(
+            pair,
+            name,
+            ModeEvaluation(
+                engine=row,
+                assessment_state="scored",
+                scoring_check=check,
+                assessment=assessment,
+                assessment_elapsed_s=0.1,
+            ),
+        )
+    _save_pair(paired, pair)
+    return paired, pair
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "scoring_context",
+        "scoring_total",
+        "independent_total",
+        "engine_context",
+        "independent_version",
+        "embedded_version",
+    ],
+)
+def test_claimed_passes_bind_context_and_stable_report_fields(
+    scored_pair: tuple[Path, PairEvaluation],
+    tmp_path: Path,
+    change: str,
+) -> None:
+    run, pair = scored_pair
+    report.export_report(run, tmp_path / "valid-before-tampering", kind="feng-shui-dev")
+    mode = pair.enabled
+    final = mode.engine.recovery.attempts[-1].result
+    if change == "scoring_context":
+        mode.scoring_check.context_hash = OTHER_HASH
+        mode.assessment.context_hash = OTHER_HASH
+    elif change == "scoring_total":
+        mode.scoring_check.total_cents += 12345
+    elif change == "independent_total":
+        mode.engine.independent_recheck.total_cents += 12345
+    elif change == "engine_context":
+        final.report.context_hash = OTHER_HASH
+        mode.engine.independent_recheck.context_hash = OTHER_HASH
+    elif change == "independent_version":
+        mode.engine.independent_recheck.checker_version = "other-version"
+    else:
+        final.plan.verification.checker_version = "other-version"
+    _save_pair(run, pair)
+    output = tmp_path / "tampered"
+    with pytest.raises(report.ReportError):
+        report.export_report(run, output, kind="feng-shui-dev")
+    assert not output.exists()
+
+
+def test_recheck_timestamp_can_differ_without_changing_stable_evidence(
+    scored_pair: tuple[Path, PairEvaluation],
+    tmp_path: Path,
+) -> None:
+    from datetime import UTC, datetime
+
+    run, pair = scored_pair
+    pair.enabled.engine.independent_recheck.checked_at = datetime(2026, 11, 29, tzinfo=UTC)
+    pair.standard.scoring_check.checked_at = datetime(2026, 11, 29, tzinfo=UTC)
+    _save_pair(run, pair)
+    report.export_report(run, tmp_path / "report", kind="feng-shui-dev")
+
+
+def test_failed_stale_recheck_stays_in_release_failure_denominator(
+    scored_pair: tuple[Path, PairEvaluation],
+    tmp_path: Path,
+) -> None:
+    run, pair = scored_pair
+    mode = pair.enabled
+    mode.engine.independent_recheck.context_hash = OTHER_HASH
+    mode.engine.recheck_passed = False
+    mode.engine.resolved_by = None
+    mode.assessment_state = "release_gate_failed"
+    mode.scoring_check = None
+    mode.assessment = None
+    _save_pair(run, pair)
+    output = tmp_path / "report"
+    report.export_report(run, output, kind="feng-shui-dev")
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["enabled"]["engine"]["release_gate_failures"] == 1
+    assert summary["enabled"]["engine"]["pass_rate_of_released"] == 0
+    assert summary["enabled"]["assessment_states"]["release_gate_failed"] == 1
+    assert summary["conditional_penalty_comparison"]["pairs"] == 0
 
 
 def _save_final_summary(run: Path) -> None:
