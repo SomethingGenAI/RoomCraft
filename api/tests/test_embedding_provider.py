@@ -124,6 +124,60 @@ def test_shared_generation_spend_blocks_embedding_before_provider(
     assert not sdk.requests and ledger.accounted_eur == Decimal("0.009")
 
 
+@pytest.mark.parametrize("raises", [False, True])
+def test_scoped_deadline_bounds_embeddings_and_restores_shared_producer(
+    settings: Settings,
+    sdk: FakeClient,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    raises: bool,
+) -> None:
+    monkeypatch.setattr(embedding_provider.time, "monotonic", lambda: 0.0)
+    ledger = PlanCostLedger(Decimal("0.01"), usd_to_eur=Decimal("1"))
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger, deadline=100
+    ) as producer:
+        try:
+            with producer.deadline_scope(5):
+                with producer.deadline_scope(50):
+                    producer.embed_text("uncached substitution style")
+                if raises:
+                    raise ValueError("Authored adapter failure")
+        except ValueError:
+            assert raises
+        assert sdk.requests[0]["config"].http_options.timeout == 5000
+        assert producer.deadline == 100 and producer.ledger is ledger
+        spent = ledger.accounted_eur
+        producer.embed_text("another uncached style")
+        assert sdk.requests[1]["config"].http_options.timeout == 20000
+        assert ledger.accounted_eur > spent > 0
+        assert len(producer.calls) == len(ledger.entries) == 2
+
+
+def test_embedding_retry_cannot_exceed_substitution_deadline(
+    settings: Settings, sdk: FakeClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = [0.0]
+    monkeypatch.setattr(embedding_provider.time, "monotonic", lambda: clock[0])
+    settings.embedding_max_retries = 1
+    settings.embedding_retry_delay_s = 0
+
+    def slow_failure() -> None:
+        clock[0] += 4
+        raise FakeError(503)
+
+    def late_answer() -> types.EmbedContentResponse:
+        clock[0] += 2
+        return _response()
+
+    sdk.responses = [slow_failure, late_answer]
+    with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path), deadline=100) as producer:
+        with producer.deadline_scope(5), pytest.raises(EmbeddingFailure, match="DEADLINE"):
+            producer.embed_text("new style")
+        assert producer.deadline == 100
+    assert [request["config"].http_options.timeout for request in sdk.requests] == [5000, 1000]
+
+
 def test_shared_ledger_counts_retry_and_unknown_usage_without_reset(
     settings: Settings, sdk: FakeClient, tmp_path: Path
 ) -> None:

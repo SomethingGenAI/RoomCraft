@@ -27,6 +27,18 @@ class SolveLimits(StrictModel):
             "max_candidates + max_recovery_candidates. Standalone solves ignore this allowance."
         ),
     )
+    recovery_round_candidates: list[Annotated[StrictInt, Field(ge=1)]] | None = Field(
+        default=None,
+        min_length=3,
+        max_length=3,
+        description=(
+            "Optional candidate caps for recovery rounds 1, 2 and 3. Each is also bounded by "
+            "the remaining total candidate allowance. When supplied, each solve receives an "
+            "equal share of the remaining time across remaining solve rounds, and a substitution "
+            "adapter receives half the remaining time to leave time for verification. Omit for "
+            "the legacy shared-budget behavior. Standalone solves ignore this schedule."
+        ),
+    )
     random_seed: Annotated[StrictInt, Field(ge=0, le=2_147_483_647)] = 0
     num_workers: Annotated[StrictInt, Field(ge=1, le=16)] = 1
 
@@ -89,8 +101,18 @@ class RecoveryFeedback(StrictModel):
     input_issues: list[InputIssue]
     protected_item_ids: list[Id]
     removable_item_ids: list[Id]
-    remaining_time_s: Annotated[float, Field(ge=0, allow_inf_nan=False)]
-    remaining_candidates: Annotated[StrictInt, Field(ge=0)]
+    remaining_time_s: Annotated[float, Field(ge=0, allow_inf_nan=False)] = Field(
+        description=(
+            "Unused request time in result feedback; the adapter's maximum time allowance "
+            "when invoking substitution, narrowed by scheduled recovery to reserve solve time."
+        )
+    )
+    remaining_candidates: Annotated[StrictInt, Field(ge=0)] = Field(
+        description=(
+            "Unused total candidates in result feedback; capped to the next solve round's "
+            "allowance when invoking a scheduled substitution adapter."
+        )
+    )
 
 
 class RevisionAttempt(StrictModel):

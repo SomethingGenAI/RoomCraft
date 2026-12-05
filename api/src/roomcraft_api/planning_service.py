@@ -822,6 +822,11 @@ def run_planning(
                 policy=data.policy,
                 entrance_id=data.entrance_id,
                 user_wish=data.user_wish,
+                substitution_deadline_scope=(
+                    producer.deadline_scope
+                    if isinstance(producer, GeminiEmbeddingProducer)
+                    else None
+                ),
                 owned_access_sides=data.owned_access_sides,
                 earlier_products=earlier,
                 current_validation=lambda: validate_catalogue(

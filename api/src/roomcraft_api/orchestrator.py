@@ -34,6 +34,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable, Mapping
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field, replace
 
 from roomcraft_schema import (
@@ -111,6 +112,8 @@ class PlanningInputs:
     current_validation: Callable[[], CatalogueValidation] | None = None
     # User-supplied prior poses are advisory; no earlier facts or verification are trusted.
     previous_plan: Plan | None = None
+    # Trusted provider scope; offline fixed-vector callers need not supply it.
+    substitution_deadline_scope: Callable[[float], AbstractContextManager[None]] | None = None
 
 
 @dataclass
@@ -339,10 +342,23 @@ class _Planner:
         conflicting user input or an unreachable model is remembered, so plan_room reports
         it instead of "no plan fits".
         """
+        previous_deadline = self.deadline
+        adapter_deadline = time.monotonic() + feedback.remaining_time_s
+        self.deadline = (
+            adapter_deadline
+            if previous_deadline is None
+            else min(previous_deadline, adapter_deadline)
+        )
         try:
-            return self.agent_round(
-                selection, feedback.revision_round + 1, _feedback_for_agent(feedback)
+            scope = (
+                self.inputs.substitution_deadline_scope(self.deadline)
+                if self.inputs.substitution_deadline_scope is not None
+                else nullcontext()
             )
+            with scope:
+                return self.agent_round(
+                    selection, feedback.revision_round + 1, _feedback_for_agent(feedback)
+                )
         except TurnStateError as exc:
             logger.info("planning_substitution_input_rejected reason=%s", exc.reason)
             self.input_error = exc
@@ -366,6 +382,8 @@ class _Planner:
             logger.warning("planning_substitution_unavailable error=%s", type(exc).__name__)
             self.llm_error = type(exc).__name__
             return None
+        finally:
+            self.deadline = previous_deadline
 
     def embedding_spend_limit(self, exc: EmbeddingFailure) -> bool:
         """Record a spend-limit embedding failure; False for any other failure code."""
@@ -467,6 +485,7 @@ def plan_room(
             time_limit_s=remaining,
             max_candidates=settings.plan_max_candidates,
             max_recovery_candidates=settings.plan_max_recovery_candidates,
+            recovery_round_candidates=settings.plan_recovery_round_candidates,
         ),
         substitute=planner.substitute,
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),

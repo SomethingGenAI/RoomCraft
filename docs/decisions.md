@@ -1,5 +1,25 @@
 # Decisions
 
+## 5 December 2026 — scheduled search recovery (Nam)
+
+Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
+one large shared search. The proposed application defaults are 200 initial attempts and
+200/300/300 revision caps within an 800-candidate recovery reserve. This is a starting
+configuration to validate on dev cases, not an empirically optimal allocation or K2 claim.
+The existing 110 s first-plan/25 s edit request deadlines, three-revision cap, shared spend,
+protected items and mandatory exact-context independent verification remain enforced.
+
+After one unsuccessful optional-removal attempt, unresolved search/timeout may reach the
+existing agent substitution hook; no fabricated infeasibility reason or second mandatory
+removal is required first. Scheduled solve rounds divide the remaining time; substitutions
+receive half the remaining time and the next round's candidate cap. A trusted temporary
+provider scope bounds generation and search embeddings without rebuilding the ledger/cache.
+The additive schedule is optional for legacy solver callers. Implementation is on Nam's
+focused branch based on PR48; changed-boundary human review and live acceptance are pending.
+Owners: Nam (A), Zishan/Ishani (B), Luis for deployment overrides.
+See [the flow, settings and development evidence](recovery-round-budgets.md). The separate
+running demo and earlier published worktrees were preserved.
+
 ## 5 December 2026 — baseline integrity and portable evidence (Nam)
 
 The LLM-only generation input must be unsolved. A filled initial placement list or any

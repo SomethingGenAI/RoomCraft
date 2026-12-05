@@ -5179,7 +5179,13 @@ export interface RecoveryFeedback {
   input_issues: InputIssue[];
   protected_item_ids: string[];
   removable_item_ids: string[];
+  /**
+   * Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.
+   */
   remaining_time_s: number;
+  /**
+   * Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.
+   */
   remaining_candidates: number;
 }
 /**
@@ -5225,6 +5231,10 @@ export interface SolveLimits {
    * Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.
    */
   max_recovery_candidates?: number;
+  /**
+   * Optional candidate caps for recovery rounds 1, 2 and 3. Each is also bounded by the remaining total candidate allowance. When supplied, each solve receives an equal share of the remaining time across remaining solve rounds, and a substitution adapter receives half the remaining time to leave time for verification. Omit for the legacy shared-budget behavior. Standalone solves ignore this schedule.
+   */
+  recovery_round_candidates?: [number, number, number] | null;
   random_seed?: number;
   num_workers?: number;
 }
