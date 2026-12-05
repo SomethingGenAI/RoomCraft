@@ -354,6 +354,10 @@ class _Planner:
             self.spend_limited = True
             return None
         except EmbeddingFailure as exc:
+            if exc.code == REQUEST_DEADLINE:
+                # The request's time budget is used up; recovery ends on its own time limit.
+                logger.info("planning_substitution_time_limit")
+                return None
             if not self.embedding_spend_limit(exc):
                 logger.warning("planning_substitution_unavailable error=%s", _reason(exc))
                 self.llm_error = _reason(exc)
@@ -370,6 +374,9 @@ class _Planner:
         self.spend_limited = True
         self.spend_reason = _EMBEDDING_SPEND_REASONS[exc.code]
         return True
+
+
+REQUEST_DEADLINE = "REQUEST_DEADLINE"  # EmbeddingFailure code: the request's time budget ran out
 
 
 def _reason(exc: EmbeddingFailure) -> str:
@@ -432,6 +439,9 @@ def plan_room(
         planner.spend_limited = True
         return done("spend_limit", "PLAN_API_SPEND_LIMIT")
     except EmbeddingFailure as exc:
+        if exc.code == REQUEST_DEADLINE:
+            # A search embedding ran into the request's time budget, like a model call would.
+            return done("agent_incomplete", "time_limit")
         if planner.embedding_spend_limit(exc):
             return done("spend_limit", planner.spend_reason)
         return done("agent_unavailable", _reason(exc))

@@ -44,7 +44,7 @@ def test_unchanged_unpinned_edit_preserves_verified_positions_through_the_real_s
             runtime=runtime(),
             settings=SETTINGS,
             ledger=PlanCostLedger(Decimal("1")),
-            producer_factory=lambda settings, ledger: FakeProducer(queries),
+            producer_factory=lambda settings, ledger, deadline=None: FakeProducer(queries),
             now=lambda: as_of,
         )
 
