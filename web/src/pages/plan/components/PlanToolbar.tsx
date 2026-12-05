@@ -3,6 +3,10 @@ import type { ComponentProps } from 'react'
 import { PlanIcon } from './PlanIcon'
 
 type Props = {
+  threeD?: boolean; onThreeD?: () => void
+  onPlanView?: () => void
+  photoView?: boolean; onPhotoView?: (active: boolean) => void
+  splitView?: boolean; onSplitView?: () => void
   zoom: number; panMode: boolean; grid: boolean; measurements: boolean
   canUndo: boolean; canRedo: boolean
   onZoom: (zoom: number) => void; onPan: (active: boolean) => void
@@ -33,7 +37,7 @@ function ZoomInput({ zoom, onChange }: { zoom: number; onChange: (zoom: number) 
     onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
 }
 
-export function PlanToolbar({ zoom, panMode, grid, measurements, canUndo, canRedo, onZoom, onPan, onUndo, onRedo, onFit, onGrid, onMeasurements }: Props) {
+export function PlanToolbar({ threeD = false, onThreeD, onPlanView, photoView = false, onPhotoView, splitView = false, onSplitView, zoom, panMode, grid, measurements, canUndo, canRedo, onZoom, onPan, onUndo, onRedo, onFit, onGrid, onMeasurements }: Props) {
   return (
     <div className="canvas-toolbar" role="toolbar" aria-label="Floor plan tools">
       <div className="canvas-tools">
@@ -43,8 +47,10 @@ export function PlanToolbar({ zoom, panMode, grid, measurements, canUndo, canRed
         <ToolButton label="Redo" icon="redo" disabled={!canRedo} onClick={onRedo} />
       </div>
       <div className="view-switch" role="group" aria-label="Plan view">
-        <button type="button" aria-pressed="true" title="Top view"><PlanIcon name="floorplan" />2D</button>
-        <button type="button" title="3D preview is not available yet" aria-disabled="true"><PlanIcon name="cube" />3D</button>
+        <button type="button" aria-pressed={!photoView && !splitView && !threeD} title="Top view" onClick={() => onPlanView ? onPlanView() : onPhotoView?.(false)}><PlanIcon name="floorplan" />2D</button>
+        <button type="button" title={onThreeD ? '3D view' : '3D preview is not available yet'} aria-disabled={onThreeD ? undefined : true} aria-pressed={onThreeD ? threeD : undefined} onClick={onThreeD}><PlanIcon name="cube" />3D</button>
+        {onPhotoView && <button type="button" aria-pressed={photoView} onClick={() => onPhotoView(true)}><PlanIcon name="photo" />Photos</button>}
+        {onSplitView && <button type="button" aria-label="Side by side" title="Side by side" aria-pressed={splitView} onClick={onSplitView}><PlanIcon name="compare" /></button>}
       </div>
       <div className="canvas-tools">
         <ToolButton label="Zoom out" icon="minus" onClick={() => onZoom(zoom - .15)} />

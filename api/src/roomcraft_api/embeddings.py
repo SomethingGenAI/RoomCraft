@@ -23,8 +23,10 @@ from roomcraft_schema.embeddings import (
     RankedProduct,
     RankingResult,
 )
+from roomcraft_schema.media import ProductMedia
 
 from .catalogue import catalogue_snapshot_id
+from .embedding_profiles import PROFILE_RECIPE_ID, product_vector_issue
 
 
 def content_hash(content: bytes) -> str:
@@ -64,18 +66,22 @@ class ImageEmbeddingCache:
         if (
             vector.space != space
             or vector.source_hash != image_hash
-            or vector.input_kind != "image"
+            or vector.input_kind
+            != ("image_text" if space.recipe_id == PROFILE_RECIPE_ID else "image")
         ):
             raise ValueError("embedding cache provenance does not match its key")
         return vector
 
     def put(self, vector: EmbeddingVector) -> None:
         vector = EmbeddingVector.model_validate(vector.model_dump())
-        if vector.input_kind != "image":
+        if vector.input_kind not in {"image", "image_text"}:
             raise ValueError("only catalogue image vectors may be persisted in this cache")
+        expected_kind = "image_text" if vector.space.recipe_id == PROFILE_RECIPE_ID else "image"
+        if vector.input_kind != expected_kind:
+            raise ValueError("catalogue vector kind must match its preprocessing recipe")
         existing = self.get(vector.space, vector.source_hash)
         if existing is not None:
-            if existing.values != vector.values:
+            if existing.values != vector.values or existing.product_input != vector.product_input:
                 raise ValueError("conflicting vectors for the same content and model revision")
             return
         self.directory.mkdir(parents=True, exist_ok=True)
@@ -92,7 +98,11 @@ class ImageEmbeddingCache:
                 os.link(temporary, target)
             except FileExistsError:
                 other = self.get(vector.space, vector.source_hash)
-                if other is None or other.values != vector.values:
+                if (
+                    other is None
+                    or other.values != vector.values
+                    or other.product_input != vector.product_input
+                ):
                     raise ValueError("concurrent embedding cache conflict") from None
         finally:
             temporary.unlink(missing_ok=True)
@@ -146,6 +156,8 @@ class CatalogueVectorIndex:
         validation: CatalogueValidation,
         space: EmbeddingSpace,
         vectors: Mapping[str, EmbeddingVector],
+        *,
+        media: Mapping[str, ProductMedia] | None = None,
     ) -> None:
         catalogue = CatalogueFile.model_validate(catalogue.model_dump())
         validation = CatalogueValidation.model_validate(validation.model_dump())
@@ -168,12 +180,9 @@ class CatalogueVectorIndex:
                 reason = "MISSING_EMBEDDING"
             else:
                 vector = EmbeddingVector.model_validate(vector.model_dump())
-                if vector.space != self.space:
-                    reason = "WRONG_SPACE"
-                elif vector.input_kind != "image":
-                    reason = "WRONG_INPUT_KIND"
-                elif vector.source_hash != product.image_sha256:
-                    reason = "STALE_IMAGE"
+                reason = product_vector_issue(
+                    product, vector, self.space, media.get(product.id) if media else None
+                )
             if reason:
                 self._excluded[product.id] = reason
                 continue
@@ -193,6 +202,7 @@ class CatalogueVectorIndex:
         limit: int,
         category: str | None = None,
         max_unit_price_cents: int | None = None,
+        exclude_product_ids: Sequence[str] = (),
     ) -> RankingResult:
         """Rank candidates only; unit-price filtering does not claim cheaper delivered fit."""
         query = EmbeddingVector.model_validate(query.model_dump())
@@ -212,7 +222,9 @@ class CatalogueVectorIndex:
         excluded = dict(self._excluded)
         hits = []
         for product_id, product_category, price, unit in self._entries:
-            if category is not None and product_category != category:
+            if product_id in exclude_product_ids:
+                excluded[product_id] = "USER_EXCLUDED"
+            elif category is not None and product_category != category:
                 excluded[product_id] = "CATEGORY_FILTER"
             elif max_unit_price_cents is not None and price > max_unit_price_cents:
                 excluded[product_id] = "PRICE_FILTER"

@@ -1,7 +1,24 @@
 # RoomCraft shared schema (v1)
 
+The additive CatalogueMedia and recommendation/RAG request/result
+contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
+media rights and style ranking remain distinct; none replaces plan verification. The unused
+proposed theme schema/tooling is preserved on [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
+with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
+Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
+
+The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
+operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
+Original-URL display, rehosting and derivative display are separate uses. Absent new grant
+fields are omitted to preserve unchanged legacy media/bundle identities. Shared owners: Nam
+(A), Zishan/Ishani (B), Dennis for rendering review; real rights review remains human work.
+
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
+
+`CatalogueView` and `StyleRecommendationsRequest/Response` also define the database-backed
+HTTP boundary for Picks/Furnish. The browser sends style text, IDs and revisions; it never
+supplies vectors or approved facts. See [the import and HTTP runbook](../docs/live-catalogue.md).
 
 **Source of truth: the Pydantic models in `roomcraft_schema/`.** Everything in
 `json/` and `ts/` is generated. Don't edit it by hand; CI fails if it is out of date.
@@ -110,6 +127,11 @@ new agent-facing catalogue approval or policy tool is introduced.
 
 ## Commands
 
+Intake request/response contracts are shared in roomcraft_schema/intake.py and generated
+into JSON/TypeScript with the room/plan contracts. API compatibility imports use the same
+classes. The private model extraction and prompts remain API-owned; see the
+[intake/catalogue boundary](../docs/intake-catalogue-boundary.md).
+
 ```bash
 uv sync                      # from the repo root; schema/ is a uv workspace member
 cd schema
@@ -125,6 +147,13 @@ Python: `from roomcraft_schema import Room, Plan`
 
 ## Catalogue retrieval contracts (ROO-34)
 
+The optional `image_text` vector input carries `ProductEmbeddingInput`: actual bounded
+descriptor text, descriptor hash and image hash. Its combined source hash is validated;
+legacy vectors omit this optional field when serialized, preserving old immutable bundle
+IDs. The recipe binds query/document preprocessing. See
+[the sourced-profile protocol](../docs/product-profile-embeddings.md). New profile boundary
+owners: Nam (A), Zishan/Ishani (B); human review and live dev comparison remain pending.
+
 The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
 model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds
 its complete replacement plan to independent verification and delivered savings. These are
@@ -132,3 +161,5 @@ validated backend results; a model may propose IDs/preferences but cannot supply
 acceptance. The optional Feng Shui contract and evaluation code remain separate slices.
 Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
 Ishani (B); human integration review is pending.
+
+Request-only normalized aliases are deduplicated in input order only for at most seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.

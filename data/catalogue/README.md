@@ -7,8 +7,8 @@ approval/import endpoint. Operator acquisition and offline refresh produce new u
 candidates for review. Image retrieval and verified cheaper alternatives are implemented.
 
 The [80-selection catalogue](expanded-beta.md) is the current engineering snapshot. All 80
-support self-transport planning with unconfirmed store stock; 78 have reviewed home-delivery
-availability at 80331. [Portable real vectors](expanded-image-vectors-2026-11-30.json) bind the
+support self-transport planning with unconfirmed store stock; 78 passed automated validation
+of dated home-delivery observations at 80331. [Portable real vectors](expanded-image-vectors-2026-11-30.json) bind the
 actual Gemini/CLIP outputs to exact source images and model spaces. The [review](expanded-beta-review-2026-11-30.json) records source/use limitations.
 
 The historical [minimal three-selection input](minimal-beta.md) is also included. Its original facts
@@ -16,6 +16,14 @@ and approvals are retained from engineering commit `4f4fa68`; this split perform
 retailer review or approval. Other historical snapshots and research remain on the original branch.
 
 See [retrieval and vector validation](embeddings.md) and [supported furniture](../../docs/furniture-support.md).
+
+
+The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
+[media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
+[historical theme gap analysis](picks-theme-coverage.md) and real-vector headless checks.
+Unused theme types, hints and helper are preserved on PR28, outside the retrieval path.
+These sidecars
+do not renew catalogue observations or approve image reuse. Full B integration remains open.
 
 ```mermaid
 flowchart LR
@@ -68,11 +76,9 @@ uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-bet
 uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
 ```
 
-The three-product file above is illustrative only: it serves tests and the import example.
-The demo, the Neon import and the planning integration use the 80-product
-`expanded-beta-catalogue.json` from [#19](https://github.com/SomethingGenAI/RoomCraft/pull/19)
-once it is merged. Its Germany-wide subtotal tariff prices partial baskets; the exact-basket
-quote here fails as soon as the revision rule drops an item.
+The minimal store import above is an isolated historical example. The active foundation
+uses the 80-product catalogue plus exact media/vectors through the bundle import in
+[the current runbook](../../docs/live-catalogue.md). Its import does not grant image rights.
 
 `none` is valid only for the initial import. Later imports require the actual current snapshot
 ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be
@@ -105,3 +111,26 @@ Refresh clears approval, image identity and completeness/installation conclusion
 Neither operation imports data or makes a product eligible. Policy freshness thresholds remain
 in each catalogue's typed policy; acquisition limits are bounded configuration in the operator
 tool. Source refresh has no provider-key or embedding dependency and adds no agent tool.
+
+The [operator-reviewed renewal path](refresh.md#reviewed-pricestock-renewal) supports narrow
+price or stock observations while retaining defensible structural evidence and original
+dates. It requires new content-bound operator review; general refresh still invalidates
+missing/changed assembly, installation and image evidence. No historical review was renewed.
+
+## Current-date expiry
+
+```sh
+uv run python -m roomcraft_api.catalogue_expiry data/catalogue/expanded-beta-catalogue.json --postal-code 80331
+```
+
+This read-only operator command uses actual current UTC time by default, reports exact
+source observation dates and freshness deadlines for product/component price and stock,
+fulfilment price terms and delivery, and includes authoritative eligibility/rejection reasons.
+The existing 30-day demo policy stays unchanged. Age-limit endpoints are inclusive; sourced
+price valid_until endpoints are exclusive and can expire sooner. Freshness alone does not
+prove eligibility, physical fit, stock reservation or human review. Exit 1 means at least one
+product is blocked (or an input error); the report explains why. `--at ISO_TIMESTAMP` is only
+for reproducible historical checks and labels the assessed time in output.
+
+Committed artifact tests retain their historical dates for reproducibility. Their green
+result is not a current stock/price statement; use this command for operational assessment.
