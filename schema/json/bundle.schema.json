@@ -2650,6 +2650,7 @@
         "input_kind": {
           "enum": [
             "image",
+            "image_text",
             "text",
             "style_mix"
           ],
@@ -2658,6 +2659,17 @@
         "source_hash": {
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
+        },
+        "product_input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductEmbeddingInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "values": {
           "items": {
@@ -2902,6 +2914,125 @@
       "title": "GroundedCatalogueProduct",
       "type": "object"
     },
+    "ImageGrantSubject": {
+      "additionalProperties": false,
+      "description": "Exact variant/photo covered by the operator's rights assertion, not a family grant.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "retailer_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "original_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "retailer_id",
+        "variant_id",
+        "original_url",
+        "source_hash"
+      ],
+      "title": "ImageGrantSubject",
+      "type": "object"
+    },
+    "ImagePermissionGrant": {
+      "additionalProperties": false,
+      "description": "Structured human/operator assertions; schema validation cannot adjudicate a licence.\n\nThe trusted intake process must restrict who supplies these assertions and confirm\nthe grantor's authority, licence applicability and all source conditions. A source\nmerely mentioning permissions cannot replace an affirmative grant assertion.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "explicit_licence",
+            "written_rights_holder_grant"
+          ],
+          "type": "string"
+        },
+        "grantor": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "grant_quote": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "affirmative_grant_confirmed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "intended_use": {
+          "const": "roomcraft_product_recommendations_and_furnishing_plans",
+          "type": "string"
+        },
+        "audiences": {
+          "items": {
+            "enum": [
+              "public_web",
+              "classroom_demo"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "conditions": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope_and_conditions_confirmed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "subject": {
+          "$ref": "#/$defs/ImageGrantSubject"
+        },
+        "reviewed_by": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "basis",
+        "grantor",
+        "grant_quote",
+        "affirmative_grant_confirmed",
+        "intended_use",
+        "audiences",
+        "conditions",
+        "scope_and_conditions_confirmed",
+        "subject",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "title": "ImagePermissionGrant",
+      "type": "object"
+    },
     "ImageRights": {
       "additionalProperties": false,
       "description": "An operator's sourced rights record, never supplied by the recommendation model.",
@@ -2920,11 +3051,13 @@
               "external_display",
               "download",
               "redistribute",
-              "transform"
+              "transform",
+              "rehost_display",
+              "derivative_display"
             ],
             "type": "string"
           },
-          "maxItems": 4,
+          "maxItems": 6,
           "type": "array"
         },
         "evidence": {
@@ -2948,6 +3081,17 @@
             {
               "format": "date-time",
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "grant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImagePermissionGrant"
             },
             {
               "type": "null"
@@ -4169,6 +4313,32 @@
       "title": "ProductAssessment",
       "type": "object"
     },
+    "ProductEmbeddingInput": {
+      "additionalProperties": false,
+      "description": "Actual bounded document text and image identity, preserved with the vector.",
+      "properties": {
+        "image_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_hash",
+        "descriptor_hash",
+        "descriptor_text"
+      ],
+      "title": "ProductEmbeddingInput",
+      "type": "object"
+    },
     "ProductFeedback": {
       "additionalProperties": false,
       "properties": {
@@ -4531,6 +4701,7 @@
                 "MISSING_IMAGE_HASH",
                 "MISSING_EMBEDDING",
                 "STALE_IMAGE",
+                "STALE_DESCRIPTOR",
                 "WRONG_SPACE",
                 "WRONG_INPUT_KIND",
                 "CATEGORY_FILTER",
@@ -4909,6 +5080,12 @@
         },
         "max_candidates": {
           "minimum": 1,
+          "type": "integer"
+        },
+        "max_recovery_candidates": {
+          "default": 0,
+          "description": "Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.",
+          "minimum": 0,
           "type": "integer"
         },
         "random_seed": {

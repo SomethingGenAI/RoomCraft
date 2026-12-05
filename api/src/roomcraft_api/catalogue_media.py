@@ -4,24 +4,60 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from pydantic import ValidationError
+
 from roomcraft_schema.catalogue import CatalogueFile, CatalogueProduct
-from roomcraft_schema.media import CatalogueMedia, PhotoStatus, ProductMedia
+from roomcraft_schema.media import (
+    CatalogueMedia,
+    PhotoAudience,
+    PhotoDisplayUse,
+    PhotoStatus,
+    ProductMedia,
+)
 
 from .catalogue import catalogue_snapshot_id, centimetres
 
 
-def photo_status(record: ProductMedia, *, as_of: datetime) -> PhotoStatus:
-    """Only explicit, current external-display permission allows a photo to be displayed."""
+def photo_status(
+    record: ProductMedia,
+    *,
+    as_of: datetime,
+    display_use: PhotoDisplayUse = "external_display",
+    audience: PhotoAudience = "public_web",
+) -> PhotoStatus:
+    """Assess the exact asserted display scope; default is an original-URL public UI.
+
+    A ready result enforces a sourced operator assertion, not a legal determination.
+    Downloads, redistribution or transformation alone never grant display permission.
+    """
     if as_of.tzinfo is None or as_of.utcoffset() is None:
         raise ValueError("media assessment requires an aware timestamp")
+    if display_use not in ("external_display", "rehost_display", "derivative_display"):
+        raise ValueError("unknown photo display use")
+    if audience not in ("public_web", "classroom_demo"):
+        raise ValueError("unknown photo audience")
     if record.photo is None:
         return "missing"
+    # Pydantic instances can be mutated/copied without validation by library callers.
+    # Recheck the grant, source quote and exact subject before emitting ready.
+    try:
+        record = ProductMedia.model_validate(record.model_dump())
+    except ValidationError:
+        return "rights_unconfirmed"
     rights = record.photo.rights
     if rights.status == "restricted":
         return "restricted"
-    if rights.status != "permitted" or "external_display" not in rights.permitted_uses:
+    if rights.status != "permitted" or display_use not in rights.permitted_uses:
         return "rights_unconfirmed"
-    if rights.evidence is None or rights.evidence.observed_at > as_of:
+    grant = rights.grant
+    if (
+        rights.evidence is None
+        or rights.evidence.observed_at > as_of
+        or grant is None
+        or grant.reviewed_at > as_of
+        or audience not in grant.audiences
+        or record.photo.evidence.observed_at > as_of
+    ):
         return "rights_unconfirmed"
     if rights.expires_at and as_of >= rights.expires_at:
         return "permission_expired"

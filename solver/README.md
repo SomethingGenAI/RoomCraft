@@ -54,9 +54,11 @@ It preserves must-have, owned and pinned items and their purchase identities, ne
 budget, and stops after three revision rounds. The optional delivery resolver must re-price
 each exact revised basket; it cannot change fulfilment mode, chosen store or destination.
 This hook is backend code, not a new agent tool.
-Every solve, including the initial selection, gets the full remaining time and candidate
-allowance. Recovery does not reserve fractions for later rounds. Exhaustion stops before
-removal or substitution. Without an adapter, up to three eligible optional items may be
+The initial selection gets the full `max_candidates` allowance. An explicit
+`max_recovery_candidates` (default 0) adds candidates shared by all later revisions;
+the total is bounded by their sum, within the same time limit. Recovery never reduces
+the initial allowance or resets its clock. Exhaustion of the total allowance stops
+before removal or substitution. Without an adapter, up to three eligible optional items may be
 removed, one per revision. An early timeout/search-limit result that leaves resources
 can still try a simpler selection or substitute; its feedback explicitly says feasibility
 is unknown. Returning no substitute then stops rather than claiming proven infeasibility.

@@ -1,0 +1,314 @@
+{
+  "id": "hf_gen000000_flat_90000",
+  "source_group": "gen000000_Bedroom-000000",
+  "partition": "dev",
+  "room": {
+    "schema_version": "1.0",
+    "id": "hf_gen000000",
+    "revision": 1,
+    "name": null,
+    "ceiling_height_cm": 275,
+    "outline": [
+      {
+        "x_cm": 0,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 472,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 472,
+        "y_cm": 519
+      },
+      {
+        "x_cm": 0,
+        "y_cm": 519
+      }
+    ],
+    "openings": [
+      {
+        "id": "entry",
+        "wall": 3,
+        "offset_cm": 328,
+        "width_cm": 90,
+        "kind": "door",
+        "hinge": "start",
+        "swing": "inward"
+      },
+      {
+        "id": "window_0",
+        "wall": 2,
+        "offset_cm": 340,
+        "width_cm": 103,
+        "kind": "window",
+        "sill_height_cm": 90
+      },
+      {
+        "id": "window_1",
+        "wall": 0,
+        "offset_cm": 175,
+        "width_cm": 174,
+        "kind": "window",
+        "sill_height_cm": 90
+      }
+    ],
+    "obstacles": [],
+    "sloped_zones": [],
+    "keep_free_zones": [],
+    "owned_items": [],
+    "wall_anchor_permissions": []
+  },
+  "initial_selection": {
+    "schema_version": "1.0",
+    "id": "hf_gen000000_flat_90000",
+    "room_id": "hf_gen000000",
+    "room_revision": 1,
+    "catalogue_snapshot": "synthetic:sha256:5c2824418e6a872f19d18c407bfc6e327c06d879041c035e35cd092fbb413467",
+    "budget_cents": 90000,
+    "delivery": null,
+    "items": [
+      {
+        "id": "bed",
+        "source": "catalogue",
+        "product_id": "test_bed",
+        "snapshot": {
+          "w_cm": 90,
+          "d_cm": 200,
+          "height_cm": 55,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 12900,
+          "delivery_mode": "per_item",
+          "delivery_fee_cents": 1000,
+          "price_checked_at": "2026-11-28",
+          "purchase_lines": []
+        },
+        "role": "must_have",
+        "priority": 1,
+        "pinned": false
+      },
+      {
+        "id": "desk",
+        "source": "catalogue",
+        "product_id": "test_desk",
+        "snapshot": {
+          "w_cm": 80,
+          "d_cm": 50,
+          "height_cm": 75,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 6900,
+          "delivery_mode": "per_item",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-28",
+          "purchase_lines": []
+        },
+        "role": "must_have",
+        "priority": 2,
+        "pinned": false
+      },
+      {
+        "id": "chair",
+        "source": "catalogue",
+        "product_id": "test_chair",
+        "snapshot": {
+          "w_cm": 45,
+          "d_cm": 45,
+          "height_cm": 85,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 2500,
+          "delivery_mode": "per_item",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-28",
+          "purchase_lines": []
+        },
+        "role": "must_have",
+        "priority": 3,
+        "pinned": false
+      },
+      {
+        "id": "wardrobe",
+        "source": "catalogue",
+        "product_id": "test_wardrobe",
+        "snapshot": {
+          "w_cm": 80,
+          "d_cm": 55,
+          "height_cm": 200,
+          "wall_anchoring": null,
+          "front_clearance_cm": 40,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 14900,
+          "delivery_mode": "per_item",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-28",
+          "purchase_lines": []
+        },
+        "role": "optional",
+        "priority": 4,
+        "pinned": false
+      }
+    ],
+    "preferences": [
+      {
+        "type": "against_wall",
+        "item": "bed",
+        "target": null,
+        "weight": 2
+      },
+      {
+        "type": "against_wall",
+        "item": "wardrobe",
+        "target": null,
+        "weight": 1
+      },
+      {
+        "type": "near",
+        "item": "chair",
+        "target": "desk",
+        "weight": 2
+      },
+      {
+        "type": "near",
+        "item": "desk",
+        "target": "window_0",
+        "weight": 1
+      }
+    ],
+    "placements": [],
+    "verification": null
+  },
+  "context": {
+    "policy": {
+      "id": "synthetic_benchmark_v1",
+      "walkway_width_cm": 60,
+      "grid_cm": 5,
+      "window_clearance_cm": 60,
+      "radiator_clearance_cm": 10,
+      "allowed_rotations": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "max_grid_nodes": 250000
+    },
+    "budget_cents": 90000,
+    "catalogue_snapshot": "synthetic:sha256:5c2824418e6a872f19d18c407bfc6e327c06d879041c035e35cd092fbb413467",
+    "products": {
+      "test_bed": {
+        "w_cm": 90,
+        "d_cm": 200,
+        "height_cm": 55,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 12900,
+        "delivery_mode": "per_item",
+        "delivery_fee_cents": 1000,
+        "price_checked_at": "2026-11-28",
+        "purchase_lines": []
+      },
+      "test_desk": {
+        "w_cm": 80,
+        "d_cm": 50,
+        "height_cm": 75,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 6900,
+        "delivery_mode": "per_item",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-28",
+        "purchase_lines": []
+      },
+      "test_chair": {
+        "w_cm": 45,
+        "d_cm": 45,
+        "height_cm": 85,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 2500,
+        "delivery_mode": "per_item",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-28",
+        "purchase_lines": []
+      },
+      "test_wardrobe": {
+        "w_cm": 80,
+        "d_cm": 55,
+        "height_cm": 200,
+        "wall_anchoring": null,
+        "front_clearance_cm": 40,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 14900,
+        "delivery_mode": "per_item",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-28",
+        "purchase_lines": []
+      }
+    },
+    "delivery": null,
+    "required_item_ids": [
+      "bed",
+      "desk",
+      "chair"
+    ],
+    "pinned_placements": [],
+    "pinned_product_ids": {},
+    "pinned_assemblies": {},
+    "access_sides": {
+      "bed": [
+        "front"
+      ],
+      "desk": [
+        "front"
+      ],
+      "chair": [
+        "front"
+      ],
+      "wardrobe": [
+        "front"
+      ]
+    },
+    "entrance_id": "entry",
+    "feng_shui": null
+  },
+  "allowed_products": {
+    "bed": [
+      "test_bed"
+    ],
+    "desk": [
+      "test_desk"
+    ],
+    "chair": [
+      "test_chair"
+    ],
+    "wardrobe": [
+      "test_wardrobe"
+    ]
+  },
+  "wish_text": "Use the required items and layout preferences.",
+  "catalogue_text": {}
+}

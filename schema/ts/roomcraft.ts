@@ -1129,29 +1129,91 @@ export interface PhotoReference {
 export interface ImageRights {
   status: "unconfirmed" | "permitted" | "restricted";
   /**
-   * @maxItems 4
+   * @maxItems 6
    */
   permitted_uses?:
     | []
-    | ["external_display" | "download" | "redistribute" | "transform"]
+    | ["external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display"]
     | [
-        "external_display" | "download" | "redistribute" | "transform",
-        "external_display" | "download" | "redistribute" | "transform"
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display"
       ]
     | [
-        "external_display" | "download" | "redistribute" | "transform",
-        "external_display" | "download" | "redistribute" | "transform",
-        "external_display" | "download" | "redistribute" | "transform"
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display"
       ]
     | [
-        "external_display" | "download" | "redistribute" | "transform",
-        "external_display" | "download" | "redistribute" | "transform",
-        "external_display" | "download" | "redistribute" | "transform",
-        "external_display" | "download" | "redistribute" | "transform"
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display"
+      ]
+    | [
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display"
+      ]
+    | [
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display",
+        "external_display" | "download" | "redistribute" | "transform" | "rehost_display" | "derivative_display"
       ];
   evidence?: Evidence | null;
   scope: string;
   expires_at?: string | null;
+  grant?: ImagePermissionGrant | null;
+}
+/**
+ * Structured human/operator assertions; schema validation cannot adjudicate a licence.
+ *
+ * The trusted intake process must restrict who supplies these assertions and confirm
+ * the grantor's authority, licence applicability and all source conditions. A source
+ * merely mentioning permissions cannot replace an affirmative grant assertion.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ImagePermissionGrant".
+ */
+export interface ImagePermissionGrant {
+  basis: "explicit_licence" | "written_rights_holder_grant";
+  grantor: string;
+  grant_quote: string;
+  affirmative_grant_confirmed: true;
+  intended_use: "roomcraft_product_recommendations_and_furnishing_plans";
+  /**
+   * @minItems 1
+   * @maxItems 2
+   */
+  audiences: ["public_web" | "classroom_demo"] | ["public_web" | "classroom_demo", "public_web" | "classroom_demo"];
+  conditions: string;
+  scope_and_conditions_confirmed: true;
+  subject: ImageGrantSubject;
+  reviewed_by: string;
+  reviewed_at: string;
+}
+/**
+ * Exact variant/photo covered by the operator's rights assertion, not a family grant.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ImageGrantSubject".
+ */
+export interface ImageGrantSubject {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  retailer_id: string;
+  variant_id: string;
+  original_url: string;
+  source_hash: string;
 }
 /**
  * Only source-reviewed interchangeable configurations belong in a colour control.
@@ -1723,8 +1785,9 @@ export interface CatalogueRecommendationRequest {
  */
 export interface EmbeddingVector {
   space: EmbeddingSpace;
-  input_kind: "image" | "text" | "style_mix";
+  input_kind: "image" | "image_text" | "text" | "style_mix";
   source_hash: string;
+  product_input?: ProductEmbeddingInput | null;
   /**
    * @minItems 1
    * @maxItems 8192
@@ -1750,6 +1813,17 @@ export interface EmbeddingSpace {
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   recipe_id: string;
+}
+/**
+ * Actual bounded document text and image identity, preserved with the vector.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "ProductEmbeddingInput".
+ */
+export interface ProductEmbeddingInput {
+  image_hash: string;
+  descriptor_hash: string;
+  descriptor_text: string;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4785,6 +4859,7 @@ export interface RankingResult {
       | "MISSING_IMAGE_HASH"
       | "MISSING_EMBEDDING"
       | "STALE_IMAGE"
+      | "STALE_DESCRIPTOR"
       | "WRONG_SPACE"
       | "WRONG_INPUT_KIND"
       | "CATEGORY_FILTER"
@@ -4847,6 +4922,10 @@ export interface RevisionAttempt {
 export interface SolveLimits {
   time_limit_s: number;
   max_candidates: number;
+  /**
+   * Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.
+   */
+  max_recovery_candidates?: number;
   random_seed?: number;
   num_workers?: number;
 }

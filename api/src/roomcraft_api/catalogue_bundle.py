@@ -28,6 +28,7 @@ from .catalogue_store import (
     read_catalogue_file,
 )
 from .config import get_settings
+from .embedding_profiles import product_vector_issue
 from .embeddings import content_hash
 
 MAX_BUNDLE_BYTES = 16_000_000
@@ -47,12 +48,11 @@ class RetrievalBundle(StrictModel):
             raise CatalogueStoreError("BUNDLE_CATALOGUE_MISMATCH")
         CatalogueMediaIndex(catalogue, self.media)
         products = {product.id: product for product in catalogue.products}
+        media = {record.product_id: record for record in self.media.products}
         for product_id, vector in self.vectors.items():
             product = products.get(product_id)
             if product is None or (
-                vector.space != self.space
-                or vector.input_kind != "image"
-                or vector.source_hash != product.image_sha256
+                product_vector_issue(product, vector, self.space, media.get(product_id)) is not None
             ):
                 raise CatalogueStoreError("BUNDLE_VECTOR_MISMATCH")
 
@@ -173,20 +173,76 @@ def read_bundle(catalogue: CatalogueFile, media_path: Path, vectors_path: Path) 
     return bundle
 
 
+def rebind_bundle(
+    catalogue: CatalogueFile, previous_catalogue: CatalogueFile, previous: RetrievalBundle
+) -> RetrievalBundle:
+    """Reuse unchanged media/vector evidence against newly reviewed catalogue facts.
+
+    This changes snapshot bindings only, never observations, rights or embedding inputs.
+    Only price, availability and product approval may change; structural/configuration,
+    product-set, policy and delivery changes require new sidecars and full review.
+    Publication still requires both expected pointers.
+    """
+    previous = RetrievalBundle.model_validate(previous.model_dump())
+    catalogue = CatalogueFile.model_validate(catalogue.model_dump())
+    previous_catalogue = CatalogueFile.model_validate(previous_catalogue.model_dump())
+    previous.validate_against(previous_catalogue)
+    if catalogue.model_dump(exclude={"products"}) != previous_catalogue.model_dump(
+        exclude={"products"}
+    ):
+        raise CatalogueStoreError("REBIND_NONCOMMERCIAL_CHANGE")
+
+    def retained_products(value: CatalogueFile) -> dict:
+        return {
+            product.id: product.model_dump(exclude={"price", "availability", "approval"})
+            for product in value.products
+        }
+
+    if retained_products(catalogue) != retained_products(previous_catalogue):
+        raise CatalogueStoreError("REBIND_NONCOMMERCIAL_CHANGE")
+    snapshot = catalogue_snapshot_id(catalogue)
+    media = previous.media.model_copy(deep=True)
+    media.catalogue_snapshot = snapshot
+    rebound = RetrievalBundle(
+        catalogue_snapshot=snapshot, media=media, space=previous.space, vectors=previous.vectors
+    )
+    rebound.validate_against(catalogue)
+    return rebound
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalogue", type=Path)
-    parser.add_argument("--media", type=Path, required=True)
-    parser.add_argument("--vectors", type=Path, required=True)
+    parser.add_argument("--media", type=Path)
+    parser.add_argument("--vectors", type=Path)
+    parser.add_argument(
+        "--rebind-from-bundle",
+        action="store_true",
+        help="Reuse unchanged evidence from --expected-bundle; no source fetch/model call",
+    )
     parser.add_argument("--expected-current", required=True, help="snapshot ID or none")
     parser.add_argument("--expected-bundle", required=True, help="bundle ID or none")
     args = parser.parse_args()
+    if args.rebind_from_bundle:
+        if args.media or args.vectors or "none" in (args.expected_current, args.expected_bundle):
+            parser.error("rebind needs existing expected IDs and cannot accept media/vector files")
+    elif args.media is None or args.vectors is None:
+        parser.error("supply both --media and --vectors, or --rebind-from-bundle")
     try:
         catalogue = read_catalogue_file(args.catalogue)
-        bundle = read_bundle(catalogue, args.media, args.vectors)
+        bundle = (
+            None if args.rebind_from_bundle else read_bundle(catalogue, args.media, args.vectors)
+        )
         settings = get_settings()
         with psycopg.connect(settings.database_url_unpooled or settings.database_url) as connection:
-            bundle_id = CatalogueBundleStore(connection).import_bundle(
+            store = CatalogueBundleStore(connection)
+            if args.rebind_from_bundle:
+                previous_catalogue, previous = store.load(args.expected_bundle)
+                if previous.catalogue_snapshot != args.expected_current:
+                    raise CatalogueStoreError("BUNDLE_CATALOGUE_MISMATCH")
+                bundle = rebind_bundle(catalogue, previous_catalogue, previous)
+            assert bundle is not None
+            bundle_id = store.import_bundle(
                 catalogue,
                 bundle,
                 expected_current=None if args.expected_current == "none" else args.expected_current,

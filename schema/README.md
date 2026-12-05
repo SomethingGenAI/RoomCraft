@@ -7,6 +7,12 @@ proposed theme schema/tooling is preserved on [PR28](https://github.com/Somethin
 with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
 Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
 
+The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
+operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
+Original-URL display, rehosting and derivative display are separate uses. Absent new grant
+fields are omitted to preserve unchanged legacy media/bundle identities. Shared owners: Nam
+(A), Zishan/Ishani (B), Dennis for rendering review; real rights review remains human work.
+
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
 
@@ -75,6 +81,11 @@ The browser's structural display gate cannot authenticate trusted product facts.
 and user intake. It is never supplied by a model as evidence that its own selection fits.
 `SolveResult` releases a plan only with an independently passed report; timeout, exhausted
 search and errors release no plan. `RecoveryResult` records at most three revisions.
+`SolveLimits.max_candidates` remains the complete initial/standalone allowance.
+Optional `max_recovery_candidates` defaults to 0 and adds a shared revision-only pool;
+the total request bound is their sum, with one unchanged deadline. The application
+configures five extra candidates; the development CLI exposes the setting explicitly.
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); combined policy review is pending.
 `SolveResult.conflicts` is optional for existing callers and holds proven selection/fixed
 placement violations only on an infeasible outcome. Its `report` instead describes the
 particular checked placements; unplaced items are not proof of a geometric conflict.
@@ -135,6 +146,13 @@ Frontend: `import type { Room, Plan } from "../schema/ts/roomcraft";`
 Python: `from roomcraft_schema import Room, Plan`
 
 ## Catalogue retrieval contracts (ROO-34)
+
+The optional `image_text` vector input carries `ProductEmbeddingInput`: actual bounded
+descriptor text, descriptor hash and image hash. Its combined source hash is validated;
+legacy vectors omit this optional field when serialized, preserving old immutable bundle
+IDs. The recipe binds query/document preprocessing. See
+[the sourced-profile protocol](../docs/product-profile-embeddings.md). New profile boundary
+owners: Nam (A), Zishan/Ishani (B); human review and live dev comparison remain pending.
 
 The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
 model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds

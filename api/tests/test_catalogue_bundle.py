@@ -146,3 +146,44 @@ def test_real_80_product_bundle_is_importable_without_new_model_calls(database: 
         store = CatalogueBundleStore(connection)
         store.import_bundle(catalogue, bundle, expected_current=None, expected_bundle=None)
         assert store.current() == (catalogue, bundle)
+
+
+def test_profile_publication_preserves_legacy_bundle_and_supports_rollback(
+    database: Database, catalogue: CatalogueFile, bundle: RetrievalBundle
+) -> None:
+    from roomcraft_api.embedding_profiles import PROFILE_RECIPE_ID, product_embedding_input
+
+    product = catalogue.products[0]
+    enriched = bundle.model_copy(deep=True)
+    enriched.space.recipe_id = PROFILE_RECIPE_ID
+    enriched.vectors = {
+        product.id: EmbeddingVector(
+            space=enriched.space,
+            input_kind="image_text",
+            product_input=product_embedding_input(product, bundle.media.products[0]),
+            source_hash=product_embedding_input(product, bundle.media.products[0]).source_hash,
+            values=[0.0, 1.0],
+            created_at=NOW,
+        )
+    }
+    with database.connect() as connection:
+        store = CatalogueBundleStore(connection)
+        legacy_id = store.import_bundle(
+            catalogue, bundle, expected_current=None, expected_bundle=None
+        )
+        profile_id = store.import_bundle(
+            catalogue,
+            enriched,
+            expected_current=bundle.catalogue_snapshot,
+            expected_bundle=legacy_id,
+        )
+        assert profile_id != legacy_id and store.current()[1] == enriched
+        assert store.load(legacy_id)[1] == bundle
+        assert "product_input" not in store.load(legacy_id)[1].vectors[product.id].model_dump()
+        store.import_bundle(
+            catalogue,
+            bundle,
+            expected_current=bundle.catalogue_snapshot,
+            expected_bundle=profile_id,
+        )
+        assert store.current()[1] == bundle and store.load(profile_id)[1] == enriched
