@@ -1019,7 +1019,23 @@ A saved successful 28 November HTTPS acquisition is linked from
 This is historical access evidence, distinct from live source freshness and human review.
 Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
 
+## Operator maintenance workflow — 4 December, Nam
+
+Nam authorised a focused operator workflow around existing acquisition/parsing, source
+review, expiry and immutable bundle storage. Saved HTML/DOM/JSON may enter offline staging
+with an explicit exact URL, actual aware capture time, byte hash, completeness assertion
+and capture operator; no HTTP success or source permission is inferred. Price-only saved
+page renewal shares the existing structural checks and keeps all separate evidence dated.
+Batch results/reviews are published atomically and never overwritten; missing tasks resume,
+failed tasks remain failed. Preview reads the selected database; publication requires
+explicit apply and both expected heads. Changed structure/configuration/product sets need
+matching media/vectors rather than rebinding. These are private operator inputs, not a new
+agent tool or shared UI/schema change. Luis retains ROO-35 operating/cadence/permission
+coordination; Thanh retains full embedding/retrieval leadership; B contracts/UI stay as is.
+Source-access choice, actual human review/rights and proposed cadence remain open.
+
 ## Current review integration — 4 December 2026
+
 
 Luis approved core PR16 at edd3e60 and merged it at 7be5fd5. His review accepts
 the documented centimetre-diagnostic limitation; scope extras and previous-position

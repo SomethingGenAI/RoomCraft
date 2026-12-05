@@ -19,6 +19,11 @@ cached by immutable bundle ID for the existing in-memory cosine ranking implemen
 
 ## Import
 
+For repeatable source updates, use the [catalogue operator workflow](catalogue-operator.md).
+It exports the actual current DB head, stages saved evidence, records supplied review and
+previews before explicit atomic publication. New/changed structure needs matching media
+and Thanh's vector handoff; no source observation is renewed by installing the tooling.
+
 Set DATABASE_URL (pooled) and DATABASE_URL_UNPOOLED (direct) only in ignored local environment
 files. Inspect the actual development database before applying migrations.
 
