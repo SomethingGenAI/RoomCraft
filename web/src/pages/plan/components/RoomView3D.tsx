@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import type { Rect, RoomDraft } from '../model/room'
 import { snapToWalls } from '../interaction/snapToWalls'
-import { conflictIds, doorSwings, roomSlopes, roomSolids } from '../model/scene3d'
+import { clickTogglesDoor, conflictIds, doorSwings, pickHit, roomSlopes, roomSolids } from '../model/scene3d'
 import type { DoorSwing, Slope, Solid } from '../model/scene3d'
 
 type Props = {
@@ -29,7 +29,6 @@ const FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
 const M = .01
 /** Outward normal of each wall in three.js axes, for cutting away walls between camera and room. */
 const WALL_NORMALS = [new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)]
-const SELECTABLE = new Set<Solid['kind']>(['door', 'glass', 'sill', 'obstacle', 'reserved', 'furniture'])
 
 /** Selection is a soft blue (tint, glow and outline); conflicts use the 2D plan's red and win over selection. */
 const SELECTED = new THREE.Color('#4a8fe0')
@@ -111,7 +110,10 @@ function dispose(group: THREE.Group) {
 function webglAvailable(): boolean {
   try {
     const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
+    const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl')
+    // Release the probe at once: browsers keep only ~16 WebGL contexts and drop the oldest.
+    context?.getExtension('WEBGL_lose_context')?.loseContext()
+    return Boolean(context)
   } catch {
     return false
   }
@@ -209,6 +211,8 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     const ray = new THREE.Raycaster()
     let press: { x: number; y: number; pointer: number; door?: string } | null = null
     let drag: Drag | null = null
+    /** The piece a click hits, or undefined for floor and walls (see pickHit). */
+    const pick = () => pickHit(ray.intersectObjects(content.children).map(hit => ({ hit, visible: hit.object.visible, kind: hit.object.userData.kind as string | undefined })))?.hit
     const aim = (event: PointerEvent) => {
       const bounds = renderer.domElement.getBoundingClientRect()
       ray.setFromCamera(new THREE.Vector2((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1), camera)
@@ -236,12 +240,12 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       press = { x: event.clientX, y: event.clientY, pointer: event.pointerId }
       element.focus({ preventScroll: true })
       aim(event)
-      const hit = ray.intersectObjects(content.children).find(item => item.object.visible && SELECTABLE.has(item.object.userData.kind))
+      const hit = pick()
       if (!hit) return
       const id = hit.object.userData.id as string
       const { room, saved, selected, canSelect, canMove } = latest.current
-      // A click (not a drag) on a door opens or closes it, in every step.
-      if (hit.object.userData.kind === 'door' && room.openings.some(opening => opening.id === id && opening.kind === 'door')) press.door = id
+      // A click (not a drag) on a door opens or closes it; in Plan only once the door is selected.
+      if (hit.object.userData.kind === 'door' && room.openings.some(opening => opening.id === id && opening.kind === 'door') && clickTogglesDoor(canSelect(id), id === selected)) press.door = id
       // Continue from an unsaved preview only for the piece already being edited, as in 2D.
       const source = id === selected ? room : saved
       const item = editableRects(source).find(piece => piece.id === id || `${piece.id}_clearance` === id)
@@ -276,7 +280,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       else if (clicked && !drag) {
         // A click on empty floor or a wall clears the selection, as in 2D.
         aim(event)
-        if (!ray.intersectObjects(content.children).some(item => item.object.visible && SELECTABLE.has(item.object.userData.kind))) select.current('')
+        if (!pick()) select.current('')
       }
       drag = null
       press = null
@@ -302,6 +306,9 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       controls.dispose()
       dispose(content)
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
+      // Free the GPU context now instead of waiting for garbage collection, so switching
+      // 2D/3D repeatedly never hits the browser's context limit.
+      renderer.forceContextLoss()
       renderer.dispose()
       renderer.domElement.remove()
       view.current = null
@@ -352,7 +359,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
 
   return <div className="view-3d">
     <div ref={host} className="view-3d-canvas" role="application" aria-roledescription="3D room view" tabIndex={0}
-      aria-label={`3D view of the room: ${w} by ${d} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} pieces of furniture. Drag a piece to move it, click a door to open or close it, drag empty space to orbit, scroll to zoom. With a piece selected, arrow keys move it and Delete removes it.`}
+      aria-label={`3D view of the room: ${w} by ${d} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.length} pieces of furniture. Drag a piece to move it, click a door (in Plan: a selected door) to open or close it, drag empty space to orbit, scroll to zoom. With a piece selected, arrow keys move it and Delete removes it.`}
       onKeyDown={onKeyDown}
       onDragOver={event => {
         if (!canDrop(event.dataTransfer)) return

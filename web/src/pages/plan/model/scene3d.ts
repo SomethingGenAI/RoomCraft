@@ -201,6 +201,28 @@ function furniture(room: RoomDraft): Solid[] {
   })
 }
 
+/** Kinds a click passes through (translucent ceiling slopes, a closed door's swing area on the floor). */
+const CLICK_THROUGH = new Set(['slope', 'swing'])
+const PICKABLE = new Set<string>(['door', 'glass', 'sill', 'obstacle', 'reserved', 'furniture'])
+
+/**
+ * What a click hits, from raycast hits ordered near to far: the first visible solid stops the
+ * ray, so a visible wall in front hides the piece behind it. Returns undefined for floor or walls.
+ */
+export function pickHit<T extends { visible: boolean; kind?: string }>(hits: T[]): T | undefined {
+  const first = hits.find(hit => hit.visible && hit.kind !== undefined && !CLICK_THROUGH.has(hit.kind))
+  return first && PICKABLE.has(first.kind!) ? first : undefined
+}
+
+/**
+ * Whether a click on a door opens or closes it. Where doors can be edited (Plan), the first click
+ * selects the door and a click on the already selected door toggles it, so selecting a door to
+ * edit it never changes the picture. Where they cannot (Furnish), every click toggles.
+ */
+export function clickTogglesDoor(selectable: boolean, alreadySelected: boolean): boolean {
+  return !selectable || alreadySelected
+}
+
 /** `closed`: doors to show closed (a view choice only; it never changes the room or its checks). */
 export function roomSolids(room: RoomDraft, closed: ReadonlySet<string> = new Set()): Solid[] {
   const [w, d] = roomSize(room)

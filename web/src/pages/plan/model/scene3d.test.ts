@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRoom } from './sample'
 import { ownedRects, roomSize } from './room'
 import type { RoomDraft } from './room'
-import { conflictIds, DOOR_HEIGHT_CM, doorSwings, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
+import { clickTogglesDoor, conflictIds, DOOR_HEIGHT_CM, doorSwings, pickHit, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
 import type { Solid } from './scene3d'
 
 const room = createRoom(true)
@@ -148,5 +148,22 @@ describe('roomSolids', () => {
     expect(wallHeight(sloped, 0)).toBe(120)
     expect(Math.max(...roomSolids(sloped).filter(solid => solid.kind === 'wall' && solid.wall === 0).map(solid => solid.z1))).toBe(120)
     expect(roomSlopes(sloped)).toEqual([{ id: 'slope_top', wall: 0, low_cm: 120, full_at_cm: 150, ceiling_cm: room.ceiling_height_cm }])
+  })
+})
+
+describe('clicks in the 3D view', () => {
+  it('stop at the first visible solid, so a wall hides the piece behind it', () => {
+    const bed = { visible: true, kind: 'furniture' }
+    expect(pickHit([{ visible: true, kind: 'wall' }, bed])).toBeUndefined()
+    // Cut-away walls, outlines (no kind), slopes and swing areas let the click through.
+    expect(pickHit([{ visible: false, kind: 'wall' }, { visible: true }, { visible: true, kind: 'slope' }, { visible: true, kind: 'swing' }, bed])).toBe(bed)
+    expect(pickHit([{ visible: true, kind: 'floor' }, bed])).toBeUndefined()
+    expect(pickHit([])).toBeUndefined()
+  })
+
+  it('open or close a door only once it is selected where doors are edited', () => {
+    expect(clickTogglesDoor(true, false)).toBe(false)
+    expect(clickTogglesDoor(true, true)).toBe(true)
+    expect(clickTogglesDoor(false, false)).toBe(true)
   })
 })
