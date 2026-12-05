@@ -37,7 +37,7 @@ from roomcraft_schema.catalogue import (
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 
 ROOT = Path(__file__).resolve().parents[2] / "data" / "catalogue"
-INDEX = json.loads((ROOT / "artifact-index.json").read_text())
+INDEX = json.loads((ROOT / "artifact-index.json").read_text(encoding="utf-8"))
 GROUPS = {group["id"]: group for group in INDEX["groups"]}
 CONTRACTS = INDEX["catalogue_contracts"]
 CATALOGUE = "expanded-beta-catalogue.json"
@@ -65,7 +65,7 @@ RESEARCH = sorted(
 
 
 def _read(name: str) -> dict[str, Any]:
-    return json.loads((ROOT / name).read_text())
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
 def _integration_files(root: Path) -> list[str]:
@@ -92,7 +92,7 @@ def _sha256(name: str) -> str:
 
 
 def _load_catalogue(name: str) -> CatalogueFile:
-    return CatalogueFile.model_validate_json((ROOT / name).read_text())
+    return CatalogueFile.model_validate_json((ROOT / name).read_text(encoding="utf-8"))
 
 
 def _validate(
@@ -229,7 +229,7 @@ def test_recorded_catalogues_expire_without_restamping(name: str, self_transport
 
 @pytest.mark.parametrize("path", RESEARCH, ids=lambda path: str(path.relative_to(ROOT)))
 def test_research_product_schema_and_unapproved_lifecycle(path: Path) -> None:
-    record = CatalogueProduct.model_validate_json(path.read_text())
+    record = CatalogueProduct.model_validate_json(path.read_text(encoding="utf-8"))
     assert record.id == path.stem
     assert record.approval is None
 
@@ -238,7 +238,7 @@ def test_research_product_schema_and_unapproved_lifecycle(path: Path) -> None:
 def test_research_cannot_release_solver_snapshots(directory: str) -> None:
     catalogue = _load_catalogue(CATALOGUE)
     catalogue.products = [
-        CatalogueProduct.model_validate_json(path.read_text())
+        CatalogueProduct.model_validate_json(path.read_text(encoding="utf-8"))
         for path in sorted((ROOT / directory).glob("*.json"))
     ]
     result = validate_catalogue(
@@ -257,7 +257,7 @@ def test_research_cannot_release_solver_snapshots(directory: str) -> None:
     "name", GROUPS["historical-policy"]["files"] + GROUPS["draft-policies"]["files"]
 )
 def test_policy_schema_and_approval_scope(name: str) -> None:
-    policy = CataloguePolicy.model_validate_json((ROOT / name).read_text())
+    policy = CataloguePolicy.model_validate_json((ROOT / name).read_text(encoding="utf-8"))
     if name in GROUPS["draft-policies"]["files"]:
         assert policy.approval is None
     else:
