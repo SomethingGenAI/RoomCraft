@@ -212,6 +212,19 @@ Original source history and authors remain intact; integration commits are autho
 
 ### Operator source acquisition and refresh slice (1 December 2026)
 
+3 December review follow-up implements the requested narrow operator-reviewed renewal path
+without accepting new product facts or a new policy. It reuses acquisition receipts, source
+and postcode parsers, existing Approval records and immutable expected-current imports.
+Price renewal requires unchanged parsed structural evidence; missing/changed evidence refuses
+renewal and retains the general refresh invalidation path. Separately reviewed structural,
+assembly/component and image evidence retain their original dates. A real operator supplies
+the new exact-content approval; software cannot attest that a human reviewed it.
+The current-date expiry report keeps historical fixture tests reproducible and the existing
+30-day tolerance unchanged. No observation, human signoff, source fetch or database import
+was performed in this implementation. Boundary owners remain Nam/Luis (A), Ishani (B).
+
+Original slice record follows unchanged.
+
 Extracted unchanged production code and offline tests from engineering `4f4fa68`, under Nam's
 authorized PR split. Boundary owners: Nam/Luis (A), Ishani (B); human review pending. This
 implements the existing operator workflow without new observations, policy acceptance or
@@ -591,6 +604,8 @@ has occurred yet. This allowance excludes final held-out/KPI/baseline runs.
 
 ## 3 December: optional sourced image/text embedding profile (Nam)
 
+At the historical 0df1623 head, this source-gate slice did not include the separate profile implementation. The 4 December review stack now combines that prerequisite; this does not promote the live recipe.
+
 Nam's authorized amendment is implemented as the optional
 `image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
 actual descriptor/image hashes and content-bound cache reuse in the existing producer.
@@ -604,6 +619,35 @@ The [20-query provisional dev set and predeclared scorer/promotion rule](product
 were authored before observing real ranks. No paid call, shared database mutation, enriched
 production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
 Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
+
+## 3 December: affirmative exact-photo permission assertions (Nam's round-7 scope)
+
+The authorized PR27 review fix requires explicit sourced licence/written-grant basis,
+an affirmative operator assertion, intended RoomCraft use/audience and reviewed conditions,
+bound to the exact SKU/photo URL/hash. Original-URL display, rehosting and derivative display
+are distinct. Code enforces structured assertions and exclusive expiry; it cannot adjudicate
+rights or supply human approval. All 80 IKEA rights stay unconfirmed. The new absent grant
+field is omitted to preserve old media/bundle identities; no image delivery pipeline changes.
+See [the contract and human/B handoff](photo-permission-gate.md). Shared owners: Nam (A),
+Zishan/Ishani (B), Dennis rendering review. This is an enforcement decision under the existing
+scope, not a new permission grant or the still-needed team/source choice of permitted image use.
+
+## 3 December: live bundle rebinding after reviewed commercial renewal (Nam)
+
+The source-gate integration uses the existing immutable bundle importer for reviewed price/
+stock changes. --rebind-from-bundle copies archived media/rights/vectors, changes only the
+catalogue/media snapshot binding and validates against the new catalogue before atomically
+publishing both expected current pointers. Image/variant changes fail; profile-aware
+validation also requires unchanged descriptor input. It never renews observation dates,
+approvals or photo bytes. Changed source content requires reviewed matching sidecars.
+The catalogue-only store remains usable for isolated workflows, but is not the live API
+renewal path. Concurrent changes and publication failures retain the previous consistent
+head. Human/operator approval remains a separate content-bound source assertion.
+
+Independent agent review additionally reproduced an old-media configuration-note mismatch.
+Rebinding now requires identical product sets, structural/configuration/image fields,
+policy and delivery records; only product price, availability and approval may differ.
+This prevents a commercial renewal from becoming structural review.
 
 ## 3 December: actual image/text development run and shared allowance (Nam)
 

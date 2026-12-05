@@ -13,7 +13,10 @@ from roomcraft_api.catalogue_media import CatalogueMediaIndex, photo_status
 from roomcraft_schema.catalogue import CatalogueFile, Evidence
 from roomcraft_schema.media import (
     CatalogueMedia,
+    ImageGrantSubject,
+    ImagePermissionGrant,
     ImageRights,
+    MediaUse,
     PhotoReference,
     ProductMedia,
     VariantGroup,
@@ -57,6 +60,39 @@ def _manifest(catalogue: CatalogueFile, record: ProductMedia) -> CatalogueMedia:
         catalogue_snapshot=catalogue_snapshot_id(catalogue),
         recorded_at=NOW,
         products=[record],
+    )
+
+
+def _permitted_rights(record: ProductMedia, *, uses: list[MediaUse] | None = None) -> ImageRights:
+    """Fictional assertion for contract tests; no real licence/reviewer is represented."""
+    quote = (
+        "FICTIONAL TEST GRANT: Synthetic Holder grants RoomCraft the explicitly recorded "
+        "display uses for product recommendations and furnishing plans."
+    )
+    return ImageRights(
+        status="permitted",
+        permitted_uses=uses if uses is not None else ["external_display"],
+        evidence=_evidence().model_copy(update={"excerpt": quote}),
+        scope="Fictional contract fixture only, not actual image-use permission.",
+        grant=ImagePermissionGrant(
+            basis="written_rights_holder_grant",
+            grantor="Synthetic Holder (fictional)",
+            grant_quote=quote,
+            affirmative_grant_confirmed=True,
+            intended_use="roomcraft_product_recommendations_and_furnishing_plans",
+            audiences=["public_web", "classroom_demo"],
+            conditions="No additional conditions in this fictional contract fixture.",
+            scope_and_conditions_confirmed=True,
+            subject=ImageGrantSubject(
+                product_id=record.product_id,
+                retailer_id=record.retailer_id,
+                variant_id=record.variant_id,
+                original_url=record.photo.original_url,
+                source_hash=record.photo.source_hash,
+            ),
+            reviewed_by="Synthetic fixture operator (not a human approval)",
+            reviewed_at=NOW - timedelta(minutes=30),
+        ),
     )
 
 
@@ -113,22 +149,184 @@ def test_image_reference_and_public_url_do_not_grant_display(catalogue: Catalogu
     assert photo_status(record, as_of=NOW) == "restricted"
 
 
+@pytest.mark.parametrize(
+    "excerpt",
+    [
+        "Permission has not been established for these product photos.",
+        "Product-photo permission enquiries should be sent to the press team.",
+        "A public URL is available; downloading succeeded.",
+        "Copyright attribution: the synthetic rights holder.",
+    ],
+)
+def test_non_grant_evidence_cannot_be_marked_permitted(excerpt: str) -> None:
+    evidence = _evidence().model_copy(update={"excerpt": excerpt})
+    with pytest.raises(ValidationError, match="grant"):
+        ImageRights(
+            status="permitted",
+            permitted_uses=["external_display"],
+            evidence=evidence,
+            scope="RoomCraft product recommendations and furnishing plans.",
+        )
+
+
 def test_permission_scopes_and_exclusive_expiry(catalogue: CatalogueFile) -> None:
     record = _record(catalogue)
-    record.photo.rights = ImageRights(
-        status="permitted",
-        permitted_uses=["external_display"],
-        evidence=_evidence(),
-        scope="Synthetic external-display permission only.",
-        expires_at=NOW,
-    )
+    record.photo.rights = _permitted_rights(record)
+    record.photo.rights.expires_at = NOW
     assert photo_status(record, as_of=NOW - timedelta(microseconds=1)) == "ready"
     assert photo_status(record, as_of=NOW) == "permission_expired"
     assert photo_status(record, as_of=NOW - timedelta(hours=2)) == "rights_unconfirmed"
+    assert photo_status(record, as_of=NOW - timedelta(minutes=31)) == "rights_unconfirmed"
+    assert photo_status(record, as_of=NOW - timedelta(minutes=30)) == "ready"
     record.photo.rights.permitted_uses = ["download"]
     assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
     with pytest.raises(ValueError, match="aware"):
         photo_status(record, as_of=NOW.replace(tzinfo=None))
+
+
+def test_operator_can_record_an_already_expired_grant_without_enabling_display(
+    catalogue: CatalogueFile,
+) -> None:
+    record = _record(catalogue)
+    data = _permitted_rights(record).model_dump()
+    data["expires_at"] = NOW - timedelta(minutes=45)
+    record.photo.rights = ImageRights.model_validate(data)
+    assert photo_status(record, as_of=NOW) == "permission_expired"
+
+
+@pytest.mark.parametrize("use", ["download", "redistribute", "transform"])
+def test_non_display_use_does_not_allow_any_display(
+    catalogue: CatalogueFile, use: MediaUse
+) -> None:
+    record = _record(catalogue)
+    record.photo.rights = _permitted_rights(record, uses=[use])
+    for display in ("external_display", "rehost_display", "derivative_display"):
+        assert photo_status(record, as_of=NOW, display_use=display) == "rights_unconfirmed"
+
+
+@pytest.mark.parametrize("display", ["external_display", "rehost_display", "derivative_display"])
+def test_display_scopes_require_their_own_explicit_grant(
+    catalogue: CatalogueFile, display: str
+) -> None:
+    record = _record(catalogue)
+    record.photo.rights = _permitted_rights(record, uses=[display])
+    for requested in ("external_display", "rehost_display", "derivative_display"):
+        expected = "ready" if requested == display else "rights_unconfirmed"
+        assert photo_status(record, as_of=NOW, display_use=requested) == expected
+
+
+def test_classroom_scope_does_not_allow_public_web_display(catalogue: CatalogueFile) -> None:
+    record = _record(catalogue)
+    record.photo.rights = _permitted_rights(record)
+    record.photo.rights.grant.audiences = ["classroom_demo"]
+    assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
+    assert photo_status(record, as_of=NOW, audience="classroom_demo") == "ready"
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("basis", "permission_enquiry"),
+        ("affirmative_grant_confirmed", False),
+        ("affirmative_grant_confirmed", 1),
+        ("scope_and_conditions_confirmed", False),
+        ("intended_use", "press_only"),
+        ("audiences", []),
+        ("audiences", ["public_web", "public_web"]),
+        ("conditions", " "),
+        ("grantor", " "),
+        ("reviewed_by", " "),
+        ("reviewed_at", NOW - timedelta(hours=2)),
+    ],
+)
+def test_absent_or_unconfirmed_grant_basis_scope_and_review_fail_validation(
+    catalogue: CatalogueFile, field: str, value: object
+) -> None:
+    data = _permitted_rights(_record(catalogue)).model_dump()
+    data["grant"][field] = value
+    with pytest.raises(ValidationError):
+        ImageRights.model_validate(data)
+    del data["grant"][field]
+    with pytest.raises(ValidationError):
+        ImageRights.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "excerpt",
+    [
+        "Permission is missing.",
+        "Contact the press team about permission.",
+        "Copyright credit only.",
+    ],
+)
+def test_grant_quote_must_be_present_in_the_actual_source(
+    catalogue: CatalogueFile, excerpt: str
+) -> None:
+    record = _record(catalogue)
+    rights = _permitted_rights(record)
+    rights.evidence.excerpt = excerpt
+    with pytest.raises(ValidationError, match="quote"):
+        ImageRights.model_validate(rights.model_dump())
+    # An unvalidated library mutation is also blocked at the display boundary.
+    record.photo.rights = rights
+    assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("product_id", "other"),
+        ("retailer_id", "other"),
+        ("variant_id", "other"),
+        ("original_url", "https://example.test/other.jpg"),
+        ("source_hash", "sha256:" + "b" * 64),
+    ],
+)
+def test_grant_cannot_be_reused_for_another_exact_subject(
+    catalogue: CatalogueFile, field: str, value: str
+) -> None:
+    record = _record(catalogue)
+    record.photo.rights = _permitted_rights(record)
+    data = record.model_dump()
+    data["photo"]["rights"]["grant"]["subject"][field] = value
+    with pytest.raises(ValidationError, match="grant subject"):
+        ProductMedia.model_validate(data)
+    setattr(
+        record.photo.rights.grant.subject,
+        field,
+        HttpUrl(value) if field == "original_url" else value,
+    )
+    assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
+
+
+def test_explicit_licence_basis_is_a_structured_assertion(catalogue: CatalogueFile) -> None:
+    record = _record(catalogue)
+    data = _permitted_rights(record).model_dump()
+    data["grant"]["basis"] = "explicit_licence"
+    record.photo.rights = ImageRights.model_validate(data)
+    assert photo_status(record, as_of=NOW) == "ready"
+
+
+def test_unvalidated_missing_and_future_grants_never_become_ready(catalogue: CatalogueFile) -> None:
+    record = _record(catalogue)
+    record.photo.rights = _permitted_rights(record)
+    record.photo.rights.grant.reviewed_at = NOW + timedelta(seconds=1)
+    assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
+    record.photo.rights.grant = None
+    assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
+
+
+def test_future_photo_observation_and_unknown_display_scope_fail_closed(
+    catalogue: CatalogueFile,
+) -> None:
+    record = _record(catalogue)
+    record.photo.rights = _permitted_rights(record)
+    record.photo.evidence.observed_at = NOW + timedelta(seconds=1)
+    assert photo_status(record, as_of=NOW) == "rights_unconfirmed"
+    with pytest.raises(ValueError, match="display use"):
+        photo_status(record, as_of=NOW, display_use="download")
+    with pytest.raises(ValueError, match="audience"):
+        photo_status(record, as_of=NOW, audience="unbounded")
 
 
 @pytest.mark.parametrize(

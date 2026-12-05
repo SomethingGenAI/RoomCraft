@@ -7,6 +7,12 @@ proposed theme schema/tooling is preserved on [PR28](https://github.com/Somethin
 with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
 Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
 
+The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
+operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
+Original-URL display, rehosting and derivative display are separate uses. Absent new grant
+fields are omitted to preserve unchanged legacy media/bundle identities. Shared owners: Nam
+(A), Zishan/Ishani (B), Dennis for rendering review; real rights review remains human work.
+
 One format for rooms and plans, shared by the floor-plan editor, the solver, the
 agent loop, the independent checker and the LLM-only baseline.
 
