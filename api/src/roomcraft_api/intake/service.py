@@ -10,7 +10,6 @@ import logging
 import re
 import time
 from collections.abc import Collection
-from importlib import resources
 from string import Template
 from typing import Any
 
@@ -19,6 +18,7 @@ from pydantic import ValidationError
 from ..api_cost import PlanCostLedger
 from ..config import Settings
 from ..llm import JsonLLM, LLMError, LLMResult, SpendLimitReached, cost_eur
+from ..prompts import PROMPT_DIR
 from .catalogue_terms import catalogue_terms
 from .models import Category, IntakeRequest, IntakeResponse, WishExtraction, WishProfile
 
@@ -62,7 +62,7 @@ def response_schema() -> dict[str, Any]:
 def load_prompt(version: str) -> Template:
     if not re.fullmatch(r"v\d+", version):
         raise ValueError(f"invalid prompt version {version!r}")
-    path = resources.files("roomcraft_api") / "prompts" / f"wish_intake.{version}.md"
+    path = PROMPT_DIR / f"wish_intake.{version}.md"
     return Template(path.read_text(encoding="utf-8"))
 
 
