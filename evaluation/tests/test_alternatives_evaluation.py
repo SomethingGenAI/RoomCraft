@@ -633,7 +633,10 @@ def test_symlink_target_is_error_and_symlink_shared_input_is_setup_failure(
     target_path.unlink()
     other = path.parent / "other.json"
     other.write_text(target.model_dump_json())
-    target_path.symlink_to(other)
+    try:
+        target_path.symlink_to(other)
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip(f"Symlink creation is unavailable: {exc}")
     _, result, row = _run(prepared)
     assert row["state"] == "invalid_input"
     assert result["summary"]["registered_targets"] == 1
