@@ -59,7 +59,13 @@ from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
 from .embeddings import ImageEmbeddingCache
 from .llm_client import plan_cost_ledger
 from .llm_tasks import TextGenerator
-from .orchestrator import PlanningInputs, PlanningOutcome, input_status, plan_room
+from .orchestrator import (
+    REQUEST_DEADLINE,
+    PlanningInputs,
+    PlanningOutcome,
+    input_status,
+    plan_room,
+)
 
 _SPEND_CODES = {
     "PLAN_API_SPEND_LIMIT": "PLAN_API_SPEND_LIMIT",
@@ -171,13 +177,21 @@ class EmbeddingProducer(Protocol):
     def __exit__(self, *args: object) -> None: ...
 
 
-ProducerFactory = Callable[[Settings, PlanCostLedger], EmbeddingProducer]
+class ProducerFactory(Protocol):
+    """Builds the request's style-embedding producer. ``deadline`` (``time.monotonic()``) is
+    the request's time budget; every embedding call must end by then."""
+
+    def __call__(
+        self, settings: Settings, ledger: PlanCostLedger, *, deadline: float | None
+    ) -> EmbeddingProducer: ...
 
 
-def gemini_producer(settings: Settings, ledger: PlanCostLedger) -> EmbeddingProducer:
+def gemini_producer(
+    settings: Settings, ledger: PlanCostLedger, *, deadline: float | None = None
+) -> EmbeddingProducer:
     # Style queries are never cached or stored; the image cache is unused on this path.
     cache = ImageEmbeddingCache(Path(tempfile.gettempdir()) / "roomcraft-unused-image-cache")
-    return GeminiEmbeddingProducer(settings, cache, ledger=ledger)
+    return GeminiEmbeddingProducer(settings, cache, ledger=ledger, deadline=deadline)
 
 
 def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
@@ -298,11 +312,17 @@ def run_planning(
 
     ``client`` must offer ``with_ledger`` (``GeminiClient`` does): every agent call and every
     style embedding of this request is charged to one ledger.
+
+    ``time_limit_s`` (default ``plan_time_limit_s``) starts here and covers every model and
+    embedding call; ``plan_room`` gets only the time left after the style embedding.
     """
     settings = settings or get_settings()
     runtime = runtime or default_catalogue_runtime()
     ledger = ledger or plan_cost_ledger(settings)
     started = time.monotonic()
+    # One time budget for the whole request (K6): the style embedding, the agent's search
+    # embeddings and plan_room all end by this deadline.
+    deadline = started + (settings.plan_time_limit_s if time_limit_s is None else time_limit_s)
     as_of = now()
 
     def finish(outcome: PlanningOutcome, explanation: Explanation | None = None) -> PlanningResult:
@@ -319,7 +339,7 @@ def run_planning(
         bed_access_profile=data.destination.bed_access_profile,
     )
     try:
-        with producer_factory(settings, ledger) as producer:
+        with producer_factory(settings, ledger, deadline=deadline) as producer:
             query = producer.embed_text(data.style_text)
             search = AgentCatalogueSearch(
                 runtime.recommender,
@@ -363,7 +383,7 @@ def run_planning(
                 inputs,
                 settings=settings,
                 ledger=ledger,
-                time_limit_s=time_limit_s,
+                time_limit_s=deadline - time.monotonic(),
             )
     except TurnStateError as exc:
         return finish(PlanningOutcome(input_status(exc), exc.reason, rejection=exc.as_result()))
@@ -372,6 +392,8 @@ def run_planning(
         return finish(PlanningOutcome(exc.status, exc.reason, rejection=rejection))  # type: ignore[arg-type]
     except EmbeddingFailure as exc:
         # Before the agent ran: the style query could not be embedded.
+        if exc.code == REQUEST_DEADLINE:
+            return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         if exc.code in _SPEND_CODES:
             return finish(PlanningOutcome("spend_limit", _SPEND_CODES[exc.code]))
         return finish(PlanningOutcome("agent_unavailable", f"EmbeddingFailure:{exc.code}"))

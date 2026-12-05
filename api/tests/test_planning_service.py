@@ -5,6 +5,7 @@ No model or embedding provider is called. The live check is ``eval/agent_live.py
 
 from __future__ import annotations
 
+import time
 from decimal import Decimal
 
 import pytest
@@ -34,9 +35,17 @@ DESTINATION = Destination("80331", "self_transport", "ikea_de_066", "single_left
 class FakeProducer:
     """Embeds every style text as one authored dev query vector; records what it was sent."""
 
-    def __init__(self, vectors: dict[str, EmbeddingVector], fail: str | None = None) -> None:
+    def __init__(
+        self,
+        vectors: dict[str, EmbeddingVector],
+        fail: str | None = None,
+        fail_after: int = 0,
+        delay_s: float = 0.0,
+    ) -> None:
         self.vectors = vectors
         self.fail = fail
+        self.fail_after = fail_after  # embeddings that succeed before ``fail`` applies
+        self.delay_s = delay_s
         self.texts: list[str] = []
 
     def __enter__(self) -> FakeProducer:
@@ -47,7 +56,8 @@ class FakeProducer:
 
     def embed_text(self, text: str) -> EmbeddingVector:
         self.texts.append(text)
-        if self.fail:
+        time.sleep(self.delay_s)
+        if self.fail and len(self.texts) > self.fail_after:
             raise EmbeddingFailure(self.fail)
         return self.vectors.get(text, self.vectors["scandinavian"])
 
@@ -86,7 +96,7 @@ def run(
         runtime=runtime(),
         settings=SETTINGS,
         ledger=ledger,
-        producer_factory=lambda settings, used: producer,
+        producer_factory=lambda settings, used, deadline: producer,
         now=lambda: as_of,
     )
 
@@ -116,6 +126,8 @@ def test_service_builds_the_agent_from_real_parts_and_releases_a_verified_plan()
         ("PROVIDER_UNAVAILABLE", "agent_unavailable", "EmbeddingFailure:PROVIDER_UNAVAILABLE"),
         ("PLAN_API_SPEND_LIMIT", "spend_limit", "PLAN_API_SPEND_LIMIT"),
         ("SPEND_LIMIT", "spend_limit", "EMBEDDING_SPEND_LIMIT"),
+        # The request's time budget ran out during the style embedding (K6).
+        ("REQUEST_DEADLINE", "agent_incomplete", "time_limit"),
     ],
 )
 def test_style_embedding_failure_stops_before_any_model_call(
@@ -130,7 +142,59 @@ def test_style_embedding_failure_stops_before_any_model_call(
     assert model.histories == [] and result.explanation is None  # type: ignore[attr-defined]
 
 
-def test_owned_category_for_an_unmeasured_item_is_invalid_input() -> None:
+def test_search_embedding_at_the_request_deadline_ends_as_time_limit() -> None:
+    # The style embedding succeeds; the agent's first search runs into the time budget.
+    data, products = request()
+    _, _, _, queries, _ = load_real_inputs()
+    model = LedgerModel(proposal(products), refuse_after=99)
+    producer = FakeProducer(queries, fail="REQUEST_DEADLINE", fail_after=1)
+    result = run(data, model, producer, PlanCostLedger(Decimal("1")))
+    outcome = result.outcome  # type: ignore[attr-defined]
+    assert (outcome.status, outcome.reason, outcome.plan) == (
+        "agent_incomplete",
+        "time_limit",
+        None,
+    )
+    assert len(producer.texts) == 2 and model.histories
+
+
+def test_one_deadline_covers_the_style_embedding_and_plan_room(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Post-merge review of #44: plan_room's time limit started only after the style
+    # embedding, so a request could overrun PLAN_TIME_LIMIT_S by the embedding's timeout.
+    from roomcraft_api import planning_service
+    from roomcraft_api.orchestrator import PlanningOutcome
+
+    given: dict[str, float] = {}
+
+    def fake_plan_room(*args: object, time_limit_s: float, **kwargs: object) -> PlanningOutcome:
+        given["plan_room"] = time_limit_s
+        return PlanningOutcome("agent_incomplete", "time_limit")
+
+    def factory(settings: Settings, ledger: PlanCostLedger, *, deadline: float | None) -> object:
+        given["deadline"] = deadline  # type: ignore[assignment]
+        return FakeProducer(queries, delay_s=0.3)
+
+    monkeypatch.setattr(planning_service, "plan_room", fake_plan_room)
+    data, _ = request()
+    _, _, _, queries, as_of = load_real_inputs()
+    before = time.monotonic()
+    run_planning(
+        data,
+        LedgerModel([], refuse_after=99),
+        runtime=runtime(),
+        settings=SETTINGS,
+        ledger=PlanCostLedger(Decimal("1")),
+        producer_factory=factory,  # type: ignore[arg-type]
+        now=lambda: as_of,
+        time_limit_s=30,
+    )
+    after = time.monotonic()
+    assert before + 30 <= given["deadline"] <= after + 30
+    # plan_room gets what is left after the 0.3 s style embedding, not the full 30 s.
+    assert given["plan_room"] <= 30 - 0.3 and given["plan_room"] > 25
+
     data, products = request(owned_item_categories={"not_in_room": "bed"})
     _, _, _, queries, _ = load_real_inputs()
     model = LedgerModel(proposal(products), refuse_after=99)

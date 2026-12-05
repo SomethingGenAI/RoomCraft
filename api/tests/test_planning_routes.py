@@ -62,7 +62,9 @@ def client() -> Iterator[tuple[TestClient, LedgerModel]]:
     app.dependency_overrides[get_settings] = lambda: SETTINGS
     app.dependency_overrides[get_plan_client] = lambda: model
     app.dependency_overrides[get_catalogue] = runtime
-    app.dependency_overrides[get_producer_factory] = lambda: lambda s, ledger: FakeProducer(queries)
+    app.dependency_overrides[get_producer_factory] = lambda: (
+        lambda s, ledger, deadline: FakeProducer(queries)
+    )
     app.dependency_overrides[get_clock] = lambda: lambda: as_of
     yield TestClient(app), model
     app.dependency_overrides.clear()
