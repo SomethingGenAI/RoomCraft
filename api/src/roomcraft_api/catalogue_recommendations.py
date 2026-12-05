@@ -25,6 +25,7 @@ from roomcraft_schema.recommendations import (
 from .catalogue import catalogue_snapshot_id, validate_catalogue
 from .catalogue_media import CatalogueMediaIndex, photo_status
 from .config import Settings
+from .embedding_profiles import product_vector_issue
 from .embeddings import CatalogueVectorIndex, blend_style, content_hash
 
 
@@ -88,7 +89,13 @@ class CatalogueRecommender:
             bed_access_profile=bed_access_profile,
         )
         eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
-        index = CatalogueVectorIndex(self._catalogue, validation, self._space, self._vectors)
+        index = CatalogueVectorIndex(
+            self._catalogue,
+            validation,
+            self._space,
+            self._vectors,
+            media={record.product_id: record for record in self._media.products},
+        )
         feedback_vectors: dict[str, list[EmbeddingVector]] = {"like": [], "pass": []}
         for feedback in request.feedback:
             if feedback.product_id not in eligible:
@@ -97,9 +104,10 @@ class CatalogueRecommender:
             product = self._products[feedback.product_id]
             if (
                 vector is None
-                or vector.space != self._space
-                or vector.input_kind != "image"
-                or vector.source_hash != product.image_sha256
+                or product_vector_issue(
+                    product, vector, self._space, self._media_index.get(product.id)
+                )
+                is not None
             ):
                 raise ValueError("feedback image vector is unavailable or stale")
             feedback_vectors[feedback.vote].append(vector)
