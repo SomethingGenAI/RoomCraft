@@ -4,6 +4,7 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
+import ReviewPage from './pages/review/ReviewPage'
 import type { MockFurniture } from './pages/furnish/mocks'
 import { useCataloguePicks } from './api/useCataloguePicks'
 import IdeasPage from './pages/ideas/IdeasPage'
@@ -19,7 +20,7 @@ const steps = [
   { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
   { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
   { label: 'Furnish', title: 'Furnish your room', description: 'Arrange your existing furniture and explore your room in 2D.', next: 'Review my room' },
-  { label: 'Review', title: 'Your room at a glance', description: 'See how everything comes together and save your project.', next: '' },
+  { label: 'Review', title: 'My room', description: 'Your ideas, brought together in one plan.', next: '' },
 ]
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
+  const [stageActions, setStageActions] = useState<HTMLDivElement | null>(null)
   const current = steps[step]
   const roomError = room ? roomIssue(room) : 'Create a room first.'
   const wishesError = budgetCents(wishes.budget) === null
@@ -117,7 +119,7 @@ export default function App() {
                 <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
                 <p>{current.description}</p>
               </div>
-              <div className="stage-actions">
+              <div className="stage-actions" ref={setStageActions}>
                 <button type="button" className="secondary" onClick={() => step === 0 ? setReset(true) : goToStep(step - 1)}>{step === 0 ? 'Reset' : 'Back'}</button>
                 {current.next && (
                   <button type="button" className="primary" disabled={!!roomError || (step === 2 && wishesError)}
@@ -136,6 +138,8 @@ export default function App() {
               <PicksPage picks={picks} onChange={catalogue.change} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry} />
             ) : step === 4 && room ? (
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
+            ) : step === 5 && room ? (
+              <ReviewPage room={room} mocks={mocks} photos={photos} budgetCents={budgetCents(wishes.budget) ?? 0} actionsContainer={stageActions} onBack={() => goToStep(4)} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
