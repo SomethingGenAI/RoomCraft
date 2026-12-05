@@ -85,6 +85,7 @@ from .llm_tasks import (
     interpret_edit,
 )
 from .orchestrator import (
+    REQUEST_DEADLINE,
     PlanningInputs,
     PlanningOutcome,
     input_status,
@@ -236,7 +237,13 @@ class EmbeddingProducer(Protocol):
     def __exit__(self, *args: object) -> None: ...
 
 
-ProducerFactory = Callable[[Settings, PlanCostLedger], EmbeddingProducer]
+class ProducerFactory(Protocol):
+    """Builds the request's style-embedding producer. ``deadline`` (``time.monotonic()``) is
+    the request's time budget; every embedding call must end by then."""
+
+    def __call__(
+        self, settings: Settings, ledger: PlanCostLedger, *, deadline: float | None
+    ) -> EmbeddingProducer: ...
 
 
 def gemini_producer(
@@ -370,6 +377,33 @@ def offer_earlier_products(
 _CURRENT_PLAN_CONFLICTS = frozenset(
     {"missing_must_have", "passed_product_selected", "disliked_attribute_selected"}
 )
+
+
+def input_problem(data: PlanRequestData, catalogue: CatalogueFile) -> tuple[str, list[str]] | None:
+    """Request input that would otherwise only fail after paid model or embedding calls.
+
+    Returns ``(reason, ids)`` for the first problem, else None. Checked before any paid call:
+    - feedback has one vote per product (the style search refuses duplicates);
+    - feedback names catalogue products with their exact variant (as Picks requires);
+    - every retained owned item has access sides (the fit check needs them).
+    """
+    counts: dict[str, int] = {}
+    for vote in data.feedback:
+        counts[vote.product_id] = counts.get(vote.product_id, 0) + 1
+    if duplicates := sorted(key for key, count in counts.items() if count > 1):
+        return "duplicate_feedback", duplicates
+    variants = {p.id: p.variant_id for p in catalogue.products}
+    if unknown := sorted(
+        {f.product_id for f in data.feedback if variants.get(f.product_id) != f.variant_id}
+    ):
+        return "unknown_feedback_product", unknown
+    if missing := sorted(
+        item.id
+        for item in data.room.owned_items
+        if item.mode != "replace" and not data.owned_access_sides.get(item.id)
+    ):
+        return "owned_item_without_access_sides", missing
+    return None
 
 
 def _cheaper_edit(
@@ -625,6 +659,9 @@ def run_planning(
 
     ``client`` must offer ``with_ledger`` (``GeminiClient`` does): every agent call and every
     style embedding of this request is charged to one ledger.
+
+    ``time_limit_s`` (default ``plan_time_limit_s``) starts here and covers every model and
+    embedding call; ``plan_room`` gets only the time left after the style embedding.
     """
     settings = settings or get_settings()
     runtime = runtime or default_catalogue_runtime()
@@ -659,6 +696,10 @@ def run_planning(
         log_planning_request(outcome, ledger)
         return PlanningResult(outcome, explanation, ledger.accounted_eur, elapsed)
 
+    if problem := input_problem(data, runtime.catalogue):
+        reason, ids = problem
+        refused: dict[str, object] = {"reason": reason, "ids": ids}
+        return finish(PlanningOutcome("invalid_input", reason, rejection=refused))
     validation = validate_catalogue(
         runtime.catalogue,
         postal_code=data.destination.postal_code,
@@ -745,13 +786,14 @@ def run_planning(
         earlier = offer_earlier_products(state, data, runtime.catalogue, validation)
         if time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
-        # Custom offline factories retain their existing two-argument interface.
+        # #57: every factory receives the request deadline; the live producer also gets
+        # the catalogue's exact embedding space.
         producer_context = (
             gemini_producer(
                 settings, ledger, space=runtime.recommender.embedding_space, deadline=deadline
             )
             if producer_factory is gemini_producer
-            else producer_factory(settings, ledger)
+            else producer_factory(settings, ledger, deadline=deadline)
         )
         with producer_context as producer:
             query = producer.embed_text(data.style_text)
@@ -814,6 +856,8 @@ def run_planning(
         return finish(PlanningOutcome(exc.status, exc.reason, rejection=rejection))  # type: ignore[arg-type]
     except EmbeddingFailure as exc:
         # Before the agent ran: the style query could not be embedded.
+        if exc.code == REQUEST_DEADLINE:
+            return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         if exc.code in _SPEND_CODES:
             return finish(PlanningOutcome("spend_limit", _SPEND_CODES[exc.code]))
         if exc.code == "DEADLINE" and time.monotonic() >= deadline:

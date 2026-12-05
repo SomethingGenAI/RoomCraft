@@ -59,7 +59,7 @@ def test_evidence_expiring_during_planning_cannot_release_a_plan(
         runtime=runtime(),
         settings=SETTINGS,
         ledger=PlanCostLedger(Decimal("1")),
-        producer_factory=lambda settings, ledger: Producer(queries),
+        producer_factory=lambda settings, ledger, deadline=None: Producer(queries),
         now=lambda: clock[0],
     )
     assert clock[0] == expired, "the requested expiry phase must have been exercised"

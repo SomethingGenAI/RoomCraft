@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
@@ -20,7 +21,7 @@ JPEG = bytes.fromhex("ffd8ff") + b"synthetic-test-image" + bytes.fromhex("ffd9")
 
 
 class FakeError(Exception):
-    def __init__(self, code: int) -> None:
+    def __init__(self, code: int | None) -> None:
         self.code = code
         super().__init__("Sensitive text and credential must never reach public output")
 
@@ -145,7 +146,7 @@ def test_scoped_deadline_bounds_embeddings_and_restores_shared_producer(
         except ValueError:
             assert raises
         assert sdk.requests[0]["config"].http_options.timeout == 5000
-        assert producer._deadline == 100 and producer.ledger is ledger
+        assert producer.deadline == 100 and producer.ledger is ledger
         spent = ledger.accounted_eur
         producer.embed_text("another uncached style")
         assert sdk.requests[1]["config"].http_options.timeout == 20000
@@ -173,7 +174,7 @@ def test_embedding_retry_cannot_exceed_substitution_deadline(
     with GeminiEmbeddingProducer(settings, ImageEmbeddingCache(tmp_path), deadline=100) as producer:
         with producer.deadline_scope(5), pytest.raises(EmbeddingFailure, match="DEADLINE"):
             producer.embed_text("new style")
-        assert producer._deadline == 100
+        assert producer.deadline == 100
     assert [request["config"].http_options.timeout for request in sdk.requests] == [5000, 1000]
 
 
@@ -450,3 +451,59 @@ def test_example_env_parses_embedding_settings() -> None:
     assert configured.embedding_dimensions == 768
     assert configured.embedding_model_revision == "2"
     assert configured.embedding_spend_cap_usd == Decimal("0.05")
+
+
+def _timeout_ms(sdk: FakeClient) -> int:
+    return sdk.requests[-1]["config"].http_options.timeout  # type: ignore[attr-defined,no-any-return]
+
+
+def test_request_deadline_cuts_each_call_timeout(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    # Post-merge review of #44: embeddings ignored the planning request's time budget (K6).
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() + 5
+    ) as producer:
+        producer.embed_text("scandinavian")
+    assert 4000 < _timeout_ms(sdk) <= 5000
+    # Boundary: a later request deadline leaves the producer's own per-call limit in force.
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() + 1000
+    ) as producer:
+        producer.embed_text("scandinavian")
+    own = settings.embedding_timeout_s * 1000
+    assert own - 1000 < _timeout_ms(sdk) <= own
+
+
+def test_no_call_starts_after_the_request_deadline(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    with pytest.raises(EmbeddingFailure) as error:
+        GeminiEmbeddingProducer(
+            settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() - 0.001
+        )
+    assert error.value.code == "REQUEST_DEADLINE" and sdk.requests == []
+
+
+def test_call_ending_at_the_request_deadline_says_so(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    def times_out() -> types.EmbedContentResponse:
+        time.sleep(0.25)
+        raise FakeError(None)  # a client-side timeout carries no HTTP status
+
+    sdk.responses = [times_out]
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() + 0.2
+    ) as producer:
+        with pytest.raises(EmbeddingFailure) as error:
+            producer.embed_text("scandinavian")
+    assert error.value.code == "REQUEST_DEADLINE"
+    # Boundary: the same failure well before any limit is still the provider's.
+    sdk.responses = [FakeError(None)]
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() + 1000
+    ) as producer:
+        with pytest.raises(EmbeddingFailure) as error:
+            producer.embed_text("scandinavian")
+    assert error.value.code == "PROVIDER_ERROR"
