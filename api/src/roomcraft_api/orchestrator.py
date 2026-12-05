@@ -35,19 +35,19 @@ import logging
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Literal
 
 from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Room, SolveLimits
 from roomcraft_schema.catalogue import CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy, CheckReport, VerificationContext
 from roomcraft_schema.commerce import PurchaseIdentity
+from roomcraft_schema.planning import PlanStatus
 from roomcraft_schema.solving import RecoveryFeedback, RecoveryResult
 from roomcraft_solver.checker import report_is_current, verify_plan
 from roomcraft_solver.recovery import MAX_REVISION_ROUNDS, solve_with_recovery
 
 from .agent_loop import AgentRoundResult, run_agent_round
 from .agent_selection import selection_from_agent
-from .agent_tools import ToolDispatcher, TurnStateError
+from .agent_tools import ToolDispatcher, TurnState, TurnStateError, _serves
 from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
@@ -67,17 +67,8 @@ _EMBEDDING_SPEND_REASONS = {
     "SPEND_LIMIT": "EMBEDDING_SPEND_LIMIT",
 }
 
-PlanningStatus = Literal[
-    "verified",  # released: every check passed for this exact room, selection and context
-    "agent_incomplete",  # the agent did not finish a proposal within its step limits
-    "user_action_required",  # pin + Pass conflict or unsupported must-have: user must resolve
-    "agent_unavailable",  # a Gemini model (agent or style search) failed: outcome unknown
-    "spend_limit",  # the request's API spend allowance is used up; no further model call
-    "selection_rejected",  # code rejected the agent's proposal (e.g. unmet must-have)
-    "invalid_input",  # trusted input is inconsistent (e.g. a pin without a position)
-    "not_verified",  # solve/recovery ended without a verified plan (infeasible, limit, error)
-    "release_check_failed",  # the solver said verified but the independent re-check did not
-]
+# Defined once in the shared schema (PlanResponse.status).
+PlanningStatus = PlanStatus
 
 
 @dataclass(frozen=True)
@@ -99,6 +90,8 @@ class PlanningInputs:
     entrance_id: str
     user_wish: str
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
+    # Edits: earlier unpinned products the agent may keep without searching (prompt data only).
+    earlier_products: list[dict[str, object]] = field(default_factory=list)
 
 
 @dataclass
@@ -185,6 +178,19 @@ def _room_summary(room: Room) -> dict[str, object]:
     }
 
 
+def _requirements(state: TurnState, catalogue: CatalogueFile) -> dict[str, object]:
+    """Code-known facts the agent needs to search well: which catalogue categories cover each
+    must-have and which categories exist at all. Intake mapping, not model output."""
+    return {
+        "must_have": {
+            must: sorted(_serves(must))
+            for must in sorted(state.must_have_categories - state.unsupported_must_have_categories)
+            if not state.owned_categories & set(_serves(must))  # owned furniture covers it
+        },
+        "catalogue_categories": sorted({p.category for p in catalogue.products}),
+    }
+
+
 def _selection_state(plan: Plan) -> list[dict[str, object]]:
     return [
         {"item": i.id, "product_id": i.product_id, "role": i.role, "pinned": i.pinned}
@@ -235,15 +241,20 @@ class _Planner:
         if feedback is not None:
             codes = {str(v["code"]) for v in feedback["violations"]}  # type: ignore[union-attr]
             state.violation_codes = frozenset(codes)
-        prompt = load_prompt("agent_system", 1)
+        prompt = load_prompt("agent_system", self.settings.agent_prompt_version)
+        values: dict[str, object] = {
+            "room": _room_summary(self.inputs.room),
+            "selection_state": _selection_state(plan) + self.inputs.earlier_products,
+            "budget": format_eur(self.inputs.original.budget_cents),
+            "user_wish": self.inputs.user_wish,
+            "solver_feedback": feedback,
+            "revision_round": revision_round,
+            "max_revision_rounds": MAX_REVISION_ROUNDS,
+            "requirements": _requirements(state, self.inputs.catalogue),
+        }
+        # Each prompt version declares the values it uses; older versions ignore newer ones.
         system = prompt.render(
-            room=_room_summary(self.inputs.room),
-            selection_state=_selection_state(plan),
-            budget=format_eur(self.inputs.original.budget_cents),
-            user_wish=self.inputs.user_wish,
-            solver_feedback=feedback,
-            revision_round=revision_round,
-            max_revision_rounds=MAX_REVISION_ROUNDS,
+            **{key: value for key, value in values.items() if key in prompt.placeholders}  # type: ignore[arg-type]
         )
         result = run_agent_round(
             self.client,
@@ -310,8 +321,12 @@ def plan_room(
     *,
     settings: Settings | None = None,
     ledger: PlanCostLedger | None = None,
+    time_limit_s: float | None = None,
 ) -> PlanningOutcome:
     """Run one planning request. Only a ``verified`` outcome carries a plan.
+
+    ``time_limit_s`` is the request's whole time budget (agent rounds, solve, checks); it
+    defaults to ``plan_time_limit_s`` (a first plan). Edits pass ``plan_edit_time_limit_s``.
 
     ``dispatcher`` must be built by the caller from the intake profile and the measured room
     (e.g. ``AgentCatalogueSearch.turn_state_for``), with its search adapter attached.
@@ -326,7 +341,8 @@ def plan_room(
             raise TypeError("plan_room: a ledger needs a client with with_ledger()")
         client = bind(ledger)
     planner = _Planner(client, dispatcher, inputs, settings)
-    planner.deadline = started + settings.plan_time_limit_s
+    limit = settings.plan_time_limit_s if time_limit_s is None else time_limit_s
+    planner.deadline = started + limit
 
     def done(status: PlanningStatus, reason: str, **values: object) -> PlanningOutcome:
         if planner.spend_limited and status != "verified":
@@ -342,7 +358,7 @@ def plan_room(
     try:
         candidate = planner.agent_round(inputs.original, 0, None)
     except TurnStateError as exc:
-        return done(_input_status(exc), exc.reason, rejection=exc.as_result())
+        return done(input_status(exc), exc.reason, rejection=exc.as_result())
     except ValueError as exc:
         return done("selection_rejected", str(exc))
     except LLMSpendLimitError:
@@ -363,7 +379,7 @@ def plan_room(
     except ValueError as exc:
         return done("invalid_input", str(exc))
 
-    remaining = settings.plan_time_limit_s - (time.monotonic() - started)
+    remaining = limit - (time.monotonic() - started)
     if remaining <= 0:
         return done("not_verified", "time budget used up by the agent round", context=context)
     recovery = solve_with_recovery(
@@ -378,7 +394,7 @@ def plan_room(
     if recovery.status != "verified" or final.plan is None or final.report is None:
         if planner.input_error is not None:
             return done(
-                _input_status(planner.input_error),
+                input_status(planner.input_error),
                 planner.input_error.reason,
                 rejection=planner.input_error.as_result(),
                 context=context,
@@ -416,7 +432,8 @@ def plan_room(
     )
 
 
-def _input_status(exc: TurnStateError) -> PlanningStatus:
+def input_status(exc: TurnStateError) -> PlanningStatus:
+    """Status for invalid caller context: a pin/Pass conflict needs the user, the rest is input."""
     return "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
 
 
@@ -440,7 +457,9 @@ def _log(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None
         sum(r.used_fallback for r in llm),
         # Busy retries and fallback attempts before an answer: sent, but without usage, so
         # the token sums cover answered calls only (the ledger keeps their reservation).
-        sum(len(r.failed_attempts) for r in llm),
+        # A call cut off by the time budget has no result; its round counts its requests.
+        sum(len(r.failed_attempts) for r in llm)
+        + sum(a.failed_llm_requests for a in outcome.agent_rounds),
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),

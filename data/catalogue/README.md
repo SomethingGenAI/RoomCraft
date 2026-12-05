@@ -19,8 +19,32 @@ See [retrieval and vector validation](embeddings.md) and [supported furniture](.
 
 The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
 [media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
-[theme coverage](picks-theme-coverage.md) and real-vector headless checks. These sidecars
+[historical theme gap analysis](picks-theme-coverage.md) and real-vector headless checks.
+Unused theme types, hints and helper are preserved on PR28, outside the retrieval path.
+These sidecars
 do not renew catalogue observations or approve image reuse. Full B integration remains open.
+
+```mermaid
+flowchart LR
+    A[Dated retailer facts] --> B[Schema and provenance validation]
+    B --> C[Review assertions and eligibility]
+    C --> D[Immutable snapshot]
+    D --> E[Solver and independent checker]
+```
+
+| Fact | Evidence and limit |
+| --- | --- |
+| Assembled dimensions, price, door/drawer travel | Exact variant and dated source; unknown values exclude the product |
+| Human-use space and bed access | Explicit provisional category policy; physical validation pending |
+| Availability and delivery | Separate destination evidence and order rules; neither implies the other |
+| Freshness | Nam-approved 30-day beta tolerance; unchanged source dates and earlier expiry still apply |
+
+Refresh cadence, re-review, dates shown by B and Neon import are tracked in
+[ROO-35](https://linear.app/roomcraft/issue/ROO-35). Luis owns the dev-first Neon action.
+The minimal file expires in late December and does not establish other postcodes; it is
+an illustrative snapshot. Use the expanded #19 data for the demo and assess its current
+eligibility before each run. Software checks and AI-assisted assertions are separate from
+human specification review and physical measurements.
 
 ## Trust and eligibility
 
@@ -50,6 +74,10 @@ uv run python -m roomcraft_api.catalogue_store current
 uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-beta-catalogue.json --expected-current none
 uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
 ```
+
+The minimal store import above is an isolated historical example. The active foundation
+uses the 80-product catalogue plus exact media/vectors through the bundle import in
+[the current runbook](../../docs/live-catalogue.md). Its import does not grant image rights.
 
 `none` is valid only for the initial import. Later imports require the actual current snapshot
 ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be

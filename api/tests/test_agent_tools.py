@@ -432,3 +432,13 @@ def test_only_typed_bad_query_is_reported_as_invalid() -> None:
         "search_catalog", {"category": "desk", "style": "oak"}
     )
     assert result["reason"] == "invalid_catalogue_query"
+
+
+def test_owned_furniture_in_a_selection_is_rejected_with_a_reason_the_model_can_act_on() -> None:
+    # Live dev run dev-p06: a generic "unknown_product" made the model repeat its proposal.
+    d = searched(owned_item_ids=frozenset({"own_bed"}))
+    result = select(d, ("own_bed", 1), ("desk-1", 2))
+    assert result["reason"] == "owned_item_in_selection" and result["ids"] == ["own_bed"]
+    assert "automatically" in str(result["hint"])
+    assert d.state.selection is None
+    assert select(d, ("desk-1", 1))["status"] == "received"
