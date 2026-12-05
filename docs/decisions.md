@@ -80,6 +80,17 @@ Awaiting review; move to Accepted when approved.
 - Keep-free zones (user-drawn "no-go" areas, ROO-48/ROO-82/ROO-83) — see [Keep-free zones](#keep-free-zones). Decided in a Subgroup B meeting; not in the proposal, so it needs Subgroup A's agreement as a product addition.
 - 2 December, Luis review #16 / Nam implementation: expose proven selection/fixed-placement conflicts through `SolveResult.conflicts` and recovery feedback. Numeric facts remain in code; unresolved searches and arbitrary rejected candidates cannot establish a measured global cause. Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); review of this extension is pending.
 
+- 4 December, [Luis re-review #16](https://github.com/SomethingGenAI/RoomCraft/pull/16#pullrequestreview-6189440363) / Nam correction:
+  retain an explicit diagnostic limit rather than assign a closest trial's shortfall to
+  every layout. Measured conflicts cover fixed-placement collisions and simple proven
+  selection bounds (budget, item envelope/ceiling and entrance width/headroom). They do
+  not yet quantify generic packing/access failures for freely moving items. A 300 × 250 cm
+  unpinned item in the synthetic 300 × 300 cm room can be proved infeasible without a
+  measured global cause; code returns no invented centimetres. This leaves proposal §5 /
+  K2's quantified conflict explanation only partially implemented. A trial diagnostic could
+  be added separately with explicit trial identity and wording; it is not a proven repair
+  or global cause. Nam/Luis (A), Ishani (B) must review this limitation before acceptance.
+
 ## Settle with implementation
 
 PR 2 editor draft (30 Nov 2026, Dennis's requested UI migration): reuse the room types
@@ -116,6 +127,7 @@ reserved zones remain clear. These are frontend draft rules awaiting backend rec
 | Wish/intake schema — B with a reviewer from A | ROO-16 review item 6: a `Wish` model (budget, must-have categories, style text and presets). Code copies the budget into the plan and checks that the selection covers the wished must-haves, so the LLM no longer decides alone what is a must-have. Also the structured output for the wish-extraction accuracy target. |
 | Revision tracking (K2) — A+B | ROO-16 review item 7: whether `parent_plan_id`, `revision_round` and `resolved_by` (rule/agent) live in the plan schema or only in the request log table. |
 | Chat edits (K3) — B with A | ROO-16 review item 8: whether swap/pin/add/remove are `propose_selection` diffs with `pinned`, or a structured `EditOp` model. A new agent tool needs a team decision. |
+| Movement stability (K3) — A with B | Luis's 4 December #16 suggestion, separate follow-up: pass an exact previously verified plan to a soft movement objective for retained unpinned items (Manhattan position distance plus rotation penalty), below explicit layout preferences. Define identity/edit semantics and weights with B, including the grid-trial fallback that currently clears the objective; test local edits, explicit preference precedence and hard-fit precedence. No previous-position objective or consumer integration is implemented in this correction. |
 | Scope: 3D view and photo editing — team, before the midterm | Subgroup B's meeting planned a 3D view and a photo/2D/3D toggle (ROO-57, ROO-58) and moving furniture in photos (ROO-50, ROO-88, ROO-89). The proposal and AGENTS list 3D/AR as out of scope this semester; the inspiration photo and drag and drop are in. Needs a team decision before those tickets start; the schema has no 3D or photo fields. |
 | Evaluation — A+B | Disjoint dev/test paths, freeze manifest, commands, independent checker and isolated baseline; how K4 presents valid layouts while preserving raw baseline failures. |
 
@@ -482,3 +494,76 @@ and every digest value. Null historical optional-schema fields remain in raw
 baseline records even when a current lean replay validator rejects them.
 See [publication evidence](../evaluation/evidence/README.md). No production policy,
 held-out access, new call, prompt promotion or final-evaluation acceptance follows.
+
+## 3 December review correction: release context and bounded recovery
+
+Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
+Ishani must review the changed contract. Verification.context_hash binds the full
+trusted policy, products, access, delivery, required items and pins. Legacy records
+remain readable but cannot pass can_show_plan without a new context-bound check.
+The existing independent checker context serialization is moved into the shared
+schema, retaining its byte identity; solver predicates remain independent.
+
+Unresolved search is unknown feasibility. Recovery may remove an eligible optional
+item and retry within at most three revisions, without inventing a geometric cause.
+Without an adapter, code may remove up to three eligible optional items, one per
+revision. Time and candidates remain one total request allowance. The initial
+apportioning across rounds is superseded by Nam's 4 December correction following
+Luis's re-review: every solve gets the full remaining allowance, including the first
+attempt. Exhausted time/candidates stop before any removal or adapter call; only work
+actually left over can fund a revision. Early unresolved results may request a
+substitution with feedback explicitly labelled unknown feasibility. If the adapter
+returns no proposal, recovery stops with the original timeout/search-limit outcome;
+it does not claim a proven substitution need. Invalid input and errors still stop. These code
+corrections do not establish human source validation, live integration or K2 results.
+
+## 4 December development evidence publication
+
+Publish the saved 60/60 development engine run and its source diagnosis with exact
+denominators and unchanged artifact bytes. Repeated release checking is consistency
+evidence, not another independent K1 experiment. The original source-policy audit
+passes 20/20, while the unchanged product diagnostic passes 5/9 representable layouts
+and 11/20 remain unrepresentable after conservative integer-centimetre conversion.
+Access-side probes are counterfactual diagnosis only; they authorize no production
+access exception or checker relaxation. Faithful source coverage remains an unmet
+proposal requirement for team review. See [evidence](../evaluation/evidence/README.md).
+
+Keep raw baseline development evidence on the compatible ROO-40 branch, preserving
+responses, historical failures and original grades. Publication is offline and
+does not authorize new calls, held-out access, final evaluation or a freeze claim.
+
+## 4 December full-allowance development remeasurement
+
+Following core `edd3e60`, the explicitly authorized existing 60-request development
+benchmark was run once with unchanged cases, input hashes and 3-second/40-candidate/
+one-worker/seed-zero limits. It releases 58/60, compared with the preserved earlier
+60/60. Two gen001282 slope requests retain their optional wardrobe; two gen003715
+radiator requests exhaust all candidates before optional removal and remain unknown
+feasibility. Both effects are reported; no cases, limits or production predicates
+were tuned to restore the earlier count. This evidence does not approve a policy
+change or demonstrate final K1/K2/K6. The source diagnostic and raw baseline history
+remain unchanged. See [comparison](../evaluation/evidence/README.md).
+
+## 4 December bounded recovery candidate reserve
+
+Nam requested implementing Luis's remaining PR16 recovery follow-up. Preserve the
+full initial candidate allowance and expose `max_recovery_candidates`, default 0 in
+the common schema, as an additional pool shared by all revisions. The application
+configures five extra candidates through `PLAN_MAX_RECOVERY_CANDIDATES`; the existing
+development CLI leaves its default at 0 and accepts an explicit reserve. Total
+candidates are bounded by initial plus reserve, the deadline never restarts, and
+must-have/owned/pinned protections and the three-revision cap remain unchanged.
+Exhausted search remains unknown feasibility. This supersedes the earlier statement
+that candidate exhaustion always stops before any removal.
+
+On the unchanged 60 development room/selection/context/budget inputs, initial 40
+candidates plus reserve 0 reproduces 58/60; reserves 5 and 10 each produce 60/60.
+Initial 20 plus reserve 5 also produces 60/60, with all 38 initial successes and
+38 retained optional items. Five is the smallest tested nonzero reserve, selected
+for the development application; smaller nonzero values were not compared. These
+runs vary explicit candidate limits. Legacy hashes match only after excluding the
+new reserve field for the 40-candidate comparison; new full request hashes remain
+different. No held-out, physical, model or final KPI result is inferred. See
+[raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
+Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
+remains pending. Earlier evidence and author claims are preserved.

@@ -15,5 +15,17 @@
   "replay_limitation": "The current lean BaselineResult rejects historical null feng_shui extras. The current optional-schema engineering checkout reads all three records but reconstructs none of the three saved prompts exactly. Typed replay requires matching historical prompt/schema code; unchanged records and original failed grades are not repaired or regraded.",
   "optional_schema_engineering_records_validated": 3,
   "optional_schema_engineering_head": "4f4fa68",
-  "optional_schema_engineering_reconstructed_prompt_matches": 0
+  "optional_schema_engineering_reconstructed_prompt_matches": 0,
+  "core_evidence_publication_validation": {
+    "scope": "offline_saved_development_evidence_validation",
+    "recorded_code_and_input_hashes_matched": 100,
+    "dev_input_identities_matched": 60,
+    "saved_dev_plans_rechecked": 60,
+    "source_reports_rechecked": 9,
+    "single_side_probes_reproduced": 20,
+    "summary_recomputations_matched": 2,
+    "new_solver_or_model_calls": 0,
+    "held_out_access": false,
+    "new_timing_measurements": false
+  }
 }

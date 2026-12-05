@@ -108,5 +108,18 @@
         }
       }
     }
-  ]
+  ],
+  "files": {
+    "dev-core-2026-12-04/manifest.json": "sha256:d453d22a240be15240534f36dd7744caafd887c8b2e7b36fbe34602f0746d90d",
+    "dev-core-2026-12-04/requests.jsonl": "sha256:1f1b062f138540d73e234840c01bf8cc1b002bc98aa15f4b4e1f0fda1fd6ed9c",
+    "dev-core-2026-12-04/summary.json": "sha256:eb75015530c2dc606023a8c2b91e9f8d18358445b074a69692d4ef41e91a7e9d",
+    "source-core-2026-12-04/access-side-probes.json": "sha256:88b4bfde6fbcc617c27d6e5c0bcc0b24626693a2d98e00083813261892502df9",
+    "source-core-2026-12-04/diagnostics.json": "sha256:6d4c965946147de82349bedaad36241d11dd3acca369326cf5e9c366ba67e5c3",
+    "source-core-2026-12-04/manifest.json": "sha256:0090123b8b1950f66eb3a54a3237e09103bafd4206701492057b5d8e9091566f",
+    "source-core-2026-12-04/rooms.jsonl": "sha256:f02b0af822273e493a52fbd6e22c218a336c08613b5d4bbd433ce4aab19058a8",
+    "source-core-2026-12-04/summary.json": "sha256:212d1db54d0223264b0b86b7df6f22ce2e2143c8e845254dbfb566bbc03fd9f8"
+  },
+  "existing_artifact_bytes_preserved": true,
+  "sanitization_changes": [],
+  "credential_or_private_local_path_scan_matches": 0
 }
