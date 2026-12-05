@@ -1,0 +1,150 @@
+{
+  "id": "jysk_3601264",
+  "retailer_id": "jysk_de",
+  "variant_id": "3601264",
+  "product_url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+  "title": "Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß",
+  "category": "desk",
+  "style_tags": [
+    "colour_white",
+    "appearance_oak_named_decor_foil"
+  ],
+  "image_url": "https://cdn1.jysk.com/getimage/wd3.medium/268348",
+  "image_sha256": "sha256:81fb77982a26f9b9a92551a97b9c42a74db6d5ec37fbd74427eb6fded97331dc",
+  "identity_evidence": {
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+    "observed_at": "2026-11-28T17:40:59.899800Z",
+    "locator": "ProductGroup exact variant SKU/name",
+    "excerpt": "{\"sku\":\"3601264\",\"name\":\"Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "95",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "48",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "76.3",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839+00:00",
+      "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+      "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss\", \"observed_at\": \"2026-11-28T17:40:59.899800+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn1.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.104839+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+    }
+  },
+  "price": {
+    "amount": "50",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"50\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": null,
+  "clearance": {
+    "method": "depth_ratio",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "stopped_drawer_front_use_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839Z",
+      "locator": "7071432 Rev.5 pp1-2 assembled envelope/front, pp9-11 parts, pp12-18 rigid assembly, pp19-22 drawer/retaining K stops; p21 both positions",
+      "excerpt": "{\"origin\":\"AI source-derived proposal, not source quotation or approval\",\"manual_sha256\":\"sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1\",\"mechanical_derivation\":\"The simple wooden drawer has no nested or extending rails. Two K stops are installed and turned after insertion (p21); the rear of the drawer is retained within the fixed housing. In ordinary level translation with both stops engaged, travel cannot exceed the containing closed housing depth, which is within the complete assembled depth 480 mm=48 cm. Thus T<=48 cm; actual stroke is not measured. The 416 mm drawer interior dimension is not used as travel.\",\"closed_front_and_handles\":\"The p2 side elevation dimensions the full closed desk depth as 480 mm. Its plain drawer front has an integral finger cut-out (pp2,11,19-22); no projecting knob/handle is listed or fitted. Top, housing and closed drawer front are inside that assembled envelope. Exact page assembled dimensions corroborate 48 cm depth; retained 76/76.3 cm height conflict is unrelated and remains unresolved.\",\"other_sides_zero_proof\":\"The fixed top/cubby housing and steel frame/braces are screwed/cam-locked (pp10-18). Drawer choice left or right on p21 changes its front location, not its forward translation direction. It stays between the housing side walls; no doors, lids, folding leaves or wheels occur in the parts/assembly. Ordinary straight opening adds no left/right extent or outward rear movement, supporting mechanical left/back/right 0 cm. Rear restraint installation gap is separate and still unknown.\",\"configuration\":\"Bare desk with drawer in either documented left/right compartment and both K stops fitted/turned. Mandatory wall attachment remains unresolved quantitatively; no mounting gap is inferred.\",\"human_use_assumption\":\"Unapproved beta_catalogue_policy_proposal_v2/stopped_drawer_front_use_v1 reserves max(ceil(2D),120) cm. Since max(2D,120)>=D+60>=T+60, this leaves at least60 cm beyond the bounded front motion. The60 cm is an engineering assumption, not manufacturer data; physical/human review pending.\",\"limits\":\"Ordinary retained level operation only; not removal, misuse, wall-gap certification, standing headroom, body width, accessibility or chair coexistence.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+    "observed_at": "2026-11-28T21:40:49.104839+00:00",
+    "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+    "excerpt": "{\"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"source_axes\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\", \"canonical_width_cm\": \"95\", \"canonical_depth_cm\": \"48\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+  },
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Technical table: Art",
+      "excerpt": "\"Schreibtisch\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Technical table: Montagestatus",
+      "excerpt": "\"Selbstmontage\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Technical table: Größe unmontiert",
+      "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Technical table: Gewicht",
+      "excerpt": "\"18 kg\""
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Technical table: Anzahl der Pakete",
+      "excerpt": "\"1\""
+    },
+    {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839+00:00",
+      "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+      "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+    },
+    {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839+00:00",
+      "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800Z",
+      "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+      "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+    },
+    {
+      "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+      "observed_at": "2026-11-28T21:40:49.104839+00:00",
+      "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+      "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss\", \"observed_at\": \"2026-11-28T17:40:59.899800+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn1.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.104839+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+    },
+    {
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+      "observed_at": "2026-11-28T17:40:59.899800+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 3601264 / style-review-2026-11-28.json records[100] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3601264, field name\",\"value\":\"Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3601264, field color\",\"value\":\"Warme Eiche+Weiß\"},{\"id\":\"jsonld_description\",\"locator\":\"JSON-LD script 2, Product mpn/sku 3601264, field description\",\"value\":\"Dekorfolie und Stahl. B48 x L95 x H76 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_oak_named_decor_foil\",\"kind\":\"sourced_named_surface\",\"source_refs\":[\"jsonld_name\",\"jsonld_color\",\"jsonld_description\"],\"matched_text\":\"Eiche / Dekorfolie\",\"normalization\":\"Retailer oak variant name plus explicit decor-foil description; no oak-wood claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": null,
+  "delivery_rule_id": null,
+  "approval": null
+}

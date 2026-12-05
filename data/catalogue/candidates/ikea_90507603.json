@@ -1,0 +1,137 @@
+{
+  "id": "ikea_90507603",
+  "retailer_id": "ikea_de",
+  "variant_id": "90507603",
+  "product_url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+  "title": "HUVUDSPELARE Gamingstuhl - schwarz",
+  "category": "chair",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/huvudspelare-gamingstuhl-schwarz__1039672_pe840417_s5.jpg",
+  "image_sha256": "sha256:ad6228afaff608068272b3556827c3562774dbcfacd7c7dcc6710ee7834b4f08",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+    "observed_at": "2026-11-28T17:41:27.949802Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"905.076.03\",\"name\":\"HUVUDSPELARE Gamingstuhl - schwarz\",\"width\":\"60 cm\",\"depth\":\"54 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "54",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "123",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"60 cm\",\"depth\":\"54 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"60 cm\",\"Tiefe\":\"54 cm\",\"Höhe max.\":\"123 cm\",\"Höhe mind.\":\"113 cm\",\"Sitzbreite\":\"46 cm\",\"Sitztiefe\":\"42 cm\",\"Sitzhöhe max.\":\"53 cm\",\"Sitzhöhe mind.\":\"43 cm\",\"Armlehnenhöhe max.\":\"72 cm\",\"Armlehnenhöhe mind.\":\"62 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "59.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"59.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Gamingstuhl erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Norm: EN 1335.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 5 (1-based scoped paragraph order)\", \"text\": \"Manuelle Wippfunktion – zur Anpassung des Widerstands der Rückenlehne.\"}, {\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 8 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+      "observed_at": "2026-11-28T17:41:27.949802+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90507603 / style-review-2026-11-28.json records[96] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90507603, field name\",\"value\":\"HUVUDSPELARE Gamingstuhl - schwarz\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "83",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+            "observed_at": "2026-11-28T17:41:27.949802Z",
+            "locator": "#SEC_measurements-packaging / 905.076.03 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"905.076.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"83 cm\",\"Gewicht\":\"13.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "13.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/huvudspelare-gamingstuhl-schwarz-90507603/",
+          "observed_at": "2026-11-28T17:41:27.949802Z",
+          "locator": "#SEC_measurements-packaging / 905.076.03 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"905.076.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"83 cm\",\"Gewicht\":\"13.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

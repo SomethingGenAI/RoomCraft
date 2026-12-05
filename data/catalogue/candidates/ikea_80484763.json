@@ -1,0 +1,150 @@
+{
+  "id": "ikea_80484763",
+  "retailer_id": "ikea_de",
+  "variant_id": "80484763",
+  "product_url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+  "title": "MICKE Schreibtisch - Eicheneff wlas 105x50 cm",
+  "category": "desk",
+  "style_tags": [
+    "appearance_oak_effect"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/micke-schreibtisch-eicheneff-wlas__0921206_pe787707_s5.jpg",
+  "image_sha256": "sha256:1c3b9e7fb515da2305f9dcfadba4b55c3315040009c5f55ff0512773ea329c63",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+    "observed_at": "2026-11-28T17:41:14.720736Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"804.847.63\",\"name\":\"MICKE Schreibtisch - Eicheneff wlas 105x50 cm\",\"width\":\"105 cm\",\"depth\":\"50 cm\",\"height\":\"75 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "105",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "50",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"105 cm\",\"depth\":\"50 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Max. Belastung/Schublade klein\":\"1 kg\",\"max. Belastung/Schublade\":\"31 kg\",\"max. Belastung/Regalboden\":\"8 kg\",\"Breite\":\"105 cm\",\"Tiefe\":\"50 cm\",\"Höhe\":\"75 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "89.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"89.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+    "observed_at": "2026-11-28T21:40:54.626644+00:00",
+    "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation: single-stage roller rails, tilt-over-stop drawer insertion, and separate concealed door hinges/adjustment; mirrored cabinet sides. Source page states extraction stops prevent drawers being pulled fully out.\", \"canonical_front\": \"Drawer/cabinet fronts and knee opening on the 105 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Das MICKE Anbauelement hoch ist eine gute Ergänzung. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Wenn das Produkt mit einem Anbauelement ergänzt wird, muss die Kombination an der Wand stehen, um ein Kipprisiko auszuschließen. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.626644+00:00",
+      "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40",
+      "excerpt": "Reviewer interpretation: single-stage roller rails, tilt-over-stop drawer insertion, and separate concealed door hinges/adjustment; mirrored cabinet sides. Source page states extraction stops prevent drawers being pulled fully out."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+      "observed_at": "2026-11-28T21:40:54.626644+00:00",
+      "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed desk with two stopped-roller drawers, lower hinged cabinet door and adjustable shelves; cabinet may be fitted left or right.\", \"configuration\": \"Bare MICKE 105x50 with supplied drawers, lower door and shelves; choose cabinet side. Optional high add-on excluded.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Bare desk is structurally complete. The optional high add-on changes stability requirements: product page says that combination must stand against a wall; no add-on is included here.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"105\", \"depth_cm\": \"50\", \"height_cm\": \"75\", \"front\": \"Drawer/cabinet fronts and knee opening on the 105 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer-only conservative bounds supported; complete clearance remains unknown because of hinged door\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+      "observed_at": "2026-11-28T17:41:14.720736+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80484763 / style-review-2026-11-28.json records[78] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80484763, field name\",\"value\":\"MICKE Schreibtisch - Eicheneff wlas 105x50 cm\"}],\"attribute_mapping\":[{\"tag\":\"appearance_oak_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eicheneff\",\"normalization\":\"Literal oak-imitation/effect wording; no solid oak claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"no_explicit_normalized_colour\",\"structured_material_missing\",\"source_abbreviation_wlas_retained_unexpanded\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "74",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "111",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+            "observed_at": "2026-11-28T17:41:14.720736Z",
+            "locator": "#SEC_measurements-packaging / 804.847.63 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.847.63\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"26.72 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.72",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+          "observed_at": "2026-11-28T17:41:14.720736Z",
+          "locator": "#SEC_measurements-packaging / 804.847.63 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"804.847.63\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"26.72 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

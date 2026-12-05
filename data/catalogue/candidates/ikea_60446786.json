@@ -1,0 +1,161 @@
+{
+  "id": "ikea_60446786",
+  "retailer_id": "ikea_de",
+  "variant_id": "60446786",
+  "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+  "title": "LISABO Stuhl - schwarz",
+  "category": "chair",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-schwarz__0786548_pe763014_s5.jpg",
+  "image_sha256": "sha256:221995ef33a77caf46dcde59110aa761714b90aeee0fc1fb38eba1a17f9c46bc",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+    "observed_at": "2026-11-28T20:53:28.702496Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"604.467.86\",\"name\":\"LISABO Stuhl - schwarz\",\"width\":\"46 cm\",\"depth\":\"51 cm\",\"height\":\"80 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "46",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "51",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+      "observed_at": "2026-11-28T20:53:28.702496Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"46 cm\",\"depth\":\"51 cm\",\"height\":\"80 cm\"},\"assembled_measurements\":{\"Breite\":\"46 cm\",\"Tiefe\":\"51 cm\",\"Höhe\":\"80 cm\",\"Sitzbreite\":\"44 cm\",\"Sitztiefe\":\"39 cm\",\"Sitzhöhe\":\"45 cm\",\"getestet für\":\"110 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "39.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+      "observed_at": "2026-11-28T20:53:28.702496Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"39.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+      "observed_at": "2026-11-28T20:53:28.702496Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "other_sides_cm": {
+      "left": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {
+      "back": "fixed_chair_straight_pullback_v1"
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-schwarz__AA-2174482-10-2.pdf",
+      "observed_at": "2026-11-28T20:53:50.761624Z",
+      "locator": "Official assembly manual AA-2174482-10; pages 1–8; AI visual source transcription, not a retailer quotation; fixed-mechanism interpretation and explicit draft policy reference",
+      "excerpt": "{\"source_diagram_observation\": \"Complete assembly sequence shows a fixed chair with a rear backrest and no forward or lateral moving mechanism; see original use_evidence for model-specific observations.\", \"interpretation\": \"Front/left/right mechanical extension is zero in the specified straight rear pull-back use model. This does not establish zero human-use space or desk compatibility.\", \"assumed_rear_use_rule\": \"fixed_chair_straight_pullback_v1\", \"rule_file\": \"data/catalogue/draft-fixed-chair-heuristic.json\", \"status\": \"Unapproved draft assumption; source manual does not prescribe this rear clearance. Physical validation pending.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-schwarz__AA-2174482-10-2.pdf",
+    "observed_at": "2026-11-28T20:53:50.761624Z",
+    "locator": "Official assembly manual AA-2174482-10; pages 1–8; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"The chair has a fixed rear backrest and an open seat edge opposite it. The source width is the side-to-side envelope; source depth runs from this front to the rear.\",\"interpretation\":\"Canonical front is the open edge opposite the backrest, selected as the required approach side for bare seating. This side classification is not a numerical pull-back clearance, desk-pairing assessment or ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+      "observed_at": "2026-11-28T20:53:28.702496Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Nur für Innenräume geeignet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+      "observed_at": "2026-11-28T20:53:28.702496Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Sitzmöbel ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12520 und EN 1022.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-schwarz__AA-2174482-10-2.pdf",
+      "observed_at": "2026-11-28T20:53:50.761624Z",
+      "locator": "Official assembly manual AA-2174482-10; pages 1–8; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1–8 show four floor-standing legs, a fixed curved back panel, seat and frame. Screws secure the frame, back and seat; no folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"The page 2 hardware list includes the hex key used throughout the assembly sequence.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+      "observed_at": "2026-11-28T20:53:28.702496+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 60446786 / style-review-2026-11-28.json records[60] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 60446786, field name\",\"value\":\"LISABO Stuhl - schwarz\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 60446786, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 60446786, field material\",\"value\":\"Massivholz, Holzfurnier\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "68",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "82",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+            "observed_at": "2026-11-28T20:53:28.702496Z",
+            "locator": "#SEC_measurements-packaging / 604.467.86 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"604.467.86\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"68 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"82 cm\",\"Gewicht\":\"6.02 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "6.02",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+          "observed_at": "2026-11-28T20:53:28.702496Z",
+          "locator": "#SEC_measurements-packaging / 604.467.86 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"604.467.86\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"68 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"82 cm\",\"Gewicht\":\"6.02 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}
