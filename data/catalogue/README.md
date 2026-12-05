@@ -17,6 +17,7 @@ retailer review or approval. Other historical snapshots and research remain on t
 
 See [retrieval and vector validation](embeddings.md) and [supported furniture](../../docs/furniture-support.md).
 
+
 The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
 [media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
 [historical theme gap analysis](picks-theme-coverage.md) and real-vector headless checks.

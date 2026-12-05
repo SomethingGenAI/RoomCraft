@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import stat
 import sys
 from collections import Counter
 from collections.abc import Mapping
@@ -20,7 +18,7 @@ from pydantic import Field, StrictInt, field_validator, model_validator
 from roomcraft_schema import Room
 from roomcraft_schema.common import StrictModel
 
-from .dataset import Digest, SourceSplit, sha256
+from .dataset import Digest, SourceSplit, read_regular_bytes, sha256
 from .prepare_data import write_immutable
 
 MAX_BYTES = 2_000_000
@@ -180,16 +178,9 @@ def _read(root: Path, relative: str) -> tuple[bytes, dict]:
     EvaluationCase._relative_json(relative)
     root = root.absolute()
     path = root / relative
-    if any(parent.is_symlink() for parent in (path, *path.parents)):
-        raise ValueError("symlink artifacts or directories are not allowed")
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(descriptor, "rb") as handle:
-        info = os.fstat(handle.fileno())
-        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_BYTES:
-            raise ValueError("artifact must be a bounded regular file")
-        content = handle.read(MAX_BYTES + 1)
-    if len(content) > MAX_BYTES:
-        raise ValueError("artifact exceeds size limit")
+    content = read_regular_bytes(path, max_bytes=MAX_BYTES)
+    if not content:
+        raise ValueError("artifact must be a nonempty bounded regular file")
     return content, _json_object(content)
 
 

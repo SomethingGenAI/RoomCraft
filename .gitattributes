@@ -11,3 +11,11 @@ data/catalogue/*.json text eol=lf
 api/src/roomcraft_api/*.py text eol=lf
 schema/roomcraft_schema/*.py text eol=lf
 solver/src/roomcraft_solver/*.py text eol=lf
+
+# Published evaluation hashes bind exact bytes, including source and prompt snapshots.
+evaluation/evidence/** -text
+evaluation/data/** -text
+evaluation/*.py text eol=lf
+evaluation/prompts/*.txt text eol=lf
+pyproject.toml text eol=lf
+uv.lock text eol=lf

@@ -1,5 +1,18 @@
 # Development data and engine evaluation
 
+## 5 December review fixes
+
+The baseline rejects solved initial selections before provider construction, while keeping
+legitimate owned/pinned positions in the room/context. The report reads actual benchmark
+metadata, and the alternatives audit counts placement submissions separately from quote-only
+skips. Artifact reads/writes and manifest keys are portable; Git preserves byte-hashed
+evidence across Windows checkout. Generation CLIs flag operational codes without discarding
+usable raw replies or their grades. No new model run or held-out evaluation is claimed.
+
+These fixes reuse existing contracts and one bounded byte reader; they do not add an
+evaluation service or expand the feature scope. Published raw evidence and hashes remain
+unchanged. Test/review results are recorded in PR21 and the AI usage log.
+
 The latest explicit five-candidate recovery reserve releases **60/60 development plans**
 with either 40 or 20 initial candidates. The reserve-0 comparison remains 58/60; all
 historical evidence is preserved. [Limits, retention and raw results](data/dev-core-recovery-2026-12-04/README.md)
@@ -43,7 +56,30 @@ This slice includes the source adapter, development benchmark, [freeze tooling](
 [adversarial geometry checks](adversarial.md) and [language grading](language.md). Language
 labels remain AI-authored and human-review-pending. Ten real rooms and the held-out wishes/
 edits are still missing; tooling is not a freeze. No held-out, physical, style or UAT results
-are claimed. The isolated baseline/final runners and optional Feng Shui belong to later slices.
+are claimed. This slice also supplies the isolated baseline and gated final tools below.
+Optional Feng Shui remains a later slice.
+
+## Baseline and final tooling in this slice
+
+The [LLM-only baseline/replay](baseline.md), [local CLIP evaluator](style.md),
+[final engine runner](final.md), [human collection kit](human-evaluation.md) and
+[human scorer](human-scores.md) are implemented tooling, not completed evaluation.
+The [final language scorer](final-language.md), [final internal checks](final-internal.md),
+[report exporter](report.md), [alternative evaluator](alternatives.md),
+[final alternative ratings](final-alternative-ratings.md), [physical scorer](physical.md),
+[numeric explanation audit](explanations.md), [K4 pairing](k4-pairing.md) and
+[final comparison adapter](final-comparison.md) retain failed/missing cases and exact-input
+registration. Final tools require an explicit frozen-input authorization gate; no held-out
+run is authorized by this merge.
+
+Historical baseline evidence contains three model layouts for one dev room at three budgets:
+all three failed geometry/access checks and the code references passed. Raw failures and
+replay remain unchanged. CLIP has only connectivity/identical-selection smoke evidence;
+there is no measured style advantage or human result. Historical integration test counts
+and the original detailed capability notes remain in the
+[pre-merge README](https://github.com/SomethingGenAI/RoomCraft/blob/57dd7072828ee0647ea38a56511b161d69c103b4/evaluation/README.md)
+and AI log. They are not new test results or current KPI scores. The historical benchmark
+runs below retain their original denominators and policy context.
 
 ```mermaid
 flowchart LR

@@ -13,7 +13,8 @@ The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
 independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
 is present; the HTTP application exposes health, intake, catalogue and planning endpoints.
 Frontend planning integration and final evaluation remain follow-up work. [Development data
-and benchmark/freeze tooling](evaluation/README.md) are included; the required measured
+and benchmark/freeze tooling](evaluation/README.md), the isolated LLM-only baseline and gated
+final/human/reporting tools are included; the required measured
 held-out set remains unprepared.
 [Catalogue validation/storage](data/catalogue/README.md) includes a dated three-selection real
 input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable

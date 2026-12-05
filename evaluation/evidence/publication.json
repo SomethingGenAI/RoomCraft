@@ -1,5 +1,114 @@
 {
   "scope": "saved_development_only_evidence_publication",
+  "new_model_or_solver_calls": 0,
+  "held_out_access": false,
+  "raw_llm_responses_repaired": false,
+  "exports": [
+    {
+      "directory": "baseline-dev-20261129T135139462870Z",
+      "source_kind": "raw_llm_only_development_baseline",
+      "files": {
+        "inputs/hf_gen000000_flat_25000.json": {
+          "source_sha256": "sha256:8007401615307df83224ffaba705396a1fc1e9d376d436ae5989ed2a0c8deffa",
+          "published_sha256": "sha256:8007401615307df83224ffaba705396a1fc1e9d376d436ae5989ed2a0c8deffa",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "inputs/hf_gen000000_flat_50000.json": {
+          "source_sha256": "sha256:7734dbc56a6e931895faac6965f5375b697e49ccd31560f13c335d879e214493",
+          "published_sha256": "sha256:7734dbc56a6e931895faac6965f5375b697e49ccd31560f13c335d879e214493",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "inputs/hf_gen000000_flat_90000.json": {
+          "source_sha256": "sha256:6ef867fb2006ed580e9d6f06060da8dc6221283dcf3ef3493bcef3b32dd0b097",
+          "published_sha256": "sha256:6ef867fb2006ed580e9d6f06060da8dc6221283dcf3ef3493bcef3b32dd0b097",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "manifest.json": {
+          "source_sha256": "sha256:3e8f59b803a34f0b5323c3471c34159bb781cb304430829a897bf3672bf06c1a",
+          "published_sha256": "sha256:3e8f59b803a34f0b5323c3471c34159bb781cb304430829a897bf3672bf06c1a",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "prompts/hf_gen000000_flat_25000.txt": {
+          "source_sha256": "sha256:76a8a120fc2fa679e5fd4b18ae6ea97d53bd1b5616203e1c5fcc4c4cc5e42cfc",
+          "published_sha256": "sha256:76a8a120fc2fa679e5fd4b18ae6ea97d53bd1b5616203e1c5fcc4c4cc5e42cfc",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "prompts/hf_gen000000_flat_50000.txt": {
+          "source_sha256": "sha256:2ef08e4a31f8a32080f870b0c13176d15cecbbc5bd0d8f981d13dca7851fdb3a",
+          "published_sha256": "sha256:2ef08e4a31f8a32080f870b0c13176d15cecbbc5bd0d8f981d13dca7851fdb3a",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "prompts/hf_gen000000_flat_90000.txt": {
+          "source_sha256": "sha256:23bf0c8e26a5c5b9556d1085fa6258731beee157b8e7ed9dae66e26f33abb85f",
+          "published_sha256": "sha256:23bf0c8e26a5c5b9556d1085fa6258731beee157b8e7ed9dae66e26f33abb85f",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "raw/hf_gen000000_flat_25000-1.json": {
+          "source_sha256": "sha256:fd846b513c0618e968b54454ce686eca49260f94e30fcb8a727ce41ad4a9cd01",
+          "published_sha256": "sha256:fd846b513c0618e968b54454ce686eca49260f94e30fcb8a727ce41ad4a9cd01",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "raw/hf_gen000000_flat_50000-1.json": {
+          "source_sha256": "sha256:0e044e9d015ed0baf9c68983b40c6ae908d3c9396df98946301ed44a6140d7d9",
+          "published_sha256": "sha256:0e044e9d015ed0baf9c68983b40c6ae908d3c9396df98946301ed44a6140d7d9",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "raw/hf_gen000000_flat_90000-1.json": {
+          "source_sha256": "sha256:6e13c802889043093378acb40d042be59add1efc032ba051ed3126cd8d265087",
+          "published_sha256": "sha256:6e13c802889043093378acb40d042be59add1efc032ba051ed3126cd8d265087",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "results.jsonl": {
+          "source_sha256": "sha256:5922413dc2d650fefb52bfe0f41e268923437d4becb8d764d916aafee24d32c9",
+          "published_sha256": "sha256:5922413dc2d650fefb52bfe0f41e268923437d4becb8d764d916aafee24d32c9",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "summary.json": {
+          "source_sha256": "sha256:f1ca4f0f44f4873f8da91acc268855078a3da5aa56879e50c2870114e40b52bc",
+          "published_sha256": "sha256:f1ca4f0f44f4873f8da91acc268855078a3da5aa56879e50c2870114e40b52bc",
+          "byte_preserving": true,
+          "transformations": []
+        }
+      }
+    },
+    {
+      "directory": "review-20261202-door-safe",
+      "source_kind": "historical_engine_development_run",
+      "files": {
+        "manifest.json": {
+          "source_sha256": "sha256:f83edc84484ba36748375906ff2a563822aded3da37c470c7022ffc68fdf7ad4",
+          "published_sha256": "sha256:67324c0be17ab73c4f3d01af6ab06113baaed6dab86f5bf60a6db9e8677dbf21",
+          "byte_preserving": false,
+          "transformations": [
+            "Replaced 22 absolute input-file keys with repository-relative keys; digest values and all other metadata retained."
+          ]
+        },
+        "requests.jsonl": {
+          "source_sha256": "sha256:667bb661075bb665992ae3067a452f7ffb80356cf5a14182b468966b4aa749a2",
+          "published_sha256": "sha256:667bb661075bb665992ae3067a452f7ffb80356cf5a14182b468966b4aa749a2",
+          "byte_preserving": true,
+          "transformations": []
+        },
+        "summary.json": {
+          "source_sha256": "sha256:c53261dde76454a33fa05fc3d44f560bfd05996a1eed18969072c09b8e4269b3",
+          "published_sha256": "sha256:c53261dde76454a33fa05fc3d44f560bfd05996a1eed18969072c09b8e4269b3",
+          "byte_preserving": true,
+          "transformations": []
+        }
+      }
+    }
+  ],
   "files": {
     "dev-core-2026-12-04/manifest.json": "sha256:d453d22a240be15240534f36dd7744caafd887c8b2e7b36fbe34602f0746d90d",
     "dev-core-2026-12-04/requests.jsonl": "sha256:1f1b062f138540d73e234840c01bf8cc1b002bc98aa15f4b4e1f0fda1fd6ed9c",
@@ -12,6 +121,5 @@
   },
   "existing_artifact_bytes_preserved": true,
   "sanitization_changes": [],
-  "credential_or_private_local_path_scan_matches": 0,
-  "baseline_evidence_branch": "ROO-40/raw-baseline-dev-evidence"
+  "credential_or_private_local_path_scan_matches": 0
 }
