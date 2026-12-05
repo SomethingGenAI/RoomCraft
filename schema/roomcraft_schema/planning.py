@@ -12,6 +12,7 @@ verification result, never from the model.
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import Field, HttpUrl, StrictInt, model_validator
@@ -21,7 +22,7 @@ from .checking import AccessSide
 from .commerce import FulfilmentMode
 from .common import Cents, Id, StrictModel
 from .intake import Style, WishProfile, WishText
-from .plan import Plan
+from .plan import ItemPlacement, OwnedRef, Plan
 from .recommendations import ProductFeedback
 from .room import Room
 
@@ -140,6 +141,64 @@ class ShoppingLine(StrictModel):
     product_url: HttpUrl
     quantity: Annotated[StrictInt, Field(ge=1)]
     unit_price_cents: Cents
+    price_checked_at: date | None = Field(
+        default=None, description="Source price observation for this purchase, not the plan date."
+    )
+
+
+class ManualCatalogueItem(StrictModel):
+    """A user's product choice; catalogue facts are loaded by the server."""
+
+    id: Id
+    source: Literal["catalogue"]
+    product_id: Id
+    priority: Annotated[StrictInt, Field(ge=1, le=99)]
+    pinned: bool = False
+
+
+class ManualPlanDraft(StrictModel):
+    """Initial manual draft: stable IDs and exact geometry, with no fabricated snapshots."""
+
+    id: Id
+    room_id: Id
+    room_revision: Annotated[StrictInt, Field(ge=1)]
+    items: list[Annotated[ManualCatalogueItem | OwnedRef, Field(discriminator="source")]] = Field(
+        max_length=50
+    )
+    placements: list[ItemPlacement] = Field(default_factory=list, max_length=50)
+
+    @model_validator(mode="after")
+    def _references(self) -> ManualPlanDraft:
+        ids = [item.id for item in self.items]
+        placed = [position.item for position in self.placements]
+        if len(set(ids)) != len(ids) or len(set(placed)) != len(placed):
+            raise ValueError("manual item IDs and placement IDs must be unique")
+        if not set(placed) <= set(ids):
+            raise ValueError("manual placements must reference selected items")
+        return self
+
+
+class ManualPlanRequest(StrictModel):
+    """Check user-selected products and exact positions without calling a model.
+
+    Candidate product facts, budget, delivery and verification are untrusted and rebuilt.
+    Clear candidate.delivery/verification after edits so stale totals cannot fail parsing.
+    Previous-plan pins constrain edits; candidate pins additionally declare new user pins.
+    """
+
+    request: PlanRequest
+    candidate: Plan | ManualPlanDraft
+
+    @model_validator(mode="after")
+    def _current_room(self) -> ManualPlanRequest:
+        if (self.candidate.room_id, self.candidate.room_revision) != (
+            self.request.room.id,
+            self.request.room.revision,
+        ):
+            raise ValueError("candidate must reference the current request room and revision")
+        if len(self.candidate.items) > 50:
+            raise ValueError("manual candidates have at most 50 items")
+        return self
 
 
 class ExplanationFactOut(StrictModel):

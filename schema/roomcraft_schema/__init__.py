@@ -58,6 +58,9 @@ from .plan import (
     is_verification_current,
 )
 from .planning import (
+    ManualCatalogueItem,
+    ManualPlanDraft,
+    ManualPlanRequest,
     OwnedItemInfo,
     PlanDestination,
     PlanRequest,
@@ -86,6 +89,9 @@ from .room import (
 from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLimits, SolveResult
 
 __all__ = [
+    "ManualPlanRequest",
+    "ManualPlanDraft",
+    "ManualCatalogueItem",
     "CatalogueProductView",
     "CatalogueView",
     "StyleRecommendationsRequest",

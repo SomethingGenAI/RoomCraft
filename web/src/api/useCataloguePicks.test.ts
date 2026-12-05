@@ -145,3 +145,40 @@ describe('catalogue Picks state', () => {
     expect(recommendFurniture).not.toHaveBeenCalled()
   })
 })
+
+it('Furnish colour swaps move the exact Like and cancel a pending ranking replacement', async () => {
+  const { result } = renderHook(() => useCataloguePicks(wishes, true))
+  await waitFor(() => expect(result.current.picks).toHaveLength(2))
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? pick : { ...pick, vote: 'like' })))
+  let resolve!: (response: StyleRecommendationsResponse) => void
+  vi.mocked(recommendFurniture).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? { ...pick, vote: 'pass' } : pick)))
+  expect(result.current.loading).toBe(true)
+  act(() => result.current.selectVariant('white_chair', 'grey_chair'))
+  expect(result.current.feedback).toContainEqual({ product_id: 'grey_chair', variant_id: 'sku-grey_chair', vote: 'like' })
+  expect(result.current.feedback.some(vote => vote.product_id === 'white_chair')).toBe(false)
+  expect(result.current.picks[0].variantId).toBe('grey_chair')
+  expect(result.current.loading).toBe(false)
+  await act(async () => { resolve(ranked([lamp], 3)) })
+  expect(result.current.picks[0].variantId).toBe('grey_chair')
+  expect(result.current.picks[1].product.id).toBe('desk')
+})
+
+it('keeps distinct card SKUs and Like feedback when an old colour list overlaps a replacement', async () => {
+  vi.mocked(recommendFurniture).mockImplementationOnce(async request => ranked([white, desk], request.preference_revision))
+    .mockImplementationOnce(async request => ranked([grey], request.preference_revision))
+  const { result } = renderHook(() => useCataloguePicks(wishes, true))
+  await waitFor(() => expect(result.current.picks).toHaveLength(2))
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? pick : { ...pick, vote: 'like' })))
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? { ...pick, vote: 'pass' } : pick)))
+  await waitFor(() => expect(result.current.picks[1].variantId).toBe('grey_chair'))
+  const feedback = result.current.feedback
+  const revision = result.current.preferenceRevision
+  act(() => result.current.change(result.current.picks.map((pick, index) => index ? pick : { ...pick, variantId: 'grey_chair' })))
+  expect(result.current.picks.map(pick => pick.variantId)).toEqual(['white_chair', 'grey_chair'])
+  expect(result.current.feedback).toEqual(feedback)
+  expect(result.current.preferenceRevision).toBe(revision)
+  act(() => result.current.selectVariant('white_chair', 'grey_chair'))
+  expect(result.current.picks.map(pick => pick.variantId)).toEqual(['white_chair', 'grey_chair'])
+  expect(result.current.feedback).toEqual(feedback)
+})

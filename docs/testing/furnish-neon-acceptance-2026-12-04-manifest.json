@@ -1,0 +1,39 @@
+{
+  "scope": "invented_room_real_neon_browser_development",
+  "browser_code_head": "eade354",
+  "final_code_head": "cb4dcef",
+  "unchanged_browser_manual_paths_at_final_head": true,
+  "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+  "live_bundle_snapshot": "sha256:6a7c0928c3ed88722f79958dded110901a36530bea596631d94cb41a44da1139",
+  "checks": {
+    "python": 2526,
+    "postgresql": "included, no skips",
+    "web": 222,
+    "node": "22",
+    "build": "passed",
+    "lint": "passed",
+    "ruff": "passed",
+    "format": "225 files",
+    "schema_freshness": "passed",
+    "settings_json": "passed",
+    "whitespace": "passed",
+    "configured_secret_scan": "passed"
+  },
+  "limitations": [
+    "All 80 photo grants unconfirmed; display URLs withheld.",
+    "Generated cheaper-desk intention failed despite pin/fit success.",
+    "Narrow desktop viewport was 500x752 CSS pixels, not touch/mobile acceptance.",
+    "No human, physical, held-out or KPI claim.",
+    "Provider HTTP400 cause remains unproven."
+  ],
+  "files": {
+    "furnish-neon-clearance-2026-12-04.json": "sha256:03d4eae4197e89ad14f153688d30c9bc5236afa3e0cc9f80bb41cda3c58ea242",
+    "furnish-neon-clearance-desktop-2026-12-04.jpg": "sha256:5d09df6d46cf4b560bb60985a3a97dd6d2f4c658ec11c4d10fdf82c2228743dd",
+    "furnish-neon-clearance-narrow-2026-12-04.jpg": "sha256:581ff7580026b520330b8073eec1d57cb26b5fe7916ffbf5aa31aea9cef7fd86",
+    "furnish-neon-generated-2026-12-04-manifest.json": "sha256:8338294c853c2f4772d61be6666ca58fb815d5bef3d0bfb1e494ca37179675ec",
+    "furnish-neon-generated-2026-12-04.json": "sha256:bc5049d1e5955a5cd157331648036fff6f46c685d1ef39135e786f2fbc8c480f",
+    "furnish-neon-generated-desktop-2026-12-04.jpg": "sha256:16ece61ea8a0d852eb5b59731a6e0f289576cb8242e3fd017e748443732a288b",
+    "furnish-neon-generation-metadata-2026-12-04.log": "sha256:3159c077fc4114a0e8322c3123562c38b5dcc630f19bb787c995b7eb9bdf2781",
+    "furnish-neon-live-2026-12-04.md": "sha256:0b9fc4a86ad1518361f5f89ac07de2b623b7382bd222f140e9fa5cc5a3210718"
+  }
+}

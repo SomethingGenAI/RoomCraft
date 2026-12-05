@@ -15,10 +15,14 @@ import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
 import { RoomPhotos } from '../../furnish/RoomPhotos'
-import { isMockFurniture } from '../../furnish/mocks'
+import type { CatalogueProductView } from '../../../../../schema/ts/roomcraft'
 import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
+import { clearanceFields, hasClearances, type CataloguePreviewItem } from '../../furnish/cataloguePreview'
 
 type Props = {
+  products?: CatalogueProductView[]
+  catalogueItemIds?: string[]
+  verificationStatus?: string
   furnitureOnly?: boolean
   locked?: string[]
   photos?: File[]
@@ -49,7 +53,7 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
   }
 }
 
-export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
+export function FloorPlan({ products = [], catalogueItemIds = [], verificationStatus, furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
   const [viewMode, setViewMode] = useState('plan')
   const showingPhotos = (viewMode === 'photo' || viewMode === 'split') && photos.length > 0
   const [photoZoom, setPhotoZoom] = useState(1)
@@ -61,6 +65,9 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
+  const activeFurniture = room.owned_items.find(item => item.id === selected) as CataloguePreviewItem | undefined
+  const clearanceHelp = activeFurniture ? !hasClearances(activeFurniture) ? 'Access and use space unavailable.' :
+    `${clearanceFields.some(field => activeFurniture[field]! > 0) ? 'Shaded: access and use space' : 'No extra access space recorded'}${activeFurniture.clearance_source === 'catalogue_policy' ? ' (catalogue allowance)' : activeFurniture.clearance_source === 'plan_snapshot' ? ' (plan allowance)' : ''}.` : ''
   const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit, furnitureOnly, locked, onDiscuss ? (id, x, y) => {
     if (!document.elementsFromPoint(x, y).some(element => element.closest('[data-furniture-chat]'))) return false
     onDiscuss(id)
@@ -105,9 +112,9 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
 
   function drop(event: React.DragEvent<HTMLCanvasElement>) {
     event.preventDefault()
-    const product = readProductDrop(event.dataTransfer)
+    const product = readProductDrop(event.dataTransfer, products)
     const preset = droppedFurniture(event.dataTransfer)
-    if (furnitureOnly && !preset && !product) return
+    if (furnitureOnly && !product) return
     const element = droppedElement(event.dataTransfer)
     if (!preset && !element && !product) return
     const bounds = event.currentTarget.getBoundingClientRect()
@@ -120,7 +127,7 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
 
   function allowDrop(event: React.DragEvent<HTMLCanvasElement>) {
     if (onProductDrop && event.dataTransfer.types.includes(productDragType)) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; return }
-    if (furnitureOnly && !event.dataTransfer.types.includes('application/roomcraft-furniture')) return
+    if (furnitureOnly) return
     if (!event.dataTransfer.types.some(type => type === 'application/roomcraft-furniture' || type === 'application/roomcraft-element')) return
     event.preventDefault()
     event.dataTransfer.dropEffect = 'copy'
@@ -136,12 +143,12 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
     <div className="surface" hidden={photoOnly || viewMode === '3d'}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
-      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !isMockFurniture(item.id)).length} owned items. ${room.owned_items.filter(item => isMockFurniture(item.id)).length} mock items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
+      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
       {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {viewMode === '3d' && <div className="studio-3d" role="status"><PlanIcon name="cube" /><p>Your 3D view will appear here.</p></div>}
     {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
-    {!furnitureOnly && <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state">Unverified draft</span></div>}
+    <div className="drawing-status">{furnitureOnly && clearanceHelp ? <p className="plan-help">{clearanceHelp}</p> : !furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
   </div>
 }

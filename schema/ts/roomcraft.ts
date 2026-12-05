@@ -1489,6 +1489,10 @@ export interface CatalogueProductView {
   photo_status: "ready" | "missing" | "rights_unconfirmed" | "restricted" | "permission_expired";
   compatible_variant_product_ids: string[];
   price_checked_at: string;
+  /**
+   * Validated catalogue geometry and directional operating clearances for a draft preview. This is not a room-fit certificate or an ergonomic assessment.
+   */
+  planning_snapshot?: ProductSnapshot | null;
 }
 /**
  * Code-selected trusted numbers plus explicitly untrusted text for the existing agent.
@@ -3685,158 +3689,62 @@ export interface KeepFreeZone {
   d_cm: number;
 }
 /**
- * Axis-aligned fixed obstacle, e.g. a radiator or a pillar.
+ * A user's product choice; catalogue facts are loaded by the server.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Obstacle".
+ * via the `definition` "ManualCatalogueItem".
  */
-export interface Obstacle {
+export interface ManualCatalogueItem {
   /**
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   id: string;
-  kind: "radiator" | "pillar" | "built_in" | "other";
-  label?: string | null;
+  source: "catalogue";
   /**
-   * Length in whole centimetres.
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
-  x_cm: number;
-  /**
-   * Length in whole centimetres.
-   */
-  y_cm: number;
-  /**
-   * Extent along x.
-   */
-  w_cm: number;
-  /**
-   * Extent along y.
-   */
-  d_cm: number;
-  /**
-   * Length in whole centimetres, > 0.
-   */
-  height_cm: number;
+  product_id: string;
+  priority: number;
+  pinned?: boolean;
 }
 /**
- * Furniture the user already owns. The editor is the source of truth for its size and position.
+ * Initial manual draft: stable IDs and exact geometry, with no fabricated snapshots.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "OwnedItem".
+ * via the `definition` "ManualPlanDraft".
  */
-export interface OwnedItem {
+export interface ManualPlanDraft {
   /**
    * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
   id: string;
-  label: string;
   /**
-   * Width in the item's own frame (along its front).
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
    */
-  w_cm: number;
+  room_id: string;
+  room_revision: number;
   /**
-   * Depth in the item's own frame (front to back).
+   * @maxItems 50
    */
-  d_cm: number;
+  items: (ManualCatalogueItem | OwnedRef)[];
   /**
-   * Length in whole centimetres, > 0.
+   * @maxItems 50
    */
-  height_cm: number;
-  wall_anchoring?: WallAnchoring | null;
-  /**
-   * Free space needed in front, e.g. for wardrobe doors or drawers.
-   */
-  front_clearance_cm?: number;
-  /**
-   * Operating space outside the local left edge.
-   */
-  left_clearance_cm?: number;
-  /**
-   * Operating space behind the true local front.
-   */
-  back_clearance_cm?: number;
-  /**
-   * Operating space outside the local right edge.
-   */
-  right_clearance_cm?: number;
-  /**
-   * fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan.
-   */
-  mode: "fixed" | "place_anywhere" | "replace";
-  /**
-   * Required when mode is 'fixed'.
-   */
-  placement?: Placement | null;
+  placements?: ItemPlacement[];
 }
 /**
- * Top-left corner of the item's footprint *after* rotation, plus rotation.
+ * Check user-selected products and exact positions without calling a model.
+ *
+ * Candidate product facts, budget, delivery and verification are untrusted and rebuilt.
+ * Clear candidate.delivery/verification after edits so stale totals cannot fail parsing.
+ * Previous-plan pins constrain edits; candidate pins additionally declare new user pins.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "Placement".
+ * via the `definition` "ManualPlanRequest".
  */
-export interface Placement {
-  /**
-   * Length in whole centimetres.
-   */
-  x_cm: number;
-  /**
-   * Length in whole centimetres.
-   */
-  y_cm: number;
-  /**
-   * Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.
-   */
-  rotation: 0 | 90 | 180 | 270;
-}
-/**
- * What the user confirmed about a piece of owned furniture the room keeps.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "OwnedItemInfo".
- *
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
- */
-export interface OwnedItemInfo {
-  /**
-   * Confirmed catalogue category, e.g. 'bed'.
-   */
-  category: string;
-  /**
-   * Sides the user needs to reach, e.g. ['front'].
-   *
-   * @minItems 1
-   */
-  access_sides: ["front" | "left" | "back" | "right", ...("front" | "left" | "back" | "right")[]];
-}
-/**
- * Where the products go. Decides delivery fees and which products are eligible.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "PlanDestination".
- */
-export interface PlanDestination {
-  /**
-   * German postal code.
-   */
-  postal_code: string;
-  fulfilment_mode?: "delivery" | "self_transport";
-  /**
-   * Required for self_transport (store pickup).
-   */
-  pickup_store_id?: string | null;
-  bed_access_profile?: "catalogue_default" | "single_left" | "single_right";
-}
-/**
- * Code-owned facts panel for the final solve attempt; never model prose.
- *
- * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
- * via the `definition` "PlanExplanation".
- */
-export interface PlanExplanation {
-  state: string;
-  message: string;
-  facts?: ExplanationFactOut[];
+export interface ManualPlanRequest {
+  request: PlanRequest;
+  candidate: Plan | ManualPlanDraft;
 }
 /**
  * One planning request. The budget is the user's; the model never sees or changes it.
@@ -4087,6 +3995,40 @@ export interface WindowOpening {
   sill_height_cm: number;
 }
 /**
+ * Axis-aligned fixed obstacle, e.g. a radiator or a pillar.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Obstacle".
+ */
+export interface Obstacle {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  kind: "radiator" | "pillar" | "built_in" | "other";
+  label?: string | null;
+  /**
+   * Length in whole centimetres.
+   */
+  x_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  y_cm: number;
+  /**
+   * Extent along x.
+   */
+  w_cm: number;
+  /**
+   * Extent along y.
+   */
+  d_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  height_cm: number;
+}
+/**
  * Sloped ceiling along one horizontal or vertical wall, rising linearly inward.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4106,6 +4048,76 @@ export interface SlopedZone {
    * Distance from the wall at which the ceiling reaches ceiling_height_cm.
    */
   full_height_at_cm: number;
+}
+/**
+ * Furniture the user already owns. The editor is the source of truth for its size and position.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "OwnedItem".
+ */
+export interface OwnedItem {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  id: string;
+  label: string;
+  /**
+   * Width in the item's own frame (along its front).
+   */
+  w_cm: number;
+  /**
+   * Depth in the item's own frame (front to back).
+   */
+  d_cm: number;
+  /**
+   * Length in whole centimetres, > 0.
+   */
+  height_cm: number;
+  wall_anchoring?: WallAnchoring | null;
+  /**
+   * Free space needed in front, e.g. for wardrobe doors or drawers.
+   */
+  front_clearance_cm?: number;
+  /**
+   * Operating space outside the local left edge.
+   */
+  left_clearance_cm?: number;
+  /**
+   * Operating space behind the true local front.
+   */
+  back_clearance_cm?: number;
+  /**
+   * Operating space outside the local right edge.
+   */
+  right_clearance_cm?: number;
+  /**
+   * fixed: stays where it is; place_anywhere: solver places it; replace: not in the plan.
+   */
+  mode: "fixed" | "place_anywhere" | "replace";
+  /**
+   * Required when mode is 'fixed'.
+   */
+  placement?: Placement | null;
+}
+/**
+ * Top-left corner of the item's footprint *after* rotation, plus rotation.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Placement".
+ */
+export interface Placement {
+  /**
+   * Length in whole centimetres.
+   */
+  x_cm: number;
+  /**
+   * Length in whole centimetres.
+   */
+  y_cm: number;
+  /**
+   * Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.
+   */
+  rotation: 0 | 90 | 180 | 270;
 }
 /**
  * User-confirmed wall span for one exact product or owned item.
@@ -4976,6 +4988,45 @@ export interface WishProfile1 {
       ];
 }
 /**
+ * Where the products go. Decides delivery fees and which products are eligible.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanDestination".
+ */
+export interface PlanDestination {
+  /**
+   * German postal code.
+   */
+  postal_code: string;
+  fulfilment_mode?: "delivery" | "self_transport";
+  /**
+   * Required for self_transport (store pickup).
+   */
+  pickup_store_id?: string | null;
+  bed_access_profile?: "catalogue_default" | "single_left" | "single_right";
+}
+/**
+ * What the user confirmed about a piece of owned furniture the room keeps.
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z][a-z0-9_-]{0,63}$".
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "OwnedItemInfo".
+ */
+export interface OwnedItemInfo {
+  /**
+   * Confirmed catalogue category, e.g. 'bed'.
+   */
+  category: string;
+  /**
+   * Sides the user needs to reach, e.g. ['front'].
+   *
+   * @minItems 1
+   */
+  access_sides: ["front" | "left" | "back" | "right", ...("front" | "left" | "back" | "right")[]];
+}
+/**
  * An edit: the last verified plan the browser holds, and what the user wants changed.
  *
  * Nothing here is trusted. The server takes products, prices and sizes from the current
@@ -4997,6 +5048,17 @@ export interface PreviousPlan {
    * The user's edit, e.g. 'a cheaper desk'.
    */
   change_request?: string | null;
+}
+/**
+ * Code-owned facts panel for the final solve attempt; never model prose.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanExplanation".
+ */
+export interface PlanExplanation {
+  state: string;
+  message: string;
+  facts?: ExplanationFactOut[];
 }
 /**
  * Show ``plan`` only when ``status == "verified"``; it is None for every other status.
@@ -5058,6 +5120,10 @@ export interface ShoppingLine {
    * Amount in whole euro cents.
    */
   unit_price_cents: number;
+  /**
+   * Source price observation for this purchase, not the plan date.
+   */
+  price_checked_at?: string | null;
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema

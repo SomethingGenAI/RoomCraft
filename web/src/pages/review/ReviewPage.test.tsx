@@ -9,7 +9,7 @@ import ReviewPage from './ReviewPage'
 import { createReviewPdf } from './pdf'
 const { savePdf } = vi.hoisted(() => ({ savePdf: vi.fn() }))
 vi.mock('./pdf', () => ({ createReviewPdf: vi.fn(async () => ({ save: savePdf })) }))
-import { studioProducts } from '../furnish/products'
+import { studioProducts } from '../furnish/products.fixture'
 import { draftItems, floorArea } from './preview'
 import type { MockItem } from '../furnish/mocks'
 

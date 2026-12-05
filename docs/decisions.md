@@ -49,6 +49,17 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 4 December, Luis's earlier Furnish clearance request / Nam implementation: selected
+  furniture shows its four local use/operating clearance strips using the existing reserved-area
+  canvas styling and whole-centimetre, quarter-turn convention. An optional
+  `CatalogueProductView.planning_snapshot` reuses the validated shared `ProductSnapshot` for
+  initial drafts. A matching released plan supplies its own snapshot; its item/product, room
+  revision and catalogue identities must match. Catalogue-policy fallback is labelled explicitly;
+  missing clearance stays unavailable. The current live flow uses 80331, delivery and
+  `catalogue_default` bed access. The shade does not certify room fit or desk/chair ergonomics,
+  introduce a policy control, or change movement, pinning or mandatory backend checks.
+  Owners: Nam (A), Zishan/Ishani (B); Dennis rendering review and parent live acceptance pending.
+
 The list below retains the original pre-implementation ROO-16 notes. The shared schema was
 subsequently merged as `8049ff2`, and Nam accepted four furniture facings for this work.
 Current implementing sections below describe this review stack; A/B review of those additions
@@ -65,42 +76,15 @@ remains pending.
 
 Awaiting review; move to Accepted when approved.
 
-- 3 December, Dennis's PR31 R1 and Zishan's ownership confirmation: Nam's shared intake
+- Historical 3 December alias proposal (scoped acceptance recorded above on 4 December), Dennis's PR31 R1 and Zishan's ownership confirmation: Nam's shared intake
   request accepts Ideas `shelf`/`lamp` as aliases for canonical `shelving`/`lighting`.
   Responses/model profiles retain canonical IDs; B maps them back for its controls.
   Unknown IDs still fail, and eligibility/requirements are unchanged. Implemented with
   generated contracts and fake-provider regressions; Nam (A), Dennis/Zishan (B) review
   the changed boundary. No frontend wiring or broader vocabulary approval is implied.
 
-- 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
-  bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
-  desks 12, chairs 12, wardrobes 8, shelves/bookcases 10, drawers 8, bedside/side tables 12,
-  other seating 8, coffee/dining tables 6, lamps 6, rails/other 6. Nam owns the data work;
-  Luis reviews A coverage and Zishan/Ishani review category compatibility. Target before
-  the midterm freeze; the official date remains unconfirmed (ROO-22 currently targets
-  8 December). This is a proposed future mix, not 100 approved products or permission to
-  delete current useful entries before replacements are eligible. Prioritise new useful
-  families and affordable combinations over colour variants. Storage facts and a second
-  retailer remain ROO-104/106 dependencies.
-- 2 December, ROO-107: retain sourced colour/material exclusions and image/text embedding
-  ranking; PR28's Scandinavian/minimal/cosy/industrial themes remain proposed audit labels,
-  not runtime hard filters. Nam proposes this existing four-theme vocabulary for B's wish
-  examples, with subjective product labels requiring human review. No second taxonomy or
-  mandatory theme-tag gate; Zishan/Ishani alignment remains open.
-- 2 December, PR19 storage deviation: image vectors currently live in a versioned JSON
-  artifact plus local cache and are loaded for in-memory cosine ranking, instead of being
-  stored alongside products in PostgreSQL as proposed. Keep this bounded 80-product path
-  for the beta, pending team acceptance. Snapshot/model/image hashes prevent stale joins;
-  operators must deploy the compatible vector file with catalogue updates. Missing or
-  incompatible vectors exclude retrieval hits. A database move is not required for this
-  review pass. Owners Nam/Luis (A), Zishan/Ishani (B); Neon population remains ROO-35.
-
-Awaiting review; move to Accepted when approved.
-
 - 2 December, PR20 review — **proposed dataset-validation deviation**, owners Nam/Luis (A), Ishani (B): the proposal's zero product-checker violations on source layouts is unmet. The source-rule audit passed 20/20; only 9/20 layouts are representable after conversion, and 5/9 pass the stricter product checker. Preserve both denominators and failures; team acceptance is pending, not inferred from this documentation.
 - 2 December, PR20 review — **proposed language-data deviation**, owners Nam (A), Ishani/Zishan (B): the 20 dev wishes/20 edits and expected answers are AI-authored, unlike the proposal's team/pilot-user origin. Require two actual human label reviews before treating these as reference truth for prompt tuning. Align the evaluation projections with B's existing WishProfile/EditCommand through a reviewed adapter; do not add a competing application schema. ROO-22 tracks measured rooms, independent held-out authoring and the actual freeze; individual collectors/reviewers and the official date remain unconfirmed.
-
-- Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
 - 2 December, Luis's #16/#18 scope review: keep one verified room → selection → solve/check
   flow as the implementation priority. The active catalogue uses the normal German
   subtotal tariff; ordinary-price checks enforce its actual conditions. Exact-basket
@@ -156,7 +140,7 @@ reserved zones remain clear. These are frontend draft rules awaiting backend rec
 | When / owners | Open choice |
 | --- | --- |
 | First running flow — architects | Package/test/deployment tools; reproducible DB migrations/seed and isolated test data. An API importing a solver package is a candidate; no separate solver service is required. |
-| Catalogue/verification — A+B | Review the provisional beta rules in Proposed above; decide production freshness, destination-stock coverage and delivery aggregation. Existing code enforces explicit snapshots and assumed/sourced clearances; this does not imply A+B approval or measured usability. |
+| Catalogue/verification — A+B | Clearance assumptions, freshness/availability, delivery aggregation, embedding invalidation, geometry tolerances and failure statuses. Timeout must remain distinct from infeasibility. |
 | LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers are not approved replacements. |
 | Persistence/UAT — B and report owners | Consent/deletion lifecycle and participant-data handling; confirm UAT owner and official dates. |
 | Solver outcome — A, before the orchestrator | ROO-16 review item 5: how "no layout found" is represented. Today only `UNPLACED_ITEM` can express it. Proposal: `solver_status: solved \| infeasible \| timeout` next to the verification, and a structured hint for the agent on `infeasible` (e.g. the area/budget pre-check, or items that fail when solved one at a time). |
@@ -253,7 +237,6 @@ owned furniture keeps the existing Plan draft policy. Keep in place blocks
 mock movement, resizing and rotation until the user chooses Allow moving.
 This is a local UI fixture, excluded from catalogue and solver input. Photo
 mapping/rendering remains backend work, including mock furnishings.
-
 ### Reviewed catalogue and retrieval slice (1 December 2026)
 
 Nam authorized preserving the final 80-selection IKEA catalogue and actual image vectors
@@ -557,7 +540,6 @@ Plan navigation gate (2026-12-01, Dennis request): disable Continue and all late
 
 The editor imports the official generated schema from main unchanged. Its unverified draft UI currently checks the drawn quarter-circle door swing, whereas schema documentation describes a conservative square. At Dennis’s request, owned furniture may overlap explicit reserved areas in the manual draft. Future generated placements must still respect those reservations. These frontend policies require reconciliation with the backend before integration; proposed boundary reviewers: Luis (A) and Ishani (B). This merge does not change backend rules or claim a verified plan.
 
-### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 ### Exact catalogue media and implementation scope (1 December 2026)
 
 Media lives in an additive shared sidecar, bound to the unchanged catalogue snapshot;
@@ -587,8 +569,6 @@ schema, permitted by Nam's later minimal-necessary-change instruction. No design
 change or wall-fixing permission is introduced. See [handoff](picks-rag-handoff.md) for the
 remaining source/rights and B integration work; boundary review remains pending.
 
-### Shared intake and unmet requirements (2 December 2026, Nam’s backend feedback goal)
-
 ### Furnish Studio refinement (2026-12-01, Dennis request)
 
 Use Dennis's supplied `roomcraft-furnish-studio.html` as the Furnish visual reference while retaining the existing application shell and shared Plan editor. The studio reuses Plan furniture art, snapping, measurement labels and draft collision checks. Rejected edits preserve the saved layout and highlight affected furniture. Furniture adjustment and owned-item removal confirmation are inline; Furnish opens no dialogs.
@@ -598,8 +578,6 @@ The product panel contains 16 explicit mock fixtures with copied reference image
 The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive.
 
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
-
-
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
 Catalogue acquisition remains POSIX-only and must never run without advisory locking/no-follow opens. Imports/help remain portable; unsupported acquisition fails before outputs or requests. Windows users can run the complete workflow in WSL2. A native Windows CI smoke checks schema/import and a CP-SAT solve; it does not establish the full acquisition suite or fix an unidentified local DLL failure. Catalogue JSON and acquisition source identities use LF checkouts even with core.autocrlf=true. See [setup](backend-setup.md).
@@ -612,27 +590,6 @@ Intake request/response shapes move into schema with backward-compatible API imp
 
 Nam chose backend/catalogue work only. The existing agent now has a real catalogue search/selection adapter; intake reads the configured source vocabulary, while request-time eligibility remains separate. Current exclusions and unmeasured ownership cannot silently remove requirements. The priority conversion preserves the established agent/solver conventions. No UI adaptation, new agent tool, catalogue approval without evidence or theme-assignment filtering was introduced. B owns live cards/state/Furnish wiring, and humans supply missing installed specifications/permission and UAT. See [review handoff](pr-feedback-handoff.md).
 
-### Retailer access review (2 December 2026)
-
-An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
-[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
-[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
-[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
-groups do not disallow the simple product URL paths used by the adapters, but disallow
-search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
-Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
-
-The inspected terms concern purchases/services and privacy; no observed grant establishes
-RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
-ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
-the team still needs to agree the permitted operating method under ROO-35/106. No retailer
-contact or rights approval occurred. Use existing evidence and permitted sources; do not
-extend automated acquisition or turn robots access into an approval claim.
-
-A saved successful 28 November HTTPS acquisition is linked from
-[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
-This is historical access evidence, distinct from live source freshness and human review.
-Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
 
 ### Parked spatial-room-v2 window overlap correction (4 December 2026)
 
@@ -675,7 +632,6 @@ schema, retaining its byte identity; solver predicates remain independent.
 
 Unresolved search is unknown feasibility. Recovery may remove an eligible optional
 item and retry within at most three revisions, without inventing a geometric cause.
-
 Without an adapter, code may remove up to three eligible optional items, one per
 revision. Time and candidates remain one total request allowance. The initial
 apportioning across rounds is superseded by Nam's 4 December correction following
@@ -685,9 +641,6 @@ actually left over can fund a revision. Early unresolved results may request a
 substitution with feedback explicitly labelled unknown feasibility. If the adapter
 returns no proposal, recovery stops with the original timeout/search-limit outcome;
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
-Historical 3 December wording: time and candidates were apportioned across remaining
-rounds. This apportioning is superseded by the full-initial-allowance correction below.
-Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
 
 ## 4 December development evidence publication
@@ -740,6 +693,7 @@ different. No held-out, physical, model or final KPI result is inferred. See
 [raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
 Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
 remains pending. Earlier evidence and author claims are preserved.
+
 Review integration with main (2026-12-04): use the validated Ideas budget in Review instead of the earlier default-only App integration. Preserve main's normal document flow for laptop-height pages, which supersedes the earlier Review-specific fixed-height exclusion.
 
 Review PDF page split (2026-12-04, Dennis request): supersede the earlier single-page
@@ -789,6 +743,86 @@ were authored before observing real ranks. No paid call, shared database mutatio
 production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
 Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
 
+## 3 December: planning backend integration hardening (Nam)
+
+The PR44 service remains the sole planning HTTP/backend loop. The request owns its lazy
+Gemini transport and closes it, while the existing shared generation/embedding ledger owns
+all attempts within that request. Cheap catalogue-feedback, owned/pin and unsupported-need
+checks precede producer construction. Query producer model/revision/dimensions/recipe come
+from the actual runtime embedding space, including optional image_text profiles.
+
+Generation has a configured complete input-byte/output/candidate bound, SDK retries are
+explicitly disabled, and generation/embedding attempts share remaining request time.
+Cut-off model output is incomplete. Stateless prior positions remain user constraints and
+never prior acceptance evidence; retained owned/pinned ID collisions are invalid input.
+Fit/budget/revision rules and the existing independent release check remain code-owned.
+See [backend review and sourced configuration](planning-boundary-review-2026-12-03.md).
+Boundary owners: Nam (A), Zishan/Ishani (B); changed-head human review and paid/live acceptance
+are pending. The parent-managed EUR5 authorization is separate from per-request accounting.
+
+### 4 December follow-up: planning client lifetime
+
+Zishan's PR48 review identified that the request-scoped client above reset primary-model
+cooldown between HTTP requests. The app now lazily retains one GeminiClient across planning
+requests and closes its initialized SDK transport at app shutdown. Initialization and close
+are locked; generation remains concurrent. Each request still constructs its own cost ledger
+and passes its deadline through the existing planning service and ledger-bound client view.
+There is no shared session/global allowance or new planning loop. Unsupported requests and
+manual verification still need no provider construction. Runtime configuration changes require
+an app restart so the shared client's key/tariffs cannot disagree with request accounting.
+This supersedes the earlier transport-lifetime choice only; fit/access/budget release, retry,
+model and deadline rules remain in the existing code. Owners: Nam (A), Zishan/Ishani (B);
+changed-head review and combined live acceptance remain pending.
+
+## 3 December: deterministic manual Furnish checks (Nam)
+
+The user's necessary UI-integration authorization requires checking manual catalogue edits
+without paying for generation. Add POST /api/plans/check with the existing PlanResponse and
+ManualPlanRequest wrapper. The candidate accepts either an existing untrusted Plan or an
+ID-only ManualPlanDraft; catalogue cards do not contain complete solver snapshots and must
+not invent them. This small refinement preserves full-plan compatibility and permits initial
+manual drafts without depending on an agent-generated plan.
+
+Rebuild all catalogue/price/delivery/requirements/owned facts from the current request and
+validated runtime. Hold exact user geometry through the existing independent checker (the
+same path used for placement previews), preserving declared pins and binding fresh final
+verification to actual user pins. No temporary solver pins, model calls, competing agent loop,
+automatic rearrangement or storage are introduced. The existing agent solve/verification
+flow remains intact. See [the exact manual-check payload and rules](manual-planning-check.md).
+Boundary owners: Nam (A), Zishan/Ishani (B planning), Dennis (B frontend); human changed-head
+review and browser acceptance remain pending.
+
+### Bounded catalogue/Furnish frontend integration — 3 December 2026
+
+Nam's catalogue UI scope amendment authorizes source data and planning wiring while preserving
+Dennis's design. Furnish reuses CatalogueProductView and the existing renderer/panels; generic
+studio products/finishes remain isolated test fixtures. Catalogue visual overlays stay separate
+from Room.owned_items. The existing drawing-status band now remains visible in Furnish, and
+owned-piece controls accept explicit category/access-side confirmation without inference.
+
+Generation reuses shared intake and PlanRequest/PlanResponse; manual actions consume B's shared
+ManualPlanDraft/check endpoint. Exact colour changes transfer corresponding Likes, invalidate
+verification and check the new SKU. Only backend verified responses bound to current inputs
+supply acceptance, totals, facts and shopping lines. No backend implementation, model tool or
+new product schema was authored in this frontend slice. Runtime choices remain transient; no
+new plan storage or consent mechanism was introduced. Nam owns this integration (A); Dennis's
+frontend review and B's combined-boundary review remain pending. Evidence and remaining limits:
+[UI integration checks](testing/furnish-catalogue-ui-2026-12-03.md).
+## 3 December: actual image/text development run and shared allowance (Nam)
+
+The optional profile recipe now has 80 real image-plus-sourced-text Gemini vectors and
+two registered 20-query development runs. Labelled precision@5 is equal (41/90 slots,
+45.56%); required-category recall is 86.57% image-only versus 88.43% profile. The labels
+are provisional and AI-authored; this does not establish K4, human style preference or
+held-out performance. [Raw evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+
+Nam authorized EUR5 total for this pass. The same ignored POSIX operator journal persists
+reservations before calls and rejects allowance/configuration resets; interrupted usage
+remains charged. Accounted spend including the initial probe is EUR0.0155208245 at
+USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance excludes
+final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
+occurred in the run. The November image-only export stays intact. Human label review and
+Nam's beta-default preference remain pending; publication alone changes no current bundle.
 ## 3 December: affirmative exact-photo permission assertions (Nam's round-7 scope)
 
 The authorized PR27 review fix requires explicit sourced licence/written-grant basis,
@@ -818,138 +852,271 @@ Rebinding now requires identical product sets, structural/configuration/image fi
 policy and delivery records; only product price, availability and approval may differ.
 This prevents a commercial renewal from becoming structural review.
 
-## 3 December: actual image/text development run and shared allowance (Nam)
+## 3 December: catalogue manual-draft and identifier corrections (Nam)
 
-The optional profile recipe now has 80 real image-plus-sourced-text Gemini vectors and
-two registered 20-query development runs. Labelled precision@5 is equal (41/90 slots,
-45.56%); required-category recall is 86.57% image-only versus 88.43% profile. The labels
-are provisional and AI-authored; this does not establish K4, human style preference or
-held-out performance. [Raw evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+Real source/browser checks reproduced duplicate Picks SKUs after overlapping colour
+replacements, and IDs exceeding the shared ASCII/64-character contract for German titles.
+Occupied colour choices are disabled and state transitions preserve distinct cards/feedback.
+New element IDs retain bounded ASCII prefixes plus UUIDs; exact product IDs stay separate.
+Canvas captions omit variant suffixes; cards retain full source identities and descriptions.
 
-Nam authorized EUR5 total for this pass. The same ignored POSIX operator journal persists
-reservations before calls and rejects allowance/configuration resets; interrupted usage
-remains charged. Accounted spend including the initial probe is EUR0.0155208245 at
-USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance excludes
-final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
-occurred in the run. The November image-only export stays intact. Human label review and
-Nam's beta-default preference remain pending; publication alone changes no current bundle.
+An initial manual basket missing must-haves remains visibly unverified so the user can add
+its remaining pieces. This exception applies only before any plan has verified and only to
+the explicit missing_must_have rejection. Once a plan has verified, required-item removal
+still reverts. Geometry/budget/source/pin failures never release a plan. The real Neon manual
+path passed desktop/mobile with synthetic entered dimensions; live generation encountered
+HTTP504 and remains incomplete. No source/physical/human approval is inferred from tests.
 
-### 4 December — remove optional themes from retrieval review prerequisites
+## 4 December: reuse interpretation and retain cumulative furnishing intent (Nam)
 
-Nam explicitly chose to preserve optional theme work outside the critical verified-flow
-merge path. The PR29 retrieval slice now removes the unused theme schema, hint JSON,
-helper and their isolated tests, while retaining the dated coverage markdown and all
-original PR28 history. Existing source-tag filters and compatible image-vector ranking
-remain unchanged. This makes the intended PR29 review base PR27 directly; it is not a
-claim that retargeting or downstream propagation already occurred.
+An unchanged retry reuses the completed typed intake profile, including after a provider
+outage. New chat wishes are appended to the same Ideas context; established must-haves
+are passed as explicit intake choices so later interpretation cannot silently discard them.
+Changing style reinterprets taste while retaining that context. Editing the original Ideas
+wishes/must-haves starts a new context; resetting clears it. Hard-source/fit/budget checks
+still run afresh for every plan and manual edit. Cached interpretation is not verification.
 
-Boundary owners: Nam/Luis (A), Zishan/Ishani (B). Human vocabulary acceptance remains
-open under ROO-107. The retained gap analysis does not approve labels, stock, source
-facts or photo rights. No schema for verified plans, geometry or budget was relaxed.
+The existing previous.change_request supplies the newest edit once; cumulative wishes are
+retained for later retries. Known wish/colour count and text limits are checked before paid
+intake. This removes redundant calls and stale intent, not the remaining live generation
+or overall first/edit latency acceptance. Shared owners Nam(A), Zishan/Ishani(B), Dennis UI
+review. No layout/CSS, new tool/session service or prompt promotion is introduced.
+## 3 December: intake completion guard (Nam)
 
-## 3 December review correction: release context and bounded recovery
+After inspecting B44 head b708670 (its cold planning-client fix is already separate), the
+JSON intake adapter still discarded generation finish status. GeminiJsonLLM now releases
+text only for STOP, using the existing LLMError for every cut-off, blocked, unknown or
+missing-status answer. This runs after GeminiClient has settled the sent attempts, preserving
+known charges or unknown-usage reservations and the actual retry/fallback request count.
+An incomplete response is not retried as malformed JSON. No prompt promotion, model loop,
+shared schema or placement/budget rule changes are introduced.
 
-Nam authorised this correction for A implementation; A owners Nam/Luis and B owner
-Ishani must review the changed contract. Verification.context_hash binds the full
-trusted policy, products, access, delivery, required items and pins. Legacy records
-remain readable but cannot pass can_show_plan without a new context-bound check.
-The existing independent checker context serialization is moved into the shared
-schema, retaining its byte identity; solver predicates remain independent.
+Boundary owners: Nam (A integration), Zishan/Ishani (B intake/planning). The corresponding
+adapter/service/HTTP regressions are offline, synthetic provider outcomes. Human changed-head
+review, end-to-end browser/real-database acceptance and KPI evaluation remain pending;
+root owns the separately authorized frontend history/cache and live-acceptance work.
+## 4 December: unused theme prototype outside the application path (Nam)
 
-Unresolved search is unknown feasibility. Recovery may remove an eligible optional
-item and retry within at most three revisions, without inventing a geometric cause.
-Without an adapter, code may remove up to three eligible optional items, one per
-revision. Time and candidates remain one total request allowance. The initial
-apportioning across rounds is superseded by Nam's 4 December correction following
-Luis's re-review: every solve gets the full remaining allowance, including the first
-attempt. Exhausted time/candidates stop before any removal or adapter call; only work
-actually left over can fund a revision. Early unresolved results may request a
-substitution with feedback explicitly labelled unknown feasibility. If the adapter
-returns no proposal, recovery stops with the original timeout/search-limit outcome;
-it does not claim a proven substitution need. Invalid input and errors still stop. These code
-corrections do not establish human source validation, live integration or K2 results.
+Nam's accepted core-first review scope parks the unused proposed-theme schema, coverage
+helper, hint JSON and isolated tests outside the active application. They had no planning,
+recommender or frontend consumer; only package exports, schema generation and their own
+tests referenced them. PR28 and its source commit remain intact. The dated catalogue gap
+analysis stays in the app documentation with immutable archival links and no claim of
+current eligibility or human style approval.
 
-## 4 December development evidence publication
+Source attribute tags, actual image/text embeddings, retrieval/feedback/RAG, catalogue/media
+provenance and mandatory fit/budget verification are unchanged. No new model tool, hard
+theme filter, catalogue observation, approval or prompt version is introduced. Shared
+owners: Nam (A), Zishan/Ishani (B). Human review remains pending; optional revival needs
+the existing vocabulary/source decision and fresh consumer/quality checks.
+## 4 December: price observations in catalogue and shopping lines (Nam)
 
-Publish the saved 60/60 development engine run and its source diagnosis with exact
-denominators and unchanged artifact bytes. Repeated release checking is consistency
-evidence, not another independent K1 experiment. The original source-policy audit
-passes 20/20, while the unchanged product diagnostic passes 5/9 representable layouts
-and 11/20 remain unrepresentable after conservative integer-centimetre conversion.
-Access-side probes are counterfactual diagnosis only; they authorize no production
-access exception or checker relaxation. Faithful source coverage remains an unmet
-proposal requirement for team review. See [evidence](../evaluation/evidence/README.md).
+The existing Picks and Furnish text now shows source price-check dates without a layout/CSS
+change. A complete-product catalogue card uses the oldest observation among its base and
+required purchases. The additive ShoppingLine.price_checked_at is optional for compatibility;
+current server output copies each trusted purchase date or single-product snapshot date.
+Missing legacy dates display as unavailable; neither plan time nor source renewal becomes a
+fabricated component date. Shared owners Nam (A), Zishan/Ishani (B); Dennis reviews rendering.
 
-Keep raw baseline development evidence on the compatible ROO-40 branch, preserving
-responses, historical failures and original grades. Publication is offline and
-does not authorize new calls, held-out access, final evaluation or a freeze claim.
+Inspection disproved the suspected duplicate-root renewal defect: compile_assembly already
+charges the refreshed base once, rejects self-purchases and retains dated component prices.
+An executable valid-assembly regression confirms that behavior, including an older component
+observation. No renewal, source approval or commercial policy was changed in this slice.
 
-## 4 December full-allowance development remeasurement
+## 4 December: optional Gemini thinking setting from actual cut-off evidence (Nam)
 
-Following core `edd3e60`, the explicitly authorized existing 60-request development
-benchmark was run once with unchanged cases, input hashes and 3-second/40-candidate/
-one-worker/seed-zero limits. It releases 58/60, compared with the preserved earlier
-60/60. Two gen001282 slope requests retain their optional wardrobe; two gen003715
-radiator requests exhaust all candidates before optional removal and remain unknown
-feasibility. Both effects are reported; no cases, limits or production predicates
-were tuned to restore the earlier count. This evidence does not approve a policy
-change or demonstrate final K1/K2/K6. The source diagnostic and raw baseline history
-remain unchanged. See [comparison](../evaluation/evidence/README.md).
+A real synthetic-room intake returned MAX_TOKENS: 1,963 thinking tokens and 71 output
+ tokens under the unchanged 2,048-token cap. The completion guard rejected its truncated
+JSON. Google's documented thinking controls list low/medium/high for gemini-3.8-flash
+(default medium): https://aistudio.google.com/docs/thinking, checked 4 December.
 
-## 4 December bounded recovery candidate reserve
+LLM_THINKING_LEVEL is now optional configuration. Unset preserves provider/caller defaults;
+a configured level preserves tools, disabled automatic dispatch, one candidate and the
+existing output, timeout and spend bounds. Nam's ignored local environment uses low for
+bounded development smoke only. No prompt, global default, fallback or budget was promoted.
+A same-brief retry completed intake in 4.25s and a verified plan in 20.80s, total EUR303.98.
+That single development case is not prompt-quality, UAT or K6 evidence. A later pinned
+cheaper-desk edit failed after a solver timeout/provider HTTP400 and remains under diagnosis.
+Owners: Nam (A integration), Zishan/Ishani (B provider/planning); human review pending.
 
-Nam requested implementing Luis's remaining PR16 recovery follow-up. Preserve the
-full initial candidate allowance and expose `max_recovery_candidates`, default 0 in
-the common schema, as an additional pool shared by all revisions. The application
-configures five extra candidates through `PLAN_MAX_RECOVERY_CANDIDATES`; the existing
-development CLI leaves its default at 0 and accepts an explicit reserve. Total
-candidates are bounded by initial plus reserve, the deadline never restarts, and
-must-have/owned/pinned protections and the three-revision cap remain unchanged.
-Exhausted search remains unknown feasibility. This supersedes the earlier statement
-that candidate exhaustion always stops before any removal.
 
-On the unchanged 60 development room/selection/context/budget inputs, initial 40
-candidates plus reserve 0 reproduces 58/60; reserves 5 and 10 each produce 60/60.
-Initial 20 plus reserve 5 also produces 60/60, with all 38 initial successes and
-38 retained optional items. Five is the smallest tested nonzero reserve, selected
-for the development application; smaller nonzero values were not compared. These
-runs vary explicit candidate limits. Legacy hashes match only after excluding the
-new reserve field for the 40-candidate comparison; new full request hashes remain
-different. No held-out, physical, model or final KPI result is inferred. See
-[raw development comparison](../evaluation/data/dev-core-recovery-2026-12-04/README.md).
-Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); human/combined-head acceptance
-remains pending. Earlier evidence and author claims are preserved.
-## 3 December: optional sourced image/text embedding profile (Nam)
+## Retained 2 December catalogue review notes
 
-Nam's authorized amendment is implemented as the optional
-`image-sourced-profile-retrieval-v1` recipe, with bounded source-only canonical descriptors,
-actual descriptor/image hashes and content-bound cache reuse in the existing producer.
-Legacy image-only vectors/receipts/bundle identities remain intact. One immutable retrieval
-bundle holds one exact recipe; query/feedback/index compatibility fails closed. No second
-vector database or new agent tool. Shared owners: Nam (A), Zishan/Ishani (B); human review
-pending. Aggregate multimodal token accounting uses the higher modality tariff as a
-conservative upper bound when the SDK lacks a modality split.
+These dated proposals/access observations are preserved from the current published
+PR17 lineage. They are historical: the current database bundle integration supersedes
+the JSON-only storage proposal, and official presentation dates are now recorded in
+[midterm announcement](midterm-announcement-2026-12.md). No historical note below grants
+source/photo permission or declares a later proposal implemented.
 
-The [20-query provisional dev set and predeclared scorer/promotion rule](product-profile-embeddings.md)
-were authored before observing real ranks. No paid call, shared database mutation, enriched
-production catalogue, promotion or held-out/KPI measurement occurred in this implementation.
-Parent/team owns the shared EUR5 allowance, live comparison and any later promotion.
+- 2 December, ROO-105 / Luis's catalogue review: target a useful **100-selection active
+  bedroom/study catalogue**, within the proposal's 80–120 range. Proposed mix: beds 12,
+  desks 12, chairs 12, wardrobes 8, shelves/bookcases 10, drawers 8, bedside/side tables 12,
+  other seating 8, coffee/dining tables 6, lamps 6, rails/other 6. Nam owns the data work;
+  Luis reviews A coverage and Zishan/Ishani review category compatibility. Target before
+  the midterm freeze; the official date remains unconfirmed (ROO-22 currently targets
+  8 December). This is a proposed future mix, not 100 approved products or permission to
+  delete current useful entries before replacements are eligible. Prioritise new useful
+  families and affordable combinations over colour variants. Storage facts and a second
+  retailer remain ROO-104/106 dependencies.
 
-## 3 December: actual image/text development run and shared allowance (Nam)
+- 2 December, ROO-107: retain sourced colour/material exclusions and image/text embedding
+  ranking; PR28's Scandinavian/minimal/cosy/industrial themes remain proposed audit labels,
+  not runtime hard filters. Nam proposes this existing four-theme vocabulary for B's wish
+  examples, with subjective product labels requiring human review. No second taxonomy or
+  mandatory theme-tag gate; Zishan/Ishani alignment remains open.
 
-The optional profile recipe now has 80 real image-plus-sourced-text Gemini vectors and
-two registered 20-query development runs. Labelled precision@5 is equal (41/90 slots,
-45.56%); required-category recall is 86.57% image-only versus 88.43% profile. The labels
-are provisional and AI-authored; this does not establish K4, human style preference or
-held-out performance. [Raw evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
+- 2 December, PR19 storage deviation: image vectors currently live in a versioned JSON
+  artifact plus local cache and are loaded for in-memory cosine ranking, instead of being
+  stored alongside products in PostgreSQL as proposed. Keep this bounded 80-product path
+  for the beta, pending team acceptance. Snapshot/model/image hashes prevent stale joins;
+  operators must deploy the compatible vector file with catalogue updates. Missing or
+  incompatible vectors exclude retrieval hits. A database move is not required for this
+  review pass. Owners Nam/Luis (A), Zishan/Ishani (B); Neon population remains ROO-35.
 
-Nam authorized EUR5 total for this pass. The same ignored POSIX operator journal persists
-reservations before calls and rejects allowance/configuration resets; interrupted usage
-remains charged. Accounted spend including the initial probe is EUR0.0155208245 at
-USD-to-EUR 0.97, a conservative estimate rather than an invoice. This allowance excludes
-final KPI/baseline runs. No new retailer image fetch, photo grant or database promotion
-occurred in the run. The November image-only export stays intact. Human label review and
-Nam's beta-default preference remain pending; publication alone changes no current bundle.
+Awaiting review; move to Accepted when approved.
+
+- Beta catalogue policy: Nam authorised a 60 cm walkway, 200 cm standing headroom, 60 cm chair pull-back, explicit one-person bed access of 80 cm on one long side, 30-day freshness and self-transport planning with unconfirmed store stock. The catalogue default still reserves both bed sides unless that profile is chosen. These are provisional use/demo rules, not retailer measurements. A owner Nam/Luis; B reviewer Ishani. A+B acceptance and physical validation remain pending. The three-product illustrative file retains its dated 80331 availability and exact-basket quote; #19 provides general delivery tariffs, with broader stock evidence tracked in ROO-35.
+
+### Retailer access review (2 December 2026)
+
+An AI-assisted Chrome review inspected [IKEA robots.txt](https://www.ikea.com/robots.txt),
+[IKEA terms index](https://www.ikea.com/de/de/customer-service/terms-conditions/) and
+[Impressum](https://www.ikea.com/de/de/customer-service/impressum-pub8c45c280/), plus
+[JYSK robots.txt](https://jysk.de/robots.txt) and [AGB](https://jysk.de/agb). The generic robots
+groups do not disallow the simple product URL paths used by the adapters, but disallow
+search/filter/cart/account or infrastructure paths. IKEA has stricter named-bot groups.
+Robots rules must be checked for the actual agent/path and are not a licence to reuse data.
+
+The inspected terms concern purchases/services and privacy; no observed grant establishes
+RoomCraft scraping, product-photo rehosting or derivatives. Permission remains unresolved.
+ROO-55 contains a no-browser-scraping note, while Nam earlier authorised source research;
+the team still needs to agree the permitted operating method under ROO-35/106. No retailer
+contact or rights approval occurred. Use existing evidence and permitted sources; do not
+extend automated acquisition or turn robots access into an approval claim.
+
+A saved successful 28 November HTTPS acquisition is linked from
+[the operator README](../data/catalogue/refresh.md). Its hashes were rechecked on 2 December.
+This is historical access evidence, distinct from live source freshness and human review.
+Boundary owners remain Nam/Luis (A), Ishani (B); the PR owner list should match.
+
+## Current review integration — 4 December 2026
+
+Luis approved core PR16 at edd3e60 and merged it at 7be5fd5. His review accepts
+the documented centimetre-diagnostic limitation; scope extras and previous-position
+stability remain follow-ups. His new exhausted-budget recovery finding remains open
+for a separate dev-backed allowance decision; the current run records 58/60 rather
+than changing constraints or labelling unknown feasibility impossible. Current PR17
+7f23905 contains the squashed refresh/ranking prerequisites. This application merge
+preserves its alternative-search placement-count/error rules and UTF-8 output fixes
+alongside the current profile provenance, manual release gate and bounded orchestrator.
+No catalogue/source dates, source approvals, live recipe or model defaults were renewed.
+
+## 4 December 2026 — advisory placement stability after edits
+
+Nam requested Luis's movement-minimisation follow-up in the round-8 review goal.
+`solve_layout(..., previous_placements=...)` now accepts shared `ItemPlacement` poses
+as advisory input for exact retained identities selected by the application. They do
+not create pins, establish previous verification, or supply product facts. The caller
+must match the retained item and product identity; replaced/removed products receive
+no prior-pose term. Hard geometry, access, pins, catalogue/budget and independent
+release verification stay unchanged.
+
+Movement cost is Manhattan centimetres plus one configured access-grid step for a
+facing change. For `n` valid movable prior poses, the maximum movement cost is bounded
+by `n × (room width + room depth + grid step)`. Multiplying the integer explicit
+preference score by one more than that bound makes every one-unit preference
+improvement outrank all possible movement cost. The existing time/candidate limits
+still bound solving; a verified feasible result need not be a proven objective optimum.
+
+The grid fallback retains this combined objective when advisory poses exist, so it
+can also prefer stable positions without losing explicit-preference precedence.
+Without prior poses, its existing feasibility-only behavior is retained. Fixed poses
+remain exact, including off-grid pins. Duplicate, removed and out-of-bounds advisory
+poses add no objective; a mutated pose violating the shared schema is rejected.
+This records implementation policy under Nam's requested scope, not physical/UAT
+evidence or a new A/B approval. Proposed boundary reviewers: Nam (A), Zishan/Ishani (B).
+
+## 4 December: forward prerequisite integration and teammate handoff
+
+Nam requires later corrections to be delivered explicitly to owners who consumed earlier
+published A components. Current main and catalogue history are merged forward through
+A45 into the application; the app never becomes a prerequisite of its own foundation.
+Optional theme PR28 is removed from the required PR29 -> PR27 review edge and preserved
+in its original branch/history. B/Thanh owners consume ordinary published A updates; Nam
+will provide exact heads, absent fixes and validation in comments rather than pushing
+into their branches. A published component is not the completed review goal.
+
+The existing historical 2 December proposals above preserve catalogue mix, vector-storage
+and use-policy notes. The incoming foundation's full earlier wording is retained in
+[its immutable decision history](https://github.com/SomethingGenAI/RoomCraft/blob/ef4ba9bfc21f980eaf0f4e0cd1a366786cb705e8/docs/decisions.md).
+Current database integration supersedes its JSON-only proposal. Current recovery preserves
+the full initial allowance plus one explicit additive reserve within the same deadline;
+old apportioning and no-reserve descriptions remain historical. Source dates, approvals,
+photo grants and proposal/KPI evidence are unchanged. Owners: Nam (A), Zishan/Ishani (B);
+Thanh leads embeddings/retrieval through ROO-55, with prior contributions retained.
+
+### 4 December: published forward prerequisites
+
+Zishan's new main -> PR33 -> PR34 -> PR35 request is implemented with ordinary merges.
+Published heads are PR33 f9b8355, A34 8afea9d, A35 ba0e4c2, A45 0fbe482, A46 b885a5e
+and A47 cffd0d2. The application consumes these forward; B/Thanh branches remain owner-
+controlled and do not automatically receive later A fixes. Current local checks passed,
+with final CI/handoff recorded separately. Earlier foundation notes remain in
+[the retained prerequisite history](https://github.com/SomethingGenAI/RoomCraft/blob/cffd0d25ce4463a1f3d46a65d5ed02bcbcc17be5/docs/decisions.md).
+No source dates, grants, recipe default, dimensions, price or hard checks are changed.
+
+## 4 December: bounded complete tool batches at token limit (review proposal)
+
+Nam's review implementation distinguishes a complete code proposal from completed model
+prose. MAX_TOKENS may continue only when the chosen candidate contains the exact returned
+bounded calls, no continuation/partial metadata is present, every call is accepted, and
+this round supplied the current selection and explicit preferences. Missing/rejected/
+oversized/stale batches remain incomplete; JSON tasks retain STOP validation. Late calls
+and deadlines crossed during tool work remain blocked. The existing trusted construction,
+solver, fit/access/budget and current-source release checks remain mandatory.
+
+This responds to Zishan's 19:14 UTC PR48 review; B review of this proposed policy remains
+pending. No new agent tool, prompt/model promotion, geometry or budget authority is added.
+### 4 December: actual edit-request accounting and shortcut routing
+
+The API service owns one K2/K6 request record after final catalogue release eligibility,
+including preflight, embedding, interpretation, solver and release-check elapsed time.
+Standalone plan_room callers retain default logging and ledger binding. Its additive
+ledger_bound and log_request options let the service bind the trusted adapter once
+before embedding and suppress the earlier intermediate log. A missing, broken or invalid
+binding view returns agent_unavailable / planning_ledger_binding_unavailable before paid
+work; known invalid must-have/owned/pin/feedback/access input still stops before binding.
+The adapter owns the actual charge; structural capability checks are not proof that an
+arbitrary custom implementation charges correctly.
+
+JSON interpretation results, including rejected/late replies, retain their actual usage
+internally. The common record keeps llm_calls as returned answered calls and adds
+llm_requests for answered plus failed attempts; unknown retry costs stay reserved.
+Actual alternative statuses/candidates and code resolution are recorded without invented
+agent/revision rounds. Prompt, answer and provider exception content are not logged.
+These development regressions are not final K2/K6 results or human K3 acceptance.
+
+The deterministic cheaper path accepts only conservatively routed single-swap requests,
+with typed target checks and current source, expiry, pin, Pass/dislike, prior preference,
+complete-item price and delivered-total safeguards unchanged. Compound, negated and other
+edit requests use Zishan's existing agent loop and the same mandatory solver/checker path.
+This routing is not a general intent classifier and does not guarantee that every generic
+edit is semantically satisfied; K3 human ratings remain required. No extra agent tool,
+competing planning loop, model/prompt change, UI edit or source-fact change is introduced.
+Owners: Nam (A accounting/verified alternative boundary), Zishan/Ishani (B agent and
+application handoff). Changed-boundary human/B review remains pending before merge.
+
+### 4 December: embedding overrun review disposition
+
+Zishan's PR42 question about matching generation's already-paid-answer policy was
+considered. Keep the existing embedding token guard: reserve the configured maximum
+token charge before sending, reject responses above that bound, and retain their actual
+cost while blocking further calls. Under the supported sequential shared ledger, a
+valid within-bound vector cannot overrun its reservation. Exact-cap text/image tests
+show the valid result is retained, cached images remain free and the next paid call is
+blocked. No over-bound vector is admitted or provider call made for this review.
+Generation's B-owned d22b6c8 behavior is integrated with its charge/next-call block intact.
+Cross-request atomic/session allowance remains a separate B contract, not proven here.
 
 ## 3 December 2026 — expanded synthetic pre-freeze preparation
 

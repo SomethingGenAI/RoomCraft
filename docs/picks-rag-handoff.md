@@ -1,12 +1,13 @@
 # Picks photos and RAG backend handoff
 
-**4 December review-path update:** this retrieval slice removes unused theme types,
-hints and the coverage helper while preserving [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28)
-and its [dated gap analysis](../data/catalogue/picks-theme-coverage.md). Its intended review
-base is PR27 directly; optional PR28 is not required to accept retrieval. The older
-stack table and counts below remain historical evidence. Nam/Luis (A) and Zishan/Ishani
-(B) own this changed boundary. Publication/retargeting and forward propagation remain
-parent work; this update does not claim they already happened.
+**Historical PR26–29 handoff.** Its dated counts, checks and earlier ownership notes below
+are preserved as implementation history. Use [the current database/API runbook](live-catalogue.md)
+for the active flow. The unused proposed-theme runtime/schema/hints are now parked on
+[PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28); the
+[historical gap analysis](../data/catalogue/picks-theme-coverage.md) remains available.
+Real RAG continues to use source attributes and compatible image/text vectors, with no
+theme-assignment filter or new agent tool. Nam (A) and Zishan/Ishani (B) own this boundary;
+changed-head human review remains pending.
 
 ROO-101/102 data/backend implementation, 1 December 2026. ROO-103 and Zishan's ROO-55
 consume this work; their live application integration remains open.
@@ -39,10 +40,10 @@ proposal, not a live B agent/UI run, physical measurement or human style rating.
 - **80 exact photo references** with source/hash/dimensions/alt text and assembly caveats.
   **21 source-linked variant groups** cover 46 records. Aesthetic family labels do not
   establish interchangeable sizes/categories.
-- The [historical coverage table](../data/catalogue/picks-theme-coverage.md) records
-  proposed Scandinavian/minimal choices and thinner areas. Its hints and helper are
-  preserved on PR28 and are not active retrieval inputs. No products were added;
-  drawer/anchoring gaps remain unresolved.
+- The [historical proposed coverage table](../data/catalogue/picks-theme-coverage.md)
+  records the dated Scandinavian/minimal candidates and thinner areas. Its hint definitions
+  and helper are archived in PR28, not active recommendation inputs. No products were added. MITTZON's cable-service
+  space and other drawer/anchoring gaps remain unresolved.
 - One retrieval library for Picks, replacements and Furnish: source-tag/unit-price filters,
   idempotent feedback, diversity and empty/error states. Real query/image vectors share the
   same Gemini model/revision/recipe; CLIP remains separate evaluation.
@@ -108,7 +109,7 @@ passed. ROO-101/102 remain In Progress with existing owners; ROO-103/55 retain t
 owners/states, with backend handoff comments. No ticket's full visual/live acceptance is
 claimed complete.
 
-Run the focused checks with `uv run pytest api/tests/test_catalogue_media.py api/tests/test_picks_media_artifact.py api/tests/test_catalogue_recommendations.py api/tests/test_catalogue_rag_flow.py`.
+Current focused checks: `uv run pytest api/tests/test_catalogue_media.py api/tests/test_picks_media_artifact.py api/tests/test_catalogue_recommendations.py api/tests/test_catalogue_rag_flow.py`. The isolated theme tests remain archived with PR28.
 Four actual authored Gemini query calls are retained in the [development receipt](../data/catalogue/picks-rag-dev-queries.json),
 accounted at USD 0.0000248 using configured rates. The headless result is schema/source-bound
 and independently rechecked. These are dev checks, not K4 human/CLIP quality results, K5 UAT

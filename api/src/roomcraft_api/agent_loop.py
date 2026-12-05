@@ -27,13 +27,19 @@ from google.genai import types
 
 from .agent_tools import ToolDispatcher, agent_generate_config
 from .config import Settings, get_settings
-from .llm_client import LLMDeadlineError, LLMResult
+from .llm_client import LLMDeadlineError, LLMRequestError, LLMResult
 from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
 
 StopReason = Literal[
-    "complete", "step_limit", "no_tool_call", "incomplete", "user_action_required", "time_limit"
+    "complete",
+    "step_limit",
+    "no_tool_call",
+    "incomplete",
+    "user_action_required",
+    "time_limit",
+    "input_limit",
 ]
 
 
@@ -94,6 +100,8 @@ def run_agent_round(
     result = AgentRoundResult(
         stop_reason="step_limit", steps=0, history=history, prompt_id=prompt_id
     )
+    selection_proposed = False
+    preferences_for_selection = False
     for _ in range(limits.agent_max_steps):
         if deadline is not None and time.monotonic() >= deadline:
             result.stop_reason = "time_limit"
@@ -110,8 +118,20 @@ def run_agent_round(
             result.stop_reason = "time_limit"
             result.failed_llm_requests += exc.requests_sent
             break
+        except LLMRequestError as exc:
+            if exc.requests_sent != 0:
+                raise
+            result.stop_reason = "input_limit"
+            break
         result.llm_results.append(llm)
         result.steps += 1
+        if deadline is not None and time.monotonic() >= deadline:
+            result.stop_reason = "time_limit"
+            break
+        capped = llm.finish_reason == "MAX_TOKENS"
+        if llm.finish_reason not in {"STOP", "MAX_TOKENS"}:
+            result.stop_reason = "incomplete"
+            break
         response = llm.response
         candidates = getattr(response, "candidates", None) or []
         content = getattr(candidates[0], "content", None) if candidates else None
@@ -119,26 +139,60 @@ def run_agent_round(
         if content is None or not calls:
             result.stop_reason = "no_tool_call" if llm.finish_reason == "STOP" else "incomplete"
             break
+        content_calls = [
+            part.function_call
+            for part in getattr(content, "parts", None) or []
+            if getattr(part, "function_call", None) is not None
+        ]
+        if any(
+            getattr(call, "will_continue", None) not in (None, False)
+            or getattr(call, "partial_args", None)
+            for call in [*calls, *content_calls]
+        ) or (capped and (len(calls) > limits.agent_max_calls_per_step or calls != content_calls)):
+            result.stop_reason = "incomplete"
+            break
         history.append(content)  # unchanged: keeps thought signatures
         parts: list[types.Part] = []
+        accepted_batch = True
+        late_batch = False
         for n, call in enumerate(calls):
+            if deadline is not None and time.monotonic() >= deadline:
+                late_batch = True
+                break
             if n >= limits.agent_max_calls_per_step:
                 parts.append(_too_many(call, limits.agent_max_calls_per_step))
                 result.rejections.append("too_many_tool_calls")
+                accepted_batch = False
                 continue
             part = dispatcher.function_response_part(call)
             response_json = part.function_response.response if part.function_response else {}
+            accepted = bool(response_json) and response_json.get("status") in {"ok", "received"}
+            accepted_batch = accepted_batch and accepted
+            if accepted and call.name == "propose_selection":
+                selection_proposed = True
+                preferences_for_selection = False
+            elif accepted and call.name == "set_layout_preferences":
+                preferences_for_selection = selection_proposed
             if response_json and response_json.get("status") == "rejected":
                 result.rejections.append(str(response_json.get("reason")))
             parts.append(part)
         history.append(types.Content(role="user", parts=parts))
+        if late_batch or (deadline is not None and time.monotonic() >= deadline):
+            result.stop_reason = "time_limit"
+            break
         if rejection := dispatcher.input_rejection():
             result.stop_reason = "user_action_required"
             reason = str(rejection["reason"])
             if reason not in result.rejections:
                 result.rejections.append(reason)
             break
-        if dispatcher.state.selection is not None and dispatcher.state.preferences is not None:
+        ready = dispatcher.state.selection is not None and dispatcher.state.preferences is not None
+        if capped and not (
+            ready and accepted_batch and selection_proposed and preferences_for_selection
+        ):
+            result.stop_reason = "incomplete"
+            break
+        if ready:
             result.stop_reason = "complete"
             break
     logger.info(

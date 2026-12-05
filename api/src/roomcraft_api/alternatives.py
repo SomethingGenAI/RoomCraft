@@ -184,7 +184,15 @@ def find_similar_for_less(
             update={"time_limit_s": remaining, "max_candidates": candidate_budget}
         )
         tried_products += 1
-        result = solve_layout(room, candidate, candidate_context, solve_limits)
+        if require_lower_item_price:
+            # The replacement has a different identity; retain only the other poses
+            # as soft movement preferences, while preserving original hard pins.
+            advisory = [pose for pose in source.placements if pose.item != target.id]
+            result = solve_layout(
+                room, candidate, candidate_context, solve_limits, previous_placements=advisory
+            )
+        else:
+            result = solve_layout(room, candidate, candidate_context, solve_limits)
         used_solver_candidates += result.attempts
         attempts.append(
             AlternativeAttempt(
@@ -210,8 +218,8 @@ def find_similar_for_less(
                 )
             ):
                 return finish("error", "Trusted context or independent verification failed.")
-            # This candidate supplies no fit claim. Earlier options retain their own
-            # exact passed reports; the caller must revalidate before accepting one.
+            # Earlier options retain their own exact passed reports. An isolated failed
+            # candidate supplies no fit claim and remains an unresolved search outcome.
             incomplete_solve = True
             continue
         if result.status in {"timeout", "search_limit"}:

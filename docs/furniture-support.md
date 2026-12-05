@@ -1,6 +1,6 @@
 # Furniture support and future category coverage
 
-Current as of **30 November 2026**. This guide covers furniture for bedrooms, study areas
+Current as of **4 December 2026**. This guide covers furniture for bedrooms, study areas
 and living/dining spaces within the existing **one-room** scope. The category ideas apply
 to IKEA and other retailers; they are not approvals of particular products.
 
@@ -11,12 +11,17 @@ eligibility. See the [detailed solver rules](../solver/README.md).
 
 ## What is available now
 
-The local Goal 2 demo exposes **80 source-reviewed selections across 18 categories** for
-self-transport; 78 have checked home-delivery availability at 80331. Store stock remains
-unconfirmed. See the [complete product list and rules](../data/catalogue/expanded-beta.md).
+The imported catalogue for the database → Picks → Furnish flow contains **80 selections
+across 18 categories and 21 variant groups**. The current delivery observation finds **78 eligible
+at 80331**. Source extraction and recorded review assertions are automated; completed human
+source/use and physical review remain **0**. All 80 photo grants remain unconfirmed, so display
+URLs are withheld. See the [complete product list and rules](../data/catalogue/expanded-beta.md).
 These extend the [earlier 20-selection beta](https://github.com/SomethingGenAI/RoomCraft/blob/4f4fa68/data/catalogue/alternatives-beta.md); that
 dated catalogue and its exact-basket quotes remain separate evidence. Counts describe
-the current local reviewed snapshot, not every research candidate in `data/catalogue/candidates/`.
+the imported snapshot and a dated eligibility assessment, not every research candidate in
+`data/catalogue/candidates/` or continuous stock availability. Self-transport exists in the
+backend/separate demo with unconfirmed store stock; the active UI uses 80331, delivery and
+`catalogue_default` bed access.
 
 | Current category | Selections |
 | --- | ---: |
@@ -28,12 +33,12 @@ the current local reviewed snapshot, not every research candidate in `data/catal
 | Clothes rails / coat racks | 2 / 1 |
 | Complete floor lamps / stationary storage trolleys | 10 / 2 |
 
-Required separately purchased bed components are included. A reviewed use configuration
+Required separately purchased bed components are included. A source-checked use configuration
 can restrict a product to fixed, unstacked or otherwise explicitly bounded use; its
 `configuration_note` records a material restriction or difference from the retailer image.
-None of these reviews is physical validation or a claim that every variant in a category
-is supported. The accepted 80-product target is integrated. Lamps include full bulb packs
-and conservative complete envelopes; sockets, cable routes and light output remain outside
+These recorded assertions are not human or physical validation, or a claim that every
+variant in a category is supported. The accepted 80-product target is integrated. Lamps include
+full bulb packs and conservative complete envelopes; sockets, cable routes and light output remain outside
 the model. Storage carts are stationary with brakes engaged. ALEX travel remains unresolved.
 
 The [2 December source review](catalogue-source-gaps.md) lists exact installed-gap, door-sweep
@@ -70,6 +75,17 @@ walking/access envelopes. These are provisional application assumptions, not acc
 or ergonomic certification. Fixed coffee/side tables may use one declared reachable side;
 this does not impose a permanent full-front strip. Local clearances and access sides rotate
 with the item and remain mandatory after solving or dragging.
+
+Furnish now shows selected/dragging furniture's sourced directional clearance strips.
+The shared `planning_snapshot` supplies initial catalogue geometry; a matching released plan
+supplies its snapshot, with catalogue-policy fallback labelled and missing data unavailable.
+The shade is use/operating space, not a fit or desk/chair ergonomic certificate. A bounded real
+Gemini/Neon generation passed fit/access/budget in an authored 500 × 400 cm room; the subsequent
+pinned cheaper edit preserved the pin but failed cheaper intent. See the [current live-flow
+status](live-catalogue.md).
+
+Optional Feng Shui remains outside the active app. The engine's separate
+optional scoring library does not imply a production control or human style validation.
 
 Optional `spatial-room-v2` adds confirmed furniture roles and explicit functional pairings
 to the soft objective: bed/sofa wall support, desk/chair or table/seating proximity, and a
@@ -149,9 +165,11 @@ Any future geometry, state or budget decision stays in code and its independent 
 
 ## Suggested order for A
 
-The earlier independent 20-selection goal remains completed. Goal 2 now implements the
-80-selection catalogue, expanded room shapes, fulfilment and optional spatial preferences;
-human review and B integration remain separate dependencies.
+The earlier independent 20-selection goal remains completed. The 80-selection catalogue
+and database → Picks → Furnish flow are implemented. Human source/use and physical review,
+edit-intent corrections and final evaluation remain open. Expanded room shapes, additional
+fulfilment choices and optional spatial scoring exist in the engine/separate demo; they do
+not imply corresponding controls in the active UI.
 
 1. Maintain the integrated sources and investigate further storage configurations, using
    the motion contract only when actual maximum travel is established.
@@ -166,7 +184,7 @@ human review and B integration remain separate dependencies.
 | --- | --- |
 | A with coding agents | Maintain catalogue integration, exact calculations, historical-hash compatibility, schema exports, solver/checker tests and the separate local demo. Keep incomplete products withheld and document missing representations. This work proceeds independently of B. |
 | A with humans | Supply measured real rooms and source/installation confirmations that require observation; review provisional access/use assumptions, physically validate representative arrangements and run real-user evaluation. Agents cannot manufacture this evidence. |
-| B integration, with A boundary review | B connects the production intake/agent/UI, collects fulfilment/store and role/relationship choices, shows source restrictions and unconfirmed stock, and runs mandatory re-solve/recheck after edits. Nam/Luis (A) and Ishani (B) review the shared boundary; no B sign-off is claimed. |
+| B application, with A boundary review | Maintain the connected application intake/agent/UI and mandatory re-solve/recheck after edits; correct the failed cheaper-edit intention despite pin preservation. The active UI fixes delivery at 80331 with catalogue-default bed access; other mode/store and role/relationship controls need a separate decision. Nam/Luis (A) and Ishani (B) review the shared boundary; no B sign-off is claimed. |
 
 Related existing work: [ROO-18 catalogue/clearance policy](https://linear.app/roomcraft/issue/ROO-18)
 and [ROO-34 catalogue expansion](https://linear.app/roomcraft/issue/ROO-34). Detailed product

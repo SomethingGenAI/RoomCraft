@@ -173,6 +173,37 @@ def test_missing_conversion_blocks_paid_query(
     assert not sdk.requests and ledger.accounted_eur == 0
 
 
+@pytest.mark.parametrize("kind", ["text", "image"])
+def test_valid_embedding_at_reserved_cap_is_kept_and_next_paid_call_is_blocked(
+    kind: str, settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    rate = (
+        settings.embedding_text_usd_per_million_tokens
+        if kind == "text"
+        else settings.embedding_image_usd_per_million_tokens
+    )
+    cap = Decimal(settings.embedding_reservation_tokens) * rate / 1_000_000
+    ledger = PlanCostLedger(cap, usd_to_eur=Decimal("1"))
+    sdk.responses = [_response(tokens=settings.embedding_reservation_tokens)]
+    with GeminiEmbeddingProducer(
+        settings, ImageEmbeddingCache(tmp_path), ledger=ledger
+    ) as producer:
+        vector = (
+            producer.embed_text("warm wood")
+            if kind == "text"
+            else producer.embed_image(JPEG, expected_hash=content_hash(JPEG))
+        )
+        assert vector.input_kind == kind
+        assert producer.calls[-1].outcome == "ok"
+        assert ledger.accounted_eur == cap
+        if kind == "image":
+            assert producer.embed_image(JPEG, expected_hash=content_hash(JPEG)) == vector
+        with pytest.raises(EmbeddingFailure, match="PLAN_API_SPEND_LIMIT"):
+            producer.embed_text("minimal")
+    assert len(sdk.requests) == 1
+    assert len(ledger.entries) == 1
+
+
 def test_provider_overrun_is_accounted_but_no_vector_is_released(
     settings: Settings, sdk: FakeClient, tmp_path: Path
 ) -> None:

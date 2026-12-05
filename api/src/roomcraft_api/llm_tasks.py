@@ -20,9 +20,10 @@ facts come from the shared schema's ``Violation``; money is shown as on the Revi
 from __future__ import annotations
 
 import re
+import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Literal, Protocol, Self
+from typing import Literal, Protocol, Self, runtime_checkable
 
 from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
@@ -30,18 +31,20 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from roomcraft_schema.plan import Violation, ViolationCode
 
 from .agent_tools import _inline_refs
+from .api_cost import PlanCostLedger
 from .intake.catalogue_terms import read_catalogue_categories
-from .llm_client import LLMResult
+from .llm_client import LLMConfigError, LLMResult
 from .prompts import PromptValue, load_prompt
 
 
 class LLMOutputError(ValueError):
     """The model's reply was cut off, blocked, not valid JSON or failed a code check."""
 
-    def __init__(self, task: str, reason: str, result: LLMResult | None = None) -> None:
+    def __init__(self, task: str, reason: str, *, result: LLMResult | None = None) -> None:
+        # Preserve answered usage internally even when content cannot be accepted.
+        self.result = result
         self.task = task
         self.reason = reason
-        self.result = result
         super().__init__(f"{task}: {reason}")
 
 
@@ -55,6 +58,31 @@ class TextGenerator(Protocol):
         prompt_id: str | None = ...,
         deadline: float | None = ...,
     ) -> LLMResult: ...
+
+
+@runtime_checkable
+class LedgerTextGenerator(TextGenerator, Protocol):
+    """Planning capability: create a request view charged to the supplied ledger."""
+
+    def with_ledger(self, ledger: PlanCostLedger) -> TextGenerator: ...
+
+
+def bind_request_ledger(client: TextGenerator, ledger: PlanCostLedger) -> TextGenerator:
+    """Reject unusable planning budget binding before any generation or embedding.
+
+    The trusted adapter remains responsible for charging every attempt. Ordinary JSON
+    tasks still accept generators without this planning capability.
+    """
+    try:
+        if not isinstance(client, LedgerTextGenerator) or not callable(client.with_ledger):
+            raise LLMConfigError("planning_ledger_binding_unavailable")
+        bound = client.with_ledger(ledger)
+        if not callable(getattr(bound, "generate", None)):
+            raise LLMConfigError("planning_ledger_binding_unavailable")
+    except Exception:
+        # Never fall back to unbound calls or expose custom adapter exception content.
+        raise LLMConfigError("planning_ledger_binding_unavailable") from None
+    return bound
 
 
 class _Out(BaseModel):
@@ -146,22 +174,29 @@ def _run_json_task[M: _Out](
     deadline: float | None = None,
 ) -> tuple[M, LLMResult]:
     prompt = load_prompt(prompt_name, 1)
+    config = json_config(model)
+    if deadline is not None:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise LLMOutputError(prompt.id, "time_limit")
     result = client.generate(
         prompt.render(**values),
         purpose=purpose,
-        config=json_config(model),
+        config=config,
         prompt_id=prompt.id,
         **({"deadline": deadline} if deadline is not None else {}),
     )
+    if deadline is not None and time.monotonic() >= deadline:
+        raise LLMOutputError(prompt.id, "time_limit", result=result)
     if result.finish_reason != "STOP":
         raise LLMOutputError(
-            prompt.id, f"incomplete reply (finish_reason={result.finish_reason})", result
+            prompt.id, f"incomplete reply (finish_reason={result.finish_reason})", result=result
         )
     try:
         return model.model_validate_json(result.text or ""), result
     except ValidationError as exc:
         raise LLMOutputError(
-            prompt.id, f"invalid JSON output: {exc.error_count()} errors", result
+            prompt.id, f"invalid JSON output: {exc.error_count()} errors", result=result
         ) from exc
 
 
@@ -213,7 +248,11 @@ def check_edit(command: EditCommand, plan: PlanContext) -> EditDecision:
 
 
 def interpret_edit(
-    client: TextGenerator, user_message: str, plan: PlanContext, *, deadline: float | None = None
+    client: TextGenerator,
+    user_message: str,
+    plan: PlanContext,
+    *,
+    deadline: float | None = None,
 ) -> tuple[EditDecision, LLMResult]:
     command, result = _run_json_task(
         client,

@@ -123,7 +123,8 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
 
   function change(picks: Pick[]) {
     const before = current.current
-    if (before.loading) return
+    // Replacement cards can overlap another card's previously loaded colour choices.
+    if (before.loading || new Set(picks.map(pick => pick.variantId)).size !== picks.length) return
     ++revision.current
     const votes = new Map(before.feedback.map(vote => [vote.product_id, vote]))
     const next = picks.map((pick, index) => {
@@ -139,6 +140,21 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
   }
 
   function reset() { pending.current?.abort(); ++revision.current; loadedBrief.current = ''; loadedReload.current = -1; apply(initial()); setReload(value => value + 1) }
+  function selectVariant(fromId: string, toId: string) {
+    const before = current.current, catalogue = before.catalogue
+    const from = catalogue?.products.find(product => product.facts.product_id === fromId)
+    const to = catalogue?.products.find(product => product.facts.product_id === toId)
+    if (!from || !to || (fromId !== toId && !from.compatible_variant_product_ids.includes(toId))) return
+    if (fromId !== toId && before.picks.some(pick => pick.variantId === fromId) && before.picks.some(pick => pick.variantId === toId)) return
+    pending.current?.abort(); ++revision.current
+    const votes = new Map(before.feedback.map(vote => [vote.product_id, vote]))
+    if (votes.get(fromId)?.vote === 'like' && fromId !== toId) {
+      votes.delete(fromId); votes.set(toId, { product_id: toId, variant_id: to.facts.variant_id, vote: 'like' })
+    }
+    const variants = catalogue!.products.filter(product => from.compatible_variant_product_ids.includes(product.facts.product_id))
+    apply({ ...before, loading: false, error: before.loading ? 'Ranking update interrupted by a colour choice. Retry to continue ranking.' : before.error,
+      feedback: [...votes.values()], picks: before.picks.map(pick => pick.variantId === fromId ? { ...pick, variantId: toId, product: cataloguePickProduct(to, variants) } : pick) })
+  }
   function retry() { const index = current.current.picks.findIndex(pick => pick.vote === 'pass'); if (index >= 0) void replace(index); else setReload(value => value + 1) }
-  return { ...state, change, reset, retry }
+  return { ...state, change, selectVariant, reset, retry }
 }

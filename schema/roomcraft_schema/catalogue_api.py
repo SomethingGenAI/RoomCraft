@@ -7,12 +7,13 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from pydantic import AwareDatetime, Field, HttpUrl
+from pydantic import AwareDatetime, Field, HttpUrl, model_validator
 
 from .commerce import FulfilmentMode
 from .common import Cents, Id, StrictModel
 from .embeddings import ContentHash
 from .media import PhotoStatus
+from .plan import ProductSnapshot
 from .recommendations import (
     CatalogueRecommendations,
     CategoryQuery,
@@ -31,6 +32,31 @@ class CatalogueProductView(StrictModel):
     photo_status: PhotoStatus
     compatible_variant_product_ids: list[Id]
     price_checked_at: AwareDatetime
+    planning_snapshot: ProductSnapshot | None = Field(
+        default=None,
+        description=(
+            "Validated catalogue geometry and directional operating clearances for a draft "
+            "preview. This is not a room-fit certificate or an ergonomic assessment."
+        ),
+    )
+
+    @model_validator(mode="after")
+    def _snapshot_matches_facts(self) -> CatalogueProductView:
+        snapshot = self.planning_snapshot
+        if snapshot is not None:
+            if (snapshot.w_cm, snapshot.d_cm, snapshot.height_cm, snapshot.price_cents) != (
+                self.facts.width_cm,
+                self.facts.depth_cm,
+                self.facts.height_cm,
+                self.facts.merchandise_cents,
+            ):
+                raise ValueError("planning snapshot must match the exact displayed product facts")
+            if snapshot.purchase_lines and (
+                snapshot.purchase_lines[0].product_id != self.facts.product_id
+                or snapshot.purchase_lines[0].quantity != 1
+            ):
+                raise ValueError("planning assembly snapshot must match its exact base product")
+        return self
 
 
 class CatalogueView(StrictModel):
