@@ -12,9 +12,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, StrictBool, StrictInt
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, StrictBool, StrictInt
 
 from roomcraft_schema.catalogue import Approval, CatalogueFile, CatalogueProduct
+from roomcraft_schema.common import StrictModel
+from roomcraft_schema.embeddings import ContentHash
 
 from .catalogue import catalogue_snapshot_id, review_hash
 from .catalogue_availability import enrich_ikea_availability
@@ -48,6 +50,28 @@ class PageReceipt(_ReceiptModel):
     status: Literal["needs_review"]
     error: None
     requests: list[_PageAttempt]
+
+
+class SavedPageCapture(StrictModel):
+    """Operator assertion for already permitted saved source; no HTTP success invented."""
+
+    source_url: HttpUrl
+    observed_at: AwareDatetime
+    source_sha256: ContentHash
+    complete: StrictBool
+    captured_by: str = Field(min_length=1, max_length=120)
+    method: Literal["saved_html", "browser_dom", "saved_json"]
+
+    def validate_bytes(self, page: bytes, *, source_url: str) -> None:
+        """Bind bytes and actual capture time to one exact source without granting permission."""
+        if (
+            not self.complete
+            or not self.captured_by.strip()
+            or str(self.source_url).rstrip("/") != source_url.rstrip("/")
+            or self.source_sha256 != _hash(page)
+            or self.observed_at > datetime.now(UTC)
+        ):
+            raise ValueError("capture must bind complete bytes, exact source and actual timestamp")
 
 
 class _ReceiptIdentity(_ReceiptModel):
@@ -116,7 +140,26 @@ def prepare_price_renewal(
         or attempt.body_sha256 != _hash(page)
     ):
         raise ValueError("receipt must bind a complete successful exact-product fetch")
-    fresh = refresh_product(original, page.decode("utf-8"), observed_at=receipt.observed_at)
+    return _prepare_price(catalogue, original, page, receipt.observed_at)
+
+
+def prepare_saved_price_renewal(
+    catalogue: CatalogueFile, product_id: str, page: bytes, capture: SavedPageCapture
+) -> CatalogueFile:
+    """Apply the same structural checks to a permitted saved page with explicit provenance."""
+    catalogue = CatalogueFile.model_validate(catalogue.model_dump())
+    capture = SavedPageCapture.model_validate(capture.model_dump())
+    original = _product(catalogue, product_id)
+    if capture.method == "saved_json":
+        raise ValueError("price renewal needs a saved HTML/DOM page")
+    capture.validate_bytes(page, source_url=str(original.product_url))
+    return _prepare_price(catalogue, original, page, capture.observed_at)
+
+
+def _prepare_price(
+    catalogue: CatalogueFile, original: CatalogueProduct, page: bytes, observed_at: datetime
+) -> CatalogueFile:
+    fresh = refresh_product(original, page.decode("utf-8"), observed_at=observed_at)
     old, new = original.model_dump(mode="json"), fresh.model_dump(mode="json")
     for field in ("title", "dimensions", "image_url"):
         if field in ("dimensions", "image_url") and not new[field]:
@@ -228,7 +271,8 @@ def _read(path: Path, limit: int) -> bytes:
     return raw
 
 
-def _acquisition_receipt(path: Path) -> PageReceipt:
+def read_acquisition_receipt(path: Path) -> PageReceipt:
+    """Validate a receipt against its unchanged completed acquisition manifest."""
     raw = _read(path, 1_000_000)
     # An interrupted or code-changing run cannot become reviewable via one success receipt.
     manifest = _AcquisitionManifest.model_validate_json(
@@ -271,7 +315,7 @@ def main() -> int:
                 catalogue,
                 args.product_id,
                 raw,
-                _acquisition_receipt(args.receipt),
+                read_acquisition_receipt(args.receipt),
             )
         else:
             if not all((args.source_url, args.postal_code, args.observed_at)):

@@ -18,6 +18,24 @@
       "minimum": 0,
       "type": "integer"
     },
+    "recovery_round_candidates": {
+      "anyOf": [
+        {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional candidate caps for recovery rounds 1, 2 and 3. Each is also bounded by the remaining total candidate allowance. When supplied, each solve receives an equal share of the remaining time across remaining solve rounds, and a substitution adapter receives half the remaining time to leave time for verification. Omit for the legacy shared-budget behavior. Standalone solves ignore this schedule."
+    },
     "random_seed": {
       "default": 0,
       "maximum": 2147483647,

@@ -6,7 +6,9 @@ quality measurements. Catalogue, vectors and solver are the real ones from the A
 
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -22,7 +24,12 @@ from roomcraft_api.config import Settings
 from roomcraft_api.embedding_provider import EmbeddingFailure
 from roomcraft_api.llm_client import LLMResult, LLMSpendLimitError, LLMUnavailableError
 from roomcraft_api.orchestrator import PlanningInputs, build_context, plan_room
-from roomcraft_schema import CatalogueRecommendationRequest, OwnedRef, ProductFeedback
+from roomcraft_schema import (
+    CatalogueRecommendationRequest,
+    OwnedRef,
+    ProductFeedback,
+    RecoveryFeedback,
+)
 from roomcraft_schema.embeddings import EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.checker import report_is_current
@@ -490,6 +497,120 @@ def test_first_plan_and_edit_have_separate_time_limits() -> None:
     assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 25
     with pytest.raises(ValueError):
         Settings(_env_file=None, plan_edit_time_limit_s=31)
+
+
+@pytest.mark.parametrize("extra", [0, 5, 800])
+def test_configured_recovery_candidates_reach_the_existing_solver(
+    extra: int, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger="roomcraft_api.orchestrator")
+    dispatcher, inputs, products = setup()
+    observed = []
+    real_solve = orchestrator.solve_with_recovery
+
+    def solve(*args: object, **kwargs: object) -> object:
+        limits = args[3]
+        observed.append(
+            (
+                limits.max_candidates,
+                limits.max_recovery_candidates,
+                limits.recovery_round_candidates,
+            )
+        )
+        return real_solve(*args, **kwargs)
+
+    monkeypatch.setattr(orchestrator, "solve_with_recovery", solve)
+    settings = SETTINGS.model_copy(update={"plan_max_recovery_candidates": extra})
+    outcome = plan_room(ScriptedModel(proposal(products)), dispatcher, inputs, settings=settings)
+    assert outcome.status == "verified", outcome.reason
+    assert observed == [
+        (settings.plan_max_candidates, extra, settings.plan_recovery_round_candidates)
+    ]
+    assert f"solve_candidate_budget={settings.plan_max_candidates + extra}" in caplog.text
+    assert "solve_candidates=[" in caplog.text
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_substitution_uses_feedback_deadline_and_restores_request_deadline(
+    monkeypatch: pytest.MonkeyPatch, fails: bool
+) -> None:
+    dispatcher, inputs, products = setup()
+    planner = orchestrator._Planner(ScriptedModel([]), dispatcher, inputs, SETTINGS)
+    scopes = []
+
+    @contextmanager
+    def provider_scope(deadline: float) -> Iterator[None]:
+        scopes.append(("enter", deadline))
+        try:
+            yield
+        finally:
+            scopes.append(("exit", deadline))
+
+    planner.inputs = replace(inputs, substitution_deadline_scope=provider_scope)
+    planner.deadline = 200.0
+    monkeypatch.setattr(orchestrator.time, "monotonic", lambda: 100.0)
+    observed = []
+
+    def round(plan: object, revision_round: int, feedback: dict[str, object] | None) -> object:
+        observed.append(planner.deadline)
+        if fails:
+            raise ValueError("Authored rejected substitution")
+        return inputs.original
+
+    monkeypatch.setattr(planner, "agent_round", round)
+    feedback = RecoveryFeedback(
+        revision_round=1,
+        reason="Feasibility is unknown (search_limit)",
+        violations=[],
+        input_issues=[],
+        protected_item_ids=[],
+        removable_item_ids=[],
+        remaining_time_s=10,
+        remaining_candidates=300,
+    )
+    result = planner.substitute(inputs.original, feedback)
+    assert observed == [110.0]
+    assert planner.deadline == 200.0
+    assert scopes == [("enter", 110.0), ("exit", 110.0)]
+    assert (result is None) == fails
+
+
+def test_environment_search_defaults_reach_the_existing_solver(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    for key in (
+        "PLAN_MAX_CANDIDATES",
+        "PLAN_MAX_RECOVERY_CANDIDATES",
+        "PLAN_RECOVERY_ROUND_CANDIDATES",
+    ):
+        monkeypatch.delenv(key, raising=False)
+    settings = Settings(_env_file=None)
+    dispatcher, inputs, products = setup()
+    real_solve = orchestrator.solve_with_recovery
+    observed = []
+
+    def solve(*args: object, **kwargs: object) -> object:
+        limits = args[3]
+        observed.append(
+            (
+                limits.max_candidates,
+                limits.max_recovery_candidates,
+                limits.recovery_round_candidates,
+            )
+        )
+        return real_solve(*args, **kwargs)
+
+    monkeypatch.setattr(orchestrator, "solve_with_recovery", solve)
+    outcome = plan_room(ScriptedModel(proposal(products)), dispatcher, inputs, settings=settings)
+    assert outcome.status == "verified", outcome.reason
+    assert observed == [(200, 800, [200, 300, 300])]
+    monkeypatch.setenv("PLAN_MAX_CANDIDATES", "30")
+    monkeypatch.setenv("PLAN_MAX_RECOVERY_CANDIDATES", "9")
+    monkeypatch.setenv("PLAN_RECOVERY_ROUND_CANDIDATES", "[2,3,4]")
+    overridden = Settings(_env_file=None)
+    assert overridden.plan_max_candidates == 30
+    assert overridden.plan_max_recovery_candidates == 9
+    assert overridden.plan_recovery_round_candidates == [2, 3, 4]
 
 
 def test_explicit_time_limit_overrides_the_first_plan_budget() -> None:

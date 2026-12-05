@@ -11,6 +11,25 @@ Physical measurements, human review/acceptance and final checkout remain pending
 [portable real image vectors](expanded-image-vectors-2026-11-30.json) · [solver support](../../docs/furniture-support.md).
 Earlier 20-selection files and exact-basket quotes remain unchanged historical evidence.
 
+## Current application state — 4 December 2026
+
+The imported database catalogue contains **80 products and 21 variant groups** and is connected
+through Picks to Furnish, including planning and manual-check endpoints. The current delivery
+observation finds **78 eligible at 80331**; the dated 30 November counts above remain historical.
+Source extraction and recorded assertions are automated. Completed human source/use and physical
+review remain **0**, and all **80 photo grants are unconfirmed**, so display URLs are withheld.
+
+Furnish displays sourced selected-item use/operating clearances from a matching plan snapshot
+or explicitly labelled catalogue-policy fallback. A bounded real Gemini/Neon generation in
+an authored 500 × 400 cm room passed exact fit/access/budget verification. A later pinned
+cheaper edit preserved the pin but failed cheaper intent, leaving a B follow-up. These are
+bounded software smoke results, not physical/UAT or KPI success. The active UI uses delivery
+at 80331 and catalogue-default bed access; optional Feng Shui is outside the active app.
+
+All 80 image+text vectors and their [development comparison](product-profile-dev-2026-12-03/README.md)
+are implemented but unpromoted. Provisional-label precision@5 is equal at 45.56%; category
+recall is 86.57% → 88.43%. The live image-only bundle remains unchanged.
+
 ## Delivery and self-transport
 
 The selected standard non-member room-delivery tariff uses ordinary full-price order value:
@@ -108,7 +127,7 @@ disagreement block the result. Accepting an option still requires current-state 
 | --- | --- |
 | A with agents | Maintain and review sources, refresh observations, extend catalogue/geometry with meaningful boundary tests, and consume portable vectors. Keep unsupported facts excluded. |
 | A with humans | Review assumptions/configurations; obtain drawer/mounting specifications or validated physical measurements; collect measured rooms, physical checks, real-user studies and final evaluation authorization. |
-| B with A boundary review | Connect intake, taste/selection, production API/UI; collect mode/store and role/relationship choices; show restrictions and exact current verified results after every edit. Nam/Luis (A), Ishani (B); review pending. |
+| B with A boundary review | Maintain the connected database/Picks/Furnish, intake and planning/manual-check flow; correct cheaper-edit intent while preserving pins and mandatory verification. The active UI uses 80331 delivery/catalogue-default bed access; additional mode/store and role/relationship controls remain separate choices. Nam/Luis (A), Ishani (B); human review pending. |
 
 ## Exact selections
 
@@ -197,3 +216,34 @@ Dimensions are the compiler's conservative complete envelope, rather than retail
 | stool | [PERJOHAN Hocker mit Aufbewahrung - Kiefer](https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/) | 29.99 | 49×28×45 |
 | storage trolley | [BRYTNING Aufbewahrung - grün 29x40x47 cm](https://www.ikea.com/de/de/p/brytning-aufbewahrung-gruen-10609752/) | 39.99 | 29×40×47 |
 | storage trolley | [BRYTNING Aufbewahrung - weiß 29x40x47 cm](https://www.ikea.com/de/de/p/brytning-aufbewahrung-weiss-00598532/) | 39.99 | 29×40×47 |
+
+### Deliberate set for later cheaper-alternative evaluation
+
+These 20 source selections each have at least three cheaper, currently eligible same-category
+merchandise choices under that dated self-transport assessment. Complete bed/bulb prices
+come from compiled snapshots, not bare-frame prices. This selects future test inputs;
+it does not establish fit for a real room, three successful substitutions or human style
+similarity. Variant alternatives are not independent product families. Reassess after refresh.
+
+| Category | IKEA article IDs (catalogue prefix ikea_) |
+| --- | --- |
+| Desk | 00582442, 10571532, 80507627 |
+| Chair | 00457235, 00590480, 00635167 |
+| Complete bed | 19564339, 80608122 |
+| Side table | 20569977, 80619880, 40619882 |
+| Coffee table | 30500355, 00541418, 70239710 |
+| Armchair | 20523611, 50521682 |
+| Complete floor lamp | 00321317, 10559257, 30405042, 90303106 |
+
+“Find similar for less” ranks within the same category, then compares the complete delivered
+basket before spending a placement attempt. More-expensive or unquotable replacements do
+not consume the product limit; one shared time and solver-candidate budget still bounds
+the search. An isolated failed candidate leaves earlier independently verified options
+available with a limited result. Trusted-input mismatches, incomplete checking and geometry
+disagreement block the result. Accepting an option still requires current-state verification.
+
+| Owner | Next work |
+| --- | --- |
+| A with agents | Maintain and review sources, refresh observations, extend catalogue/geometry with meaningful boundary tests, and consume portable vectors. Keep unsupported facts excluded. |
+| A with humans | Review assumptions/configurations; obtain drawer/mounting specifications or validated physical measurements; collect measured rooms, physical checks, real-user studies and final evaluation authorization. |
+| B with A boundary review | Connect intake, taste/selection, production API/UI; collect mode/store and role/relationship choices; show restrictions and exact current verified results after every edit. Nam/Luis (A), Ishani (B); review pending. |

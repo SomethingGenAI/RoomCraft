@@ -19,11 +19,12 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 
-from roomcraft_schema import CatalogueItem, Plan, PlanRequest, PlanResponse
+from roomcraft_schema import CatalogueItem, ManualPlanRequest, Plan, PlanRequest, PlanResponse
 from roomcraft_schema.checking import CheckPolicy
 from roomcraft_schema.planning import ExplanationFactOut, PlanExplanation, ShoppingLine
 
@@ -32,6 +33,7 @@ from .catalogue_routes import CatalogueData, get_current_catalogue
 from .config import Settings, get_settings
 from .llm_client import GeminiClient
 from .llm_tasks import TextGenerator
+from .manual_planning import check_manual_plan
 from .planning_service import (
     CatalogueRuntime,
     Destination,
@@ -45,6 +47,8 @@ from .planning_service import (
 
 router = APIRouter(prefix="/plans", tags=["planning"])
 POLICY_FILE = Path(__file__).resolve().parent / "policies" / "check_policy.v1.json"
+# Protect first access and shutdown, not generation: each request retains its own ledger.
+_plan_client_lock = Lock()
 
 
 @lru_cache(maxsize=1)
@@ -54,19 +58,33 @@ def check_policy() -> CheckPolicy:
     return CheckPolicy.model_validate(data)
 
 
-@lru_cache(maxsize=1)
-def _gemini() -> GeminiClient:
-    # One client per process, like the intake's; Settings objects are not hashable.
-    return GeminiClient(get_settings())
-
-
-def get_plan_client(settings: Annotated[Settings, Depends(get_settings)]) -> TextGenerator:
-    """FastAPI dependency; tests override it with a scripted model."""
-    if settings.gemini_api_key is None:
+def get_plan_client(
+    request: Request,
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> TextGenerator:
+    """Reuse this app's lazy transport/cooldown; run_planning binds the request ledger."""
+    if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
         raise HTTPException(503, "The language model is not configured.")
     if settings.llm_attempt_reserve_eur is None or settings.api_usd_to_eur is None:
         raise HTTPException(503, "API cost limits are not configured.")
-    return _gemini()
+    with _plan_client_lock:
+        client = getattr(request.app.state, "planning_client", None)
+        if client is None:
+            client = GeminiClient(settings.model_copy(deep=True))
+            request.app.state.planning_client = client
+        elif client.settings != settings:
+            # Never mix an existing client's tariff/key with a different request config.
+            raise HTTPException(503, "Language-model configuration changed; restart the API.")
+        return client
+
+
+def close_plan_client(app: FastAPI) -> None:
+    """Release this app's transport at shutdown without constructing an unused SDK."""
+    with _plan_client_lock:
+        client = getattr(app.state, "planning_client", None)
+        app.state.planning_client = None
+        if client is not None:
+            client.close()
 
 
 def get_catalogue(
@@ -145,6 +163,7 @@ def shopping_list(plan: Plan, runtime: CatalogueRuntime) -> list[ShoppingLine]:
                     product_url=line.product_url,
                     quantity=line.quantity,
                     unit_price_cents=line.unit_price_cents,
+                    price_checked_at=line.price_checked_at,
                 )
                 for line in item.snapshot.purchase_lines
             ]
@@ -158,6 +177,7 @@ def shopping_list(plan: Plan, runtime: CatalogueRuntime) -> list[ShoppingLine]:
                     product_url=product.product_url,
                     quantity=1,
                     unit_price_cents=item.snapshot.price_cents,
+                    price_checked_at=item.snapshot.price_checked_at,
                 )
             )
     return lines
@@ -202,6 +222,19 @@ def response(
         rejection_ids=[str(i) for i in ids],  # type: ignore[union-attr]
         rejection_categories=[str(c) for c in rejection.get("categories") or []],  # type: ignore[union-attr]
     )
+
+
+@router.post("/check")
+def check_manual_candidate(
+    body: ManualPlanRequest,
+    runtime: Annotated[CatalogueRuntime, Depends(get_catalogue)],
+    clock: Annotated[Callable[[], datetime], Depends(get_clock)],
+) -> PlanResponse:
+    """Check exact manual positions against fresh source facts, with no model dependency."""
+    result = check_manual_plan(
+        request_data(body.request, check_policy()), body.candidate, runtime, now=clock
+    )
+    return response(body.request, result, runtime)
 
 
 @router.post("")

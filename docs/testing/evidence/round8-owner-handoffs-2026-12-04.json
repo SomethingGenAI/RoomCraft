@@ -1,0 +1,46 @@
+{
+  "github": [
+    {
+      "pr": 16,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/16#issuecomment-7421700334",
+      "read_back": true
+    },
+    {
+      "pr": 20,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/20#issuecomment-7421700427",
+      "read_back": true
+    },
+    {
+      "pr": 36,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/36#issuecomment-7421700309",
+      "read_back": true
+    },
+    {
+      "pr": 38,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/38#issuecomment-7421701198",
+      "read_back": true
+    },
+    {
+      "pr": 48,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/48#issuecomment-7421701234",
+      "read_back": true
+    },
+    {
+      "pr": 50,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/50#issuecomment-7421701431",
+      "read_back": true
+    },
+    {
+      "pr": 51,
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/51#issuecomment-7421702211",
+      "read_back": true
+    }
+  ],
+  "linear_enriched_asset_handoff": {
+    "issue": "ROO-55",
+    "comment_id": "acf49067-8a4a-4aa2-a964-759244503aa3",
+    "lead": "Thanh",
+    "read_back": true,
+    "promotion": false
+  }
+}

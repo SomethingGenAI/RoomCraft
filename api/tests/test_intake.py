@@ -422,6 +422,7 @@ def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> Non
         usage=client_module.Usage(prompt_tokens=900, output_tokens=150, thinking_tokens=50),
         latency_s=1.25,
         used_fallback=True,
+        finish_reason="STOP",
     )
     llm, fake = gemini_json(answer)
     result = llm.generate_json("prompt", {"type": "object"})
@@ -597,3 +598,104 @@ def test_spend_refusal_after_a_busy_retry_counts_the_sent_request(
 def test_unmeasured_owned_claim_cannot_remove_an_optional_wish(use: Use) -> None:
     profile = post(use(FakeLLM(extraction(nice_to_haves=["lighting"], owned_items=["lighting"]))))
     assert profile.json()["profile"]["nice_to_haves"] == ["lighting"]
+
+
+@pytest.mark.parametrize("finish", ["MAX_TOKENS", "SAFETY", "RECITATION", "OTHER", None, ""])
+def test_adapter_rejects_non_stop_json_after_preserving_reported_charge(
+    finish: str | None,
+) -> None:
+    answer = _sdk_answer(extraction(must_haves=["desk"]), 100, 50)
+    answer.candidates[0].finish_reason = finish
+    pending = [answer, _sdk_answer(extraction(), 100, 50)]
+    llm, _, sent = _real_client(pending)
+    ledger = PlanCostLedger(Decimal("1"))
+    with pytest.raises(LLMError) as rejected:
+        llm.generate_json("prompt", {}, ledger=ledger)
+    assert rejected.value.requests_sent == 1 and len(sent) == 1 and len(pending) == 1
+    assert ledger.accounted_eur == Decimal("0.0002")
+    assert ledger.entries[0].basis == "reported_usage"
+    assert answer.candidates[0].finish_reason == finish  # raw outcome was not repaired
+
+
+@pytest.mark.parametrize("finish", ["MAX_TOKENS", "SAFETY", None])
+def test_intake_never_releases_non_stop_profile_or_retries_it_as_malformed(
+    finish: str | None, caplog: pytest.LogCaptureFixture
+) -> None:
+    answer = _sdk_answer(extraction(must_haves=["desk"]), 100, 50)
+    answer.candidates[0].finish_reason = finish
+    pending = [answer, _sdk_answer(extraction(must_haves=["bed"]), 100, 50)]
+    llm, settings, sent = _real_client(pending)
+    ledger = PlanCostLedger(Decimal("1"))
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        with pytest.raises(LLMError) as rejected:
+            run_intake(IntakeRequest(wishes=["I need a desk"]), llm, settings, ledger=ledger)
+    assert rejected.value.requests_sent == 1 and len(sent) == 1 and len(pending) == 1
+    record = _record(caplog)
+    assert record["model_calls"] == 1 and record["failure"] == "llm_error:LLMError"
+    assert record["rejection_reasons"] == []  # completion failure is not malformed-JSON tuning
+    assert record["cost_eur"] is None and Decimal(record["ledger_eur"]) == Decimal("0.0002")
+    assert "I need a desk" not in caplog.text
+
+
+def test_non_stop_response_after_busy_retry_keeps_every_sent_attempt(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    answer = _sdk_answer(extraction(must_haves=["desk"]), 100, 50)
+    answer.candidates[0].finish_reason = "MAX_TOKENS"
+    pending = [_busy(), answer, _sdk_answer(extraction(), 100, 50)]
+    llm, settings, sent = _real_client(pending)
+    ledger = PlanCostLedger(Decimal("1"))
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        with pytest.raises(LLMError) as rejected:
+            run_intake(IntakeRequest(wishes=["I study"]), llm, settings, ledger=ledger)
+    assert rejected.value.requests_sent == 2 and len(sent) == 2 and len(pending) == 1
+    assert ledger.accounted_eur == Decimal("0.0102")
+    assert [entry.basis for entry in ledger.entries] == [
+        "conservative_reservation",
+        "reported_usage",
+    ]
+    record = _record(caplog)
+    assert record["model_calls"] == 2 and Decimal(record["ledger_eur"]) == Decimal("0.0102")
+    assert record["cost_eur"] is None
+
+
+def test_valid_stop_json_still_releases_checked_intake_and_reports_charged_usage() -> None:
+    llm, settings, sent = _real_client([_sdk_answer(extraction(must_haves=["desk"]), 100, 50)])
+    ledger = PlanCostLedger(Decimal("1"))
+    result = run_intake(
+        IntakeRequest(wishes=["I study"], must_have=["bed"]), llm, settings, ledger=ledger
+    )
+    assert result.profile.must_haves == ["bed", "desk"]
+    assert len(sent) == 1 and ledger.accounted_eur == Decimal("0.0002")
+
+
+@pytest.mark.parametrize("finish", ["MAX_TOKENS", "SAFETY", None])
+def test_non_stop_json_returns_http_error_without_profile(
+    finish: str | None, caplog: pytest.LogCaptureFixture
+) -> None:
+    answer = _sdk_answer(extraction(must_haves=["desk"]), 100, 50)
+    answer.candidates[0].finish_reason = finish
+    llm, settings, sent = _real_client([answer])
+    app.dependency_overrides[get_llm] = lambda: llm
+    app.dependency_overrides[get_settings] = lambda: settings
+    try:
+        with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+            response = post(TestClient(app))
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 502 and "profile" not in response.json()
+    assert len(sent) == 1
+    record = _record(caplog)
+    assert record["model_calls"] == 1 and Decimal(record["ledger_eur"]) == Decimal("0.0002")
+
+
+def test_non_stop_json_without_usage_keeps_its_conservative_reservation() -> None:
+    answer = _sdk_answer(extraction(must_haves=["desk"]), None, None)
+    answer.candidates[0].finish_reason = "MAX_TOKENS"
+    llm, _, sent = _real_client([answer])
+    ledger = PlanCostLedger(Decimal("1"))
+    with pytest.raises(LLMError) as rejected:
+        llm.generate_json("prompt", {}, ledger=ledger)
+    assert rejected.value.requests_sent == 1 and len(sent) == 1
+    assert ledger.accounted_eur == Decimal("0.01")
+    assert ledger.entries[0].basis == "conservative_reservation"

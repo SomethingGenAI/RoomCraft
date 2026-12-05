@@ -1,0 +1,587 @@
+{
+  "observed_at": "2026-12-04",
+  "code_head": "5608e49",
+  "checks": [
+    {
+      "pr": 20,
+      "baseRefName": "ROO-18/schema-catalogue-split",
+      "headRefOid": "5cb864b9bf63fc0c9659c31e903da90349bd7c64",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:42:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47400236066/job/145276385950",
+          "name": "tests",
+          "startedAt": "2026-12-04T18:40:34Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:40:36Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47400236092/job/145276386386",
+          "name": "check",
+          "startedAt": "2026-12-04T18:40:34Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:46:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47401282020/job/145280055949",
+          "name": "check",
+          "startedAt": "2026-12-04T18:46:32Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:40:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47400236121/job/145276386625",
+          "name": "schema",
+          "startedAt": "2026-12-04T18:40:34Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:41:12Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47400236066/job/145276386467",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T18:40:34Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 29,
+      "baseRefName": "ROO-102/schema-product-media",
+      "headRefOid": "b1c2bf4440736d486038f216eddbc99848062989",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T16:56:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47381249600/job/145209658847",
+          "name": "tests",
+          "startedAt": "2026-12-04T16:54:58Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T16:55:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47381249469/job/145209658109",
+          "name": "check",
+          "startedAt": "2026-12-04T16:54:59Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T16:56:00Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47381424637/job/145210271241",
+          "name": "check",
+          "startedAt": "2026-12-04T16:55:56Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:18:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47406855022/job/145299605045",
+          "name": "check",
+          "startedAt": "2026-12-04T19:18:09Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T16:55:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47381249426/job/145209658234",
+          "name": "schema",
+          "startedAt": "2026-12-04T16:54:59Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T16:55:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47381249600/job/145209659338",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T16:54:59Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 33,
+      "baseRefName": "main",
+      "headRefOid": "f9b835550f52889863a11e837e44610b5c294ab7",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:50:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47401920186/job/145282291678",
+          "name": "tests",
+          "startedAt": "2026-12-04T18:50:10Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:50:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47401920245/job/145282304523",
+          "name": "check",
+          "startedAt": "2026-12-04T18:50:12Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:50:28Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47401965609/job/145282444529",
+          "name": "check",
+          "startedAt": "2026-12-04T18:50:25Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:50:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47401920808/job/145282294887",
+          "name": "schema",
+          "startedAt": "2026-12-04T18:50:10Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        }
+      ]
+    },
+    {
+      "pr": 34,
+      "baseRefName": "ROO-101/schema-catalogue-rag-handoff",
+      "headRefOid": "8afea9dee6ceab529ab2839770b41f0b90b4320c",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:55:28Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402606840/job/145284709384",
+          "name": "tests",
+          "startedAt": "2026-12-04T18:54:04Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:54:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402606607/job/145284709823",
+          "name": "check",
+          "startedAt": "2026-12-04T18:54:05Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:56:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403075902/job/145286386269",
+          "name": "check",
+          "startedAt": "2026-12-04T18:56:49Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:58:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403380727/job/145287470521",
+          "name": "check",
+          "startedAt": "2026-12-04T18:58:36Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:54:22Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402606845/job/145284709276",
+          "name": "schema",
+          "startedAt": "2026-12-04T18:54:04Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:54:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402606840/job/145284709689",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T18:54:06Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 35,
+      "baseRefName": "ROO-103/catalogue-agent-base",
+      "headRefOid": "ba0e4c2338000b609c62b225c1b9eb461c260577",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:57:16Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402821729/job/145285472175",
+          "name": "tests",
+          "startedAt": "2026-12-04T18:55:18Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:55:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402821672/job/145285472342",
+          "name": "check",
+          "startedAt": "2026-12-04T18:55:19Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:56:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403085509/job/145286421313",
+          "name": "check",
+          "startedAt": "2026-12-04T18:56:52Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:04:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404426189/job/145291068446",
+          "name": "check",
+          "startedAt": "2026-12-04T19:04:27Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:56:38Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47402821729/job/145285471559",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T18:55:19Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 45,
+      "baseRefName": "ROO-109/generation-ledger",
+      "headRefOid": "0fbe48285aff9244aec85b6af039570dcbe028d6",
+      "isDraft": true,
+      "mergeable": "UNKNOWN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:00:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403162320/job/145286699371",
+          "name": "tests",
+          "startedAt": "2026-12-04T18:57:19Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:57:22Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403162281/job/145286698330",
+          "name": "check",
+          "startedAt": "2026-12-04T18:57:19Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:58:36Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403368602/job/145287427730",
+          "name": "check",
+          "startedAt": "2026-12-04T18:58:32Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:04:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404434484/job/145291096537",
+          "name": "check",
+          "startedAt": "2026-12-04T19:04:29Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:57:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403162262/job/145286698525",
+          "name": "schema",
+          "startedAt": "2026-12-04T18:57:19Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T18:58:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403162320/job/145286698993",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T18:57:19Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 46,
+      "baseRefName": "ROO-94/agent-planning-service",
+      "headRefOid": "b885a5e3fcbf1552ccc599696b74f44215c7e840",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:04:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403688920/job/145288533675",
+          "name": "tests",
+          "startedAt": "2026-12-04T19:00:23Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:00:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403688898/job/145288533343",
+          "name": "check",
+          "startedAt": "2026-12-04T19:00:22Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:02:28Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404059634/job/145289801297",
+          "name": "check",
+          "startedAt": "2026-12-04T19:02:25Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:07:02Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404883537/job/145292675241",
+          "name": "check",
+          "startedAt": "2026-12-04T19:07:00Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:00:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403689226/job/145288534795",
+          "name": "schema",
+          "startedAt": "2026-12-04T19:00:23Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:01:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47403688920/job/145288533269",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T19:00:22Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 47,
+      "baseRefName": "ROO-103/schema-product-profile-run",
+      "headRefOid": "cffd0d25ce4463a1f3d46a65d5ed02bcbcc17be5",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:06:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404131879/job/145290056554",
+          "name": "tests",
+          "startedAt": "2026-12-04T19:02:49Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:02:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404132148/job/145290056963",
+          "name": "check",
+          "startedAt": "2026-12-04T19:02:50Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:03:18Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404209533/job/145290320338",
+          "name": "check",
+          "startedAt": "2026-12-04T19:03:15Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:07:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404897363/job/145292723662",
+          "name": "check",
+          "startedAt": "2026-12-04T19:07:05Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:07:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47405018310/job/145293147207",
+          "name": "check",
+          "startedAt": "2026-12-04T19:07:45Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:03:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404131925/job/145290056073",
+          "name": "schema",
+          "startedAt": "2026-12-04T19:02:49Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:04:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47404131879/job/145290056171",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T19:02:49Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    },
+    {
+      "pr": 48,
+      "baseRefName": "ROO-103/schema-catalogue-source-gates",
+      "headRefOid": "5608e49e585156e209512ed8f3fa5b77c46a07bd",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:13:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47405171847/job/145293693032",
+          "name": "tests",
+          "startedAt": "2026-12-04T19:08:38Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:08:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47405171722/job/145293692706",
+          "name": "check",
+          "startedAt": "2026-12-04T19:08:38Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:11:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47405636650/job/145295309680",
+          "name": "check",
+          "startedAt": "2026-12-04T19:11:16Z",
+          "status": "COMPLETED",
+          "workflowName": "branch-name"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:08:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47405171728/job/145293692160",
+          "name": "schema",
+          "startedAt": "2026-12-04T19:08:38Z",
+          "status": "COMPLETED",
+          "workflowName": "schema"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-04T19:09:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/SomethingGenAI/RoomCraft/actions/runs/47405171847/job/145293693661",
+          "name": "windows-smoke",
+          "startedAt": "2026-12-04T19:08:38Z",
+          "status": "COMPLETED",
+          "workflowName": "backend"
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import lru_cache
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
@@ -38,6 +38,7 @@ from .embeddings import ImageEmbeddingCache
 from .llm_client import plan_cost_ledger
 
 router = APIRouter(prefix="/catalogue", tags=["catalogue"])
+PhotoDisplayMode = Literal["licensed_only", "classroom_demo"]
 EmbedStyle = Callable[[str, PlanCostLedger], EmbeddingVector]
 CatalogueData = tuple[CatalogueFile, RetrievalBundle]
 
@@ -98,8 +99,16 @@ def product_views(
     validation: CatalogueValidation,
     *,
     as_of: datetime,
+    photo_display: PhotoDisplayMode = "licensed_only",
 ) -> list[CatalogueProductView]:
-    """Display exact variants and code-derived facts for currently eligible products."""
+    """Display exact variants and code-derived facts for currently eligible products.
+
+    ``classroom_demo`` also returns the original URL of a photo whose rights are only
+    unconfirmed; ``photo_status`` still says so. Restricted or expired photos stay hidden.
+    """
+    shown_statuses = (
+        {"ready", "rights_unconfirmed"} if photo_display == "classroom_demo" else {"ready"}
+    )
     media = CatalogueMediaIndex(catalogue, bundle.media)
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
     views = []
@@ -109,6 +118,11 @@ def product_views(
             continue
         record = media.get(product.id)
         status = photo_status(record, as_of=as_of) if record else "missing"
+        price_observations = [product.price.evidence.observed_at]
+        if product.assembly:
+            price_observations.extend(
+                part.price.evidence.observed_at for part in product.assembly.parts
+            )
         views.append(
             CatalogueProductView(
                 facts=GroundedCatalogueProduct(
@@ -129,13 +143,16 @@ def product_views(
                 title=product.title,
                 retailer_id=product.retailer_id,
                 colour_label=record.colour_label if record else None,
-                image_url=record.photo.original_url if status == "ready" else None,
+                image_url=record.photo.original_url
+                if record and status in shown_statuses
+                else None,
                 image_alt=record.alt_text if record else product.title,
                 photo_status=status,
                 compatible_variant_product_ids=[
                     key for key in media.variant_ids(product.id) if key in eligible
                 ],
-                price_checked_at=product.price.evidence.observed_at,
+                price_checked_at=min(price_observations),
+                planning_snapshot=snapshot,
             )
         )
     return views
@@ -144,6 +161,7 @@ def product_views(
 @router.get("", response_model=CatalogueView)
 def browse_catalogue(
     data: Annotated[CatalogueData, Depends(get_current_catalogue)],
+    settings: Annotated[Settings, Depends(get_settings)],
     postal_code: Annotated[str, Query(pattern=r"^[0-9]{5}$")] = "80331",
     fulfilment_mode: FulfilmentMode = "delivery",
     pickup_store_id: Id | None = None,
@@ -157,7 +175,9 @@ def browse_catalogue(
         fulfilment_mode=fulfilment_mode,
         pickup_store_id=pickup_store_id,
     )
-    products = product_views(catalogue, bundle, validation, as_of=now)
+    products = product_views(
+        catalogue, bundle, validation, as_of=now, photo_display=settings.photo_display_mode
+    )
     return CatalogueView(
         catalogue_snapshot=bundle.catalogue_snapshot,
         bundle_id=bundle.id,
@@ -238,7 +258,13 @@ def style_recommendations(
         wanted = {key for hit in ranking.hits for key in hit.compatible_variant_product_ids}
         products = [
             p
-            for p in product_views(catalogue, bundle, validation, as_of=now)
+            for p in product_views(
+                catalogue,
+                bundle,
+                validation,
+                as_of=now,
+                photo_display=settings.photo_display_mode,
+            )
             if p.facts.product_id in wanted
         ]
         return StyleRecommendationsResponse(ranking=ranking, products=products)

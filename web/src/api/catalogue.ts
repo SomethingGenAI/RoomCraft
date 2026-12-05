@@ -1,7 +1,9 @@
+import { noticeLockedResponse } from './access'
 import type { CatalogueView, StyleRecommendationsRequest, StyleRecommendationsResponse } from '../../../schema/ts/roomcraft'
 
 /** Backend validates catalogue facts; the browser sends only user choices and stable IDs. */
 async function readResponse<T>(response: Response): Promise<T> {
+  noticeLockedResponse(response)
   if (!response.ok) {
     let message = 'Furniture is unavailable. Please try again.'
     try {

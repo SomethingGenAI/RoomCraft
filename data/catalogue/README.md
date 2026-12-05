@@ -23,31 +23,9 @@ See [retrieval and vector validation](embeddings.md) and [supported furniture](.
 The [Picks/RAG handoff](../../docs/picks-rag-handoff.md) explains the exact-variant
 [media manifest](picks-media.json), [rights/source review](picks-media-review.md), proposed
 [historical theme gap analysis](picks-theme-coverage.md) and real-vector headless checks.
-Unused theme types, hints and helper are preserved on PR28, outside the retrieval path.
-These sidecars
-do not renew catalogue observations or approve image reuse. Full B integration remains open.
-
-```mermaid
-flowchart LR
-    A[Dated retailer facts] --> B[Schema and provenance validation]
-    B --> C[Review assertions and eligibility]
-    C --> D[Immutable snapshot]
-    D --> E[Solver and independent checker]
-```
-
-| Fact | Evidence and limit |
-| --- | --- |
-| Assembled dimensions, price, door/drawer travel | Exact variant and dated source; unknown values exclude the product |
-| Human-use space and bed access | Explicit provisional category policy; physical validation pending |
-| Availability and delivery | Separate destination evidence and order rules; neither implies the other |
-| Freshness | Nam-approved 30-day beta tolerance; unchanged source dates and earlier expiry still apply |
-
-Refresh cadence, re-review, dates shown by B and Neon import are tracked in
-[ROO-35](https://linear.app/roomcraft/issue/ROO-35). Luis owns the dev-first Neon action.
-The minimal file expires in late December and does not establish other postcodes; it is
-an illustrative snapshot. Use the expanded #19 data for the demo and assess its current
-eligibility before each run. Software checks and AI-assisted assertions are separate from
-human specification review and physical measurements.
+Unused proposed theme types/hints/tooling are parked on PR28 rather than loaded by the
+application. Current style retrieval uses source attributes and compatible actual vectors.
+These records do not renew catalogue observations or approve image reuse. Full B integration remains open.
 
 ## Trust and eligibility
 
@@ -69,7 +47,13 @@ personal transport cost. Models cannot supply approval assertions or raise the b
 
 ## PostgreSQL
 
-Use the existing application database settings, then apply the catalogue migration:
+For the current application, import the complete **80-product catalogue/media/vector
+bundle** using the [application database runbook](../../docs/live-catalogue.md). A
+catalogue-only import does not populate the application retrieval bundle.
+
+The commands below are the historical three-product **isolated store smoke test**,
+for an empty disposable development database. Use the existing application database
+settings only after selecting that isolated target, then apply the catalogue migration:
 
 ```bash
 (cd api && uv run alembic upgrade head)
@@ -78,11 +62,8 @@ uv run python -m roomcraft_api.catalogue_store import data/catalogue/minimal-bet
 uv run python -m roomcraft_api.catalogue_store assess --postal-code 80331
 ```
 
-The minimal store import above is an isolated historical example. The active foundation
-uses the 80-product catalogue plus exact media/vectors through the bundle import in
-[the current runbook](../../docs/live-catalogue.md). Its import does not grant image rights.
-
-`none` is valid only for the initial import. Later imports require the actual current snapshot
+`none` is valid only for the initial import into that empty target. Never use it for the
+populated shared Neon catalogue. Later imports require the actual current snapshot
 ID, preventing a stale writer from replacing newer data. Historical snapshots cannot be
 edited/deleted through the store. Assessment checks request-time eligibility and can reject
 a correctly stored snapshot.
@@ -136,3 +117,21 @@ for reproducible historical checks and labels the assessed time in output.
 
 Committed artifact tests retain their historical dates for reproducibility. Their green
 result is not a current stock/price statement; use this command for operational assessment.
+
+## Source facts and limits
+
+The catalogue preserves dated retailer facts, schema/provenance validation and immutable
+snapshots. Eligibility is checked again before solver input and plan release.
+
+| Fact | Evidence and limit |
+| --- | --- |
+| Assembled dimensions, price, door/drawer travel | Exact variant and dated source; missing required facts exclude the product |
+| Human-use space and bed access | Explicit provisional category policy; physical validation pending |
+| Availability and delivery | Separate destination evidence and order rules; neither implies the other |
+| Freshness | Nam-approved 30-day beta tolerance; original dates and earlier explicit expiry still apply |
+
+Luis owns maintenance operation under [ROO-35](https://linear.app/roomcraft/issue/ROO-35).
+The full database bundle import is implemented; the active runbook above supersedes the
+historical isolated three-product import. Source/use and physical review remain human
+work. Original prerequisite notes remain in
+[their immutable history](https://github.com/SomethingGenAI/RoomCraft/blob/ef4ba9bfc21f980eaf0f4e0cd1a366786cb705e8/data/catalogue/README.md).

@@ -33,10 +33,20 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping
+from contextlib import AbstractContextManager, nullcontext
+from dataclasses import dataclass, field, replace
 
-from roomcraft_schema import CatalogueFile, CatalogueItem, OwnedRef, Plan, Room, SolveLimits
+from roomcraft_schema import (
+    CatalogueFile,
+    CatalogueItem,
+    ItemPlacement,
+    OwnedRef,
+    Plan,
+    Room,
+    SolveLimits,
+)
+from roomcraft_schema.alternatives import AlternativeAttempt
 from roomcraft_schema.catalogue import CatalogueValidation
 from roomcraft_schema.checking import AccessSide, CheckPolicy, CheckReport, VerificationContext
 from roomcraft_schema.commerce import PurchaseIdentity
@@ -98,6 +108,12 @@ class PlanningInputs:
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     # Edits: earlier unpinned products the agent may keep without searching (prompt data only).
     earlier_products: list[dict[str, object]] = field(default_factory=list)
+    # Application-owned source reassessment; offline callers may retain a fixed dev instant.
+    current_validation: Callable[[], CatalogueValidation] | None = None
+    # User-supplied prior poses are advisory; no earlier facts or verification are trusted.
+    previous_plan: Plan | None = None
+    # Trusted provider scope; offline fixed-vector callers need not supply it.
+    substitution_deadline_scope: Callable[[float], AbstractContextManager[None]] | None = None
 
 
 @dataclass
@@ -112,10 +128,11 @@ class PlanningOutcome:
     elapsed_s: float = 0.0
     # Safe structured rejection (reason, IDs, recovery) for the caller; never raw user text.
     rejection: dict[str, object] | None = None
-    # Non-agent edit interpretation and deterministic search evidence.
-    llm_results: list[LLMResult] = field(default_factory=list)
-    failed_llm_requests: int = 0
-    solve_statuses: list[str] = field(default_factory=list)
+    # Actual non-agent work; JSON interpretation and code alternatives are not agent rounds.
+    interpretation_results: list[LLMResult] = field(default_factory=list)
+    failed_interpretation_requests: int = 0
+    alternative_attempts: list[AlternativeAttempt] = field(default_factory=list)
+    alternative_search_status: str | None = None
 
     @property
     def released(self) -> bool:
@@ -210,6 +227,33 @@ def _selection_state(plan: Plan) -> list[dict[str, object]]:
     ]
 
 
+def previous_placements(inputs: PlanningInputs, selection: Plan) -> list[ItemPlacement]:
+    """Match prior poses by retained source identity; never transfer them to a swap."""
+    previous = inputs.previous_plan
+    if previous is None or (previous.room_id, previous.room_revision) != (
+        inputs.room.id,
+        inputs.room.revision,
+    ):
+        return []
+
+    def identity(item: CatalogueItem | OwnedRef) -> tuple[str, str]:
+        return (
+            item.source,
+            item.product_id if isinstance(item, CatalogueItem) else item.owned_item_id,
+        )
+
+    prior: dict[tuple[str, str], list[str]] = {}
+    for item in previous.items:
+        prior.setdefault(identity(item), []).append(item.id)
+    poses = {p.item: p for p in previous.placements}
+    result = []
+    for item in selection.items:
+        matches = prior.get(identity(item), [])
+        if len(matches) == 1 and matches[0] in poses:
+            result.append(poses[matches[0]].model_copy(update={"item": item.id}, deep=True))
+    return result
+
+
 def _feedback_for_agent(feedback: RecoveryFeedback) -> dict[str, object]:
     """Structured solver facts for the agent: codes and item IDs only, no measured values."""
     return {
@@ -240,6 +284,17 @@ class _Planner:
         # plan_room reports the real cause instead of not_verified.
         self.llm_error: str | None = None
         self.input_error: TurnStateError | None = None
+
+    def validation(self) -> CatalogueValidation:
+        """Reassess the immutable request snapshot before constructing solver input."""
+        current = (
+            self.inputs.current_validation()
+            if self.inputs.current_validation is not None
+            else self.inputs.validation
+        )
+        if current.snapshot_id != self.inputs.validation.snapshot_id:
+            raise ValueError("catalogue snapshot changed during planning")
+        return current
 
     def agent_round(
         self, plan: Plan, revision_round: int, feedback: dict[str, object] | None
@@ -277,7 +332,7 @@ class _Planner:
         self.rounds.append(result)
         if not result.complete:
             return None
-        return selection_from_agent(state, plan, self.inputs.catalogue, self.inputs.validation)
+        return selection_from_agent(state, plan, self.inputs.catalogue, self.validation())
 
     def substitute(self, selection: Plan, feedback: RecoveryFeedback) -> Plan | None:
         """Recovery adapter: the agent proposes a substitute; the solver decides again.
@@ -287,10 +342,23 @@ class _Planner:
         conflicting user input or an unreachable model is remembered, so plan_room reports
         it instead of "no plan fits".
         """
+        previous_deadline = self.deadline
+        adapter_deadline = time.monotonic() + feedback.remaining_time_s
+        self.deadline = (
+            adapter_deadline
+            if previous_deadline is None
+            else min(previous_deadline, adapter_deadline)
+        )
         try:
-            return self.agent_round(
-                selection, feedback.revision_round + 1, _feedback_for_agent(feedback)
+            scope = (
+                self.inputs.substitution_deadline_scope(self.deadline)
+                if self.inputs.substitution_deadline_scope is not None
+                else nullcontext()
             )
+            with scope:
+                return self.agent_round(
+                    selection, feedback.revision_round + 1, _feedback_for_agent(feedback)
+                )
         except TurnStateError as exc:
             logger.info("planning_substitution_input_rejected reason=%s", exc.reason)
             self.input_error = exc
@@ -302,6 +370,10 @@ class _Planner:
             self.spend_limited = True
             return None
         except EmbeddingFailure as exc:
+            if exc.code == REQUEST_DEADLINE:
+                # The request's time budget is used up; recovery ends on its own time limit.
+                logger.info("planning_substitution_time_limit")
+                return None
             if not self.embedding_spend_limit(exc):
                 logger.warning("planning_substitution_unavailable error=%s", _reason(exc))
                 self.llm_error = _reason(exc)
@@ -310,6 +382,8 @@ class _Planner:
             logger.warning("planning_substitution_unavailable error=%s", type(exc).__name__)
             self.llm_error = type(exc).__name__
             return None
+        finally:
+            self.deadline = previous_deadline
 
     def embedding_spend_limit(self, exc: EmbeddingFailure) -> bool:
         """Record a spend-limit embedding failure; False for any other failure code."""
@@ -318,6 +392,9 @@ class _Planner:
         self.spend_limited = True
         self.spend_reason = _EMBEDDING_SPEND_REASONS[exc.code]
         return True
+
+
+REQUEST_DEADLINE = "REQUEST_DEADLINE"  # EmbeddingFailure code: the request's time budget ran out
 
 
 def _reason(exc: EmbeddingFailure) -> str:
@@ -332,6 +409,8 @@ def plan_room(
     settings: Settings | None = None,
     ledger: PlanCostLedger | None = None,
     time_limit_s: float | None = None,
+    ledger_bound: bool = False,
+    log_request: bool = True,
 ) -> PlanningOutcome:
     """Run one planning request. Only a ``verified`` outcome carries a plan.
 
@@ -345,7 +424,9 @@ def plan_room(
     """
     settings = settings or get_settings()
     started = time.monotonic()
-    if ledger is not None:
+    # The service binds once before embeddings. Only trusted callers that have already
+    # bound this same ledger may use ledger_bound; standalone callers retain the default.
+    if ledger is not None and not ledger_bound:
         bind = getattr(client, "with_ledger", None)
         if bind is None:
             raise TypeError("plan_room: a ledger needs a client with with_ledger()")
@@ -362,7 +443,8 @@ def plan_room(
         )
         for key, value in values.items():
             setattr(outcome, key, value)
-        log_planning_outcome(outcome, ledger)
+        if log_request:
+            log_planning_request(outcome, ledger)
         return outcome
 
     try:
@@ -375,6 +457,9 @@ def plan_room(
         planner.spend_limited = True
         return done("spend_limit", "PLAN_API_SPEND_LIMIT")
     except EmbeddingFailure as exc:
+        if exc.code == REQUEST_DEADLINE:
+            # A search embedding ran into the request's time budget, like a model call would.
+            return done("agent_incomplete", "time_limit")
         if planner.embedding_spend_limit(exc):
             return done("spend_limit", planner.spend_reason)
         return done("agent_unavailable", _reason(exc))
@@ -385,7 +470,7 @@ def plan_room(
             return done("user_action_required", str(rejection["reason"]), rejection=rejection)
         return done("agent_incomplete", planner.rounds[-1].stop_reason)
     try:
-        context = build_context(inputs, candidate)
+        context = build_context(replace(inputs, validation=planner.validation()), candidate)
     except ValueError as exc:
         return done("invalid_input", str(exc))
 
@@ -396,9 +481,15 @@ def plan_room(
         inputs.room,
         candidate,
         context,
-        SolveLimits(time_limit_s=remaining, max_candidates=settings.plan_max_candidates),
+        SolveLimits(
+            time_limit_s=remaining,
+            max_candidates=settings.plan_max_candidates,
+            max_recovery_candidates=settings.plan_max_recovery_candidates,
+            recovery_round_candidates=settings.plan_recovery_round_candidates,
+        ),
         substitute=planner.substitute,
-        delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, inputs.validation),
+        delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
+        previous_placements=previous_placements(inputs, candidate),
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:
@@ -418,7 +509,7 @@ def plan_room(
     # Release check: delivery rebuilt for this exact basket, fresh verification, current report.
     try:
         release_context = context.model_copy(
-            update={"delivery": resolve_delivery(final.plan, inputs.validation)}
+            update={"delivery": resolve_delivery(final.plan, planner.validation())}
         )
     except ValueError as exc:
         return done("release_check_failed", str(exc), context=context, recovery=recovery)
@@ -447,32 +538,52 @@ def input_status(exc: TurnStateError) -> PlanningStatus:
     return "user_action_required" if exc.reason == "pin_pass_conflict" else "invalid_input"
 
 
-def log_planning_outcome(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
-    """K2/K6 request log: timing, rounds, resolution source, rejections, tokens. No content."""
+def log_planning_request(outcome: PlanningOutcome, ledger: PlanCostLedger | None = None) -> None:
+    """One K2/K6 final request record of actual calls/attempts; never model content.
+
+    llm_calls retains its answered-call meaning. llm_requests also counts failed provider
+    attempts, whose unknown usage remains conservatively charged to the ledger. Invalid
+    or late JSON answers still count as answered calls, never as agent rounds.
+    """
     attempts = outcome.recovery.attempts if outcome.recovery else []
-    llm = [r for a in outcome.agent_rounds for r in a.llm_results] + outcome.llm_results
+    alternatives = outcome.alternative_attempts
+    llm = [r for a in outcome.agent_rounds for r in a.llm_results] + outcome.interpretation_results
+    failed = (
+        sum(len(r.failed_attempts) for r in llm)
+        + sum(a.failed_llm_requests for a in outcome.agent_rounds)
+        + outcome.failed_interpretation_requests
+    )
     logger.info(
         "planning status=%s elapsed_s=%.2f agent_rounds=%d revision_rounds=%d resolved_by=%s "
-        "solve_statuses=%s tool_rejections=%s input_rejection=%s llm_calls=%d fallback_calls=%d "
-        "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d ledger_eur=%s",
+        "solve_statuses=%s solve_candidates=%s solve_candidate_budget=%s "
+        "alternative_search_status=%s "
+        "tool_rejections=%s input_rejection=%s llm_calls=%d llm_requests=%d fallback_calls=%d "
+        "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d "
+        "cached_tokens=%d tool_use_prompt_tokens=%d ledger_eur=%s",
         outcome.status,
         outcome.elapsed_s,
         len(outcome.agent_rounds),
         max(0, len(attempts) - 1),
-        [a.resolved_by for a in attempts],
-        [a.result.status for a in attempts] + outcome.solve_statuses,
+        [a.resolved_by for a in attempts] + ["code" for _ in alternatives],
+        [a.result.status for a in attempts] + [a.outcome for a in alternatives],
+        [a.result.attempts for a in attempts] + [a.solver_candidates for a in alternatives],
+        (sum(a.result.attempts for a in attempts) + outcome.recovery.feedback.remaining_candidates)
+        if outcome.recovery
+        else None,
+        outcome.alternative_search_status,
         [reason for a in outcome.agent_rounds for reason in a.rejections],
         outcome.rejection["reason"] if outcome.rejection else None,
         len(llm),
+        len(llm) + failed,
         sum(r.used_fallback for r in llm),
         # Busy retries and fallback attempts before an answer: sent, but without usage, so
         # the token sums cover answered calls only (the ledger keeps their reservation).
         # A call cut off by the time budget has no result; its round counts its requests.
-        sum(len(r.failed_attempts) for r in llm)
-        + sum(a.failed_llm_requests for a in outcome.agent_rounds)
-        + outcome.failed_llm_requests,
+        failed,
         sum(r.usage.prompt_tokens for r in llm),
         sum(r.usage.output_tokens for r in llm),
         sum(r.usage.thinking_tokens for r in llm),
+        sum(r.usage.cached_tokens for r in llm),
+        sum(r.usage.tool_use_prompt_tokens for r in llm),
         None if ledger is None else ledger.accounted_eur,
     )

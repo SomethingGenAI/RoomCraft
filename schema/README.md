@@ -3,9 +3,9 @@
 The additive CatalogueMedia and recommendation/RAG request/result
 contracts support the [Picks integration handoff](../docs/picks-rag-handoff.md). Source facts,
 media rights and style ranking remain distinct; none replaces plan verification. The unused
-proposed theme schema/tooling is preserved on [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
-with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md).
-Runtime retrieval uses source attributes and compatible vectors; theme review is independent.
+proposed theme schema/tooling is parked in [PR28](https://github.com/SomethingGenAI/RoomCraft/pull/28),
+with its [historical catalogue gap analysis](../data/catalogue/picks-theme-coverage.md) retained.
+Runtime style retrieval still uses source attributes and the same compatible vector space.
 
 The [exact-photo permission gate](../docs/photo-permission-gate.md) requires sourced affirmative
 operator grant assertions, intended RoomCraft use/audience and exact SKU/image subject binding.
@@ -152,7 +152,7 @@ descriptor text, descriptor hash and image hash. Its combined source hash is val
 legacy vectors omit this optional field when serialized, preserving old immutable bundle
 IDs. The recipe binds query/document preprocessing. See
 [the sourced-profile protocol](../docs/product-profile-embeddings.md). New profile boundary
-owners: Nam (A), Zishan/Ishani (B); human review and live dev comparison remain pending.
+owners: Nam (A), Zishan/Ishani (B); human review and recipe promotion remain pending; the actual development comparison is recorded in [the evidence](../data/catalogue/product-profile-dev-2026-12-03/README.md).
 
 The additive EmbeddingSpace/EmbeddingVector and RankingResult contracts preserve source,
 model revision, dimensions, input kind and catalogue identity. AlternativeSearchResult binds
@@ -162,4 +162,27 @@ acceptance. The optional Feng Shui contract and evaluation code remain separate 
 Regenerate JSON/TypeScript with the existing commands above. Boundary owners: Nam/Luis (A),
 Ishani (B); human integration review is pending.
 
-Request-only normalized aliases are deduplicated in input order only for at most seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.
+## Price observation dates
+
+ShoppingLine.price_checked_at is an additive optional source date. Current backend output
+retains each verified component purchase date; missing legacy dates stay unavailable.
+CatalogueProductView.price_checked_at is the oldest actual included price observation for
+the complete product, not the frame date alone. Plan verification does not renew prices.
+Owners: Nam (A), Zishan/Ishani (B); Dennis for rendering review.
+
+## Furnish clearance preview
+
+`CatalogueProductView.planning_snapshot` optionally projects the existing validated
+`ProductSnapshot` for initial manual drafts, with dimensions/price and assembly base checked
+against the exact displayed product. It carries directional use/operating clearances, never a
+room-fit certificate or an ergonomic assessment. The canvas labels catalogue-policy fallback
+and uses a matching released plan's snapshot when available; missing legacy data stays
+unavailable. Neither drawing nor this projection changes the backend release gate.
+Owners: Nam (A), Zishan/Ishani (B); Dennis rendering review pending.
+
+## Intake alias normalization
+
+Request-only aliases are normalized and deduplicated in input order only for at most
+seven raw supplied entries. Eight raw entries remain invalid, even when duplicated.
+Responses and model profiles retain canonical category IDs; unknown/non-string inputs
+still fail validation before model calls. Owners: Nam (A), Zishan/Ishani (B).

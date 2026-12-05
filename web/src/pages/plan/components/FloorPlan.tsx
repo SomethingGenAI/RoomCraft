@@ -14,13 +14,17 @@ import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
 import { DimensionLabels } from './DimensionLabels'
 import { RoomPhotos } from '../../furnish/RoomPhotos'
-import { isMockFurniture } from '../../furnish/mocks'
+import type { CatalogueProductView } from '../../../../../schema/ts/roomcraft'
 import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
+import { clearanceFields, hasClearances, type CataloguePreviewItem } from '../../furnish/cataloguePreview'
 
 // three.js only loads once someone opens the 3D view.
 const RoomView3D = lazy(() => import('./RoomView3D'))
 
 type Props = {
+  products?: CatalogueProductView[]
+  catalogueItemIds?: string[]
+  verificationStatus?: string
   furnitureOnly?: boolean
   locked?: string[]
   photos?: File[]
@@ -51,7 +55,7 @@ function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | un
   }
 }
 
-export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
+export function FloorPlan({ products = [], catalogueItemIds = [], verificationStatus, furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {
   const [viewMode, setViewMode] = useState('plan')
   const showingPhotos = (viewMode === 'photo' || viewMode === 'split') && photos.length > 0
   const [photoZoom, setPhotoZoom] = useState(1)
@@ -63,6 +67,9 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)
+  const activeFurniture = room.owned_items.find(item => item.id === selected) as CataloguePreviewItem | undefined
+  const clearanceHelp = activeFurniture ? !hasClearances(activeFurniture) ? 'Access and use space unavailable.' :
+    `${clearanceFields.some(field => activeFurniture[field]! > 0) ? 'Shaded: access and use space' : 'No extra access space recorded'}${activeFurniture.clearance_source === 'catalogue_policy' ? ' (catalogue allowance)' : activeFurniture.clearance_source === 'plan_snapshot' ? ' (plan allowance)' : ''}.` : ''
   const { layoutFor, zoom, panMode, setPanMode, zoomTo, zoomBy, fit, ...pointer } = usePlanPointer(room, saved, selected, onSelect, onPreview, onCommit, furnitureOnly, locked, onDiscuss ? (id, x, y) => {
     if (!document.elementsFromPoint(x, y).some(element => element.closest('[data-furniture-chat]'))) return false
     onDiscuss(id)
@@ -108,15 +115,15 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
   /** Library and product data this view accepts, in 2D and 3D alike. */
   function canDrop(data: DataTransfer) {
     if (onProductDrop && data.types.includes(productDragType)) return true
-    if (furnitureOnly) return data.types.includes('application/roomcraft-furniture')
+    if (furnitureOnly) return false
     return data.types.some(type => type === 'application/roomcraft-furniture' || type === 'application/roomcraft-element')
   }
 
   /** Add a dropped piece at a floor point (cm), through the same functions in 2D and 3D. */
   function dropAt(data: DataTransfer, point: { x: number; y: number }) {
-    const product = readProductDrop(data)
+    const product = readProductDrop(data, products)
     const preset = droppedFurniture(data)
-    if (furnitureOnly && !preset && !product) return
+    if (furnitureOnly && !product) return
     const element = droppedElement(data)
     if (product && onProductDrop) onProductDrop(product, point)
     else if (preset) onAdd(preset, point)
@@ -137,6 +144,7 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
     event.dataTransfer.dropEffect = 'copy'
   }
 
+
   return <div className="drawing-column">
     <PlanToolbar zoom={photoOnly ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
       threeD={viewMode === '3d'} onThreeD={() => setViewMode('3d')} onPlanView={() => setViewMode('plan')} photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
@@ -147,7 +155,7 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
     <div className="surface" hidden={photoOnly}><canvas ref={canvas} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
-      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !isMockFurniture(item.id)).length} owned items. ${room.owned_items.filter(item => isMockFurniture(item.id)).length} mock items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} Drag or use arrow keys to move; Delete to remove.`} />
+      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
       {viewMode === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
         <RoomView3D room={room} saved={saved} selected={selected} onSelect={onSelect} onPreview={onPreview} onCommit={onCommit}
           onKeyDown={moveWithKeys} canDrop={canDrop} onDropAt={dropAt}
@@ -158,6 +166,6 @@ export function FloorPlan({ furnitureOnly = false, locked = [], photos = [], onD
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
-    {!furnitureOnly && <div className="drawing-status">{!furnitureOnly && <p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state">Unverified draft</span></div>}
+    <div className="drawing-status">{furnitureOnly && clearanceHelp ? <p className="plan-help">{clearanceHelp}</p> : !furnitureOnly && <p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
   </div>
 }

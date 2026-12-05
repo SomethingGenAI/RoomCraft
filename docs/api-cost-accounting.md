@@ -92,6 +92,25 @@ both attempts' charges in the metrics probe; this is a reporting gap, not eviden
 ledger forgot those charges. Keep those B acceptance cases open before claiming the full flow.
 See [the exact review evidence](pr-review-integration-round6-2026-12-03.md).
 
+## 4 December: one final planning request record
+
+The application service now emits the common orchestrator-format record once, after its
+final source eligibility check; standalone plan_room calls still log by default. Overall
+elapsed time includes preflight and initial embeddings. The single-cheaper-swap path
+includes its actual JSON interpretation usage, failed provider requests, conservative
+ledger total and alternative search statuses/candidates/code attempts in that same record.
+Rejected or late JSON answers retain reported usage but cannot release a plan. llm_calls
+counts returned answers; llm_requests adds failed generation attempts; token sums cover
+answered calls only. JSON interpretation and deterministic alternatives add no fake agent
+or revision rounds. Neither generation nor request log includes content or credentials.
+
+The service checks and binds the explicit LedgerTextGenerator capability once, after
+zero-call input preflight and before embedding/generation. Missing/noncallable/throwing
+binding or an unusable returned view produces the structured configuration outcome
+agent_unavailable / planning_ledger_binding_unavailable. The trusted adapter must still
+honour the ledger contract; callable-shape validation cannot audit arbitrary adapters.
+Compound/general edits use B's existing loop with the same request ledger. This is local
+request accounting, not shared session/global enforcement or measured KPI achievement.
 ## 4 December: current B generation behavior
 
 The A foundation now incorporates B42 e4982ed, including Zishan's d22b6c8 follow-up:

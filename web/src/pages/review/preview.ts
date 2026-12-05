@@ -1,5 +1,5 @@
 import type { MockItem } from '../furnish/mocks'
-import { studioProducts } from '../furnish/products'
+import { studioProducts } from '../furnish/products.fixture'
 import type { RoomDraft } from '../plan/model/room'
 import type { reviewItems } from './review'
 

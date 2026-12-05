@@ -9,34 +9,57 @@ The LLM selects products and preferences; a solver places them and code verifies
 ## Status and starting point
 
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
-[schema](schema/README.md) and [planning engine](solver/README.md) implement placement,
-independent fit/access/budget checks and protected recovery. The web welcome/navigation flow
-is present; the HTTP application exposes health, intake, catalogue and planning endpoints.
-Frontend planning integration and final evaluation remain follow-up work. [Development data
-and benchmark/freeze tooling](evaluation/README.md), the isolated LLM-only baseline and gated
-final/human/reporting tools are included; the required measured
-held-out set remains unprepared.
-[Catalogue validation/storage](data/catalogue/README.md) includes a dated three-selection real
-input and the [reviewed 80-selection catalogue](data/catalogue/expanded-beta.md), with portable
-image vectors, style retrieval and checked cheaper alternatives. [Operator source refresh](data/catalogue/refresh.md) produces unapproved review candidates
-with bounded acquisition and immutable evidence. Engine/source tests need no credentials or
-retailer access; store integration tests require an explicit local disposable database. The
-[optional Feng Shui profiles](docs/feng-shui.md) use confirmed roles/relationships and soft
-spatial preferences; human usability/cultural review remains pending. Software
-checks do not establish physical fit or UAT.
+[schema](schema/README.md) and [planning engine](solver/README.md) now support the implemented
+[database → Picks → Furnish flow](docs/live-catalogue.md): source catalogue browsing, exact colour
+choices and Likes/Passes, wish intake, agent selection, solving, independent fit/access/budget
+checks, manual edits and a shopping list. The HTTP app exposes health, intake, catalogue/style,
+`POST /api/plans` and `POST /api/plans/check` endpoints. Changed drafts require fresh verification;
+the selected-item shade displays sourced use/operating clearance and never certifies fit.
+[Development data and benchmark/freeze tooling](evaluation/README.md), the isolated LLM-only
+baseline and gated final/human/reporting tools are included; the required measured held-out set
+remains unprepared.
 
-The [Picks/RAG handoff](docs/picks-rag-handoff.md) adds exact-variant media, historical theme
-coverage and one source-bound recommendation/context library for Likes, Passes and Furnish.
-The [backend feedback handoff](docs/pr-feedback-handoff.md) connects that library to the existing
-agent search and trusted selection, with current catalogue intake categories and explicit failures.
-PR #15 retains its draft workflow; live AI/photo/planning wiring and image-use permission
-remain open. One empty room wall-permission default supplies schema compatibility.
+This branch adds [bounded recovery rounds](docs/recovery-round-budgets.md): up to 200 initial
+layout attempts, then 200/300/300 per revision, within the existing request deadline. After
+one unsuccessful optional removal, recovery can reach the existing agent substitution hook.
+The implementation includes generation/embedding deadline wiring; B review and native
+acceptance remain pending. These defaults are not a claim about the deployed application.
 
-Build one room → selection → solve → verify → display flow with a small validated development
-catalogue, then extend it to the approved MVP. This is a first milestone, not a scope reduction.
+The [80-product catalogue](data/catalogue/expanded-beta.md) has 21 variant groups. The current
+4 December observation finds 78 eligible for delivery at 80331. Source extraction and recorded
+review assertions are automated; completed human source/use and physical review are **0**. All
+80 photo grants remain unconfirmed, so display URLs are withheld. The dated three-selection
+input remains historical evidence. [Operator source refresh](data/catalogue/refresh.md) produces
+unapproved candidates while preserving source dates and immutable evidence.
+The [catalogue operator workflow](docs/catalogue-operator.md) connects DB export, due-fact
+checks, saved-source staging/resume, review and preview/explicit atomic publication.
+It uses the existing modules and hands changed media/vector inputs to Thanh.
+
+A bounded real Gemini/Neon generation passed exact fit/access/budget checks in an authored
+500 × 400 cm room. A subsequent cheaper edit preserved the pinned item but **failed the cheaper
+intention**; that receipt is retained. Checked single-swap intent and Zishan's required-field
+fix now pass offline; post-fix native acceptance and broader edit semantics remain B work.
+A verified result means exact fit, access and budget
+checks passed for the supplied inputs; it does not prove edit intent, physical fit, UAT or any KPI target.
+
+Live retrieval still uses the original image-only bundle. All 80 image+text vectors and their
+[development comparison](data/catalogue/product-profile-dev-2026-12-03/README.md) are implemented
+but unpromoted: precision@5 is equal at 45.56%, with provisional category recall 86.57% → 88.43%.
+Human label/style review remains open. The [optional Feng Shui profiles](docs/feng-shui.md) add
+soft spatial preferences in the solver but are outside the active app; human usability/cultural
+review remains pending. The unused theme prototype remains archival. Engine/source tests need no credentials or retailer access;
+store integration tests require an explicit disposable database.
+
+The room → selection → solve → verify → display milestone is implemented. Remaining work
+includes native/broader edit acceptance, changed-head human review, physical/UAT evidence and final
+evaluation against the approved MVP.
+The [latest service-review evidence](docs/testing/round8-service-review-2026-12-04.md) records
+2,697 Python tests including PostgreSQL/no skips and 222 web tests; these are software
+checks, not human approval or KPI results.
 The submitted stack is React/TypeScript with canvas, Python/FastAPI, OR-Tools CP-SAT, PostgreSQL
-and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `solver/`,
-`schema/`, `catalog/` and `eval/`; they are not separate-service requirements.
+and in-memory embedding similarity. Runtime code lives in `web/`, `api/`, `solver/` and
+`schema/`; source artifacts live in `data/catalogue/`, with separate development/evaluation
+scripts in `eval/`. These boundaries do not require separate services.
 
 | Reference | Purpose |
 | --- | --- |
@@ -52,8 +75,9 @@ and in-memory embedding similarity. Proposed boundaries are `web/`, `api/`, `sol
 See [supported backend setup](docs/backend-setup.md) for Windows/WSL2, native OR-Tools
 requirements, checkout integrity and the explicit disposable test database.
 
-Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. No accounts or keys are
-needed to run the scaffold: the defaults point at the local Docker database.
+Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. The base app starts without
+model credentials using the local Docker defaults. Real catalogue browsing requires an imported
+bundle; style and planning calls also require the configured Gemini access.
 
 ```bash
 uv sync                         # Python 3.13 venv with api, solver and pytest
@@ -69,7 +93,7 @@ resets the database.
 
 | Command | Purpose |
 | --- | --- |
-| `uv run pytest` | Python tests (api, solver) |
+| `uv run pytest` | Python tests (api, solver, schema) |
 | `uv run ruff check` / `uv run ruff format` | Lint / format Python (config in `pyproject.toml`) |
 | `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
 | `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
@@ -82,7 +106,8 @@ resets the database.
 | `solver/` | CP-SAT placement package (`roomcraft_solver`), imported by the API in-process |
 | `web/` | React + TypeScript (Vite) frontend, styled with Tailwind CSS v4 |
 | `schema/` | Shared room/plan schema v1: Pydantic models, generated JSON Schema and TypeScript ([README](schema/README.md)) |
-| `catalog/`, `eval/` | Placeholders; see each README |
+| `data/catalogue/` | Source records, media manifests, portable vectors and dated development evidence |
+| `catalog/`, `eval/` | Legacy catalogue placeholder and separate development/evaluation scripts; final evaluation remains pending |
 
 **Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
 `.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI

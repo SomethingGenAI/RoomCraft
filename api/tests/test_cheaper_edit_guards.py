@@ -187,7 +187,9 @@ def test_expired_catalogue_preflight_starts_no_model_call(
     monkeypatch.setattr(planning_service, "validate_catalogue", slow_validation)
     monkeypatch.setattr(planning_service.time, "monotonic", lambda: clock.now)
     result = client.post("/api/plans", json=request_body).json()
-    assert result["status"] == "not_verified" and result["plan"] is None
+    # Merge with #48: every planning deadline reports agent_incomplete/time_limit.
+    assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")
+    assert result["plan"] is None
     assert interpreter.calls == []
 
 
@@ -219,7 +221,8 @@ def test_interpretation_deadline_stops_fallback_and_records_failed_attempt(
     monkeypatch.setattr(planning_service.time, "monotonic", lambda: clock.now)
     with caplog.at_level(logging.INFO, logger="roomcraft_api.orchestrator"):
         result = client.post("/api/plans", json=request_body).json()
-    assert result["status"] == "not_verified" and result["plan"] is None
+    assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")
+    assert result["plan"] is None
     assert calls == ["primary"]
     assert "failed_llm_requests=1" in caplog.text and "ledger_eur=0.03" in caplog.text
     assert "PRIVATE_PROVIDER_ERROR" not in caplog.text

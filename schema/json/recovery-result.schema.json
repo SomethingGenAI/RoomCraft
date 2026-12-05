@@ -1272,10 +1272,12 @@
           "type": "array"
         },
         "remaining_time_s": {
+          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.",
           "minimum": 0,
           "type": "number"
         },
         "remaining_candidates": {
+          "description": "Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.",
           "minimum": 0,
           "type": "integer"
         }

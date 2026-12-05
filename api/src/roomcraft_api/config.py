@@ -3,8 +3,9 @@
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -46,8 +47,8 @@ class Settings(BaseSettings):
     # Relative paths resolve from the repository root, like catalogue_path.
     catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
     catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
-    llm_timeout_s: float = 30.0
-    llm_max_retries: int = 2
+    llm_timeout_s: float = Field(default=30, gt=0, le=120, allow_inf_nan=False)
+    llm_max_retries: int = Field(default=2, ge=0, le=2)
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
     llm_primary_cooldown_s: float = Field(default=60.0, ge=0)
     # Agent round limits (llm agent loop): model calls per round, tool calls per model turn.
@@ -61,11 +62,22 @@ class Settings(BaseSettings):
     plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
     agent_prompt_version: int = Field(default=2, ge=1)
-    plan_max_candidates: int = Field(default=20, ge=1, le=200)
+    plan_max_candidates: int = Field(default=200, ge=1, le=1000)
+    # Extra candidates for all recovery revisions together; the first solve keeps its
+    # full allowance and the complete planning request still shares one deadline.
+    plan_max_recovery_candidates: int = Field(default=800, ge=0, le=1000)
+    # Round caps do not reset the overall candidate/deadline allowance. JSON in .env.
+    plan_recovery_round_candidates: list[Annotated[int, Field(ge=1, le=1000)]] | None = Field(
+        default_factory=lambda: [200, 300, 300], min_length=3, max_length=3
+    )
     # Extra model calls when the reply does not match the schema (separate from HTTP retries).
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
-    llm_max_output_tokens: int = 2048
+    llm_max_output_tokens: int = Field(default=2048, gt=0, le=8192)
+    # Optional provider setting; leave unset to preserve the model's default.
+    llm_thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
+    # Bound the complete serialized generation input, including tools/history/system text.
+    llm_max_input_bytes: int = Field(default=32768, gt=0, le=131072)
     # Prices for cost logging (K6); cost is logged as unknown while these are unset.
     llm_price_input_eur_per_mtok: float | None = None
     llm_price_output_eur_per_mtok: float | None = None
@@ -78,6 +90,14 @@ class Settings(BaseSettings):
     # Operator-reviewed conversion for shared embedding/generation accounting; no assumed rate.
     api_usd_to_eur: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     cors_origins: list[str] = ["http://localhost:5173"]
+    # Shared classroom password. While set, every /api route except /api/health and
+    # /api/access needs the signed session cookie that POST /api/access issues.
+    app_access_password: SecretStr | None = None
+    app_access_session_hours: int = Field(default=12, ge=1, le=168)
+    # "classroom_demo" also shows original retailer photos whose rights are unconfirmed,
+    # labelled as such (team decision, docs/decisions.md). It never marks a photo licensed
+    # and is refused unless the app is password-protected.
+    photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
 
     @field_validator("embedding_dimensions")
     @classmethod
@@ -86,7 +106,20 @@ class Settings(BaseSettings):
             raise ValueError("embedding dimensions must be 768, 1536 or 3072")
         return value
 
-    @field_validator("gemini_api_key", mode="before")
+    @field_validator("app_access_password")
+    @classmethod
+    def _access_password_length(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is not None and not 8 <= len(value.get_secret_value()) <= 200:
+            raise ValueError("APP_ACCESS_PASSWORD must have 8 to 200 characters")
+        return value
+
+    @model_validator(mode="after")
+    def _classroom_photos_need_access_control(self) -> "Settings":
+        if self.photo_display_mode == "classroom_demo" and self.app_access_password is None:
+            raise ValueError("PHOTO_DISPLAY_MODE=classroom_demo requires APP_ACCESS_PASSWORD")
+        return self
+
+    @field_validator("gemini_api_key", "app_access_password", mode="before")
     @classmethod
     def _empty_key_is_unset(cls, value: object) -> object:
         """`GEMINI_API_KEY=` copied from .env.example means no key, not an empty one."""
