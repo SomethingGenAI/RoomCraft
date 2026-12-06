@@ -60,7 +60,7 @@ function local(kind: ReturnType<typeof furnitureKind>, w: number, d: number, h: 
  * Parts in plan cm for an item of width w, depth d, height h whose rotated footprint starts at
  * (x, y). Rotation is the direction the front faces: 0 down, 90 left, 180 up, 270 right.
  */
-export function modelParts(label: string, x: number, y: number, w: number, d: number, h: number, rotation: number): Part[] {
+export function modelParts(label: string | undefined, x: number, y: number, w: number, d: number, h: number, rotation: number): Part[] {
   const place = (a: number, b: number): [number, number] => {
     switch (rotation) {
       case 90: return [x + d * (1 - b), y + w * a]
@@ -69,7 +69,8 @@ export function modelParts(label: string, x: number, y: number, w: number, d: nu
       default: return [x + w * a, y + d * b]
     }
   }
-  return local(furnitureKind(label), w, d, h).map(([a0, a1, b0, b1, z0, z1, colour]) => {
+  const kind = label === undefined ? 'cabinet' : furnitureKind(label)
+  return local(kind, w, d, h).map(([a0, a1, b0, b1, z0, z1, colour]) => {
     const [p, q] = [place(a0, b0), place(a1, b1)]
     return { x0: Math.min(p[0], q[0]), x1: Math.max(p[0], q[0]), y0: Math.min(p[1], q[1]), y1: Math.max(p[1], q[1]), z0: z0 * h, z1: z1 * h, colour }
   })
