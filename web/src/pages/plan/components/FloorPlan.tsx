@@ -160,7 +160,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
         <RoomView3D room={room} saved={saved} selected={selected} onSelect={onSelect} onPreview={onPreview} onCommit={onCommit}
           onKeyDown={moveWithKeys} canDrop={canDrop} onDropAt={dropAt}
           canSelect={furnitureOnly ? id => room.owned_items.some(item => item.id === id) : undefined}
-          canMove={id => !locked.includes(id)} />
+          canMove={id => !locked.includes(id)} showAccessSides={!furnitureOnly} />
       </Suspense>}
       {viewMode !== '3d' && layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>

@@ -100,7 +100,11 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.save(); ctx.translate(X(item.x_cm + item.w_cm / 2), Y(item.y_cm + item.d_cm / 2))
     ctx.rotate((original.placement?.rotation ?? 0) * Math.PI / 180); ctx.scale(s, s)
     ctx.translate(-original.w_cm / 2, -original.d_cm / 2); ctx.lineWidth = 1.2 / s
-    drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id]); ctx.restore()
+    drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id])
+    if (item.id === selected && !furnitureOnly) {
+      drawAccessSides(ctx, original.w_cm, original.d_cm, s, room.owned_item_info?.[item.id]?.access_sides ?? [])
+    }
+    ctx.restore()
   }
   for (const rect of editableRects(room)) {
     if (room.openings.some(opening => opening.id === rect.id)) continue
@@ -121,4 +125,33 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.beginPath(); ctx.roundRect(X(handle.x) - 5, Y(handle.y) - 5, 10, 10, 3)
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#9497a1'; ctx.lineWidth = 1.3; ctx.stroke()
   }
+}
+
+
+/** Draw feedback in the item's local frame, so the marks rotate with the furniture. */
+function drawAccessSides(ctx: CanvasRenderingContext2D, width: number, depth: number, scale: number, sides: readonly string[]) {
+  const edges = {
+    front: [width / 4, depth, width * .75, depth],
+    left: [0, depth / 4, 0, depth * .75],
+    back: [width / 4, 0, width * .75, 0],
+    right: [width, depth / 4, width, depth * .75],
+  }
+  ctx.strokeStyle = ctx.fillStyle = '#075f9e'
+  ctx.lineWidth = 3 / scale
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  for (const [side, [x0, y0, x1, y1]] of Object.entries(edges)) {
+    if (!sides.includes(side)) continue
+    ctx.moveTo(x0, y0)
+    ctx.lineTo(x1, y1)
+  }
+  ctx.stroke()
+
+  const size = Math.min(6 / scale, width / 5, depth / 5)
+  ctx.beginPath()
+  ctx.moveTo(width / 2, depth - size / 2)
+  ctx.lineTo(width / 2 - size, depth - size * 2)
+  ctx.lineTo(width / 2 + size, depth - size * 2)
+  ctx.closePath()
+  ctx.fill()
 }

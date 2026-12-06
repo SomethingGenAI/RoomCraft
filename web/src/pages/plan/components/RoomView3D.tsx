@@ -6,6 +6,7 @@ import type { Rect, RoomDraft } from '../model/room'
 import { snapToWalls } from '../interaction/snapToWalls'
 import { clickTogglesDoor, conflictIds, doorSwings, pickHit, roomSlopes, roomSolids } from '../model/scene3d'
 import type { DoorSwing, Slope, Solid } from '../model/scene3d'
+import { accessMarkers3d } from '../drawing/accessMarkers3d'
 
 type Props = {
   room: RoomDraft; saved: RoomDraft; selected?: string
@@ -18,6 +19,7 @@ type Props = {
   /** Which pieces a click may select (Furnish: furniture only) and which may be dragged (not locked ones). */
   canSelect?: (id: string) => boolean
   canMove?: (id: string) => boolean
+  showAccessSides?: boolean
 }
 type Drag = { pointer: number; id: string; source: RoomDraft; item: Rect; start: { x: number; y: number }; next?: RoomDraft; moved: boolean }
 /** Pointer travel (px) before a press becomes a drag, and the wall-snap distance (cm), as in 2D. */
@@ -126,7 +128,7 @@ type View = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.P
  * dragging it moves it across the floor with the same model functions as the 2D plan
  * (moveItem, snapToWalls), so walls, doors and windows snap exactly as they do in 2D.
  */
-export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit, onKeyDown, canDrop, onDropAt, canSelect = () => true, canMove = () => true }: Props) {
+export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit, onKeyDown, canDrop, onDropAt, canSelect = () => true, canMove = () => true, showAccessSides = false }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<View | null>(null)
   const select = useRef(onSelect)
@@ -343,6 +345,8 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
         const state = conflicts.has(id) ? 'conflict' : id === selected ? 'selected' : 'normal'
         current.content.add(boxMesh(solid, state))
       }
+      const access = showAccessSides ? accessMarkers3d(room, selected) : undefined
+      if (access) current.content.add(access)
       for (const slope of roomSlopes(room)) current.content.add(slopeMesh(slope, w, d))
       const sun = current.scene.children.find(child => child instanceof THREE.DirectionalLight) as THREE.DirectionalLight
       sun.position.set(w * M * .2, 6, -2)
@@ -350,7 +354,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       current.render()
     })
     return () => cancelAnimationFrame(frame)
-  }, [room, selected, w, d, failed, closed])
+  }, [room, selected, w, d, failed, closed, showAccessSides])
 
   const doors = room.openings.filter(opening => opening.kind === 'door').map(opening => opening.id)
   const allClosed = doors.length > 0 && doors.every(id => closed.has(id))
