@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import type { Rect, RoomDraft } from '../model/room'
 import { snapToWalls } from '../interaction/snapToWalls'
-import { clickTogglesDoor, conflictIds, doorSwings, pickHit, roomSlopes, roomSolids } from '../model/scene3d'
+import { clickTogglesDoor, conflictIds, cutawayOpacity, doorSwings, pickHit, roomSlopes, roomSolids } from '../model/scene3d'
 import type { DoorSwing, Slope, Solid } from '../model/scene3d'
 
 type Props = {
@@ -54,9 +54,11 @@ function boxMesh(solid: Solid, state: 'normal' | 'selected' | 'conflict'): THREE
     mesh.add(edges)
   }
   mesh.position.set((solid.x0 + solid.x1) / 2 * M, (solid.z0 + solid.z1) / 2 * M, (solid.y0 + solid.y1) / 2 * M)
-  mesh.castShadow = solid.kind !== 'reserved' && solid.kind !== 'glass' && solid.kind !== 'floor'
+  const cutawayWall = solid.wall !== undefined && solid.kind !== 'door'
+  // A fading wall would still cast a solid shadow and make it pop at zero opacity.
+  mesh.castShadow = !cutawayWall && solid.kind !== 'reserved' && solid.kind !== 'glass' && solid.kind !== 'floor'
   mesh.receiveShadow = true
-  mesh.userData = { id: solid.id, kind: solid.kind, wall: solid.wall }
+  mesh.userData = { id: solid.id, kind: solid.kind, wall: solid.wall, baseOpacity: solid.opacity }
   return mesh
 }
 
@@ -188,12 +190,23 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     controls.maxDistance = 25
 
     const render = () => {
-      // Dollhouse cutaway: hide every wall piece whose outside faces the camera.
-      const toCamera = camera.position.clone().sub(controls.target)
-      content.traverse(object => {
-        const wall = object.userData.wall as number | undefined
-        if (wall !== undefined && object.userData.kind !== 'door') object.visible = WALL_NORMALS[wall].dot(toCamera) <= 0
-      })
+      const toCamera = camera.position.clone().sub(controls.target).normalize()
+      const walls = WALL_NORMALS.map(normal => cutawayOpacity(normal.dot(toCamera)))
+      for (const object of content.children) {
+        const { wall, kind, baseOpacity } = object.userData
+        if (!(object instanceof THREE.Mesh) || wall === undefined || kind === 'door') continue
+        const opacity = walls[wall]
+        object.visible = opacity > 0
+        object.userData.cutaway = opacity < 1
+        const material = object.material as THREE.MeshStandardMaterial
+        material.opacity = opacity * (baseOpacity ?? 1)
+        const transparent = opacity < 1 || baseOpacity !== undefined
+        if (material.transparent !== transparent) {
+          material.transparent = transparent
+          material.needsUpdate = true
+        }
+        material.depthWrite = !transparent
+      }
       renderer.render(scene, camera)
     }
     const resize = () => {
@@ -212,7 +225,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     let press: { x: number; y: number; pointer: number; door?: string } | null = null
     let drag: Drag | null = null
     /** The piece a click hits, or undefined for floor and walls (see pickHit). */
-    const pick = () => pickHit(ray.intersectObjects(content.children).map(hit => ({ hit, visible: hit.object.visible, kind: hit.object.userData.kind as string | undefined })))?.hit
+    const pick = () => pickHit(ray.intersectObjects(content.children).map(hit => ({ hit, visible: hit.object.visible && !hit.object.userData.cutaway, kind: hit.object.userData.kind as string | undefined })))?.hit
     const aim = (event: PointerEvent) => {
       const bounds = renderer.domElement.getBoundingClientRect()
       ray.setFromCamera(new THREE.Vector2((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1), camera)
