@@ -167,3 +167,13 @@ describe('clicks in the 3D view', () => {
     expect(clickTogglesDoor(false, false)).toBe(true)
   })
 })
+
+it.each(['rectangle', 'rounded', 'oval'] as const)('uses the %s custom shape after renaming and rotation', shape => {
+  const draft = createRoom(false)
+  const item = { ...room.owned_items[0], label: 'My desk', placement: { x_cm: 10, y_cm: 20, rotation: 90 as const } }
+  draft.owned_items = [item]
+  draft.piece_shapes = { [item.id]: shape }
+  const [solid, ...rest] = roomSolids(draft).filter(piece => piece.id === item.id)
+  expect(rest).toHaveLength(0)
+  expect(solid).toMatchObject({ shape, x0: 10, x1: 10 + item.d_cm, y0: 20, y1: 20 + item.w_cm, z0: 0, z1: item.height_cm })
+})

@@ -27,7 +27,7 @@ export function drawFurniture(ctx: CanvasRenderingContext2D, kind: FurnitureKind
   ctx.fillStyle = '#e6dfd3'; ctx.strokeStyle = '#a29480'
   ctx.beginPath()
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2, d / 2, 0, 0, Math.PI * 2)
-  else ctx.roundRect(0, 0, w, d, shape === 'rounded' ? Math.min(w, d) * .15 : 1)
+  else ctx.roundRect(0, 0, w, d, shape === 'rounded' ? Math.min(w, d) * .15 : shape === 'rectangle' ? 0 : 1)
   ctx.fill(); ctx.stroke()
   const inset = Math.min(2.4, w * .08, d * .08)
   ctx.strokeStyle = '#c6bcad'; ctx.beginPath()

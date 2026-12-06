@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { solidGeometry } from '../drawing/solidGeometry'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import type { Rect, RoomDraft } from '../model/room'
@@ -46,7 +47,7 @@ function boxMesh(solid: Solid, state: 'normal' | 'selected' | 'conflict'): THREE
     emissive: state === 'normal' ? new THREE.Color(0) : state === 'conflict' ? CONFLICT : SELECTED,
     emissiveIntensity: state === 'conflict' ? .35 : state === 'selected' ? .22 : 0,
   })
-  const geometry = new THREE.BoxGeometry(size[0], size[1], size[2])
+  const geometry = solidGeometry(size[0], size[1], size[2], solid.shape)
   const mesh = new THREE.Mesh(geometry, material)
   if (state !== 'normal' && solid.kind !== 'reserved') {
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: state === 'conflict' ? CONFLICT : SELECTED }))
