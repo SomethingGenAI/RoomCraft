@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { drawFurniture, furnitureKind, loadFurniture } from '../drawing/furniture'
+import { drawFurniture, drawProductFurniture, furnitureKind, loadFurniture } from '../drawing/furniture'
 import { customPiece, furniturePresets } from '../model/furniture'
 import type { FurniturePreset } from '../model/furniture'
 import type { PieceShape } from '../model/room'
@@ -12,7 +12,8 @@ export function FurniturePreview({ name, width, depth, shape }: FurniturePreset 
       if (!ctx) return
       const scale = Math.min(78 / width, 86 / depth), w = width * scale, d = depth * scale
       ctx.clearRect(0, 0, 100, 100); ctx.save(); ctx.translate((100 - w) / 2, (100 - d) / 2); ctx.lineWidth = 1.8
-      drawFurniture(ctx, furnitureKind(name), w, d, shape); ctx.restore()
+      if (!drawProductFurniture(ctx, name, w, d)) drawFurniture(ctx, furnitureKind(name), w, d, shape)
+      ctx.restore()
     }
     draw()
     void loadFurniture().then(draw)

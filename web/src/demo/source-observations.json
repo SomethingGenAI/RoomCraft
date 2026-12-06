@@ -1,0 +1,499 @@
+[
+  {
+    "id": "neiden",
+    "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+    "accessed_at": "2026-12-06T12:02:23.184977+00:00",
+    "status": "observed",
+    "name": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+    "mpn": "403.952.45",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "70",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/"
+    },
+    "dimensions": {
+      "width": "94 cm",
+      "depth": "205 cm",
+      "height": null
+    }
+  },
+  {
+    "id": "vihals",
+    "url": "https://www.ikea.com/de/de/p/vihals-bettgestell-weiss-40602424/",
+    "accessed_at": "2026-12-06T12:02:23.219081+00:00",
+    "status": "observed",
+    "name": "VIHALS Bettgestell - weiß 90x200 cm",
+    "mpn": "406.024.24",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "89",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/vihals-bettgestell-weiss-40602424/"
+    },
+    "dimensions": {
+      "width": "96 cm",
+      "depth": "206 cm",
+      "height": "66 cm"
+    }
+  },
+  {
+    "id": "micke",
+    "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-weiss-30213076/",
+    "accessed_at": "2026-12-06T12:02:23.224094+00:00",
+    "status": "observed",
+    "name": "MICKE Schreibtisch - weiß 73x50 cm",
+    "mpn": "302.130.76",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "59.99",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-weiss-30213076/"
+    },
+    "dimensions": {
+      "width": "73 cm",
+      "depth": "50 cm",
+      "height": "75 cm"
+    }
+  },
+  {
+    "id": "linnmon",
+    "url": "https://www.ikea.com/de/de/p/linnmon-adils-tisch-weiss-s29932181/",
+    "accessed_at": "2026-12-06T12:02:23.229598+00:00",
+    "status": "observed",
+    "name": "LINNMON / ADILS Tisch - weiß 100x60 cm",
+    "mpn": "299.321.81",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "34.99",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/linnmon-adils-tisch-weiss-s29932181/"
+    },
+    "dimensions": {
+      "width": "60 cm",
+      "depth": "100 cm",
+      "height": "74 cm"
+    }
+  },
+  {
+    "id": "kleppstad",
+    "url": "https://www.ikea.com/de/de/p/kleppstad-schrank-mit-2-tueren-weiss-80437234/",
+    "accessed_at": "2026-12-06T12:02:23.231270+00:00",
+    "status": "observed",
+    "name": "KLEPPSTAD Schrank mit 2 Türen - weiß 79x55x176 cm",
+    "mpn": "804.372.34",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "69",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/kleppstad-schrank-mit-2-tueren-weiss-80437234/"
+    },
+    "dimensions": {
+      "width": "79 cm",
+      "depth": "55 cm",
+      "height": "176 cm"
+    }
+  },
+  {
+    "id": "brimnes",
+    "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-weiss-40400478/",
+    "accessed_at": "2026-12-06T12:02:23.232183+00:00",
+    "status": "observed",
+    "name": "BRIMNES Kleiderschrank 2-türig - weiß 78x50x190 cm",
+    "mpn": "404.004.78",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": "89.99",
+          "priceCurrency": "EUR",
+          "validFrom": "2026-10-01Z",
+          "validThrough": "2027-08-31Z"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": "99.99",
+          "priceCurrency": "EUR",
+          "priceType": "https://schema.org/StrikethroughPrice"
+        }
+      ],
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-weiss-40400478/"
+    },
+    "dimensions": {
+      "width": "78 cm",
+      "depth": "50 cm",
+      "height": "190 cm"
+    }
+  },
+  {
+    "id": "billy",
+    "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-80263832/",
+    "accessed_at": "2026-12-06T12:02:24.098303+00:00",
+    "status": "observed",
+    "name": "BILLY Bücherregal - weiß 40x28x106 cm",
+    "mpn": "802.638.32",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "29.99",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-80263832/"
+    },
+    "dimensions": {
+      "width": "40 cm",
+      "depth": "28 cm",
+      "height": "106 cm"
+    }
+  },
+  {
+    "id": "kallax",
+    "url": "https://www.ikea.com/de/de/p/kallax-regal-weiss-20275814/",
+    "accessed_at": "2026-12-06T12:02:24.413528+00:00",
+    "status": "observed",
+    "name": "KALLAX Regal - weiß 77x77 cm",
+    "mpn": "202.758.14",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": "27.99",
+          "priceCurrency": "EUR",
+          "validFrom": "2026-09-01Z",
+          "validThrough": "2027-08-31Z"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": "29.99",
+          "priceCurrency": "EUR",
+          "priceType": "https://schema.org/StrikethroughPrice"
+        }
+      ],
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/kallax-regal-weiss-20275814/"
+    },
+    "dimensions": {
+      "width": "76.5 cm",
+      "depth": "39 cm",
+      "height": "76.5 cm"
+    }
+  },
+  {
+    "id": "poang",
+    "url": "https://www.ikea.com/de/de/p/poaeng-sessel-birkenfurnier-knisa-hellbeige-s39240787/",
+    "accessed_at": "2026-12-06T12:02:24.477373+00:00",
+    "status": "observed",
+    "name": "POÄNG Sessel - Birkenfurnier/Knisa hellbeige",
+    "mpn": "392.407.87",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "79",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/poaeng-sessel-birkenfurnier-knisa-hellbeige-s39240787/"
+    },
+    "dimensions": {
+      "width": "68 cm",
+      "depth": "82 cm",
+      "height": "100 cm"
+    }
+  },
+  {
+    "id": "tamholt",
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-tamholt-50x100-weiss-natur",
+    "accessed_at": "2026-12-06T12:02:24.619760+00:00",
+    "status": "observed",
+    "name": "Schreibtisch TAMHOLT 50x100 weiß/natur",
+    "mpn": null,
+    "offers": {
+      "@type": "Offer",
+      "url": "https://jysk.de/buro/schreibtische/schreibtisch-tamholt-50x100-weiss-natur",
+      "priceCurrency": "EUR",
+      "price": "60",
+      "itemCondition": "https://schema.org/NewCondition"
+    },
+    "dimensions": {
+      "width": null,
+      "depth": null,
+      "height": null
+    },
+    "image_url": "https://cdn3.jysk.com/getimage/wd3.medium/268325",
+    "downloaded_image": "/demo/photos/tamholt.jpg"
+  },
+  {
+    "id": "trappedal-shelf",
+    "url": "https://jysk.de/aufbewahrung/bucherregale-und-raumteiler/regal-trappedal-5-regale-schwarz-eiche-warm",
+    "accessed_at": "2026-12-06T12:02:24.634850+00:00",
+    "status": "observed",
+    "name": "Regal TRAPPEDAL 5 Regale schwarz/Eiche warm",
+    "mpn": null,
+    "offers": {
+      "@type": "Offer",
+      "url": "https://jysk.de/aufbewahrung/bucherregale-und-raumteiler/regal-trappedal-5-regale-schwarz-eiche-warm",
+      "priceCurrency": "EUR",
+      "price": "45",
+      "itemCondition": "https://schema.org/NewCondition"
+    },
+    "dimensions": {
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": "70",
+        "unitText": "cm"
+      },
+      "depth": null,
+      "height": {
+        "@type": "QuantitativeValue",
+        "value": "109",
+        "unitText": "cm"
+      }
+    },
+    "image_url": "https://cdn4.jysk.com/getimage/wd3.medium/256850",
+    "downloaded_image": "/demo/photos/trappedal-shelf.jpg"
+  },
+  {
+    "id": "vadehavet",
+    "url": "https://jysk.de/wohnzimmer/sessel/sessel-vadehavet-natur-eiche-natur",
+    "accessed_at": "2026-12-06T12:02:24.662326+00:00",
+    "status": "observed",
+    "name": "Sessel VADEHAVET Natur Eiche/Natur",
+    "mpn": null,
+    "offers": {
+      "@type": "Offer",
+      "url": "https://jysk.de/wohnzimmer/sessel/sessel-vadehavet-natur-eiche-natur",
+      "priceCurrency": "EUR",
+      "price": "135",
+      "itemCondition": "https://schema.org/NewCondition",
+      "priceValidUntil": "2027-01-02T23:59:00"
+    },
+    "dimensions": {
+      "width": null,
+      "depth": null,
+      "height": null
+    },
+    "image_url": "https://cdn4.jysk.com/getimage/wd3.medium/263965",
+    "downloaded_image": "/demo/photos/vadehavet.jpg"
+  },
+  {
+    "id": "ellinge",
+    "url": "https://jysk.de/schlafzimmer/betten/bettgestelle-lattenroste/bettgestelle/bettgestell-ellinge-90x200-m-stauraum",
+    "accessed_at": "2026-12-06T12:02:24.779934+00:00",
+    "status": "observed",
+    "name": "Bettgestell ELLINGE 90x200 m/Stauraum Eiche warm",
+    "mpn": null,
+    "offers": {
+      "@type": "Offer",
+      "url": "https://jysk.de/schlafzimmer/betten/bettgestelle-lattenroste/bettgestelle/bettgestell-ellinge-90x200-m-stauraum",
+      "priceCurrency": "EUR",
+      "price": "219",
+      "itemCondition": "https://schema.org/NewCondition"
+    },
+    "dimensions": {
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": "90",
+        "unitText": "cm"
+      },
+      "depth": null,
+      "height": {
+        "@type": "QuantitativeValue",
+        "value": "200",
+        "unitText": "cm"
+      }
+    },
+    "image_url": "https://cdn1.jysk.com/getimage/wd3.medium/236096",
+    "downloaded_image": "/demo/photos/ellinge.jpg"
+  },
+  {
+    "id": "billund",
+    "url": "https://jysk.de/aufbewahrung/kleiderschranke/kleiderschrank-billund-80x193-2-t-2-s-weiss-natur-eichefarben",
+    "accessed_at": "2026-12-06T12:02:25.102783+00:00",
+    "status": "observed",
+    "name": "Kleiderschrank BILLUND 80x193 2 T 2 S weiß/natur eichefarben",
+    "mpn": null,
+    "offers": {
+      "@type": "Offer",
+      "url": "https://jysk.de/aufbewahrung/kleiderschranke/kleiderschrank-billund-80x193-2-t-2-s-weiss-natur-eichefarben",
+      "priceCurrency": "EUR",
+      "price": "165",
+      "itemCondition": "https://schema.org/NewCondition"
+    },
+    "dimensions": {
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": "80",
+        "unitText": "cm"
+      },
+      "depth": null,
+      "height": {
+        "@type": "QuantitativeValue",
+        "value": "193",
+        "unitText": "cm"
+      }
+    },
+    "image_url": "https://cdn1.jysk.com/getimage/wd3.medium/274117",
+    "downloaded_image": "/demo/photos/billund.jpg"
+  },
+  {
+    "id": "felia",
+    "url": "https://www.moemax.de/p/bessagi-home-sessel-felia-ca-71x92-5x79cm-samt-hellgrau-001130000201",
+    "accessed_at": "2026-12-06T12:02:25.113726+00:00",
+    "status": "unavailable"
+  },
+  {
+    "id": "69416884",
+    "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+    "accessed_at": "2026-12-06T12:02:27.107593+00:00",
+    "status": "observed",
+    "name": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 120x60 cm",
+    "mpn": "694.168.84",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "price": "39.99",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@type": "Organization",
+        "name": "IKEA",
+        "url": "https://www.ikea.com/de/de/"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        }
+      },
+      "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/"
+    },
+    "dimensions": {
+      "width": "120 cm",
+      "depth": "60 cm",
+      "height": "73 cm"
+    }
+  }
+]

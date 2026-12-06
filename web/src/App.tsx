@@ -23,16 +23,16 @@ const steps = [
   { label: 'Review', title: 'My room', description: 'Your ideas, brought together in one plan.', next: '' },
 ]
 
-export default function App() {
+export default function App({ useCatalogue = useCataloguePicks, usePlanner = useFurnishing }: { useCatalogue?: typeof useCataloguePicks; usePlanner?: typeof useFurnishing } = {}) {
   const [step, setStep] = useState(-1) // -1 is the welcome page.
   const [furthestStep, setFurthestStep] = useState(0)
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
   const [wishes, setWishes] = useState(emptyWishes)
-  const catalogue = useCataloguePicks(wishes, step >= 3)
+  const catalogue = useCatalogue(wishes, step >= 3)
   const picks = catalogue.picks
-  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
+  const furnishing = usePlanner(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)

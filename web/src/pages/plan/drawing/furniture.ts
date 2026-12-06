@@ -1,11 +1,13 @@
 import type { PieceShape } from '../model/room'
+import { productArtwork } from '../../../demo/localCatalogue'
 
 export type FurnitureKind = 'bed' | 'desk' | 'wardrobe' | 'shelf' | 'chair' | 'armchair' | 'plant' | 'side table' | 'cabinet'
 const artwork = new Map<FurnitureKind, HTMLImageElement>()
+const productImages = new Map<string, HTMLImageElement>()
 
 /** Load the reference SVGs once; the palette and canvas share the exact same art. */
 export function loadFurniture(): Promise<void[]> {
-  return Promise.all((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table'] as const).map(kind => {
+  const standard = (['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table'] as const).map(kind => {
     let image = artwork.get(kind)
     if (!image) {
       image = new Image()
@@ -13,7 +15,20 @@ export function loadFurniture(): Promise<void[]> {
       artwork.set(kind, image)
     }
     return image.decode?.().catch(() => {}) ?? Promise.resolve()
-  }))
+  })
+  const products = Object.entries(productArtwork).map(([label, url]) => {
+    let image = productImages.get(label)
+    if (!image) { image = new Image(); image.src = url; productImages.set(label, image) }
+    return image.decode?.().catch(() => {}) ?? Promise.resolve()
+  })
+  return Promise.all([...standard, ...products])
+}
+
+export function drawProductFurniture(ctx: CanvasRenderingContext2D, label: string, w: number, d: number): boolean {
+  const image = productImages.get(label)
+  if (!image?.complete || !image.naturalWidth) return false
+  ctx.drawImage(image, 0, 0, w, d)
+  return true
 }
 
 /** A name chooses an illustration, never a footprint. */

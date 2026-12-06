@@ -1,5 +1,26 @@
 # Decisions
 
+## 6 December 2026 — local furniture presentation branch (Dennis)
+
+Dennis requested `Demo-1a`, based on main b5735bf, with the exact existing UI and
+workflow. Only the application entry supplies local catalogue/furnishing hooks;
+the default App and production API implementation remain available. No CSS,
+navigation, page markup, badges or extra controls are introduced. Sixteen local
+product photos and sixteen original product-specific SVGs populate the existing
+Picks/Furnish components. Canvas and existing property previews resolve artwork
+by exact product label; dimensions continue to come from the supplied record.
+
+Public retailer acquisition observed 15 of 16 pages on 6 December and downloaded
+five fresh JYSK photos; eleven previously downloaded photos were retained. FELIA's
+current retailer page was unavailable. Source observations are retained beside
+the fixtures. Historical fixture dimensions/prices are not a production intake,
+image permission grant or complete-for-use review. Delivery and operational
+clearances remain unknown. No fixture is published to the database or solver.
+Local selection and deterministic draft placement never fabricate verification;
+the existing unverified state remains. Real provider interpretation, semantic
+edits and final verified-plan release still require the production backend.
+This is branch-specific presentation work, not a production-policy promotion.
+
 ## 5 December 2026 — scheduled search recovery (Nam)
 
 Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
