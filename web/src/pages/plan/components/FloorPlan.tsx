@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import { drawFloor, floorLayout } from '../drawing/floor'
 import { usePlanPointer } from '../interaction/usePlanPointer'
@@ -9,7 +9,6 @@ import { droppedElement } from '../model/elements'
 import type { ElementKind } from '../model/elements'
 import { loadFurniture } from '../drawing/furniture'
 import { drawMeasurements } from '../drawing/measurements'
-import { PlanIcon } from './PlanIcon'
 import { PlanToolbar } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
@@ -18,6 +17,9 @@ import { RoomPhotos } from '../../furnish/RoomPhotos'
 import type { CatalogueProductView } from '../../../../../schema/ts/roomcraft'
 import { productDragType, readProductDrop, type ProductChoice } from '../../furnish/products'
 import { clearanceFields, hasClearances, type CataloguePreviewItem } from '../../furnish/cataloguePreview'
+
+// three.js only loads once someone opens the 3D view.
+const RoomView3D = lazy(() => import('./RoomView3D'))
 
 type Props = {
   products?: CatalogueProductView[]
@@ -91,7 +93,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
 
   useCanvasZoom(canvas, zoom, zoomTo, zoomBy)
 
-  function moveWithKeys(event: React.KeyboardEvent<HTMLCanvasElement>) {
+  function moveWithKeys(event: React.KeyboardEvent<HTMLElement>) {
     if ((event.key === 'Delete' || event.key === 'Backspace' || (furnitureOnly && event.key === '-')) && selected) {
       event.preventDefault()
       onRemove()
@@ -110,45 +112,60 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
     onCommit(moveItem(room, item.id, item.x_cm + delta[0], item.y_cm + delta[1]))
   }
 
-  function drop(event: React.DragEvent<HTMLCanvasElement>) {
-    event.preventDefault()
-    const product = readProductDrop(event.dataTransfer, products)
-    const preset = droppedFurniture(event.dataTransfer)
+  /** Library and product data this view accepts, in 2D and 3D alike. */
+  function canDrop(data: DataTransfer) {
+    if (onProductDrop && data.types.includes(productDragType)) return true
+    if (furnitureOnly) return false
+    return data.types.some(type => type === 'application/roomcraft-furniture' || type === 'application/roomcraft-element')
+  }
+
+  /** Add a dropped piece at a floor point (cm), through the same functions in 2D and 3D. */
+  function dropAt(data: DataTransfer, point: { x: number; y: number }) {
+    const product = readProductDrop(data, products)
+    const preset = droppedFurniture(data)
     if (furnitureOnly && !product) return
-    const element = droppedElement(event.dataTransfer)
-    if (!preset && !element && !product) return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const layout = layoutFor(Math.max(120, bounds.width), bounds.height)
-    const point = canvasPoint(event.clientX, event.clientY, bounds, layout)
+    const element = droppedElement(data)
     if (product && onProductDrop) onProductDrop(product, point)
     else if (preset) onAdd(preset, point)
     else if (element) onAddElement(element, point)
   }
 
+  function drop(event: React.DragEvent<HTMLCanvasElement>) {
+    event.preventDefault()
+    if (!canDrop(event.dataTransfer)) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const layout = layoutFor(Math.max(120, bounds.width), bounds.height)
+    dropAt(event.dataTransfer, canvasPoint(event.clientX, event.clientY, bounds, layout))
+  }
+
   function allowDrop(event: React.DragEvent<HTMLCanvasElement>) {
-    if (onProductDrop && event.dataTransfer.types.includes(productDragType)) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; return }
-    if (furnitureOnly) return
-    if (!event.dataTransfer.types.some(type => type === 'application/roomcraft-furniture' || type === 'application/roomcraft-element')) return
+    if (!canDrop(event.dataTransfer)) return
     event.preventDefault()
     event.dataTransfer.dropEffect = 'copy'
   }
 
+
   return <div className="drawing-column">
     <PlanToolbar zoom={photoOnly ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
-      threeD={viewMode === '3d'} onThreeD={furnitureOnly ? () => setViewMode('3d') : undefined} onPlanView={() => setViewMode('plan')} photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
+      threeD={viewMode === '3d'} onThreeD={() => setViewMode('3d')} onPlanView={() => setViewMode('plan')} photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
       splitView={showingPhotos && viewMode === 'split'} onSplitView={photos.length ? () => setViewMode('split') : undefined}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
       onZoom={photoOnly ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (photoOnly) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
-    <div className="surface" hidden={photoOnly || viewMode === '3d'}><canvas ref={canvas} {...pointer} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className="surface" hidden={photoOnly}><canvas ref={canvas} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
-      {layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
+      {viewMode === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
+        <RoomView3D room={room} saved={saved} selected={selected} onSelect={onSelect} onPreview={onPreview} onCommit={onCommit}
+          onKeyDown={moveWithKeys} canDrop={canDrop} onDropAt={dropAt}
+          canSelect={furnitureOnly ? id => room.owned_items.some(item => item.id === id) : undefined}
+          canMove={id => !locked.includes(id)} />
+      </Suspense>}
+      {viewMode !== '3d' && layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
-    {viewMode === '3d' && <div className="studio-3d" role="status"><PlanIcon name="cube" /><p>Your 3D view will appear here.</p></div>}
     {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
-    <div className="drawing-status">{furnitureOnly && clearanceHelp ? <p className="plan-help">{clearanceHelp}</p> : !furnitureOnly && <p className="plan-help">{panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
+    <div className="drawing-status">{furnitureOnly && clearanceHelp ? <p className="plan-help">{clearanceHelp}</p> : !furnitureOnly && <p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
   </div>
 }

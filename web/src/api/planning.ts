@@ -1,7 +1,9 @@
+import { noticeLockedResponse } from './access'
 import type { IntakeRequest, IntakeResponse, ManualPlanRequest, PlanRequest, PlanResponse } from '../../../schema/ts/roomcraft'
 
 async function post<T>(path: string, request: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal })
+  noticeLockedResponse(response)
   if (!response.ok) {
     let message = 'Planning is unavailable. Please try again.'
     try { const error = await response.json(); if (typeof error.detail === 'string') message = error.detail } catch { /* Proxy failure. */ }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { priceCheckedLabel } from '../../api/priceDate'
+import { classroomPhotoCredit } from '../furnish/products'
 import { ratePick, type Pick } from './picks'
 import './picks.css'
 
@@ -56,8 +57,8 @@ function PickCard({ pick, onChange, disabled, inputGroup, usedVariantIds }: { pi
 
   return <article className="pick-card" aria-label={product.name}>
     <div className="pick-art">
-      {imageAvailable && <img src={photo} alt={record?.image_alt ?? (product.name + " illustration; colours are selected below")} onError={() => setFailedPhoto(photo)} />}
-      <span className="pick-demo">{record ? imageAvailable ? "Photo" : "Photo unavailable" : imageAvailable ? "Illustration" : "Illustration unavailable"}</span>
+      {imageAvailable && <img src={photo} alt={record?.image_alt ?? (product.name + " illustration; colours are selected below")} referrerPolicy="no-referrer" onError={() => setFailedPhoto(photo)} />}
+      <span className="pick-demo">{record ? imageAvailable ? classroomPhotoCredit(record) ?? "Photo" : "Photo unavailable" : imageAvailable ? "Illustration" : "Illustration unavailable"}</span>
       {displayedVote && <div className={`pick-feedback ${displayedVote}`} aria-hidden="true">
         <span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={displayedVote === 'like' ? 'Liked' : 'Passed'}>
