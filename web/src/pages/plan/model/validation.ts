@@ -30,9 +30,12 @@ export function roomIssues(room: RoomDraft): RoomIssue[] {
   const furniture = ownedRects(room)
   for (const item of furniture) {
     for (const zone of blockedAreas(room)) {
-      // User-reserved space blocks future additions, not furniture already owned.
-      if (room.keep_free_zones.some(reserved => reserved.id === zone.id && !reserved.id.endsWith('_clearance'))) continue
-      if (overlapsBlockedArea(room, item, zone)) add(`${item.label} overlaps ${zone.label ?? 'a blocked area'}.`, item.id, zone.id)
+      if (!overlapsBlockedArea(room, item, zone)) continue
+      const reserved = room.keep_free_zones.some(area => area.id === zone.id && !area.id.endsWith('_clearance'))
+      if (reserved && room.owned_items.some(owned => owned.id === item.id && owned.mode === 'replace')) continue
+      add(reserved
+        ? `${item.label} overlaps a reserved area. Move the item or adjust the reserved area before continuing.`
+        : `${item.label} overlaps ${zone.label ?? 'a blocked area'}.`, item.id, zone.id)
     }
     const other = furniture.find(other => other.id !== item.id && intersects(item, other))
     if (other) add(`${item.label} overlaps another piece of furniture.`, item.id, other.id)
