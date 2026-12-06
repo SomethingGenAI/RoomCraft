@@ -1,0 +1,787 @@
+[
+  {
+    "id": "vihals",
+    "url": "https://www.ikea.com/de/de/p/vihals-bettgestell-weiss-40602424/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:08.395Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/vihals-bettgestell-weiss__1446112_pe988552_s5.jpg",
+    "sourceName": "VIHALS Bettgestell - weiß 90x200 cm",
+    "price": "89",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 96,
+      "depth": 206,
+      "height": 66
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 50771,
+    "sourceDimensions": {
+      "width": "96 cm",
+      "depth": "206 cm",
+      "height": "66 cm"
+    }
+  },
+  {
+    "id": "neiden",
+    "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:08.406Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg",
+    "sourceName": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+    "price": "70",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 94,
+      "depth": 205,
+      "height": 65
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 74111,
+    "sourceDimensions": {
+      "width": "94 cm",
+      "depth": "205 cm"
+    }
+  },
+  {
+    "id": "micke",
+    "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-weiss-30213076/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:08.410Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/micke-schreibtisch-weiss__0736022_pe740349_s5.jpg",
+    "sourceName": "MICKE Schreibtisch - weiß 73x50 cm",
+    "price": "59.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 73,
+      "depth": 50,
+      "height": 75
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 48064,
+    "sourceDimensions": {
+      "width": "73 cm",
+      "depth": "50 cm",
+      "height": "75 cm"
+    }
+  },
+  {
+    "id": "kleppstad",
+    "url": "https://www.ikea.com/de/de/p/kleppstad-schrank-mit-2-tueren-weiss-80437234/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:08.516Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/kleppstad-schrank-mit-2-tueren-weiss__0733324_pe748781_s5.jpg",
+    "sourceName": "KLEPPSTAD Schrank mit 2 Türen - weiß 79x55x176 cm",
+    "price": "69",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 79,
+      "depth": 55,
+      "height": 176
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 46672,
+    "sourceDimensions": {
+      "width": "79 cm",
+      "depth": "55 cm",
+      "height": "176 cm"
+    }
+  },
+  {
+    "id": "brimnes",
+    "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-weiss-40400478/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:08.526Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/brimnes-kleiderschrank-2-tuerig-weiss__0140624_pe300605_s5.jpg",
+    "sourceName": "BRIMNES Kleiderschrank 2-türig - weiß 78x50x190 cm",
+    "price": "89.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 78,
+      "depth": 50,
+      "height": 190
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 35192,
+    "sourceDimensions": {
+      "width": "78 cm",
+      "depth": "50 cm",
+      "height": "190 cm"
+    }
+  },
+  {
+    "id": "linnmon",
+    "url": "https://www.ikea.com/de/de/p/linnmon-adils-tisch-weiss-s29932181/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:08.666Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/linnmon-adils-tisch-weiss__0737165_pe740925_s5.jpg",
+    "sourceName": "LINNMON / ADILS Tisch - weiß 100x60 cm",
+    "price": "34.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 60,
+      "depth": 100,
+      "height": 74
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 36858,
+    "sourceDimensions": {
+      "width": "60 cm",
+      "depth": "100 cm",
+      "height": "74 cm"
+    }
+  },
+  {
+    "id": "trappedal-shelf",
+    "url": "https://jysk.de/aufbewahrung/bucherregale-und-raumteiler/regal-trappedal-5-regale-schwarz-eiche-warm",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.101Z",
+    "imageSource": "https://cdn4.jysk.com/getimage/wd3.large/256850",
+    "sourceName": "TRAPPEDAL Bücherregale und Raumteiler",
+    "price": null,
+    "currency": null,
+    "dimensions": {
+      "width": 70,
+      "depth": 30,
+      "height": 109
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 55475,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "tamholt",
+    "url": "https://jysk.de/buro/schreibtische/schreibtisch-tamholt-50x100-weiss-natur",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.123Z",
+    "imageSource": "https://cdn3.jysk.com/getimage/wd3.large/268325",
+    "sourceName": "Schreibtisch TAMHOLT 50x100 weiß/natur",
+    "price": "60",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 100,
+      "depth": 50,
+      "height": 77
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 33840,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "vadehavet",
+    "url": "https://jysk.de/wohnzimmer/sessel/sessel-vadehavet-natur-eiche-natur",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.130Z",
+    "imageSource": "https://cdn4.jysk.com/getimage/wd3.large/263965",
+    "sourceName": "Sessel VADEHAVET Natur Eiche/Natur",
+    "price": "135",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 70,
+      "depth": 76,
+      "height": 76
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 94204,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "poang",
+    "url": "https://www.ikea.com/de/de/p/poaeng-sessel-birkenfurnier-knisa-hellbeige-s39240787/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.257Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/poaeng-sessel-birkenfurnier-knisa-hellbeige__0571500_pe666933_s5.jpg",
+    "sourceName": "POÄNG Sessel - Birkenfurnier/Knisa hellbeige",
+    "price": "79",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 68,
+      "depth": 82,
+      "height": 100
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 165553,
+    "sourceDimensions": {
+      "width": "68 cm",
+      "depth": "82 cm",
+      "height": "100 cm"
+    }
+  },
+  {
+    "id": "billy",
+    "url": "https://www.ikea.com/de/de/p/billy-buecherregal-weiss-80263832/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.275Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/billy-buecherregal-weiss__1590288_pe1038927_s5.jpg",
+    "sourceName": "BILLY Bücherregal - weiß 40x28x106 cm",
+    "price": "29.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 40,
+      "depth": 28,
+      "height": 106
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 69293,
+    "sourceDimensions": {
+      "width": "40 cm",
+      "depth": "28 cm",
+      "height": "106 cm"
+    }
+  },
+  {
+    "id": "kallax",
+    "url": "https://www.ikea.com/de/de/p/kallax-regal-weiss-20275814/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.400Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/kallax-regal-weiss__0644753_pe702937_s5.jpg",
+    "sourceName": "KALLAX Regal - weiß 77x77 cm",
+    "price": "27.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 76.5,
+      "depth": 39,
+      "height": 76.5
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 57271,
+    "sourceDimensions": {
+      "width": "76.5 cm",
+      "depth": "39 cm",
+      "height": "76.5 cm"
+    }
+  },
+  {
+    "id": "ellinge",
+    "url": "https://jysk.de/schlafzimmer/betten/bettgestelle-lattenroste/bettgestelle/bettgestell-ellinge-90x200-m-stauraum",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.587Z",
+    "imageSource": "https://cdn1.jysk.com/getimage/wd3.large/236096",
+    "sourceName": "ELLINGE Bettgestelle",
+    "price": null,
+    "currency": null,
+    "dimensions": {
+      "width": 94,
+      "depth": 204,
+      "height": 35
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 48270,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "billund",
+    "url": "https://jysk.de/aufbewahrung/kleiderschranke/kleiderschrank-billund-80x193-2-t-2-s-weiss-natur-eichefarben",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.590Z",
+    "imageSource": "https://cdn1.jysk.com/getimage/wd3.large/274117",
+    "sourceName": "BILLUND Kleiderschränke",
+    "price": null,
+    "currency": null,
+    "dimensions": {
+      "width": 80,
+      "depth": 51,
+      "height": 193
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 29773,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "felia",
+    "url": "https://www.moemax.de/p/bessagi-home-sessel-felia-ca-71x92-5x79cm-samt-hellgrau-001130000201",
+    "status": 403,
+    "accessedAt": "2026-12-06T11:58:09.799Z",
+    "imageSource": "/demo/photos/felia.webp",
+    "sourceName": "Light-grey upholstered chair",
+    "price": null,
+    "currency": null,
+    "dimensions": {
+      "width": 71,
+      "depth": 79,
+      "height": 92.5
+    },
+    "dimensionsSource": "Existing dated retailer observation; not human reviewed",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false
+  },
+  {
+    "id": "60506898",
+    "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-beige-60506898/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:09.999Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/ekenaeset-sessel-eiche-gunnared-beige__1046621_pe843077_s5.jpg",
+    "sourceName": "EKENÄSET Sessel - Eiche/Gunnared beige",
+    "price": "229",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 64,
+      "depth": 78,
+      "height": 76
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 298722,
+    "sourceDimensions": {
+      "width": "64 cm",
+      "depth": "78 cm",
+      "height": "76 cm"
+    }
+  },
+  {
+    "id": "40517906",
+    "url": "https://www.ikea.com/de/de/p/ekenaeset-sessel-eiche-gunnared-dunkelgrau-40517906/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:10.154Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/ekenaeset-sessel-eiche-gunnared-dunkelgrau__1046617_pe843073_s5.jpg",
+    "sourceName": "EKENÄSET Sessel - Eiche/Gunnared dunkelgrau",
+    "price": "229",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 64,
+      "depth": 78,
+      "height": 76
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 353982,
+    "sourceDimensions": {
+      "width": "64 cm",
+      "depth": "78 cm",
+      "height": "76 cm"
+    }
+  },
+  {
+    "id": "00613165",
+    "url": "https://www.ikea.com/de/de/p/strandmon-ohrensessel-tibbleby-gelb-00613165/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:10.450Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/strandmon-ohrensessel-tibbleby-gelb__1478945_pe999898_s5.jpg",
+    "sourceName": "STRANDMON Ohrensessel - Tibbleby gelb",
+    "price": "229",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 82,
+      "depth": 96,
+      "height": 101
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 389424,
+    "sourceDimensions": {
+      "width": "82 cm",
+      "depth": "96 cm",
+      "height": "101 cm"
+    }
+  },
+  {
+    "id": "20343224",
+    "url": "https://www.ikea.com/de/de/p/strandmon-ohrensessel-nordvalla-dunkelgrau-20343224/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:10.953Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/strandmon-ohrensessel-nordvalla-dunkelgrau__0325432_pe517964_s5.jpg",
+    "sourceName": "STRANDMON Ohrensessel - Nordvalla dunkelgrau",
+    "price": "179",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 82,
+      "depth": 96,
+      "height": 101
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 344754,
+    "sourceDimensions": {
+      "width": "82 cm",
+      "depth": "96 cm",
+      "height": "101 cm"
+    }
+  },
+  {
+    "id": "00457235",
+    "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:11.037Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg",
+    "sourceName": "LISABO Stuhl - Esche",
+    "price": "39.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 46,
+      "depth": 51,
+      "height": 80
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 67779,
+    "sourceDimensions": {
+      "width": "46 cm",
+      "depth": "51 cm",
+      "height": "80 cm"
+    }
+  },
+  {
+    "id": "79561663",
+    "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-vissle-gruen-s79561663/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:11.189Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-vissle-gruen__1577876_pe1033622_s5.jpg",
+    "sourceName": "KLIPPAN 2er-Sofa - Vissle grün",
+    "price": "229",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 180,
+      "depth": 88,
+      "height": 66
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 84071,
+    "sourceDimensions": {
+      "width": "180 cm",
+      "depth": "88 cm",
+      "height": "66 cm"
+    }
+  },
+  {
+    "id": "90493955",
+    "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:11.340Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/torald-schreibtisch-weiss__1055403_pe847976_s5.jpg",
+    "sourceName": "TORALD Schreibtisch - weiß 65x40 cm",
+    "price": "20",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 65,
+      "depth": 40,
+      "height": 75
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 58032,
+    "sourceDimensions": {
+      "width": "65 cm",
+      "depth": "40 cm",
+      "height": "75 cm"
+    }
+  },
+  {
+    "id": "60446786",
+    "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:11.351Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-schwarz__0786548_pe763014_s5.jpg",
+    "sourceName": "LISABO Stuhl - schwarz",
+    "price": "39.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 46,
+      "depth": 51,
+      "height": 80
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 99950,
+    "sourceDimensions": {
+      "width": "46 cm",
+      "depth": "51 cm",
+      "height": "80 cm"
+    }
+  },
+  {
+    "id": "69416884",
+    "url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:11.460Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz__0977227_pe813470_s5.jpg",
+    "sourceName": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 120x60 cm",
+    "price": "39.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 120,
+      "depth": 60,
+      "height": 73
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 59947,
+    "sourceDimensions": {
+      "width": "120 cm",
+      "depth": "60 cm",
+      "height": "73 cm"
+    }
+  },
+  {
+    "id": "80619880",
+    "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:11.901Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/borgeby-beistelltisch-birkenfurnier__1472146_pe997462_s5.jpg",
+    "sourceName": "BORGEBY Beistelltisch - Birkenfurnier 46 cm",
+    "price": "79.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 46,
+      "depth": 46,
+      "height": 55
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 106163,
+    "sourceDimensions": {
+      "height": "55 cm"
+    }
+  },
+  {
+    "id": "79010614",
+    "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-vissle-grau-s79010614/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:12.141Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-vissle-grau__1576907_pe1032801_s5.jpg",
+    "sourceName": "KLIPPAN 2er-Sofa - Vissle grau",
+    "price": "229",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 180,
+      "depth": 88,
+      "height": 66
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 98459,
+    "sourceDimensions": {
+      "width": "180 cm",
+      "depth": "88 cm",
+      "height": "66 cm"
+    }
+  },
+  {
+    "id": "20538721",
+    "url": "https://www.ikea.com/de/de/p/holmerud-beistelltisch-dunkelbraun-20538721/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:12.260Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/holmerud-beistelltisch-dunkelbraun__1193661_pe901561_s5.jpg",
+    "sourceName": "HOLMERUD Beistelltisch - dunkelbraun 80x31 cm",
+    "price": "49.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 31,
+      "depth": 80,
+      "height": 52
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 86637,
+    "sourceDimensions": {
+      "width": "31 cm",
+      "depth": "80 cm",
+      "height": "52 cm"
+    }
+  },
+  {
+    "id": "40541421",
+    "url": "https://www.ikea.com/de/de/p/holmerud-beistelltisch-eichenachbildung-40541421/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:12.417Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/holmerud-beistelltisch-eichenachbildung__1193662_pe901564_s5.jpg",
+    "sourceName": "HOLMERUD Beistelltisch - Eichenachbildung 80x31 cm",
+    "price": "49.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 31,
+      "depth": 80,
+      "height": 52
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 128779,
+    "sourceDimensions": {
+      "width": "31 cm",
+      "depth": "80 cm",
+      "height": "52 cm"
+    }
+  },
+  {
+    "id": "40619882",
+    "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-schwarz-40619882/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:12.429Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/borgeby-beistelltisch-schwarz__1472145_pe997463_s5.jpg",
+    "sourceName": "BORGEBY Beistelltisch - schwarz 46 cm",
+    "price": "79.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 46,
+      "depth": 46,
+      "height": 55
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 104078,
+    "sourceDimensions": {
+      "height": "55 cm"
+    }
+  },
+  {
+    "id": "30405042",
+    "url": "https://www.ikea.com/de/de/p/lauters-standleuchte-esche-weiss-30405042/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:12.461Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/lauters-standleuchte-esche-weiss__0663863_pe712536_s5.jpg",
+    "sourceName": "LAUTERS Standleuchte - Esche/weiß",
+    "price": "59.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 62,
+      "depth": 62,
+      "height": 151
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 45403,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "00571245",
+    "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:12.993Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/slattum-bettgestell-gepolstert-vissle-dunkelgrau__1259335_pe926650_s5.jpg",
+    "sourceName": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+    "price": "99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 144,
+      "depth": 206,
+      "height": 85
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 87438,
+    "sourceDimensions": {
+      "width": "144 cm",
+      "depth": "206 cm"
+    }
+  },
+  {
+    "id": "80405073",
+    "url": "https://www.ikea.com/de/de/p/lauters-standleuchte-braun-esche-weiss-80405073/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:13.018Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/lauters-standleuchte-braun-esche-weiss__0714123_pe729942_s5.jpg",
+    "sourceName": "LAUTERS Standleuchte - braun Esche/weiß",
+    "price": "59.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 62,
+      "depth": 62,
+      "height": 151
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 53251,
+    "sourceDimensions": {}
+  },
+  {
+    "id": "60416925",
+    "url": "https://www.ikea.com/de/de/p/kyrre-hocker-birke-60416925/",
+    "status": 200,
+    "accessedAt": "2026-12-06T11:58:13.245Z",
+    "imageSource": "https://www.ikea.com/de/de/images/products/kyrre-hocker-birke__1488024_pe1003293_s5.jpg",
+    "sourceName": "KYRRE Hocker - Birke",
+    "price": "19.99",
+    "currency": "EUR",
+    "dimensions": {
+      "width": 42,
+      "depth": 48,
+      "height": 45
+    },
+    "dimensionsSource": "Product JSON-LD where supplied; existing dated observation otherwise",
+    "delivery": "Not acquired",
+    "clearances": "Not acquired",
+    "eligibleForSolver": false,
+    "imageBytes": 58818,
+    "sourceDimensions": {
+      "width": "42 cm",
+      "depth": "48 cm",
+      "height": "45 cm"
+    }
+  }
+]

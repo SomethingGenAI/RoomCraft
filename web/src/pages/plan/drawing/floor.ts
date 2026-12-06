@@ -1,6 +1,6 @@
 import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '../model/room'
 import type { RoomDraft } from '../model/room'
-import { drawFurniture, furnitureKind } from './furniture'
+import { drawFurniture, drawProductFurniture, furnitureKind } from './furniture'
 import { roomIssues } from '../model/validation'
 import { clearanceFields, hasClearances } from '../../furnish/cataloguePreview'
 
@@ -100,7 +100,9 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.save(); ctx.translate(X(item.x_cm + item.w_cm / 2), Y(item.y_cm + item.d_cm / 2))
     ctx.rotate((original.placement?.rotation ?? 0) * Math.PI / 180); ctx.scale(s, s)
     ctx.translate(-original.w_cm / 2, -original.d_cm / 2); ctx.lineWidth = 1.2 / s
-    drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id]); ctx.restore()
+    const productId = (original as typeof original & { product_id?: string }).product_id
+    if (!drawProductFurniture(ctx, productId ?? original.label, original.w_cm, original.d_cm)) drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id])
+    ctx.restore()
   }
   for (const rect of editableRects(room)) {
     if (room.openings.some(opening => opening.id === rect.id)) continue

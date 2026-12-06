@@ -1,11 +1,13 @@
 import type { PieceShape } from '../model/room'
+import { artworkByProduct, artworkByLabel, localCatalogueEnabled } from '../../../local-catalogue/catalogue'
 
 export type FurnitureKind = 'bed' | 'desk' | 'wardrobe' | 'shelf' | 'chair' | 'armchair' | 'plant' | 'side table' | 'cabinet'
 const artwork = new Map<FurnitureKind, HTMLImageElement>()
+const productImages = new Map<string, HTMLImageElement>()
 
 /** Load the reference SVGs once; the palette and canvas share the exact same art. */
 export function loadFurniture(): Promise<void[]> {
-  return Promise.all((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table'] as const).map(kind => {
+  const standard = ((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table'] as const).map(kind => {
     let image = artwork.get(kind)
     if (!image) {
       image = new Image()
@@ -14,6 +16,12 @@ export function loadFurniture(): Promise<void[]> {
     }
     return image.decode?.().catch(() => {}) ?? Promise.resolve()
   }))
+  const products = Object.entries(localCatalogueEnabled ? { ...artworkByLabel, ...artworkByProduct } : {}).map(([id, url]) => {
+    let image = productImages.get(id)
+    if (!image) { image = new Image(); image.src = url; productImages.set(id, image) }
+    return image.decode?.().catch(() => {}) ?? Promise.resolve()
+  })
+  return Promise.all([...standard, ...products])
 }
 
 /** A name chooses an illustration, never a footprint. */
@@ -34,4 +42,11 @@ export function drawFurniture(ctx: CanvasRenderingContext2D, kind: FurnitureKind
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2 - inset, d / 2 - inset, 0, 0, Math.PI * 2)
   else ctx.roundRect(inset, inset, w - inset * 2, d - inset * 2, shape === 'rounded' ? Math.min(w, d) * .12 : 0)
   ctx.stroke()
+}
+
+/** Exact local product artwork affects rendering only, never dimensions or verification. */
+export function drawProductFurniture(ctx: CanvasRenderingContext2D, id: string, w: number, d: number): boolean {
+  const image = productImages.get(id)
+  if (!image?.complete || !image.naturalWidth) return false
+  ctx.drawImage(image, 0, 0, w, d); return true
 }

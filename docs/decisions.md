@@ -1215,6 +1215,10 @@ rooms ×3 budgets=120 requests; this does not rewrite the approved proposal's or
 [Preparation/evidence and limits](../evaluation/prefreeze.md),
 [human intake](../evaluation/test-data-intake.md).
 
+## 6 December: local furniture assets on Demo-1b
+
+Dennis requested the existing main UI and workflow with locally available retailer furniture, downloaded photos and individual Design V2 vector drawings. This branch changes only the furniture data seam and rendering; it introduces no screen layout, CSS, navigation, demo badges or controls. The local adapter is isolated from API/solver/catalogue publication; VITE_LOCAL_CATALOGUE=false restores the existing live adapters. Retailer observations, acquisition status and missing delivery/clearance review are retained in web/src/local-catalogue/sources.json. Photo rights remain unconfirmed in metadata. Local drafts never produce a verified response. No team production promotion, fit/delivery evidence, physical review or KPI result is implied.
+
 ## 5 December: classroom access password and classroom photo display (Luis, proposed)
 
 **Status: proposed by Luis, implemented on `claude/gracious-babbage-0nvdns`; needs team
