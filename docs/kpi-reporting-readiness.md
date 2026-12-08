@@ -6,6 +6,8 @@
 
 Checked **8 December 2026** against GitHub main [be94a2c][snapshot]. Each section quotes the [proposal][proposal]. Check for private team results before collecting again.
 
+**Track the remaining work in [ROO-128](https://linear.app/roomcraft/issue/ROO-128/kpi-evaluation-complete-remaining-tests-and-collect-evidence-k1-k6).** This one ticket contains the KPI checklist and evidence collection; Nam coordinates it.
+
 - **Met:** the complete target is demonstrated with the required data.
 - **Partially met:** early measurements support part of it; required tests remain.
 - **Not met:** the required assessment is unfinished. It does not mean the feature is broken.
