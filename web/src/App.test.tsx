@@ -639,6 +639,30 @@ test('requires confirmation before removing owned furniture', () => {
   expect(screen.queryByRole('button', { name: 'Edit Existing bed' })).not.toBeInTheDocument()
 })
 
+test('owned furniture can be marked for replacement after confirmation, keeps that mode on edit and can be kept again', () => {
+  render(<App />)
+  openSample()
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
+  expect(screen.getByRole('img', { name: /6 owned items/ })).not.toHaveAccessibleName(/marked for replacement/)
+  fireEvent.click(screen.getByRole('button', { name: 'Mark for replacement' }))
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+  expect(screen.getByRole('img', { name: /6 owned items/ })).not.toHaveAccessibleName(/marked for replacement/)
+  fireEvent.click(screen.getByRole('button', { name: 'Mark for replacement' }))
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Mark for replacement' }))
+  expect(screen.getByRole('img', { name: /6 owned items.*1 marked for replacement/ })).toBeInTheDocument()
+  expect(screen.getByText(/Existing furniture · Marked for replacement/)).toBeInTheDocument()
+  // A later edit of the same piece must not reset it to kept.
+  fireEvent.change(screen.getByLabelText('Width (cm)'), { target: { value: '140' } })
+  expect(screen.getByRole('img', { name: /1 marked for replacement/ })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
+  expect(screen.getByRole('button', { name: 'Keep this piece' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Keep this piece' }))
+  expect(screen.getByRole('img', { name: /6 owned items/ })).not.toHaveAccessibleName(/marked for replacement/)
+  expect(screen.getByRole('button', { name: 'Mark for replacement' })).toBeInTheDocument()
+})
+
 test('palette additions apply immediately; Undo confirms removal of owned furniture', () => {
   render(<App />)
   expect(screen.queryByRole('button', { name: /Try the 17/ })).not.toBeInTheDocument()

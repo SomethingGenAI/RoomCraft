@@ -79,7 +79,7 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
   } else if (kind === 'reserved') {
     next.keep_free_zones = replaceOrAdd(next.keep_free_zones, rect)
   } else {
-    next.owned_items = replaceOrAdd(next.owned_items, { id, label, w_cm: rect.w_cm, d_cm: rect.d_cm, height_cm: number('height'), mode: 'fixed', front_clearance_cm: owned?.front_clearance_cm ?? 0, placement: { x_cm: rect.x_cm, y_cm: rect.y_cm, rotation: owned?.placement?.rotation ?? 0 } })
+    next.owned_items = replaceOrAdd(next.owned_items, { id, label, w_cm: rect.w_cm, d_cm: rect.d_cm, height_cm: number('height'), mode: owned?.mode ?? 'fixed', front_clearance_cm: owned?.front_clearance_cm ?? 0, placement: { x_cm: rect.x_cm, y_cm: rect.y_cm, rotation: owned?.placement?.rotation ?? 0 } })
     const shape = data.get('shape')
     if (shape === 'rectangle' || shape === 'rounded' || shape === 'oval') next.piece_shapes = { ...next.piece_shapes, [id]: shape }
   }

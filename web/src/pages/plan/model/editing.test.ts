@@ -21,6 +21,16 @@ test.each(['door', 'window', 'radiator'] as const)('editing %s dimensions preser
   expect(roomIssue(next)).toBe('')
 })
 
+test.each(['fixed', 'replace'] as const)('editing an owned piece keeps its %s mode', mode => {
+  const room = createRoom(false)
+  room.owned_items = [{ id: 'bed', label: 'Bed', w_cm: 100, d_cm: 205, height_cm: 88, mode, placement: { x_cm: 120, y_cm: 50, rotation: 0 } }]
+  const data = new FormData()
+  for (const [name, value] of Object.entries({ label: 'Bed', width: 90, depth: 200, height: 88 })) data.set(name, String(value))
+  const next = readPiece(room, { kind: 'furniture', id: 'bed' }, data)
+  if (typeof next === 'string') throw new Error(next)
+  expect(next.owned_items[0]).toMatchObject({ mode, w_cm: 90, placement: { x_cm: 120, y_cm: 50 } })
+})
+
 test('quarter-turns work in both directions and four turns restore the exact position', () => {
   const room = createRoom(false)
   room.owned_items = [{ id: 'bed', label: 'Bed', w_cm: 100, d_cm: 205, height_cm: 88, mode: 'fixed', placement: { x_cm: 120, y_cm: 50, rotation: 0 } }]
