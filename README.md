@@ -8,6 +8,9 @@ The LLM selects products and preferences; a solver places them and code verifies
 
 ## Status and starting point
 
+**[KPI evidence and remaining evaluation work](docs/kpi-reporting-readiness.md)** —
+proposal targets, reportable results, evidence files and the human/engineering handoff.
+
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
 [schema](schema/README.md) and [planning engine](solver/README.md) now support the implemented
 [database → Picks → Furnish flow](docs/live-catalogue.md): source catalogue browsing, exact colour
