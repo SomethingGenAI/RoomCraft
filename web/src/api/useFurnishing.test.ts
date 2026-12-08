@@ -259,3 +259,61 @@ test('a style change reinterprets taste while retaining the current chat require
   expect(request.wishes).toContain('Add a chair')
   expect(request.must_have).toEqual(['desk', 'chair'])
 })
+
+test('chat pins and unpins an existing desk without regenerating the room', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  const pieces = result.current.pieces
+  await act(() => result.current.generate('Please pin my desk'))
+  expect(result.current.pins).toEqual(['catalogue_desk'])
+  expect(result.current.response?.status).toBe('verified')
+  expect(result.current.pieces).toEqual(pieces)
+  await act(() => result.current.generate('Unpin my desk'))
+  expect(result.current.pins).toEqual([])
+  expect(result.current.response?.status).toBe('verified')
+  expect(result.current.pieces).toEqual(pieces)
+  expect(checkPlan).toHaveBeenCalledTimes(2)
+  expect(planRoom).toHaveBeenCalledTimes(1)
+  expect(interpretWishes).toHaveBeenCalledTimes(1)
+})
+
+test('a compound chat edit sends the new pins atomically with the remaining instruction', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  await act(() => result.current.generate('Pin my desk and add a lamp'))
+  const request = vi.mocked(planRoom).mock.calls[1][0]
+  expect(request.previous?.change_request).toBe('add a lamp')
+  expect(request.previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+  // The fake verified response omitted the requested pin. Neither half may be committed.
+  expect(result.current.response).toBeNull()
+  expect(result.current.pins).toEqual([])
+  expect(result.current.message).toMatch(/requested pins/)
+})
+
+test('an unknown chat pin target leaves the verified layout intact', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  let reply = ''
+  await act(async () => { reply = await result.current.generate('Pin my sofa') })
+  expect(reply).toMatch(/Name a piece/)
+  expect(result.current.response?.status).toBe('verified')
+  expect(result.current.pins).toEqual([])
+  expect(checkPlan).not.toHaveBeenCalled()
+  expect(planRoom).toHaveBeenCalledTimes(1)
+})
+
+test('a verified compound edit carries the pin into later planning requests', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  vi.mocked(planRoom).mockImplementation(async request => {
+    const response = verified(request)
+    const desk = response.plan!.items[0] as CatalogueItem
+    desk.pinned = request.previous?.pinned_item_ids?.includes(desk.id)
+    return response
+  })
+  await act(() => result.current.generate('Add a lamp but keep my desk in place'))
+  expect(result.current.pins).toEqual(['catalogue_desk'])
+  expect(vi.mocked(planRoom).mock.lastCall?.[0].previous?.change_request).toBe('Add a lamp')
+  await act(() => result.current.generate())
+  expect(vi.mocked(planRoom).mock.lastCall?.[0].previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+})
