@@ -177,12 +177,12 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         }
         if (!profile) throw new Error('Wish interpretation is unavailable.')
         const nextProfile = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
-        if (!pinEdit) profileCache.current = nextProfile
+        if (!previous || !change) profileCache.current = nextProfile
         request = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
           budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
           ...(previous ? { previous: { plan: previous, pinned_item_ids: pins, change_request: change ?? null } } : {}) }
         response = await planRoom(request, controller.signal)
-        if (pinEdit) editedProfile = nextProfile
+        if (previous && change) editedProfile = nextProfile
       }
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       if (response.status === 'verified') {

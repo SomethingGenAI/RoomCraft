@@ -317,3 +317,15 @@ test('a verified compound edit carries the pin into later planning requests', as
   await act(() => result.current.generate())
   expect(vi.mocked(planRoom).mock.lastCall?.[0].previous?.pinned_item_ids).toEqual(['catalogue_desk'])
 })
+
+test('a rejected catalogue edit cannot become an unchecked wish on retry', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  vi.mocked(planRoom).mockResolvedValueOnce({ status: 'not_verified', reason: 'Edit failed verification.', plan: null })
+  await act(() => result.current.generate('Swap my desk for a smaller one'))
+  expect(result.current.response).toBeNull()
+  await act(() => result.current.generate())
+  const retry = vi.mocked(planRoom).mock.lastCall![0]
+  expect(retry.previous?.change_request).toBeNull()
+  expect(retry.wishes).not.toContain('Swap my desk for a smaller one')
+})

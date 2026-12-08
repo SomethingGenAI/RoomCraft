@@ -1244,3 +1244,23 @@ Production cost settings were also added on 5 December so recommendations and pl
 could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` (from the
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
+
+## 8 December 2026 — verifying Furnish catalogue edits
+
+Implemented on PR #68, pending team review. Zishan/Ishani own the Furnish and agent
+integration (B). Nam owns the catalogue and verified alternative boundary (A).
+
+For changes to an existing selection, the edit interpreter identifies the operations.
+Code compares each proposed selection with the current catalogue snapshot and repeats
+that comparison on the plan returned by solver recovery. An addition must introduce a
+matching new product. A removal must drop its target. A swap must replace its target
+within the same category. All other products must remain. Explicit pins preserve the
+product and pose, while “keep my bed” in a selection edit preserves the bed. When a
+change cannot be verified, Furnish keeps the last verified plan and edit history.
+
+“Smaller” compares both floor dimensions after sorting them. Neither may grow and
+at least one must shrink. “Larger” applies the reverse comparison. A cheaper swap in a
+compound edit compares merchandise prices because adding another item can raise the
+total. The single cheaper swap also checks the delivered total. Similar and different
+style swaps use the eligible products’ catalogue style tags. The usual solver, walkway
+and budget checks still apply to the complete result.
