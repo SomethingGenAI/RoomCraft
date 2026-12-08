@@ -5,6 +5,7 @@ import { PlanIcon } from './PlanIcon'
 import { FurniturePreview } from './FurniturePalette'
 import { Measurement } from './Measurement'
 import type { ElementSelection as Selection } from '../model/elements'
+import { ConfirmDialog } from '../../../components/ConfirmDialog'
 
 type Props = {
   mock?: boolean
@@ -18,10 +19,12 @@ type Props = {
 export function PieceForm({ mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
+  const [confirmReplace, setConfirmReplace] = useState(false)
   const { opening, owned, label, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
   const kind = selection.kind
   const onWall = kind === 'door' || kind === 'window' || kind === 'radiator'
   const shape = room.piece_shapes?.[selection.id ?? '']
+  const replacing = owned?.mode === 'replace'
 
   useEffect(() => {
     for (const [name, value] of Object.entries({ width, depth, height, x, y, right, bottom })) {
@@ -29,6 +32,13 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       if (input) input.value = String(value)
     }
   }, [width, depth, height, x, y, right, bottom])
+
+  /** Replacement leaves the piece out of planning, so marking it needs confirmation; keeping it does not. */
+  function setMode(mode: 'fixed' | 'replace') {
+    if (!owned) return
+    onSave({ ...room, owned_items: room.owned_items.map(item => item.id === owned.id ? { ...item, mode } : item) })
+    setConfirmReplace(false)
+  }
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement
@@ -48,7 +58,7 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
   return <form ref={form} onSubmit={event => event.preventDefault()} onChange={applyEdit}>
     {!compact && <div className="selected-head">
       <span className="selected-thumb">{owned ? <FurniturePreview name={label} width={width} depth={depth} height={height} shape={shape} /> : <PlanIcon name={kind} />}</span>
-      <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
+      <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? `Existing furniture${replacing ? ' · Marked for replacement' : ''}` : 'Room element'}</small></div>
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
     {owned && !compact && <fieldset className="property-section"><legend>Planning details</legend>
@@ -59,6 +69,12 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       <div className="field"><span>Access sides needed</span>{(['front', 'left', 'back', 'right'] as const).map(side => <label key={side}>
         <input type="checkbox" name="owned_access" value={side} defaultChecked={room.owned_item_info?.[owned.id]?.access_sides?.includes(side) ?? false} />{side}
       </label>)}</div>
+      <div className="field"><span>Keep or replace</span>
+        <small>{replacing ? 'Marked for replacement: left out of the plan, so its space is free for new furniture.' : 'Kept where it is: the plan works around it.'}</small>
+        {replacing
+          ? <button type="button" className="room-link" onClick={() => setMode('fixed')}>Keep this piece</button>
+          : <button type="button" className="room-link" onClick={() => setConfirmReplace(true)}>Mark for replacement</button>}
+      </div>
     </fieldset>}
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
@@ -90,5 +106,8 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
     </div></fieldset>}
     {!owned && <button className="room-link" type="button" onClick={onClose}>Room measurements<PlanIcon name="right" /></button>}
     <p className="field-error" role={error ? 'alert' : undefined}>{error}</p>
+    {owned && confirmReplace && <ConfirmDialog title={`Replace ${label}?`}
+      description="It stays in your room list but is left out of the plan, and its space is freed for new furniture. You can keep it again later."
+      action="Mark for replacement" onConfirm={() => setMode('replace')} onCancel={() => setConfirmReplace(false)} />}
   </form>
 }

@@ -66,6 +66,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
   const [grid, setGrid] = useState(true)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
+  const replacing = room.owned_items.filter(item => item.mode === 'replace').length
   const active = editableRects(room).find(item => item.id === selected)
   const activeFurniture = room.owned_items.find(item => item.id === selected) as CataloguePreviewItem | undefined
   const clearanceHelp = activeFurniture ? !hasClearances(activeFurniture) ? 'Access and use space unavailable.' :
@@ -155,7 +156,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
     <div className="surface" hidden={photoOnly}><canvas ref={canvas} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
-      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
+      role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${replacing ? `${replacing} marked for replacement. ` : ''}${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
       {viewMode === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
         <RoomView3D room={room} saved={saved} selected={selected} onSelect={onSelect} onPreview={onPreview} onCommit={onCommit}
           onKeyDown={moveWithKeys} canDrop={canDrop} onDropAt={dropAt}
