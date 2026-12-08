@@ -2,6 +2,8 @@
 
 **K1–K6: 0 met, 3 partially met, 3 not met, based on published evidence.** Working features and early tests exist; the required final measurements and user studies are incomplete.
 
+**Current evaluation target, confirmed by Nam on 8 December:** **30 synthetic +10 tape-measured rooms =40 rooms ×3 budgets =120 test requests**. This expands the original proposal's 90-request minimum; it is a target, not a completed result. [Decision][sample-decision]
+
 Checked **8 December 2026** against GitHub main [be94a2c][snapshot]. Each section quotes the [proposal][proposal]. Check for private team results before collecting again.
 
 - **Met:** the complete target is demonstrated with the required data.
@@ -32,6 +34,8 @@ A **plan** is the furniture list plus its positions. In the **AI-only experiment
 **Proposal — Fit validity:**
 
 > 100 % of shown plans pass an independent geometry checker on 30 test rooms × 3 budget levels; the failure rate of the LLM-only variant is reported for comparison. In addition, plans for 5 real rooms are checked physically (positions marked on the floor with tape) and deviations are reported.
+
+**Current scope:** apply this check to the expanded set of **40 rooms and 120 requests**. The quoted 30-room requirement is preserved as the original proposal wording. Both planning methods use the same 120 cases, each comprising one room and one budget.
 
 **Computer test:** 20 generated rooms × budgets of €250, €500 and €900 = **60 requests**. The script supplied an **invented bed, desk, chair and optional wardrobe**, with fixed dimensions and prices in the [test-product file][test-products]. These were not IKEA products. Gemini was not called; code arranged the items and could remove the wardrobe. **60/60 requests produced passing plans.** [Results][engine]
 
@@ -127,9 +131,9 @@ The [reported score][wish-result] is **38 of 41 checked facts correct (93%), acr
 
 ## Prepared data: what is ready?
 
-A **synthetic room** is a computer-generated floor plan. A **measured room** comes from tape measurements of an actual room. The proposal minimum is **10 measured +20 synthetic rooms ×3 budgets =90 requests**. Nam's expansion is **10 measured +30 synthetic =120 requests**. One request means one room at one budget.
+A **synthetic room** is a computer-generated floor plan. A **measured room** comes from tape measurements of an actual room. **Our current standard is 30 synthetic +10 measured rooms, each at three budgets: 120 requests.** The original proposal minimum was 20 synthetic +10 measured: 90 requests. One request means one room at one budget.
 
-The [files for 30 rooms and 90 requests][preparation] are prepared: **0 reviewed, 0 frozen, 0 evaluated**. Humans must check and approve them; freezing keeps approved files unchanged until final evaluation. These zeroes concern the new test set. The earlier 60 results used 20 different development rooms for building/debugging.
+The [files for 30 synthetic rooms and 90 requests][preparation] are prepared: **0 reviewed, 0 frozen, 0 evaluated**. The ten measured rooms add the remaining **30 requests**. Humans must check and approve the inputs; freezing keeps approved files unchanged until final evaluation. These zeroes concern the new test set. The earlier 60 results used 20 different development rooms for building/debugging.
 
 The **ten measured rooms** supply real room inputs. The **five physical layout checks** use five of those rooms; they do not require five additional rooms.
 
@@ -161,3 +165,4 @@ Another [data check][source] is unfinished: 20 original layouts passed the datas
 [app-tool]: ../eval/agent_planning_dev.py
 [comparison]: ../evaluation/final-comparison.md
 [test-products]: https://github.com/SomethingGenAI/RoomCraft/blob/be94a2c432ca4ebee5dd3571037d90c191917593/evaluation/data/synthetic-engine-profile.json
+[sample-decision]: decisions.md#8-december-2026--current-evaluation-sample-nam
