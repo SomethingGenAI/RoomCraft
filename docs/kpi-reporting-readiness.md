@@ -1,96 +1,110 @@
 # KPI status: what is done and what we still need
 
-**Based on published evidence: K1–K6 have 0 met, 3 partially met, 3 not met.** We have working software and useful early tests, but the required final evaluation and human studies are incomplete.
+**Published evidence: 0 KPIs met, 3 partially met, 3 not met.** Software is implemented, but the full proposal evaluation and human studies are incomplete.
 
-Checked **8 December 2026** against GitHub main [be94a2c][snapshot] and [proposal §§6/8][proposal]. The results below come from published evidence; ask teammates for any newer private records before collecting again.
+Checked **8 December 2026** against GitHub main [be94a2c][snapshot] and [proposal §§6/8][proposal]. Check for newer private team results before collecting again.
 
-- **Met:** the full proposal target has been demonstrated with the required data.
-- **Partially met:** relevant early measurements exist, but required coverage or checks are missing.
-- **Not met:** the required assessment has not been completed. This status does not say the feature is broken.
+- **Met:** the complete target is demonstrated with the required data.
+- **Partially met:** early measurements support part of the target; required tests remain.
+- **Not met:** the required assessment is unfinished. This does not mean the feature is broken.
 
 ## Quick overview
 
 | KPI | Status | Main work still required |
 | --- | --- | --- |
-| **K1 — Furniture fits** | **Partially met** | Same-input RoomCraft/LLM-only evaluation and five physical room checks. |
-| **K2 — A plan is found** | **Partially met** | Measure current app success on the full test set, including recovery rounds. |
-| **K3 — Edits work correctly** | **Not met** | Execute 40 commands; two teammates rate every outcome. |
-| **K4 — Style and layout match** | **Not met** | User ratings, blind comparison and independent CLIP scores. |
-| **K5 — Easier to use** | **Not met** | Five eligible users, comparison with their usual method and SUS questionnaire. |
-| **K6 — Fast and affordable** | **Partially met** | Complete first-plan/edit timings and API costs on the current app. |
+| **K1 — Furniture fits** | **Partially met** | Compare both planning methods on the same inputs; check five rooms physically. |
+| **K2 — A plan is found** | **Partially met** | Measure current app success, including failed requests and recovery rounds. |
+| **K3 — Edits work correctly** | **Not met** | Execute 40 commands; two teammates rate each result. |
+| **K4 — Style and layout match** | **Not met** | User ratings, comparison without method labels, and CLIP scores. |
+| **K5 — Easier to use** | **Not met** | Five target users; time their usual approach and collect a usability questionnaire. |
+| **K6 — Fast and affordable** | **Partially met** | Measure complete first-plan/edit processing time and API cost. |
+
+## How RoomCraft normally makes a plan
+
+1. **AI (Gemini)** interprets wishes and chooses real catalogue furniture.
+2. **Solver:** code calculates where each item goes while respecting room and budget rules.
+3. **Checker:** separate code checks the finished plan for collisions, access and cost. Only a passing plan may be shown.
+
+A plan means selected furniture **plus its positions**. The experiments below sometimes test only part of this flow; their results must say which part was tested.
 
 ## What each KPI means
 
-### K1 — Does the furniture actually fit? · Partially met
+### K1 — Does the furniture fit? · Partially met
 
-This checks whether a displayed plan respects walls, door swings, furniture access and budget. **Target:** 100% pass the independent checker on 30 rooms ×3 budgets; compare LLM-only failures and physically check five rooms.
+**Target:** all shown plans pass the checker on 30 rooms ×3 budgets. Report AI-without-solver failures and physically check five real rooms.
 
-**What we have:** [60/60 engine plans][engine] passed verification and a repeat check on 20 development rooms with four synthetic products. Repeating the same checker confirms consistency; physical fit is still untested. A separate [LLM-only test][baseline] passed **0/3**, using one room. “LLM-only” means the same model proposes a layout without our solver.
+**Computer test:** 20 generated rooms were each tested at €250, €500 and €900: **60 requests**. A script supplied **four invented furniture records: bed, desk, chair and optional wardrobe**. Their fixed dimensions, prices and clearances are in the [test-product file][test-products]; they are not IKEA products. There was no Gemini call. The solver arranged the supplied items; a recovery rule could drop the optional wardrobe after an unsuccessful attempt. The checker accepted **60/60 finished plans**. [Results][engine]
 
-**What remains:** test both methods on identical frozen rooms, wishes, budgets and products. In five measured rooms, mark furniture positions on the floor with tape and compare planned versus measured distances. The 60 and three requests are different samples; they cannot support a direct comparison.
+**Why check twice?** After a plan passed, the test ran the same checking function again on that unchanged plan and room. All passed again. This checks consistency of the software result; it adds no new real-world measurement.
+
+**Physical testing:** No tape measurements checking these layouts in actual rooms are published.
+
+**AI-only experiment ("LLM-only" in the proposal):** Gemini was asked to choose positions itself for the invented furniture, instead of using the solver. The checker scored its answers without repairing them: **0/3 passed**, one room at three budgets. [Results][baseline]
+
+**Next:** run both methods on the same rooms, wishes, budgets and catalogue, then tape-mark furniture footprints in five measured rooms and compare planned versus actual distances. The 60-request and three-request tests cannot establish a direct comparison.
 
 ### K2 — How often do we get a usable plan? · Partially met
 
-K1 checks the correctness of displayed plans; K2 counts how often a request produces a plan at all. **Target:** ≥90% succeed within budget and three revision rounds, keeping required/owned items; otherwise explain the conflict. Report first rejections and recoveries by round, rule versus agent.
+K1 checks plans that were produced; K2 also counts requests that produced nothing. **Target:** ≥90% get a valid, affordable plan within three revisions, keeping required/owned pieces; otherwise explain the conflict. Report failed first proposals and successful recovery by rule/AI and round.
 
-**What we have:** engine **60/60**, comprising 38 initial successes and 22 after a rule removed an optional item. The [real-agent development run][agent] succeeded on **7/8 ordinary requests (87.5%)**—below 90% in this small sample.
+**Evidence:** the computer test above had **38 first-attempt successes and 22 after removing the optional wardrobe**. A [separate test with Gemini and real catalogue products][agent] succeeded on **7/8 normal furnishing requests (87.5%)**. It used different inputs and cannot be combined with the 60-request result.
 
-**What remains:** evaluate the current full app, keeping failed requests in the count. Correct a reporting ambiguity: its three “agent resolutions” are unsuccessful attempts on one failed request; **zero requests were successfully rescued by agent revision** in that run.
+**Next:** evaluate the current full app and retain every failure. The saved summary's three “agent resolutions” were three attempts on one request that still failed, not three rescued plans. Count successful recoveries from final outcomes.
 
 ### K3 — Does a chat edit do what was requested? · Not met
 
-For “make the desk cheaper and keep my bed”, check that the price falls, the bed stays, and the resulting plan passes verification. **Target:** ≥85% of 40 commands executed correctly, rated by two teammates; this means at least **34/40** successes under the agreed scoring rule.
+For “make the desk cheaper and keep my bed”, the final desk must cost less, the bed must stay, and the plan must still pass checks. **Target:** ≥85% of 40 commands, independently rated by two teammates: at least **34/40** successes under the agreed scoring rule.
 
-**What we have:** edit implementation and tests. [50/50 one-room diagnostic responses][edit-diagnostic] interpreted a cheaper edit correctly; they did not measure the required 40 executed edits.
+**Evidence:** [50/50 repeated responses in one test room][edit-diagnostic] gave usable AI instructions identifying the item and a cheaper swap. This checked interpretation, not whether 40 different edits actually produced the intended room changes.
 
-**What remains:** obtain the 40 supplied commands, starting plans and expected changes. Run each through the app, retain failures and have two people independently rate every result.
+**Next:** obtain 40 commands, their starting plans and expected changes; execute them, save results/failures and collect both ratings.
 
-### K4 — Do people like the style and layout? · Not met
+### K4 — Does the room match the user's taste? · Not met
 
-**Target:** average style and layout ratings ≥4/5, preference over LLM-only in a blind comparison, and a higher mean CLIP score. CLIP is a separate model measuring image/text similarity; human ratings judge the finished room.
+**Target:** average style and layout ratings ≥4/5; people prefer RoomCraft over AI-only selection without knowing which is which. RoomCraft must also score higher using **CLIP**, a separate model comparing furniture photos with the requested style text.
 
-**What we have:** [catalogue retrieval tests][retrieval], with a relevant product first in 8/8 queries where a labelled match existed. Required room ratings and paired CLIP results are missing.
+**Evidence:** [catalogue search tests][retrieval] put a matching product first in eight searches where a matching item existed. This measures finding individual furniture, not whether people like the furnished room. Room ratings and the required CLIP comparison are missing.
 
-**What remains:** compare selections from the same brief/catalogue. Show both as valid layouts without revealing which method made them; collect style, layout and preference answers and [calculate CLIP comparisons][comparison]. Preserve original baseline failures even if its unchanged furniture selection is separately arranged for display; record unavailable pairs.
+**Next:** generate selections for the same room, wish and budget. Display both as valid layouts, hide method names, and collect ratings/preference plus [CLIP scores][comparison]. Keep original AI-only failures recorded; arranging its unchanged selection for the display must not erase those failures.
 
-### K5 — Is RoomCraft easier than the usual approach? · Not met
+### K5 — Is it easier than the user's usual method? · Not met
 
-**Target:** at least five eligible users reach a plan they would buy faster than with their usual method, and average SUS ≥70/100. SUS is a standard ten-question usability questionnaire.
+**Target:** ≥5 eligible users reach a plan they would buy faster than with their usual method; average **SUS ≥70/100**. SUS is a standard ten-question usability questionnaire.
 
-**What we have:** [instructions and blank forms][human]; no completed qualifying study was found.
+**Evidence:** [blank forms and instructions][human] exist; no completed qualifying study was found.
 
-**What remains:** recruit students, trainees or early employees moving into a Munich room, or who moved within 12 months. Give both methods the same room, taste and budget; vary which is tried first. Record time, completion, failures, SUS answers and feedback. Each RoomCraft session includes two edits and can also collect K4 ratings.
+**Next:** recruit students, trainees or early employees moving into a Munich room, or who moved within 12 months. Give both methods the same room, taste and budget; vary which is tried first. Record time, completion, failures, SUS and feedback. Each RoomCraft session includes two edits and can also collect K4 ratings.
 
 ### K6 — Is it fast enough, and what does the AI cost? · Partially met
 
-**Target:** median ≤120 seconds to the first plan, ≤30 seconds per edit, and API cost ≤€0.50/plan. Median is the middle result across repeated requests.
+**Target:** median ≤120 seconds to the first plan, ≤30 seconds per edit; API cost ≤€0.50/plan. Median means sorting the recorded times and taking the middle value.
 
-**What we have:** the [13-case agent run][agent] recorded median **5.65 seconds** and estimated median **€0.0078/request**. It included refusals/safety cases and started with wishes already interpreted. It predates the latest integration.
+**Evidence:** [13 earlier planning requests][agent] recorded median **5.65 seconds** and estimated median **€0.0078/request**. These included failed/refused requests and started after wishes were interpreted. They predate the latest app changes.
 
-**What remains:** time the current complete first-plan and edit flows. Include wish interpretation, embeddings, generation, retries/fallbacks and verification. Record all attempts; distinguish known, estimated and unknown costs. The old planning-stage median cannot establish the full first-plan/edit target.
+**Next:** measure the complete first-plan and edit processing, including wish interpretation, catalogue/style search, AI calls, retries and layout checks. Count generation and style-search API costs. Agree timer boundaries and record incomplete requests and unknown costs; the earlier planning-stage figures alone do not establish this target.
 
 ## Three additional proposal checks
 
 | Check | Status and remaining work |
 | --- | --- |
-| **Explanation numbers: 100% correct** | **Not met:** [renderer/auditor][explanations] exist, but the required application accuracy result is missing. Check saved totals/distances, units and item identities against verification, including conflicts. |
-| **Wish extraction: ≥90% on 40 labelled wishes** | **Partially met:** [latest reported dev score][wish-result] is **38/41 fields (93%) across 22 cases**. Fields are extracted facts, not whole wishes. Still need 40 human-written wishes, reviewed expected answers and actual app-output scoring. |
-| **Cheaper alternatives: ≥4/5 style on 20 products, all cheaper and fitting** | **Not met:** [search/audit tools][alternatives] exist; the 20-product rated study is missing. Collect ratings and retain failed searches or fewer-than-three offers. |
+| **Explanation numbers: 100% correct** | **Not met:** [code/tests][explanations] exist, but the complete app assessment is missing. Save user explanations and check every amount/distance, unit and furniture reference against the verifier's result. |
+| **Wish interpretation: ≥90% on 40 labelled wishes** | **Partially met:** [38/41 facts correct (93%) across 22 inputs][wish-result]. A fact is one extracted requirement, such as needing a desk; an input can check several facts. Still need 40 human wishes, agreed expected answers and scoring of actual app responses. |
+| **Cheaper alternatives: ≥4/5 style on 20 products; all cheaper and fitting** | **Not met:** [tools][alternatives] exist; the rated study is missing. For 20 products, test up to three replacements and have people rate similarity to the original. Retain unavailable offers and failed searches. |
 
-## What data is already prepared?
+## Prepared data and the handoff
 
-Proposal minimum: **10 measured +20 synthetic rooms ×3 budgets =90 requests**. Nam's expanded plan: **10 measured +30 synthetic =120 requests**. [Thirty synthetic rooms/90 requests are prepared][preparation], but **0 reviewed, 0 frozen, 0 evaluated**. “Frozen” means the agreed test data is kept unchanged until final evaluation. Keep development/tuning cases separate.
+A synthetic room is a computer-generated floor plan. A real room needs actual tape measurements. Proposal minimum: **10 real +20 synthetic rooms ×3 budgets =90 requests**. Nam expanded this to **10 real +30 synthetic =120 requests**.
 
-The ten measured rooms remain required. Also resolve or report the [source-layout validation gap][source]: 20/20 passed the source's rules; our checker passed 5/9 converted layouts, and 11/20 could not be represented. Conversion and access-rule differences need review.
+[30 synthetic rooms/90 requests are prepared][preparation]: their files exist, but **0 reviewed, 0 frozen, 0 evaluated**. “Frozen” means the agreed test files stay unchanged until final evaluation; development cases remain separate. The ten measured rooms are still required.
 
-## Small handoff
+**Another data check remains:** [20 original dataset layouts][source] passed the dataset's rules. After conversion to RoomCraft's format, only nine could be checked and five passed; eleven could not be represented. Review rounding and different access rules before claiming this validation is complete.
 
-1. **A with agents:** locate existing evidence, validate inputs, correct success counting and rehearse existing [engine][engine-tool], [application][app-tool] and comparison/scoring tools on development data. Record the exact app, catalogue, model and prompt versions used.
-2. **B:** coordinate the actual app request/edit formats, explanation outputs and blind comparison display.
-3. **Humans:** supply ten measured rooms, five physical checks, 40 human-written wishes, 40 supplied edits, two edit raters and at least five eligible users. Use the [collection forms][human]; these observations cannot be invented by agents.
-4. **Together:** agree scoring and failure handling, review/freeze the test set, then authorize final runs with an API spend cap. Report each KPI's target, result, number tested, evidence and limitations.
+1. **A with agents:** locate existing evidence, validate inputs and prepare existing [solver tests][engine-tool], [full-app tests][app-tool] and comparison/scoring tools. Record app, catalogue, model and prompt versions.
+2. **B:** coordinate app request/edit formats, explanation outputs and the comparison display.
+3. **Humans:** ten measured rooms, five physical checks, 40 human-written wishes, 40 supplied edits, two edit raters and five eligible users. Use the [forms][human].
+4. **Together:** agree scoring, freeze reviewed inputs, authorize final runs with a spend cap, and report targets/results with sample counts, sources and limitations.
 
-**GenAI acknowledgement:** Nam Tran used Codex (gpt-6-astra planning, gpt-6.1-sol drafting/revision). Human review is pending. This document adds no evaluation result or authorization to run frozen data.
+**GenAI acknowledgement:** Nam Tran used Codex (gpt-6-astra planning, gpt-6.1-sol drafting/revision). Human review is pending. This document supplies no new evaluation result or final-run authorization.
 
 [snapshot]: https://github.com/SomethingGenAI/RoomCraft/tree/be94a2c432ca4ebee5dd3571037d90c191917593
 [proposal]: proposal.md#6-key-deliverables--kpis
@@ -108,3 +122,4 @@ The ten measured rooms remain required. Also resolve or report the [source-layou
 [engine-tool]: ../evaluation/final.md
 [app-tool]: ../eval/agent_planning_dev.py
 [comparison]: ../evaluation/final-comparison.md
+[test-products]: https://github.com/SomethingGenAI/RoomCraft/blob/be94a2c432ca4ebee5dd3571037d90c191917593/evaluation/data/synthetic-engine-profile.json
