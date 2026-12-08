@@ -1,5 +1,18 @@
 # Decisions
 
+## 8 December 2026 — current evaluation sample (Nam)
+
+Nam confirmed the 3 December expansion as the current evaluation target:
+**30 synthetic +10 tape-measured real rooms =40 rooms ×3 budgets =120 test cases**,
+each comprising one room and one budget. RoomCraft and the LLM-only comparison use these cases separately.
+The original proposal minimum was 20 synthetic +10 real rooms =90 cases; preserve
+its wording and label the expanded scope alongside it in the [KPI handoff](kpi-reporting-readiness.md).
+
+The 30 synthetic rooms supply 90 prepared requests; the ten real rooms add 30.
+Preparation does not establish human review, freezing or evaluation. The separate
+development benchmark of 20 rooms and 60 requests, and its historical results, stay unchanged.
+This confirmation labels the current plan; it does not run or approve final evaluation.
+
 ## 5 December 2026 — scheduled search recovery (Nam)
 
 Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
