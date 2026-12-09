@@ -15,7 +15,8 @@ from fastapi.testclient import TestClient
 
 from roomcraft_api import llm_client as client_module
 from roomcraft_api.api_cost import PlanCostLedger
-from roomcraft_api.config import Settings, get_settings
+from roomcraft_api.catalogue_routes import get_current_catalogue
+from roomcraft_api.config import REPO_ROOT, Settings, get_settings
 from roomcraft_api.intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
     DISLIKE_TO_ATTRIBUTE_TAGS,
@@ -33,6 +34,7 @@ from roomcraft_api.llm import (
 )
 from roomcraft_api.llm_client import GeminiClient
 from roomcraft_api.main import app
+from roomcraft_schema import CatalogueFile
 
 
 class FakeLLM:
@@ -61,6 +63,12 @@ def extraction(**fields: object) -> str:
     return json.dumps({"reply": "Sounds like a calm study room.", **fields})
 
 
+def repo_catalogue() -> tuple[CatalogueFile, None]:
+    """Stands in for the database catalogue; intake reads only its products."""
+    path = REPO_ROOT / Settings(_env_file=None).catalogue_path
+    return CatalogueFile.model_validate_json(path.read_bytes()), None
+
+
 @pytest.fixture
 def use() -> Iterator[Use]:
     settings = Settings(
@@ -72,6 +80,7 @@ def use() -> Iterator[Use]:
     def install(llm: FakeLLM) -> TestClient:
         app.dependency_overrides[get_llm] = lambda: llm
         app.dependency_overrides[get_settings] = lambda: settings
+        app.dependency_overrides[get_current_catalogue] = repo_catalogue
         return TestClient(app)
 
     yield install
@@ -232,6 +241,7 @@ def test_exhausted_malformed_retries_are_logged_as_a_failure(
 
 def test_unconfigured_model_returns_503() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
+    app.dependency_overrides[get_current_catalogue] = repo_catalogue
     try:
         response = TestClient(app).post("/api/intake/messages", json={"wishes": ["hi"]})
     finally:
@@ -678,6 +688,7 @@ def test_non_stop_json_returns_http_error_without_profile(
     llm, settings, sent = _real_client([answer])
     app.dependency_overrides[get_llm] = lambda: llm
     app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_current_catalogue] = repo_catalogue
     try:
         with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
             response = post(TestClient(app))
