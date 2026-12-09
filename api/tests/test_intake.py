@@ -11,12 +11,13 @@ from typing import Any, get_args
 
 import httpx
 import pytest
+from catalogue_fixtures import REPO_CATEGORIES, repo_catalogue
 from fastapi.testclient import TestClient
 
 from roomcraft_api import llm_client as client_module
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.catalogue_routes import get_current_catalogue
-from roomcraft_api.config import REPO_ROOT, Settings, get_settings
+from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
     DISLIKE_TO_ATTRIBUTE_TAGS,
@@ -34,7 +35,6 @@ from roomcraft_api.llm import (
 )
 from roomcraft_api.llm_client import GeminiClient
 from roomcraft_api.main import app
-from roomcraft_schema import CatalogueFile
 
 
 class FakeLLM:
@@ -61,12 +61,6 @@ Use = Callable[["FakeLLM"], TestClient]
 
 def extraction(**fields: object) -> str:
     return json.dumps({"reply": "Sounds like a calm study room.", **fields})
-
-
-def repo_catalogue() -> tuple[CatalogueFile, None]:
-    """Stands in for the database catalogue; intake reads only its products."""
-    path = REPO_ROOT / Settings(_env_file=None).catalogue_path
-    return CatalogueFile.model_validate_json(path.read_bytes()), None
 
 
 @pytest.fixture
@@ -306,7 +300,7 @@ def test_catalogue_terms_use_the_given_snapshot_categories() -> None:
     terms = catalogue_terms(profile, available={"wardrobe", "clothes_rail", "shelf"})
     assert terms.categories == ["wardrobe", "shelf"]
     assert terms.unsupported_categories == ["desk"]
-    empty = catalogue_terms(WishProfile())
+    empty = catalogue_terms(WishProfile(), available=REPO_CATEGORIES)
     assert (empty.categories, empty.unsupported_categories, empty.disliked_attribute_tags) == (
         [],
         [],
@@ -510,7 +504,13 @@ def test_malformed_retry_cannot_bypass_the_allowance(caplog: pytest.LogCaptureFi
     spend = PlanCostLedger(Decimal("0.015"))  # one attempt fits, the retry does not
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(SpendLimitReached):
-            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+            run_intake(
+                IntakeRequest(wishes=["I study a lot"]),
+                llm,
+                settings,
+                ledger=spend,
+                available_categories=REPO_CATEGORIES,
+            )
     assert len(sent) == 1
     record = _record(caplog)
     assert record["model_calls"] == 1  # the refused retry sent nothing
@@ -567,7 +567,13 @@ def test_busy_retry_inside_the_client_is_counted_and_its_cost_unknown(
     llm, settings, sent = _real_client([_busy(), _sdk_answer(extraction(), 100, 50)])
     spend = PlanCostLedger(Decimal("1"))
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
-        run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+        run_intake(
+            IntakeRequest(wishes=["I study a lot"]),
+            llm,
+            settings,
+            ledger=spend,
+            available_categories=REPO_CATEGORIES,
+        )
     assert len(sent) == 2
     record = _record(caplog)
     assert record["model_calls"] == 2  # the busy retry was a request too
@@ -585,7 +591,12 @@ def test_requests_of_a_failed_client_call_are_counted(caplog: pytest.LogCaptureF
     llm, settings, sent = _real_client([_busy() for _ in range(10)])
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(LLMError):
-            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings)
+            run_intake(
+                IntakeRequest(wishes=["I study a lot"]),
+                llm,
+                settings,
+                available_categories=REPO_CATEGORIES,
+            )
     record = _record(caplog)
     assert len(sent) > 1 and record["model_calls"] == len(sent)  # retries and fallback
     assert record["prompt_tokens"] is None and record["cost_eur"] is None
@@ -598,7 +609,13 @@ def test_spend_refusal_after_a_busy_retry_counts_the_sent_request(
     spend = PlanCostLedger(Decimal("0.015"))  # the first reservation fits, the retry does not
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(SpendLimitReached):
-            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+            run_intake(
+                IntakeRequest(wishes=["I study a lot"]),
+                llm,
+                settings,
+                ledger=spend,
+                available_categories=REPO_CATEGORIES,
+            )
     assert len(sent) == 1
     record = _record(caplog)
     assert (record["failure"], record["model_calls"]) == ("spend_limit", 1)
@@ -638,7 +655,13 @@ def test_intake_never_releases_non_stop_profile_or_retries_it_as_malformed(
     ledger = PlanCostLedger(Decimal("1"))
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(LLMError) as rejected:
-            run_intake(IntakeRequest(wishes=["I need a desk"]), llm, settings, ledger=ledger)
+            run_intake(
+                IntakeRequest(wishes=["I need a desk"]),
+                llm,
+                settings,
+                ledger=ledger,
+                available_categories=REPO_CATEGORIES,
+            )
     assert rejected.value.requests_sent == 1 and len(sent) == 1 and len(pending) == 1
     record = _record(caplog)
     assert record["model_calls"] == 1 and record["failure"] == "llm_error:LLMError"
@@ -657,7 +680,13 @@ def test_non_stop_response_after_busy_retry_keeps_every_sent_attempt(
     ledger = PlanCostLedger(Decimal("1"))
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(LLMError) as rejected:
-            run_intake(IntakeRequest(wishes=["I study"]), llm, settings, ledger=ledger)
+            run_intake(
+                IntakeRequest(wishes=["I study"]),
+                llm,
+                settings,
+                ledger=ledger,
+                available_categories=REPO_CATEGORIES,
+            )
     assert rejected.value.requests_sent == 2 and len(sent) == 2 and len(pending) == 1
     assert ledger.accounted_eur == Decimal("0.0102")
     assert [entry.basis for entry in ledger.entries] == [
@@ -673,7 +702,11 @@ def test_valid_stop_json_still_releases_checked_intake_and_reports_charged_usage
     llm, settings, sent = _real_client([_sdk_answer(extraction(must_haves=["desk"]), 100, 50)])
     ledger = PlanCostLedger(Decimal("1"))
     result = run_intake(
-        IntakeRequest(wishes=["I study"], must_have=["bed"]), llm, settings, ledger=ledger
+        IntakeRequest(wishes=["I study"], must_have=["bed"]),
+        llm,
+        settings,
+        available_categories=REPO_CATEGORIES,
+        ledger=ledger,
     )
     assert result.profile.must_haves == ["bed", "desk"]
     assert len(sent) == 1 and ledger.accounted_eur == Decimal("0.0002")

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+from catalogue_fixtures import REPO_CATEGORIES
 from google.genai import types
 from pydantic import TypeAdapter
 
@@ -388,7 +389,12 @@ def test_turn_state_from_intake_and_schema_room() -> None:
     profile = WishProfile(
         must_haves=["desk", "shelving"], owned_items=["bed"], dislikes=["dark_colours"]
     )
-    state = turn_state_for(profile, catalogue_terms(profile), room)
+    state = turn_state_for(
+        profile,
+        catalogue_terms(profile, available=REPO_CATEGORIES),
+        room,
+        catalogue_categories=REPO_CATEGORIES,
+    )
     assert state.must_have_categories == {"desk", "shelving"}
     assert state.unsupported_must_have_categories == {"shelving"}
     assert state.owned_categories == frozenset()  # model prose is not measured ownership

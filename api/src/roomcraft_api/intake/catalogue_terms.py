@@ -11,9 +11,6 @@ style embedding and never remove a product.
 
 from collections.abc import Collection, Iterable
 
-from roomcraft_schema.catalogue import CatalogueFile
-
-from ..config import REPO_ROOT, Settings, get_settings
 from .models import CatalogueTerms, Category, StyleTag, WishProfile
 
 # Catalogue categories that serve each Ideas page furniture type, closest match first.
@@ -56,31 +53,18 @@ DISLIKE_TO_ATTRIBUTE_TAGS: dict[StyleTag, tuple[str, ...]] = {
 }
 
 
-def read_catalogue_categories(settings: Settings | None = None) -> frozenset[str]:
-    """Current source vocabulary; this is not a stock or solver-eligibility assertion."""
-    config = settings or get_settings()
-    path = config.catalogue_path
-    if not path.is_absolute():
-        path = REPO_ROOT / path
-    catalogue = CatalogueFile.model_validate_json(path.read_bytes())
-    return frozenset(product.category for product in catalogue.products)
-
-
 def _ordered[T](values: Iterable[T]) -> list[T]:
     """Drop repeats, keeping the first occurrence."""
     return list(dict.fromkeys(values))
 
 
-def catalogue_terms(
-    profile: WishProfile, available: Collection[str] | None = None
-) -> CatalogueTerms:
+def catalogue_terms(profile: WishProfile, available: Collection[str]) -> CatalogueTerms:
     """Catalogue search terms for the wanted furniture and disliked looks in a profile.
 
     A wanted type is unsupported when none of its catalogue categories has a product, so the UI
-    can say so instead of silently showing nothing.
+    can say so instead of silently showing nothing. ``available`` comes from the current
+    database catalogue; there is no file fallback (ROO-133).
     """
-    if available is None:
-        available = read_catalogue_categories()
     categories: list[str] = []
     unsupported: list[Category] = []
     alternatives: dict[Category, list[str]] = {}
