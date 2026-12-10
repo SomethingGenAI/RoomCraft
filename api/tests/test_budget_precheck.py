@@ -16,6 +16,8 @@ from roomcraft_api.planning_service import PlanRequestData, start_plan
 from roomcraft_schema import CatalogueItem
 from roomcraft_schema.catalogue import CatalogueValidation
 
+pytestmark = pytest.mark.slow
+
 REASON = "budget_below_must_have_minimum"
 
 
