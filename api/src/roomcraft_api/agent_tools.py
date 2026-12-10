@@ -42,7 +42,6 @@ from .embedding_provider import EmbeddingFailure
 from .intake.catalogue_terms import (
     CATEGORY_ALTERNATIVES,
     CATEGORY_TO_CATALOGUE,
-    read_catalogue_categories,
 )
 from .intake.models import CatalogueTerms, WishProfile
 
@@ -337,7 +336,7 @@ def turn_state_for(
     pinned_product_ids: frozenset[str] = frozenset(),
     excluded_product_ids: frozenset[str] = frozenset(),
     owned_item_categories: Mapping[str, str] | None = None,
-    catalogue_categories: Collection[str] | None = None,
+    catalogue_categories: Collection[str],
 ) -> TurnState:
     """Turn state from the checked wish intake and the measured room (shared schema).
 
@@ -360,8 +359,6 @@ def turn_state_for(
         known = {c for values in CATEGORY_TO_CATALOGUE.values() for c in values}
         known.update(c for values in CATEGORY_ALTERNATIVES.values() for c in values)
         if not set(categories.values()).issubset(known):
-            if catalogue_categories is None:
-                catalogue_categories = read_catalogue_categories()
             known.update(catalogue_categories)
         if not set(categories.values()).issubset(known):
             raise TurnStateError("invalid_owned_category_mapping")

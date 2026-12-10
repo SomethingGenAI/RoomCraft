@@ -997,6 +997,19 @@ cheaper-desk edit failed after a solver timeout/provider HTTP400 and remains und
 Owners: Nam (A integration), Zishan/Ishani (B provider/planning); human review pending.
 
 
+## 9 December: LLM_THINKING_LEVEL=low in production and .env.example (Luis)
+
+On production, chat follow-ups often failed with "The language model is unavailable. Try
+again." It is the same cause as the 4 December entry above: with no thinking level, Gemini
+spends almost all of LLM_MAX_OUTPUT_TOKENS=2048 on thinking, the reply is cut off, and the
+completion guard rejects it. Luis's local check: 10/10 follow-ups succeeded with low, 3/10
+failed with the setting unset (development smoke, not K6 or UAT evidence).
+
+Decision: set LLM_THINKING_LEVEL=low for Vercel Production and Preview (set and production
+redeployed on 9 December) and make low the documented value in `.env.example`. The output cap,
+spend bounds and LLM_ATTEMPT_RESERVE_EUR=0.04 are unchanged, and no prompt was changed. Not
+yet confirmed on production after the redeploy. Human review pending.
+
 ## Retained 2 December catalogue review notes
 
 These dated proposals/access observations are preserved from the current published

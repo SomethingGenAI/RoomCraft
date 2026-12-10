@@ -433,7 +433,7 @@ def _read_edit(
                 categories,
                 data.owned_item_categories,
                 previous.pinned_item_ids,
-                runtime.recommender.catalogue_categories,
+                addable_categories=runtime.recommender.catalogue_categories,
             ),
             deadline=deadline,
         )

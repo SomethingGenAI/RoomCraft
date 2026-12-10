@@ -1,8 +1,10 @@
 """Unsupported needs and measured ownership survive the intake/agent boundary."""
 
+from functools import partial
 from pathlib import Path
 
 import pytest
+from catalogue_fixtures import REPO_CATEGORIES
 from pydantic import ValidationError
 
 from roomcraft_api.agent_tools import (
@@ -10,14 +12,17 @@ from roomcraft_api.agent_tools import (
     ToolDispatcher,
     TurnState,
     TurnStateError,
-    turn_state_for,
 )
+from roomcraft_api.agent_tools import turn_state_for as _turn_state_for
 from roomcraft_api.intake.catalogue_terms import catalogue_terms
 from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction, WishProfile
 from roomcraft_api.intake.service import check_extraction
 from roomcraft_schema import Room
 from roomcraft_schema.intake import IntakeRequest as SharedRequest
 from roomcraft_schema.intake import IntakeResponse as SharedResponse
+
+# Production passes the database catalogue's categories; a test may still override them.
+turn_state_for = partial(_turn_state_for, catalogue_categories=REPO_CATEGORIES)
 
 
 def room() -> Room:
@@ -26,7 +31,9 @@ def room() -> Room:
 
 
 def propose(profile: WishProfile, **kwargs: object) -> dict[str, object]:
-    state = turn_state_for(profile, catalogue_terms(profile), room(), **kwargs)
+    state = turn_state_for(
+        profile, catalogue_terms(profile, available=REPO_CATEGORIES), room(), **kwargs
+    )
     dispatcher = ToolDispatcher(
         state, search=lambda _: [CatalogHit("desk-1", "desk", (), 5000, delivery_fee_cents=None)]
     )
@@ -118,7 +125,7 @@ def test_replaced_owned_item_cannot_satisfy_requirement() -> None:
     with pytest.raises(ValueError, match="measured retained"):
         turn_state_for(
             WishProfile(),
-            catalogue_terms(WishProfile()),
+            catalogue_terms(WishProfile(), available=REPO_CATEGORIES),
             measured,
             owned_item_categories={"own_bed": "bed"},
         )
@@ -127,7 +134,10 @@ def test_replaced_owned_item_cannot_satisfy_requirement() -> None:
 def test_model_owned_conflict_keeps_free_text_must_have() -> None:
     reasons = []
     result = check_extraction(
-        WishExtraction(reply="Okay.", must_haves=["bed"], owned_items=["bed"]), reasons, "v1"
+        WishExtraction(reply="Okay.", must_haves=["bed"], owned_items=["bed"]),
+        reasons,
+        "v1",
+        available_categories=REPO_CATEGORIES,
     )
     assert result.profile.must_haves == ["bed"] and result.profile.owned_items == []
     assert reasons == ["must_have_kept_over_unmeasured_owned"]
@@ -167,7 +177,7 @@ def test_owned_category_credit_uses_confirmed_metadata_only(mode: str) -> None:
     measured.owned_items[0].mode = mode
     measured.owned_items[0].label = "Wardrobe"
     profile = WishProfile(must_haves=["wardrobe"], owned_items=["wardrobe"])
-    terms = catalogue_terms(profile)
+    terms = catalogue_terms(profile, available=REPO_CATEGORIES)
     unconfirmed = turn_state_for(profile, terms, measured)
     assert unconfirmed.owned_item_ids == frozenset({"own_bed"})
     assert unconfirmed.owned_categories == frozenset()
@@ -189,7 +199,7 @@ def test_stale_owned_mapping_has_recovery_and_can_be_rebuilt(changed: str) -> No
         measured.owned_items[0].mode = "replace"
     edited_room = measured.model_dump()
     profile = WishProfile(must_haves=["bed"])
-    terms = catalogue_terms(profile)
+    terms = catalogue_terms(profile, available=REPO_CATEGORIES)
     with pytest.raises(TurnStateError) as caught:
         turn_state_for(profile, terms, measured, owned_item_categories={"own_bed": "bed"})
     error = caught.value
@@ -222,7 +232,10 @@ def test_stale_owned_mapping_has_recovery_and_can_be_rebuilt(changed: str) -> No
 def test_malformed_owned_metadata_is_rejected_without_echoing_text(mapping: dict) -> None:
     with pytest.raises(TurnStateError) as caught:
         turn_state_for(
-            WishProfile(), catalogue_terms(WishProfile()), room(), owned_item_categories=mapping
+            WishProfile(),
+            catalogue_terms(WishProfile(), available=REPO_CATEGORIES),
+            room(),
+            owned_item_categories=mapping,
         )
     result = caught.value.as_result()
     assert result["reason"] == "invalid_owned_category_mapping"
