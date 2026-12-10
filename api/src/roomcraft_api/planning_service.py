@@ -58,7 +58,11 @@ from roomcraft_solver.explanations import (
 )
 from roomcraft_solver.placement import solve_layout
 
-from .agent_selection import check_product_exclusions, required_products_for
+from .agent_selection import (
+    check_product_exclusions,
+    must_have_minimum,
+    required_products_for,
+)
 from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_for
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
@@ -808,6 +812,23 @@ def run_planning(
             return finish(
                 PlanningOutcome(
                     "user_action_required", str(rejection["reason"]), rejection=rejection
+                )
+            )
+        # A budget below the cheapest possible must-haves can never verify. Code says so
+        # before any model, embedding or solver call; the model never sees or changes it.
+        minimum, priced = must_have_minimum(state, original, runtime.catalogue, validation)
+        if data.budget_cents < minimum:
+            reason = "budget_below_must_have_minimum"
+            return finish(
+                PlanningOutcome(
+                    "user_action_required",
+                    reason,
+                    rejection={
+                        "reason": reason,
+                        "categories": priced,
+                        "minimum_cents": minimum,
+                        "recovery": "raise_budget_or_remove_must_have",
+                    },
                 )
             )
         try:

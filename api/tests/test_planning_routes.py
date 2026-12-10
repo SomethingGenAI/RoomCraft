@@ -460,3 +460,16 @@ def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
     assert next(p for p in before.plan.placements if p.item == bed.id) == next(
         p for p in result.plan.placements if p.item == bed.id
     )
+
+
+def test_a_budget_below_the_cheapest_must_haves_is_named_without_a_model_call(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, model = client
+    response = PlanResponse.model_validate(
+        http.post("/api/plans", json=body(budget_cents=1)).json()
+    )
+    assert response.status == "user_action_required" and response.plan is None
+    assert response.rejection_reason == "budget_below_must_have_minimum"
+    assert response.rejection_categories == ["bed", "desk"]
+    assert model.histories == []
