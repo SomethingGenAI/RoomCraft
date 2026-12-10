@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr, ValidationError
 
-from roomcraft_api import access
+from roomcraft_api import access, main
 from roomcraft_api.access import COOKIE_NAME, issue_token, token_is_valid
 from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.main import app
@@ -60,7 +60,15 @@ def test_every_api_route_needs_the_password(protected: TestClient, method: str, 
     assert "password" in response.json()["detail"]
 
 
-def test_health_and_status_stay_open(protected: TestClient) -> None:
+def _no_database() -> None:
+    raise OSError("no database in unit tests")
+
+
+def test_health_and_status_stay_open(
+    protected: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Fail the pool immediately instead of waiting out the 5 s connection timeout.
+    monkeypatch.setattr(main, "get_pool", _no_database)
     assert protected.get("/api/health").status_code == 200
     assert protected.get("/api/access").json() == {"required": True, "granted": False}
 

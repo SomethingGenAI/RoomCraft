@@ -3,6 +3,7 @@
 from dataclasses import replace
 from decimal import Decimal
 
+import pytest
 from test_catalogue_rag_flow import load_real_inputs
 from test_orchestrator import LedgerModel, proposal, setup
 from test_planning_service import SETTINGS, FakeProducer, request, runtime
@@ -12,6 +13,9 @@ from roomcraft_api.orchestrator import previous_placements
 from roomcraft_api.planning_service import PlanningResult, PreviousPlan, run_planning
 from roomcraft_schema import ItemPlacement
 from roomcraft_schema.intake import WishProfile
+
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
 
 
 def test_prior_pose_mapping_matches_products_even_when_new_item_ids_differ() -> None:

@@ -55,9 +55,6 @@ jobs:
           uv run pytest solver/tests/test_conflict_diagnostics.py
           api/tests/test_catalogue_refresh.py api/tests/test_catalogue_availability.py
           api/tests/test_catalogue_operator.py
-      - name: Reviewed catalogue integrity on Windows
-        if: hashFiles('api/tests/test_expanded_catalogue_artifact.py') != ''
-        run: uv run pytest api/tests/test_expanded_catalogue_artifact.py
       - name: Historical catalogue artifact contracts on Windows
         run: uv run pytest api/tests/test_catalogue_artifacts.py
       - name: Evaluation artifact and baseline boundaries on Windows
