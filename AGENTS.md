@@ -135,7 +135,9 @@ styling. Browser tests do not replace testing with real users.
   `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
   `uv run ruff check`, `uv run ruff format --check`, `npm run build`, `npm run lint` and
   `npm test` (`uv run pytest` includes `schema/tests`); after schema changes, also the
-  regeneration commands in `schema/README.md`.
+  regeneration commands in `schema/README.md`. `uv run pytest` runs in parallel (`-n0` for
+  serial); `-m "not slow"` skips the end-to-end planning tests for a quick loop while
+  iterating, but run the full suite before finishing.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

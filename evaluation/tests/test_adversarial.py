@@ -12,6 +12,9 @@ from evaluation.benchmark import BenchmarkCase, CaseResult, SyntheticProfile, ev
 from roomcraft_schema import Room, SolveLimits
 from roomcraft_solver.checker import verify_plan
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 def _cases(*, time_limit_s: float = 3) -> list[BenchmarkCase]:
     return build_cases(

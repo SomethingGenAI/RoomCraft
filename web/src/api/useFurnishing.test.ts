@@ -412,3 +412,12 @@ test('a budget below the cheapest must-haves gets a plain message, not the code'
   expect(reply).toBe('Your budget is too low for the must-haves you chose (bed and desk). Raise the budget or remove a must-have in Ideas.')
   expect(result.current.response).toBeNull()
 })
+
+test.each(['Pin my desk, then add a lamp', 'Pin my desk; then add a lamp', 'Pin my desk, and then add a lamp'])('"%s" pins the desk and sends only the rest as the edit', async message => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  await act(() => result.current.generate(message))
+  const request = vi.mocked(planRoom).mock.calls[1][0]
+  expect(request.previous?.change_request).toBe('add a lamp')
+  expect(request.previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+})
