@@ -6,6 +6,7 @@ import re
 from collections.abc import Collection
 from dataclasses import dataclass
 from itertools import permutations
+from typing import Literal
 
 from roomcraft_schema import CatalogueFile, CatalogueItem, Plan
 from roomcraft_schema.catalogue import CatalogueValidation
@@ -72,17 +73,45 @@ def _names(text: str, phrase: str) -> bool:
     return bool(re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text, re.I))
 
 
-def _named_categories(text: str, categories: set[str]) -> set[str]:
+# Words after these name where a piece goes, not what is requested ("a lamp next to the bed").
+_LOCATION = re.compile(
+    r"\b(?:next to|beside|near|by|behind|in front of|opposite|under|underneath|above|"
+    r"across from|between|facing|against|close to|at)\b.*",
+    re.I | re.S,
+)
+
+
+def _object_text(clause: str) -> str:
+    return _LOCATION.sub("", clause)
+
+
+def _category_mentions(text: str, categories: set[str]) -> list[tuple[str, bool]]:
+    """(category, plural) per named piece. A category word directly before another one is a
+    modifier ("desk chair", "desk lamp"), so only the last word of such a name counts."""
     # Match the longest name first ("shoe storage bench" before "bench").
     aliases = {c.replace("_", " "): c for c in categories}
     if "floor_lamp" in categories:
         aliases.setdefault("lamp", "floor_lamp")
+    if not aliases:
+        return []
     pattern = "|".join(re.escape(word) for word in sorted(aliases, key=len, reverse=True))
-    return (
-        {aliases[m[1].lower()] for m in re.finditer(rf"(?<!\w)({pattern})s?(?!\w)", text, re.I)}
-        if aliases
-        else set()
-    )
+    found = list(re.finditer(rf"(?<!\w)({pattern})(e?s)?(?!\w)", text, re.I))
+    return [
+        (aliases[m[1].lower()], bool(m[2]))
+        for n, m in enumerate(found)
+        if n + 1 == len(found) or text[m.end() : found[n + 1].start()].strip()
+    ]
+
+
+def _named_categories(text: str, categories: set[str]) -> set[str]:
+    return {category for category, _ in _category_mentions(_object_text(text), categories)}
+
+
+def _without_modifiers(text: str, categories: set[str]) -> str:
+    """Drop category words used as modifiers so "the desk chair" names only the chair."""
+    aliases = [c.replace("_", " ") for c in categories] + ["lamp"]
+    pattern = "|".join(re.escape(word) for word in sorted(aliases, key=len, reverse=True))
+    return re.sub(rf"(?<!\w)(?:{pattern})\s+(?=(?:{pattern})(?!\w))", "", text, flags=re.I)
 
 
 def check_swap_category(clause: str, current_category: str, categories: set[str]) -> None:
@@ -91,6 +120,59 @@ def check_swap_category(clause: str, current_category: str, categories: set[str]
     )
     if destination and _named_categories(destination[1], categories) - {current_category}:
         raise UnclearEdit("To change furniture categories, request a removal and an addition.")
+
+
+_SELECTION_WORDS = re.compile(
+    r"\b(?:add|include|remove|delete|drop|replace|swap|switch|trade|buy|take out|get rid of|"
+    r"without|exchange|smaller|larger|bigger|cheaper|less expensive)\b",
+    re.I,
+)
+_NEGATION = re.compile(r"\b(?:not|never|no|don't|do not|nothing)\b", re.I)
+
+
+def edit_signal(
+    message: str, plan_categories: set[str], categories: set[str]
+) -> Literal["none", "weak", "strong"]:
+    """How a chat edit is routed, decided in code before any model call.
+
+    strong: an explicit selection change ("add", "swap", "a cheaper desk"); it must be
+    interpreted and verified as an edit. weak: it names furniture the plan lacks ("put a lamp
+    by the bed"); it is interpreted, but may fall back to the planner. none: layout or taste
+    only ("move the desk", "not cheaper, just move the chair"); it goes to the planner.
+    """
+    for clause in _CLAUSES.split(message):
+        for match in _SELECTION_WORDS.finditer(clause):
+            if not _NEGATION.search(clause[: match.start()]):
+                return "strong"
+        # "another desk" or "a different small chair", but not "a different arrangement".
+        for match in re.finditer(r"\b(?:another|different|new)\s+(.+)", clause, re.I):
+            following = " ".join(match[1].split()[:3])
+            if _category_mentions(following, categories) and not _NEGATION.search(
+                clause[: match.start()]
+            ):
+                return "strong"
+    mentioned = {
+        c for c, _ in _category_mentions(_without_modifiers(message, categories), categories)
+    }
+    return "weak" if mentioned - plan_categories else "none"
+
+
+_NUMBERS = {"one": 1, "two": 2, "three": 3}
+
+
+def _check_add_counts(
+    clause: str, mentions: list[tuple[str, bool]], added: list[str | None]
+) -> None:
+    """One addition per singular mention ("add a lamp"); a number word sets the count."""
+    requested = {category for category, _ in mentions}
+    number = re.search(r"\b(?:add|include)\s+(one|two|three|\d+)\b", clause, re.I)
+    if number and len(requested) == 1:
+        expected = {next(iter(requested)): _NUMBERS.get(number[1].lower()) or int(number[1])}
+    else:
+        plural = {category for category, many in mentions if many}
+        expected = {category: 1 for category in requested - plural}
+    if any(added.count(category) != count for category, count in expected.items()):
+        raise UnclearEdit("Confirm how many items to add.")
 
 
 def _check_named_operations(
@@ -113,18 +195,18 @@ def _check_named_operations(
             for change, pattern in _CHANGES.items()
             if re.search(rf"\b(?:{pattern})\b", clause, re.I)
         }
-        if changes:
+        # "Use a cheaper desk" implies a swap; "add a cheaper lamp" stays an addition.
+        if changes and not actions:
             actions.add("swap")
+        named = _without_modifiers(_object_text(clause), available_categories)
         targets = {
             key
             for key, aliases in names.items()
-            if any(_names(clause, alias) for alias in (key, *aliases))
+            if any(_names(named, alias) for alias in (key, *aliases))
         }
         # An exact SKU/item reference disambiguates other pieces of the same category.
         identified = {
-            key
-            for key, aliases in names.items()
-            if _names(clause, key) or _names(clause, aliases[0])
+            key for key, aliases in names.items() if _names(named, key) or _names(named, aliases[0])
         }
         # A plain "keep my bed" in a selection edit preserves the product. Furnish
         # handles explicit position locks separately and verifies the exact pose.
@@ -151,19 +233,14 @@ def _check_named_operations(
             if not matching or re.search(r"\b(?:not|never|avoid|without|don't)\b", clause, re.I):
                 raise UnclearEdit("Please restate the intended furniture changes explicitly.")
             if action == "add":
-                requested = _named_categories(clause, available_categories)
+                mentions = _category_mentions(_object_text(clause), available_categories)
+                requested = {category for category, _ in mentions}
                 if not requested <= {op.category for _, op in matching}:
                     raise UnclearEdit("Confirm the furniture category to add.")
                 matching = [
                     (n, op) for n, op in matching if not requested or op.category in requested
                 ]
-                quantity = re.search(r"\b(?:add|include)\s+(one|two|three|\d+)\b", clause, re.I)
-                if quantity and len(requested) == 1:
-                    count = {"one": "1", "two": "2", "three": "3"}.get(
-                        quantity[1].lower(), quantity[1]
-                    )
-                    if int(count) != len(matching):
-                        raise UnclearEdit("Confirm how many items to add.")
+                _check_add_counts(clause, mentions, [op.category for _, op in matching])
             elif targets:
                 requested = identified or targets
                 if not requested <= {op.item_id for _, op in matching}:
@@ -185,7 +262,14 @@ def selection_edit(
     pins: frozenset[str],
     catalogue: CatalogueFile,
     validation: CatalogueValidation,
+    excluded: Collection[str] = frozenset(),
 ) -> SelectionEdit:
+    """The exact selection an edit must deliver.
+
+    ``excluded`` holds products the agent may not propose (passed or with a disliked
+    style). They never count as replacements, and an unpinned product that must stay
+    cannot be one of them, so an impossible edit stops before any agent round.
+    """
     if decision.needs_confirmation:
         raise UnclearEdit("Confirm changes to owned furniture in the Plan step.")
     if not decision.accepted or not decision.command.operations:
@@ -245,7 +329,7 @@ def selection_edit(
         candidates = set()
         for sku, snapshot in eligible.items():
             product = products[sku]
-            if sku in original or product.category != category:
+            if sku in original or sku in excluded or product.category != category:
                 continue
             if old is not None:
                 if not _fits_change(op.change, eligible[old.id], snapshot):
@@ -262,4 +346,10 @@ def selection_edit(
         if not candidates:
             raise UnclearEdit("No eligible catalogue product matches the requested change.")
         choices.append(frozenset(candidates))
+    # Pinned products stay in the starting plan; other kept products must be proposable.
+    unpinned = {items[key].product_id for key in items.keys() - pins}
+    if retained & unpinned & set(excluded):
+        raise UnclearEdit(
+            "Remove or replace the furniture you passed on or disliked in the same edit."
+        )
     return SelectionEdit(frozenset(retained), tuple(choices))

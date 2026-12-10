@@ -63,7 +63,13 @@ from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_f
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
-from .catalogue_edits import SelectionEdit, UnclearEdit, check_swap_category, selection_edit
+from .catalogue_edits import (
+    SelectionEdit,
+    UnclearEdit,
+    check_swap_category,
+    edit_signal,
+    selection_edit,
+)
 from .catalogue_quotes import resolve_delivery
 from .catalogue_recommendations import CatalogueRecommender
 from .config import REPO_ROOT, Settings, get_settings
@@ -109,22 +115,6 @@ _NEGATED_CHEAPER = re.compile(
     r"\b(?:not|never|don't|do not|no|without|avoid|instead of)\b", re.IGNORECASE
 )
 _KEEP_CLAUSE = re.compile(r"\b(?:and )?keep\b[^.;!?]*", re.IGNORECASE)
-
-
-def _preference_request(message: str) -> bool:
-    # A clarification about a catalogue operation must never become an unrestricted replan.
-    # Limit fallback to recognizable layout/style language with no selection-change signals.
-    return bool(
-        re.search(
-            r"\b(move|position|place|rotate|near|face|layout|style|look|decor)\b", message, re.I
-        )
-        and not re.search(
-            r"\b(add|include|remove|delete|drop|replace|swap|switch|trade|instead|another|"
-            r"smaller|larger|cheaper|buy|take out|get rid|without|exchange|bigger)\b",
-            message,
-            re.I,
-        )
-    )
 
 
 def _single_cheaper_request(message: str) -> bool:
@@ -750,17 +740,21 @@ def run_planning(
 
     edit: SelectionEdit | None = None
     interpretation: LLMResult | None = None
+    # A failed optional interpretation before falling back to the planner; its calls still count.
+    skipped: PlanningOutcome | None = None
 
     def finish(outcome: PlanningOutcome, explanation: Explanation | None = None) -> PlanningResult:
         if interpretation is not None:
             outcome.interpretation_results.append(interpretation)
+        if skipped is not None:
+            outcome.interpretation_results[:0] = skipped.interpretation_results
+            outcome.failed_interpretation_requests += skipped.failed_interpretation_requests
+        # A plan verified after the deadline is still verified; only the edit itself is checked.
         if edit is not None and outcome.released:
             ids = [i.product_id for i in outcome.plan.items if isinstance(i, CatalogueItem)]
-            if not edit.matches(ids) or time.monotonic() >= deadline:
+            if not edit.matches(ids):
                 outcome.status = "not_verified"
-                outcome.reason = (
-                    "The requested edit could not be verified within the planning limits."
-                )
+                outcome.reason = "The verified plan did not apply the requested edit."
                 outcome.plan = outcome.report = outcome.context = None
                 explanation = None
         if outcome.released:
@@ -879,15 +873,43 @@ def run_planning(
                 for i in previous.plan.items
                 if isinstance(i, CatalogueItem) and i.product_id in categories
             }
-            parsed = _read_edit(
-                bound_client, previous.change_request, by_item, data, previous, runtime, deadline
+            signal = edit_signal(
+                previous.change_request,
+                set(by_item.values()) | set(data.owned_item_categories.values()),
+                set(runtime.recommender.catalogue_categories),
             )
+            # Layout/taste edits go straight to the planner: no interpreter call to pay for or fail.
+            parsed = (
+                _read_edit(
+                    bound_client,
+                    previous.change_request,
+                    by_item,
+                    data,
+                    previous,
+                    runtime,
+                    deadline,
+                )
+                if signal != "none"
+                else None
+            )
+            decision = None
             if isinstance(parsed, PlanningOutcome):
-                return finish(parsed)
-            decision, interpretation = parsed
-            # The edit interpreter supports catalogue operations; pure placement/taste
-            # requests still belong to the existing planner when no operation was parsed.
-            if decision.command.operations or not _preference_request(previous.change_request):
+                # An explicit selection change must never become an unchecked replan.
+                if (
+                    signal == "strong"
+                    or parsed.status == "spend_limit"
+                    or parsed.reason == "time_limit"
+                ):
+                    return finish(parsed)
+                skipped = parsed
+            elif parsed is not None:
+                decision, interpretation = parsed
+            if decision is not None and (decision.command.operations or signal == "strong"):
+                disliked = {
+                    p.id
+                    for p in runtime.catalogue.products
+                    if set(p.style_tags) & state.disliked_attribute_tags
+                }
                 try:
                     edit = selection_edit(
                         decision,
@@ -896,6 +918,7 @@ def run_planning(
                         previous.pinned_item_ids,
                         runtime.catalogue,
                         validation,
+                        state.excluded_product_ids | disliked,
                     )
                 except UnclearEdit as exc:
                     return finish(PlanningOutcome("user_action_required", str(exc)))

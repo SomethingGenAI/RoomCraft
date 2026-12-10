@@ -44,12 +44,13 @@ def starting_plan() -> Plan:
 def run_command(
     source: Plan,
     message: str,
-    ops: list[dict[str, str]],
+    ops: list[dict[str, str]] | str,
     target_products: Sequence[str] = (),
     *,
     pins: frozenset[str] = frozenset({"item_bed"}),
     profile: WishProfile | None = None,
 ) -> PlanningResult:
+    """``ops`` is the interpreter's operations, or raw (possibly invalid) edit output."""
     data, _ = request()
     if profile is not None:
         data.profile = profile
@@ -91,7 +92,9 @@ def run_command(
         def generate(self, contents: object, **kwargs: object) -> LLMResult:
             if kwargs["purpose"] == "edit":
                 return LLMResult(
-                    text=json.dumps({"operations": ops, "clarification_question": None}),
+                    text=ops
+                    if isinstance(ops, str)
+                    else json.dumps({"operations": ops, "clarification_question": None}),
                     model="scripted",
                     purpose="edit",
                     usage=Usage(),
@@ -287,3 +290,214 @@ def test_removing_last_optional_product_returns_verified_empty_basket(starting_p
     ).outcome
     assert after.released, after.reason
     assert not after.plan.items and after.plan.verification.total_cents == 0
+
+
+# --- PR #68 review regressions -----------------------------------------------------------
+
+
+def edit_for(
+    source: Plan,
+    message: str,
+    ops: list[dict[str, str]],
+    *,
+    pins: frozenset[str] = frozenset(),
+    excluded: frozenset[str] = frozenset(),
+) -> SelectionEdit:
+    from roomcraft_api.catalogue import validate_catalogue
+    from roomcraft_api.catalogue_edits import selection_edit
+    from roomcraft_api.llm_tasks import EditCommand, EditDecision
+
+    loaded = runtime()
+    validation = validate_catalogue(
+        loaded.catalogue,
+        postal_code="80331",
+        as_of=load_real_inputs()[-1],
+        fulfilment_mode="self_transport",
+        pickup_store_id="ikea_de_066",
+        bed_access_profile="single_left",
+    )
+    parsed = EditCommand.model_validate({"operations": ops})
+    return selection_edit(
+        EditDecision(parsed, (), ()),
+        message,
+        source,
+        pins,
+        loaded.catalogue,
+        validation,
+        excluded,
+    )
+
+
+PLAN_CATEGORIES = {"bed", "desk", "chair"}
+
+
+@pytest.mark.parametrize(
+    ("message", "signal"),
+    [
+        ("Put the desk next to the window", "none"),
+        ("Try a different arrangement", "none"),
+        ("not cheaper, just move chair", "none"),
+        ("Never mind the wardrobe, move the desk", "none"),
+        ("Rotate the bed", "none"),
+        ("Put a lamp by the bed", "weak"),
+        ("Add a floor lamp", "strong"),
+        ("Use a cheaper desk", "strong"),
+        ("I'd like another desk", "strong"),
+        ("Get rid of the chair", "strong"),
+    ],
+)
+def test_edit_routing_is_decided_in_code(message: str, signal: str) -> None:
+    from roomcraft_api.catalogue_edits import edit_signal
+
+    categories = set(runtime().recommender.catalogue_categories)
+    assert edit_signal(message, PLAN_CATEGORIES, categories) == signal
+
+
+@pytest.mark.parametrize(
+    "message", ["not cheaper, just move chair", "Put the desk next to the window"]
+)
+def test_layout_edits_reach_the_planner_without_an_interpreter_call(
+    starting_plan: Plan, message: str
+) -> None:
+    kept = sorted(i.product_id for i in starting_plan.items)
+    # Scripted interpreter output would be refused; it must never be requested.
+    result = run_command(starting_plan, message, "not json", kept)
+    assert result.outcome.released, result.outcome.reason
+    assert result.outcome.interpretation_results == []
+    assert result.outcome.failed_interpretation_requests == 0
+    assert result.outcome.agent_rounds
+    plan = result.outcome.plan
+    assert next(p for p in plan.placements if p.item == "item_bed") == next(
+        p for p in starting_plan.placements if p.item == "item_bed"
+    )
+
+
+def test_failed_interpretation_of_a_weak_signal_falls_back_and_is_counted(
+    starting_plan: Plan,
+) -> None:
+    kept = sorted(i.product_id for i in starting_plan.items)
+    outcome = run_command(starting_plan, "Put a lamp by the bed", "not json", kept).outcome
+    assert outcome.released, outcome.reason
+    assert outcome.agent_rounds
+    assert outcome.interpretation_results or outcome.failed_interpretation_requests
+
+
+def test_failed_interpretation_of_an_explicit_change_stays_blocked(starting_plan: Plan) -> None:
+    outcome = run_command(starting_plan, "Add a floor lamp", "not json").outcome
+    assert not outcome.released and outcome.plan is None
+    assert outcome.agent_rounds == []
+
+
+@pytest.mark.parametrize(
+    ("message", "ops"),
+    [
+        ("Add a floor lamp next to the bed", [{"action": "add", "category": "floor_lamp"}]),
+        ("Add a lamp beside my desk", [{"action": "add", "category": "floor_lamp"}]),
+        ("Remove the desk chair", [{"action": "remove", "item_id": "item_chair"}]),
+        ("Remove the chair next to the desk", [{"action": "remove", "item_id": "item_chair"}]),
+        (
+            "Replace my chair with a cheaper desk chair",
+            [{"action": "swap", "item_id": "item_chair", "change": "cheaper"}],
+        ),
+        ("Add a cheaper floor lamp", [{"action": "add", "category": "floor_lamp"}]),
+        ("Add a smaller floor lamp", [{"action": "add", "category": "floor_lamp"}]),
+        ("Add a floor lamp with 3 settings", [{"action": "add", "category": "floor_lamp"}]),
+        (
+            "Add two floor lamps",
+            [
+                {"action": "add", "category": "floor_lamp"},
+                {"action": "add", "category": "floor_lamp"},
+            ],
+        ),
+        (
+            "Add floor lamps",
+            [
+                {"action": "add", "category": "floor_lamp"},
+                {"action": "add", "category": "floor_lamp"},
+            ],
+        ),
+    ],
+)
+def test_locations_compound_names_and_comparatives_are_not_extra_requests(
+    starting_plan: Plan, message: str, ops: list[dict[str, str]]
+) -> None:
+    edit = edit_for(starting_plan, message, ops)
+    assert len(edit.choices) == sum(op["action"] != "remove" for op in ops)
+
+
+@pytest.mark.parametrize(
+    ("message", "count"),
+    [
+        ("Add a floor lamp", 2),
+        ("Add an armchair", 2),
+        ("Add one floor lamp", 2),
+        ("Add two floor lamps", 1),
+    ],
+)
+def test_add_count_follows_the_request(starting_plan: Plan, message: str, count: int) -> None:
+    from roomcraft_api.catalogue_edits import UnclearEdit
+
+    category = "armchair" if "armchair" in message else "floor_lamp"
+    with pytest.raises(UnclearEdit, match="how many"):
+        edit_for(starting_plan, message, [{"action": "add", "category": category}] * count)
+
+
+def test_edit_choices_skip_products_the_user_passed_on(starting_plan: Plan) -> None:
+    from roomcraft_api.catalogue_edits import UnclearEdit
+
+    swap = [{"action": "swap", "item_id": "item_desk", "change": "smaller"}]
+    choices = edit_for(starting_plan, "Swap my desk for a smaller one", swap).choices[0]
+    passed = edit_for(
+        starting_plan, "Swap my desk for a smaller one", swap, excluded=frozenset({"ikea_69416884"})
+    ).choices[0]
+    assert passed == choices - {"ikea_69416884"}
+    with pytest.raises(UnclearEdit, match="No eligible"):
+        edit_for(starting_plan, "Swap my desk for a smaller one", swap, excluded=choices)
+
+
+def test_kept_product_the_user_passed_on_stops_before_the_agent(starting_plan: Plan) -> None:
+    from roomcraft_api.catalogue_edits import UnclearEdit
+
+    chair = next(i.product_id for i in starting_plan.items if i.id == "item_chair")
+    add = [{"action": "add", "category": "floor_lamp"}]
+    with pytest.raises(UnclearEdit, match="passed on"):
+        edit_for(starting_plan, "Add a floor lamp", add, excluded=frozenset({chair}))
+    # A pinned product stays in the starting plan, so it needs no proposal.
+    edit_for(
+        starting_plan,
+        "Add a floor lamp",
+        add,
+        pins=frozenset({"item_chair"}),
+        excluded=frozenset({chair}),
+    )
+
+
+def test_a_verified_edit_finishing_after_the_deadline_is_released(
+    starting_plan: Plan, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import time
+    from types import SimpleNamespace
+
+    data, _ = request()
+    without_chair = starting_plan.model_copy(
+        update={
+            "verification": None,
+            "delivery": None,
+            "items": [i for i in starting_plan.items if i.id != "item_chair"],
+            "placements": [p for p in starting_plan.placements if p.item != "item_chair"],
+        }
+    )
+    known = check_manual_plan(data, without_chair, runtime(), now=lambda: load_real_inputs()[-1])
+    assert known.outcome.released
+
+    def late_plan(*args: object, **kwargs: object) -> object:
+        # The solver used its whole time limit; release checks run after the deadline.
+        later = time.monotonic() + 3600
+        monkeypatch.setattr(planning_service, "time", SimpleNamespace(monotonic=lambda: later))
+        return known.outcome
+
+    monkeypatch.setattr(planning_service, "plan_room", late_plan)
+    result = run_command(
+        starting_plan, "Remove my chair", [{"action": "remove", "item_id": "item_chair"}]
+    )
+    assert result.outcome.released, result.outcome.reason
