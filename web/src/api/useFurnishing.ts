@@ -1,12 +1,33 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, PlanRequest, PlanResponse, ProductFeedback } from '../../../schema/ts/roomcraft'
+import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, Plan, PlanRequest, PlanResponse, ProductFeedback } from '../../../schema/ts/roomcraft'
 import type { RoomDraft } from '../pages/plan/model/room'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { matchesInput, measuredRoom, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
+import { chatPins } from '../pages/furnish/chatPins'
 import { checkPlan, interpretWishes, planRoom } from './planning'
 
 type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; pending: boolean; message: string; inputKey: string }
 const initial = (): State => ({ pieces: [], pins: [], response: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
+
+function matchesDraft(plan: Plan, candidate: ManualPlanDraft): boolean {
+  return plan.items.length === candidate.items.length && candidate.items.every(item => plan.items.some(actual =>
+    actual.id === item.id && (item.source === 'owned' ? actual.source === 'owned' && actual.owned_item_id === item.owned_item_id :
+      actual.source === 'catalogue' && actual.product_id === item.product_id && !!actual.pinned === !!item.pinned))) &&
+    plan.placements?.length === candidate.placements?.length &&
+    !!candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))
+}
+
+const REQUEST_REJECTED: PlanResponse['status'][] = ['user_action_required', 'selection_rejected']
+
+/** Names rejected categories from the response fields; the model writes none of this text. */
+export function rejectionMessage(response: PlanResponse): string {
+  const names = (response.rejection_categories ?? []).map(category => category.replaceAll('_', ' '))
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' or ' + names.at(-1) : names[0]
+  const code = response.rejection_reason ?? response.reason
+  if (list && code === 'unsupported_must_have') return `There's no ${list} in the catalogue, so I didn't add ${names.length > 1 ? 'them' : 'one'}.`
+  if (list && code === 'missing_must_have') return `The selection is missing a required ${list}.`
+  return response.reason
+}
 
 /** The manual checker seam accepts a draft; only a backend verified response can release it. */
 export type ManualPlanChange = (pieces: CataloguePiece[], pins: string[]) => void
@@ -81,9 +102,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         if (response.status === 'verified' && plan && plan.verification?.passed && response.total_cents != null &&
           plan.room_id === room.id && plan.room_revision === room.revision && plan.budget_cents === budget &&
           plan.catalogue_snapshot === catalogue.catalogue_snapshot && matchesInput(response.verified_against, measuredRoom(room)) &&
-          plan.items.length === candidate.items.length && candidate.items.every(item => plan.items.some(actual => actual.id === item.id && actual.source === item.source &&
-            (item.source === 'catalogue' ? actual.source === 'catalogue' && actual.product_id === item.product_id : actual.source === 'owned' && actual.owned_item_id === item.owned_item_id))) &&
-          plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
+          matchesDraft(plan, candidate)) {
           lastVerified.current = { response, inputKey: key, request }
           update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: response.reason, inputKey: key })
         } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
@@ -102,7 +121,6 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   }, [manualRevision, identity])
 
   async function generate(change?: string): Promise<string> {
-    manualQueue.current = null
     if (!room || !catalogue) return 'The real catalogue is unavailable. Browsing will return when it is loaded.'
     const budget = budgetCents(wishes.budget)
     if (!budget) return 'Enter a furniture budget greater than zero in Ideas.'
@@ -111,11 +129,21 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const kept = room.owned_items.filter(item => item.mode !== 'replace')
     const owned = Object.fromEntries(kept.flatMap(item => room.owned_item_info?.[item.id] ? [[item.id, room.owned_item_info[item.id]]] : []))
     if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return 'Confirm the category and access sides of every retained owned piece in Plan.'
+    const saved = lastVerified.current
+    const remembered = saved?.response.plan
+    const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
+    const currentPlan = saved?.inputKey === identity && !current.current.pending && previous &&
+      matchesInput(current.current.pieces, piecesFromPlan(previous)) ? previous : null
+    // The verified plan currently on screen; a failed edit may restore it because its inputs are unchanged.
+    const shownVerified = currentPlan && saved && current.current.response === saved.response ? saved.response : null
+    const pinEdit = change ? chatPins(change, currentPlan, room, catalogue.products, current.current.pins) : null
+    if (pinEdit?.error) return pinEdit.error
+    manualQueue.current = null
+    const pins = pinEdit?.pins ?? current.current.pins
+    if (pinEdit) change = pinEdit.remaining || undefined
     const version = ++sequence.current, key = identity
     const controller = new AbortController()
     pending.current?.abort(); pending.current = controller
-    const remembered = lastVerified.current?.response.plan
-    const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
     if (!previous && current.current.pins.length) {
       const message = 'Room measurements changed. Review the pinned pieces and choose Allow moving before generating a new layout.'
       update({ ...current.current, pending: false, response: null, message, inputKey: identity })
@@ -123,38 +151,56 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     }
     update({ ...current.current, response: null, pending: true, message: 'Planning and independent verification in progress…', inputKey: key })
     try {
-      const history = profileCache.current?.sourceKey === historyKey ? profileCache.current : null
-      const cached = history?.key === profileKey ? history : null
-      const text = history ? [...history.wishes] : wishes.messages.map(message => message.text)
-      if (!text.length) text.push(wishes.style ? 'Furnish this room in a ' + wishes.style + ' style.' : 'Furnish this room with my selected must-haves.')
-      if (change) text.push(change)
-      if (text.length > MAX_WISHES) throw new Error('Keep up to twenty wishes. Edit Ideas before adding another request.')
-      const style = (wishes.style.toLowerCase().replaceAll(' ', '_') || 'no_preference') as PlanRequest['style']
-      // The backend appends previous.change_request; do not send the latest edit twice.
-      const planningWishes = previous && change ? text.slice(0, -1) : [...text]
-      const preferredIds = [...new Set([...selectedVariantIds, ...current.current.pieces.map(piece => piece.product_id)])]
-      if (preferredIds.length) {
-        const preference = 'My current catalogue colour choices (exact product IDs): ' + preferredIds.join(', ')
-        if (preference.length > MAX_WISH_LENGTH) throw new Error('Reduce the selected catalogue choices before generating.')
-        planningWishes.push(preference)
+      let request: PlanRequest
+      let response: PlanResponse
+      let candidate: ManualPlanDraft | undefined
+      let editedProfile: typeof profileCache.current = null
+      if (pinEdit && !change && previous && saved) {
+        request = { ...saved.request, previous: { plan: previous, pinned_item_ids: pins } }
+        candidate = { id: previous.id, room_id: previous.room_id, room_revision: previous.room_revision,
+          items: previous.items.map(item => item.source === 'owned' ? item :
+            { id: item.id, source: item.source, product_id: item.product_id, priority: item.priority, pinned: pins.includes(item.id) }),
+          placements: previous.placements }
+        response = await checkPlan({ request, candidate }, controller.signal)
+      } else {
+        const history = profileCache.current?.sourceKey === historyKey ? profileCache.current : null
+        const cached = history?.key === profileKey ? history : null
+        const text = history ? [...history.wishes] : wishes.messages.map(message => message.text)
+        if (!text.length) text.push(wishes.style ? 'Furnish this room in a ' + wishes.style + ' style.' : 'Furnish this room with my selected must-haves.')
+        if (change) text.push(change)
+        if (text.length > MAX_WISHES) throw new Error('Keep up to twenty wishes. Edit Ideas before adding another request.')
+        const style = (wishes.style.toLowerCase().replaceAll(' ', '_') || 'no_preference') as PlanRequest['style']
+        // The backend appends previous.change_request; do not send the latest edit twice.
+        const planningWishes = previous && change ? text.slice(0, -1) : [...text]
+        const preferredIds = [...new Set([...selectedVariantIds, ...current.current.pieces.map(piece => piece.product_id)])]
+        if (preferredIds.length) {
+          const preference = 'My current catalogue colour choices (exact product IDs): ' + preferredIds.join(', ')
+          if (preference.length > MAX_WISH_LENGTH) throw new Error('Reduce the selected catalogue choices before generating.')
+          planningWishes.push(preference)
+        }
+        if (planningWishes.length > MAX_WISHES) throw new Error('Keep room for colour choices within the twenty-wish limit. Edit Ideas before generating.')
+        if (text.some(wish => !wish.trim() || wish.length > MAX_WISH_LENGTH)) throw new Error('Keep each wish within the Ideas text limit.')
+        let profile = cached?.profile
+        if (!cached || change) {
+          const explicit = wishes.mustHave.map(category => category === 'shelf' ? 'shelving' : category === 'lamp' ? 'lighting' : category)
+          // Keep established required pieces until the user edits the Ideas requirements.
+          const mustHave = [...new Set([...explicit, ...(history?.profile.must_haves ?? [])])]
+          const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: mustHave as IntakeRequest['must_have'] }, controller.signal)
+          if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
+          profile = intake.profile
+        }
+        if (!profile) throw new Error('Wish interpretation is unavailable.')
+        const nextProfile = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
+        const priorProfile = profileCache.current
+        if (!previous || !change) profileCache.current = nextProfile
+        request = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
+          budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
+          ...(previous ? { previous: { plan: previous, pinned_item_ids: pins, change_request: change ?? null } } : {}) }
+        response = await planRoom(request, controller.signal)
+        if (previous && change) editedProfile = nextProfile
+        // A chat request the backend rejected must not be replayed on later turns.
+        else if (change && REQUEST_REJECTED.includes(response.status) && profileCache.current === nextProfile) profileCache.current = priorProfile
       }
-      if (planningWishes.length > MAX_WISHES) throw new Error('Keep room for colour choices within the twenty-wish limit. Edit Ideas before generating.')
-      if (text.some(wish => !wish.trim() || wish.length > MAX_WISH_LENGTH)) throw new Error('Keep each wish within the Ideas text limit.')
-      let profile = cached?.profile
-      if (!cached || change) {
-        const explicit = wishes.mustHave.map(category => category === 'shelf' ? 'shelving' : category === 'lamp' ? 'lighting' : category)
-        // Keep established required pieces until the user edits the Ideas requirements.
-        const mustHave = [...new Set([...explicit, ...(history?.profile.must_haves ?? [])])]
-        const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: mustHave as IntakeRequest['must_have'] }, controller.signal)
-        if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
-        profile = intake.profile
-      }
-      if (!profile) throw new Error('Wish interpretation is unavailable.')
-      profileCache.current = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
-      const request: PlanRequest = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
-        budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
-        ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
-      const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       if (response.status === 'verified') {
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
@@ -163,10 +209,27 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
             !matchesInput(response.verified_against, measuredRoom(room)) || response.total_cents == null) {
           throw new Error('The plan response does not match the current inputs. Generate again.')
         }
+        if (candidate && !matchesDraft(response.plan, candidate)) throw new Error('The check response did not match the requested pin change.')
+        const verifiedPins = response.plan.items.filter(item => item.source === 'catalogue' && item.pinned).map(item => item.id)
+        if (verifiedPins.length !== pins.length || pins.some(id => {
+          const old = previous?.items.find(item => item.id === id)
+          const item = response.plan?.items.find(item => item.id === id)
+          const pose = previous?.placements?.find(position => position.item === id)
+          return !verifiedPins.includes(id) || old?.source !== 'catalogue' || item?.source !== 'catalogue' ||
+            old.product_id !== item.product_id || !pose || !response.plan?.placements?.some(position => matchesInput(position, pose))
+        })) {
+          throw new Error('The returned plan did not preserve the requested pins.')
+        }
+        if (editedProfile) profileCache.current = editedProfile
         lastVerified.current = { response, inputKey: key, request }
-        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message: response.reason, inputKey: key })
-      } else update({ ...current.current, response: null, pending: false, message: response.reason, inputKey: key })
-      return response.reason
+        const message = pinEdit ? 'Pin changes applied to the verified layout.' : response.reason
+        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pins: verifiedPins, pending: false, message, inputKey: key })
+        return message
+      }
+      const kept = shownVerified && lastVerified.current?.response === shownVerified ? shownVerified : null
+      const message = rejectionMessage(response) + (kept ? ' Your last verified plan is unchanged.' : '')
+      update({ ...current.current, response: kept, pending: false, message, inputKey: key })
+      return message
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'

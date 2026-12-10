@@ -193,6 +193,16 @@ class RecordingLedgerModel(LedgerModel):
         self.system_prompts: list[str] = []
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
+        if kwargs.get("purpose") == "edit":
+            return LLMResult(
+                text=json.dumps({"operations": [], "clarification_question": "Which item?"}),
+                model="scripted",
+                purpose="edit",
+                usage=Usage(),
+                latency_s=0,
+                used_fallback=False,
+                finish_reason="STOP",
+            )
         config = kwargs.get("config")
         self.system_prompts.append(str(getattr(config, "system_instruction", "")))
         return super().generate(contents, **kwargs)
