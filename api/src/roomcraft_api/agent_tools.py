@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import copy
 import logging
+import time
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Self
@@ -412,7 +413,35 @@ class ToolDispatcher:
         return None
 
     def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
+        """Run one tool call and log its tool, outcome code, result count and duration.
+
+        Arguments and results are never logged: they hold model, user and retailer text.
+        """
         tool = str(name or "")
+        logged_tool = tool if tool in TOOL_ARGS else "unknown"
+        started = time.monotonic()
+        try:
+            result = self._dispatch(tool, args)
+        except Exception as exc:
+            logger.info(
+                "agent_tool tool=%s status=error error_type=%s duration_ms=%d",
+                logged_tool,
+                type(exc).__name__,
+                (time.monotonic() - started) * 1000,
+            )
+            raise
+        results = result.get("results")
+        logger.info(
+            "agent_tool tool=%s status=%s reason=%s results=%s duration_ms=%d",
+            logged_tool,
+            result.get("status"),
+            result.get("reason"),
+            len(results) if isinstance(results, list) else "-",
+            (time.monotonic() - started) * 1000,
+        )
+        return result
+
+    def _dispatch(self, tool: str, args: Mapping[str, object] | None) -> dict[str, object]:
         if tool not in TOOL_ARGS:
             return _rejected(tool, "tool_not_authorized")
         if args is not None and not isinstance(args, Mapping):
