@@ -92,6 +92,7 @@ def run_agent_round(
     agent shares the request's time budget with the solver. The client also cuts each call's
     timeout to the time left, so a call in flight cannot overrun it by ``LLM_TIMEOUT_S``.
     """
+    started = time.monotonic()
     limits = settings or get_settings()  # AGENT_MAX_STEPS, AGENT_MAX_CALLS_PER_STEP
     config = agent_generate_config(system_prompt)
     history: list[types.Content] = [
@@ -196,11 +197,15 @@ def run_agent_round(
             result.stop_reason = "complete"
             break
     logger.info(
-        "agent_round prompt=%s stop=%s steps=%d rejections=%s models=%s",
+        "agent_round prompt=%s stop=%s steps=%d rejections=%s models=%s duration_s=%.2f "
+        "llm_latency_s=%.2f failed_llm_requests=%d",
         prompt_id,
         result.stop_reason,
         result.steps,
         result.rejections,
         [r.model for r in result.llm_results],
+        time.monotonic() - started,
+        sum(r.latency_s for r in result.llm_results),
+        result.failed_llm_requests,
     )
     return result

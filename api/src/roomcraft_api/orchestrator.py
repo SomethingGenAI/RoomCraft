@@ -71,6 +71,7 @@ from .llm_client import (
 )
 from .llm_tasks import TextGenerator, format_eur
 from .prompts import load_prompt
+from .request_log import log_phase
 
 logger = logging.getLogger(__name__)
 
@@ -321,14 +322,15 @@ class _Planner:
         system = prompt.render(
             **{key: value for key, value in values.items() if key in prompt.placeholders}  # type: ignore[arg-type]
         )
-        result = run_agent_round(
-            self.client,
-            self.dispatcher,
-            system,
-            prompt_id=prompt.id,
-            settings=self.settings,
-            deadline=self.deadline,
-        )
+        with log_phase(logger, "agent_round", revision_round=revision_round):
+            result = run_agent_round(
+                self.client,
+                self.dispatcher,
+                system,
+                prompt_id=prompt.id,
+                settings=self.settings,
+                deadline=self.deadline,
+            )
         self.rounds.append(result)
         if not result.complete:
             return None
@@ -477,20 +479,21 @@ def plan_room(
     remaining = limit - (time.monotonic() - started)
     if remaining <= 0:
         return done("not_verified", "time budget used up by the agent round", context=context)
-    recovery = solve_with_recovery(
-        inputs.room,
-        candidate,
-        context,
-        SolveLimits(
-            time_limit_s=remaining,
-            max_candidates=settings.plan_max_candidates,
-            max_recovery_candidates=settings.plan_max_recovery_candidates,
-            recovery_round_candidates=settings.plan_recovery_round_candidates,
-        ),
-        substitute=planner.substitute,
-        delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
-        previous_placements=previous_placements(inputs, candidate),
-    )
+    with log_phase(logger, "solve_and_recover"):
+        recovery = solve_with_recovery(
+            inputs.room,
+            candidate,
+            context,
+            SolveLimits(
+                time_limit_s=remaining,
+                max_candidates=settings.plan_max_candidates,
+                max_recovery_candidates=settings.plan_max_recovery_candidates,
+                recovery_round_candidates=settings.plan_recovery_round_candidates,
+            ),
+            substitute=planner.substitute,
+            delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
+            previous_placements=previous_placements(inputs, candidate),
+        )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:
         if planner.input_error is not None:
@@ -513,8 +516,9 @@ def plan_room(
         )
     except ValueError as exc:
         return done("release_check_failed", str(exc), context=context, recovery=recovery)
-    fresh = verify_plan(inputs.room, final.plan, release_context)
-    current = report_is_current(final.report, inputs.room, final.plan, release_context)
+    with log_phase(logger, "release_check"):
+        fresh = verify_plan(inputs.room, final.plan, release_context)
+        current = report_is_current(final.report, inputs.room, final.plan, release_context)
     if not (final.report.passed and fresh.passed and current):
         return done(
             "release_check_failed",

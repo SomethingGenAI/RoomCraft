@@ -92,6 +92,7 @@ from .orchestrator import (
     log_planning_request,
     plan_room,
 )
+from .request_log import log_phase
 
 _CHEAPER_EDIT = re.compile(
     r"\b(?:cheaper|less expensive|lower[- ](?:priced?|cost)|more affordable|less costly)\b",
@@ -700,14 +701,15 @@ def run_planning(
         reason, ids = problem
         refused: dict[str, object] = {"reason": reason, "ids": ids}
         return finish(PlanningOutcome("invalid_input", reason, rejection=refused))
-    validation = validate_catalogue(
-        runtime.catalogue,
-        postal_code=data.destination.postal_code,
-        as_of=as_of,
-        fulfilment_mode=data.destination.fulfilment_mode,
-        pickup_store_id=data.destination.pickup_store_id,
-        bed_access_profile=data.destination.bed_access_profile,
-    )
+    with log_phase(logger, "validate_catalogue"):
+        validation = validate_catalogue(
+            runtime.catalogue,
+            postal_code=data.destination.postal_code,
+            as_of=as_of,
+            fulfilment_mode=data.destination.fulfilment_mode,
+            pickup_store_id=data.destination.pickup_store_id,
+            bed_access_profile=data.destination.bed_access_profile,
+        )
     try:
         original = start_plan(data, validation)
         state = turn_state_for(
@@ -796,7 +798,8 @@ def run_planning(
             else producer_factory(settings, ledger, deadline=deadline)
         )
         with producer_context as producer:
-            query = producer.embed_text(data.style_text)
+            with log_phase(logger, "style_embedding"):
+                query = producer.embed_text(data.style_text)
             if query.input_kind != "text" or query.space != runtime.recommender.embedding_space:
                 raise EmbeddingFailure("MODEL_MISMATCH")
             search = AgentCatalogueSearch(
