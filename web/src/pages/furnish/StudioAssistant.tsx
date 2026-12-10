@@ -11,20 +11,27 @@ type Message = { role: 'user' | 'assistant'; text: string }
 /** The existing backend owns planning and every displayed verification fact. */
 export function StudioAssistant({ attachment, onAttach, products, pending, status, response, onGenerate }: Props) {
   const [text, setText] = useState('')
+  // Only the assistant's own requests; manual layout checks use `pending` without a chat turn.
+  const [thinking, setThinking] = useState(false)
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', text: 'Let’s make this room feel like you. Compare a piece, explore a different look, or tell me what you have in mind.' }])
   const input = useRef<HTMLTextAreaElement>(null)
   const conversation = useRef<HTMLDivElement>(null)
   useEffect(() => { if (attachment) input.current?.focus() }, [attachment])
-  useEffect(() => { conversation.current?.scrollTo?.(0, conversation.current.scrollHeight) }, [messages])
+  useEffect(() => { conversation.current?.scrollTo?.(0, conversation.current.scrollHeight) }, [messages, thinking])
 
   async function submit(message?: string) {
-    if (!onGenerate || pending) return
+    if (!onGenerate || pending || thinking) return
     setMessages(previous => [...previous, { role: 'user', text: message ?? 'Let AI choose' }])
-    const reply = await onGenerate(message)
-    if (reply) setMessages(previous => [...previous, { role: 'assistant', text: reply }])
+    setThinking(true)
+    try {
+      const reply = await onGenerate(message)
+      if (reply) setMessages(previous => [...previous, { role: 'assistant', text: reply }])
+    } catch {
+      setMessages(previous => [...previous, { role: 'assistant', text: 'The assistant is unavailable. Please try again.' }])
+    } finally { setThinking(false) }
   }
   function send() {
-    if (!text.trim() || pending) return
+    if (!text.trim() || pending || thinking) return
     const message = text.trim() + (attachment ? ' · ' + attachment.product.name : '')
     setText(''); onAttach(null); void submit(message)
   }
@@ -35,8 +42,8 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
     <div className="panel-head"><h2><PlanIcon name="chat" />AI Assistant</h2></div>
     <div className="studio-inspiration"><h3><PlanIcon name="spark" />Get inspired</h3><div>
       {['What would make this room feel more like me?', 'Which pieces would work well together?'].map(prompt => <button key={prompt} type="button" onClick={() => { setText(prompt); input.current?.focus() }}>{prompt}</button>)}
-    </div><button type="button" className="studio-choose" disabled={pending || !onGenerate} onClick={() => { void submit() }}><PlanIcon name="spark" />Let AI choose</button></div>
-    <div ref={conversation} className="studio-messages" role="log" aria-label="Conversation">
+    </div><button type="button" className="studio-choose" disabled={pending || thinking || !onGenerate} onClick={() => { void submit() }}><PlanIcon name="spark" />Let AI choose</button></div>
+    <div ref={conversation} className="studio-messages" role="log" aria-label="Conversation" aria-busy={thinking}>
       <div className="studio-message assistant"><small>Verification</small><p role="status">{response?.status === 'verified' ? 'Verified for the current inputs' : 'Unverified'} · {status}</p></div>
       {response?.status === 'verified' && <div className="studio-message assistant">
         <p>Verified total: {euro(response.total_cents!)} · Delivery to 80331: {response.delivery_cents == null ? 'unavailable' : euro(response.delivery_cents)}</p>
@@ -47,6 +54,9 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
       {messages.map((message, index) => <div key={index} className={`studio-message ${message.role}`}>
         <small>{message.role === 'assistant' ? 'RoomCraft' : 'You'}</small><p>{message.text}</p>
       </div>)}
+      {thinking && <div className="studio-message assistant studio-thinking">
+        <small>RoomCraft</small><p role="status"><span className="studio-spinner" aria-hidden="true" />Thinking…</p>
+      </div>}
     </div>
     <form className="studio-composer" onSubmit={event => { event.preventDefault(); send() }}>
       {attachment && <div className="studio-attachment">{attachment.product.image && <img src={attachment.product.image} alt="" />}<span>{attachment.product.name}</span><button type="button" aria-label="Remove product attachment" onClick={() => onAttach(null)}>×</button></div>}
@@ -54,7 +64,7 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
       <textarea id="studio-message" ref={input} value={text} onChange={event => setText(event.target.value)} placeholder="What would you love to change?" maxLength={2000} onKeyDown={event => {
         if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send() }
       }} />
-      <button type="submit" aria-label="Send message" disabled={!text.trim() || pending || !onGenerate}><PlanIcon name="send" /></button>
+      <button type="submit" aria-label="Send message" disabled={!text.trim() || pending || thinking || !onGenerate}><PlanIcon name="send" /></button>
     </form>
   </aside>
 }
