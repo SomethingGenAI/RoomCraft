@@ -26,6 +26,8 @@
   .studio-message { font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; max-width: 95%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px 10px 10px 2px; background: white; }
   .studio-message small { display: block; font-size: 10px; color: var(--muted); margin-bottom: 4px; }
   .studio-message.user { align-self: flex-end; max-width: 95%; padding: 9px 11px; background: var(--accent-soft); border-radius: 8px 8px 0 8px; }
+  .studio-thinking p { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .studio-spinner { flex: none; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: studio-spin .8s linear infinite; }
   .studio-composer { margin: 10px; padding: 9px; border: 1px solid #d5ccc1; border-radius: 8px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; }
   .studio-composer:focus-within { outline: 1px solid var(--accent); }
   .studio-composer textarea { flex: 1; min-width: 0; width: 100%; min-height: 58px; max-height: 120px; resize: vertical; border: 0; outline: 0; padding: 2px; font: inherit; font-size: 12px; background: transparent; }
@@ -106,3 +108,5 @@
   .furnish-editor .studio-assistant { grid-column: 1; grid-row: 2; border-right: 0; border-top: 1px solid var(--line); }
   .furnish-editor .studio-products { grid-column: 1; grid-row: 3; min-height: 0; border-left: 0; border-top: 1px solid var(--line); }
 }
+@keyframes studio-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .furnish-editor .studio-spinner { animation: none; border-top-color: var(--line); border-color: var(--accent); } }

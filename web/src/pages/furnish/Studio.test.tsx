@@ -1,5 +1,5 @@
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { catalogue, white, grey } from '../../api/planning.fixtures'
 import { FurnishPanels } from './FurnishPanels'
@@ -109,4 +109,38 @@ test('photo browsing retains original photos and no catalogue overlay', () => {
   fireEvent.keyDown(screen.getByRole('region', { name: 'Room photos' }), { key: 'ArrowLeft' })
   expect(screen.getByRole('img')).toHaveAccessibleName('Room photo 1: first.jpg')
   expect(screen.getAllByRole('img')).toHaveLength(1)
+})
+
+test('a thinking indicator shows while the assistant works and blocks a second request', async () => {
+  let finish: (reply: string) => void = () => {}
+  const onGenerate = vi.fn(() => new Promise<string>(resolve => { finish = resolve }))
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={onGenerate} status="No plan." />)
+  fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' }))
+  const log = screen.getByRole('log', { name: 'Conversation' })
+  expect(within(log).getByText('Thinking…')).toHaveAttribute('role', 'status')
+  expect(log).toHaveAttribute('aria-busy', 'true')
+  expect(screen.getByRole('button', { name: 'Let AI choose' })).toBeDisabled()
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'add a lamp' } })
+  expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled()
+  fireEvent.keyDown(screen.getByRole('textbox', { name: 'Message' }), { key: 'Enter' })
+  expect(onGenerate).toHaveBeenCalledTimes(1)
+  await act(async () => { finish('Verified a layout.') })
+  expect(screen.getByText('Verified a layout.')).toBeInTheDocument()
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
+  expect(log).toHaveAttribute('aria-busy', 'false')
+  expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled()
+})
+
+test('the thinking indicator clears when the request fails', async () => {
+  const onGenerate = vi.fn(async () => { throw new Error('offline') })
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={onGenerate} />)
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' })) })
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
+  expect(screen.getByText('The assistant is unavailable. Please try again.')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Let AI choose' })).toBeEnabled()
+})
+
+test('a manual layout check alone shows no thinking indicator', () => {
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={vi.fn()} pending status="Checking this draft…" />)
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
 })
