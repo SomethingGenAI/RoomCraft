@@ -4,6 +4,7 @@ import type { RoomDraft } from '../pages/plan/model/room'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { matchesInput, measuredRoom, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { checkPlan, interpretWishes, planRoom } from './planning'
+import { describePlanOutcome } from './planningMessages'
 
 type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; pending: boolean; message: string; inputKey: string }
 const initial = (): State => ({ pieces: [], pins: [], response: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
@@ -88,7 +89,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: response.reason, inputKey: key })
         } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
           update({ ...current.current, pieces: queued.pieces, pins: queued.pins, response: null, pending: false, message: 'Unverified draft. Add the remaining must-have furniture before checking this draft.', inputKey: key })
-        } else update({ ...current.current, ...queued.before, response: null, pending: false, message: (response.status === 'verified' ? 'The check response did not match this edit.' : response.reason) + ' Your last edit was not applied.', inputKey: key })
+        } else update({ ...current.current, ...queued.before, response: null, pending: false, message: (response.status === 'verified' ? 'The check response did not match this edit.' : describePlanOutcome(response)) + ' Your last edit was not applied.', inputKey: key })
       } catch (error) {
         if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return
         manualQueue.current = null
@@ -156,6 +157,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
+      const message = describePlanOutcome(response, { edit: Boolean(request.previous) })
       if (response.status === 'verified') {
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
             response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||
@@ -164,9 +166,9 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           throw new Error('The plan response does not match the current inputs. Generate again.')
         }
         lastVerified.current = { response, inputKey: key, request }
-        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message: response.reason, inputKey: key })
-      } else update({ ...current.current, response: null, pending: false, message: response.reason, inputKey: key })
-      return response.reason
+        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message, inputKey: key })
+      } else update({ ...current.current, response: null, pending: false, message, inputKey: key })
+      return message
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'

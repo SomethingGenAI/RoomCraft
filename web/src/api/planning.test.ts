@@ -27,3 +27,14 @@ test.each([503, 429, 422])('HTTP %s cannot become a synthetic success', async st
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status, json: async () => ({ detail: 'Synthetic backend refusal.' }) }))
   await expect(planRoom(request)).rejects.toThrow('Synthetic backend refusal.')
 })
+test('a failure without a JSON body still names the step and HTTP status', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 504, json: async () => { throw new SyntaxError('not JSON') } }))
+  await expect(planRoom(request)).rejects.toThrow('[HTTP 504 · planning]')
+})
+test('an unreachable server is reported as a network failure, and aborts stay aborts', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+  await expect(interpretWishes({ wishes: ['A desk'], must_have: ['desk'] })).rejects.toThrow('[network · intake · Failed to fetch]')
+  const abort = new DOMException('Aborted', 'AbortError')
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abort))
+  await expect(planRoom(request)).rejects.toBe(abort)
+})

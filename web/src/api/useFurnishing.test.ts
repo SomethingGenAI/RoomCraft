@@ -58,7 +58,20 @@ test('never renders a plan supplied under a failed backend status', async () => 
   vi.mocked(planRoom).mockImplementation(async request => ({ ...verified(request), status: 'not_verified', reason: 'No layout released.' }))
   const { result } = hook(); await act(() => result.current.generate())
   expect(result.current.response).toBeNull()
-  expect(result.current.message).toBe('No layout released.')
+  expect(result.current.message).toContain('Details: No layout released.')
+  expect(result.current.message).toContain('[not_verified]')
+})
+
+test('ROO-138: a timed-out follow-up explains itself instead of showing the bare code', async () => {
+  const { result } = hook(); await act(() => result.current.generate())
+  vi.mocked(planRoom).mockImplementation(async () => ({ status: 'agent_incomplete', reason: 'time_limit' } as PlanResponse))
+  let reply = ''
+  await act(async () => { reply = await result.current.generate('I need a bed') })
+  expect(vi.mocked(planRoom).mock.calls[1][0].previous?.change_request).toBe('I need a bed')
+  expect(reply).not.toBe('time_limit')
+  expect(reply).toContain('Follow-ups get a shorter time limit')
+  expect(reply.endsWith('[agent_incomplete · time_limit]')).toBe(true)
+  expect(result.current.message).toBe(reply)
 })
 
 test('measurement edits immediately clear verification and discard a late response', async () => {
