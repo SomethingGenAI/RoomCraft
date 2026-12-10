@@ -181,7 +181,7 @@ def test_expired_catalogue_preflight_starts_no_model_call(
 
     def slow_validation(*args: object, **kwargs: object) -> object:
         result = validate(*args, **kwargs)
-        clock.now += 30
+        clock.now += SETTINGS.plan_edit_time_limit_s + 1
         return result
 
     monkeypatch.setattr(planning_service, "validate_catalogue", slow_validation)
@@ -210,8 +210,13 @@ def test_interpretation_deadline_stops_fallback_and_records_failed_attempt(
         raise TimeoutError("PRIVATE_PROVIDER_ERROR")
 
     settings = SETTINGS.model_copy(
-        update={"llm_model": "primary", "llm_fallback_model": "fallback"}
+        update={
+            "llm_model": "primary",
+            "llm_fallback_model": "fallback",
+            "plan_edit_time_limit_s": 25,
+        }
     )
+    app.dependency_overrides[get_settings] = lambda: settings
     model = GeminiClient(
         settings,
         client=SimpleNamespace(models=SimpleNamespace(generate_content=generate_content)),

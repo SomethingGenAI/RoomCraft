@@ -28,7 +28,7 @@ PLAN_MAX_CANDIDATES=200
 PLAN_MAX_RECOVERY_CANDIDATES=800
 PLAN_RECOVERY_ROUND_CANDIDATES=[200,300,300]
 PLAN_TIME_LIMIT_S=110
-PLAN_EDIT_TIME_LIMIT_S=25
+PLAN_EDIT_TIME_LIMIT_S=60
 ```
 
 The additional recovery allowance remains one shared total. Each revision's cap is also
@@ -42,6 +42,10 @@ generation and uncached search embeddings using the same producer, cache and spe
 it restores the original deadline afterward. Late substitutes are discarded even if the
 overall request still has time. Synchronous delivery/checker work must still respect the
 existing whole-request boundary; these scopes do not add process cancellation.
+
+Gemini generation requires a usable window of at least 10 s; a shorter window sends no
+request and reserves no spend. No caller waits for 10 s before starting. An explicit local
+or deployment `PLAN_EDIT_TIME_LIMIT_S=25` still overrides the new 60 s default.
 
 A per-round timeout is unknown feasibility, not proof that the furniture cannot fit. It
 may lead to recovery while request resources remain. Complete request exhaustion stops

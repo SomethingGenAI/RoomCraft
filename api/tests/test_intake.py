@@ -442,6 +442,7 @@ def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> Non
     "error",
     [
         client_module.LLMUnavailableError([]),
+        client_module.LLMDeadlineError([]),
         client_module.LLMRequestError("403"),
         client_module.LLMConfigError("no key"),
     ],

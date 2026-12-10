@@ -8,6 +8,26 @@ import { checkPlan, interpretWishes, planRoom } from './planning'
 type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; pending: boolean; message: string; inputKey: string }
 const initial = (): State => ({ pieces: [], pins: [], response: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
 
+function planningMessage({ status, reason, explanation }: PlanResponse, isEdit: boolean): string {
+  const searchTimedOut = explanation?.state === 'timeout'
+  if (status === 'agent_incomplete' && reason === 'time_limit') {
+    return isEdit ? 'I ran out of time before I could verify that edit. No changes were applied.'
+      : 'The planner ran out of time before it could verify a plan. Please try again.'
+  }
+  if (status === 'not_verified' && searchTimedOut) {
+    return isEdit ? 'I ran out of time before I could verify that edit. No changes were applied.'
+      : 'The layout search timed out before it could verify a plan. Please try again.'
+  }
+  if (status === 'agent_unavailable' && (
+    ['LLMRequestError', 'LLMUnavailableError', 'LLMConfigError'].includes(reason) || reason.startsWith('EmbeddingFailure:')
+  )) {
+    return searchTimedOut
+      ? 'The layout search timed out, and the planner could not suggest a replacement. No new layout was verified. Please try again.'
+      : 'The planner could not complete this request. No layout was verified. Please try again.'
+  }
+  return reason
+}
+
 /** The manual checker seam accepts a draft; only a backend verified response can release it. */
 export type ManualPlanChange = (pieces: CataloguePiece[], pins: string[]) => void
 
@@ -156,6 +176,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
+      const message = planningMessage(response, Boolean(request.previous?.change_request))
       if (response.status === 'verified') {
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
             response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||
@@ -164,9 +185,9 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           throw new Error('The plan response does not match the current inputs. Generate again.')
         }
         lastVerified.current = { response, inputKey: key, request }
-        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message: response.reason, inputKey: key })
-      } else update({ ...current.current, response: null, pending: false, message: response.reason, inputKey: key })
-      return response.reason
+        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message, inputKey: key })
+      } else update({ ...current.current, response: null, pending: false, message, inputKey: key })
+      return message
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'
