@@ -29,6 +29,9 @@ from roomcraft_api.planning_routes import (
 from roomcraft_schema import CatalogueItem, PlanResponse, SolveLimits
 from roomcraft_solver.placement import solve_layout
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 SETTINGS = Settings(
     _env_file=None,
     plan_time_limit_s=60,

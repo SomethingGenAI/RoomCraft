@@ -14,6 +14,9 @@ from roomcraft_api.planning_service import run_planning
 from roomcraft_schema import CheckReport, EmbeddingVector
 from roomcraft_schema.solving import RecoveryResult
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @pytest.mark.parametrize("phase", ["style_embedding", "search_embedding", "generation", "solve"])
 def test_evidence_expiring_during_planning_cannot_release_a_plan(
