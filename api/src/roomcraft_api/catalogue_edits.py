@@ -252,6 +252,27 @@ def _check_named_operations(
             covered.update(n for n, _ in matching)
     if explicit and len(covered) != len(decision.command.operations):
         raise UnclearEdit("Confirm each requested furniture change before applying it.")
+    if not explicit:
+        # No action verb to cross-check (e.g. "get me a different desk"): each operation's
+        # target must still be named outside location phrases, so a wrong interpretation
+        # such as "remove the chair" cannot be released.
+        named = " ".join(
+            _without_modifiers(_object_text(clause), available_categories)
+            for clause in _CLAUSES.split(message)
+        )
+        mentioned = _named_categories(named, available_categories)
+        for op in decision.command.operations:
+            if op.action == "add":
+                ok = op.category in mentioned
+            elif op.action in {"remove", "swap"} and op.item_id in names:
+                product_id, category = names[op.item_id]
+                ok = category.replace(" ", "_") in mentioned or any(
+                    _names(named, name) for name in (op.item_id, product_id)
+                )
+            else:
+                continue
+            if not ok:
+                raise UnclearEdit("Confirm each requested furniture change before applying it.")
     return keep
 
 

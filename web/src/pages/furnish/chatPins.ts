@@ -4,7 +4,7 @@ import type { RoomDraft } from '../plan/model/room'
 const pinPrefix = /^(?:(?:can|could|would) you\s+)?(?:please\s+)?(unpin|pin|unlock|lock|allow moving)\b\s*/i
 const keepPosition = /^(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:keep|leave)\s+(.+?)\s+(?:in place|in (?:its|their) current position[s]?|where (?:it is|they are))$/i
 // Keep “bed and desk” together. Split “pin the bed and replace the desk” at the action.
-const actionSeparator = /\s*(?:[,;.]\s*(?:and\s+)?|\b(?:and|but)\s+(?:then\s+)?|\bthen\s+)(?=(?:(?:please|can you|could you|would you)\s+)?(?:unpin|pin|unlock|lock|allow moving|keep|leave|add|remove|replace|swap|move|make|use|regenerate|find|rotate|change)\b)/i
+const actionSeparator = /\s*(?:[,;.]\s*(?:and\s+)?(?:then\s+)?|\b(?:and|but)\s+(?:then\s+)?|\bthen\s+)(?=(?:(?:please|can you|could you|would you)\s+)?(?:unpin|pin|unlock|lock|allow moving|keep|leave|add|remove|replace|swap|move|make|use|regenerate|find|rotate|change)\b)/i
 
 type PinEdit = { pins: string[]; remaining: string; error?: never } | { error: string; pins?: never; remaining?: never }
 

@@ -20,6 +20,8 @@ from roomcraft_schema import Plan, SolveLimits
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.placement import solve_layout
 
+pytestmark = pytest.mark.slow
+
 
 @pytest.fixture(scope="module")
 def starting_plan() -> Plan:
@@ -501,3 +503,42 @@ def test_a_verified_edit_finishing_after_the_deadline_is_released(
         starting_plan, "Remove my chair", [{"action": "remove", "item_id": "item_chair"}]
     )
     assert result.outcome.released, result.outcome.reason
+
+
+def test_a_wrong_target_without_an_action_verb_is_never_released(starting_plan: Plan) -> None:
+    # Nam's review probe on #68: "different desk" is a strong signal without a listed verb.
+    bed_desk = [i.product_id for i in starting_plan.items if i.id in {"item_bed", "item_desk"}]
+    outcome = run_command(
+        starting_plan,
+        "Get me a different desk",
+        [{"action": "remove", "item_id": "item_chair"}],
+        bed_desk,
+    ).outcome
+    assert outcome.status == "user_action_required" and outcome.plan is None
+    assert outcome.agent_rounds == []
+
+
+@pytest.mark.parametrize(
+    ("message", "ops", "accepted"),
+    [
+        (
+            "Get me a different desk",
+            [{"action": "swap", "item_id": "item_desk", "change": "different_style"}],
+            True,
+        ),
+        ("Put a lamp by the bed", [{"action": "add", "category": "floor_lamp"}], True),
+        # The bed is only named as a location, never as the piece to change.
+        ("Put a lamp by the bed", [{"action": "remove", "item_id": "item_bed"}], False),
+        ("Get me a different desk", [{"action": "add", "category": "floor_lamp"}], False),
+    ],
+)
+def test_operations_without_an_action_verb_must_name_their_target(
+    starting_plan: Plan, message: str, ops: list[dict[str, str]], accepted: bool
+) -> None:
+    from roomcraft_api.catalogue_edits import UnclearEdit
+
+    if accepted:
+        edit_for(starting_plan, message, ops)
+    else:
+        with pytest.raises(UnclearEdit, match="Confirm each requested"):
+            edit_for(starting_plan, message, ops)

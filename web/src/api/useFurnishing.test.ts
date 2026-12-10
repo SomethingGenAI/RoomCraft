@@ -403,3 +403,12 @@ test('a chat request rejected before any plan exists is not replayed', async () 
   expect(intake.must_have).toEqual(['desk'])
   expect(intake.wishes).toEqual(['A calm study room', 'move the desk'])
 })
+
+test.each(['Pin my desk, then add a lamp', 'Pin my desk; then add a lamp', 'Pin my desk, and then add a lamp'])('"%s" pins the desk and sends only the rest as the edit', async message => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  await act(() => result.current.generate(message))
+  const request = vi.mocked(planRoom).mock.calls[1][0]
+  expect(request.previous?.change_request).toBe('add a lamp')
+  expect(request.previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+})
