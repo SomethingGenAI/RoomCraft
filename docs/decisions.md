@@ -69,6 +69,15 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 10 December, Luis / Claude (test speed): `uv run pytest` runs in parallel by default
+  (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
+  end-to-end planning test files carry a `slow` marker (~80 % of suite time) so
+  `-m "not slow"` gives a ~45 s local loop; CI keeps running every test. The duplicate
+  `test_expanded_catalogue_artifact.py` was removed (its cases run in
+  `test_catalogue_artifacts.py`, also on Windows CI). Open: whether to cache time-independent
+  catalogue work (copies, snapshot/review hashes) across searches; ~60 % of each search,
+  but it restructures the eligibility gate, so it needs A+B review.
+
 - 4 December, Luis's earlier Furnish clearance request / Nam implementation: selected
   furniture shows its four local use/operating clearance strips using the existing reserved-area
   canvas styling and whole-centimetre, quarter-turn convention. An optional

@@ -28,6 +28,9 @@ from roomcraft_schema import SolveLimits
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.placement import solve_layout
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 def request_logs(caplog: pytest.LogCaptureFixture) -> list[str]:
     return [r.getMessage() for r in caplog.records if r.getMessage().startswith("planning status=")]

@@ -26,6 +26,9 @@ from roomcraft_api.orchestrator import PlanningOutcome
 from roomcraft_api.planning_routes import get_catalogue, get_clock, get_producer_factory
 from roomcraft_api.planning_service import PlanningResult
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 class FakeTransport:
     def __init__(self, script: dict[str, list[object]]) -> None:

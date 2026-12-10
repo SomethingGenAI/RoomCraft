@@ -23,6 +23,9 @@ from roomcraft_schema import ProductFeedback
 from roomcraft_schema.intake import WishProfile
 from roomcraft_schema.plan import ItemPlacement
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @pytest.mark.parametrize(
     "failure", ["unsupported", "owned", "feedback_id", "feedback_variant", "pin_pass"]
