@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 from google.genai import types
-from test_llm_client import FALLBACK, PRIMARY, Clock, api_error, make, ok
+from test_llm_client import FALLBACK, PRIMARY, Clock, api_error, make, ok, priced
 
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
@@ -45,7 +45,7 @@ def test_generation_deadline_prevents_retry_or_fallback_and_keeps_unknown_spend(
 
     def expired(**kw: object) -> object:
         configs.append(kw["config"])
-        clock.now += 3
+        clock.now += 12
         raise TimeoutError()
 
     client = GeminiClient(
@@ -61,14 +61,15 @@ def test_generation_deadline_prevents_retry_or_fallback_and_keeps_unknown_spend(
             "hello",
             purpose="agent",
             ledger=ledger,
-            deadline=clock.now + 2,
+            deadline=clock.now + 12,
         )
-    assert len(configs) == 1 and configs[0].http_options.timeout == 2000
+    assert len(configs) == 1 and configs[0].http_options.timeout == 12_000
     assert error.value.requests_sent == 1 and ledger.accounted_eur == Decimal("0.04")
     assert ledger.entries[0].basis == "conservative_reservation"
 
 
-def test_busy_retry_gets_only_remaining_timeout() -> None:
+@pytest.mark.parametrize("extra_delay_s", [0.0, 0.001])
+def test_busy_retry_rechecks_remaining_timeout_after_backoff(extra_delay_s: float) -> None:
     clock = Clock()
     configs = []
 
@@ -79,29 +80,37 @@ def test_busy_retry_gets_only_remaining_timeout() -> None:
             raise api_error(503, "UNAVAILABLE")
         return ok("answer")
 
+    def backoff(delay: float) -> None:
+        clock.sleep(delay + extra_delay_s)
+
     client = GeminiClient(
-        Settings(_env_file=None),
+        Settings(_env_file=None, llm_attempt_reserve_eur=Decimal("0.04")),
         client=SimpleNamespace(models=SimpleNamespace(generate_content=answer)),
         clock=clock,
-        retry_delay_s=0,
+        sleep=backoff,
     )
-    client.generate(
-        "hello",
-        purpose="agent",
-        deadline=clock.now + 2,
-    )
-    assert [c.http_options.timeout for c in configs] == [2000, 1500]
+    ledger = PlanCostLedger(Decimal("1"))
+    deadline = clock.now + 11.5  # first attempt costs 0.5 seconds; planned backoff costs 1 second
+    if extra_delay_s:
+        with pytest.raises(LLMDeadlineError) as error:
+            client.generate("hello", purpose="agent", ledger=ledger, deadline=deadline)
+        assert error.value.requests_sent == 1 and ledger.accounted_eur == Decimal("0.04")
+        assert [c.http_options.timeout for c in configs] == [11_500]
+    else:
+        client.generate("hello", purpose="agent", ledger=ledger, deadline=deadline)
+        assert [c.http_options.timeout for c in configs] == [11_500, 10_000]
+    assert len(ledger.entries) == len(configs)
 
 
-@pytest.mark.parametrize("elapsed", [29.0, 30.0])
-def test_slow_primary_keeps_fallback_allowance_within_request_deadline(elapsed: float) -> None:
+@pytest.mark.parametrize("remaining_s", [3.0, 10.0, 80.0])
+def test_slow_primary_keeps_fallback_allowance_within_request_deadline(remaining_s: float) -> None:
     clock = Clock()
     sent = []
 
     def answer(**kwargs: object) -> object:
         sent.append(kwargs)
         if len(sent) == 1:
-            clock.now += elapsed
+            clock.now += 30
             raise api_error(504, "DEADLINE_EXCEEDED")
         return ok("fallback answer")
 
@@ -110,9 +119,40 @@ def test_slow_primary_keeps_fallback_allowance_within_request_deadline(elapsed: 
         client=SimpleNamespace(models=SimpleNamespace(generate_content=answer)),
         clock=clock,
     )
-    result = client.generate("hello", purpose="edit", deadline=clock.now + 110)
-    assert result.used_fallback and [s["model"] for s in sent] == [PRIMARY, FALLBACK]
-    assert sent[1]["config"].http_options.timeout is None  # full configured 30-second attempt
+    priced(client)
+    ledger = PlanCostLedger(Decimal("1"))
+    deadline = clock.now + 30 + remaining_s
+    if remaining_s == 3:
+        with pytest.raises(LLMDeadlineError) as error:
+            client.generate("hello", purpose="edit", ledger=ledger, deadline=deadline)
+        assert error.value.requests_sent == 1 and ledger.accounted_eur == Decimal("0.01")
+        assert [s["model"] for s in sent] == [PRIMARY]
+    else:
+        result = client.generate("hello", purpose="edit", ledger=ledger, deadline=deadline)
+        assert result.used_fallback and [s["model"] for s in sent] == [PRIMARY, FALLBACK]
+        assert sent[1]["config"].http_options.timeout == min(remaining_s, 30) * 1000
+    assert len(ledger.entries) == len(sent)
+
+
+@pytest.mark.parametrize("deadline_s", [None, 100])
+@pytest.mark.parametrize(("configured_s", "caller_ms"), [(3, None), (3, 60_000), (30, 9_999)])
+def test_subminimum_effective_cap_sends_and_reserves_nothing(
+    deadline_s: int | None, configured_s: int, caller_ms: int | None
+) -> None:
+    clock = Clock()
+    client, models = make({PRIMARY: [ok("unused")]}, clock=clock)
+    client.settings = client.settings.model_copy(update={"llm_timeout_s": configured_s})
+    ledger = PlanCostLedger(Decimal("1"))
+    with pytest.raises(LLMDeadlineError) as error:
+        priced(client).generate(
+            "hello",
+            purpose="agent",
+            config=types.GenerateContentConfig(http_options=types.HttpOptions(timeout=caller_ms)),
+            ledger=ledger,
+            deadline=None if deadline_s is None else clock.now + deadline_s,
+        )
+    assert error.value.requests_sent == 0 and not models.calls and not clock.sleeps
+    assert ledger.accounted_eur == 0 and not ledger.entries
 
 
 def test_caller_http_limits_preserve_headers_without_raising_timeout_or_sdk_retries() -> None:

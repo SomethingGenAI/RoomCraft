@@ -55,11 +55,11 @@ class Settings(BaseSettings):
     agent_max_steps: int = Field(default=6, ge=1, le=20)
     agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
     # One planning request (orchestrator): agent rounds, solve, checks and substitutions share
-    # the time limit. K6: first plan <= 120 s, edit <= 30 s, so the two get separate limits.
+    # the time limit. K6 targets medians (120 s first plan, 30 s edit), not per-request caps.
     # 110 s leaves room under 120 s for intake and the response; Vercel's function limit must
     # be at least as long, or the platform cuts the request off first.
     plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
-    plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
+    plan_edit_time_limit_s: float = Field(default=60, gt=0, le=60, allow_inf_nan=False)
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
     agent_prompt_version: int = Field(default=2, ge=1)
     plan_max_candidates: int = Field(default=200, ge=1, le=1000)

@@ -293,6 +293,74 @@ def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]
     assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")
 
 
+def test_short_edit_recovery_window_returns_timeout_without_another_paid_call(
+    client: tuple[TestClient, LedgerModel], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from google.genai import types
+    from test_llm_client import PRIMARY, Clock, make, priced
+
+    from roomcraft_api import agent_loop, orchestrator, planning_service
+    from roomcraft_schema import Plan, SolveResult
+    from roomcraft_solver import placement, recovery
+
+    http, _ = client
+    plan = first_plan(http)
+    required = [
+        i.product_id
+        for i in Plan.model_validate(plan).items
+        if isinstance(i, CatalogueItem) and i.role == "must_have"
+    ]
+    rescript(required, search=False)
+    previous = PlanResponse.model_validate(edit(http, plan, []))
+    assert previous.status == "verified" and previous.plan is not None, previous.reason
+
+    clock = Clock()
+    # Existing deployments can still explicitly use the original 25 s edit ceiling.
+    settings = SETTINGS.model_copy(update={"plan_edit_time_limit_s": 25})
+    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+    for module in (planning_service, orchestrator, agent_loop):
+        monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=clock))
+    monkeypatch.setattr(recovery, "monotonic", clock)
+
+    # The initial solve uses its scheduled slice. Only must-haves remain, so recovery
+    # tries substitution with half the time left: 9.375 s of this 25 s edit.
+    settings = SETTINGS.model_copy(update={"plan_edit_time_limit_s": 25})
+    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+
+    def timeout(
+        room: object, selection: Plan, context: object, limits: SolveLimits, **kwargs: object
+    ) -> SolveResult:
+        clock.now += limits.time_limit_s
+        return SolveResult(
+            status="timeout", reason="Search timed out.", attempts=1, elapsed_s=limits.time_limit_s
+        )
+
+    monkeypatch.setattr(placement, "solve_layout", timeout)
+    calls = proposal(required, search=False)[0]
+    content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
+    answer = types.GenerateContentResponse(
+        candidates=[types.Candidate(content=content, finish_reason=types.FinishReason.STOP)]
+    )
+    model, sdk = make({PRIMARY: [answer, types.GenerateContentResponse()]}, clock=clock)
+    priced(model)
+    generate = Mock(wraps=model.generate)
+    monkeypatch.setattr(model, "generate", generate)
+    monkeypatch.setitem(app.dependency_overrides, get_plan_client, lambda: model)
+
+    result = PlanResponse.model_validate(edit(http, previous.plan.model_dump(mode="json"), []))
+    assert (result.status, result.plan, result.verified_against) == ("not_verified", None, None)
+    assert result.explanation is not None and result.explanation.state == "timeout"
+    assert "unknown" in result.explanation.message
+    assert generate.call_count == 2  # initial proposal and the actual recovery adapter
+    assert 0 < generate.call_args.kwargs["deadline"] - clock.now < 10
+    ledger = generate.call_args.kwargs["ledger"]
+    assert sdk.calls == [PRIMARY]
+    assert len(ledger.entries) == 1 and ledger.accounted_eur == Decimal("0.01")
+
+
 def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:
     # Same source as Picks (#45): the route builds its runtime from get_current_catalogue.
     from fastapi import HTTPException

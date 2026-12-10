@@ -492,11 +492,11 @@ def test_slow_agent_round_cannot_spend_more_than_the_request_time_budget() -> No
 
 
 def test_first_plan_and_edit_have_separate_time_limits() -> None:
-    # K6: a first plan may take up to 120 s, an edit up to 30 s.
+    # Hard request ceilings are distinct from the K6 median targets.
     defaults = Settings(_env_file=None)
-    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 25
+    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 60
     with pytest.raises(ValueError):
-        Settings(_env_file=None, plan_edit_time_limit_s=31)
+        Settings(_env_file=None, plan_edit_time_limit_s=61)
 
 
 @pytest.mark.parametrize("extra", [0, 5, 800])
