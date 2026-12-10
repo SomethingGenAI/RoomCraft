@@ -69,7 +69,7 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
-- 10 December, Luis / Claude (test speed): `uv run pytest` runs in parallel by default
+- 10 December, Luis / Claude (test speed, ROO-139): `uv run pytest` runs in parallel by default
   (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
   end-to-end planning test files carry a `slow` marker (~80 % of suite time) so
   `-m "not slow"` gives a ~45 s local loop; CI keeps running every test. The duplicate
