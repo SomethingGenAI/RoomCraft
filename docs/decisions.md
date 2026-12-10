@@ -1883,3 +1883,22 @@ The combined v2 keeps main's settings (`require_walkway: false`,
 `include_catalogue_use_clearance: false`) with a note covering the ordinary-wall assumption.
 Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
 ordinary-wall room, which has no wall-anchor permission entry.
+
+## 10 December 2026 — refuse a budget below the cheapest must-haves before planning (Zishan, proposed)
+
+**Status: proposed by Zishan (ROO-147), implemented in PR #78; needs team confirmation.**
+
+If the furniture budget cannot cover even the cheapest products for the user's must-haves,
+planning stops before any model, embedding or solver call. The response is
+`user_action_required` with reason `budget_below_must_have_minimum` and the affected
+must-have categories. Furnish chat tells the user to raise the budget or remove a must-have
+in Ideas.
+
+Code computes the minimum from validated catalogue data. It counts pinned products at their
+current price. For each must-have not covered by retained owned furniture or a pin, it adds
+the cheapest product the agent could choose: eligible for the destination, not passed on and
+without a disliked attribute. Delivery is left out because it depends on the whole order.
+That makes the minimum a lower bound, so a budget that could verify is never refused. Budgets
+that fail only because of delivery still go to the planner, which reports them as before. The
+model never sees or changes the minimum. Showing the exact amount in the message would need a
+new `PlanResponse` field (a schema change) and is left as a follow-up.

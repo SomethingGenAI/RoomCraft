@@ -72,6 +72,12 @@ test('user actions name the categories involved and keep IDs in details', () => 
   expect(unsupported.text).toContain('Affected: piano.')
 })
 
+test('a budget below the cheapest must-haves says what to change and names the categories', () => {
+  const { text, details } = describePlanOutcome(outcome('user_action_required', 'budget_below_must_have_minimum', { rejection_reason: 'budget_below_must_have_minimum', rejection_categories: ['bed', 'desk'] }))
+  expect(text).toBe('Your budget is too low for the must-haves you chose. Raise the budget or remove a must-have in Ideas. Affected: bed, desk.')
+  expect(details).toBe('user_action_required · budget_below_must_have_minimum · bed, desk')
+})
+
 test('solver sentences stay visible, with a hint', () => {
   const { text, details } = describePlanOutcome(outcome('not_verified', 'Selection exceeds the trusted budget, including delivery.'))
   expect(text).toBe('No layout passed the fit, walkway and budget checks, so none is shown. Selection exceeds the trusted budget, including delivery. Try a larger budget, fewer pieces or smaller furniture.')

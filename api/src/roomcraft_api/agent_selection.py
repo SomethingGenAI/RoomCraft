@@ -45,6 +45,42 @@ def required_products_for(
     return required
 
 
+def must_have_minimum(
+    state: TurnState, original: Plan, catalogue: CatalogueFile, validation: CatalogueValidation
+) -> tuple[int, list[str]]:
+    """Lowest product total any verified plan can have for the current must-haves.
+
+    Returns ``(cents, categories)``: pinned products at their current price plus, for each
+    must-have not covered by retained owned furniture or a pin, the cheapest product the agent
+    could choose (eligible here, not passed on, no disliked attribute). ``categories`` lists the
+    must-haves that were priced. Delivery is left out because it depends on the whole order, so
+    this is a lower bound: a budget below it can never verify, and no budget at or above it is
+    refused. Must-haves without any choosable product are left to ``unsupported_must_have``.
+    """
+    eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+    categories = {product.id: product.category for product in catalogue.products}
+    pinned = [item for item in original.items if isinstance(item, CatalogueItem) and item.pinned]
+    covered = set(state.owned_categories) | {categories.get(item.product_id) for item in pinned}
+    cents = sum(item.snapshot.price_cents for item in pinned)
+    priced = []
+    for must in sorted(state.must_have_categories):
+        serves = set(CATEGORY_TO_CATALOGUE.get(must, (must,)))
+        if serves & covered:
+            continue
+        prices = [
+            eligible[product.id].price_cents
+            for product in catalogue.products
+            if product.category in serves
+            and product.id in eligible
+            and product.id not in state.excluded_product_ids
+            and not set(product.style_tags) & state.disliked_attribute_tags
+        ]
+        if prices:
+            cents += min(prices)
+            priced.append(must)
+    return cents, priced
+
+
 def selection_from_agent(
     state: TurnState,
     original: Plan,
