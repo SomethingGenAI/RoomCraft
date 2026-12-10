@@ -17,6 +17,18 @@ function matchesDraft(plan: Plan, candidate: ManualPlanDraft): boolean {
     !!candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))
 }
 
+const REQUEST_REJECTED: PlanResponse['status'][] = ['user_action_required', 'selection_rejected']
+
+/** Names rejected categories from the response fields; the model writes none of this text. */
+export function rejectionMessage(response: PlanResponse): string {
+  const names = (response.rejection_categories ?? []).map(category => category.replaceAll('_', ' '))
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' or ' + names.at(-1) : names[0]
+  const code = response.rejection_reason ?? response.reason
+  if (list && code === 'unsupported_must_have') return `There's no ${list} in the catalogue, so I didn't add ${names.length > 1 ? 'them' : 'one'}.`
+  if (list && code === 'missing_must_have') return `The selection is missing a required ${list}.`
+  return response.reason
+}
+
 /** The manual checker seam accepts a draft; only a backend verified response can release it. */
 export type ManualPlanChange = (pieces: CataloguePiece[], pins: string[]) => void
 
@@ -122,6 +134,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
     const currentPlan = saved?.inputKey === identity && !current.current.pending && previous &&
       matchesInput(current.current.pieces, piecesFromPlan(previous)) ? previous : null
+    // The verified plan currently on screen; a failed edit may restore it because its inputs are unchanged.
+    const shownVerified = currentPlan && saved && current.current.response === saved.response ? saved.response : null
     const pinEdit = change ? chatPins(change, currentPlan, room, catalogue.products, current.current.pins) : null
     if (pinEdit?.error) return pinEdit.error
     manualQueue.current = null
@@ -177,12 +191,15 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         }
         if (!profile) throw new Error('Wish interpretation is unavailable.')
         const nextProfile = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
+        const priorProfile = profileCache.current
         if (!previous || !change) profileCache.current = nextProfile
         request = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
           budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
           ...(previous ? { previous: { plan: previous, pinned_item_ids: pins, change_request: change ?? null } } : {}) }
         response = await planRoom(request, controller.signal)
         if (previous && change) editedProfile = nextProfile
+        // A chat request the backend rejected must not be replayed on later turns.
+        else if (change && REQUEST_REJECTED.includes(response.status) && profileCache.current === nextProfile) profileCache.current = priorProfile
       }
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       if (response.status === 'verified') {
@@ -208,8 +225,11 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         const message = pinEdit ? 'Pin changes applied to the verified layout.' : response.reason
         update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pins: verifiedPins, pending: false, message, inputKey: key })
         return message
-      } else update({ ...current.current, response: null, pending: false, message: response.reason, inputKey: key })
-      return response.reason
+      }
+      const kept = shownVerified && lastVerified.current?.response === shownVerified ? shownVerified : null
+      const message = rejectionMessage(response) + (kept ? ' Your last verified plan is unchanged.' : '')
+      update({ ...current.current, response: kept, pending: false, message, inputKey: key })
+      return message
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'

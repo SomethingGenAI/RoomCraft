@@ -5,7 +5,7 @@ import { catalogue, roomFixture, verified, wishes, white } from './planning.fixt
 import { checkPlan, interpretWishes, planRoom } from './planning'
 import { useFurnishing } from './useFurnishing'
 import { measuredRoom, previewRoom } from '../pages/furnish/cataloguePreview'
-import type { CatalogueItem, ManualPlanRequest, PlanResponse, WishProfile } from '../../../schema/ts/roomcraft'
+import type { CatalogueItem, IntakeResponse, ManualPlanRequest, PlanResponse, WishProfile } from '../../../schema/ts/roomcraft'
 vi.mock('./planning', () => ({ checkPlan: vi.fn(), interpretWishes: vi.fn(), planRoom: vi.fn() }))
 const profile: WishProfile = { must_haves: ['desk' as const], style_tags: ['scandinavian' as const] }
 beforeEach(() => {
@@ -323,9 +323,83 @@ test('a rejected catalogue edit cannot become an unchecked wish on retry', async
   await act(() => result.current.generate())
   vi.mocked(planRoom).mockResolvedValueOnce({ status: 'not_verified', reason: 'Edit failed verification.', plan: null })
   await act(() => result.current.generate('Swap my desk for a smaller one'))
-  expect(result.current.response).toBeNull()
+  // The earlier verified plan still matches the unchanged inputs, so it stays released.
+  expect(result.current.response?.status).toBe('verified')
+  expect(result.current.message).toContain('Your last verified plan is unchanged.')
   await act(() => result.current.generate())
   const retry = vi.mocked(planRoom).mock.lastCall![0]
   expect(retry.previous?.change_request).toBeNull()
   expect(retry.wishes).not.toContain('Swap my desk for a smaller one')
+})
+
+const wardrobeRejection: PlanResponse = { status: 'user_action_required', reason: 'unsupported_must_have', rejection_reason: 'unsupported_must_have', rejection_categories: ['wardrobe'], plan: null }
+const wantsWardrobe: IntakeResponse = { profile: { ...profile, must_haves: ['desk', 'wardrobe'] as WishProfile['must_haves'] }, reply: '', follow_up_question: null, catalogue: { categories: ['desk'], unsupported_categories: ['wardrobe'], disliked_attribute_tags: [] }, prompt_version: 'synthetic' }
+
+test('an unavailable item blocks only that edit and is not replayed into the next one', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  const verifiedPlan = result.current.response
+  vi.mocked(interpretWishes).mockResolvedValueOnce(wantsWardrobe)
+  vi.mocked(planRoom).mockResolvedValueOnce(wardrobeRejection)
+  let reply = ''
+  await act(async () => { reply = await result.current.generate('can you also add a wardrobe') })
+  expect(reply).toMatch(/no wardrobe in the catalogue, so I didn't add one/)
+  expect(reply).not.toContain('unsupported_must_have')
+  expect(result.current.message).toBe(reply)
+  expect(result.current.response).toBe(verifiedPlan)
+  await act(() => result.current.generate('Never mind the wardrobe, move the desk'))
+  const intake = vi.mocked(interpretWishes).mock.lastCall![0]
+  expect(intake.must_have).toEqual(['desk'])
+  expect(intake.wishes).not.toContain('can you also add a wardrobe')
+  const request = vi.mocked(planRoom).mock.lastCall![0]
+  expect(request.profile.must_haves).not.toContain('wardrobe')
+  expect(request.wishes).not.toContain('can you also add a wardrobe')
+  expect(request.previous?.change_request).toBe('Never mind the wardrobe, move the desk')
+  expect(result.current.response?.status).toBe('verified')
+})
+
+test('a rejected edit keeps earlier verified pins and accepted requirements', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  vi.mocked(planRoom).mockImplementation(async request => {
+    const response = verified(request)
+    const desk = response.plan!.items[0] as CatalogueItem
+    desk.pinned = request.previous?.pinned_item_ids?.includes(desk.id)
+    return response
+  })
+  await act(() => result.current.generate('Add a lamp but keep my desk in place'))
+  expect(result.current.pins).toEqual(['catalogue_desk'])
+  vi.mocked(interpretWishes).mockResolvedValueOnce(wantsWardrobe)
+  vi.mocked(planRoom).mockResolvedValueOnce(wardrobeRejection)
+  await act(() => result.current.generate('add a wardrobe'))
+  expect(result.current.pins).toEqual(['catalogue_desk'])
+  expect(result.current.response?.status).toBe('verified')
+  await act(() => result.current.generate('move the desk'))
+  const request = vi.mocked(planRoom).mock.lastCall![0]
+  expect(request.previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+  expect(request.wishes).toContain('Add a lamp')
+  expect(request.wishes).not.toContain('add a wardrobe')
+})
+
+test('a wardrobe selected in Ideas is still required after a wardrobe rejection', async () => {
+  const selected = { ...wishes, mustHave: ['desk' as const, 'wardrobe' as const] }
+  const { result } = renderHook(() => useFurnishing(roomFixture(), selected, catalogue, [], 1))
+  vi.mocked(planRoom).mockResolvedValueOnce(wardrobeRejection)
+  await act(() => result.current.generate())
+  expect(result.current.response).toBeNull()
+  await act(() => result.current.generate('move the desk'))
+  expect(vi.mocked(interpretWishes).mock.lastCall![0].must_have).toContain('wardrobe')
+})
+
+test('a chat request rejected before any plan exists is not replayed', async () => {
+  const { result } = hook()
+  vi.mocked(interpretWishes).mockResolvedValueOnce(wantsWardrobe)
+  vi.mocked(planRoom).mockResolvedValueOnce(wardrobeRejection)
+  await act(() => result.current.generate('add a wardrobe'))
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toMatch(/no wardrobe in the catalogue/)
+  await act(() => result.current.generate('move the desk'))
+  const intake = vi.mocked(interpretWishes).mock.lastCall![0]
+  expect(intake.must_have).toEqual(['desk'])
+  expect(intake.wishes).toEqual(['A calm study room', 'move the desk'])
 })
