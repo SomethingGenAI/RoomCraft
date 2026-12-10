@@ -403,3 +403,12 @@ test('a chat request rejected before any plan exists is not replayed', async () 
   expect(intake.must_have).toEqual(['desk'])
   expect(intake.wishes).toEqual(['A calm study room', 'move the desk'])
 })
+
+test('a budget below the cheapest must-haves gets a plain message, not the code', async () => {
+  vi.mocked(planRoom).mockResolvedValueOnce({ status: 'user_action_required', reason: 'budget_below_must_have_minimum', rejection_reason: 'budget_below_must_have_minimum', rejection_categories: ['bed', 'desk'], plan: null })
+  const { result } = hook()
+  let reply = ''
+  await act(async () => { reply = await result.current.generate() })
+  expect(reply).toBe('Your budget is too low for the must-haves you chose (bed and desk). Raise the budget or remove a must-have in Ideas.')
+  expect(result.current.response).toBeNull()
+})

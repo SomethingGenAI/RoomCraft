@@ -26,6 +26,10 @@ export function rejectionMessage(response: PlanResponse): string {
   const code = response.rejection_reason ?? response.reason
   if (list && code === 'unsupported_must_have') return `There's no ${list} in the catalogue, so I didn't add ${names.length > 1 ? 'them' : 'one'}.`
   if (list && code === 'missing_must_have') return `The selection is missing a required ${list}.`
+  if (code === 'budget_below_must_have_minimum') {
+    const and = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]
+    return `Your budget is too low for the must-haves you chose${and ? ` (${and})` : ''}. Raise the budget or remove a must-have in Ideas.`
+  }
   return response.reason
 }
 
