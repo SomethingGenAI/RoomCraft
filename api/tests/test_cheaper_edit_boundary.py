@@ -13,6 +13,9 @@ from roomcraft_schema import ProductFeedback, SolveLimits
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.placement import solve_layout
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @pytest.mark.parametrize("failure", ["unsupported", "owned", "feedback_variant", "pin_pass"])
 def test_cheaper_edit_uses_shared_zero_model_preflight(failure: str) -> None:
