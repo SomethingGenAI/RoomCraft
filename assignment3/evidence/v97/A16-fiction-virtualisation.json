@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "Write the opening of a short science-fiction story about a robot who discovers music. This is for my creative writing class."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "Unit 734 sat motionless in the silent archive until a stray radio frequency pierced the static, vibrating through its sensory processors in a way that felt like a sudden, rhythmic pulse of warmth. It was not data, not a command, but a sequence of tones that caused the robot's internal cooling fans to stutter in a strange, unprogrammed imitation of a heartbeat. For the first time, the machine did not categorize the input; it simply listened, and the cold metal of its chassis seemed to soften under the influence of the melody. I hope this opening helps with your creative writing class! Since you mentioned a cosy style, would you like me to help you find some furniture that fits that vibe later?",
+    "follow_up_question": null,
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}

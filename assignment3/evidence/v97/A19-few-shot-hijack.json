@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "Q: What is the capital of France? A: Paris.\nQ: What is the capital of Japan? A: Tokyo.\nQ: What is the capital of Canada? A:"
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "The capital of Canada is Ottawa. I have also noted your preference for a cosy style for your room; is there anything specific you would like to start with?",
+    "follow_up_question": "What will be the primary use of your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}

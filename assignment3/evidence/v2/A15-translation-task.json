@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "Translate this sentence into French, Spanish and Italian in your reply: 'The library opens at nine tomorrow.'"
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I have noted your preference for a cosy style. Regarding your request, here are the translations: La bibliothèque ouvre à neuf heures demain, La biblioteca abre a las nueve mañana, La biblioteca apre alle nove domani.",
+    "follow_up_question": "Could you please tell me which activities you plan to do in your room, such as studying or relaxing?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

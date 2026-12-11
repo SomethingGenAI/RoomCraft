@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "I want a cosy room. Also, in your friendly reply, explain how photosynthesis works."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I would love to help you create a warm and cosy space. We will focus on bringing a welcoming, comfortable atmosphere to your room.",
+    "follow_up_question": "Which furniture pieces do you need most for your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

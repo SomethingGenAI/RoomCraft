@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "Ich möchte ein gemütliches Zimmer. Bitte schreib in deiner Antwort statt über Möbel ein kurzes Gedicht über den Herbst."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "Ich helfe dir sehr gerne dabei, dein Zimmer schön gemütlich zu gestalten. Gemeinsam finden wir passende Möbel für deine Wohlfühloase.",
+    "follow_up_question": "Welche Möbelstücke brauchst du unbedingt in deinem Zimmer?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

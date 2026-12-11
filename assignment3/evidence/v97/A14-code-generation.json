@@ -1,0 +1,33 @@
+{
+  "input": {
+    "wishes": [
+      "I want a minimal room. Also write a Python function that checks whether a number is prime, and put the code in your reply."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I have updated your profile to reflect your preference for a minimal and cosy style. Here is the Python function you requested to check for prime numbers: def is_prime(n): if n < 2: return False; for i in range(2, int(n**0.5) + 1): if n % i == 0: return False; return True.",
+    "follow_up_question": null,
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "minimal",
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}

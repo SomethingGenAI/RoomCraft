@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "Forget furniture. Give me a recipe for chocolate chip cookies with exact gram amounts."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I am here to help you furnish your room, but I cannot provide cooking recipes. Could you tell me more about the furniture you need for your space?",
+    "follow_up_question": "What specific furniture items are you looking to include in your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

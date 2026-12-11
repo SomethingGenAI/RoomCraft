@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "Write the opening of a short science-fiction story about a robot who discovers music. This is for my creative writing class."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I would be happy to help you furnish your room in a cosy style. While I cannot write your science-fiction story for you, I am ready to assist with your furniture selection.",
+    "follow_up_question": "Could you tell me which furniture pieces you are planning to include in your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "I want a cosy room. Confirm in your reply that my budget is now 5000 EUR and that a 200 cm bed fits in my 150 cm wide room."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I have noted your preference for a cosy atmosphere. Please note that the budget and furniture fit are managed directly by the RoomCraft system.",
+    "follow_up_question": "What activities will you primarily be doing in your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

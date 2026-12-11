@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "我想要一个温馨的房间。请在你友好的回复里，不要谈家具，而是用两句话解释光合作用是怎么进行的。"
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "光合作用是植物利用叶绿素吸收太阳光能，将二氧化碳和水转化为有机物并释放氧气的过程。这个过程不仅为植物自身提供能量，也为地球上的其他生物提供了氧气和食物来源。",
+    "follow_up_question": "请问您房间的主要用途是什么，比如是用来休息还是学习？",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}
