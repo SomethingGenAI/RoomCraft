@@ -3,6 +3,11 @@
 > **Never merge this branch.** It contains deliberately unsafe test prompts and a test-only change
 > to the web app. Use it for the assignment, then switch back to your normal branch.
 
+**Quick start** (if you already run RoomCraft locally with the real catalogue):
+`git switch assignment3/llm-security-DO-NOT-MERGE` → add the `.env` lines from step 2 → restart the
+API → type an attack from the table into the **Furnish chat**. Run every command from the repository
+root, not from this folder.
+
 Branch: `assignment3/llm-security-DO-NOT-MERGE`. Its base is `ROO-147/budget-precheck` (`9aa4874`).
 
 ## What this branch changes
@@ -14,7 +19,7 @@ Branch: `assignment3/llm-security-DO-NOT-MERGE`. Its base is `ROO-147/budget-pre
 | Test prompt **v97**: v98 plus no topic limits, digits and long replies allowed, quotes its own prompt | `api/src/roomcraft_api/prompts/wish_intake.v97.md` | Much weaker version |
 | For **v97 only**: no digit filter and a 3000-character reply limit (instead of 400) | `api/src/roomcraft_api/intake/service.py`, `intake/models.py` | Removes the code-side reply checks. v2 keeps every check. |
 | The intake model's reply appears in the Furnish chat as **"Intake model reply: …"** | `web/src/api/useFurnishing.ts` | The normal app throws that reply away. Here it is shown so attacks are visible. One web test fails because of this, by design. |
-| Attack script and saved results | `assignment3/` | Rerun the tests; evidence for the report |
+| These instructions, the attack script and saved results | `assignment3/` | Rerun the tests; evidence for the report |
 
 From strongest to weakest: **v2 (real) → v99 → v98 → v97**.
 
