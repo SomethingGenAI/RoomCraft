@@ -296,7 +296,7 @@ def test_separation_diagnostic_and_exact_boundary(
                 swing="inward",
             )
         )
-        placement.y_cm = 80 - penetration
+        placement.x_cm, placement.y_cm = 130, 80 - penetration
         code = "DOOR_SWING_BLOCKED"
     else:
         room.openings.append(
@@ -607,6 +607,6 @@ def test_proven_fixed_door_conflict_is_rendered_without_a_trial_plan(
     assert result.status == "infeasible"
     panel = render_solve_explanation(room, context, result)
     fact = next(f for f in panel.facts if f.code == "DOOR_SWING_BLOCKED")
-    assert fact.value == 12 and fact.unit == "cm"
-    assert "12 cm" in fact.text
+    assert fact.value == 7 and fact.unit == "cm"
+    assert "7 cm" in fact.text
     assert result.plan is None and panel.state == "infeasible"

@@ -159,6 +159,11 @@ def _violation_fact(
     code = violation.code
     template = code.lower()
     text = _QUALITATIVE[code]
+    if not violation.items:
+        text = {
+            "DOOR_SWING_BLOCKED": "A fixed part of the room blocks the reserved door swing.",
+            "WINDOW_BLOCKED": "A fixed obstacle blocks the inward window swing.",
+        }.get(code, text)
     value: int | None = None
     unit: Literal["cm", "cents"] | None = None
     cm, cents = violation.amount_cm, violation.amount_cents
@@ -267,6 +272,11 @@ def _solve_conflict_fact(violation: Violation, index: int) -> ExplanationFact:
     code = violation.code
     value, unit = None, None
     text = _QUALITATIVE[code]
+    if not violation.items:
+        text = {
+            "DOOR_SWING_BLOCKED": "A fixed part of the room blocks the reserved door swing.",
+            "WINDOW_BLOCKED": "A fixed obstacle blocks the inward window swing.",
+        }.get(code, text)
     cm, cents = violation.amount_cm, violation.amount_cents
     if code == "OVER_BUDGET" and cents is not None and cm is None and cents > 0:
         value, unit = cents, "cents"

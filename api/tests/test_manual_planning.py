@@ -121,8 +121,23 @@ def test_sourced_operating_clearance_boundary(http: TestClient, penetration: int
         assert "CLEARANCE_BLOCKED" in {f.code for f in result.explanation.facts}
 
 
-@pytest.mark.parametrize("gap", [60, 59])
-def test_walkway_boundary(http: TestClient, gap: int) -> None:
+@pytest.mark.parametrize(
+    ("gap", "require_walkway", "passes"),
+    [(60, True, True), (59, True, False), (59, False, True)],
+)
+def test_walkway_boundary(
+    http: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    gap: int,
+    require_walkway: bool,
+    passes: bool,
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    assert not check_policy().require_walkway
+    if require_walkway:
+        policy = check_policy().model_copy(update={"require_walkway": True})
+        monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
     room = body()["room"]
     room["obstacles"] = [
         {
@@ -145,8 +160,8 @@ def test_walkway_boundary(http: TestClient, gap: int) -> None:
         },
     ]
     result = check(http, candidate(), room=room)
-    assert (result.status == "verified") == (gap == 60), result.reason
-    if gap == 59:
+    assert (result.status == "verified") == passes, result.reason
+    if not passes:
         assert "NO_WALKWAY" in {f.code for f in result.explanation.facts}
 
 
@@ -361,7 +376,7 @@ def test_incomplete_manual_check_withholds_plan_and_numeric_acceptance(
 ) -> None:
     from roomcraft_api.planning_routes import check_policy
 
-    policy = check_policy().model_copy(update={"max_grid_nodes": 1})
+    policy = check_policy().model_copy(update={"max_grid_nodes": 1, "require_walkway": True})
     monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
     result = check(http, candidate())
     assert result.plan is None and result.total_cents is None and result.reason == "GRID_LIMIT"

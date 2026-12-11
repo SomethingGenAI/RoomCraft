@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from itertools import combinations
+from math import isqrt
 
 from ortools.sat.python import cp_model
 
@@ -70,6 +71,15 @@ class PlacementModel:
                     obstacle.y_cm + obstacle.d_cm + margin,
                 )
             )
+        walls = room.walls()
+        diagonal_walls = {
+            i for i, (a, b) in enumerate(walls) if a.x_cm != b.x_cm and a.y_cm != b.y_cm
+        }
+        door_strips = {
+            door.id: _door_swing_strips(door, door.wall in diagonal_walls)
+            for door in room.openings
+            if isinstance(door, DoorOpening) and door.swing == "inward"
+        }
         fixed = {p.item: p for p in context.pinned_placements}
         owned = {o.id: o for o in room.owned_items}
         for item in plan.items:
@@ -124,27 +134,25 @@ class PlacementModel:
                 )
             for opening in room.openings:
                 if isinstance(opening, DoorOpening):
-                    if opening.swing == "outward":
-                        continue
-                    depth = opening.width_cm
-                else:
-                    if data.height_cm <= opening.sill_height_cm:
-                        continue
-                    depth = context.policy.window_clearance_cm
-                a, b = room.walls()[opening.wall]
-                if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
-                    assert self.polygon is not None
-                    for envelope in [variables.occupied, *variables.clearances]:
-                        self.polygon.exclude_opening(
-                            envelope, opening.wall, opening.offset_cm, opening.width_cm, depth
-                        )
-                else:
-                    opening_box = _strip(
-                        room, opening.wall, opening.offset_cm, opening.width_cm, depth
+                    strips = door_strips.get(opening.id, ())
+                elif data.height_cm > opening.sill_height_cm:
+                    strips = (
+                        (opening.offset_cm, opening.width_cm, context.policy.window_clearance_cm),
                     )
-                    self._separate(variables.occupied, opening_box)
-                    for clearance in variables.clearances:
-                        self._separate(clearance, opening_box)
+                else:
+                    continue
+                for offset, width, depth in strips:
+                    if opening.wall in diagonal_walls:
+                        assert self.polygon is not None
+                        for envelope in [variables.occupied, *variables.clearances]:
+                            self.polygon.exclude_opening(
+                                envelope, opening.wall, offset, width, depth
+                            )
+                    else:
+                        opening_box = _strip(room, opening.wall, offset, width, depth)
+                        self._separate(variables.occupied, opening_box)
+                        for clearance in variables.clearances:
+                            self._separate(clearance, opening_box)
             if height > room.ceiling_height_cm:
                 self.model.add_bool_or([])
             roof_envelopes = [(variables.occupied, height)]
@@ -168,7 +176,8 @@ class PlacementModel:
                 self._separate(clearance, b.occupied)
             for clearance in b.clearances:
                 self._separate(clearance, a.occupied)
-        self._access_approaches(room, context, outside)
+        if context.policy.require_walkway:
+            self._access_approaches(room, context, outside)
         preferences = self._preferences(room, plan, context)
         movement, movement_bound = self._movement(
             previous_placements, fixed.keys(), context.policy.grid_cm
@@ -604,6 +613,35 @@ class PlacementModel:
                         conditions = (cx == normal, cy >= 2 * item.box[1], cy <= 2 * item.box[3])
                     for condition in conditions:
                         self.model.add(condition).only_enforce_if(active)
+
+
+def _door_swing_strips(door: DoorOpening, diagonal: bool) -> list[tuple[int, int, int]]:
+    """Express a quarter-circle with the model's existing wall-strip constraints.
+
+    At integer coordinates, 1 cm strips give the exact overlap predicate on axis-aligned walls.
+    For diagonal walls, use inscribed strips; the independent checker rejects any remaining
+    edge collisions without ruling out a valid pose.
+    """
+    step = 5 if diagonal else 1
+    radius = door.width_cm
+    strips = []
+    for near in range(0, radius, step):
+        far = min(near + step, radius)
+        distance = far if diagonal else near
+        squared_depth = radius**2 - distance**2
+        depth = isqrt(squared_depth)
+        if not diagonal and depth * depth < squared_depth:
+            depth += 1
+        if not depth:
+            continue
+        if strips and strips[-1][2] == depth:
+            strips[-1] = (strips[-1][0], far, depth)
+        else:
+            strips.append((near, far, depth))
+    return [
+        (door.offset_cm + (near if door.hinge == "start" else radius - far), far - near, depth)
+        for near, far, depth in strips
+    ]
 
 
 def _strip(

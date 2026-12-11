@@ -11,7 +11,15 @@ import hashlib
 import json
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, StrictInt, model_validator
+from pydantic import (
+    AwareDatetime,
+    Field,
+    SerializerFunctionWrapHandler,
+    StrictBool,
+    StrictInt,
+    model_serializer,
+    model_validator,
+)
 
 from .commerce import DeliveryContext, PurchaseIdentity
 from .common import Cents, Cm, Id, PositiveCm, Rotation, StrictModel
@@ -26,6 +34,10 @@ class CheckPolicy(StrictModel):
 
     id: Id
     walkway_width_cm: PositiveCm
+    require_walkway: StrictBool = Field(
+        default=True,
+        description="Require a route from the entrance to each required furniture side.",
+    )
     standing_headroom_cm: PositiveCm | None = Field(
         default=None,
         description=(
@@ -38,6 +50,13 @@ class CheckPolicy(StrictModel):
     radiator_clearance_cm: Cm
     allowed_rotations: list[Rotation] = Field(min_length=1)
     max_grid_nodes: Annotated[StrictInt, Field(ge=1)] = 250_000
+
+    @model_serializer(mode="wrap")
+    def _preserve_walkway_default(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("require_walkway") is True:
+            value.pop("require_walkway")
+        return value
 
     @model_validator(mode="after")
     def _unique_rotations(self) -> CheckPolicy:

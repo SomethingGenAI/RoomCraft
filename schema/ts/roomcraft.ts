@@ -682,6 +682,10 @@ export interface CheckPolicy {
    */
   walkway_width_cm: number;
   /**
+   * Require a route from the entrance to each required furniture side.
+   */
+  require_walkway?: boolean;
+  /**
    * Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom.
    */
   standing_headroom_cm?: number | null;
@@ -2596,7 +2600,7 @@ export interface DoorOpening {
    */
   hinge: "start" | "end";
   /**
-   * Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.
+   * Inward doors reserve a 90-degree swing inside the room; outward doors reserve no indoor swing.
    */
   swing: "inward" | "outward";
 }
@@ -2612,6 +2616,17 @@ export interface ExplanationFactOut {
   items?: string[];
   value?: number | null;
   unit?: ("cm" | "cents") | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "HingedWindow".
+ */
+export interface HingedWindow {
+  kind: "inward" | "outward";
+  /**
+   * Hinge end measured along the wall. A single leaf uses the full opening width.
+   */
+  hinge: "start" | "end";
 }
 /**
  * One intake turn: all wishes so far plus the current Ideas selections.
@@ -3993,6 +4008,17 @@ export interface WindowOpening {
    * Length in whole centimetres.
    */
   sill_height_cm: number;
+  /**
+   * Measured operation. If omitted, the actual swing remains unknown.
+   */
+  operation?: (HingedWindow | NonSwingingWindow) | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "NonSwingingWindow".
+ */
+export interface NonSwingingWindow {
+  kind: "sliding" | "fixed";
 }
 /**
  * Axis-aligned fixed obstacle, e.g. a radiator or a pillar.

@@ -211,6 +211,9 @@ def test_operating_sides_cannot_enter_opening_reservations(
         180: (0, 100, reserve + 20 - overlap, 100),
         270: (1, 300 - reserve - w - 20 + overlap, 100, 100),
     }[direction]
+    if kind == "door" and direction in (0, 90):
+        # Align the hinge with the operating envelope so 1 cm reaches the actual arc.
+        offset = 175
     opening = (
         DoorOpening(
             id="operation_opening",

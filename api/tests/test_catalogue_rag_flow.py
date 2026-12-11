@@ -281,5 +281,8 @@ def test_committed_example_matches_source_facts_and_fresh_independent_checks() -
     }
     assert all(snapshot == current[product_id] for product_id, snapshot in context.products.items())
     assert result.status == "verified" and result.plan.total_cents() == 30494
-    assert report_is_current(result.report, room, result.plan, context)
-    assert verify_plan(room, result.plan, context).passed
+    # The committed example preserves the checker version that produced it.
+    fresh = verify_plan(room, result.plan, context)
+    assert result.report.input_hash == fresh.input_hash
+    assert result.report.context_hash == fresh.context_hash
+    assert fresh.passed and report_is_current(fresh, room, result.plan, context)

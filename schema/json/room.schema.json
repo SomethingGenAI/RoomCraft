@@ -38,7 +38,7 @@
           "type": "string"
         },
         "swing": {
-          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
+          "description": "Inward doors reserve a 90-degree swing inside the room; outward doors reserve no indoor swing.",
           "enum": [
             "inward",
             "outward"
@@ -56,6 +56,32 @@
         "swing"
       ],
       "title": "DoorOpening",
+      "type": "object"
+    },
+    "HingedWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "inward",
+            "outward"
+          ],
+          "type": "string"
+        },
+        "hinge": {
+          "description": "Hinge end measured along the wall. A single leaf uses the full opening width.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "hinge"
+      ],
+      "title": "HingedWindow",
       "type": "object"
     },
     "KeepFreeZone": {
@@ -108,6 +134,23 @@
         "d_cm"
       ],
       "title": "KeepFreeZone",
+      "type": "object"
+    },
+    "NonSwingingWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "sliding",
+            "fixed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "NonSwingingWindow",
       "type": "object"
     },
     "Obstacle": {
@@ -504,6 +547,34 @@
           "description": "Length in whole centimetres.",
           "minimum": 0,
           "type": "integer"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "fixed": "#/$defs/NonSwingingWindow",
+                  "inward": "#/$defs/HingedWindow",
+                  "outward": "#/$defs/HingedWindow",
+                  "sliding": "#/$defs/NonSwingingWindow"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/HingedWindow"
+                },
+                {
+                  "$ref": "#/$defs/NonSwingingWindow"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Measured operation. If omitted, the actual swing remains unknown."
         }
       },
       "required": [

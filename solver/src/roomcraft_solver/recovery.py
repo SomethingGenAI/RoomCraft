@@ -200,6 +200,11 @@ def solve_with_recovery(
             return finish("verified")
         if result.status not in ("infeasible", "search_limit", "timeout"):
             return finish("stopped")
+        if any(
+            not v.items and v.code in {"DOOR_SWING_BLOCKED", "WINDOW_BLOCKED"}
+            for v in result.conflicts
+        ):
+            return finish("stopped", result.reason)
         if feedback().remaining_time_s <= 0 or feedback().remaining_candidates <= 0:
             return finish("stopped", "Request resource budget exhausted before revision.")
         if revision == MAX_REVISION_ROUNDS:

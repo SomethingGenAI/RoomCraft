@@ -1,6 +1,7 @@
 {
-  "_note": "Server-side check policy for POST /api/plans. Same values as the solver tests and the agent dev set; they are dev values that still need a recorded team decision (walkway width, headroom, window and radiator clearances).",
+  "_note": "Server-side policy for generating and checking app plans. Walkway connectivity is optional; the remaining fit, operating clearance and budget constraints still apply.",
   "id": "check_policy_v1",
+  "require_walkway": false,
   "walkway_width_cm": 60,
   "standing_headroom_cm": 200,
   "window_clearance_cm": 60,

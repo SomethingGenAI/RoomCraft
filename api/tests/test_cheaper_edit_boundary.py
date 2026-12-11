@@ -306,9 +306,12 @@ def test_punctuated_explicit_target_disambiguates_two_desks(punctuation: str) ->
         },
     )
     data.previous.plan.items.append(second)
-    data.previous.plan.placements.append(
-        ItemPlacement(item=second.id, x_cm=300, y_cm=250, rotation=0)
-    )
+    # This test is about the named edit target. Keep the two desks disjoint
+    # regardless of which placement the solver found for the original desk.
+    data.previous.plan.placements = [
+        ItemPlacement(item=original.id, x_cm=150, y_cm=100, rotation=0),
+        ItemPlacement(item=second.id, x_cm=300, y_cm=250, rotation=0),
+    ]
     data.previous = PreviousPlan(
         data.previous.plan,
         data.previous.pinned_item_ids,

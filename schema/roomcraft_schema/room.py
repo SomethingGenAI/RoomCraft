@@ -11,7 +11,7 @@ import math
 from fractions import Fraction
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, SerializerFunctionWrapHandler, model_serializer, model_validator
 
 from .common import (
     Cm,
@@ -48,15 +48,39 @@ class DoorOpening(_OpeningBase):
     )
     swing: Literal["inward", "outward"] = Field(
         description=(
-            "Inward doors block a wall-aligned width x width square inside the room; "
-            "outward doors block nothing."
+            "Inward doors reserve a 90-degree swing inside the room; "
+            "outward doors reserve no indoor swing."
         )
     )
+
+
+class HingedWindow(StrictModel):
+    kind: Literal["inward", "outward"]
+    hinge: Literal["start", "end"] = Field(
+        description="Hinge end measured along the wall. A single leaf uses the full opening width."
+    )
+
+
+class NonSwingingWindow(StrictModel):
+    kind: Literal["sliding", "fixed"]
 
 
 class WindowOpening(_OpeningBase):
     kind: Literal["window"]
     sill_height_cm: Cm
+    operation: Annotated[HingedWindow | NonSwingingWindow, Field(discriminator="kind")] | None = (
+        Field(
+            default=None,
+            description="Measured operation. If omitted, the actual swing remains unknown.",
+        )
+    )
+
+    @model_serializer(mode="wrap")
+    def _preserve_untyped_window(self, handler: SerializerFunctionWrapHandler) -> dict:
+        value = handler(self)
+        if value.get("operation") is None:
+            value.pop("operation", None)
+        return value
 
 
 Opening = Annotated[DoorOpening | WindowOpening, Field(discriminator="kind")]

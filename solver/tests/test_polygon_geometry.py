@@ -222,6 +222,44 @@ def test_diagonal_opening_body_and_operation_checks(
         assert actual[0].amount_cm is None
 
 
+def test_diagonal_swing_rejects_a_pose_between_the_inscribed_strips(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    _outline(room, [(0, 0), (300, 0), (0, 400)])
+    room.openings.append(
+        DoorOpening(
+            id="diagonal",
+            kind="door",
+            wall=1,
+            offset_cm=100,
+            width_cm=100,
+            hinge="start",
+            swing="inward",
+        )
+    )
+    product = context.products["test_product"]
+    product.w_cm = product.d_cm = 5
+    product.front_clearance_cm = 0
+    plan.items[0].snapshot = product.model_copy(deep=True)
+    context.policy.require_walkway = False
+    context.policy.allowed_rotations = [0]
+
+    previous = plan.placements[0]
+    previous.x_cm, previous.y_cm = 136, 90
+    assert [v.code for v in verify_plan(room, plan, context).violations] == ["DOOR_SWING_BLOCKED"]
+
+    result = solve_layout(
+        room,
+        plan,
+        context,
+        SolveLimits(time_limit_s=2, max_candidates=20),
+        previous_placements=[previous],
+    )
+    assert result.status == "verified", result.reason
+    assert result.candidate_rejection_codes == {"DOOR_SWING_BLOCKED": 1}
+    assert result.plan.placements != [previous]
+
+
 @pytest.mark.parametrize("width,expected", [(100, True), (84, False)])
 def test_diagonal_entry_projects_whole_walkway_square(
     room: Room, plan: Plan, context: VerificationContext, width: int, expected: bool

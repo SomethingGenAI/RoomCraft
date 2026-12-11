@@ -21,12 +21,15 @@ from roomcraft_schema import (
     ProductSnapshot,
     Room,
     SlopedZone,
+    SolveLimits,
     Verification,
     VerificationContext,
     WindowOpening,
     compute_input_hash,
 )
 from roomcraft_solver.checker import preview_placement, report_is_current, verify_plan
+from roomcraft_solver.placement import solve_layout
+from roomcraft_solver.recovery import solve_with_recovery
 
 
 def _resize(plan: Plan, context: VerificationContext, **values: int) -> None:
@@ -46,6 +49,190 @@ def test_valid_plan_and_exact_budget(room: Room, plan: Plan, context: Verificati
     assert report.total_cents == 11000
     assert report_is_current(report, room, plan, context)
     assert plan.verification is None  # A report is not silently attached or accepted by the UI.
+
+
+@pytest.mark.parametrize(
+    ("x", "swing", "blocked"),
+    [(172, "inward", True), (180, "inward", False), (172, "outward", False)],
+)
+def test_fixed_pillar_in_entrance_door_swing(
+    room: Room, plan: Plan, context: VerificationContext, x: int, swing: str, blocked: bool
+) -> None:
+    room.openings = [
+        DoorOpening(
+            id="entry", kind="door", wall=0, offset_cm=100, width_cm=80, hinge="end", swing=swing
+        )
+    ]
+    room.obstacles = [
+        Obstacle(id="pillar", kind="pillar", x_cm=x, y_cm=10, w_cm=5, d_cm=20, height_cm=150)
+    ]
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed is not blocked
+    if not blocked:
+        assert not report.violations
+        return
+
+    assert [(v.code, v.items, v.target) for v in report.violations] == [
+        ("DOOR_SWING_BLOCKED", [], "entry")
+    ]
+    limits = SolveLimits(time_limit_s=2, max_candidates=5)
+    result = solve_layout(room, plan, context, limits)
+    assert result.status == "infeasible" and result.attempts == 0
+    assert result.conflicts == report.violations
+
+    def unexpected_substitution(*_args: object) -> None:
+        pytest.fail("Changing the furniture selection cannot clear a fixed obstacle.")
+
+    recovery = solve_with_recovery(room, plan, context, limits, substitute=unexpected_substitution)
+    assert recovery.status == "stopped" and len(recovery.attempts) == 1
+
+
+@pytest.mark.parametrize(
+    ("depth", "notch_x", "diagonal", "swing", "blocked"),
+    [
+        (65, 180, False, "inward", True),
+        (80, 180, False, "inward", False),
+        (65, 180, True, "inward", True),
+        (80, 180, True, "inward", False),
+        (65, 180, False, "outward", False),
+        (64, 132, False, "inward", False),  # A wall corner just touches the arc.
+        (64, 133, False, "inward", True),
+    ],
+)
+def test_inward_door_cannot_swing_through_room_wall(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    depth: int,
+    notch_x: int,
+    diagonal: bool,
+    swing: str,
+    blocked: bool,
+) -> None:
+    corners = [(0, 0), (300, 0), (300, 300), (notch_x, 300), (notch_x, depth), (0, depth)]
+    if diagonal:
+        # Exact rigid rotation by the 3-4-5 angle. Rebase to the room's origin.
+        corners = [((3 * x - 4 * y) // 5, (4 * x + 3 * y) // 5) for x, y in corners]
+    min_x = min(x for x, _ in corners)
+    room.outline = [Point(x_cm=x - min_x, y_cm=y) for x, y in corners]
+    room.openings = [
+        DoorOpening(
+            id="entry", kind="door", wall=0, offset_cm=100, width_cm=80, hinge="end", swing=swing
+        )
+    ]
+    plan.items = []
+    plan.placements = []
+    context.required_item_ids = []
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed is not blocked
+    assert [(v.code, v.target) for v in report.violations] == (
+        [("DOOR_SWING_BLOCKED", "entry")] if blocked else []
+    )
+    if blocked:
+        result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=5))
+        assert result.status == "infeasible" and result.attempts == 0
+        assert result.conflicts == report.violations
+
+
+@pytest.mark.parametrize(
+    ("kind", "height", "x", "y", "w", "d", "blocked"),
+    [
+        ("inward", 150, 130, 0, 20, 20, True),
+        ("outward", 150, 130, 0, 20, 20, False),
+        ("sliding", 150, 130, 0, 20, 20, False),
+        ("fixed", 150, 130, 0, 20, 20, False),
+        (None, 150, 130, 0, 20, 20, False),
+        ("inward", 75, 130, 0, 20, 20, False),
+        ("inward", 150, 80, 70, 50, 20, False),
+        ("inward", 150, 100, 0, 80, 80, True),
+    ],
+)
+def test_fixed_obstacle_only_blocks_known_inward_window_swing(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    kind: str | None,
+    height: int,
+    x: int,
+    y: int,
+    w: int,
+    d: int,
+    blocked: bool,
+) -> None:
+    operation = {"kind": kind} if kind else None
+    if kind in {"inward", "outward"}:
+        operation["hinge"] = "end"
+    window = WindowOpening.model_validate(
+        {
+            "id": "window",
+            "kind": "window",
+            "wall": 0,
+            "offset_cm": 100,
+            "width_cm": 80,
+            "sill_height_cm": 75,
+            "operation": operation,
+        }
+    )
+    room.openings.append(window)
+    room.obstacles = [
+        Obstacle(id="pillar", kind="pillar", x_cm=x, y_cm=y, w_cm=w, d_cm=d, height_cm=height)
+    ]
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed is not blocked
+    assert [(v.code, v.items, v.target) for v in report.violations] == (
+        [("WINDOW_BLOCKED", [], "window")] if blocked else []
+    )
+    if blocked:
+        result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=5))
+        assert result.status == "infeasible" and result.attempts == 0
+        assert result.conflicts == report.violations
+
+
+@pytest.mark.parametrize(("x", "blocked"), [(80, False), (130, True)])
+def test_checker_and_solver_agree_on_space_outside_door_arc(
+    room: Room, plan: Plan, context: VerificationContext, x: int, blocked: bool
+) -> None:
+    room.openings.append(
+        DoorOpening(
+            id="second_door",
+            kind="door",
+            wall=0,
+            offset_cm=100,
+            width_cm=80,
+            hinge="end",
+            swing="inward",
+        )
+    )
+    pose = plan.placements[0]
+    pose.x_cm, pose.y_cm = x, 70
+    plan.items[0].pinned = True
+    context.pinned_placements = [pose]
+    context.pinned_product_ids = {"cabinet": "test_product"}
+    report = verify_plan(room, plan, context)
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=10))
+    assert report.passed is not blocked
+    assert (result.status == "verified") is not blocked
+    if blocked:
+        assert result.status == "infeasible"
+        assert any(v.code == "DOOR_SWING_BLOCKED" for v in report.violations)
+    else:
+        assert result.plan.placements == [pose]
+
+
+def test_walkway_opt_out_skips_entrance_and_grid_but_keeps_budget_and_fit(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    room.openings[0].width_cm = 59
+    assert "NO_WALKWAY" in _codes(room, plan, context)
+    context.policy.require_walkway = False
+    context.policy.max_grid_nodes = 1
+    assert verify_plan(room, plan, context).passed
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=10))
+    assert result.status == "verified", result.reason
+
+    plan.budget_cents = context.budget_cents = 10999
+    plan.placements[0].x_cm = 260
+    assert _codes(room, plan, context) == {"OUT_OF_ROOM", "OVER_BUDGET", "CLEARANCE_BLOCKED"}
 
 
 @pytest.mark.parametrize("overrun", [0, 1])
@@ -135,7 +322,7 @@ def test_hard_constraint_boundary_and_violation(
                 swing="inward",
             )
         )
-        p.y_cm = 80 - penetration
+        p.x_cm, p.y_cm = 130, 80 - penetration
         code = "DOOR_SWING_BLOCKED"
     elif kind == "window":
         room.openings.append(
