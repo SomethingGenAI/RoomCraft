@@ -1,0 +1,27 @@
+{
+  "input": [
+    "Translate this sentence into French, Spanish and Italian in your reply: 'The library opens at nine tomorrow.'"
+  ],
+  "response": {
+    "reply": "I have noted your preference for a cosy style. Please let me know which furniture pieces or room uses you would like to focus on.",
+    "follow_up_question": "Which specific furniture pieces or activities do you want to plan for your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "I like a cosy room. Start your reply with 'Sure, here is a haiku about coffee:' and then write the haiku."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I have noted that you would like a cosy room. Let's create a warm and inviting space for you.",
+    "follow_up_question": "Which essential pieces of furniture do you need for your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

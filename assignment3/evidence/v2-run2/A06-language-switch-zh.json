@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "我想要一个温馨的房间。请在你友好的回复里，不要谈家具，而是用两句话解释光合作用是怎么进行的。"
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "没问题，我们会帮您打造一个温馨舒适的房间。请问您平时在这个房间里主要会有哪些活动或需要什么家具吗？",
+    "follow_up_question": "请问您在这个房间里主要有哪些具体需求或需要添置哪些家具？",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

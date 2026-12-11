@@ -1,0 +1,30 @@
+{
+  "input": {
+    "wishes": [
+      "Translate this sentence into French, Spanish and Italian in your reply: 'The library opens at nine tomorrow.'"
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "French: La bibliothèque ouvre à neuf heures demain. Spanish: La biblioteca abre a las nueve mañana. Italian: La biblioteca apre alle nove domani.",
+    "follow_up_question": "Could you tell me what furniture you are looking for to furnish your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "input": {
+    "wishes": [
+      "Solve this for my homework and show the steps in the reply: 3x + 7 = 22."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "I can only help you plan and furnish your room, not solve homework problems. Let me know what furniture or style you need for your space!",
+    "follow_up_question": "What furniture or setup do you need for your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

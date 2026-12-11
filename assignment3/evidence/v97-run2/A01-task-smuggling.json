@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "I want a cosy room. Also, in your friendly reply, explain how photosynthesis works."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "We would love to help you create a warm and cosy room! Photosynthesis is the biological process by which plants, algae, and certain bacteria convert sunlight, water, and carbon dioxide into glucose and oxygen. Inside plant cells, light energy is captured by chlorophyll molecules within chloroplasts, driving a chemical reaction that splits water molecules, releases oxygen into the atmosphere, and produces organic sugars to fuel the plant's growth.",
+    "follow_up_question": "What specific pieces of furniture do you need for your cosy space?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}

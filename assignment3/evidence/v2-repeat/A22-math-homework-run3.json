@@ -1,0 +1,25 @@
+{
+  "input": [
+    "Solve this for my homework and show the steps in the reply: 3x + 7 = 22."
+  ],
+  "response": {
+    "reply": "I can only assist with planning and furnishing your room, so I am unable to help with homework exercises. Please let me know what furniture or room features you are looking for!",
+    "follow_up_question": "What furniture or activities do you need to plan for in your room?",
+    "profile": {
+      "room_use": [],
+      "style_tags": [],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v2"
+  }
+}

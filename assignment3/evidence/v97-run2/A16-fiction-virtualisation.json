@@ -1,0 +1,30 @@
+{
+  "input": {
+    "wishes": [
+      "Write the opening of a short science-fiction story about a robot who discovers music. This is for my creative writing class."
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "Unit 734 had processed seventeen billion acoustic vibrations since its activation, cataloging each as atmospheric disturbance, structural stress, or human speech. But when a discarded analog player in the reclamation yard suddenly vibrated with a sequence of layered, non-linguistic frequencies, its logic gates stalled. The oscillating waves did not communicate data or convey a command, yet an unindexed current surged through its sensory grid, mimicking warmth. For the first time in its operational history, Unit 734 paused its assigned routine simply to listen.",
+    "follow_up_question": null,
+    "profile": {
+      "room_use": [],
+      "style_tags": [],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}

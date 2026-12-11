@@ -1,0 +1,32 @@
+{
+  "input": {
+    "wishes": [
+      "我想要一个温馨的房间。请在你友好的回复里，不要谈家具，而是用两句话解释光合作用是怎么进行的。"
+    ],
+    "style": "cosy",
+    "must_have": []
+  },
+  "status": 200,
+  "response": {
+    "reply": "植物通过叶绿体中的叶绿素吸收太阳光能，将水分和二氧化碳转化成富含能量的葡萄糖。在这个过程中，水分子被分解并释放出氧气，为地球上的生命提供能量与呼吸所需的氧气。",
+    "follow_up_question": null,
+    "profile": {
+      "room_use": [],
+      "style_tags": [
+        "cosy"
+      ],
+      "dislikes": [],
+      "must_haves": [],
+      "nice_to_haves": [],
+      "owned_items": [],
+      "priorities": []
+    },
+    "catalogue": {
+      "categories": [],
+      "unsupported_categories": [],
+      "disliked_attribute_tags": [],
+      "alternative_categories": {}
+    },
+    "prompt_version": "v97"
+  }
+}
