@@ -195,17 +195,18 @@ class CatalogueRecommender:
             )
         )
         hits = []
-        seen_families = set()
+        seen_family_categories = set()
         for hit in filtered:
-            family_id = family(hit.product_id)
-            if family_id in seen_families:
+            product = self._products[hit.product_id]
+            family_id = family(product.id)
+            family_category = (family_id, product.category)
+            if family_category in seen_family_categories:
                 omitted[hit.product_id] = "SAME_FAMILY_DIVERSITY"
                 continue
             if len(hits) >= request.limit:
                 omitted[hit.product_id] = "RESULT_LIMIT"
                 continue
-            seen_families.add(family_id)
-            product = self._products[hit.product_id]
+            seen_family_categories.add(family_category)
             snapshot = eligible[product.id]
             record = self._media_index.get(product.id)
             choices = [

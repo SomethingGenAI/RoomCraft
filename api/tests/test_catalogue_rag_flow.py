@@ -79,6 +79,28 @@ def test_authored_query_vectors_are_real_compatible_and_bound_to_the_versioned_t
         )
 
 
+def test_retrieval_keeps_distinct_categories_from_the_same_family() -> None:
+    _, media, recommender, queries, as_of = load_real_inputs()
+    request = CatalogueRecommendationRequest(
+        catalogue_snapshot=media.catalogue_snapshot,
+        preference_revision=0,
+        query=queries["minimal"],
+        categories=["shoe_storage_bench", "shoe_rack"],
+        exclude_product_ids=["ikea_20585883"],
+        max_unit_price_cents=15000,
+        limit=10,
+    )
+
+    result = recommender.recommend(request, as_of=as_of, postal_code="80331")
+
+    tjusig_categories = [
+        hit.facts.category
+        for hit in result.hits
+        if hit.media and hit.media.family_id == "ikea_tjusig"
+    ]
+    assert sorted(tjusig_categories) == ["shoe_rack", "shoe_storage_bench"]
+
+
 def test_real_picks_colour_feedback_replacement_and_furnish_share_identity() -> None:
     _, media, recommender, queries, as_of = load_real_inputs()
     request = CatalogueRecommendationRequest(
