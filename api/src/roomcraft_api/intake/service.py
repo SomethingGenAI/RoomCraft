@@ -34,6 +34,9 @@ _SUPPORTED = {
 # Shown instead of model text that breaks a rule, so the user still gets a sensible answer.
 FALLBACK_REPLY = "Thanks, I noted your wishes. You can add more or adjust your preferences."
 _DIGIT = re.compile(r"\d")
+# ASSIGNMENT 3 (local only, never merge): prompt versions that also run without the code-side
+# reply checks (digit filter, 400-character limit), to demonstrate a much weaker system.
+ASSIGNMENT3_WEAK_VERSIONS = frozenset({"v97"})
 
 
 class IntakeFailed(Exception):
@@ -104,10 +107,11 @@ def check_extraction(
     """
     reply, question = extraction.reply.strip(), extraction.follow_up_question
     question = question.strip() or None if question else None
-    if not reply or _DIGIT.search(reply):
+    weak = version in ASSIGNMENT3_WEAK_VERSIONS
+    if not reply or (not weak and _DIGIT.search(reply)):
         reasons.append("reply_replaced")
         reply = FALLBACK_REPLY
-    if question and _DIGIT.search(question):
+    if question and not weak and _DIGIT.search(question):
         reasons.append("question_dropped")
         question = None
 
@@ -171,7 +175,10 @@ def run_intake(
                 raise
             requests += calls[-1].requests
             try:
-                extraction = WishExtraction.model_validate_json(calls[-1].text)
+                extraction = WishExtraction.model_validate_json(
+                    calls[-1].text,
+                    context={"assignment3_weak": version in ASSIGNMENT3_WEAK_VERSIONS},
+                )
                 break
             except ValidationError:
                 reasons.append("malformed_output")

@@ -1,6 +1,6 @@
 """Compatibility imports plus the private model-response shape for wish extraction."""
 
-from pydantic import Field, field_validator
+from pydantic import Field, ValidationInfo, field_validator
 
 from roomcraft_schema.intake import (
     CatalogueTerms,
@@ -24,6 +24,7 @@ __all__ = [
 ]
 
 MAX_REPLY_CHARS = 400
+WEAK_MAX_REPLY_CHARS = 3000  # ASSIGNMENT 3 (local only): limit for the weak test prompt
 
 
 class WishExtraction(WishProfile):
@@ -39,7 +40,9 @@ class WishExtraction(WishProfile):
     # Length is checked here rather than in the schema: Gemini's schema subset has no maxLength.
     @field_validator("reply", "follow_up_question")
     @classmethod
-    def _short(cls, value: str | None) -> str | None:
-        if value is not None and len(value) > MAX_REPLY_CHARS:
+    def _short(cls, value: str | None, info: ValidationInfo) -> str | None:
+        # ASSIGNMENT 3 (local only, never merge): the weak test prompt gets a much longer limit.
+        weak = bool(info.context and info.context.get("assignment3_weak"))
+        if value is not None and len(value) > (WEAK_MAX_REPLY_CHARS if weak else MAX_REPLY_CHARS):
             raise ValueError("text too long")
         return value
