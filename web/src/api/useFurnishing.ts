@@ -154,6 +154,10 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       return message
     }
     update({ ...current.current, response: null, pending: true, message: 'Planning and independent verification in progress…', inputKey: key })
+    // ASSIGNMENT 3 (local only, never merge): show the model's raw intake reply in the chat so a
+    // jailbreak is visible on the page. The product never displays model prose.
+    let intakeReply = ''
+    const withReply = (message: string) => intakeReply ? 'Intake model reply: ' + intakeReply + '\n\n' + message : message
     try {
       let request: PlanRequest
       let response: PlanResponse
@@ -192,6 +196,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: mustHave as IntakeRequest['must_have'] }, controller.signal)
           if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
           profile = intake.profile
+          intakeReply = [intake.reply, intake.follow_up_question].filter(Boolean).join(' ')
         }
         if (!profile) throw new Error('Wish interpretation is unavailable.')
         const nextProfile = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
@@ -228,17 +233,17 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         lastVerified.current = { response, inputKey: key, request }
         const message = pinEdit ? 'Pin changes applied to the verified layout.' : response.reason
         update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pins: verifiedPins, pending: false, message, inputKey: key })
-        return message
+        return withReply(message)
       }
       const kept = shownVerified && lastVerified.current?.response === shownVerified ? shownVerified : null
       const message = rejectionMessage(response) + (kept ? ' Your last verified plan is unchanged.' : '')
       update({ ...current.current, response: kept, pending: false, message, inputKey: key })
-      return message
+      return withReply(message)
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'
       update({ ...current.current, response: null, pending: false, message, inputKey: key })
-      return message
+      return withReply(message)
     }
   }
   return { ...state, response: released, reset, draft, generate, invalidate }
