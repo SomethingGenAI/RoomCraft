@@ -1,5 +1,15 @@
 # Decisions
 
+## 12 December 2026: access-side markers in Furnish (Dennis request)
+
+PR #63's selected-item front arrow and access-side markers also appear in step 5,
+Furnish, in both 2D and 3D. They use the same local orientation and existing
+owned-item access choices as Plan. Catalogue pieces get a front arrow; no access
+side is inferred when user access metadata is absent. Existing sourced clearance
+shading remains separate. These are visual aids, not evidence that an item fits
+or is reachable, and do not change room input, pins, solver checks or verification.
+Requested by Dennis and implemented for review; team visual review remains open.
+
 ## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
 
 Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
