@@ -78,6 +78,8 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
   Bold, Black), self-hosted from `web/public/fonts` under Apache-2.0 (licence file included),
   with Inter and system fonts as fallback. Colours are CSS variables in `web/src/index.css`; the
   PDF export uses the new colours but keeps Helvetica. Canvas drawing colours are unchanged.
+  The palette also covers large surfaces: night-blue header and footer, a night-blue Welcome
+  hero with a sand-tan button, sand-tan panel headers, borders, selected options and active step.
 - 10 December, Luis / Claude (test speed, ROO-139): `uv run pytest` runs in parallel by default
   (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
   end-to-end planning test files carry a `slow` marker (~80 % of suite time) so
