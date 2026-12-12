@@ -1,0 +1,294 @@
+"""Bedrock Converse client: request shape, parsing and the shared fallback rules. No network."""
+
+from decimal import Decimal
+from typing import Any
+
+import boto3
+import pytest
+from botocore.awsrequest import AWSPreparedRequest, AWSResponse
+from botocore.exceptions import ClientError, EndpointConnectionError, ReadTimeoutError
+from botocore.stub import ANY, Stubber
+
+from roomcraft_api import llm_bedrock
+from roomcraft_api.config import Settings
+from roomcraft_api.llm_bedrock import BedrockClient
+from roomcraft_api.llm_client import (
+    LLMConfigError,
+    LLMRequestError,
+    LLMUnavailableError,
+    make_llm_client,
+    plan_cost_ledger,
+)
+from roomcraft_api.llm_types import GenerationConfig, Message, ToolResult, ToolSpec
+
+HAIKU = "eu.anthropic.claude-haiku-5-5"
+HAIKU_45 = "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+SONNET = "eu.anthropic.claude-sonnet-5-5"
+TOOL = ToolSpec(
+    "pick",
+    "Pick an item.",
+    {"type": "object", "properties": {"item": {"type": "string"}}, "required": ["item"]},
+)
+
+
+def answer(*blocks: dict[str, Any], stop: str = "end_turn") -> dict[str, Any]:
+    return {
+        "output": {"message": {"role": "assistant", "content": list(blocks)}},
+        "stopReason": stop,
+        "usage": {"inputTokens": 100, "outputTokens": 20, "totalTokens": 120},
+        "metrics": {"latencyMs": 5},
+    }
+
+
+def client_error(code: str, status: int = 400) -> ClientError:
+    return ClientError(
+        {
+            "Error": {"Code": code, "Message": "test"},
+            "ResponseMetadata": {"HTTPStatusCode": status},
+        },
+        "Converse",
+    )
+
+
+class FakeRuntime:
+    """Plays scripted outcomes per model and records what was sent."""
+
+    def __init__(self, script: dict[str, list[Any]]) -> None:
+        self.script = script
+        self.sent: list[dict[str, Any]] = []
+        self.closed = False
+
+    def converse(self, **params: object) -> dict[str, Any]:
+        self.sent.append(params)
+        outcome = self.script[params["modelId"]].pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def make(
+    monkeypatch: pytest.MonkeyPatch,
+    script: dict[str, list[Any]],
+    **settings: object,
+) -> tuple[BedrockClient, FakeRuntime]:
+    runtime = FakeRuntime(script)
+    monkeypatch.setattr(llm_bedrock, "bedrock_sdk_client", lambda *a, **k: runtime)
+    values = {"aws_bearer_token_bedrock": "test-token", "llm_max_retries": 1, **settings}
+    client = BedrockClient(Settings(_env_file=None, **values), sleep=lambda _: None)
+    return client, runtime
+
+
+def test_default_settings_choose_bedrock_budget_tier() -> None:
+    settings = Settings(_env_file=None)
+    assert settings.llm_provider == "bedrock"
+    assert (settings.llm_model, settings.llm_fallback_model) == (HAIKU, HAIKU_45)
+    assert isinstance(make_llm_client(settings), BedrockClient)
+
+
+def test_plain_prompt_is_one_user_turn_and_output_is_capped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, runtime = make(monkeypatch, {HAIKU: [answer({"text": "OK"})]})
+    result = client.generate(
+        "hi", purpose="smoke", config=GenerationConfig(max_output_tokens=99999, temperature=0.2)
+    )
+    sent = runtime.sent[0]
+    assert sent["messages"] == [{"role": "user", "content": [{"text": "hi"}]}]
+    assert sent["inferenceConfig"] == {"maxTokens": 2048, "temperature": 0.2}
+    assert (result.text, result.finish_reason, result.model) == ("OK", "STOP", HAIKU)
+    assert (result.usage.prompt_tokens, result.usage.output_tokens) == (100, 20)
+
+
+def test_json_schema_and_thinking_level_map_to_output_config(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, runtime = make(
+        monkeypatch, {HAIKU: [answer({"text": "{}"})]}, llm_thinking_level="minimal"
+    )
+    client.generate("x", purpose="t", config=GenerationConfig(json_schema={"type": "object"}))
+    output = runtime.sent[0]["outputConfig"]
+    assert output["effort"] == "low"
+    assert output["textFormat"]["type"] == "json_schema"
+    assert output["textFormat"]["structure"]["jsonSchema"]["schema"] == '{"type": "object"}'
+
+
+@pytest.mark.parametrize(
+    ("tier", "model", "choice"), [("budget", HAIKU, "any"), ("balanced", SONNET, "auto")]
+)
+def test_forced_tools_use_any_only_where_the_model_accepts_it(
+    monkeypatch: pytest.MonkeyPatch, tier: str, model: str, choice: str
+) -> None:
+    call = {"toolUse": {"toolUseId": "t1", "name": "pick", "input": {"item": "desk"}}}
+    client, runtime = make(monkeypatch, {model: [answer(call, stop="tool_use")]}, llm_tier=tier)
+    config = GenerationConfig(system="Use tools.", tools=(TOOL,), force_tools=("pick",))
+    result = client.generate([Message(role="user", text="go")], purpose="agent", config=config)
+    sent = runtime.sent[0]
+    assert sent["system"] == [{"text": "Use tools."}]
+    assert sent["toolConfig"]["toolChoice"] == {choice: {}}
+    assert sent["toolConfig"]["tools"][0]["toolSpec"]["inputSchema"] == {"json": TOOL.parameters}
+    assert result.finish_reason == "STOP"
+    assert [(c.id, c.name, c.args) for c in result.tool_calls] == [("t1", "pick", {"item": "desk"})]
+    assert result.assistant_message is not None
+    assert result.assistant_message.provider_raw["content"] == [call]
+
+
+def test_history_resends_the_model_turn_unchanged_with_tool_results(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    call = {"toolUse": {"toolUseId": "t1", "name": "pick", "input": {"item": "desk"}}}
+    client, runtime = make(
+        monkeypatch, {HAIKU: [answer(call, stop="tool_use"), answer({"text": "done"})]}
+    )
+    config = GenerationConfig(tools=(TOOL,))
+    first = client.generate([Message(role="user", text="go")], purpose="agent", config=config)
+    assert first.assistant_message is not None
+    history = [
+        Message(role="user", text="go"),
+        first.assistant_message,
+        Message(role="user", tool_results=(ToolResult("pick", {"status": "ok"}, "t1"),)),
+    ]
+    client.generate(history, purpose="agent", config=config)
+    messages = runtime.sent[1]["messages"]
+    assert messages[1] is first.assistant_message.provider_raw
+    assert messages[2] == {
+        "role": "user",
+        "content": [{"toolResult": {"toolUseId": "t1", "content": [{"json": {"status": "ok"}}]}}],
+    }
+
+
+@pytest.mark.parametrize(
+    ("stop", "finish"),
+    [
+        ("max_tokens", "MAX_TOKENS"),
+        ("guardrail_intervened", "SAFETY"),
+        ("content_filtered", "SAFETY"),
+        ("something_new", "something_new"),
+    ],
+)
+def test_stop_reasons_are_normalised(
+    monkeypatch: pytest.MonkeyPatch, stop: str, finish: str
+) -> None:
+    client, _ = make(monkeypatch, {HAIKU: [answer({"text": "x"}, stop=stop)]})
+    assert client.generate("x", purpose="t").finish_reason == finish
+
+
+def test_throttling_is_retried_then_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    busy = client_error("ThrottlingException", 429)
+    client, runtime = make(
+        monkeypatch, {HAIKU: [busy, busy], HAIKU_45: [answer({"text": "fallback"})]}
+    )
+    result = client.generate("x", purpose="t")
+    assert [s["modelId"] for s in runtime.sent] == [HAIKU, HAIKU, HAIKU_45]
+    assert result.used_fallback and result.text == "fallback"
+    assert [a.error for a in result.failed_attempts] == ["HTTP 429 ThrottlingException"] * 2
+
+
+@pytest.mark.parametrize(
+    "slow",
+    [client_error("ModelTimeoutException", 408), ReadTimeoutError(endpoint_url="https://x")],
+)
+def test_slow_failure_goes_straight_to_the_fallback(
+    monkeypatch: pytest.MonkeyPatch, slow: Exception
+) -> None:
+    client, runtime = make(monkeypatch, {HAIKU: [slow], HAIKU_45: [answer({"text": "ok"})]})
+    assert client.generate("x", purpose="t").used_fallback
+    assert [s["modelId"] for s in runtime.sent] == [HAIKU, HAIKU_45]
+
+
+def test_rejected_request_does_not_fall_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, runtime = make(monkeypatch, {HAIKU: [client_error("ValidationException")]})
+    with pytest.raises(LLMRequestError):
+        client.generate("x", purpose="t")
+    assert len(runtime.sent) == 1
+
+
+def test_connection_errors_on_every_model_are_an_unknown_outcome(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    down = EndpointConnectionError(endpoint_url="https://x")
+    client, _ = make(monkeypatch, {HAIKU: [down, down], HAIKU_45: [down, down]})
+    with pytest.raises(LLMUnavailableError) as raised:
+        client.generate("x", purpose="t")
+    assert raised.value.requests_sent == 4
+
+
+def test_answer_settles_the_ledger_at_the_tier_price(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, _ = make(
+        monkeypatch,
+        {HAIKU: [answer({"text": "ok"})]},
+        llm_attempt_reserve_eur="0.01",
+        api_usd_to_eur="1",
+    )
+    ledger = plan_cost_ledger(client.settings)
+    client.generate("x", purpose="t", ledger=ledger)
+    # 100 input x 0.11 + 20 output x 0.55 USD per million tokens, at 1 EUR per USD.
+    assert ledger.accounted_eur == Decimal("0.000022")
+
+
+def test_missing_credentials_are_a_local_config_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(llm_bedrock, "bedrock_credentials_available", lambda settings: False)
+    client = BedrockClient(Settings(_env_file=None))
+    with pytest.raises(LLMConfigError):
+        client.generate("x", purpose="t")
+
+
+def test_api_key_is_sent_as_bearer_token_without_aws_signature() -> None:
+    settings = Settings(_env_file=None, aws_bearer_token_bedrock="secret-token")
+    sdk = llm_bedrock.bedrock_sdk_client(settings, "bedrock-runtime", 5)
+    seen: dict[str, str] = {}
+
+    def capture(request: AWSPreparedRequest, **_: object) -> AWSResponse:
+        seen.update(request.headers)
+        raw = type("Raw", (), {"stream": lambda self, **k: iter([b"{}"])})()
+        return AWSResponse(request.url, 200, {}, raw)
+
+    # Registered after the bearer hook, so it sees the final headers and stops the send.
+    sdk.meta.events.register("before-send.bedrock-runtime.*", capture)
+    sdk.converse(modelId=HAIKU, messages=[{"role": "user", "content": [{"text": "x"}]}])
+    assert seen["Authorization"] == "Bearer secret-token"
+    assert "X-Amz-Date" not in seen
+
+
+def test_request_shape_matches_the_converse_api() -> None:
+    """botocore validates every parameter against the Bedrock service model."""
+    settings = Settings(_env_file=None, llm_thinking_level="low")
+    config = GenerationConfig(
+        system="s", tools=(TOOL,), force_tools=("pick",), temperature=0.1, max_output_tokens=50
+    )
+    sdk = boto3.client(
+        "bedrock-runtime",
+        region_name="eu-central-1",
+        aws_access_key_id="x",
+        aws_secret_access_key="y",
+    )
+    request = llm_bedrock.converse_request([Message(role="user", text="go")], config, settings)
+    with Stubber(sdk) as stub:
+        stub.add_response("converse", answer({"text": "ok"}), {**request, "modelId": ANY})
+        sdk.converse(modelId=HAIKU, **request)
+    json_request = llm_bedrock.converse_request(
+        "go", GenerationConfig(json_schema={"type": "object"}), settings
+    )
+    with Stubber(sdk) as stub:
+        stub.add_response("converse", answer({"text": "{}"}), {**json_request, "modelId": ANY})
+        sdk.converse(modelId=HAIKU, **json_request)
+
+
+def test_planning_route_builds_a_bedrock_client_by_default() -> None:
+    from fastapi import FastAPI, Request
+
+    from roomcraft_api import planning_routes
+
+    settings = Settings(
+        _env_file=None,
+        aws_bearer_token_bedrock="test-token",
+        gemini_api_key="embedding-key",  # style search still embeds with Gemini
+        llm_attempt_reserve_eur="0.03",
+        api_usd_to_eur="0.92",
+    )
+    request = Request({"type": "http", "app": FastAPI()})
+    client = planning_routes.get_plan_client(request, settings)
+    assert isinstance(client, BedrockClient) and client.settings.llm_model == HAIKU
+    client.close()

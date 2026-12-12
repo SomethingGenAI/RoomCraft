@@ -34,6 +34,7 @@ pytestmark = pytest.mark.slow
 
 SETTINGS = Settings(
     _env_file=None,
+    llm_provider="gemini",  # route tests drive the Gemini SDK fakes
     plan_time_limit_s=60,
     plan_max_candidates=20,
     llm_attempt_reserve_eur=Decimal("0.03"),
@@ -194,7 +195,7 @@ class RecordingLedgerModel(LedgerModel):
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
         config = kwargs.get("config")
-        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)
 
 

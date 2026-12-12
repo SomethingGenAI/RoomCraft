@@ -1,0 +1,81 @@
+{
+  "comment": "LLM_PROVIDER + LLM_TIER pick primary/fallback models. Bedrock prices: `uv run python -m roomcraft_api.llm_prices --write` (AWS Pricing API, on-demand, in-region eu.* profile). Explicit LLM_MODEL / LLM_FALLBACK_MODEL / LLM_PRICE_* settings override this file.",
+  "models": {
+    "eu.anthropic.claude-haiku-5-5": {
+      "provider": "bedrock",
+      "pricing_name": "Claude Haiku 5.5",
+      "route": "eu",
+      "forced_tool_choice": true,
+      "usd_per_mtok_input": "0.1100000000",
+      "usd_per_mtok_output": "0.5500000000",
+      "price_fetched": "2026-12-12"
+    },
+    "eu.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "provider": "bedrock",
+      "pricing_name": "Claude Haiku 4.5",
+      "route": "eu",
+      "forced_tool_choice": true,
+      "usd_per_mtok_input": "1.1000000000",
+      "usd_per_mtok_output": "5.5000000000",
+      "price_fetched": "2026-12-12"
+    },
+    "eu.anthropic.claude-sonnet-5-5": {
+      "provider": "bedrock",
+      "pricing_name": "Claude Sonnet 5.5",
+      "route": "eu",
+      "forced_tool_choice": false,
+      "usd_per_mtok_input": "2.2000000000",
+      "usd_per_mtok_output": "11.0000000000",
+      "price_fetched": "2026-12-12"
+    },
+    "eu.anthropic.claude-opus-5-5": {
+      "provider": "bedrock",
+      "pricing_name": "Claude Opus 5.5",
+      "route": "eu",
+      "forced_tool_choice": false,
+      "usd_per_mtok_input": "4.4000000000",
+      "usd_per_mtok_output": "22.0000000000",
+      "price_fetched": "2026-12-12"
+    },
+    "gemini-3.8-flash": {
+      "provider": "gemini",
+      "pricing_name": null,
+      "route": "google",
+      "forced_tool_choice": true,
+      "usd_per_mtok_input": null,
+      "usd_per_mtok_output": null,
+      "price_fetched": null
+    },
+    "gemini-3.1-flash-lite": {
+      "provider": "gemini",
+      "pricing_name": null,
+      "route": "google",
+      "forced_tool_choice": true,
+      "usd_per_mtok_input": null,
+      "usd_per_mtok_output": null,
+      "price_fetched": null
+    }
+  },
+  "tiers": {
+    "bedrock": {
+      "budget": {
+        "primary": "eu.anthropic.claude-haiku-5-5",
+        "fallback": "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+      },
+      "balanced": {
+        "primary": "eu.anthropic.claude-sonnet-5-5",
+        "fallback": "eu.anthropic.claude-haiku-5-5"
+      },
+      "quality": {
+        "primary": "eu.anthropic.claude-opus-5-5",
+        "fallback": "eu.anthropic.claude-sonnet-5-5"
+      }
+    },
+    "gemini": {
+      "budget": {
+        "primary": "gemini-3.8-flash",
+        "fallback": null
+      }
+    }
+  }
+}

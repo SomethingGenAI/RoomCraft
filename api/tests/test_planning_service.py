@@ -34,7 +34,10 @@ from roomcraft_schema.intake import WishProfile
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
 pytestmark = pytest.mark.slow
 
-SETTINGS = Settings(_env_file=None, plan_time_limit_s=60, plan_max_candidates=20)
+# These planning tests drive the Gemini SDK fakes; Bedrock has its own client tests.
+SETTINGS = Settings(
+    _env_file=None, llm_provider="gemini", plan_time_limit_s=60, plan_max_candidates=20
+)
 DESTINATION = Destination("80331", "self_transport", "ikea_de_066", "single_left")
 
 

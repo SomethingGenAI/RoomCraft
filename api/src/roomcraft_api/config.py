@@ -8,6 +8,8 @@ from typing import Annotated, Literal
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from .llm_tiers import Provider, Tier, model_info, tier_models
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -21,8 +23,15 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://roomcraft:roomcraft@localhost:5432/roomcraft"
     # Neon direct (non-pooler) URL; use for migrations. Falls back to database_url locally.
     database_url_unpooled: str | None = None
+    # Text generation provider and model tier (llm_tiers.json). Embeddings stay on Gemini.
+    llm_provider: Provider = "bedrock"
+    llm_tier: Tier = "budget"
     gemini_api_key: SecretStr | None = None
-    llm_model: str = "gemini-3.8-flash"
+    # Bedrock API key; without it, boto3's default AWS credential chain is used.
+    aws_bearer_token_bedrock: SecretStr | None = None
+    aws_region: str = "eu-central-1"
+    # Unset: taken from the tier. Set: overrides the tier.
+    llm_model: str = ""
     llm_fallback_model: str | None = None
     embedding_model: str = "gemini-embedding-2"
     # This adapter requires the confirmed multimodal model revision, not an alias alone.
@@ -119,11 +128,57 @@ class Settings(BaseSettings):
             raise ValueError("PHOTO_DISPLAY_MODE=classroom_demo requires APP_ACCESS_PASSWORD")
         return self
 
-    @field_validator("gemini_api_key", "app_access_password", mode="before")
+    @field_validator(
+        "gemini_api_key", "aws_bearer_token_bedrock", "app_access_password", mode="before"
+    )
     @classmethod
     def _empty_key_is_unset(cls, value: object) -> object:
         """`GEMINI_API_KEY=` copied from .env.example means no key, not an empty one."""
         return None if isinstance(value, str) and not value.strip() else value
+
+    @model_validator(mode="after")
+    def _models_from_tier(self) -> "Settings":
+        """Fill unset LLM_MODEL / LLM_FALLBACK_MODEL from LLM_PROVIDER and LLM_TIER.
+
+        An explicit LLM_MODEL (else LLM_FALLBACK_MODEL) from the tier file without LLM_PROVIDER
+        selects that model's provider, so an existing Gemini .env keeps working. An explicit
+        contradiction fails.
+        """
+        named = self.llm_model or self.llm_fallback_model
+        explicit = model_info(named) if named else None
+        if explicit is not None and "llm_provider" not in self.model_fields_set:
+            self.llm_provider = explicit.provider
+        if not self.llm_model:
+            tier = tier_models(self.llm_provider, self.llm_tier)
+            self.llm_model = tier.primary
+            if "llm_fallback_model" not in self.model_fields_set:
+                self.llm_fallback_model = tier.fallback
+        chosen = (("LLM_MODEL", self.llm_model), ("LLM_FALLBACK_MODEL", self.llm_fallback_model))
+        for name, model in chosen:
+            info = model_info(model) if model else None
+            if info is not None and info.provider != self.llm_provider:
+                raise ValueError(
+                    f"{name}={model} is a {info.provider} model but LLM_PROVIDER="
+                    f"{self.llm_provider}; change LLM_PROVIDER or unset {name}"
+                )
+        return self
+
+    def model_prices_eur(self, model: str) -> tuple[Decimal, Decimal] | None:
+        """(input, output) EUR per million tokens for ``model``; None while unknown.
+
+        Explicit LLM_PRICE_* settings apply to every model, as before tiers existed.
+        Otherwise the tier file's USD price is converted with API_USD_TO_EUR.
+        """
+        explicit = (self.llm_price_input_eur_per_mtok, self.llm_price_output_eur_per_mtok)
+        if None not in explicit:
+            return Decimal(str(explicit[0])), Decimal(str(explicit[1]))
+        info = model_info(model)
+        rate = self.api_usd_to_eur
+        if info is None or rate is None:
+            return None
+        if info.usd_per_mtok_input is None or info.usd_per_mtok_output is None:
+            return None
+        return info.usd_per_mtok_input * rate, info.usd_per_mtok_output * rate
 
 
 @lru_cache

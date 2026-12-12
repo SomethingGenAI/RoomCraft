@@ -46,6 +46,13 @@ missing usage, settle(ticket, None) keeps the bound. Missing model pricing/bound
 paid operation or retain an explicitly justified reservation; zero-filled Usage fields do
 not establish a free call. Native SDK retries must not bypass these reservations.
 
+Model prices come from explicit `LLM_PRICE_*_EUR_PER_MTOK` settings when set (they apply to
+every model), otherwise from the USD prices in `api/src/roomcraft_api/llm_tiers.json` times
+`API_USD_TO_EUR`. `uv run python -m roomcraft_api.llm_prices --write` refreshes the Bedrock
+prices from the AWS Pricing API (eu-central-1 regional on-demand rates, fetch date recorded)
+and prints the estimated cost per plan for each tier. Gemini entries have no prices there.
+Bedrock retries are off in botocore, so every sent attempt passes through the ledger.
+
 ApiCostLimit means no further paid attempt; an unconnected producer or a separate cap per
 tool is not sufficient. Log ledger.accounted_eur and entries once for the operation; do not
 add the same embedding cost again from producer.calls. Outstanding reservations already

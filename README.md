@@ -112,8 +112,11 @@ resets the database.
 | `catalog/`, `eval/` | Legacy catalogue placeholder and separate development/evaluation scripts; final evaluation remains pending |
 
 **Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
-`.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI
-Studio); model IDs, timeouts, retries and the spend cap are settings, not code. Never commit `.env`.
+`.env.example` to `.env` and edit it. The text model runs on Amazon Bedrock by default
+(`LLM_PROVIDER`, `LLM_TIER`, `AWS_BEARER_TOKEN_BEDROCK`); `LLM_PROVIDER=gemini` switches back to
+Gemini. Style search always needs `GEMINI_API_KEY` (Google AI Studio). Check access with
+`uv run python -m roomcraft_api.check_llm`. Model IDs, timeouts, retries and the spend cap are
+settings, not code. Never commit `.env`.
 
 **Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
 `snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its
