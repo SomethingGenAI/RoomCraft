@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { pieceDetails, readPiece } from '../model/pieces'
 import type { RoomDraft } from '../model/room'
 import { PlanIcon } from './PlanIcon'
@@ -18,6 +18,7 @@ type Props = {
 export function PieceForm({ mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
+  const accessHelpId = useId()
   const { opening, owned, label, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
   const kind = selection.kind
   const onWall = kind === 'door' || kind === 'window' || kind === 'radiator'
@@ -56,9 +57,11 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
         <option value="">Confirm category…</option>
         {['bed', 'desk', 'chair', 'wardrobe', 'shelf', 'dresser', 'sofa', 'nightstand', 'table', 'lamp', 'other'].map(category => <option key={category} value={category}>{category}</option>)}
       </select></label>
-      <div className="field"><span>Access sides needed</span>{(['front', 'left', 'back', 'right'] as const).map(side => <label key={side}>
+      <div className="field" role="group" aria-label="Access sides needed" aria-describedby={accessHelpId}><span>Access sides needed</span>{(['front', 'left', 'back', 'right'] as const).map(side => <label key={side}>
         <input type="checkbox" name="owned_access" value={side} defaultChecked={room.owned_item_info?.[owned.id]?.access_sides?.includes(side) ?? false} />{side}
-      </label>)}</div>
+      </label>)}
+        <small id={accessHelpId}>Select at least one side you need to reach before generating a plan. The arrow marks the front and blue lines mark the selected sides.</small>
+      </div>
     </fieldset>}
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
