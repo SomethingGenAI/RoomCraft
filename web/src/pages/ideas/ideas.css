@@ -6,10 +6,10 @@
 .ideas-panel-head, .ideas-brief, .ideas-composer { flex-shrink: 0; }
 .ideas-icon { width: 17px; height: 17px; flex-shrink: 0; }
 .ideas-panel-head { min-height: 56px; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); font-size: 13px; background: var(--surface-tan); color: var(--ink); }
-.ideas-panel-head strong { font-weight: 650; }
+.ideas-panel-head strong { font-weight: 600; }
 .ideas-panel-head > span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
 .ideas-brief { padding: 24px 24px 18px; }
-.ideas-brief h2 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.2px; font-weight: 650; }
+.ideas-brief h2 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.2px; font-weight: 600; }
 .ideas-brief p, .ideas-preferences p { color: var(--muted); font-size: 12px; line-height: 1.6; }
 .ideas-brief p { max-width: 490px; }
 .ideas-messages { display: flex; flex-direction: column; flex: 1; gap: 8px; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 0 24px; font-size: 13px; }
@@ -34,7 +34,7 @@
 .ideas-preferences > fieldset + div, .ideas-budget + fieldset { border-top: 1px solid var(--line); }
 .ideas-preferences legend { float: left; width: 100%; padding: 0; margin-bottom: 5px; }
 .ideas-preferences legend + p { clear: both; }
-.ideas-preferences legend, .ideas-budget label { font-size: 15px; font-weight: 650; letter-spacing: -.2px; }
+.ideas-preferences legend, .ideas-budget label { font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
 .ideas-preferences legend small { float: right; font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .ideas-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .ideas-options button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 5px 28px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); font-size: 12px; }

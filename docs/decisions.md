@@ -80,7 +80,8 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
   PDF export uses the new colours but keeps Helvetica. Canvas drawing colours are unchanged.
   The palette also covers large surfaces: night-blue header and footer, a night-blue Welcome
   hero with a sand-tan button, sand-tan panel headers, borders, selected options and active step.
-  Headings use weight 600 (brand name 700) instead of 900. Text colours that were fixed hex
+  Headings and buttons use weight 600 (brand name 700) instead of 900; in-between weights such
+  as 650 or 710 are set to 600 because the browser rounds them up to the heavier font files. Text colours that were fixed hex
   values now use the theme variables, so every page and error state passes an axe-core colour
   contrast check in a local build. The Welcome page has a short tagline, the photo and three
   "how it works" steps.
