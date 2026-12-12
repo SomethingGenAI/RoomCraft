@@ -1,4 +1,4 @@
-﻿﻿.furnish-editor {
+﻿.furnish-editor {
   display: flex; flex-direction: column; min-height: 0; gap: 8px;
   .planner { flex: 1; min-height: 0; }
   .canvas-workspace { grid-template-columns: 220px minmax(0,1fr) 320px; height: clamp(520px,calc(100svh - 260px),850px); grid-template-rows: minmax(0,1fr); }

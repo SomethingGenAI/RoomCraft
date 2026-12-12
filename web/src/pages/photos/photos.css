@@ -32,7 +32,7 @@
 .photos-next { right: 12px; }
 .photos-count { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); border-radius: 20px; padding: 3px 10px; background: #ffffffed; color: var(--muted); font-size: .73rem; }
 .photos-empty { text-align: center; max-width: 320px; color: var(--muted); }
-.photos-empty-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 23px; border: 1px solid #d5cec3; border-radius: 18px; color: #9c8b78; background: #f7f5f1; transform: rotate(-6deg); }
+.photos-empty-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 23px; border: 1px solid #d5cec3; border-radius: 18px; color: var(--muted); background: #f7f5f1; transform: rotate(-6deg); }
 .photos-empty-icon svg { width: 34px; height: 34px; }
 .photos-empty h3 { font-size: 1.08rem; font-weight: 550; letter-spacing: -.03em; color: var(--ink); }
 .photos-empty p { font-size: .82rem; line-height: 1.8; margin-top: 10px; }

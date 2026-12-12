@@ -80,6 +80,10 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
   PDF export uses the new colours but keeps Helvetica. Canvas drawing colours are unchanged.
   The palette also covers large surfaces: night-blue header and footer, a night-blue Welcome
   hero with a sand-tan button, sand-tan panel headers, borders, selected options and active step.
+  Headings use weight 600 (brand name 700) instead of 900. Text colours that were fixed hex
+  values now use the theme variables, so every page and error state passes an axe-core colour
+  contrast check in a local build. The Welcome page has a short tagline, the photo and three
+  "how it works" steps.
 - 10 December, Luis / Claude (test speed, ROO-139): `uv run pytest` runs in parallel by default
   (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
   end-to-end planning test files carry a `slow` marker (~80 % of suite time) so
