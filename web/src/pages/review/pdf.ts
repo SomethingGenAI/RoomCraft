@@ -31,7 +31,7 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   pdf.setProperties({ title: `RoomCraft - ${room.name || 'My room'}`, subject: draft ? 'Design preview with sample estimates' : 'Verified room plan' })
   const added = rows.filter(item => !item.owned)
   const images = await Promise.all(added.map(item => productImage(item.image)))
-  const ink = '#282725', muted = '#77736e', accent = '#765037', line = '#e4e1dc'
+  const ink = '#12343b', muted = '#4a6670', accent = '#2d545e', line = '#ead9c2'
   function text(value: string, x: number, y: number, size = 9, color = ink, bold = false, width?: number) {
     pdf.setFont('helvetica', bold ? 'bold' : 'normal').setFontSize(size).setTextColor(color)
     pdf.text(width ? pdf.splitTextToSize(value, width) : value, x, y)
@@ -85,7 +85,7 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   pdf.setFillColor('#eeeae4').rect(116, 73, 73, 1.5, 'F')
   pdf.setFillColor(total > budget ? '#af5544' : '#997656').rect(116, 73, Math.min(1, ratio) * 73, 1.5, 'F')
   text(budget > 0 ? `${Math.round(ratio * 100)}% of budget` : 'No budget set', 116, 83, 8, muted)
-  text(`${euro(Math.abs(budget - total))} ${total > budget ? 'over budget' : 'remaining'}`, 116, 94, 9, total > budget ? '#a04434' : accent, true)
+  text(`${euro(Math.abs(budget - total))} ${total > budget ? 'over budget' : 'remaining'}`, 116, 94, 9, total > budget ? '#c80e13' : accent, true)
 
   if (draft) text(samplePriceNote, 14, 109, 8, accent)
 

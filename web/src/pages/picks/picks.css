@@ -7,7 +7,7 @@
 .pick-art img { position: absolute; inset: 12% 15%; width: 70%; height: 76%; object-fit: contain; }
 .pick-demo { position: absolute; bottom: 10px; right: 12px; color: var(--muted); font-size: 11px; }
 .pick-details { padding: 18px; }
-.pick-details h2 { margin: 0 0 12px; font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
+.pick-details h2 { margin: 0 0 12px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
 .pick-details fieldset { margin: 0; padding: 0; border: 0; }
 .pick-details legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--muted); }
 .pick-variants { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -25,7 +25,7 @@
 .pick-feedback span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; animation: pick-confirm 180ms ease-out; }
 .pick-feedback svg { width: 48px; height: 48px; }
 .pick-feedback.like span { background: #e3efe2; color: #2f633a; }
-.pick-feedback.pass span { background: #f7e5e2; color: #a4352e; }
+.pick-feedback.pass span { background: var(--danger-soft); color: var(--danger); }
 .picks-note { color: var(--muted); font-size: 12px; }
 @keyframes pick-confirm { from { transform: scale(.8); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .pick-feedback span { animation: none; } }
