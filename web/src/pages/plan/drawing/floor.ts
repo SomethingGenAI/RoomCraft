@@ -101,7 +101,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.rotate((original.placement?.rotation ?? 0) * Math.PI / 180); ctx.scale(s, s)
     ctx.translate(-original.w_cm / 2, -original.d_cm / 2); ctx.lineWidth = 1.2 / s
     drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id])
-    if (item.id === selected && !furnitureOnly) {
+    if (item.id === selected) {
       drawAccessSides(ctx, original.w_cm, original.d_cm, s, room.owned_item_info?.[item.id]?.access_sides ?? [])
     }
     ctx.restore()
