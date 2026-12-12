@@ -1,5 +1,12 @@
 # Decisions
 
+## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
+
+Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
+The K6 median edit target is still ≤30 s. If less than 10 s is available for generation,
+skip the attempt without reserving spend. A slow search can therefore end without an
+agent substitution (K2); a timeout leaves fit unknown, not infeasible.
+
 ## 5 December 2026 — scheduled search recovery (Nam)
 
 Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
