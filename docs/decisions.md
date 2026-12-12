@@ -10,6 +10,13 @@ shading remains separate. These are visual aids, not evidence that an item fits
 or is reachable, and do not change room input, pins, solver checks or verification.
 Requested by Dennis and implemented for review; team visual review remains open.
 
+## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
+
+Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
+The K6 median edit target is still ≤30 s. If less than 10 s is available for generation,
+skip the attempt without reserving spend. A slow search can therefore end without an
+agent substitution (K2); a timeout leaves fit unknown, not infeasible.
+
 ## 5 December 2026 — scheduled search recovery (Nam)
 
 Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
@@ -78,6 +85,15 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 4 Dec 2026, Nam (A), Zishan's [PR33 R1 review](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7418494990) (B) | Scoped intake alias boundary accepted: Ideas request IDs `shelf`/`lamp` map to canonical `shelving`/`lighting`; responses and model profiles retain canonical IDs. This implements Dennis's 3 Dec R1 request and Zishan's ownership confirmation. Unknown/non-string values and more than seven raw selections still fail; duplicate canonical/alias choices are now removed in input order before the prompt. No broader vocabulary, eligibility, unsupported-requirement substitution or UI change is accepted here. Zishan read the existing diff only and did not run tests; renewed combined-head review of this merge/deduplication remains pending. |
 
 ## Proposed
+
+- 10 December, Luis / Claude (test speed, ROO-139): `uv run pytest` runs in parallel by default
+  (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
+  end-to-end planning test files carry a `slow` marker (~80 % of suite time) so
+  `-m "not slow"` gives a ~45 s local loop; CI keeps running every test. The duplicate
+  `test_expanded_catalogue_artifact.py` was removed (its cases run in
+  `test_catalogue_artifacts.py`, also on Windows CI). Open: whether to cache time-independent
+  catalogue work (copies, snapshot/review hashes) across searches; ~60 % of each search,
+  but it restructures the eligibility gate, so it needs A+B review.
 
 - 4 December, Luis's earlier Furnish clearance request / Nam implementation: selected
   furniture shows its four local use/operating clearance strips using the existing reserved-area
@@ -1006,6 +1022,19 @@ That single development case is not prompt-quality, UAT or K6 evidence. A later 
 cheaper-desk edit failed after a solver timeout/provider HTTP400 and remains under diagnosis.
 Owners: Nam (A integration), Zishan/Ishani (B provider/planning); human review pending.
 
+
+## 9 December: LLM_THINKING_LEVEL=low in production and .env.example (Luis)
+
+On production, chat follow-ups often failed with "The language model is unavailable. Try
+again." It is the same cause as the 4 December entry above: with no thinking level, Gemini
+spends almost all of LLM_MAX_OUTPUT_TOKENS=2048 on thinking, the reply is cut off, and the
+completion guard rejects it. Luis's local check: 10/10 follow-ups succeeded with low, 3/10
+failed with the setting unset (development smoke, not K6 or UAT evidence).
+
+Decision: set LLM_THINKING_LEVEL=low for Vercel Production and Preview (set and production
+redeployed on 9 December) and make low the documented value in `.env.example`. The output cap,
+spend bounds and LLM_ATTEMPT_RESERVE_EUR=0.04 are unchanged, and no prompt was changed. Not
+yet confirmed on production after the redeploy. Human review pending.
 
 ## Retained 2 December catalogue review notes
 

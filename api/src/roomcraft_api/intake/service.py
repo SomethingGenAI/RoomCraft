@@ -94,7 +94,8 @@ def check_extraction(
     reasons: list[str],
     version: str,
     selected: list[Category] | None = None,
-    available_categories: Collection[str] | None = None,
+    *,
+    available_categories: Collection[str],
 ) -> IntakeResponse:
     """Code-side rules; each correction is recorded as a rejection reason for the logs.
 
@@ -144,7 +145,7 @@ def run_intake(
     llm: JsonLLM,
     settings: Settings,
     *,
-    available_categories: Collection[str] | None = None,
+    available_categories: Collection[str],
     ledger: PlanCostLedger | None = None,
 ) -> IntakeResponse:
     """One intake turn. With ``ledger``, every model attempt reserves from it first."""
@@ -178,7 +179,11 @@ def run_intake(
             failure = "malformed_output_exhausted"
             raise IntakeFailed
         return check_extraction(
-            extraction, reasons, version, request.must_have, available_categories
+            extraction,
+            reasons,
+            version,
+            request.must_have,
+            available_categories=available_categories,
         )
     finally:
         elapsed_ms = round((time.monotonic() - started) * 1000)
