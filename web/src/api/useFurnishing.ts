@@ -53,7 +53,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const cached = profileCache.current?.key === profileKey ? profileCache.current : null
     let problem = !budget ? 'Enter a positive furniture budget in Ideas.' :
       room.openings.filter(opening => opening.kind === 'door').length !== 1 ? 'Choose one entrance door in Plan before checking.' :
-        retained.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length) ? 'Confirm each owned category and access side in Plan.' :
+        retained.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length) ? 'Existing furniture details are missing. Planning is unavailable for this draft.' :
           (wishes.messages.length || profileCache.current?.sourceKey === historyKey) && !cached ? 'Use Let AI choose to interpret the current Ideas wishes before checking manual selections.' : ''
     const remembered = lastVerified.current?.response.plan
     const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
@@ -110,7 +110,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     if (doors.length !== 1) return 'Choose a room with one entrance door in Plan before generating.'
     const kept = room.owned_items.filter(item => item.mode !== 'replace')
     const owned = Object.fromEntries(kept.flatMap(item => room.owned_item_info?.[item.id] ? [[item.id, room.owned_item_info[item.id]]] : []))
-    if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return 'Confirm the category and access sides of every retained owned piece in Plan.'
+    if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return 'Existing furniture details are missing. Planning is unavailable for this draft.'
     const version = ++sequence.current, key = identity
     const controller = new AbortController()
     pending.current?.abort(); pending.current = controller

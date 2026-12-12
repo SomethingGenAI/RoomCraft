@@ -2,7 +2,7 @@ import type { KeepFreeZone, OwnedItemInfo, Room } from '../../../../../schema/ts
 
 export type PieceShape = 'rectangle' | 'rounded' | 'oval'
 // Illustration choices belong to the editor, not the shared geometry contract.
-export type RoomDraft = Required<Room> & { piece_shapes?: Record<string, PieceShape>; owned_item_info?: Record<string, Partial<OwnedItemInfo>> }
+export type RoomDraft = Required<Room> & { piece_shapes?: Record<string, PieceShape>; owned_item_info?: Record<string, Partial<OwnedItemInfo>>; window_clearance_depths?: Record<string, number> }
 export type Rect = Pick<KeepFreeZone, 'id' | 'label' | 'x_cm' | 'y_cm' | 'w_cm' | 'd_cm'>
 export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture'
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
@@ -40,6 +40,9 @@ export function intersects(a: Rect, b: Rect): boolean {
 /** Door bounds are only a first check; the swept area is a quarter-circle. */
 export function overlapsBlockedArea(room: RoomDraft, item: Rect, area: Rect): boolean {
   if (!intersects(item, area)) return false
+  const window = room.openings.find(opening => opening.kind === 'window' && `${opening.id}_clearance` === area.id)
+  const furniture = room.owned_items.find(piece => piece.id === item.id)
+  if (window?.kind === 'window' && furniture && furniture.height_cm <= window.sill_height_cm) return false
   const door = room.openings.find(opening => opening.id === area.id && opening.kind === 'door' && opening.swing === 'inward')
   if (!door || door.kind !== 'door') return true
   const hinge = wallRect(room, door.wall, door.offset_cm + (door.hinge === 'end' ? door.width_cm : 0), 0, 0)

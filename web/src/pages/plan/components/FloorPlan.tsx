@@ -93,6 +93,19 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
 
   useCanvasZoom(canvas, zoom, zoomTo, zoomBy)
 
+  useEffect(() => {
+    const element = canvas.current!
+    function dropFurniture(event: Event) {
+      const { preset, clientX, clientY } = (event as CustomEvent<{ preset: FurniturePreset; clientX: number; clientY: number }>).detail
+      if (furnitureOnly) return
+      const bounds = element.getBoundingClientRect()
+      const displayed = layoutFor(element.clientWidth, element.clientHeight)
+      onAdd(preset, canvasPoint(clientX, clientY, bounds, displayed))
+    }
+    element.addEventListener('roomcraft:furniture-drop', dropFurniture)
+    return () => element.removeEventListener('roomcraft:furniture-drop', dropFurniture)
+  }, [furnitureOnly, layoutFor, onAdd])
+
   function moveWithKeys(event: React.KeyboardEvent<HTMLElement>) {
     if ((event.key === 'Delete' || event.key === 'Backspace' || (furnitureOnly && event.key === '-')) && selected) {
       event.preventDefault()
@@ -153,7 +166,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
       onZoom={photoOnly ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (photoOnly) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
-    <div className="surface" hidden={photoOnly}><canvas ref={canvas} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className="surface" hidden={photoOnly}><canvas ref={canvas} data-floor-scale={layout?.scale} data-floor-left={layout?.left} data-floor-top={layout?.top} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
       {viewMode === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
@@ -166,6 +179,6 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
-    <div className="drawing-status">{furnitureOnly && clearanceHelp ? <p className="plan-help">{clearanceHelp}</p> : !furnitureOnly && <p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p>}<span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></div>
+    <div className="drawing-status">{furnitureOnly ? <p className="plan-help">Drag to move.</p> : <><p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></>}</div>
   </div>
 }

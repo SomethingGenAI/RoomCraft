@@ -588,12 +588,13 @@ test('out-of-room edits remain visible with a warning and can be undone', () => 
   expect(screen.getByLabelText('Depth (cm)')).toHaveValue(209)
 })
 
-test('windows default to 10 cm clearance and report furniture entering it', () => {
+test('windows default to 10 cm clearance and report tall furniture entering it', () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   fireEvent.click(screen.getByRole('button', { name: 'Window' }))
   expect(screen.getByLabelText('Keep-clear depth (cm)')).toHaveValue(10)
   fireEvent.click(screen.getByRole('button', { name: 'Make your own piece' }))
+  fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '91' } })
   fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
   fireEvent.change(screen.getByLabelText('From left wall (cm)'), { target: { value: '160' } })
   fireEvent.change(screen.getByLabelText('From top wall (cm)'), { target: { value: '9' } })
