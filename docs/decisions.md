@@ -69,6 +69,15 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
+- 12 December, Ishani / Claude (draft branch `design/blue-tan-72-font`, alternative to
+  `design/brand-colours-72-font`; needs team decision): "blue and tan" colour scheme and
+  typeface. Light sand background `#faf3ea`, night-blue accent `#2d545e` (dark `#12343b`, also
+  the text colour), sand tan `#e1b382` for highlights (only with dark text), sand tan shadow
+  `#c89666` for borders only, red `#c80e13` for errors. All text pairs meet WCAG AA (ink on sand
+  12.1:1, white on blue 8.3:1, ink on sand tan 6.9:1). Typeface: SAP's "72" (Regular, Semibold,
+  Bold, Black), self-hosted from `web/public/fonts` under Apache-2.0 (licence file included),
+  with Inter and system fonts as fallback. Colours are CSS variables in `web/src/index.css`; the
+  PDF export uses the new colours but keeps Helvetica. Canvas drawing colours are unchanged.
 - 10 December, Luis / Claude (test speed, ROO-139): `uv run pytest` runs in parallel by default
   (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
   end-to-end planning test files carry a `slow` marker (~80 % of suite time) so

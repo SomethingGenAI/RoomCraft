@@ -21,7 +21,7 @@
 .photos-help p { margin: 0; }
 .photos-help .photos-privacy { margin-top: 10px; font-size: .7rem; }
 .photos-skip { width: 100%; justify-content: space-between; margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); font-size: .79rem; }
-.photos-intake .photos-error { color: #a12e21; }
+.photos-intake .photos-error { color: var(--danger); }
 .photos-preview { min-width: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .photos-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
 .photos-stage { position: relative; min-height: 425px; display: grid; place-items: center; background: #efede8; padding: 24px; }

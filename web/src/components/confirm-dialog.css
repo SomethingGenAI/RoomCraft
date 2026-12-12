@@ -1,6 +1,6 @@
 .confirm-dialog {
   margin: auto; inset: 0; width: min(390px,calc(100% - 32px)); padding: 28px;
-  border: 1px solid #e8e8ed; border-radius: 16px; background: white; color: #242429;
+  border: 1px solid #e8e8ed; border-radius: 16px; background: white; color: var(--ink);
   box-shadow: 0 24px 80px #10102022;
   &::backdrop { background: #20203044; backdrop-filter: blur(4px); }
   h2 { margin: 0 0 10px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
@@ -8,7 +8,7 @@
   div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 26px; }
   button { border: 0; border-radius: 8px; padding: 9px 16px; font-size: 13px; }
   .confirm-cancel { background: #f1f1f4; color: #555560; }
-  .confirm-action { background: #aa463b; color: white; }
+  .confirm-action { background: var(--danger); color: white; }
   .confirm-action:hover { background: #8c362d; }
 }
 
@@ -16,9 +16,9 @@
 .access-dialog {
   label { display: block; margin-top: 18px; font-size: 13px; font-weight: 600; }
   input { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 9px 11px; border: 1px solid #c9c9d1; border-radius: 8px; font: inherit; }
-  input[aria-invalid="true"] { border-color: #aa463b; }
-  [role="alert"] { min-height: 1.2em; margin: 8px 0 0; color: #aa463b; }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  [role="alert"] { min-height: 1.2em; margin: 8px 0 0; color: var(--danger); }
   [role="alert"]:empty { min-height: 0; }
-  .access-submit { background: #242429; color: white; }
+  .access-submit { background: var(--accent); color: white; }
   .access-submit:disabled { opacity: .55; }
 }

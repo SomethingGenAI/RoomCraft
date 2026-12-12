@@ -25,7 +25,7 @@
 .pick-feedback span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; animation: pick-confirm 180ms ease-out; }
 .pick-feedback svg { width: 48px; height: 48px; }
 .pick-feedback.like span { background: #e3efe2; color: #2f633a; }
-.pick-feedback.pass span { background: #f7e5e2; color: #a4352e; }
+.pick-feedback.pass span { background: var(--danger-soft); color: var(--danger); }
 .picks-note { color: var(--muted); font-size: 12px; }
 @keyframes pick-confirm { from { transform: scale(.8); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .pick-feedback span { animation: none; } }
