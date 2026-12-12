@@ -2,11 +2,10 @@
 
 ## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
 
-Allow a slow planning edit up to 60 s rather than 25 s. This is a ceiling, not a delay
-or a measured optimum; the K6 median edit target is still ≤30 s. Skip Gemini generation
-if the effective attempt window is under 10 s rather than sending a too-short server
-deadline. Neither limit changes the spend allowance, solver checks or revision count.
-When the search times out, fit is unknown and no new plan is released.
+Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
+The K6 median edit target is still ≤30 s. If less than 10 s is available for generation,
+skip the attempt without reserving spend. A slow search can therefore end without an
+agent substitution (K2); a timeout leaves fit unknown, not infeasible.
 
 ## 5 December 2026 — scheduled search recovery (Nam)
 

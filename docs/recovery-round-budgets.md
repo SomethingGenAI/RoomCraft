@@ -43,9 +43,9 @@ it restores the original deadline afterward. Late substitutes are discarded even
 overall request still has time. Synchronous delivery/checker work must still respect the
 existing whole-request boundary; these scopes do not add process cancellation.
 
-Gemini generation requires a usable window of at least 10 s; a shorter window sends no
-request and reserves no spend. No caller waits for 10 s before starting. An explicit local
-or deployment `PLAN_EDIT_TIME_LIMIT_S=25` still overrides the new 60 s default.
+An explicit `PLAN_EDIT_TIME_LIMIT_S=25` still overrides the default.
+See the [edit deadline decision](decisions.md#9-december-2026--furnishing-edit-deadlines-roo-135)
+for when the adapter skips generation.
 
 A per-round timeout is unknown feasibility, not proof that the furniture cannot fit. It
 may lead to recovery while request resources remain. Complete request exhaustion stops

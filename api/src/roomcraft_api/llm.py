@@ -12,7 +12,6 @@ from .config import Settings, get_settings
 from .llm_client import (
     GeminiClient,
     LLMConfigError,
-    LLMDeadlineError,
     LLMRequestError,
     LLMSpendLimitError,
     LLMUnavailableError,
@@ -95,7 +94,7 @@ class GeminiJsonLLM:
             raise SpendLimitReached(sent=error.sent, requests_sent=error.requests_sent) from error
         except LLMConfigError as error:
             raise ModelNotConfigured("model_not_configured") from error
-        except (LLMDeadlineError, LLMRequestError, LLMUnavailableError) as error:
+        except (LLMRequestError, LLMUnavailableError) as error:
             raise LLMError(type(error).__name__, requests_sent=error.requests_sent) from error
         if result.finish_reason != "STOP":
             # The client has already settled every sent attempt. Withhold incomplete text

@@ -486,19 +486,20 @@ def sent_timeout_ms(config: object) -> int | None:
     return None if options is None else options.timeout
 
 
-def test_far_deadline_keeps_the_client_timeout() -> None:
+@pytest.mark.parametrize(
+    ("remaining_s", "timeout_ms"), [(100, 30_000), (12.5, 12_500), (10, 10_000)]
+)
+def test_usable_window_sends_immediately_with_bounded_timeout(
+    remaining_s: float, timeout_ms: int
+) -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
-    client.generate("hello", purpose="agent", deadline=clock.now + 100)
-    assert sent_timeout_ms(models.configs[0]) == 30_000
-
-
-def test_near_deadline_cuts_the_call_timeout_to_the_time_left() -> None:
-    clock = Clock()
-    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
-    client.generate("hello", purpose="agent", deadline=clock.now + 12.5)
-    assert client.settings.llm_timeout_s == 30
-    assert sent_timeout_ms(models.configs[0]) == 12_500
+    spend = ledger("1")
+    priced(client).generate(
+        "hello", purpose="agent", ledger=spend, deadline=clock.now + remaining_s
+    )
+    assert models.calls == [PRIMARY] and len(spend.entries) == 1
+    assert sent_timeout_ms(models.configs[0]) == timeout_ms and not clock.sleeps
 
 
 @pytest.mark.parametrize("remaining_s", [3.0, 9.999])
@@ -513,15 +514,6 @@ def test_too_little_time_left_sends_and_reserves_nothing(remaining_s: float) -> 
     assert caught.value.requests_sent == 0
     assert models.calls == [] and not spend.entries and spend.accounted_eur == 0
     assert clock.sleeps == []
-
-
-def test_exactly_ten_seconds_allows_generation_without_waiting() -> None:
-    clock = Clock()
-    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
-    spend = ledger("1")
-    priced(client).generate("hello", purpose="agent", ledger=spend, deadline=clock.now + 10)
-    assert models.calls == [PRIMARY] and len(spend.entries) == 1
-    assert sent_timeout_ms(models.configs[0]) == 10_000 and clock.sleeps == []
 
 
 def test_cut_short_timeout_stops_without_fallback_or_cooldown() -> None:

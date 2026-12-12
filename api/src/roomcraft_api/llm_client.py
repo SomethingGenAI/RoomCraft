@@ -54,7 +54,7 @@ from google.genai import errors, types
 from pydantic_core import to_jsonable_python
 
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
-from .config import Settings, get_settings
+from .config import MIN_ATTEMPT_S, Settings, get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -63,8 +63,6 @@ logger = logging.getLogger(__name__)
 SLOW_HTTP_CODES = frozenset({408, 504})
 BUSY_HTTP_CODES = frozenset({429, 500, 502, 503})
 RETRYABLE_HTTP_CODES = SLOW_HTTP_CODES | BUSY_HTTP_CODES
-# Shortest useful generation window; this is a send guard, not a minimum wait.
-MIN_ATTEMPT_S = 10.0
 
 
 class LLMConfigError(RuntimeError):
@@ -290,7 +288,7 @@ def _with_timeout(
 ) -> types.GenerateContentConfig:
     """``config`` with this request's HTTP timeout; the SDK applies it over the client default."""
     options = (config.http_options or types.HttpOptions()).model_copy(
-        update={"timeout": max(1, int(timeout_s * 1000))}
+        update={"timeout": int(timeout_s * 1000)}
     )
     return config.model_copy(update={"http_options": options})
 

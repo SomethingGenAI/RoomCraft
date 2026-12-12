@@ -296,14 +296,23 @@ def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]
     assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")
 
 
-def test_short_edit_recovery_window_returns_timeout_without_another_paid_call(
-    client: tuple[TestClient, LedgerModel], monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(
+    ("edit_limit", "expected_status", "attempts_ms"),
+    [(25, "not_verified", [25_000]), (None, "agent_unavailable", [30_000, 22_500])],
+    ids=["short-window-skips-substitution", "default-window-sends-substitution"],
+)
+def test_timed_out_edit_only_sends_substitution_with_a_usable_window(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+    edit_limit: int | None,
+    expected_status: str,
+    attempts_ms: list[int],
 ) -> None:
     from types import SimpleNamespace
     from unittest.mock import Mock
 
     from google.genai import types
-    from test_llm_client import PRIMARY, Clock, make, priced
+    from test_llm_client import PRIMARY, Clock, api_error, make, priced
 
     from roomcraft_api import agent_loop, orchestrator, planning_service
     from roomcraft_schema import Plan, SolveResult
@@ -316,23 +325,15 @@ def test_short_edit_recovery_window_returns_timeout_without_another_paid_call(
         for i in Plan.model_validate(plan).items
         if isinstance(i, CatalogueItem) and i.role == "must_have"
     ]
-    rescript(required, search=False)
-    previous = PlanResponse.model_validate(edit(http, plan, []))
-    assert previous.status == "verified" and previous.plan is not None, previous.reason
-
     clock = Clock()
-    # Existing deployments can still explicitly use the original 25 s edit ceiling.
-    settings = SETTINGS.model_copy(update={"plan_edit_time_limit_s": 25})
-    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+    if edit_limit is not None:
+        settings = SETTINGS.model_copy(update={"plan_edit_time_limit_s": edit_limit})
+        monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
     for module in (planning_service, orchestrator, agent_loop):
         monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=clock))
     monkeypatch.setattr(recovery, "monotonic", clock)
 
-    # The initial solve uses its scheduled slice. Only must-haves remain, so recovery
-    # tries substitution with half the time left: 9.375 s of this 25 s edit.
-    settings = SETTINGS.model_copy(update={"plan_edit_time_limit_s": 25})
-    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
-
+    # The initial solve consumes its scheduled slice; only must-haves remain to substitute.
     def timeout(
         room: object, selection: Plan, context: object, limits: SolveLimits, **kwargs: object
     ) -> SolveResult:
@@ -347,21 +348,25 @@ def test_short_edit_recovery_window_returns_timeout_without_another_paid_call(
     answer = types.GenerateContentResponse(
         candidates=[types.Candidate(content=content, finish_reason=types.FinishReason.STOP)]
     )
-    model, sdk = make({PRIMARY: [answer, types.GenerateContentResponse()]}, clock=clock)
+    model, sdk = make({PRIMARY: [answer, api_error(400, "INVALID_ARGUMENT")]}, clock=clock)
     priced(model)
     generate = Mock(wraps=model.generate)
     monkeypatch.setattr(model, "generate", generate)
     monkeypatch.setitem(app.dependency_overrides, get_plan_client, lambda: model)
 
-    result = PlanResponse.model_validate(edit(http, previous.plan.model_dump(mode="json"), []))
-    assert (result.status, result.plan, result.verified_against) == ("not_verified", None, None)
+    result = PlanResponse.model_validate(edit(http, plan, []))
+    assert (result.status, result.plan, result.verified_against) == (expected_status, None, None)
     assert result.explanation is not None and result.explanation.state == "timeout"
     assert "unknown" in result.explanation.message
     assert generate.call_count == 2  # initial proposal and the actual recovery adapter
-    assert 0 < generate.call_args.kwargs["deadline"] - clock.now < 10
+    if edit_limit is None:
+        assert result.reason == "LLMRequestError"
+    else:
+        assert 0 < generate.call_args.kwargs["deadline"] - clock.now < 10
     ledger = generate.call_args.kwargs["ledger"]
-    assert sdk.calls == [PRIMARY]
-    assert len(ledger.entries) == 1 and ledger.accounted_eur == Decimal("0.01")
+    assert [cfg.http_options.timeout for cfg in sdk.configs] == attempts_ms
+    assert len(ledger.entries) == len(attempts_ms)
+    assert ledger.accounted_eur == Decimal("0.01") * len(attempts_ms)
 
 
 def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:

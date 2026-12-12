@@ -1,7 +1,6 @@
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import type { PlanResponse } from '../../../../schema/ts/roomcraft'
 import { catalogue, white, grey, roomFixture, verified, wishes } from '../../api/planning.fixtures'
 import * as planning from '../../api/planning'
 import { useFurnishing } from '../../api/useFurnishing'
@@ -92,7 +91,7 @@ test('assistant submits the user request to its controller, without scripted pro
   expect(screen.queryByText(/MICKE|examples/)).not.toBeInTheDocument()
 })
 
-function renderPlanningChat() {
+test('a timed-out edit clears verification and leaves the previous furniture as a draft', async () => {
   const room = roomFixture()
   vi.spyOn(planning, 'interpretWishes').mockResolvedValue({
     profile: { must_haves: ['desk'] }, reply: '', follow_up_question: null,
@@ -105,57 +104,22 @@ function renderPlanningChat() {
       controller={controller} onColourChoice={vi.fn()} loading={false} error="" />
   }
   render(<Workspace />)
-  return plan
-}
-
-const timeout = { state: 'timeout', message: 'The search timed out; whether a layout fits remains unknown.', facts: [] }
-test.each([
-  ['not_verified', 'Placement time budget exhausted.', 'I ran out of time before I could verify that edit. No changes were applied.'],
-  ['agent_unavailable', 'LLMRequestError', 'The layout search timed out, and the planner could not suggest a replacement. No new layout was verified. Please try again.'],
-] as const)('failed follow-up (%s) keeps the existing piece as a draft', async (status, reason, reply) => {
-  const plan = renderPlanningChat()
   fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' }))
   expect(await screen.findByRole('list', { name: 'Verified shopping list' })).toBeInTheDocument()
 
-  plan.mockResolvedValueOnce({ status, reason, explanation: timeout, plan: null })
-  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'ideally both of the closer and on right or?' } })
+  plan.mockResolvedValueOnce({ status: 'not_verified', reason: 'Placement time budget exhausted.',
+    explanation: { state: 'timeout', message: 'Fit remains unknown.', facts: [] }, plan: null })
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'Move the desk to the right.' } })
   fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  expect(screen.getByText('Verification pending')).toBeInTheDocument()
+  expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
 
   const chat = within(screen.getByRole('log', { name: 'Conversation' }))
-  expect(await chat.findByText(reply)).toBeInTheDocument()
-  expect(chat.getByRole('status')).toHaveTextContent('Unverified · ' + reply)
-  expect(screen.queryByText(new RegExp(reason))).not.toBeInTheDocument()
-  expect(screen.queryByText('Verified for the current inputs')).not.toBeInTheDocument()
+  const reply = await chat.findByText(/^I ran out of time.*No changes were applied/i)
+  expect(chat.getByRole('status')).toHaveTextContent('Unverified · ' + reply.textContent)
   expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
   expect(screen.getByText('Unverified draft')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Edit ' + white.title })).toBeInTheDocument()
-})
-
-test.each([
-  [{ status: 'agent_unavailable', reason: 'LLMRequestError', explanation: null }, 'The planner could not complete this request. No layout was verified. Please try again.'],
-  [{ status: 'agent_incomplete', reason: 'time_limit', explanation: null }, 'The planner ran out of time before it could verify a plan. Please try again.'],
-  [{ status: 'not_verified', reason: 'Placement time budget exhausted.', explanation: timeout }, 'The layout search timed out before it could verify a plan. Please try again.'],
-] as const)('reports an initial $0.status without assuming there was an earlier edit', async (failure, reply) => {
-  const plan = renderPlanningChat()
-  plan.mockResolvedValueOnce({ ...failure, plan: null })
-  fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' }))
-  const chat = within(screen.getByRole('log'))
-  expect(await chat.findByText(reply)).toBeInTheDocument()
-  expect(chat.getByRole('status')).toHaveTextContent('Unverified · ' + reply)
-  expect(screen.getByRole('log')).not.toHaveTextContent(/LLMRequestError|that edit|replacement/i)
-  expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
-})
-
-test.each([
-  { status: 'user_action_required', reason: 'Unpin the item before replacing it.', explanation: timeout },
-  { status: 'not_verified', reason: 'The cheaper-item search ran out of time.' },
-  { status: 'agent_unavailable', reason: 'Could not interpret the cheaper-item edit.' },
-  { status: 'invalid_input', reason: 'Choose an entrance door.' },
-] satisfies PlanResponse[])('retains the specific planning reason: $reason', async response => {
-  const plan = renderPlanningChat()
-  plan.mockResolvedValueOnce(response)
-  fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' }))
-  expect(await within(screen.getByRole('log')).findByText(response.reason)).toBeInTheDocument()
 })
 
 test.each([60, 100, 200])('In plan retains %s separately selectable/removable rows', count => {

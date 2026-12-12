@@ -9,6 +9,7 @@ from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+MIN_ATTEMPT_S = 10.0  # Minimum usable Gemini generation window, not a startup delay.
 
 
 class Settings(BaseSettings):
@@ -47,7 +48,7 @@ class Settings(BaseSettings):
     # Relative paths resolve from the repository root, like catalogue_path.
     catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
     catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
-    llm_timeout_s: float = Field(default=30, gt=0, le=120, allow_inf_nan=False)
+    llm_timeout_s: float = Field(default=30, ge=MIN_ATTEMPT_S, le=120, allow_inf_nan=False)
     llm_max_retries: int = Field(default=2, ge=0, le=2)
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
     llm_primary_cooldown_s: float = Field(default=60.0, ge=0)

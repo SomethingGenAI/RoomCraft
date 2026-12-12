@@ -10,13 +10,10 @@ const initial = (): State => ({ pieces: [], pins: [], response: null, pending: f
 
 function planningMessage({ status, reason, explanation }: PlanResponse, isEdit: boolean): string {
   const searchTimedOut = explanation?.state === 'timeout'
-  if (status === 'agent_incomplete' && reason === 'time_limit') {
-    return isEdit ? 'I ran out of time before I could verify that edit. No changes were applied.'
+  if ((status === 'agent_incomplete' && reason === 'time_limit') || (status === 'not_verified' && searchTimedOut)) {
+    if (isEdit) return 'I ran out of time before I could verify that edit. No changes were applied.'
+    return status === 'not_verified' ? 'The layout search timed out before it could verify a plan. Please try again.'
       : 'The planner ran out of time before it could verify a plan. Please try again.'
-  }
-  if (status === 'not_verified' && searchTimedOut) {
-    return isEdit ? 'I ran out of time before I could verify that edit. No changes were applied.'
-      : 'The layout search timed out before it could verify a plan. Please try again.'
   }
   if (status === 'agent_unavailable' && (
     ['LLMRequestError', 'LLMUnavailableError', 'LLMConfigError'].includes(reason) || reason.startsWith('EmbeddingFailure:')
@@ -176,7 +173,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
-      const message = planningMessage(response, Boolean(request.previous?.change_request))
+      const message = planningMessage(response, Boolean(request.previous))
       if (response.status === 'verified') {
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
             response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||

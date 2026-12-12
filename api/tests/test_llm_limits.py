@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 from google.genai import types
+from pydantic import ValidationError
 from test_llm_client import FALLBACK, PRIMARY, Clock, api_error, make, ok, priced
 
 from roomcraft_api.api_cost import PlanCostLedger
@@ -134,20 +135,24 @@ def test_slow_primary_keeps_fallback_allowance_within_request_deadline(remaining
     assert len(ledger.entries) == len(sent)
 
 
+def test_configured_timeout_must_allow_an_attempt(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_TIMEOUT_S", "9.999")
+    with pytest.raises(ValidationError, match="llm_timeout_s"):
+        Settings(_env_file=None)
+    monkeypatch.setenv("LLM_TIMEOUT_S", "10")
+    assert Settings(_env_file=None).llm_timeout_s == 10
+
+
 @pytest.mark.parametrize("deadline_s", [None, 100])
-@pytest.mark.parametrize(("configured_s", "caller_ms"), [(3, None), (3, 60_000), (30, 9_999)])
-def test_subminimum_effective_cap_sends_and_reserves_nothing(
-    deadline_s: int | None, configured_s: int, caller_ms: int | None
-) -> None:
+def test_caller_timeout_below_minimum_sends_and_reserves_nothing(deadline_s: int | None) -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("unused")]}, clock=clock)
-    client.settings = client.settings.model_copy(update={"llm_timeout_s": configured_s})
     ledger = PlanCostLedger(Decimal("1"))
     with pytest.raises(LLMDeadlineError) as error:
         priced(client).generate(
             "hello",
             purpose="agent",
-            config=types.GenerateContentConfig(http_options=types.HttpOptions(timeout=caller_ms)),
+            config=types.GenerateContentConfig(http_options=types.HttpOptions(timeout=9_999)),
             ledger=ledger,
             deadline=None if deadline_s is None else clock.now + deadline_s,
         )
