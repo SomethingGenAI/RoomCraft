@@ -43,7 +43,7 @@ export function DimensionLabels({ room, selected, layout, onSave, furnitureOnly 
       onSubmit={event => { event.preventDefault(); setEditing('') }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEditing('') }}
       onKeyDown={event => { if (event.key === 'Escape') setEditing('') }}>
-      <input autoFocus aria-label={`${target.name} ${piece ? 'width' : 'length'} (cm)`} name="width" type="number" min="1" max="850" step="1" required defaultValue={target.value} />
+      <input autoFocus aria-label={`${target.name} ${piece ? 'width' : 'length'} (cm)`} name="width" type="number" min="1" max={piece ? 850 : 100_000} step="1" required defaultValue={target.value} />
       {second !== undefined && <><span>×</span><input aria-label={`${target.name} depth (cm)`} name="depth" type="number" min="1" max="850" step="1" required defaultValue={second} /></>}
       <span>cm</span><button type="submit" aria-label="Done editing dimensions">✓</button>
     </form> : <button key={target.id} type="button" className={`dimension-label${piece ? ' piece-label' : ''}`} style={style}

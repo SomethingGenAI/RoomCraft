@@ -1273,3 +1273,7 @@ Production cost settings were also added on 5 December so recommendations and pl
 could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` (from the
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
+
+### 2026-12-12: Room side input limit
+
+At Dennis's request, allow room sides up to 100000 cm (1 km) in the editor and draft validation. Room height and furniture dimension limits remain 850 cm. This changes accepted editor input, not a claim of solver performance at that scale; verified plans still require the existing checks. Pending team review in the PR.
