@@ -69,9 +69,8 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 
 ## Proposed
 
-- 12 December, Ishani / Claude (draft branch `design/blue-tan-72-font`, alternative to
-  `design/brand-colours-72-font`; needs team decision): "blue and tan" colour scheme and
-  typeface. Light sand background `#faf3ea`, night-blue accent `#2d545e` (dark `#12343b`, also
+- 12 December, Ishani / Claude (ROO-148, draft; needs team decision): "blue and tan" colour
+  scheme and typeface. Light sand background `#faf3ea`, night-blue accent `#2d545e` (dark `#12343b`, also
   the text colour), sand tan `#e1b382` for highlights (only with dark text), sand tan shadow
   `#c89666` for borders only, red `#c80e13` for errors. All text pairs meet WCAG AA (ink on sand
   12.1:1, white on blue 8.3:1, ink on sand tan 6.9:1). Typeface: SAP's "72" (Regular, Semibold,
