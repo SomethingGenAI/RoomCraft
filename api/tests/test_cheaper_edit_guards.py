@@ -25,6 +25,9 @@ from roomcraft_schema import Plan, SolveLimits, VerificationContext
 from roomcraft_solver.costing import quote_delivery
 from roomcraft_solver.placement import solve_layout
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @pytest.fixture(scope="module")
 def request_body() -> dict[str, object]:

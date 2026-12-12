@@ -34,6 +34,9 @@ from roomcraft_schema.embeddings import EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.checker import report_is_current
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 WISH = "Ein ruhiger Platz zum Lernen, bitte skandinavisch"  # must never reach the request log
 
 
