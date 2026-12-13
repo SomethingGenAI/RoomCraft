@@ -1,0 +1,39 @@
+{
+  "scope": "dev_fixture_llm_only_not_full_agent_comparison",
+  "requests_including_not_attempted": 3,
+  "source_rooms": 1,
+  "generation_attempts": 3,
+  "valid_plans": 0,
+  "independent_checks_completed": 3,
+  "independent_pass_rate_checked_candidates": 0.0,
+  "valid_rate_all_requests": 0.0,
+  "failure_or_missing_rate_all_requests": 1.0,
+  "outcomes": {
+    "invalid": 3
+  },
+  "provider_or_limit_codes": {},
+  "violations": {
+    "DOOR_SWING_BLOCKED": 3,
+    "NO_WALKWAY": 11,
+    "ITEM_OVERLAP": 1,
+    "CLEARANCE_BLOCKED": 1
+  },
+  "input_issues": {},
+  "accounted_usd": "0.00961050",
+  "cost_bases": {
+    "reported_tokens": 3
+  },
+  "response_model_versions": {
+    "gemini-3.8-flash": 3
+  },
+  "engine_reference_verified": 3,
+  "limitations": [
+    "Authored fixture wishes/facts; candidate pools contain the initial products only.",
+    "Real B agent integration, same-model paired runs and style selection remain pending.",
+    "One uncorrected generation per trial; failed and missing outputs count.",
+    "Settings/revision/output recorded; model responses need not be repeatable.",
+    "Engine references contain no model calls; these are not full-system K6 measurements.",
+    "Costs are configured USD estimates/reservations, not billing or EUR K6 evidence.",
+    "No held-out, K4 human preference, CLIP, physical or UAT result."
+  ]
+}

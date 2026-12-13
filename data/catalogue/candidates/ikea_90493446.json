@@ -1,0 +1,299 @@
+{
+  "id": "ikea_90493446",
+  "retailer_id": "ikea_de",
+  "variant_id": "90493446",
+  "product_url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+  "title": "VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm",
+  "category": "wardrobe",
+  "style_tags": [
+    "colour_white",
+    "colour_grey"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/visthus-kleiderschrank-grau-weiss__0592302_pe674454_s5.jpg",
+  "image_sha256": "sha256:cd1f4cd2e09f1cdd737f2f631db4bbd03bf7951f6e9a1f8aeb1cfbee16d1665b",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+    "observed_at": "2026-11-28T17:42:35.331488Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"904.934.46\",\"name\":\"VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm\",\"width\":\"122 cm\",\"depth\":\"59 cm\",\"height\":\"216 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "122",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "59",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "216",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"122 cm\",\"depth\":\"59 cm\",\"height\":\"216 cm\"},\"assembled_measurements\":{\"Breite\":\"122 cm\",\"Tiefe\":\"59 cm\",\"Höhe\":\"216 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "399",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"399\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+    "observed_at": "2026-11-29T06:51:30.644483+00:00",
+    "locator": "AA-2314782-1-2; PDF pages 12, 31-36, 60-67; AI visual source interpretation",
+    "excerpt": "Visual interpretation: hinged leaves and all six drawer fronts share one retrieval face, recorded as canonical front. The manual shows mirrored internal arrangements; both use the same front face. Source width runs across that face and depth front to back. Floor-wheeled drawers do not inherit a fixed-rail travel bound."
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden (separat erhältlich). Inkl. 5 versetzbaren Böden und Kleiderstange. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Möbelstück unbedingt mit dem beigepackten Beschlag an der Wand befestigen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-overview-summary__description\", \"text\": \"Die unteren Schubladen sind durch Rollen leicht beweglich.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Leichtgängige Schubladen mit Ausziehsperre.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:30.644483+00:00",
+      "locator": "AA-2314782-1-2; PDF pages 2, 7-12, 24-36, 47-59, 60-68; AI visual source interpretation",
+      "excerpt": "Visual interpretation of AA-2314782-1: three hinged leaves (one tall and two shorter), four drawers on fixed roller runners, and two separate bottom drawers with four floor wheels each. Hardware includes nine handles, rod and shelves. Pages 62-63 show floor-wheel installation and small rear-side fittings; pages 66-67 show rail assembly/tilted insertion separately from rolling the bottom drawers straight in. No numeric stop/travel bound or positive retention mechanism for the floor-wheeled drawers is established. The STOP pictogram on page 65 concerns seating the drawer-back panel during assembly, not drawer pull-out travel."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2314782-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:30.644483+00:00",
+      "locator": "AA-2314782-1-2; PDF pages 2, 24-28, 47-51; AI visual source interpretation",
+      "excerpt": "Visual interpretation of AA-2314782-1: rear wall attachment, optional rear spacers and through-cabinet fasteners are shown. The hardware list depicts wall screws/plugs, whereas the exact product page calls wall screws/plugs separately available. Retain incomplete status and the source conflict. Neither the spacer diagrams nor the drill-size labels establish a numeric rear gap interval or overhead allowance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/visthus-kleiderschrank-grau-weiss__AA-2731432-1-2.pdf",
+      "observed_at": "2026-11-29T06:51:31.715404+00:00",
+      "locator": "AA-2731432-1-2; PDF pages 2, 6-11, 23-35, 46-58, 59-67; AI visual source interpretation",
+      "excerpt": "Visual interpretation of AA-2731432-1: the same reviewed arrangement classes appear: three hinged leaves, four fixed-roller drawers and two floor-wheeled bottom drawers, with mirrored construction options. Floor wheels and rear-side fittings are on pages 61-62; fixed drawer rails and tilted insertion on pages 65-66. The STOP pictogram on page 64 is a drawer-back assembly instruction, not an operating travel stop. Pages 23-27/46-50 show rear spacer/fastener installation without a numeric gap interval. This separately linked version does not resolve sold-pack applicability, wall-fastener inclusion, drawer travel or overhead quantities."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+      "observed_at": "2026-11-28T17:42:35.331488+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 90493446 / style-review-2026-11-28.json records[94] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493446, field name\",\"value\":\"VISTHUS Kleiderschrank - grau/weiß 122x59x216 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493446, field color\",\"value\":\"grau, weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493446, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "217",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+            "observed_at": "2026-11-28T17:42:35.331488Z",
+            "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"57 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"217 cm\",\"Gewicht\":\"27.08 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "27.08",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+          "observed_at": "2026-11-28T17:42:35.331488Z",
+          "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"57 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"217 cm\",\"Gewicht\":\"27.08 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "217",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+            "observed_at": "2026-11-28T17:42:35.331488Z",
+            "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"217 cm\",\"Gewicht\":\"25.34 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.34",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+          "observed_at": "2026-11-28T17:42:35.331488Z",
+          "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"217 cm\",\"Gewicht\":\"25.34 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "85",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+            "observed_at": "2026-11-28T17:42:35.331488Z",
+            "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"16.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+          "observed_at": "2026-11-28T17:42:35.331488Z",
+          "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"16.54 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "85",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+            "observed_at": "2026-11-28T17:42:35.331488Z",
+            "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 4",
+            "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"17.18 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.18",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+          "observed_at": "2026-11-28T17:42:35.331488Z",
+          "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 4",
+          "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"17.18 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "217",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+            "observed_at": "2026-11-28T17:42:35.331488Z",
+            "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 5",
+            "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":5,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"217 cm\",\"Gewicht\":\"26.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/visthus-kleiderschrank-grau-weiss-90493446/",
+          "observed_at": "2026-11-28T17:42:35.331488Z",
+          "locator": "#SEC_measurements-packaging / 904.934.46 / Paket 5",
+          "excerpt": "{\"component_article_number\":\"904.934.46\",\"component_quantity\":1,\"package_index\":5,\"component_package_cards\":5,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"58 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"217 cm\",\"Gewicht\":\"26.70 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

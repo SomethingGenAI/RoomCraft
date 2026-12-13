@@ -1,0 +1,161 @@
+{
+  "id": "ikea_00582442",
+  "retailer_id": "ikea_de",
+  "variant_id": "00582442",
+  "product_url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+  "title": "KALLAX Schreibtisch - schwarzbraun 111x39 cm",
+  "category": "desk",
+  "style_tags": [
+    "colour_black_brown"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/kallax-schreibtisch-schwarzbraun__1327541_pe944488_s5.jpg",
+  "image_sha256": "sha256:85b56acac89d572e4bcec98a53f1a2f71a476d57aa1e509a40045752abe744a7",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+    "observed_at": "2026-11-28T17:41:20.769494Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"005.824.42\",\"name\":\"KALLAX Schreibtisch - schwarzbraun 111x39 cm\",\"width\":\"111 cm\",\"depth\":\"39 cm\",\"height\":\"77 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "111",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "39",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "77",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"111 cm\",\"depth\":\"39 cm\",\"height\":\"77 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Regalboden\":\"8 kg\",\"Breite\":\"111 cm\",\"Tiefe\":\"39 cm\",\"Höhe\":\"77 cm\",\"freie Höhe unter d. Möbel\":\"72 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "49.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"49.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-schreibtisch-schwarzbraun__AA-2713546-1-2.pdf",
+      "observed_at": "2026-11-28T20:13:53.924033+00:00",
+      "locator": "Official assembly manual AA-2713546-1; pages 1–36; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1, 3–25 and 26–35 show the supplied fixed top, two open cubbies, side panel and fixed rails assembled into a floor-standing desk, with right- or left-hand shelving configurations. No doors, drawers, hinges, sliders or wall attachment are shown. Page 36 is the publication footer.\",\"configured_use\":\"Bare KALLAX desk with open cubbies; optional KALLAX doors, drawers and inserts are excluded.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-schreibtisch-schwarzbraun__AA-2713546-1-2.pdf",
+    "observed_at": "2026-11-28T20:13:53.924033+00:00",
+    "locator": "Official assembly manual AA-2713546-1; pages 1–36; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"Front is the 111 cm long edge facing the open cubbies and seated desk opening; depth is 39 cm. Left/right shelving changes do not change the bounding box or the required front access side.\",\"interpretation\":\"Canonical front is the seated approach side. This records a required reachable side, not a sourced numerical chair-use clearance or an ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-schreibtisch-schwarzbraun__AA-2713546-1-2.pdf",
+      "observed_at": "2026-11-28T20:13:53.924033+00:00",
+      "locator": "Official assembly manual AA-2713546-1; pages 1–36; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1, 3–25 and 26–35 show the supplied fixed top, two open cubbies, side panel and fixed rails assembled into a floor-standing desk, with right- or left-hand shelving configurations. No doors, drawers, hinges, sliders or wall attachment are shown. Page 36 is the publication footer.\",\"configured_use\":\"Bare KALLAX desk with open cubbies; optional KALLAX doors, drawers and inserts are excluded.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+      "observed_at": "2026-11-28T17:41:20.769494+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00582442 / style-review-2026-11-28.json records[5] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00582442, field name\",\"value\":\"KALLAX Schreibtisch - schwarzbraun 111x39 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_black_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarzbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "116",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "17",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+            "observed_at": "2026-11-28T17:41:20.769494Z",
+            "locator": "#SEC_measurements-packaging / 005.824.42 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.824.42\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"17 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"17.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-schreibtisch-schwarzbraun-00582442/",
+          "observed_at": "2026-11-28T17:41:20.769494Z",
+          "locator": "#SEC_measurements-packaging / 005.824.42 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.824.42\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"17 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"17.50 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

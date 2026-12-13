@@ -1,0 +1,178 @@
+{
+  "id": "ikea_50152703",
+  "retailer_id": "ikea_de",
+  "variant_id": "50152703",
+  "product_url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+  "title": "TJUSIG Bank mit Schuhablage - schwarz 108x34x50 cm",
+  "category": "shoe_storage_bench",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/tjusig-bank-mit-schuhablage-schwarz__0710719_pe727740_s5.jpg",
+  "image_sha256": "sha256:7ce11d4befdd006beca54615a2a30560f4ac74770e5757ddefc80de71be86372",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+    "observed_at": "2026-11-30T15:12:58.342122Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"501.527.03\",\"name\":\"TJUSIG Bank mit Schuhablage - schwarz 108x34x50 cm\",\"width\":\"108 cm\",\"depth\":\"34 cm\",\"height\":\"50 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "108",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "34",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "50",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+      "observed_at": "2026-11-30T15:12:58.342122Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"108 cm\",\"depth\":\"34 cm\",\"height\":\"50 cm\"},\"assembled_measurements\":{\"Breite\":\"108 cm\",\"Tiefe\":\"34 cm\",\"Höhe\":\"50 cm\",\"freie Höhe unter d. Möbel\":\"10 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "79.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+      "observed_at": "2026-11-30T15:12:58.342122Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"79.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+      "observed_at": "2026-11-30T15:12:58.342122Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-bank-mit-schuhablage-schwarz__AA-354147-1-2.pdf",
+      "observed_at": "2026-11-30T15:13:17.943487Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Fixed seat, legs and two fixed rail shelves joined by dowels/bolts/screws. No lifting seat/lid, drawer, folding or wall restraint in the complete instructions. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-bank-mit-schuhablage-schwarz__AA-354147-1-2.pdf",
+    "observed_at": "2026-11-30T15:13:17.943487Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One stationary bench; local front is the108cm open seating/storage side. Furniture body only; optional projecting shoes/contents are outside claim. Human sitting/approach allowance must be separately accepted."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+      "observed_at": "2026-11-30T15:12:58.342122Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Platz für ca. 8 Paar Schuhe. Passt gut zu den anderen Produkten der Serie TJUSIG. Um Kratzer auf empfindlichen Oberflächen zu vermeiden, selbstklebende TRIXIG Bodengleiter hinzufügen. Separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-bank-mit-schuhablage-schwarz__AA-354147-1-2.pdf",
+      "observed_at": "2026-11-30T15:13:17.943487Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Fixed seat, legs and two fixed rail shelves joined by dowels/bolts/screws. No lifting seat/lid, drawer, folding or wall restraint in the complete instructions."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+      "observed_at": "2026-11-30T15:12:58.342122Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One stationary bench; local front is the108cm open seating/storage side. Furniture body only; optional projecting shoes/contents are outside claim. Human sitting/approach allowance must be separately accepted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+      "observed_at": "2026-11-30T15:12:58.342122Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"TJUSIG Bank mit Schuhablage - schwarz 108x34x50 cm\", \"tokens\": [\"colour_black\"]}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/tjusig-bank-mit-schuhablage-schwarz__AA-2180177-2-2.pdf",
+      "observed_at": "2026-11-30T15:22:23.464201Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "One-page multilingual care instructions: wipe with mild cleaner, wipe dry. No installation, moving-use or numeric geometry requirement."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/tjusig-bank-mit-schuhablage-schwarz__AA-2626364-1-2.pdf",
+      "observed_at": "2026-11-30T15:22:23.741081Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "Two-page multilingual manufacturer statement: domestic seating tested according to EN12520. Retained as manufacturer statement, not an independent RoomCraft certification."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "44",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "112",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+            "observed_at": "2026-11-30T15:12:58.342122Z",
+            "locator": "#SEC_measurements-packaging / 501.527.03 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"501.527.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"112 cm\",\"Gewicht\":\"14.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tjusig-bank-mit-schuhablage-schwarz-50152703/",
+          "observed_at": "2026-11-30T15:12:58.342122Z",
+          "locator": "#SEC_measurements-packaging / 501.527.03 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"501.527.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"44 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"112 cm\",\"Gewicht\":\"14.10 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

@@ -38,11 +38,13 @@ function ZoomInput({ zoom, onChange }: { zoom: number; onChange: (zoom: number) 
 }
 
 export function PlanToolbar({ threeD = false, onThreeD, onPlanView, photoView = false, onPhotoView, splitView = false, onSplitView, zoom, panMode, grid, measurements, canUndo, canRedo, onZoom, onPan, onUndo, onRedo, onFit, onGrid, onMeasurements }: Props) {
+  // 2D canvas tools have no meaning in the 3D view; undo and redo still apply to the room.
+  const flat = threeD
   return (
     <div className="canvas-toolbar" role="toolbar" aria-label="Floor plan tools">
       <div className="canvas-tools">
-        <ToolButton label="Select and move" icon="select" aria-pressed={!panMode} onClick={() => onPan(false)} />
-        <ToolButton label="Pan canvas" icon="hand" aria-pressed={panMode} onClick={() => onPan(!panMode)} />
+        <ToolButton label="Select and move" icon="select" aria-pressed={!panMode} disabled={flat} onClick={() => onPan(false)} />
+        <ToolButton label="Pan canvas" icon="hand" aria-pressed={panMode} disabled={flat} onClick={() => onPan(!panMode)} />
         <ToolButton label="Undo" icon="undo" disabled={!canUndo} onClick={onUndo} />
         <ToolButton label="Redo" icon="redo" disabled={!canRedo} onClick={onRedo} />
       </div>
@@ -53,12 +55,12 @@ export function PlanToolbar({ threeD = false, onThreeD, onPlanView, photoView = 
         {onSplitView && <button type="button" aria-label="Side by side" title="Side by side" aria-pressed={splitView} onClick={onSplitView}><PlanIcon name="compare" /></button>}
       </div>
       <div className="canvas-tools">
-        <ToolButton label="Zoom out" icon="minus" onClick={() => onZoom(zoom - .15)} />
-        <ZoomInput zoom={zoom} onChange={onZoom} />
-        <ToolButton label="Zoom in" icon="plus" onClick={() => onZoom(zoom + .15)} />
-        <ToolButton label="Fit to view" icon="fit" onClick={onFit} />
-        <ToolButton label="Grid" icon="grid" aria-pressed={grid} onClick={onGrid} />
-        <ToolButton label="Measurements" icon="measure" aria-pressed={measurements} onClick={onMeasurements} />
+        <ToolButton label="Zoom out" disabled={flat} icon="minus" onClick={() => onZoom(zoom - .15)} />
+        {!flat && <ZoomInput zoom={zoom} onChange={onZoom} />}
+        <ToolButton label="Zoom in" disabled={flat} icon="plus" onClick={() => onZoom(zoom + .15)} />
+        <ToolButton label="Fit to view" disabled={flat} icon="fit" onClick={onFit} />
+        <ToolButton label="Grid" disabled={flat} icon="grid" aria-pressed={grid} onClick={onGrid} />
+        <ToolButton label="Measurements" disabled={flat} icon="measure" aria-pressed={measurements} onClick={onMeasurements} />
       </div>
     </div>
   )

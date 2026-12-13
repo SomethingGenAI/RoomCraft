@@ -1,0 +1,202 @@
+{
+  "id": "ikea_00309235",
+  "retailer_id": "ikea_de",
+  "variant_id": "00309235",
+  "product_url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+  "title": "KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_black_brown"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/kullen-kommode-mit-6-schubladen-schwarzbraun__0651638_pe706983_s5.jpg",
+  "image_sha256": "sha256:5207f6d047c055dab83b587eb3ffd28393774fa87024e80ab50dcd2c7a572259",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+    "observed_at": "2026-11-28T17:42:50.948610Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"003.092.35\",\"name\":\"KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm\",\"width\":\"140 cm\",\"depth\":\"40 cm\",\"height\":\"72 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "40",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "72",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"40 cm\",\"height\":\"72 cm\"},\"assembled_measurements\":{\"Breite\":\"140 cm\",\"Tiefe\":\"40 cm\",\"Höhe\":\"72 cm\",\"Schubladentiefe (innen)\":\"34 cm\",\"Schubladenbreite (innen)\":\"63 cm\",\"Fassungsvermögen\":\"148 l\"}}"
+    }
+  },
+  "price": {
+    "amount": "99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "depth_ratio",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "stopped_drawer_front_use_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:49.569156Z",
+      "locator": "AA-2239075-3 p8 fixed slotted guides149842, p10 fastening within side panels; fixed carcass pp9-23, two shallow/four deep plain drawers pp27-35, stop screw102323 pp36-37; exact product assembled Tiefe40 cm",
+      "excerpt": "{\"origin\":\"AI source-derived proposal, not source quotation or approval\",\"manual_sha256\":\"sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4\",\"mechanical_derivation\":\"Supplied guide149842 has a closed slot (p8) and is fixed wholly within the cabinet side (p10). Each ordinary moving drawer retains screw102323 inside the fixed slot (pp36-37). Thus screw/drawer translation T<=fixed slot length<=complete cabinet depthD=40 cm. The same guide and retained-stop topology applies to the two shallow and four deeper drawer boxes shown p27. No scaled drawing or34 cm internal drawer-depth inference; not a manufacturer stroke.\",\"closed_front_and_handles\":\"The exact product page labels assembled cabinet Tiefe40 cm. Complete closed views pp1,36-37 include the plain drawer fronts within the cabinet/top envelope; pp27-33 assemble integral plain fronts without a separate projecting handle. The supplied six-drawer configuration therefore has no unknown knob/handle projection to add. Drawer fronts translate rigidly from that closed envelope.\",\"other_sides_zero_proof\":\"The carcass sides/top/rails/back panels are fixed by cams, dowels and screws (pp9-23). All six drawer grooves run on parallel fixed guides within the cabinet width. There is no operating side/rear leaf, wheel, hinged lid or extendable top in the parts/assembly. Straight retained opening preserves drawer lateral coordinates and only moves forwards: left/back/right mechanical extension0 cm. Rear anchoring bracket adjustment/required wall gap is separate and remains unknown.\",\"configuration\":\"Exact supplied 140x40x72 six-drawer KULLEN with all drawer stops correctly engaged and mandatory wall anchoring. No added handles/accessories; no drawer removal or loosened stop operation.\",\"human_use_assumption\":\"Unapproved beta_catalogue_policy_proposal_v2/stopped_drawer_front_use_v1 reserves max(ceil(2D),120) cm. Since max(2D,120)>=D+60>=T+60, this leaves at least60 cm beyond the bounded front motion. The60 cm is an engineering assumption, not manufacturer data; physical/human review pending.\",\"limits\":\"Ordinary retained level operation only; not removal, misuse, wall-gap certification, standing headroom, body width, accessibility or chair coexistence.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+    "observed_at": "2026-11-29T06:51:49.569156Z",
+    "locator": "AA-2239075-3 pp1,27,34-37: six plain drawer fronts and forward opening arrows; exact product assembled width140/depth40 cm",
+    "excerpt": "{\"origin\": \"AI source interpretation; human review pending\", \"manual_sha256\": \"sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4\", \"canonical_front\": \"The140 cm face carrying all six drawer fronts is canonical front, facing outward in opening arrows pp34-37;40 cm is the perpendicular front-to-back dimension. This is source-derived, not inferred from an empty access list.\", \"scope\": \"Required drawer approach direction only; no numeric access/installation approval.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden. In die kleine Schublade passen ca. 4 Paar gefaltete Hosen oder 8 T-Shirts. In die große Schublade passen ca. 8 Paar gefaltete Hosen oder 16 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern. Das Möbelstück muss an der Wand befestigt werden.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:49.569156+00:00",
+      "locator": "ikea_00309235-1 / PDF pages 8, 10, 12, 26, 27, 34, 35, 36, 37 / AI source interpretation, human review pending",
+      "excerpt": "Fixed slotted guides 149842 are supplied (p8) and screwed to the cabinet sides (p10); drawer side grooves engage them (pp27,34-35). Stop screws 102323 must retain their shanks inside those fixed guide slots (pp36-37). This is a fixed sliding guide, not a telescopic rail or floor-wheeled drawer. Six drawer boxes/fronts are assembled; no separate handle purchase is shown. Two adjustable rear L-brackets with supplied screw/plug hardware are shown (pp8,26); wall-specific suitability remains required. Neither the slot nor the bracket adjustment is dimensioned."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-schwarzbraun__AA-2239075-3-2.pdf",
+      "observed_at": "2026-11-29T06:51:49.569156+00:00",
+      "locator": "AA-2239075-3 pp8,10,36-37 plus exact product-page cabinet Tiefe 40 cm / derived bound, unapproved",
+      "excerpt": "Correctly installed stop screw 102323 remains in fixed guide 149842 (pp36-37). The moving screw can translate no farther than that fixed slot; p10 mounts the complete guide inside the cabinet side. Therefore T <= slot length <= cabinet depth D = 40 cm, from the exact product page. No drawing length is measured. This bounds ordinary retained-drawer translation only, not full extension after dismantling/removing stops, user space, or an independently verified clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+      "observed_at": "2026-11-28T17:42:50.948610+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00309235 / style-review-2026-11-28.json records[1] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00309235, field name\",\"value\":\"KULLEN Kommode mit 6 Schubladen - schwarzbraun 140x40x72 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00309235, field color\",\"value\":\"braun, schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00309235, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarzbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_black\",\"colour_brown\"],\"title_tags_used\":[\"colour_black_brown\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "42",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "144",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+            "observed_at": "2026-11-28T17:42:50.948610Z",
+            "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"26.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+          "observed_at": "2026-11-28T17:42:50.948610Z",
+          "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"26.10 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "40",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "74",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+            "observed_at": "2026-11-28T17:42:50.948610Z",
+            "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"40 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"74 cm\",\"Gewicht\":\"14.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kullen-kommode-mit-6-schubladen-schwarzbraun-00309235/",
+          "observed_at": "2026-11-28T17:42:50.948610Z",
+          "locator": "#SEC_measurements-packaging / 003.092.35 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"003.092.35\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"40 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"74 cm\",\"Gewicht\":\"14.70 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

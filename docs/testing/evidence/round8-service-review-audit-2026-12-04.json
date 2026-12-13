@@ -1,0 +1,82 @@
+{
+  "observed_at": "2026-12-04T20:25:04.687018+00:00",
+  "source": "Paginated GitHub discussion/review/inline endpoints",
+  "prs": [
+    7,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    33,
+    34,
+    35,
+    36,
+    38,
+    42,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+  ],
+  "counts": {
+    "comments": 111,
+    "reviews": 42,
+    "inline": 28
+  },
+  "recent_teammate_items": [
+    {
+      "pr": 42,
+      "kind": "comments",
+      "id": 7421717007,
+      "author": "zishanchen",
+      "updated_or_submitted_at": "2026-12-04T19:19:55Z",
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/42#issuecomment-7421717007"
+    },
+    {
+      "pr": 42,
+      "kind": "comments",
+      "id": 7422745900,
+      "author": "zishanchen",
+      "updated_or_submitted_at": "2026-12-04T20:02:42Z",
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/42#issuecomment-7422745900"
+    },
+    {
+      "pr": 48,
+      "kind": "comments",
+      "id": 7421579094,
+      "author": "zishanchen",
+      "updated_or_submitted_at": "2026-12-04T19:14:15Z",
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/48#issuecomment-7421579094"
+    },
+    {
+      "pr": 48,
+      "kind": "comments",
+      "id": 7422716508,
+      "author": "zishanchen",
+      "updated_or_submitted_at": "2026-12-04T20:01:27Z",
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/48#issuecomment-7422716508"
+    },
+    {
+      "pr": 50,
+      "kind": "comments",
+      "id": 7423136481,
+      "author": "Dennis8644",
+      "updated_or_submitted_at": "2026-12-04T20:19:25Z",
+      "url": "https://github.com/SomethingGenAI/RoomCraft/pull/50#issuecomment-7423136481"
+    }
+  ],
+  "limits": "Supersedes the earlier sweep for fetched PRs only. Discussion jokes excluded from task dispositions. No human approval, source/provider verification or application test inferred."
+}

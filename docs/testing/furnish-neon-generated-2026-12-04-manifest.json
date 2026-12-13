@@ -1,0 +1,36 @@
+{
+  "scope": "synthetic_room_real_neon_provider_browser_development",
+  "raw_browser_sha256": "sha256:bc5049d1e5955a5cd157331648036fff6f46c685d1ef39135e786f2fbc8c480f",
+  "first_plan_source": "bd554ac plus optional thinking setting, later committed as 841bdeb",
+  "retry_source": "72dd42b",
+  "first_plan": {
+    "intake_s": 4.2498,
+    "planning_s": 20.7955,
+    "total_cents": 30398,
+    "delivery_cents": 8900,
+    "product_ids": [
+      "ikea_40395245",
+      "ikea_69416884",
+      "ikea_60446786"
+    ]
+  },
+  "pinned_retry_observation": {
+    "planning_s": 13.7079,
+    "total_cents": 30898,
+    "bed_position_before_and_after": {
+      "item": "ikea_40395245",
+      "x_cm": 80,
+      "y_cm": 195,
+      "rotation": 0
+    },
+    "prior_desk_cents": 3999,
+    "replacement_desk_cents": 4499,
+    "fit_budget_passed": true,
+    "cheaper_intent_passed": false
+  },
+  "limitations": [
+    "Only the first four browser requests were saved before mobile emulation reloaded transient state; later edit observations are summarized from actual tool output, not reconstructed raw transcripts.",
+    "Initial cut-off and later timeout/HTTP400 are retained failures, not repaired evaluation outcomes.",
+    "No held-out, human, physical or KPI result. All 80 photo grants remain unconfirmed."
+  ]
+}

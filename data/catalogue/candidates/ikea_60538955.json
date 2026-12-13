@@ -1,0 +1,132 @@
+{
+  "id": "ikea_60538955",
+  "retailer_id": "ikea_de",
+  "variant_id": "60538955",
+  "product_url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+  "title": "HATTEFJÄLL Drehstuhl mit Armlehnen - Gunnared beige/weiß",
+  "category": "chair",
+  "style_tags": [
+    "colour_white",
+    "colour_beige"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss__1019089_pe831297_s5.jpg",
+  "image_sha256": "sha256:c034ad4dcc9b8d0feb4e1c692f73dd77f16cdd73769a221deb433e117aacdd1a",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+    "observed_at": "2026-11-28T17:41:26.137414Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"605.389.55\",\"name\":\"HATTEFJÄLL Drehstuhl mit Armlehnen - Gunnared beige/weiß\",\"width\":\"68 cm\",\"depth\":\"68 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "114",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"68 cm\",\"depth\":\"68 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"68 cm\",\"Tiefe\":\"68 cm\",\"Höhe max.\":\"114 cm\",\"Sitzbreite\":\"50 cm\",\"Sitztiefe\":\"40 cm\",\"Sitzhöhe mind.\":\"46 cm\",\"Sitzhöhe max.\":\"56 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "279",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"279\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Verstellbare Sitzhöhe. Verstellbare Sitztiefe. Verstellbare Stütze im Lendenwirbelbereich. Automatische Neigungsspannung. Arretierbarer Wippmechanismus. Synchronisierter Wippmechanismus. 2-dimensional verstellbare Armlehnen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 6 (1-based scoped paragraph order)\", \"text\": \"Verstellbare Armlehnen (2D) – für eine bequeme Arm- und Schulterposition. Höhe und Breite verstellbar.\"}, {\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Rückenlehne mit verstellbarer Höhe (5 Positionen): Passt sich deinem Rücken an und verbessert deine Sitzhaltung.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus (3 Positionen) – arretiert den Stuhl in drei Winkeln für mehr Stabilität und Unterstützung.\"}, {\"locator\": \"Exact product details paragraph 13 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+      "observed_at": "2026-11-28T17:41:26.137414+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 60538955 / style-review-2026-11-28.json records[63] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 60538955, field name\",\"value\":\"HATTEFJÄLL Drehstuhl mit Armlehnen - Gunnared beige/weiß\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "64",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "68",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+            "observed_at": "2026-11-28T17:41:26.137414Z",
+            "locator": "#SEC_measurements-packaging / 605.389.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"605.389.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"38 cm\",\"Länge\":\"68 cm\",\"Gewicht\":\"20.23 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.23",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hattefjaell-drehstuhl-mit-armlehnen-gunnared-beige-weiss-60538955/",
+          "observed_at": "2026-11-28T17:41:26.137414Z",
+          "locator": "#SEC_measurements-packaging / 605.389.55 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"605.389.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"38 cm\",\"Länge\":\"68 cm\",\"Gewicht\":\"20.23 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -7,9 +7,18 @@ or whole apartments, acoustics.
 
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
-Current state: shared schema and an in-process placement/checker/recovery library are implemented
-(see `solver/README.md`). The web welcome/navigation flow is present; production planning API/UI
-integration, catalogue intake and evaluation tooling are separate follow-up work.
+Current state: the shared schema, solver/checker/recovery and database → Picks → Furnish
+flow are implemented, including planning/manual-check endpoints and selected-item clearance
+preview (see `docs/live-catalogue.md`). The catalogue contains 80 products and 21 variant groups;
+the current 80331 delivery observation finds 78 eligible. Source assertions are automated:
+human source/use and physical review remain at 0, and all 80 unconfirmed photo grants withhold
+display URLs. Image+text vectors/dev comparison are implemented but unpromoted; live retrieval
+remains image-only. A bounded real Gemini/Neon generation passed fit/access/budget in a synthetic
+room; a later pinned cheaper edit kept the pin but failed cheaper intent. Human review, edit-intent
+follow-up and final KPI evaluation remain open. Development/freeze/benchmark tooling, the isolated
+LLM-only baseline and gated final/reporting tools are included; the required measured-room
+held-out set is not prepared or frozen. Optional Feng Shui spatial preferences are implemented in
+the solver but stay outside the active app.
 Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources
@@ -126,7 +135,9 @@ styling. Browser tests do not replace testing with real users.
   `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
   `uv run ruff check`, `uv run ruff format --check`, `npm run build`, `npm run lint` and
   `npm test` (`uv run pytest` includes `schema/tests`); after schema changes, also the
-  regeneration commands in `schema/README.md`.
+  regeneration commands in `schema/README.md`. `uv run pytest` runs in parallel (`-n0` for
+  serial); `-m "not slow"` skips the end-to-end planning tests for a quick loop while
+  iterating, but run the full suite before finishing.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

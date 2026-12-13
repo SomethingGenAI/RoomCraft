@@ -1,0 +1,149 @@
+{
+  "kind": "dataset_derived_synthetic",
+  "partition": "dev",
+  "source_id": "gen003715_Bedroom-003715",
+  "source_url": "https://huggingface.co/datasets/Spatial1ntelligence/synthetic-bedroom-layouts",
+  "source_revision": "25e84b957e096691dc93531856561cc0c351ee37",
+  "licence": "CC-BY-4.0",
+  "adapter_version": "bedroom-room-1",
+  "source_hashes": {
+    "boxes.npz": "sha256:6a2d106f719bc32473d6f24e32c5a80bf2ec5dcaed2fdf9c9626eef68726f3f7",
+    "shell.npz": "sha256:57a195bbe1c4db8b85a1342b25c3e85740c8d8fd1cab76a9ccc69fe6dfde0c6d"
+  },
+  "room": {
+    "schema_version": "1.0",
+    "id": "hf_gen003715",
+    "revision": 1,
+    "name": null,
+    "ceiling_height_cm": 271,
+    "outline": [
+      {
+        "x_cm": 0,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 284,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 284,
+        "y_cm": 287
+      },
+      {
+        "x_cm": 0,
+        "y_cm": 287
+      }
+    ],
+    "openings": [
+      {
+        "id": "entry",
+        "wall": 3,
+        "offset_cm": 56,
+        "width_cm": 90,
+        "kind": "door",
+        "hinge": "start",
+        "swing": "inward"
+      },
+      {
+        "id": "window_0",
+        "wall": 0,
+        "offset_cm": 37,
+        "width_cm": 142,
+        "kind": "window",
+        "sill_height_cm": 90
+      }
+    ],
+    "obstacles": [],
+    "sloped_zones": [],
+    "keep_free_zones": [],
+    "owned_items": []
+  },
+  "source_items": [
+    {
+      "index": 0,
+      "category": "single_bed",
+      "asset_id": "B071H75K71",
+      "centre_m": [
+        0.3804500102996826,
+        0.4023999869823456,
+        -0.9373499751091003
+      ],
+      "half_extents_m": [
+        0.49904999136924744,
+        0.4023999869823456,
+        0.9814500212669373
+      ],
+      "yaw_rad": 4.71238899230957,
+      "domain_rotation": 90,
+      "support": "floor"
+    },
+    {
+      "index": 1,
+      "category": "wardrobe",
+      "asset_id": "B07GFW9GFX",
+      "centre_m": [
+        0.5407953858375549,
+        0.9549000263214111,
+        1.1562000513076782
+      ],
+      "half_extents_m": [
+        0.6449000239372253,
+        0.9549000263214111,
+        0.2549000084400177
+      ],
+      "yaw_rad": 3.1415927410125732,
+      "domain_rotation": 180,
+      "support": "floor"
+    },
+    {
+      "index": 2,
+      "category": "bookshelf",
+      "asset_id": "B075ZBW22K",
+      "centre_m": [
+        1.1517000198364258,
+        0.949999988079071,
+        0.024328844621777534
+      ],
+      "half_extents_m": [
+        0.24979999661445618,
+        0.949999988079071,
+        0.21379999816417694
+      ],
+      "yaw_rad": 4.71238899230957,
+      "domain_rotation": 90,
+      "support": "floor"
+    },
+    {
+      "index": 3,
+      "category": "pendant_lamp",
+      "asset_id": "B071HSMDRP",
+      "centre_m": [
+        0.35881495475769043,
+        2.62332820892334,
+        -0.19945819675922394
+      ],
+      "half_extents_m": [
+        0.2204499989748001,
+        0.09565000236034393,
+        0.2204499989748001
+      ],
+      "yaw_rad": 0.0,
+      "domain_rotation": 0,
+      "support": "elevated"
+    }
+  ],
+  "source_dimensions_cm": [
+    284.5,
+    287.28,
+    271.8978218154991
+  ],
+  "transformations": [
+    "Source X/Z become domain x/y; source Y is height; shift source minimum X/Z to zero.",
+    "Floor room extents/ceiling and door width to cm; round door offset to nearest cm.",
+    "Expand window intervals outward to whole cm; floor sill height. No boundary clamping.",
+    "Inward swing and high-coordinate hinge come from source code, not measurements.",
+    "Source positive yaw faces +X: domain rotation is negative yaw in degrees modulo 360.",
+    "Store source items separately; none becomes owned furniture automatically.",
+    "Quantized rooms are synthetic derivatives, not exact original-layout checker results."
+  ]
+}

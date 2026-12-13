@@ -1,0 +1,848 @@
+{
+  "requests": [
+    {
+      "path": "/api/catalogue/recommendations",
+      "status": 200,
+      "elapsed_s": 0.9552999999523163,
+      "request": {
+        "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+        "preference_revision": 2,
+        "style_text": "Scandinavian A calm Scandinavian room with a single bed, a desk and a chair.",
+        "budget_cents": 50000,
+        "limit": 2,
+        "feedback": []
+      },
+      "response": {
+        "ranking": {
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "media_snapshot": "sha256:d592fbc666436bd45f58c854df0c362d7ad8cca36916e24679346834a7ea694f",
+          "request_hash": "sha256:8dda862453d516ca32f6610694d7688358ce1f5c862836218b1674c7afcdcc24",
+          "preference_revision": 2,
+          "space": {
+            "provider": "google",
+            "model": "gemini-embedding-2",
+            "model_revision": "2",
+            "dimensions": 768,
+            "recipe_id": "image-raw-text-retrieval-v1"
+          },
+          "status": "ready",
+          "hits": [
+            {
+              "facts": {
+                "product_id": "ikea_40395245",
+                "variant_id": "40395245",
+                "category": "bed",
+                "merchandise_cents": 13500,
+                "width_cm": 94,
+                "depth_cm": 205,
+                "height_cm": 79,
+                "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                "source_attribute_tags": [
+                  "colour_beige"
+                ],
+                "untrusted_retailer_text": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+                "configuration_note": "Photo shows the base retailer bed variant; the priced planning recipe adds the listed mattress and required parts. Pictured mattress/accessories are not confirmed to match that complete recipe."
+              },
+              "cosine_similarity": 0.5925920524093125,
+              "media": {
+                "product_id": "ikea_40395245",
+                "retailer_id": "ikea_de",
+                "variant_id": "40395245",
+                "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                "family_id": "ikea_neiden",
+                "family_name": "NEIDEN",
+                "family_evidence": {
+                  "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                  "observed_at": "2026-11-29T11:54:57.151710Z",
+                  "locator": "Exact Product JSON-LD name; family normalization for aesthetics/diversity only",
+                  "excerpt": "{\"title\":\"NEIDEN Bettgestell - Kiefer 90x200 cm\",\"family_name\":\"NEIDEN\",\"interpretation\":\"Series-name grouping for diversity. Not proof that colour, size, category or assemblies are interchangeable.\"}"
+                },
+                "colour_label": "Kiefer",
+                "alt_text": "Base product photo: NEIDEN Bettgestell - Kiefer 90x200 cm",
+                "configuration_note": "Photo shows the base retailer bed variant; the priced planning recipe adds the listed mattress and required parts. Pictured mattress/accessories are not confirmed to match that complete recipe.",
+                "photo": {
+                  "original_url": "https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg",
+                  "source_hash": "sha256:c357bc68a67c599f80f858d5171805a3b3d29f86ca2fc01f38e3e3317bdcb2c7",
+                  "evidence": {
+                    "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                    "observed_at": "2026-11-29T11:54:57.151710Z",
+                    "locator": "Exact Product JSON-LD mpn/sku and ImageObject.contentUrl, plus separately acquired image receipt",
+                    "excerpt": "{\"variant_id\":\"40395245\",\"image_url\":\"https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg\",\"source_page_hash\":\"sha256:319bd0b2ecf5baf3fae8675899929a236d4f357d01d149a77306f9e187ec3bdd\",\"image_sha256\":\"sha256:c357bc68a67c599f80f858d5171805a3b3d29f86ca2fc01f38e3e3317bdcb2c7\",\"image_observed_at\":\"2026-11-28T17:47:46.181938+00:00\",\"source_advertised_dimensions\":[{\"@type\":\"ImageObject\",\"contentUrl\":\"https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg\",\"height\":\"2000px\",\"width\":\"2000px\"}],\"actual_acquired_dimensions_px\":[1400,1400]}"
+                  },
+                  "byte_length": 74111,
+                  "width_px": 1400,
+                  "height_px": 1400,
+                  "mime_type": "image/jpeg",
+                  "rights": {
+                    "status": "unconfirmed",
+                    "permitted_uses": [],
+                    "evidence": {
+                      "url": "https://www.ikea.com/de/de/newsroom/media-resources/pressebilder-pubc038b600/",
+                      "observed_at": "2026-12-01T17:05:09Z",
+                      "locator": "IKEA Deutschland Pressebilder, introductory paragraph; read-only browser observation",
+                      "excerpt": "{\"source_text\":\"Hochaufl\u00f6sende Bilder rund um IKEA k\u00f6nnen Sie hier direkt herunterladen. Bitte verwenden Sie dazu die entsprechende Verlinkung unterhalb des jeweiligen Bildes.\",\"scope_note\":\"Press-oriented downloads; no observed grant for these 80 product-page photos in RoomCraft. Product-area print-image enquiries are directed to bilder.presse@ingka.ikea.com.\"}"
+                    },
+                    "scope": "No source licence or written permission for external display, download, redistribution or transformation in RoomCraft was found in this audit. Public product images and press download links do not establish those uses. Human rights review remains open.",
+                    "expires_at": null
+                  }
+                },
+                "missing_reason": null
+              },
+              "photo_status": "rights_unconfirmed",
+              "compatible_variant_product_ids": [
+                "ikea_40395245"
+              ],
+              "related_to_passed_family": false
+            },
+            {
+              "facts": {
+                "product_id": "ikea_00457235",
+                "variant_id": "00457235",
+                "category": "chair",
+                "merchandise_cents": 3999,
+                "width_cm": 46,
+                "depth_cm": 51,
+                "height_cm": 80,
+                "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+                "source_attribute_tags": [
+                  "colour_beige"
+                ],
+                "untrusted_retailer_text": "LISABO Stuhl - Esche",
+                "configuration_note": null
+              },
+              "cosine_similarity": 0.5876148043439863,
+              "media": {
+                "product_id": "ikea_00457235",
+                "retailer_id": "ikea_de",
+                "variant_id": "00457235",
+                "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+                "family_id": "ikea_lisabo",
+                "family_name": "LISABO",
+                "family_evidence": {
+                  "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+                  "observed_at": "2026-11-29T12:46:46.490963Z",
+                  "locator": "Exact Product JSON-LD name; family normalization for aesthetics/diversity only",
+                  "excerpt": "{\"title\":\"LISABO Stuhl - Esche\",\"family_name\":\"LISABO\",\"interpretation\":\"Series-name grouping for diversity. Not proof that colour, size, category or assemblies are interchangeable.\"}"
+                },
+                "colour_label": "Esche",
+                "alt_text": "Base product photo: LISABO Stuhl - Esche",
+                "configuration_note": null,
+                "photo": {
+                  "original_url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg",
+                  "source_hash": "sha256:37dab6c098415ad30791e41428b174ba8dc2037cfc2d0f5668ccbb13e29de898",
+                  "evidence": {
+                    "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+                    "observed_at": "2026-11-29T12:46:46.490963Z",
+                    "locator": "Exact Product JSON-LD mpn/sku and ImageObject.contentUrl, plus separately acquired image receipt",
+                    "excerpt": "{\"variant_id\":\"00457235\",\"image_url\":\"https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg\",\"source_page_hash\":\"sha256:8f35dc23c3d9d519592a2a668a6a78ed6e9e57bfd00bf921752391d600e65852\",\"image_sha256\":\"sha256:37dab6c098415ad30791e41428b174ba8dc2037cfc2d0f5668ccbb13e29de898\",\"image_observed_at\":\"2026-11-28T20:53:49.223422+00:00\",\"source_advertised_dimensions\":[{\"@type\":\"ImageObject\",\"contentUrl\":\"https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg\",\"height\":\"2000px\",\"width\":\"2000px\"}],\"actual_acquired_dimensions_px\":[1400,1400]}"
+                  },
+                  "byte_length": 67779,
+                  "width_px": 1400,
+                  "height_px": 1400,
+                  "mime_type": "image/jpeg",
+                  "rights": {
+                    "status": "unconfirmed",
+                    "permitted_uses": [],
+                    "evidence": {
+                      "url": "https://www.ikea.com/de/de/newsroom/media-resources/pressebilder-pubc038b600/",
+                      "observed_at": "2026-12-01T17:05:09Z",
+                      "locator": "IKEA Deutschland Pressebilder, introductory paragraph; read-only browser observation",
+                      "excerpt": "{\"source_text\":\"Hochaufl\u00f6sende Bilder rund um IKEA k\u00f6nnen Sie hier direkt herunterladen. Bitte verwenden Sie dazu die entsprechende Verlinkung unterhalb des jeweiligen Bildes.\",\"scope_note\":\"Press-oriented downloads; no observed grant for these 80 product-page photos in RoomCraft. Product-area print-image enquiries are directed to bilder.presse@ingka.ikea.com.\"}"
+                    },
+                    "scope": "No source licence or written permission for external display, download, redistribution or transformation in RoomCraft was found in this audit. Public product images and press download links do not establish those uses. Human rights review remains open.",
+                    "expires_at": null
+                  }
+                },
+                "missing_reason": null
+              },
+              "photo_status": "rights_unconfirmed",
+              "compatible_variant_product_ids": [
+                "ikea_00457235",
+                "ikea_60446786"
+              ],
+              "related_to_passed_family": false
+            }
+          ],
+          "excluded": {
+            "ikea_60506898": "INELIGIBLE",
+            "ikea_40517906": "INELIGIBLE",
+            "ikea_80608122": "PRICE_FILTER",
+            "ikea_10559257": "RESULT_LIMIT",
+            "ikea_30576717": "RESULT_LIMIT",
+            "ikea_00590480": "RESULT_LIMIT",
+            "ikea_19564339": "RESULT_LIMIT",
+            "ikea_00635167": "RESULT_LIMIT",
+            "ikea_59417252": "RESULT_LIMIT",
+            "ikea_69416884": "RESULT_LIMIT",
+            "ikea_70239710": "RESULT_LIMIT",
+            "ikea_80485338": "RESULT_LIMIT",
+            "ikea_30405042": "RESULT_LIMIT",
+            "ikea_80405073": "RESULT_LIMIT",
+            "ikea_10605424": "RESULT_LIMIT",
+            "ikea_50521682": "RESULT_LIMIT",
+            "ikea_20523611": "RESULT_LIMIT",
+            "ikea_10576718": "RESULT_LIMIT",
+            "ikea_60163862": "RESULT_LIMIT",
+            "ikea_10415594": "RESULT_LIMIT",
+            "ikea_80104268": "RESULT_LIMIT",
+            "ikea_90493955": "RESULT_LIMIT",
+            "ikea_20611127": "RESULT_LIMIT",
+            "ikea_00571245": "RESULT_LIMIT",
+            "ikea_60446786": "SAME_FAMILY_DIVERSITY",
+            "ikea_10608130": "RESULT_LIMIT",
+            "ikea_10609752": "RESULT_LIMIT",
+            "ikea_10624413": "RESULT_LIMIT",
+            "ikea_80507627": "RESULT_LIMIT",
+            "ikea_40177233": "RESULT_LIMIT",
+            "ikea_40477726": "RESULT_LIMIT",
+            "ikea_90624428": "RESULT_LIMIT",
+            "ikea_10571532": "RESULT_LIMIT",
+            "ikea_20576162": "RESULT_LIMIT",
+            "ikea_00582442": "RESULT_LIMIT",
+            "ikea_20404095": "RESULT_LIMIT",
+            "ikea_60416925": "RESULT_LIMIT",
+            "ikea_20569977": "RESULT_LIMIT",
+            "ikea_00321317": "RESULT_LIMIT",
+            "ikea_60179434": "RESULT_LIMIT",
+            "ikea_30605423": "RESULT_LIMIT",
+            "ikea_19627247": "RESULT_LIMIT",
+            "ikea_40619882": "RESULT_LIMIT",
+            "ikea_90303106": "RESULT_LIMIT",
+            "ikea_70319028": "RESULT_LIMIT",
+            "ikea_20607154": "RESULT_LIMIT",
+            "ikea_50152703": "RESULT_LIMIT",
+            "ikea_60549416": "RESULT_LIMIT",
+            "ikea_00541526": "RESULT_LIMIT",
+            "ikea_10430368": "RESULT_LIMIT",
+            "ikea_80619880": "RESULT_LIMIT",
+            "ikea_00613165": "RESULT_LIMIT",
+            "ikea_00598532": "RESULT_LIMIT",
+            "ikea_90570246": "RESULT_LIMIT",
+            "ikea_50319029": "RESULT_LIMIT",
+            "ikea_79010614": "RESULT_LIMIT",
+            "ikea_10152639": "RESULT_LIMIT",
+            "ikea_20573286": "RESULT_LIMIT",
+            "ikea_40431535": "RESULT_LIMIT",
+            "ikea_79561663": "RESULT_LIMIT",
+            "ikea_70152702": "RESULT_LIMIT",
+            "ikea_40541421": "RESULT_LIMIT",
+            "ikea_89625202": "RESULT_LIMIT",
+            "ikea_30449908": "RESULT_LIMIT",
+            "ikea_50345957": "RESULT_LIMIT",
+            "ikea_20343224": "RESULT_LIMIT",
+            "ikea_30514791": "RESULT_LIMIT",
+            "ikea_90540706": "RESULT_LIMIT",
+            "ikea_30500355": "RESULT_LIMIT",
+            "ikea_40104294": "RESULT_LIMIT",
+            "ikea_30152638": "RESULT_LIMIT",
+            "ikea_20585883": "RESULT_LIMIT",
+            "ikea_90525961": "RESULT_LIMIT",
+            "ikea_20538721": "RESULT_LIMIT",
+            "ikea_90449905": "RESULT_LIMIT",
+            "ikea_00104291": "RESULT_LIMIT",
+            "ikea_80449901": "RESULT_LIMIT",
+            "ikea_00541418": "RESULT_LIMIT"
+          },
+          "unsupported_categories": [],
+          "available_categories": [
+            "armchair",
+            "bed",
+            "bench",
+            "chair",
+            "clothes_rail",
+            "coat_rack",
+            "coffee_table",
+            "desk",
+            "floor_lamp",
+            "footstool",
+            "open_storage_table",
+            "pouf",
+            "shoe_rack",
+            "shoe_storage_bench",
+            "side_table",
+            "sofa",
+            "stool",
+            "storage_trolley"
+          ],
+          "fulfilment_mode": "delivery",
+          "postal_code": "80331",
+          "pickup_store_id": null,
+          "bed_access_profile": "catalogue_default",
+          "assessed_at": "2026-12-04T14:33:16.198436Z",
+          "requires_plan_verification": true
+        },
+        "products": [
+          {
+            "facts": {
+              "product_id": "ikea_40395245",
+              "variant_id": "40395245",
+              "category": "bed",
+              "merchandise_cents": 13500,
+              "width_cm": 94,
+              "depth_cm": 205,
+              "height_cm": 79,
+              "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+              "source_attribute_tags": [
+                "colour_beige"
+              ],
+              "untrusted_retailer_text": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+              "configuration_note": "Photo shows the base retailer bed variant; the priced planning recipe adds the listed mattress and required parts. Pictured mattress/accessories are not confirmed to match that complete recipe."
+            },
+            "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+            "retailer_id": "ikea_de",
+            "colour_label": "Kiefer",
+            "image_url": null,
+            "image_alt": "Base product photo: NEIDEN Bettgestell - Kiefer 90x200 cm",
+            "photo_status": "rights_unconfirmed",
+            "compatible_variant_product_ids": [
+              "ikea_40395245"
+            ],
+            "price_checked_at": "2026-11-29T11:54:57.151710Z"
+          },
+          {
+            "facts": {
+              "product_id": "ikea_00457235",
+              "variant_id": "00457235",
+              "category": "chair",
+              "merchandise_cents": 3999,
+              "width_cm": 46,
+              "depth_cm": 51,
+              "height_cm": 80,
+              "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+              "source_attribute_tags": [
+                "colour_beige"
+              ],
+              "untrusted_retailer_text": "LISABO Stuhl - Esche",
+              "configuration_note": null
+            },
+            "title": "LISABO Stuhl - Esche",
+            "retailer_id": "ikea_de",
+            "colour_label": "Esche",
+            "image_url": null,
+            "image_alt": "Base product photo: LISABO Stuhl - Esche",
+            "photo_status": "rights_unconfirmed",
+            "compatible_variant_product_ids": [
+              "ikea_00457235",
+              "ikea_60446786"
+            ],
+            "price_checked_at": "2026-11-29T12:46:46.490963Z"
+          },
+          {
+            "facts": {
+              "product_id": "ikea_60446786",
+              "variant_id": "60446786",
+              "category": "chair",
+              "merchandise_cents": 3999,
+              "width_cm": 46,
+              "depth_cm": 51,
+              "height_cm": 80,
+              "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+              "source_attribute_tags": [
+                "colour_black"
+              ],
+              "untrusted_retailer_text": "LISABO Stuhl - schwarz",
+              "configuration_note": null
+            },
+            "title": "LISABO Stuhl - schwarz",
+            "retailer_id": "ikea_de",
+            "colour_label": "Schwarz",
+            "image_url": null,
+            "image_alt": "Base product photo: LISABO Stuhl - schwarz",
+            "photo_status": "rights_unconfirmed",
+            "compatible_variant_product_ids": [
+              "ikea_00457235",
+              "ikea_60446786"
+            ],
+            "price_checked_at": "2026-11-29T12:46:58.324452Z"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/intake/messages",
+      "status": 502,
+      "elapsed_s": 19.81310000002384,
+      "request": {
+        "wishes": [
+          "A calm Scandinavian room with a single bed, a desk and a chair."
+        ],
+        "style": "scandinavian",
+        "must_have": [
+          "bed",
+          "desk",
+          "chair"
+        ]
+      },
+      "response": {
+        "detail": "The language model is unavailable. Try again."
+      }
+    },
+    {
+      "path": "/api/intake/messages",
+      "status": 200,
+      "elapsed_s": 4.249800000011921,
+      "request": {
+        "wishes": [
+          "A calm Scandinavian room with a single bed, a desk and a chair."
+        ],
+        "style": "scandinavian",
+        "must_have": [
+          "bed",
+          "desk",
+          "chair"
+        ]
+      },
+      "response": {
+        "reply": "That sounds like a wonderfully calm Scandinavian setup with your bed, desk, and chair. We will help you find the right pieces for your room.",
+        "follow_up_question": null,
+        "profile": {
+          "room_use": [],
+          "style_tags": [
+            "scandinavian"
+          ],
+          "dislikes": [],
+          "must_haves": [
+            "bed",
+            "desk",
+            "chair"
+          ],
+          "nice_to_haves": [],
+          "owned_items": [],
+          "priorities": [
+            "calm"
+          ]
+        },
+        "catalogue": {
+          "categories": [
+            "bed",
+            "desk",
+            "chair"
+          ],
+          "unsupported_categories": [],
+          "disliked_attribute_tags": [],
+          "alternative_categories": {}
+        },
+        "prompt_version": "v2"
+      }
+    },
+    {
+      "path": "/api/plans",
+      "status": 200,
+      "elapsed_s": 20.7955,
+      "request": {
+        "room": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_9baa1c64bdac4864ad0f4429b65da893",
+              "kind": "door",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "keep_free_zones": [],
+          "sloped_zones": [],
+          "wall_anchor_permissions": [],
+          "owned_items": []
+        },
+        "profile": {
+          "room_use": [],
+          "style_tags": [
+            "scandinavian"
+          ],
+          "dislikes": [],
+          "must_haves": [
+            "bed",
+            "desk",
+            "chair"
+          ],
+          "nice_to_haves": [],
+          "owned_items": [],
+          "priorities": [
+            "calm"
+          ]
+        },
+        "wishes": [
+          "A calm Scandinavian room with a single bed, a desk and a chair.",
+          "My current catalogue colour choices (exact product IDs): ikea_40395245, ikea_60446786"
+        ],
+        "style": "scandinavian",
+        "budget_cents": 50000,
+        "destination": {
+          "postal_code": "80331"
+        },
+        "feedback": [
+          {
+            "product_id": "ikea_60446786",
+            "variant_id": "60446786",
+            "vote": "like"
+          },
+          {
+            "product_id": "ikea_40395245",
+            "variant_id": "40395245",
+            "vote": "like"
+          }
+        ],
+        "owned_items": {}
+      },
+      "response": {
+        "status": "verified",
+        "reason": "all checks passed",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 50000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "ikea_40395245",
+                  "ikea_60446786",
+                  "ikea_69416884"
+                ],
+                "subtotal_cents": 21498,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 21498,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "ikea_40395245",
+              "source": "catalogue",
+              "product_id": "ikea_40395245",
+              "snapshot": {
+                "w_cm": 94,
+                "d_cm": 205,
+                "height_cm": 79,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 13500,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_40395245",
+                    "quantity": 1,
+                    "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                    "unit_price_cents": 7000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 7000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 22,
+                          "d_cm": 200,
+                          "h_cm": 8,
+                          "weight_g": 12000,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_90160211",
+                    "quantity": 1,
+                    "title": "LUR\u00d6Y Federholzrahmen 90x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                    "unit_price_cents": 2500,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 2500,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 26,
+                          "d_cm": 90,
+                          "h_cm": 5,
+                          "weight_g": 6600,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_00480858",
+                    "quantity": 1,
+                    "title": "\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                    "unit_price_cents": 4000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 4000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 30,
+                          "d_cm": 104,
+                          "h_cm": 30,
+                          "weight_g": 5200,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "ikea_69416884",
+              "source": "catalogue",
+              "product_id": "ikea_69416884",
+              "snapshot": {
+                "w_cm": 120,
+                "d_cm": 60,
+                "height_cm": 73,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 3999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "ikea_60446786",
+              "source": "catalogue",
+              "product_id": "ikea_60446786",
+              "snapshot": {
+                "w_cm": 46,
+                "d_cm": 51,
+                "height_cm": 80,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 3999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [
+            {
+              "type": "against_wall",
+              "item": "ikea_40395245",
+              "target": null,
+              "weight": 5
+            },
+            {
+              "type": "against_wall",
+              "item": "ikea_69416884",
+              "target": null,
+              "weight": 4
+            },
+            {
+              "type": "facing",
+              "item": "ikea_60446786",
+              "target": "ikea_69416884",
+              "weight": 4
+            },
+            {
+              "type": "far_from",
+              "item": "ikea_40395245",
+              "target": "door_9baa1c64bdac4864ad0f4429b65da893",
+              "weight": 3
+            }
+          ],
+          "placements": [
+            {
+              "item": "ikea_40395245",
+              "x_cm": 80,
+              "y_cm": 195,
+              "rotation": 0
+            },
+            {
+              "item": "ikea_69416884",
+              "x_cm": 254,
+              "y_cm": 280,
+              "rotation": 90
+            },
+            {
+              "item": "ikea_60446786",
+              "x_cm": 7,
+              "y_cm": 60,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T14:37:11.694266Z",
+            "input_hash": "sha256:dcd6d0736ee45ee1a8d3e2aaaf1d0305b5fcac917818e1b14450db8f5ec746ab",
+            "context_hash": "sha256:b3beb5c3642b59ff90227f6cd49fda1e91a391b7ec0ca9ad50f3cf60b447744e",
+            "total_cents": 30398,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_9baa1c64bdac4864ad0f4429b65da893",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "ikea_40395245",
+            "product_id": "ikea_40395245",
+            "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+            "quantity": 1,
+            "unit_price_cents": 7000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "ikea_40395245",
+            "product_id": "ikea_90160211",
+            "title": "LUR\u00d6Y Federholzrahmen 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "quantity": 1,
+            "unit_price_cents": 2500,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "ikea_40395245",
+            "product_id": "ikea_00480858",
+            "title": "\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "quantity": 1,
+            "unit_price_cents": 4000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "ikea_69416884",
+            "product_id": "ikea_69416884",
+            "title": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 120x60 cm",
+            "product_url": "https://www.ikea.com/de/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+            "quantity": 1,
+            "unit_price_cents": 3999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "ikea_60446786",
+            "product_id": "ikea_60446786",
+            "title": "LISABO Stuhl - schwarz",
+            "product_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+            "quantity": 1,
+            "unit_price_cents": 3999,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 30398,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: \u20ac303.98.",
+              "code": null,
+              "items": [],
+              "value": 30398,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      }
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 752,
+    "document": 1440,
+    "scroll": 1440
+  }
+}

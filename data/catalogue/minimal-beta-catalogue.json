@@ -1,0 +1,979 @@
+{
+  "schema_version": "1.0",
+  "policy": {
+    "id": "beta_catalogue_policy_v1",
+    "max_price_age_hours": 720,
+    "max_availability_age_hours": 720,
+    "max_delivery_age_hours": 720,
+    "style_tags": [
+      "appearance_ash_effect",
+      "appearance_oak_effect",
+      "appearance_oak_named_decor_foil",
+      "appearance_walnut_effect",
+      "colour_anthracite",
+      "colour_beige",
+      "colour_black",
+      "colour_black_brown",
+      "colour_blue",
+      "colour_brown",
+      "colour_dark_grey",
+      "colour_green",
+      "colour_grey",
+      "colour_grey_beige",
+      "colour_grey_green",
+      "colour_light_brown",
+      "colour_light_grey",
+      "colour_white",
+      "construction_upholstered",
+      "finish_lasiert",
+      "finish_stained",
+      "surface_birch_veneer",
+      "surface_frosted_glass",
+      "surface_oak_veneer"
+    ],
+    "heuristics": {
+      "fixed_chair_straight_pullback_v1": {
+        "id": "fixed_chair_straight_pullback_v1",
+        "method": "depth_ratio",
+        "categories": [
+          "chair"
+        ],
+        "numerator": 1,
+        "denominator": 1,
+        "minimum_cm": 60,
+        "allowance_cm": null,
+        "rationale": "Accepted provisional beta assumption; not physically validated: reserve max(ceil(complete assembled depth), 60 cm) behind the backrest of a source-reviewed fixed chair for straight rear translation. The 60 cm floor is our engineering assumption, not a manufacturer requirement. No lateral or forward translation is modelled; zero there concerns fixed mechanical parts only. Front approach is separately required. Does not certify human width, knees, standing headroom, desk pairing, simultaneous passage or accessibility. Excludes swivel, tilt, recline and folding. Sources below provide contextual planning guidance, not validation of this formula. See clearance-heuristics.md for exact excerpts, limitations and physical validation protocol.",
+        "validation_evidence": [
+          "https://media.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf",
+          "https://www.ikea.com/gb/en/cat/dining-tables-21825/"
+        ]
+      },
+      "fixed_bed_long_side_approach_v1": {
+        "id": "fixed_bed_long_side_approach_v1",
+        "method": "fixed_allowance",
+        "categories": [
+          "bed"
+        ],
+        "numerator": null,
+        "denominator": null,
+        "minimum_cm": 0,
+        "allowance_cm": 80,
+        "rationale": "Accepted provisional beta assumption; not physically validated: 80 cm at each configured long approach side of a complete fixed frame/base/mattress with no operating storage or transformation. The value rounds the cited general retailer recommendation of at least 76 cm around a bed upward; the selected sides and omission of an unused head/foot-side allowance remain explicit RoomCraft configuration choices. It is not manufacturer endorsement of that configuration or proof of bed-making, sitting/standing headroom, human width, accessibility or comfort. Source-backed zero mechanical extension is required on the chosen sides. This rule cannot cover storage drawers, lifts, wheeled boxes or underbeds. See clearance-heuristics.md.",
+        "validation_evidence": [
+          "https://www.dunelm.com/info/buying-guides/beds-buying-guide"
+        ]
+      }
+    },
+    "approval": {
+      "content_hash": "sha256:9c7060dedfe1e8d0a3aaaa1059b7a5da05a56e182d082325d4c80b7d7907230b",
+      "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+      "reviewed_at": "2026-11-29T15:40:56.973355Z",
+      "rationale": "Nam explicitly requested a one-month freshness limit for all items for the local demo. Record one month as 30 days (720 hours) for price, destination availability and delivery evidence, including required assembly components. Source observation dates, product and quote reviews, explicit price validity dates, clearance heuristics and eligibility requirements remain unchanged. This temporary demo tolerance is not a new retailer check or assurance of current stock or prices."
+    },
+    "allowed_bed_access_profiles": [
+      "single_left",
+      "single_right"
+    ]
+  },
+  "products": [
+    {
+      "id": "ikea_90493955",
+      "retailer_id": "ikea_de",
+      "variant_id": "90493955",
+      "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "title": "TORALD Schreibtisch - wei\u00df 65x40 cm",
+      "category": "desk",
+      "style_tags": [
+        "colour_white"
+      ],
+      "image_url": "https://www.ikea.com/de/de/images/products/torald-schreibtisch-weiss__1055403_pe847976_s5.jpg",
+      "image_sha256": "sha256:fd557c4708d6d4de23560598897598e6a35513fb444f92d9f2992e0d40d7780f",
+      "identity_evidence": {
+        "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+        "observed_at": "2026-11-29T11:54:49.928512Z",
+        "locator": "Product JSON-LD exact variant and dimensions",
+        "excerpt": "{\"mpn\":\"904.939.55\",\"name\":\"TORALD Schreibtisch - wei\u00df 65x40 cm\",\"width\":\"65 cm\",\"depth\":\"40 cm\",\"height\":\"75 cm\"}"
+      },
+      "dimensions": {
+        "width": {
+          "value": "65",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "40",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-29T11:54:49.928512Z",
+          "locator": "Product JSON-LD plus assembled Ma\u00dfe; largest supplied overall height; adjustment range requires review; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"65 cm\",\"depth\":\"40 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Regalboden\":\"5 kg\",\"Breite\":\"65 cm\",\"Tiefe\":\"40 cm\",\"H\u00f6he\":\"75 cm\",\"freie H\u00f6he unter d. M\u00f6bel\":\"65 cm\"}}"
+        }
+      },
+      "price": {
+        "amount": "20",
+        "currency": "EUR",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-29T11:54:49.928512Z",
+          "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+          "excerpt": "{\"price\":\"20\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+        },
+        "valid_from": null,
+        "valid_until": null
+      },
+      "availability": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+          "observed_at": "2026-11-29T11:59:02.340000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:7c454a963394e58edc0b7182f3f47384d338858cf9c5602a679c2979813e30f1\",\"acquired_at\":\"2026-11-29T11:59:14+00:00\",\"response_timestamp\":\"2026-11-29T11:59:02.340000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90493955\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-10-10T05:37:43.783000Z\"},\"updateDateTime\":\"2026-10-30T12:44:15.488000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      },
+      "clearance": {
+        "method": "no_motion",
+        "extent": null,
+        "leaf_count": null,
+        "equal_leaves_confirmed": false,
+        "heuristic_id": null,
+        "other_sides_cm": {
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "side_heuristic_ids": {},
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+          "observed_at": "2026-11-28T20:13:53.701593Z",
+          "locator": "Official assembly manual AA-2292844-5; pages 1\u20138; AI visual source transcription, not a retailer quotation",
+          "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3\u20138 show the supplied top, fixed open shelf, two side panels, rear cross braces and fasteners assembled into a floor-standing desk. No doors, drawers, hinges, sliders or wall attachment are shown in the complete assembly sequence.\",\"configured_use\":\"Bare TORALD desk with its supplied open shelf; no optional storage accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+        }
+      },
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+        "observed_at": "2026-11-28T20:13:53.701593Z",
+        "locator": "Official assembly manual AA-2292844-5; pages 1\u20138; AI visual source transcription, not a retailer quotation",
+        "excerpt": "{\"source_diagram_observation\":\"Front is the 65 cm open long edge facing the shelf opening, opposite the rear cross braces; depth is 40 cm.\",\"interpretation\":\"Canonical front is the seated approach side. This records a required reachable side, not a sourced numerical chair-use clearance or an ergonomic approval.\"}"
+      },
+      "complete_for_use": true,
+      "required_component_ids": [],
+      "assembly": null,
+      "installation": "freestanding",
+      "wall_anchoring": null,
+      "use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-29T11:54:49.928512Z",
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "\"IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-29T11:54:49.928512Z",
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "\"Dieser Schreibtisch ist f\u00fcr den Hausgebrauch getestet und erf\u00fcllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/torald-schreibtisch-weiss__AA-2292844-5-2.pdf",
+          "observed_at": "2026-11-28T20:13:53.701593Z",
+          "locator": "Official assembly manual AA-2292844-5; pages 1\u20138; AI visual source transcription, not a retailer quotation",
+          "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3\u20138 show the supplied top, fixed open shelf, two side panels, rear cross braces and fasteners assembled into a floor-standing desk. No doors, drawers, hinges, sliders or wall attachment are shown in the complete assembly sequence.\",\"configured_use\":\"Bare TORALD desk with its supplied open shelf; no optional storage accessories.\",\"interpretation\":\"Complete bare floor-standing fixed desk; no operating projection beyond the assembled footprint. Assembly/levelling motion, chair pull-back and user ergonomics are separate from furniture operating motion.\"}"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "observed_at": "2026-11-28T17:41:03.990959Z",
+          "locator": "Exact Product JSON-LD source attributes / 90493955 / style-review-2026-11-28.json records[95] / proposed normalization",
+          "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 90493955, field name\",\"value\":\"TORALD Schreibtisch - wei\u00df 65x40 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+        }
+      ],
+      "fulfilment": {
+        "reference_price": null,
+        "surcharge": null,
+        "packages": [
+          {
+            "dimensions": {
+              "width": {
+                "value": "41",
+                "unit": "cm"
+              },
+              "depth": {
+                "value": "79",
+                "unit": "cm"
+              },
+              "height": {
+                "value": "7",
+                "unit": "cm"
+              },
+              "kind": "packaging",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+                "observed_at": "2026-11-29T11:54:49.928512Z",
+                "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+                "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"H\u00f6he\":\"7 cm\",\"L\u00e4nge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+              }
+            },
+            "weight": {
+              "value": "13.01",
+              "unit": "kg"
+            },
+            "quantity": 1,
+            "evidence": {
+              "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+              "observed_at": "2026-11-29T11:54:49.928512Z",
+              "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+              "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"H\u00f6he\":\"7 cm\",\"L\u00e4nge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+            }
+          }
+        ],
+        "packages_complete": true
+      },
+      "delivery_rule_id": "ikea_80331_cart_20261129_standard",
+      "approval": {
+        "content_hash": "sha256:6f88608cd1c1150571d556a2b82f0eb32fcb3f7c4b2ebb85d2b825bb47ff79ba",
+        "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+        "reviewed_at": "2026-11-29T12:05:11.618305Z",
+        "rationale": "Reviewed fresh page identity/dimensions/EUR price/packages, unchanged use notes/manual links, retained dated construction evidence, postcode stock and newly hashed image bytes. Rebuilt complete bed with fresh components, retained compatibility/topology and conservative envelope. Accepted provisional chair/bed rules apply; no physical/ergonomic/accessibility or desk-chair pairing certification. Automated source review, not human study evidence. Exact five-SKU delivery quote mandatory."
+      }
+    },
+    {
+      "id": "ikea_30576717",
+      "retailer_id": "ikea_de",
+      "variant_id": "30576717",
+      "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+      "title": "HAUGA Stuhl - grau",
+      "category": "chair",
+      "style_tags": [
+        "colour_grey"
+      ],
+      "image_url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-grau__1336853_pe947480_s5.jpg",
+      "image_sha256": "sha256:daaf1fa0a66c754868ec9cd57fe669248e887acb7b3cb7e15247dd9f3f8bad9e",
+      "identity_evidence": {
+        "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+        "observed_at": "2026-11-29T11:54:53.922348Z",
+        "locator": "Product JSON-LD exact variant and dimensions",
+        "excerpt": "{\"mpn\":\"305.767.17\",\"name\":\"HAUGA Stuhl - grau\",\"width\":\"40 cm\",\"depth\":\"49 cm\",\"height\":\"87 cm\"}"
+      },
+      "dimensions": {
+        "width": {
+          "value": "40",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "49",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "87",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+          "observed_at": "2026-11-29T11:54:53.922348Z",
+          "locator": "Product JSON-LD plus assembled Ma\u00dfe; largest supplied overall height; adjustment range requires review; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"40 cm\",\"depth\":\"49 cm\",\"height\":\"87 cm\"},\"assembled_measurements\":{\"Tiefe\":\"49 cm\",\"H\u00f6he\":\"87 cm\",\"Sitztiefe\":\"41 cm\",\"Sitzh\u00f6he\":\"45 cm\",\"Sitzbreite\":\"40 cm\",\"getestet f\u00fcr\":\"110 kg\",\"Breite\":\"40 cm\"}}"
+        }
+      },
+      "price": {
+        "amount": "29.99",
+        "currency": "EUR",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+          "observed_at": "2026-11-29T11:54:53.922348Z",
+          "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+          "excerpt": "{\"price\":\"29.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+        },
+        "valid_from": null,
+        "valid_until": null
+      },
+      "availability": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+          "observed_at": "2026-11-29T11:59:16.284000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:70a205eb13596d368303b040875689e3eb7b1005a328542fb3f32c5e3d17536f\",\"acquired_at\":\"2026-11-29T11:59:24+00:00\",\"response_timestamp\":\"2026-11-29T11:59:16.284000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"30576717\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"},\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      },
+      "clearance": {
+        "method": "no_motion",
+        "extent": null,
+        "leaf_count": null,
+        "equal_leaves_confirmed": false,
+        "heuristic_id": null,
+        "other_sides_cm": {
+          "left": 0,
+          "right": 0
+        },
+        "side_heuristic_ids": {
+          "back": "fixed_chair_straight_pullback_v1"
+        },
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-grau__AA-2407758-1-2.pdf",
+          "observed_at": "2026-11-28T20:53:50.468132Z",
+          "locator": "Official assembly manual AA-2407758-1; pages 1\u201312; AI visual source transcription, not a retailer quotation; fixed-mechanism interpretation and explicit draft policy reference",
+          "excerpt": "{\"source_diagram_observation\": \"Complete assembly sequence shows a fixed chair with a rear backrest and no forward or lateral moving mechanism; see original use_evidence for model-specific observations.\", \"interpretation\": \"Front/left/right mechanical extension is zero in the specified straight rear pull-back use model. This does not establish zero human-use space or desk compatibility.\", \"assumed_rear_use_rule\": \"fixed_chair_straight_pullback_v1\", \"rule_file\": \"data/catalogue/draft-fixed-chair-heuristic.json\", \"status\": \"Unapproved draft assumption; source manual does not prescribe this rear clearance. Physical validation pending.\"}"
+        }
+      },
+      "access_sides": [
+        "front"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-grau__AA-2407758-1-2.pdf",
+        "observed_at": "2026-11-28T20:53:50.468132Z",
+        "locator": "Official assembly manual AA-2407758-1; pages 1\u201312; AI visual source transcription, not a retailer quotation",
+        "excerpt": "{\"source_diagram_observation\":\"The chair has a fixed rear backrest and an open seat edge opposite it. The source width is the side-to-side envelope; source depth runs from this front to the rear.\",\"interpretation\":\"Canonical front is the open edge opposite the backrest, selected as the required approach side for bare seating. This side classification is not a numerical pull-back clearance, desk-pairing assessment or ergonomic approval.\"}"
+      },
+      "complete_for_use": true,
+      "required_component_ids": [],
+      "assembly": null,
+      "installation": "freestanding",
+      "wall_anchoring": null,
+      "use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+          "observed_at": "2026-11-29T11:54:53.922348Z",
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "\"Nur f\u00fcr Innenr\u00e4ume geeignet. Die anderen Produkte der HAUGA Serie passen gut dazu. Um Kratzer auf empfindlichen Oberfl\u00e4chen zu vermeiden, selbstklebende TRIXIG Bodengleiter hinzuf\u00fcgen. Separat erh\u00e4ltlich. Zur Montage dieses Stuhls ist ein Schraubendreher mit Einsatz n\u00f6tig. Ein solcher Schraubendreher ist Bestandteil des (separat erh\u00e4ltlichen) TRIXIG 15-teiligen Werkzeugsatzes. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+          "observed_at": "2026-11-29T11:54:53.922348Z",
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "\"Dieses Sitzm\u00f6bel ist f\u00fcr den Hausgebrauch getestet und erf\u00fcllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12520 und EN 1022.\""
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-grau__AA-2407758-1-2.pdf",
+          "observed_at": "2026-11-28T20:53:50.468132Z",
+          "locator": "Official assembly manual AA-2407758-1; pages 1\u201312; AI visual source transcription, not a retailer quotation",
+          "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3\u201310 show four floor-standing legs, fixed back rails, side/front/rear stretchers, a seat and screw/dowel joints. The seat is screwed to four brackets. No folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"Page 2 requires a separate cross-head screwdriver; the listed hex key is supplied.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+          "observed_at": "2026-11-28T20:53:28.519003Z",
+          "locator": "Exact Product JSON-LD source attributes / 30576717 / style-review-2026-11-28.json records[34] / proposed normalization",
+          "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30576717, field name\",\"value\":\"HAUGA Stuhl - grau\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30576717, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30576717, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"grau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+        }
+      ],
+      "fulfilment": {
+        "reference_price": null,
+        "surcharge": null,
+        "packages": [
+          {
+            "dimensions": {
+              "width": {
+                "value": "47",
+                "unit": "cm"
+              },
+              "depth": {
+                "value": "92",
+                "unit": "cm"
+              },
+              "height": {
+                "value": "8",
+                "unit": "cm"
+              },
+              "kind": "packaging",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+                "observed_at": "2026-11-29T11:54:53.922348Z",
+                "locator": "#SEC_measurements-packaging / 305.767.17 / Paket 1",
+                "excerpt": "{\"component_article_number\":\"305.767.17\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"47 cm\",\"H\u00f6he\":\"8 cm\",\"L\u00e4nge\":\"92 cm\",\"Gewicht\":\"4.00 kg\"}}"
+              }
+            },
+            "weight": {
+              "value": "4.00",
+              "unit": "kg"
+            },
+            "quantity": 1,
+            "evidence": {
+              "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+              "observed_at": "2026-11-29T11:54:53.922348Z",
+              "locator": "#SEC_measurements-packaging / 305.767.17 / Paket 1",
+              "excerpt": "{\"component_article_number\":\"305.767.17\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"47 cm\",\"H\u00f6he\":\"8 cm\",\"L\u00e4nge\":\"92 cm\",\"Gewicht\":\"4.00 kg\"}}"
+            }
+          }
+        ],
+        "packages_complete": true
+      },
+      "delivery_rule_id": "ikea_80331_cart_20261129_standard",
+      "approval": {
+        "content_hash": "sha256:8287451e7002c1fc6dbc7049d97f4756b2030b75e4310482e0eb51b63f73d632",
+        "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+        "reviewed_at": "2026-11-29T12:05:11.618305Z",
+        "rationale": "Reviewed fresh page identity/dimensions/EUR price/packages, unchanged use notes/manual links, retained dated construction evidence, postcode stock and newly hashed image bytes. Rebuilt complete bed with fresh components, retained compatibility/topology and conservative envelope. Accepted provisional chair/bed rules apply; no physical/ergonomic/accessibility or desk-chair pairing certification. Automated source review, not human study evidence. Exact five-SKU delivery quote mandatory."
+      }
+    },
+    {
+      "id": "ikea_40395245",
+      "retailer_id": "ikea_de",
+      "variant_id": "40395245",
+      "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+      "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+      "category": "bed",
+      "style_tags": [
+        "colour_beige"
+      ],
+      "image_url": "https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg",
+      "image_sha256": "sha256:c357bc68a67c599f80f858d5171805a3b3d29f86ca2fc01f38e3e3317bdcb2c7",
+      "identity_evidence": {
+        "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+        "observed_at": "2026-11-29T11:54:57.151710Z",
+        "locator": "Product JSON-LD exact variant and dimensions",
+        "excerpt": "{\"mpn\":\"403.952.45\",\"name\":\"NEIDEN Bettgestell - Kiefer 90x200 cm\",\"width\":\"94 cm\",\"depth\":\"205 cm\",\"height\":null}"
+      },
+      "dimensions": {
+        "width": {
+          "value": "94",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "205",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "65",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "observed_at": "2026-11-29T11:54:57.151710Z",
+          "locator": "Product JSON-LD plus assembled Ma\u00dfe; largest supplied overall height; adjustment range requires review; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"94 cm\",\"depth\":\"205 cm\",\"height\":null},\"assembled_measurements\":{\"L\u00e4nge\":\"205 cm\",\"Breite\":\"94 cm\",\"Fu\u00dfteilh\u00f6he\":\"30 cm\",\"Kopfteilh\u00f6he\":\"65 cm\",\"freie H\u00f6he unter d. M\u00f6bel\":\"20 cm\",\"Matratzenl\u00e4nge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+        }
+      },
+      "price": {
+        "amount": "70",
+        "currency": "EUR",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "observed_at": "2026-11-29T11:54:57.151710Z",
+          "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+          "excerpt": "{\"price\":\"70\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+        },
+        "valid_from": null,
+        "valid_until": null
+      },
+      "availability": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=40395245&zip=80331",
+          "observed_at": "2026-11-29T11:59:29.255000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:a7ea939db5d49ef9670de917e25da3853275e08e7344a6ae37358618621bd7ae\",\"acquired_at\":\"2026-11-29T11:59:42+00:00\",\"response_timestamp\":\"2026-11-29T11:59:29.255000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"40395245\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":false,\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"},\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      },
+      "clearance": {
+        "method": "no_motion",
+        "extent": null,
+        "leaf_count": null,
+        "equal_leaves_confirmed": false,
+        "heuristic_id": null,
+        "other_sides_cm": {
+          "back": 0
+        },
+        "side_heuristic_ids": {
+          "left": "fixed_bed_long_side_approach_v1",
+          "right": "fixed_bed_long_side_approach_v1"
+        },
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+          "observed_at": "2026-11-28T21:19:58.163443Z",
+          "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+          "excerpt": "For the centred NEIDEN/LUR\u00d6Y/\u00c5GOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12\u201313). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+        }
+      },
+      "access_sides": [
+        "left",
+        "right"
+      ],
+      "access_evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+        "observed_at": "2026-11-28T21:19:58.163443Z",
+        "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+        "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+      },
+      "complete_for_use": true,
+      "required_component_ids": [
+        "ikea_90160211",
+        "ikea_00480858"
+      ],
+      "assembly": {
+        "configuration": "NEIDEN 90x200 + one LUR\u00d6Y 90x200 + one \u00c5GOTNES firm light-blue 90x200 mattress",
+        "dimensions": {
+          "width": {
+            "value": "94",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "79",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "Conservative complete-envelope derivation from retained exact frame/base/mattress sources",
+            "excerpt": "{\"kind\":\"conservative_source_derived_upper_bound_not_measured_assembled_height\",\"inputs_cm\":{\"frame_width\":94,\"frame_depth\":205,\"frame_max_height\":65,\"slats_width\":90,\"slats_length\":200,\"slats_height\":4,\"mattress_width\":90,\"mattress_length\":200,\"mattress_thickness\":10},\"formula\":\"W=max(94,90,90)=94; D=max(205,200,200)=205; H=max(65,65+4+10)=79\",\"topology_basis\":\"For the centered manufacturer-compatible installation, supports are part of the65cm-bounded frame, hence their top is no higher than65cm. The4cm base is placed on those supports and the10cm mattress on that base. This permits a conservative stacked upper bound; it does not assert the support plane actually lies at65cm.\",\"not_established\":[\"Exact support/slat-top/sleeping-surface height from the floor\",\"A tighter overall65cm or75cm assembled-height claim\",\"Manufacturer dimensional tolerance or physical measurements\",\"Human sleeping/standing headroom beneath a sloped roof\"],\"recompute_for\":[\"Different mattress or base\",\"Topper, risers or extra stacking\",\"Misaligned/non-standard configuration\"],\"source_hashes\":{\"frame\":\"sha256:fda3e13577c04e58a87120e07a8e2dbe9e73dffbd8afa402e222dd4e07352c18\",\"slats\":\"sha256:c7015d674a13eb32e92f976cc3ca604a52b64e6349c6d1c7599758ee2d795949\",\"mattress\":\"sha256:ca5fa375eed329fbccad270721d10759dda0b31ee7f2daf949e3efd979db5d8b\",\"manufacturer_frame_slats_combination\":\"sha256:317f168b208b6b0689ad7e1ace12082129ce44109c397bffc4f8df1ed4dc0f96\",\"frame_manual\":\"sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e\",\"mattress_care\":\"sha256:b9e73d772312649db8d922bfade017b0004d97ea9d19eb2fc37f196045bf2511\"}}"
+          }
+        },
+        "parts": [
+          {
+            "product_id": "ikea_90160211",
+            "retailer_id": "ikea_de",
+            "variant_id": "90160211",
+            "title": "LUR\u00d6Y Federholzrahmen 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "quantity": 1,
+            "identity_evidence": {
+              "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+              "observed_at": "2026-11-29T11:55:01.265070Z",
+              "locator": "Product JSON-LD exact variant and dimensions",
+              "excerpt": "{\"mpn\":\"901.602.11\",\"name\":\"LUR\u00d6Y Federholzrahmen 90x200 cm\",\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"}"
+            },
+            "dimensions": {
+              "width": {
+                "value": "90",
+                "unit": "cm"
+              },
+              "depth": {
+                "value": "200",
+                "unit": "cm"
+              },
+              "height": {
+                "value": "4",
+                "unit": "cm"
+              },
+              "kind": "assembled",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                "observed_at": "2026-11-29T11:55:01.265070Z",
+                "locator": "Product JSON-LD plus assembled Ma\u00dfe; largest supplied overall height; adjustment range requires review; source axes retained",
+                "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"L\u00e4nge\":\"200 cm\",\"Breite\":\"90 cm\",\"H\u00f6he\":\"4 cm\",\"Matratzenl\u00e4nge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+              }
+            },
+            "price": {
+              "amount": "25",
+              "currency": "EUR",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                "observed_at": "2026-11-29T11:55:01.265070Z",
+                "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+                "excerpt": "{\"price\":\"25\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+              },
+              "valid_from": null,
+              "valid_until": null
+            },
+            "availability": {
+              "state": "available",
+              "postal_codes": [
+                "80331"
+              ],
+              "evidence": {
+                "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+                "observed_at": "2026-11-29T11:59:43.508000Z",
+                "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+                "excerpt": "{\"response_sha256\":\"sha256:a05618da7e801977119407cf3de327785e0877ff5bdfaf6a76ce7930e7ea7001\",\"acquired_at\":\"2026-11-29T12:00:16+00:00\",\"response_timestamp\":\"2026-11-29T11:59:43.508000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90160211\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-05-27T12:48:08.309000Z\"},\"updateDateTime\":\"2026-10-30T08:25:17.527000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+              }
+            },
+            "use_evidence": [
+              {
+                "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                "observed_at": "2026-11-29T11:55:01.265070Z",
+                "locator": "#SEC_product-details-good-to-know",
+                "excerpt": "\"Passend f\u00fcr ein 90x200 cm gro\u00dfes Bettgestell oder ein 180x200 cm gro\u00dfes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+              },
+              {
+                "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                "observed_at": "2026-11-29T11:55:01.265070Z",
+                "locator": "#SEC_product-details-safety-and-compliance",
+                "excerpt": "\"Dieser Federholzrahmen ist f\u00fcr Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten.\""
+              }
+            ],
+            "fulfilment": {
+              "reference_price": null,
+              "surcharge": null,
+              "packages": [
+                {
+                  "dimensions": {
+                    "width": {
+                      "value": "26",
+                      "unit": "cm"
+                    },
+                    "depth": {
+                      "value": "90",
+                      "unit": "cm"
+                    },
+                    "height": {
+                      "value": "5",
+                      "unit": "cm"
+                    },
+                    "kind": "packaging",
+                    "evidence": {
+                      "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                      "observed_at": "2026-11-29T11:55:01.265070Z",
+                      "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+                      "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"H\u00f6he\":\"5 cm\",\"L\u00e4nge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+                    }
+                  },
+                  "weight": {
+                    "value": "6.60",
+                    "unit": "kg"
+                  },
+                  "quantity": 1,
+                  "evidence": {
+                    "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                    "observed_at": "2026-11-29T11:55:01.265070Z",
+                    "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+                    "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"H\u00f6he\":\"5 cm\",\"L\u00e4nge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+                  }
+                }
+              ],
+              "packages_complete": true
+            },
+            "delivery_rule_id": "ikea_80331_cart_20261129_standard"
+          },
+          {
+            "product_id": "ikea_00480858",
+            "retailer_id": "ikea_de",
+            "variant_id": "00480858",
+            "title": "\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "quantity": 1,
+            "identity_evidence": {
+              "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+              "observed_at": "2026-11-29T11:55:05.031332Z",
+              "locator": "Product JSON-LD exact variant and dimensions",
+              "excerpt": "{\"mpn\":\"004.808.58\",\"name\":\"\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm\",\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null}"
+            },
+            "dimensions": {
+              "width": {
+                "value": "90",
+                "unit": "cm"
+              },
+              "depth": {
+                "value": "200",
+                "unit": "cm"
+              },
+              "height": {
+                "value": "10",
+                "unit": "cm"
+              },
+              "kind": "assembled",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                "observed_at": "2026-11-29T11:55:05.031332Z",
+                "locator": "Product JSON-LD plus assembled Ma\u00dfe; bed_mattress St\u00e4rke maps to overall height",
+                "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"L\u00e4nge\":\"200 cm\",\"Breite\":\"90 cm\",\"St\u00e4rke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"St\u00e4rke\"}}"
+              }
+            },
+            "price": {
+              "amount": "40",
+              "currency": "EUR",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                "observed_at": "2026-11-29T11:55:05.031332Z",
+                "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+                "excerpt": "{\"price\":\"40\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+              },
+              "valid_from": null,
+              "valid_until": null
+            },
+            "availability": {
+              "state": "available",
+              "postal_codes": [
+                "80331"
+              ],
+              "evidence": {
+                "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+                "observed_at": "2026-11-29T12:00:17.738000Z",
+                "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+                "excerpt": "{\"response_sha256\":\"sha256:08cc60b62758bd85e4b900c14c7b8de547e246b39182afcd92075b18e2eb68c8\",\"acquired_at\":\"2026-11-29T12:00:27+00:00\",\"response_timestamp\":\"2026-11-29T12:00:17.738000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"00480858\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-07-07T03:52:37.514000Z\"},\"updateDateTime\":\"2026-10-30T09:44:48.872000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+              }
+            },
+            "use_evidence": [
+              {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                "observed_at": "2026-11-29T11:55:05.031332Z",
+                "locator": "#SEC_product-details-good-to-know",
+                "excerpt": "\"Mit Federholzrahmen oder Lattenrost erg\u00e4nzen. Alle Matratzen von IKEA k\u00f6nnen direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der K\u00f6rper braucht einige Wochen, um sich an eine neue Matratze zu gew\u00f6hnen. Bei neuen Materialien zeigt sich manchmal beim \u00d6ffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und l\u00fcftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+              },
+              {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                "observed_at": "2026-11-29T11:55:05.031332Z",
+                "locator": "#SEC_product-details-safety-and-compliance",
+                "excerpt": "\"Diese Matratze wurde getestet und erf\u00fcllt die Anforderungen bez\u00fcglich Haltbarkeit gem\u00e4\u00df des Standards EN 1957 sowie die Anforderungen bez\u00fcglich Entflammbarkeit gem\u00e4\u00df EN 597-1.\""
+              }
+            ],
+            "fulfilment": {
+              "reference_price": null,
+              "surcharge": null,
+              "packages": [
+                {
+                  "dimensions": {
+                    "width": {
+                      "value": "30",
+                      "unit": "cm"
+                    },
+                    "depth": {
+                      "value": "104",
+                      "unit": "cm"
+                    },
+                    "height": {
+                      "value": "30",
+                      "unit": "cm"
+                    },
+                    "kind": "packaging",
+                    "evidence": {
+                      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                      "observed_at": "2026-11-29T11:55:05.031332Z",
+                      "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                      "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"L\u00e4nge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"L\u00e4nge\",\"height\":\"Durchmesser\"}}"
+                    }
+                  },
+                  "weight": {
+                    "value": "5.20",
+                    "unit": "kg"
+                  },
+                  "quantity": 1,
+                  "evidence": {
+                    "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                    "observed_at": "2026-11-29T11:55:05.031332Z",
+                    "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                    "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"L\u00e4nge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"L\u00e4nge\",\"height\":\"Durchmesser\"}}"
+                  }
+                }
+              ],
+              "packages_complete": true
+            },
+            "delivery_rule_id": "ikea_80331_cart_20261129_standard"
+          }
+        ],
+        "compatibility_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-luroey-s59248612/",
+            "observed_at": "2026-11-28T21:19:58.244091Z",
+            "locator": "Exact shop combination 59248612, package groups and included-base note",
+            "excerpt": "Manufacturer combination contains one NEIDEN 40395245 and one LUR\u00d6Y 90160211. This recipe purchases those two individual articles once each; it does not also purchase combination 59248612."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+            "observed_at": "2026-11-28T17:43:10.024904Z",
+            "locator": "Product JSON-LD plus assembled Ma\u00dfe; maximum overall height; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"94 cm\",\"depth\":\"205 cm\",\"height\":null},\"assembled_measurements\":{\"L\u00e4nge\":\"205 cm\",\"Breite\":\"94 cm\",\"Fu\u00dfteilh\u00f6he\":\"30 cm\",\"Kopfteilh\u00f6he\":\"65 cm\",\"freie H\u00f6he unter d. M\u00f6bel\":\"20 cm\",\"Matratzenl\u00e4nge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "Product JSON-LD plus assembled Ma\u00dfe; maximum overall height; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"L\u00e4nge\":\"200 cm\",\"Breite\":\"90 cm\",\"H\u00f6he\":\"4 cm\",\"Matratzenl\u00e4nge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "Product JSON-LD plus assembled Ma\u00dfe; bed_mattress St\u00e4rke maps to overall height",
+            "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"L\u00e4nge\":\"200 cm\",\"Breite\":\"90 cm\",\"St\u00e4rke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"St\u00e4rke\"}}"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+            "observed_at": "2026-11-28T17:43:10.024904Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Federholzrahmen, Matratze und Bettw\u00e4sche sind separat erh\u00e4ltlich. Dieses Bettgestell mit einem Federholzrahmen mit einer maximalen St\u00e4rke von 4 cm kombinieren, damit die Federh\u00f6lzer im Bettgestell verborgen bleiben. Bei einem h\u00f6heren Federholzrahmen k\u00f6nnen die Federh\u00f6lzer an den Seiten sichtbar sein. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Passend f\u00fcr ein 90x200 cm gro\u00dfes Bettgestell oder ein 180x200 cm gro\u00dfes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Mit Federholzrahmen oder Lattenrost erg\u00e4nzen. Alle Matratzen von IKEA k\u00f6nnen direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der K\u00f6rper braucht einige Wochen, um sich an eine neue Matratze zu gew\u00f6hnen. Bei neuen Materialien zeigt sich manchmal beim \u00d6ffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und l\u00fcftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+            "observed_at": "2026-11-28T21:19:58.163443Z",
+            "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+            "excerpt": "For the centred NEIDEN/LUR\u00d6Y/\u00c5GOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12\u201313). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+          }
+        ]
+      },
+      "installation": "freestanding",
+      "wall_anchoring": null,
+      "use_evidence": [
+        {
+          "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "observed_at": "2026-11-29T11:54:57.151710Z",
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "\"Federholzrahmen, Matratze und Bettw\u00e4sche sind separat erh\u00e4ltlich. Dieses Bettgestell mit einem Federholzrahmen mit einer maximalen St\u00e4rke von 4 cm kombinieren, damit die Federh\u00f6lzer im Bettgestell verborgen bleiben. Bei einem h\u00f6heren Federholzrahmen k\u00f6nnen die Federh\u00f6lzer an den Seiten sichtbar sein. IKEA of Sweden AB SE-343 81 \u00c4lmhult, IKEA.com\""
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "observed_at": "2026-11-29T11:54:57.151710Z",
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "\"Dieses Bettgestell ist getestet und erf\u00fcllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilit\u00e4t gem. EN1725.\""
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+          "observed_at": "2026-11-28T21:19:58.163443Z",
+          "locator": "AA-2044866-4, all 16 pages; retained AI visual interpretation, not human approval",
+          "excerpt": "For the centred NEIDEN/LUR\u00d6Y/\u00c5GOTNES configuration: fixed floor-standing frame; supplied support ledges and middle cross-support (p11), roll-slat path and locating dowels (pp12\u201313). No wall restraint, storage drawer, lift or folding mechanism in the reviewed complete sequence. Zero mechanical extension excludes human approach, sitting/standing headroom, assembly and moving the bed for cleaning. Source PDF hash: sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+          "observed_at": "2026-11-28T21:20:17.581836Z",
+          "locator": "Reviewed recipe scope; expanded specified mattress dimensions",
+          "excerpt": "Structurally complete sleeping furniture: one frame, one base and one 10 cm expanded mattress. Excludes bedding/pillows, topper/protector, risers, storage boxes, tools and assembly service. Exact personal comfort, source tolerances and physical usability have not been tested. Delivery remains unknown."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+          "observed_at": "2026-11-28T21:19:58.163443Z",
+          "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+          "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+        },
+        {
+          "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "observed_at": "2026-11-28T17:43:10.024904Z",
+          "locator": "Exact Product JSON-LD source attributes / 40395245 / style-review-2026-11-28.json records[43] / proposed normalization",
+          "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40395245, field name\",\"value\":\"NEIDEN Bettgestell - Kiefer 90x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40395245, field color\",\"value\":\"beige\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40395245, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+        }
+      ],
+      "fulfilment": {
+        "reference_price": null,
+        "surcharge": null,
+        "packages": [
+          {
+            "dimensions": {
+              "width": {
+                "value": "22",
+                "unit": "cm"
+              },
+              "depth": {
+                "value": "200",
+                "unit": "cm"
+              },
+              "height": {
+                "value": "8",
+                "unit": "cm"
+              },
+              "kind": "packaging",
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                "observed_at": "2026-11-29T11:54:57.151710Z",
+                "locator": "#SEC_measurements-packaging / 403.952.45 / Paket 1",
+                "excerpt": "{\"component_article_number\":\"403.952.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"22 cm\",\"H\u00f6he\":\"8 cm\",\"L\u00e4nge\":\"200 cm\",\"Gewicht\":\"12.00 kg\"}}"
+              }
+            },
+            "weight": {
+              "value": "12.00",
+              "unit": "kg"
+            },
+            "quantity": 1,
+            "evidence": {
+              "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+              "observed_at": "2026-11-29T11:54:57.151710Z",
+              "locator": "#SEC_measurements-packaging / 403.952.45 / Paket 1",
+              "excerpt": "{\"component_article_number\":\"403.952.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"22 cm\",\"H\u00f6he\":\"8 cm\",\"L\u00e4nge\":\"200 cm\",\"Gewicht\":\"12.00 kg\"}}"
+            }
+          }
+        ],
+        "packages_complete": true
+      },
+      "delivery_rule_id": "ikea_80331_cart_20261129_standard",
+      "approval": {
+        "content_hash": "sha256:d1717f966099b6336c52ffd9920457e66bc845dfc34d2fda2a60d80bf0c4de0b",
+        "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+        "reviewed_at": "2026-11-29T14:27:43.193738Z",
+        "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam\u2019s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+      },
+      "allowed_bed_access_profiles": [
+        "single_left",
+        "single_right"
+      ]
+    }
+  ],
+  "delivery_rules": [
+    {
+      "id": "ikea_80331_cart_20261129_standard",
+      "rule": {
+        "id": "ikea_80331_cart_20261129_standard",
+        "retailer_id": "ikea_de",
+        "country": "DE",
+        "postal_codes": [
+          "80331"
+        ],
+        "mode": "per_order",
+        "fee_cents": 5900,
+        "free_at_subtotal_cents": null,
+        "subtotal_bands": [],
+        "subtotal_basis": "purchase",
+        "product_surcharges": false,
+        "limits": null,
+        "exact_basket": [
+          {
+            "product_id": "ikea_90493955",
+            "quantity": 1,
+            "unit_price_cents": 2000
+          },
+          {
+            "product_id": "ikea_30576717",
+            "quantity": 1,
+            "unit_price_cents": 2999
+          },
+          {
+            "product_id": "ikea_40395245",
+            "quantity": 1,
+            "unit_price_cents": 7000
+          },
+          {
+            "product_id": "ikea_90160211",
+            "quantity": 1,
+            "unit_price_cents": 2500
+          },
+          {
+            "product_id": "ikea_00480858",
+            "quantity": 1,
+            "unit_price_cents": 4000
+          }
+        ]
+      },
+      "evidence": {
+        "url": "https://www.ikea.com/de/de/shoppingcart/",
+        "observed_at": "2026-11-29T11:57:18Z",
+        "locator": "Anonymous cart public fulfilment response; exact five ART lines at postcode 80331; ordinary homeDelivery SGR10000896",
+        "excerpt": "{\"request_sha256\":\"sha256:6fb01ad4761e4ee2eb844f8ecd09ce9ed94193319aa3b01971455890c2b55f83\",\"response_sha256\":\"sha256:aaa1fb10816a0e8a152071a875f05e93a694e3cda7bfa60a63ea7b1b8b95d805\",\"captured_at\":\"2026-11-29T11:58:43Z\",\"source_response_date\":\"2026-11-29T11:57:18Z\",\"postal_code\":\"80331\",\"requested_items\":[{\"itemNo\":\"00480858\",\"quantity\":1,\"type\":\"ART\",\"childItems\":[]},{\"itemNo\":\"90160211\",\"quantity\":1,\"type\":\"ART\",\"childItems\":[]},{\"itemNo\":\"40395245\",\"quantity\":1,\"type\":\"ART\",\"childItems\":[]},{\"itemNo\":\"30576717\",\"quantity\":1,\"type\":\"ART\",\"childItems\":[]},{\"itemNo\":\"90493955\",\"quantity\":1,\"type\":\"ART\",\"childItems\":[]}],\"delivery\":{\"current\":59,\"upsell\":49,\"original\":59,\"isCurrentPriceDiscounted\":false,\"sgr\":\"SGR10000896\"},\"offered_services\":[{\"sgr\":\"SGR10000896\",\"current\":59,\"upsell\":49},{\"sgr\":\"SGR30000961\",\"current\":89,\"upsell\":89},{\"sgr\":\"SGR70000898\",\"current\":89,\"upsell\":79},{\"sgr\":\"SGR50000955\",\"current\":119,\"upsell\":109}],\"goods_subtotal_cents\":18499,\"selected_observed_fee_cents\":5900,\"scope\":\"Ordinary non-member indicative delivery option for this exact basket. Standard kerbside matches the cart price-information panel (59 EUR). No booking, reservation, checkout or purchase. Final payable charge/service and address access remain subject to IKEA checkout. Subsets, additions, quantity/price changes need a fresh quote.\"}"
+      },
+      "approval": {
+        "content_hash": "sha256:95fcf83e8d0573abe1e04ad6eca645f7807a36c231b0df1ae409700a43912964",
+        "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+        "reviewed_at": "2026-11-29T12:05:11.618305Z",
+        "rationale": "Reviewed anonymous-cart request/response and ordinary fee against cart UI, exact quantities, postcode and fresh product prices. Dated exact-basket beta quote, not a universal tariff or final payable order. No human or physical review claimed."
+      }
+    }
+  ]
+}

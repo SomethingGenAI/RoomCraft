@@ -1,0 +1,220 @@
+{
+  "id": "ikea_89625202",
+  "retailer_id": "ikea_de",
+  "variant_id": "89625202",
+  "product_url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+  "title": "KLIPPAN 2er-Sofa - Grimsmåla schwarz/beige",
+  "category": "sofa",
+  "style_tags": [
+    "colour_black",
+    "colour_beige",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-grimsmala-schwarz-beige__1545383_pe1019727_s5.jpg",
+  "image_sha256": "sha256:f6b9b772444702f696f6abeb63eb1f3b9d2326fd5e24aef77c4baab39cb09b00",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+    "observed_at": "2026-11-29T23:46:24.871786Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"896.252.02\",\"name\":\"KLIPPAN 2er-Sofa - Grimsmåla schwarz/beige\",\"width\":\"180 cm\",\"depth\":\"88 cm\",\"height\":\"66 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "180",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "88",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "66",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"180 cm\",\"depth\":\"88 cm\",\"height\":\"66 cm\"},\"assembled_measurements\":{\"Breite\":\"180 cm\",\"Tiefe\":\"88 cm\",\"Höhe\":\"66 cm\",\"freie Höhe unter d. Möbel\":\"11 cm\",\"Sitztiefe\":\"54 cm\",\"Sitzhöhe\":\"43 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "249",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"249\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-bezug-2er-sofa-grimsmala-schwarz-beige__AA-2036961-2-2.pdf",
+      "observed_at": "2026-11-29T23:46:37.197674Z",
+      "locator": "Complete manual fixed-mechanism review; zero means no furniture extension only, human-use policy remains separate",
+      "excerpt": "Fixed sofa frame, back/arms and four screwed legs with fitted fabric cover. The frame and cover instructions together show no recline, fold-out bed, moving storage or wall fixing. Exact sold combination includes one frame10072256 and one named matching cover; combo price is already for both, not a bare frame. Bare mechanical motion only. A provisional human-use approach allowance must be supplied by the accepted policy before beta release."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-bezug-2er-sofa-grimsmala-schwarz-beige__AA-2036961-2-2.pdf",
+    "observed_at": "2026-11-29T23:46:37.197674Z",
+    "locator": "Source-reviewed open approach side; declared one-side planning configuration",
+    "excerpt": "Local front is the open180cm seating edge opposite the backrest. One stationary sofa with front approach; no chair-style pull-back, sleeper, recline or removable-cover maintenance envelope."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Sitzmöbel sind geprüft und entsprechen den relevanten Normen für Festigkeit und Haltbarkeit. Die Tests simulieren den typischen Gebrauch des Produkts und basieren auf der Nutzung durch Personen mit einem Gewicht von bis zu 110 kg.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-bezug-2er-sofa-grimsmala-schwarz-beige__AA-2036961-2-2.pdf",
+      "observed_at": "2026-11-29T23:46:37.197674Z",
+      "locator": "Complete official assembly instructions; automated visual source review of all pages; exact linked variant and retained PDF hash",
+      "excerpt": "Fixed sofa frame, back/arms and four screwed legs with fitted fabric cover. The frame and cover instructions together show no recline, fold-out bed, moving storage or wall fixing. Exact sold combination includes one frame10072256 and one named matching cover; combo price is already for both, not a bare frame."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "RoomCraft declared fixed-use configuration; source reviewed, no physical-user validation",
+      "excerpt": "Local front is the open180cm seating edge opposite the backrest. One stationary sofa with front approach; no chair-style pull-back, sleeper, recline or removable-cover maintenance envelope."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "Exact sold combination subProducts; included purchases, not extra-priced components",
+      "excerpt": "[{\"sku\": \"10072256\", \"quantity\": 1, \"title\": \"KLIPPAN Gestell 2er-Sofa\"}, {\"sku\": \"50632473\", \"quantity\": 1, \"title\": \"KLIPPAN Bezug 2er-Sofa\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-gestell-2er-sofa-weisspolster__AA-133006-3-2.pdf",
+      "observed_at": "2026-11-29T23:46:37.729884Z",
+      "locator": "Complete linked cover instructions,8pages visually reviewed; exact variant hash",
+      "excerpt": "Fitted matching fabric cover attached around the fixed complete sofa; no furniture-motion mechanism or added required furniture purchase."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+      "observed_at": "2026-11-29T23:46:24.871786Z",
+      "locator": "Literal exact product-title finish/colour/material tokens; proposed vocabulary, no subjective style claim",
+      "excerpt": "{\"title\": \"KLIPPAN 2er-Sofa - Grimsmåla schwarz/beige\", \"tokens\": [\"colour_black\", \"colour_beige\", \"construction_upholstered\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "89",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "180",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+            "observed_at": "2026-11-29T23:46:24.871786Z",
+            "locator": "#SEC_measurements-packaging / 100.722.56 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"100.722.56\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"89 cm\",\"Höhe\":\"37 cm\",\"Länge\":\"180 cm\",\"Gewicht\":\"43.20 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "43.20",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+          "observed_at": "2026-11-29T23:46:24.871786Z",
+          "locator": "#SEC_measurements-packaging / 100.722.56 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"100.722.56\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"89 cm\",\"Höhe\":\"37 cm\",\"Länge\":\"180 cm\",\"Gewicht\":\"43.20 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+            "observed_at": "2026-11-29T23:46:24.871786Z",
+            "locator": "#SEC_measurements-packaging / 506.324.73 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"506.324.73\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.07 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.07",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+          "observed_at": "2026-11-29T23:46:24.871786Z",
+          "locator": "#SEC_measurements-packaging / 506.324.73 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"506.324.73\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.07 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

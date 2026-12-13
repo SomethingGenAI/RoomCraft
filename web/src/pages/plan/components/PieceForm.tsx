@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { pieceDetails, readPiece } from '../model/pieces'
 import type { RoomDraft } from '../model/room'
 import { PlanIcon } from './PlanIcon'
@@ -18,6 +18,7 @@ type Props = {
 export function PieceForm({ mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
+  const accessHelpId = useId()
   const { opening, owned, label, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
   const kind = selection.kind
   const onWall = kind === 'door' || kind === 'window' || kind === 'radiator'
@@ -31,6 +32,14 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
   }, [width, depth, height, x, y, right, bottom])
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
+    const target = event.target as HTMLInputElement
+    if (owned && (target.name === 'owned_category' || target.name === 'owned_access')) {
+      const data = new FormData(form.current!)
+      const category = String(data.get('owned_category') ?? '')
+      const access_sides = data.getAll('owned_access') as ('front' | 'left' | 'back' | 'right')[]
+      onSave({ ...room, owned_item_info: { ...room.owned_item_info, [owned.id]: { category, ...(access_sides.length ? { access_sides: access_sides as [typeof access_sides[number], ...typeof access_sides] } : {}) } } })
+      return
+    }
     if (!form.current?.checkValidity()) { setError('Check the measurements.'); return }
     const next = readPiece(room, selection, new FormData(form.current), (event.target as HTMLInputElement).name)
     if (typeof next === 'string') setError(next)
@@ -43,6 +52,17 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
+    {owned && !compact && <fieldset className="property-section"><legend>Planning details</legend>
+      <label className="field">Owned furniture category<select name="owned_category" defaultValue={room.owned_item_info?.[owned.id]?.category ?? ''}>
+        <option value="">Confirm category…</option>
+        {['bed', 'desk', 'chair', 'wardrobe', 'shelf', 'dresser', 'sofa', 'nightstand', 'table', 'lamp', 'other'].map(category => <option key={category} value={category}>{category}</option>)}
+      </select></label>
+      <div className="field" role="group" aria-label="Access sides needed" aria-describedby={accessHelpId}><span>Access sides needed</span>{(['front', 'left', 'back', 'right'] as const).map(side => <label key={side}>
+        <input type="checkbox" name="owned_access" value={side} defaultChecked={room.owned_item_info?.[owned.id]?.access_sides?.includes(side) ?? false} />{side}
+      </label>)}
+        <small id={accessHelpId}>Select at least one side you need to reach before generating a plan. The arrow marks the front and blue lines mark the selected sides.</small>
+      </div>
+    </fieldset>}
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
         <svg viewBox="0 0 24 18" aria-hidden="true">{value === 'oval' ? <ellipse cx="12" cy="9" rx="10" ry="6" /> : <rect x="2" y="3" width="20" height="12" rx={value === 'rounded' ? 3.5 : .6} />}</svg>{value[0].toUpperCase() + value.slice(1)}

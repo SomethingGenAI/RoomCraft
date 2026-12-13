@@ -1,0 +1,139 @@
+{
+  "scope": "counterfactual_source_development_access_diagnostic",
+  "limitations": [
+    "Only declared access side changes in each probe; original layouts/results remain unchanged.",
+    "These probes are not accepted product policies, repaired plans or proposal KPI evidence."
+  ],
+  "probes": [
+    {
+      "source_id": "gen000000_Bedroom-000000",
+      "item_id": "source_7",
+      "single_side_probes": [
+        {
+          "side": "front",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "left",
+          "target_access_passed": true,
+          "all_checks_passed": true
+        },
+        {
+          "side": "back",
+          "target_access_passed": true,
+          "all_checks_passed": true
+        },
+        {
+          "side": "right",
+          "target_access_passed": true,
+          "all_checks_passed": true
+        }
+      ]
+    },
+    {
+      "source_id": "gen002226_Bedroom-002226",
+      "item_id": "source_1",
+      "single_side_probes": [
+        {
+          "side": "front",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "left",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "back",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "right",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        }
+      ]
+    },
+    {
+      "source_id": "gen001295_Bedroom-001295",
+      "item_id": "source_1",
+      "single_side_probes": [
+        {
+          "side": "front",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "left",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "back",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "right",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        }
+      ]
+    },
+    {
+      "source_id": "gen001295_Bedroom-001295",
+      "item_id": "source_4",
+      "single_side_probes": [
+        {
+          "side": "front",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "left",
+          "target_access_passed": true,
+          "all_checks_passed": false
+        },
+        {
+          "side": "back",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "right",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        }
+      ]
+    },
+    {
+      "source_id": "gen001172_Bedroom-001172",
+      "item_id": "source_7",
+      "single_side_probes": [
+        {
+          "side": "front",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        },
+        {
+          "side": "left",
+          "target_access_passed": true,
+          "all_checks_passed": true
+        },
+        {
+          "side": "back",
+          "target_access_passed": true,
+          "all_checks_passed": true
+        },
+        {
+          "side": "right",
+          "target_access_passed": false,
+          "all_checks_passed": false
+        }
+      ]
+    }
+  ]
+}

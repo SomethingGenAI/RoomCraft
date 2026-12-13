@@ -11,3 +11,14 @@
   .confirm-action { background: #aa463b; color: white; }
   .confirm-action:hover { background: #8c362d; }
 }
+
+/* Classroom password prompt: same dialog shell, neutral primary action. */
+.access-dialog {
+  label { display: block; margin-top: 18px; font-size: 13px; font-weight: 600; }
+  input { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 9px 11px; border: 1px solid #c9c9d1; border-radius: 8px; font: inherit; }
+  input[aria-invalid="true"] { border-color: #aa463b; }
+  [role="alert"] { min-height: 1.2em; margin: 8px 0 0; color: #aa463b; }
+  [role="alert"]:empty { min-height: 0; }
+  .access-submit { background: #242429; color: white; }
+  .access-submit:disabled { opacity: .55; }
+}

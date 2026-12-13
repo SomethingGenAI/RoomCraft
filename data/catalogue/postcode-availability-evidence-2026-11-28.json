@@ -1,0 +1,32 @@
+{
+  "kind": "unapproved_postcode_availability_enrichment",
+  "captured_at": "2026-11-28T21:30:49+00:00",
+  "product_id": "ikea_30576717",
+  "candidate_file": "data/catalogue/candidates/ikea_30576717.json",
+  "before_sha256": "sha256:1d0fa33956f9cad18f723c42fa5f49ef3f867bb6012bb0582c2d20a494903de1",
+  "after_sha256": "sha256:7b511fbbd7f21ed9ce8a15372f251f486ea8f08a434669f5b63e83b6de668459",
+  "changed_fields": [
+    "availability"
+  ],
+  "previous_manifest": "data/catalogue/chair-clearance-enrichment-2026-11-28.json",
+  "source": {
+    "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+    "response_timestamp": "2026-11-28T21:25:37.161000Z",
+    "captured_body_sha256": "sha256:c1427179c9bf12a79712553aa9a03176c63c220a5bb991ed103d887db269efb3",
+    "capture": "Chrome DevTools response body, UTF-8 plus final newline, anonymous product-page postcode80331 query; headers/cookies excluded",
+    "cache_path": ".roomcraft-cache/postcode-availability-2026-11-28/ikea_30576717_80331-current.json"
+  },
+  "observation": {
+    "postcode": "80331",
+    "available_for_home_delivery": true,
+    "quantity_reserved": false,
+    "specific_service_or_fee_confirmed": false
+  },
+  "limits": [
+    "One exact article/postcode response; store records cannot substitute.",
+    "Response timestamp remained21:25:37 after reload at21:30; age was not advanced.",
+    "A direct credential-free browser fetch failed; the ordinary website request succeeded. No credential/header replay or bypass was attempted.",
+    "No cart, purchase, account, product or policy approval."
+  ],
+  "human_review": "pending"
+}

@@ -1,0 +1,172 @@
+{
+  "id": "ikea_80485338",
+  "retailer_id": "ikea_de",
+  "variant_id": "80485338",
+  "product_url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+  "title": "PERJOHAN Hocker mit Aufbewahrung - Kiefer",
+  "category": "stool",
+  "style_tags": [
+    "material_pine"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/perjohan-hocker-mit-aufbewahrung-kiefer__1018243_pe831131_s5.jpg",
+  "image_sha256": "sha256:8b5cdb3ef9eeca243482478a76f13140433ae185302272eb1933277f2a2dbbdd",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+    "observed_at": "2026-11-29T23:42:41.414154Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"804.853.38\",\"name\":\"PERJOHAN Hocker mit Aufbewahrung - Kiefer\",\"width\":\"49 cm\",\"depth\":\"28 cm\",\"height\":\"45 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "49",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "28",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "45",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"49 cm\",\"depth\":\"28 cm\",\"height\":\"45 cm\"},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"49 cm\",\"Tiefe\":\"28 cm\",\"Höhe\":\"45 cm\",\"Sitzbreite\":\"49 cm\",\"Sitztiefe\":\"25 cm\",\"Sitzhöhe\":\"45 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "29.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"29.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/perjohan-hocker-mit-aufbewahrung-kiefer__AA-2242616-4-2.pdf",
+      "observed_at": "2026-11-29T23:43:32.284953Z",
+      "locator": "Complete manual fixed-mechanism review; zero means no furniture extension only, human-use policy remains separate",
+      "excerpt": "Fixed side panels, bottom/crossmembers and seat joined with dowels/screws; the seat is screwed in place, not a lifting lid. Storage is open, without a drawer. No wall restraint in the complete instructions. Bare mechanical motion only. A provisional human-use approach allowance must be supplied by the accepted policy before beta release."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/perjohan-hocker-mit-aufbewahrung-kiefer__AA-2242616-4-2.pdf",
+    "observed_at": "2026-11-29T23:43:32.284953Z",
+    "locator": "Source-reviewed open approach side; declared one-side planning configuration",
+    "excerpt": "Front is the open49cm seating/storage side. Single standalone stool with contents contained within the outer body envelope; no desk/table pairing, translation, projecting storage or storage-capacity guarantee."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Nur für Innenräume geeignet. Nicht für Badezimmer zugelassen. Innenmaße der Aufbewahrung: 20,3 x 36,4 cm, 13,1 cm hoch (Seitenwände). Das Produkt kann dem Recycling oder der Energiegewinnung zugeführt werden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Sitzmöbel ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12520 und EN 1022.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/perjohan-hocker-mit-aufbewahrung-kiefer__AA-2242616-4-2.pdf",
+      "observed_at": "2026-11-29T23:43:32.284953Z",
+      "locator": "Complete official assembly instructions; automated visual source review of all pages; exact linked variant and retained PDF hash",
+      "excerpt": "Fixed side panels, bottom/crossmembers and seat joined with dowels/screws; the seat is screwed in place, not a lifting lid. Storage is open, without a drawer. No wall restraint in the complete instructions."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "RoomCraft declared fixed-use configuration; source reviewed, no physical-user validation",
+      "excerpt": "Front is the open49cm seating/storage side. Single standalone stool with contents contained within the outer body envelope; no desk/table pairing, translation, projecting storage or storage-capacity guarantee."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+      "observed_at": "2026-11-29T23:42:41.414154Z",
+      "locator": "Literal exact product-title finish/colour/material tokens; proposed vocabulary, no subjective style claim",
+      "excerpt": "{\"title\": \"PERJOHAN Hocker mit Aufbewahrung - Kiefer\", \"tokens\": [\"material_pine\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "52",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+            "observed_at": "2026-11-29T23:42:41.414154Z",
+            "locator": "#SEC_measurements-packaging / 804.853.38 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.853.38\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"52 cm\",\"Gewicht\":\"5.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+          "observed_at": "2026-11-29T23:42:41.414154Z",
+          "locator": "#SEC_measurements-packaging / 804.853.38 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"804.853.38\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"10 cm\",\"Länge\":\"52 cm\",\"Gewicht\":\"5.00 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

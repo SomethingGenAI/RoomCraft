@@ -1,0 +1,519 @@
+{
+  "kind": "unapproved_fixed_chair_source_review",
+  "reviewed_at": "2026-11-28T20:55:44.547341+00:00",
+  "reviewed_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "based_on_commit": "a5edc59f527e126df23d32fcf26f024fb815fe06",
+  "scope": "One-time acquisition of eight exact German IKEA fixed dining-chair variants. Supplements the original 98 candidates; no recurring acquisition or product/policy approval.",
+  "category_source": {
+    "url": "https://www.ikea.com/de/de/cat/esszimmerstuehle-25219/",
+    "final_url": "https://www.ikea.com/de/de/cat/essplatzstuehle-25219/",
+    "observed_at": "2026-11-28T20:51:49.567963+00:00",
+    "sha256": "sha256:bee4dfd06042c038c67e52d6e463bed3c9e04aca8544682e4240e43f32f650a8",
+    "bytes": 228760
+  },
+  "parser_sources": {
+    "api/src/roomcraft_api/catalogue_sources.py": "sha256:cff4f42e0a91c7416f4961923fd4b8e5f7fb586eafed3d3a911dcf72b495cf75",
+    "api/src/roomcraft_api/catalogue_packaging.py": "sha256:2ff36dfb471d8e3420671f458ee63b8a55dfbd5c7466abb3cb5e5e84b8b7981b"
+  },
+  "records": [
+    {
+      "product_id": "ikea_00457235",
+      "candidate_file": "data/catalogue/candidates/ikea_00457235.json",
+      "candidate_sha256": "sha256:066fc0e0f37e6c694e6ee96d7e8a615918e4f62e114fe4df886743e879c713bf",
+      "variant_id": "00457235",
+      "title": "LISABO Stuhl - Esche",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+        "final_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-esche-00457235/",
+        "observed_at": "2026-11-28T20:53:28.374393+00:00",
+        "sha256": "sha256:c56ce5a19a0d9b21188ff2fb7f73b414da3c5c84d66b1e95a4ad5652e96ba046",
+        "bytes": 1173140
+      },
+      "parsed_candidate_sha256": "sha256:bd8c1e4c5291bd9609af20e8fdb3e6f09369b5753314778ba9a4d6b1a48c0667",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-esche__0786549_pe763015_s5.jpg",
+        "observed_at": "2026-11-28T20:53:49.223422+00:00",
+        "sha256": "sha256:37dab6c098415ad30791e41428b174ba8dc2037cfc2d0f5668ccbb13e29de898",
+        "bytes": 67779
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-esche__AA-2174482-10-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-esche__AA-2174482-10-2.pdf",
+        "observed_at": "2026-11-28T20:53:49.551569+00:00",
+        "sha256": "sha256:f52366048d7c6a406c7d9cc0cc5bcd152396b4453a513198533e9d2a3ae29444",
+        "bytes": 2082496,
+        "pages": 8,
+        "revision": "AA-2174482-10",
+        "visually_inspected_representative_variant": "00457235",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_00590480",
+      "candidate_file": "data/catalogue/candidates/ikea_00590480.json",
+      "candidate_sha256": "sha256:d82f94847df4186ba90d1c34d8f40eeb64599431c8054fe3a4df35e495035855",
+      "variant_id": "00590480",
+      "title": "PINNTORP Stuhl - hellbraun lasiert/Kiefer",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-hellbraun-lasiert-kiefer-00590480/",
+        "final_url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-hellbraun-lasiert-kiefer-00590480/",
+        "observed_at": "2026-11-28T20:53:29.311420+00:00",
+        "sha256": "sha256:be77d7a4580d0227e00618b3a865d295d8ec688982351ccf77e92ec4023d1725",
+        "bytes": 1167014
+      },
+      "parsed_candidate_sha256": "sha256:c8e82b907c81f22dce2ffe417a8668f79ca0b956b93e1b07aa2216514e3e7fc8",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/pinntorp-stuhl-hellbraun-lasiert-kiefer__1296225_pe935730_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/pinntorp-stuhl-hellbraun-lasiert-kiefer__1296225_pe935730_s5.jpg",
+        "observed_at": "2026-11-28T20:53:49.475322+00:00",
+        "sha256": "sha256:3a0d3ded5016dd2ac914cd1443670e1a7c14118c4def23eea2b3afd10616370f",
+        "bytes": 95920
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-hellbraun-lasiert-kiefer__AA-2423708-2-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-hellbraun-lasiert-kiefer__AA-2423708-2-2.pdf",
+        "observed_at": "2026-11-28T20:53:49.476576+00:00",
+        "sha256": "sha256:39a7d6e37d041835cfe9a3066b312f396bdbf7af8e75f09df5c191d3ec78256f",
+        "bytes": 1283373,
+        "pages": 12,
+        "revision": "AA-2423708-2",
+        "visually_inspected_representative_variant": "00590480",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_00635167",
+      "candidate_file": "data/catalogue/candidates/ikea_00635167.json",
+      "candidate_sha256": "sha256:0b49ab937c0df3d69a3b5d7dda2e5d33185817da56d7f1084230214fcaa71766",
+      "variant_id": "00635167",
+      "title": "PINNTORP Stuhl - schwarz lasiert/Kiefer",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+        "final_url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+        "observed_at": "2026-11-28T20:53:29.154875+00:00",
+        "sha256": "sha256:95bc39ddb7ee18d0b0e58bc88d64b917f3c5ffa8a44c8113bd08effb72573562",
+        "bytes": 1153420
+      },
+      "parsed_candidate_sha256": "sha256:9b536bc4b03f224f3b6a862d100a85b7c684e8422a860cff01c2e59394800974",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/pinntorp-stuhl-schwarz-lasiert-kiefer__1508781_pe1009582_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/pinntorp-stuhl-schwarz-lasiert-kiefer__1508781_pe1009582_s5.jpg",
+        "observed_at": "2026-11-28T20:53:49.988764+00:00",
+        "sha256": "sha256:ac25c71ace33a550b0947f2441a068ef13e23140a1297f5281bdc81627f962d5",
+        "bytes": 76225
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-schwarz-lasiert-kiefer__AA-2423708-2-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-schwarz-lasiert-kiefer__AA-2423708-2-2.pdf",
+        "observed_at": "2026-11-28T20:53:49.716352+00:00",
+        "sha256": "sha256:39a7d6e37d041835cfe9a3066b312f396bdbf7af8e75f09df5c191d3ec78256f",
+        "bytes": 1283373,
+        "pages": 12,
+        "revision": "AA-2423708-2",
+        "visually_inspected_representative_variant": "00590480",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_10576718",
+      "candidate_file": "data/catalogue/candidates/ikea_10576718.json",
+      "candidate_sha256": "sha256:bff0241ff2ddbbf7cc56537c09ac80bf4e6a5f0bf80b77f61da5d3bc316cd97d",
+      "variant_id": "10576718",
+      "title": "HAUGA Stuhl - weiß",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/hauga-stuhl-weiss-10576718/",
+        "final_url": "https://www.ikea.com/de/de/p/hauga-stuhl-weiss-10576718/",
+        "observed_at": "2026-11-28T20:53:28.015996+00:00",
+        "sha256": "sha256:7f4ab4dc5a7ae59e92c9f7399ae61f9355f7a4a81454b9e0344558ece4468996",
+        "bytes": 1152069
+      },
+      "parsed_candidate_sha256": "sha256:6d069054694c98478435d7c8c5e0ce26bff1bdf40d3b45e290146463884a8f5d",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-weiss__1336852_pe947477_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-weiss__1336852_pe947477_s5.jpg",
+        "observed_at": "2026-11-28T20:53:49.977386+00:00",
+        "sha256": "sha256:7e8165cfd89bc31523e276029fb2c1a4488a0c36dcb258bc822c126ba3dc75b4",
+        "bytes": 58064
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-weiss__AA-2407758-1-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-weiss__AA-2407758-1-2.pdf",
+        "observed_at": "2026-11-28T20:53:50.080350+00:00",
+        "sha256": "sha256:240b08f35e2d7ac98ac1ed597d19ae04a7300f081cbe41c8d4ebd91bf069bc20",
+        "bytes": 1319498,
+        "pages": 12,
+        "revision": "AA-2407758-1",
+        "visually_inspected_representative_variant": "10576718",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_10605424",
+      "candidate_file": "data/catalogue/candidates/ikea_10605424.json",
+      "candidate_sha256": "sha256:0515304864f86f171d6610e12eb6c28a4dc3ab67ffa25bc0d7700c4fa54452a2",
+      "variant_id": "10605424",
+      "title": "SANDSBERG Stuhl - weiß",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-weiss-10605424/",
+        "final_url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-weiss-10605424/",
+        "observed_at": "2026-11-28T20:53:29.762263+00:00",
+        "sha256": "sha256:a58a24ffbc9de133b7b8faed14c24cbc74eb7422aa4fb34148a940af762d918a",
+        "bytes": 1190562
+      },
+      "parsed_candidate_sha256": "sha256:b00dc061ddcaf2600602bae28df58e3c0fa3ffa6793df144b4e5fbf630fd8fd2",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/sandsberg-stuhl-weiss__1390727_pe965548_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/sandsberg-stuhl-weiss__1390727_pe965548_s5.jpg",
+        "observed_at": "2026-11-28T20:53:50.091888+00:00",
+        "sha256": "sha256:63a3d60b55add26733c56546ce529cc59c346d1a276700f650996504a882500c",
+        "bytes": 43882
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-weiss__AA-2549283-1-1.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-weiss__AA-2549283-1-1.pdf",
+        "observed_at": "2026-11-28T20:53:50.229216+00:00",
+        "sha256": "sha256:1b27472e962044bd4ce18dcec09b2bac468fba4ad0d48a1a1235aa9b69e1ee5f",
+        "bytes": 2329614,
+        "pages": 12,
+        "revision": "AA-2549283-1",
+        "visually_inspected_representative_variant": "10605424",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_30576717",
+      "candidate_file": "data/catalogue/candidates/ikea_30576717.json",
+      "candidate_sha256": "sha256:112a88cef17a28e389c33a22caddac4b23676402b14488dd24c9228ee7c84369",
+      "variant_id": "30576717",
+      "title": "HAUGA Stuhl - grau",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+        "final_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+        "observed_at": "2026-11-28T20:53:28.519003+00:00",
+        "sha256": "sha256:47fd351c4d69747b6c1b447202ceee9104b1938e9bd4853bd2edf274f25478bf",
+        "bytes": 1146669
+      },
+      "parsed_candidate_sha256": "sha256:961fd8f578ca896d7a975024aafd0ffcdecb84f82691867f4b5880cc56b6a41a",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-grau__1336853_pe947480_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-grau__1336853_pe947480_s5.jpg",
+        "observed_at": "2026-11-28T20:53:50.289095+00:00",
+        "sha256": "sha256:daaf1fa0a66c754868ec9cd57fe669248e887acb7b3cb7e15247dd9f3f8bad9e",
+        "bytes": 70492
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-grau__AA-2407758-1-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/hauga-stuhl-grau__AA-2407758-1-2.pdf",
+        "observed_at": "2026-11-28T20:53:50.468132+00:00",
+        "sha256": "sha256:240b08f35e2d7ac98ac1ed597d19ae04a7300f081cbe41c8d4ebd91bf069bc20",
+        "bytes": 1319498,
+        "pages": 12,
+        "revision": "AA-2407758-1",
+        "visually_inspected_representative_variant": "10576718",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_30605423",
+      "candidate_file": "data/catalogue/candidates/ikea_30605423.json",
+      "candidate_sha256": "sha256:6d899fe71483aad3b3a9ea14acc3181b7c31e34d40a5c3353d7efb1c36fdd250",
+      "variant_id": "30605423",
+      "title": "SANDSBERG Stuhl - schwarz",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+        "final_url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+        "observed_at": "2026-11-28T20:53:29.433848+00:00",
+        "sha256": "sha256:f67f8854fcea2e33887d2e66bf00b6dd53f8dbc067fb41251d7a8d0d044d723c",
+        "bytes": 1220343
+      },
+      "parsed_candidate_sha256": "sha256:4723a939732a57708bcc878ad143ae7f86c31aa73ebd54380b5401694f17f73e",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/sandsberg-stuhl-schwarz__1390732_pe965553_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/sandsberg-stuhl-schwarz__1390732_pe965553_s5.jpg",
+        "observed_at": "2026-11-28T20:53:50.491566+00:00",
+        "sha256": "sha256:b7a10fe4b50fc1125089e91b0befdb1e3f3e69a804dc6931f3f6a394b866f5f1",
+        "bytes": 88280
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-schwarz__AA-2549283-1-1.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-schwarz__AA-2549283-1-1.pdf",
+        "observed_at": "2026-11-28T20:53:50.649796+00:00",
+        "sha256": "sha256:1b27472e962044bd4ce18dcec09b2bac468fba4ad0d48a1a1235aa9b69e1ee5f",
+        "bytes": 2329614,
+        "pages": 12,
+        "revision": "AA-2549283-1",
+        "visually_inspected_representative_variant": "10605424",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_60446786",
+      "candidate_file": "data/catalogue/candidates/ikea_60446786.json",
+      "candidate_sha256": "sha256:a8d713cf5a806ca1066d8e35629e51cdf8431ece5f20a5c254894b1da8d67bb1",
+      "variant_id": "60446786",
+      "title": "LISABO Stuhl - schwarz",
+      "source_category": "ikea-fixed-dining-chairs",
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+        "final_url": "https://www.ikea.com/de/de/p/lisabo-stuhl-schwarz-60446786/",
+        "observed_at": "2026-11-28T20:53:28.702496+00:00",
+        "sha256": "sha256:9dd9c4454b24fbe484d6eb975a3c73c55f4547e9ae8d7d607eb4370cd8cba07a",
+        "bytes": 1187960
+      },
+      "parsed_candidate_sha256": "sha256:5047ed1f182f8af848451544de9c5b00805eaf8e62332fdb86771a515d89c648",
+      "curated_fields": [
+        "image_sha256",
+        "access_sides",
+        "access_evidence",
+        "complete_for_use",
+        "installation",
+        "use_evidence"
+      ],
+      "source_axes_retained": true,
+      "image_evidence": {
+        "url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-schwarz__0786548_pe763014_s5.jpg",
+        "final_url": "https://www.ikea.com/de/de/images/products/lisabo-stuhl-schwarz__0786548_pe763014_s5.jpg",
+        "observed_at": "2026-11-28T20:53:50.685341+00:00",
+        "sha256": "sha256:221995ef33a77caf46dcde59110aa761714b90aeee0fc1fb38eba1a17f9c46bc",
+        "bytes": 99950
+      },
+      "embedding_status": "pending; no model call made for this batch",
+      "manual": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-schwarz__AA-2174482-10-2.pdf",
+        "final_url": "https://www.ikea.com/de/de/assembly_instructions/lisabo-stuhl-schwarz__AA-2174482-10-2.pdf",
+        "observed_at": "2026-11-28T20:53:50.761624+00:00",
+        "sha256": "sha256:f52366048d7c6a406c7d9cc0cc5bcd152396b4453a513198533e9d2a3ae29444",
+        "bytes": 2082496,
+        "pages": 8,
+        "revision": "AA-2174482-10",
+        "visually_inspected_representative_variant": "00457235",
+        "pages_visually_inspected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "byte_identical_to_representative": true
+      },
+      "configured_use": "Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.",
+      "clearance_status": "unknown; fixed construction documented, whole-chair pull-back/use envelope not established",
+      "human_review": "pending",
+      "approval": null
+    }
+  ],
+  "acquisition_failures": [],
+  "limitations": [
+    "All eight remain unapproved and ineligible; no catalogue or clearance policy approved.",
+    "Clearance is null; fixed relative construction is not zero chair pull-back or human use clearance.",
+    "Style tags, destination availability and a reviewed delivery-rule association remain missing.",
+    "Assembly tools and optional floor-protection pads are excluded; the source notes are retained for user review.",
+    "All eight image embeddings remain pending; existing 98 embeddings are unaffected.",
+    "Source prices are dated observations, not a guarantee of price or availability.",
+    "No physical dimensions, ergonomic tests or human product reviews were performed."
+  ]
+}

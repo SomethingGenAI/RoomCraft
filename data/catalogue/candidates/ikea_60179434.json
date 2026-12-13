@@ -1,0 +1,166 @@
+{
+  "id": "ikea_60179434",
+  "retailer_id": "ikea_de",
+  "variant_id": "60179434",
+  "product_url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+  "title": "MULIG Garderobenständer - weiß 99x152 cm",
+  "category": "clothes_rail",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/mulig-garderobenstaender-weiss__0710723_pe727744_s5.jpg",
+  "image_sha256": "sha256:49e931d2496774d27f851596ed9ed773440ed554018bdb3a2130d0179ddea6ff",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+    "observed_at": "2026-11-29T12:29:28.691765Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"601.794.34\",\"name\":\"MULIG Garderobenständer - weiß 99x152 cm\",\"width\":\"99 cm\",\"depth\":\"46 cm\",\"height\":\"152 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "99",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "46",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "152",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+      "observed_at": "2026-11-29T12:29:28.691765Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"99 cm\",\"depth\":\"46 cm\",\"height\":\"152 cm\"},\"assembled_measurements\":{\"Breite\":\"99 cm\",\"Tiefe\":\"46 cm\",\"Höhe\":\"152 cm\",\"Max Belastung\":\"20 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "9.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+      "observed_at": "2026-11-29T12:29:28.691765Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"9.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+      "observed_at": "2026-11-29T12:29:28.691765Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/mulig-garderobenstaender-weiss__AA-479081-4-2.pdf",
+      "observed_at": "2026-11-29T12:29:59.377373Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Two fixed feet, screwed crossbar and joined/screwed upright rail; all four pages reviewed. No height adjustment, folding, wheels or wall fixing. Manual warns of child climbing/tipping; do not climb. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/mulig-garderobenstaender-weiss__AA-479081-4-2.pdf",
+    "observed_at": "2026-11-29T12:29:59.377373Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One fixed clothes rail; local front is the99cm rail face. Frame dimensions only; optional hangers/garments outside it are outside claim. Not a wall-mounted or stacked installation."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+      "observed_at": "2026-11-29T12:29:28.691765Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Eine gute Ergänzung sind die weiteren Produkte der Serie MULIG. Nur für Innenräume geeignet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/mulig-garderobenstaender-weiss__AA-479081-4-2.pdf",
+      "observed_at": "2026-11-29T12:29:59.377373Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Two fixed feet, screwed crossbar and joined/screwed upright rail; all four pages reviewed. No height adjustment, folding, wheels or wall fixing. Manual warns of child climbing/tipping; do not climb."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+      "observed_at": "2026-11-29T12:29:28.691765Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One fixed clothes rail; local front is the99cm rail face. Frame dimensions only; optional hangers/garments outside it are outside claim. Not a wall-mounted or stacked installation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+      "observed_at": "2026-11-29T12:29:28.691765Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"MULIG Garderobenständer - weiß 99x152 cm\", \"tokens\": [\"colour_white\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "25",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "125",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "3",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+            "observed_at": "2026-11-29T12:29:28.691765Z",
+            "locator": "#SEC_measurements-packaging / 601.794.34 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"601.794.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"25 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"125 cm\",\"Gewicht\":\"3.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/mulig-garderobenstaender-weiss-60179434/",
+          "observed_at": "2026-11-29T12:29:28.691765Z",
+          "locator": "#SEC_measurements-packaging / 601.794.34 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"601.794.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"25 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"125 cm\",\"Gewicht\":\"3.10 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

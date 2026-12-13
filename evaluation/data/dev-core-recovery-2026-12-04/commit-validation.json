@@ -1,0 +1,9 @@
+{
+  "commit": "728c4c7afc1667ad1d139a8d712984195ee8abc3",
+  "tested_source_hashes_match": true,
+  "pytest": "1080 passed in 34.59s: solver/tests schema/tests api/tests/test_orchestrator.py",
+  "ruff": "check and 227-file format passed",
+  "schema": "JSON export/check and Node22 gen:ts passed",
+  "whitespace_settings": "passed",
+  "no_push": true
+}

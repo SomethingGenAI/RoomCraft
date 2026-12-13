@@ -1,0 +1,127 @@
+{
+  "id": "ikea_00480858",
+  "retailer_id": "ikea_de",
+  "variant_id": "00480858",
+  "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+  "title": "ÅGOTNES Schaummatratze - fest/hellblau 90x200 cm",
+  "category": "bed_mattress",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/agotnes-schaummatratze-fest-hellblau__1578053_pe1033743_s5.jpg",
+  "image_sha256": null,
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+    "observed_at": "2026-11-28T21:20:17.581836Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"004.808.58\",\"name\":\"ÅGOTNES Schaummatratze - fest/hellblau 90x200 cm\",\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "90",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "200",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "10",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+      "observed_at": "2026-11-28T21:20:17.581836Z",
+      "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+      "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"90 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+    }
+  },
+  "price": {
+    "amount": "40",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+      "observed_at": "2026-11-28T21:20:17.581836Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"40\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
+    "evidence": {
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+      "observed_at": "2026-11-28T22:51:18.612000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8\",\"acquired_at\":\"2026-11-28T22:51:29+00:00\",\"response_timestamp\":\"2026-11-28T22:51:18.612000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"00480858\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-07-07T03:52:37.514000Z\"},\"updateDateTime\":\"2026-10-30T09:44:48.872000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": null,
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+      "observed_at": "2026-11-28T21:20:17.581836Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+      "observed_at": "2026-11-28T21:20:17.581836Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "104",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+            "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.20",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+          "observed_at": "2026-11-28T21:20:17.581836Z",
+          "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+          "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

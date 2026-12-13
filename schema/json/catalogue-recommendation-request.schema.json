@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/catalogue-recommendation-request.schema.json",
+  "$defs": {
+    "EmbeddingSpace": {
+      "additionalProperties": false,
+      "description": "Exact provider/model revision and preprocessing recipe shared by image/text vectors.\n\nThe producer must confirm multimodal compatibility before using a real model.\nMerely constructing this metadata is not evidence of provider access or quality.",
+      "properties": {
+        "provider": {
+          "const": "google",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_revision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimensions": {
+          "maximum": 8192,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "recipe_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "model_revision",
+        "dimensions",
+        "recipe_id"
+      ],
+      "title": "EmbeddingSpace",
+      "type": "object"
+    },
+    "EmbeddingVector": {
+      "additionalProperties": false,
+      "properties": {
+        "space": {
+          "$ref": "#/$defs/EmbeddingSpace"
+        },
+        "input_kind": {
+          "enum": [
+            "image",
+            "image_text",
+            "text",
+            "style_mix"
+          ],
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "product_input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductEmbeddingInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 8192,
+          "minItems": 1,
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "space",
+        "input_kind",
+        "source_hash",
+        "values",
+        "created_at"
+      ],
+      "title": "EmbeddingVector",
+      "type": "object"
+    },
+    "ProductEmbeddingInput": {
+      "additionalProperties": false,
+      "description": "Actual bounded document text and image identity, preserved with the vector.",
+      "properties": {
+        "image_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_hash",
+        "descriptor_hash",
+        "descriptor_text"
+      ],
+      "title": "ProductEmbeddingInput",
+      "type": "object"
+    },
+    "ProductFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "vote": {
+          "enum": [
+            "like",
+            "pass"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "variant_id",
+        "vote"
+      ],
+      "title": "ProductFeedback",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "catalogue_snapshot": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "preference_revision": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "query": {
+      "$ref": "#/$defs/EmbeddingVector"
+    },
+    "categories": {
+      "items": {
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[a-z][a-z_ ]*$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "limit": {
+      "default": 2,
+      "maximum": 20,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "feedback": {
+      "items": {
+        "$ref": "#/$defs/ProductFeedback"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "exclude_product_ids": {
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "disliked_attribute_tags": {
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "max_unit_price_cents": {
+      "anyOf": [
+        {
+          "description": "Amount in whole euro cents.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "catalogue_snapshot",
+    "preference_revision",
+    "query"
+  ],
+  "title": "CatalogueRecommendationRequest",
+  "type": "object"
+}

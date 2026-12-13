@@ -8,6 +8,7 @@ from pydantic import Field, StrictInt, model_validator
 
 from .checking import CheckReport, InputIssue
 from .common import Id, StrictModel
+from .feng_shui import FengShuiReport, FengShuiRoomReport
 from .plan import Plan, Violation, ViolationCode
 
 SolveStatus = Literal["verified", "infeasible", "timeout", "search_limit", "invalid_input", "error"]
@@ -18,6 +19,26 @@ class SolveLimits(StrictModel):
 
     time_limit_s: Annotated[float, Field(gt=0, allow_inf_nan=False)]
     max_candidates: Annotated[StrictInt, Field(ge=1)]
+    max_recovery_candidates: Annotated[StrictInt, Field(ge=0)] = Field(
+        default=0,
+        description=(
+            "Additional candidates shared by recovery revisions only. The initial solve keeps "
+            "max_candidates; all revisions share the same overall time limit and a total of "
+            "max_candidates + max_recovery_candidates. Standalone solves ignore this allowance."
+        ),
+    )
+    recovery_round_candidates: list[Annotated[StrictInt, Field(ge=1)]] | None = Field(
+        default=None,
+        min_length=3,
+        max_length=3,
+        description=(
+            "Optional candidate caps for recovery rounds 1, 2 and 3. Each is also bounded by "
+            "the remaining total candidate allowance. When supplied, each solve receives an "
+            "equal share of the remaining time across remaining solve rounds, and a substitution "
+            "adapter receives half the remaining time to leave time for verification. Omit for "
+            "the legacy shared-budget behavior. Standalone solves ignore this schedule."
+        ),
+    )
     random_seed: Annotated[StrictInt, Field(ge=0, le=2_147_483_647)] = 0
     num_workers: Annotated[StrictInt, Field(ge=1, le=16)] = 1
 
@@ -26,6 +47,7 @@ class SolveResult(StrictModel):
     status: SolveStatus
     plan: Plan | None = None
     report: CheckReport | None = None
+    feng_shui: FengShuiReport | FengShuiRoomReport | None = None
     attempts: Annotated[StrictInt, Field(ge=0)]
     elapsed_s: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     reason: str
@@ -59,6 +81,14 @@ class SolveResult(StrictModel):
                 raise ValueError("verified outcome requires a plan and a passed independent report")
         elif self.plan is not None:
             raise ValueError("failed or incomplete solve must not release a plan")
+        if self.feng_shui is not None:
+            if self.status != "verified" or self.report is None:
+                raise ValueError("spatial scoring requires a verified final layout")
+            if (self.feng_shui.input_hash, self.feng_shui.context_hash) != (
+                self.report.input_hash,
+                self.report.context_hash,
+            ):
+                raise ValueError("spatial scoring must match the verification inputs")
         return self
 
 
@@ -71,8 +101,18 @@ class RecoveryFeedback(StrictModel):
     input_issues: list[InputIssue]
     protected_item_ids: list[Id]
     removable_item_ids: list[Id]
-    remaining_time_s: Annotated[float, Field(ge=0, allow_inf_nan=False)]
-    remaining_candidates: Annotated[StrictInt, Field(ge=0)]
+    remaining_time_s: Annotated[float, Field(ge=0, allow_inf_nan=False)] = Field(
+        description=(
+            "Unused request time in result feedback; the adapter's maximum time allowance "
+            "when invoking substitution, narrowed by scheduled recovery to reserve solve time."
+        )
+    )
+    remaining_candidates: Annotated[StrictInt, Field(ge=0)] = Field(
+        description=(
+            "Unused total candidates in result feedback; capped to the next solve round's "
+            "allowance when invoking a scheduled substitution adapter."
+        )
+    )
 
 
 class RevisionAttempt(StrictModel):

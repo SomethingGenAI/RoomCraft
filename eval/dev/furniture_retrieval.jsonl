@@ -1,0 +1,10 @@
+{"id":"light-desk","style":"light-wood desk","category":"desk","max_price_cents":15000,"max_width_cm":140,"relevant_ids":["ikea_69416884","ikea_59417252"],"label_basis":"Light oak-effect top."}
+{"id":"compact-oak-table","style":"light oak coffee table","category":"coffee_table","max_price_cents":6000,"max_width_cm":80,"relevant_ids":["ikea_40431535","ikea_90540706"],"label_basis":"Light oak effect."}
+{"id":"white-side-table","style":"plain white side table","category":"side_table","max_price_cents":1500,"max_width_cm":55,"relevant_ids":["ikea_30449908","ikea_30514791"],"label_basis":"White finish."}
+{"id":"black-chair","style":"black dining chair","category":"chair","max_price_cents":4000,"max_width_cm":46,"relevant_ids":["ikea_00635167","ikea_30605423","ikea_60446786"],"label_basis":"Black finish."}
+{"id":"green-sofa","style":"green fabric two-seat sofa","category":"sofa","max_price_cents":25000,"max_width_cm":180,"relevant_ids":["ikea_79561663"],"label_basis":"Green upholstery."}
+{"id":"yellow-armchair","style":"yellow upholstered armchair","category":"armchair","max_price_cents":23000,"max_width_cm":82,"relevant_ids":["ikea_00613165"],"label_basis":"Yellow upholstery."}
+{"id":"storage-stool","style":"wooden stool with built-in storage","category":"stool","max_price_cents":3000,"max_width_cm":50,"relevant_ids":["ikea_80485338"],"label_basis":"Catalogue title explicitly states built-in storage."}
+{"id":"brass-lamp","style":"brass floor lamp with a white shade","category":"floor_lamp","max_price_cents":6000,"max_width_cm":40,"relevant_ids":["ikea_00321317"],"label_basis":"Brass and white finish."}
+{"id":"red-side-table","style":"red side table","category":"side_table","max_price_cents":8000,"max_width_cm":55,"relevant_ids":[],"label_basis":"No side table has a documented red finish."}
+{"id":"too-narrow-desk","style":"light-wood desk","category":"desk","max_price_cents":15000,"max_width_cm":60,"relevant_ids":[],"label_basis":"No desk meets the width ceiling."}

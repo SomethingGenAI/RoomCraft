@@ -161,3 +161,12 @@ test('wall resizing preserves opening positions and keeps mounted heaters attach
   expect(resizeRoom(mounted, 390, 550).obstacles[0].x_cm).toBe(373)
   expect(room.outline[2]).toEqual({ x_cm: 340, y_cm: 500 })
 })
+
+test('international catalogue titles still produce unique shared-schema item IDs', async () => {
+  const { newElementId } = await import('./room')
+  for (const kind of ['catalogue_torald_schreibtisch_-_weiß_65x40_cm', 'catalogue_' + 'ä/'.repeat(80), '123', '']) {
+    const first = newElementId(kind)
+    expect(first).toMatch(/^[a-z][a-z0-9_-]{0,63}$/)
+    expect(newElementId(kind)).not.toBe(first)
+  }
+})

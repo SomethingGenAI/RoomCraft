@@ -1,0 +1,246 @@
+{
+  "id": "ikea_80458976",
+  "retailer_id": "ikea_de",
+  "variant_id": "80458976",
+  "product_url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+  "title": "IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm",
+  "category": "bed",
+  "style_tags": [
+    "colour_dark_grey",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__1012432_pe829085_s5.jpg",
+  "image_sha256": "sha256:6b8e32c171f604da568f6527f043b84c95e0b42f7cd3a71f3b4ae28c5b7c07d5",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+    "observed_at": "2026-11-28T17:43:06.862137Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"804.589.76\",\"name\":\"IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm\",\"width\":\"190 cm\",\"depth\":\"224 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "190",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "224",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "120",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"190 cm\",\"depth\":\"224 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"224 cm\",\"Breite\":\"190 cm\",\"Fußteilhöhe\":\"39 cm\",\"Kopfteilhöhe\":\"120 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"180 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "599",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"599\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Matratze und Bettzeug separat erhältlich. Mit Federholzrahmen und Mittelbalken. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Für dieses Bettgestell mit Aufbewahrung eine Matratze mit einem Höchstgewicht von 60 kg verwenden. Ist die Matratze zu schwer, kann der Federholzrahmen plötzlich herunterfallen und Verletzungen verursachen. Die Abriebfestigkeit dieses Bezugs wurde in 50.000 Zyklen getestet. 15.000 Zyklen und mehr sind angemessen für Möbelstücke, die der täglichen Benutzung in Haushalten standhalten sollen. Werte über 30.000 bedeuten gute Abriebfestigkeit. Der Bezug hat einen Lichtechtheitswert (Widerstandskraft gegen Ausbleichen) von 5-6 auf einer Skala von 1 bis 8. Im Branchenstandard gelten Werte ab 4 und höher als angemessen für den Hausgebrauch.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"804.589.76\",\"quantity\":1,\"role\":\"IDANÄS lift-storage frame including platform/beam\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__AA-2281050-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:51.096658+00:00",
+      "locator": "AA-2281050-4; findings on PDF pages 15, 30, 31, 32, 33, 34, 35, 36, 37, 38; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: The mattress platform lifts from the foot end. Page 36 requires the mattress before operation and lists 180 cm / 60 kg for the selected size; the product page separately confirms maximum mattress mass 60 kg. Pages 37–38 show operating/pinch and body-under-platform warnings. Page 15 internal 20 cm assembly positions are not room clearance. Lift angle, swept envelope and maximum operating height remain unknown. Prior visual inspection covered pages [1, 2, 15, 16, 17, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40] of 40. Selected contact-sheet pages only; unlisted pages not visually reviewed. This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+      "observed_at": "2026-11-28T17:43:06.862137+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80458976 / style-review-2026-11-28.json records[77] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80458976, field name\",\"value\":\"IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80458976, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80458976, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\"],\"title_tags_used\":[\"colour_dark_grey\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "203",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+            "observed_at": "2026-11-28T17:43:06.862137Z",
+            "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"203 cm\",\"Gewicht\":\"22.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "22.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+          "observed_at": "2026-11-28T17:43:06.862137Z",
+          "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"203 cm\",\"Gewicht\":\"22.54 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "52",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+            "observed_at": "2026-11-28T17:43:06.862137Z",
+            "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"52 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"29.47 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "29.47",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+          "observed_at": "2026-11-28T17:43:06.862137Z",
+          "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"52 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"29.47 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "75",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "18",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+            "observed_at": "2026-11-28T17:43:06.862137Z",
+            "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"75 cm\",\"Höhe\":\"18 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"19.22 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.22",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+          "observed_at": "2026-11-28T17:43:06.862137Z",
+          "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"75 cm\",\"Höhe\":\"18 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"19.22 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "21",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "204",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+            "observed_at": "2026-11-28T17:43:06.862137Z",
+            "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 4",
+            "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"21 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"25.04 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.04",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+          "observed_at": "2026-11-28T17:43:06.862137Z",
+          "locator": "#SEC_measurements-packaging / 804.589.76 / Paket 4",
+          "excerpt": "{\"component_article_number\":\"804.589.76\",\"component_quantity\":1,\"package_index\":4,\"component_package_cards\":4,\"declared_total_packages\":4,\"measurements\":{\"Breite\":\"21 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"204 cm\",\"Gewicht\":\"25.04 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

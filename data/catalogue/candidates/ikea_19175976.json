@@ -1,0 +1,279 @@
+{
+  "id": "ikea_19175976",
+  "retailer_id": "ikea_de",
+  "variant_id": "19175976",
+  "product_url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+  "title": "MALM Bettgestell hoch mit 2 Schubkästen - weiß/Luröy 140x200 cm",
+  "category": "bed",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey__1154393_pe886042_s5.jpg",
+  "image_sha256": "sha256:0fce7a52d85360c40ff16dfe8b0d921e8eac15fd7a57f91d2c264bc9c78e5c08",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+    "observed_at": "2026-11-28T17:43:08.518687Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"191.759.76\",\"name\":\"MALM Bettgestell hoch mit 2 Schubkästen - weiß/Luröy 140x200 cm\",\"width\":\"156 cm\",\"depth\":\"209 cm\",\"height\":\"100 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "156",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "209",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "100",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"156 cm\",\"depth\":\"209 cm\",\"height\":\"100 cm\"},\"assembled_measurements\":{\"Schubladenhöhe (innen)\":\"15 cm\",\"Länge\":\"209 cm\",\"Breite\":\"156 cm\",\"Schubladenbreite (innen)\":\"97 cm\",\"Schubladentiefe (innen)\":\"59 cm\",\"Fußteilhöhe\":\"38 cm\",\"Kopfteilhöhe\":\"100 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\",\"Höhe\":\"100 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-11-03Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-11-03T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Matratze und Bettzeug separat erhältlich. Mit dem LURÖY Federholzrahmen ergänzen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"602.494.70\",\"quantity\":1,\"role\":\"MALM frame\"},{\"article_number\":\"901.245.34\",\"quantity\":1,\"role\":\"SKORVA centre beam\"},{\"article_number\":\"402.495.41\",\"quantity\":1,\"role\":\"MALM two-box set\"},{\"article_number\":\"501.602.08\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards; a two-box set is one article unit. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The 59 cm internal drawer depth is not extraction travel or the operating outside envelope."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-732469-8-2.pdf",
+      "observed_at": "2026-11-28T21:59:38.630965+00:00",
+      "locator": "AA-732469-8; findings on PDF pages 3, 4, 10, 11; reused bed-use-review-2026-11-28",
+      "excerpt": "Source-review summary, not a verbatim quotation: Two separate boxes, each with four wheels, roll out of the bed side. This is not a fixed telescopic stroke. The intended retrieval side and bounded operating position remain unselected; no numeric clearance adopted. Prior visual inspection covered pages [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] of 12. Entire document via contact sheet This integration reuses that review; no new visual inspection or full-document approval."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+      "observed_at": "2026-11-28T17:43:08.518687+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19175976 / style-review-2026-11-28.json records[15] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19175976, field name\",\"value\":\"MALM Bettgestell hoch mit 2 Schubkästen - weiß/Luröy 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19175976, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19175976, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "78",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "158",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"78 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"158 cm\",\"Gewicht\":\"20.20 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.20",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"78 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"158 cm\",\"Gewicht\":\"20.20 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "25",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"25 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"17.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "17.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 602.494.70 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"602.494.70\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"25 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"17.10 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "139",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"901.245.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"139 cm\",\"Gewicht\":\"3.54 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.54",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"901.245.34\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"139 cm\",\"Gewicht\":\"3.54 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "62",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "104",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 402.495.41 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"402.495.41\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"104 cm\",\"Gewicht\":\"20.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 402.495.41 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"402.495.41\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"62 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"104 cm\",\"Gewicht\":\"20.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "70",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+            "observed_at": "2026-11-28T17:43:08.518687Z",
+            "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "5.29",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+          "observed_at": "2026-11-28T17:43:08.518687Z",
+          "locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"501.602.08\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":6,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"70 cm\",\"Gewicht\":\"5.29 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

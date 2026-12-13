@@ -1,0 +1,179 @@
+{
+  "kind": "draft_clearance_heuristics_research",
+  "observed_on": "2026-11-28",
+  "prepared_at": "2026-11-28T21:12:43.634171+00:00",
+  "prepared_by": "Codex; exact model ID unknown",
+  "based_on_commit": "42ec451810a14399b6e78c33bb535f269d86e95f",
+  "human_review": "pending",
+  "policy_approval": null,
+  "product_approval": null,
+  "sources": [
+    {
+      "id": "nkba_pdf",
+      "title": "Kitchen Planning Guidelines with Access Standards",
+      "source_type": "professional_association_planning_recommendations",
+      "url": "https://media.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf",
+      "final_url": "https://media.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf",
+      "observed_at": "2026-11-28T21:06:45.482968+00:00",
+      "sha256": "sha256:13fc8e06f68c5e3c95843d883b3781e17dfcb56a32811eefc959e2af9a1a4380",
+      "bytes": 7265726,
+      "content_type": "application/pdf",
+      "locators": [
+        "Guideline 8, printed/PDF pages 8–9",
+        "Guideline 9, printed/PDF page 11"
+      ],
+      "exact_excerpts": [
+        "In a seating area where no traffic passes behind a seated diner, allow 32″ (813 mm) of clearance from the counter/table edge to any wall or other obstruction behind the seating area.",
+        "If traffic passes behind the seated diner, allow at least 36″ (914 mm) to edge past.",
+        "If traffic passes behind the seated diner, allow at least 44″ (1118 mm) to walk past.",
+        "Allow a 24″ wide × 18″ deep (610 mm × 457 mm) knee space for each seated diner."
+      ],
+      "supported_scope_and_limits": [
+        "General kitchen/dining recommendations from a document whose code references are based on 2015 IRC/IPC; not claimed to be the latest edition or German law.",
+        "Seating distances are from table/counter edge, including chair area; they are not from the chair back.",
+        "Access-standard recommendations differ and are not satisfied by the proposed chair rule.",
+        "Does not specify or validate RoomCraft back=max(depth,60cm)."
+      ],
+      "pdf_pages_visually_inspected": [
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "baua_asr_pdf",
+      "title": "ASR A1.2 Raumabmessungen und Bewegungsflächen",
+      "source_type": "government_workplace_rule",
+      "url": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A1-2.pdf?__blob=publicationFile",
+      "final_url": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A1-2.pdf?__blob=publicationFile",
+      "observed_at": "2026-11-28T21:06:44.466359+00:00",
+      "sha256": "sha256:3bb2239dbd366a31bb101de041f5d65330d973c938554b0e7a0f9ac5335340c7",
+      "bytes": 1448140,
+      "content_type": "application/pdf;charset=UTF-8",
+      "locators": [
+        "Edition September 2013, last changed GMBl 2022 p. 241",
+        "Section 5.1.1(2), PDF page 5",
+        "Section 5.1.2 and Figure 2, PDF page 6"
+      ],
+      "exact_excerpts": [
+        "Die Bewegungsfläche muss mindestens 1,50 m2 betragen.",
+        "Die Tiefe und die Breite der Bewegungsfläche für Tätigkeiten im Sitzen und Stehen müs- sen mindestens 1,00 m betragen (siehe Abb. 2 und 3)."
+      ],
+      "supported_scope_and_limits": [
+        "Applies within the stated workplace-rule scope; not a household-bedroom default.",
+        "The PDF labels itself an unofficial text; the version announced in GMBl governs.",
+        "Figure 2 shows workspace depth including chair, from working edge to obstruction; not 100cm behind chair.",
+        "Does not validate a 60cm rear strip or certify compliance with area/width/overlap requirements."
+      ],
+      "pdf_pages_visually_inspected": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "ikea_uk_tables",
+      "title": "Dining tables — What to think about when getting a dining table",
+      "source_type": "retailer_general_planning_advice",
+      "url": "https://www.ikea.com/gb/en/cat/dining-tables-21825/",
+      "final_url": "https://www.ikea.com/gb/en/cat/dining-tables-21825/",
+      "observed_at": "2026-11-28T21:06:43.827382+00:00",
+      "sha256": "sha256:e329961f6673acc04563926f5ffa8226020e50752b05cb8366d3b33f4a552546",
+      "bytes": 1225783,
+      "content_type": "text/html; charset=utf-8",
+      "locators": [
+        "How to make sure everyone can fit around your kitchen table",
+        "Consider the position of the dining table legs"
+      ],
+      "exact_excerpts": [
+        "For that, it is estimated that each seat needs 60 centimetres in width.",
+        "Make sure to consider the placement of the table legs."
+      ],
+      "supported_scope_and_limits": [
+        "60cm concerns seat allocation width at a table, not chair pull-back distance.",
+        "No particular German chair dimensions or usability were validated by this guide."
+      ]
+    },
+    {
+      "id": "dunelm_beds",
+      "title": "Your Bed Buying Guide — What size is best for me?",
+      "source_type": "retailer_general_planning_advice",
+      "url": "https://www.dunelm.com/info/buying-guides/beds-buying-guide",
+      "final_url": "https://www.dunelm.com/info/buying-guides/beds-buying-guide",
+      "observed_at": "2026-11-28T21:07:51.395857+00:00",
+      "sha256": "sha256:459353dda228f6f0cda0e918379559869ebd03d14efe15c4f9301930cf04f808",
+      "bytes": 1115616,
+      "content_type": "text/html",
+      "locators": [
+        "Read the room"
+      ],
+      "exact_excerpts": [
+        "Consider the size of your room, making sure there is enough space around the bed to open the door and walk around (we recommend at least 76cm).",
+        "If you’re thinking of getting a bed with storage drawers, there also needs to be enough room for these to be accessible."
+      ],
+      "supported_scope_and_limits": [
+        "General guidance rather than an exact product instruction or accessibility standard.",
+        "Rounding to 80cm and selecting required bed-access sides are RoomCraft proposals.",
+        "No drawer travel, wall-side exception or clearance heuristic is established by the source."
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "id": "fixed_chair_straight_pullback_v1",
+      "formula": "back_cm = max(ceil(assembled_depth_cm * 1 / 1), 60)",
+      "assumed": true,
+      "scope": "Single-user straight backwards translation of a reviewed non-folding, non-swivelling, non-reclining chair; no simultaneous traffic behind.",
+      "source_ids": [
+        "nkba_pdf",
+        "ikea_uk_tables",
+        "baua_asr_pdf"
+      ],
+      "source_relation": "Comparison and limitations only; no source prescribes this formula or the 60cm rear minimum.",
+      "examples": [
+        {
+          "depth_cm": 47,
+          "back_cm": 60,
+          "conditional_table_edge_to_obstruction_cm": 107
+        },
+        {
+          "depth_cm": 49,
+          "back_cm": 60,
+          "conditional_table_edge_to_obstruction_cm": 109
+        },
+        {
+          "depth_cm": 51,
+          "back_cm": 60,
+          "conditional_table_edge_to_obstruction_cm": 111
+        }
+      ],
+      "example_condition": "Chair is wholly outside the table footprint and front flush with its edge.",
+      "validation_status": "not physically validated"
+    },
+    {
+      "id": "ordinary_drawer_with_standing_space_draft",
+      "formula": "front_cm = max(ceil(2 * assembled_depth_cm), 120)",
+      "assumed": true,
+      "scope": "Only after mechanism review establishes maximum travel T <= closed depth D; reserves a bound on T + assumed 60cm standing depth.",
+      "source_ids": [],
+      "source_relation": "Own engineering inequality max(2D,120) >= D+60 for D>=0; no universal travel bound or 60cm standing standard established by this research.",
+      "validation_status": "not physically validated; mechanism evidence required"
+    },
+    {
+      "id": "bed_access_80_draft",
+      "formula": "80cm at each explicitly configured approach/circulation side",
+      "assumed": true,
+      "scope": "Fixed bed; single-user side selection or both long sides for independent two-user access must be explicit; storage mechanism is separate.",
+      "source_ids": [
+        "dunelm_beds"
+      ],
+      "source_relation": "Own upward rounding of general 76cm recommendation; source does not define access-side policy.",
+      "validation_status": "not physically validated"
+    }
+  ],
+  "limits": [
+    "Research only; no candidate, schema or API edits.",
+    "No model calls, participant data, approvals or external writes.",
+    "Blocked/failed search and source requests were not cited as evidence; used sources were retrieved directly.",
+    "No human-body envelope, mobility-aid accessibility, headroom or physical usability certification follows from these recommendations."
+  ]
+}

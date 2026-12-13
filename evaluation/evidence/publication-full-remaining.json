@@ -1,0 +1,25 @@
+{
+  "scope": "development_full_remaining_allowance_remeasurement",
+  "original_eight_artifact_hashes_preserved": {
+    "dev-core-2026-12-04/manifest.json": "sha256:d453d22a240be15240534f36dd7744caafd887c8b2e7b36fbe34602f0746d90d",
+    "dev-core-2026-12-04/requests.jsonl": "sha256:1f1b062f138540d73e234840c01bf8cc1b002bc98aa15f4b4e1f0fda1fd6ed9c",
+    "dev-core-2026-12-04/summary.json": "sha256:eb75015530c2dc606023a8c2b91e9f8d18358445b074a69692d4ef41e91a7e9d",
+    "source-core-2026-12-04/access-side-probes.json": "sha256:88b4bfde6fbcc617c27d6e5c0bcc0b24626693a2d98e00083813261892502df9",
+    "source-core-2026-12-04/diagnostics.json": "sha256:6d4c965946147de82349bedaad36241d11dd3acca369326cf5e9c366ba67e5c3",
+    "source-core-2026-12-04/manifest.json": "sha256:0090123b8b1950f66eb3a54a3237e09103bafd4206701492057b5d8e9091566f",
+    "source-core-2026-12-04/rooms.jsonl": "sha256:f02b0af822273e493a52fbd6e22c218a336c08613b5d4bbd433ce4aab19058a8",
+    "source-core-2026-12-04/summary.json": "sha256:212d1db54d0223264b0b86b7df6f22ce2e2143c8e845254dbfb566bbc03fd9f8"
+  },
+  "new_files": {
+    "dev-core-full-remaining-2026-12-04/comparison.json": "sha256:16c0487d414cb754b6031254a78a888ea9e29978f2e597eb32e985fd24f50a8b",
+    "dev-core-full-remaining-2026-12-04/manifest.json": "sha256:130a67f7355700377a26cbf3e586c02049c76e03e8e8b3f5207d03c2bde9873d",
+    "dev-core-full-remaining-2026-12-04/requests.jsonl": "sha256:5beef0f4911bc113b3c95c91d0201b586017b88dcf8570b00b45dd2b1f428b99",
+    "dev-core-full-remaining-2026-12-04/summary.json": "sha256:f33af51286137596087356f133e4bf0f3f67b11f94f3ddf531340f08621ef322",
+    "validation-full-remaining.json": "sha256:6e254c93c1987c6933bac8d0c68eb6107ff49a86e2bf9f0f0c22a1307ae78709"
+  },
+  "existing_raw_bytes_modified": false,
+  "new_benchmark_requests": 60,
+  "new_model_or_source_calls": 0,
+  "held_out_access": false,
+  "sanitization_changes": []
+}

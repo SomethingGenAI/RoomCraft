@@ -2,6 +2,7 @@ import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '..
 import type { RoomDraft } from '../model/room'
 import { drawFurniture, furnitureKind } from './furniture'
 import { roomIssues } from '../model/validation'
+import { clearanceFields, hasClearances } from '../../furnish/cataloguePreview'
 
 export function floorLayout(room: RoomDraft, width: number, availableHeight?: number) {
   const [w, d] = roomSize(room)
@@ -74,11 +75,36 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     }
   }
   for (const item of ownedRects(room)) {
+    if (item.id !== selected) continue
+    const original = room.owned_items.find(owned => owned.id === item.id)!
+    if (!hasClearances(original)) continue
+    ctx.setLineDash([4, 4]); ctx.fillStyle = '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
+    // Local front/left/back/right rotate with the footprint. Drawing does not decide fit.
+    for (const [side, field] of clearanceFields.entries()) {
+      const distance = original[field]!
+      if (!distance) continue
+      const direction = ((original.placement?.rotation ?? 0) + side * 90) % 360
+      const [x, y, width, depth] = {
+        0: [item.x_cm, item.y_cm + item.d_cm, item.w_cm, distance],
+        90: [item.x_cm - distance, item.y_cm, distance, item.d_cm],
+        180: [item.x_cm, item.y_cm - distance, item.w_cm, distance],
+        270: [item.x_cm + item.w_cm, item.y_cm, distance, item.d_cm],
+      }[direction as 0 | 90 | 180 | 270]
+      ctx.fillRect(X(x), Y(y), width * s, depth * s)
+      ctx.strokeRect(X(x), Y(y), width * s, depth * s)
+    }
+    ctx.setLineDash([])
+  }
+  for (const item of ownedRects(room)) {
     const original = room.owned_items.find(owned => owned.id === item.id)!, kind = furnitureKind(`${item.id} ${item.label}`)
     ctx.save(); ctx.translate(X(item.x_cm + item.w_cm / 2), Y(item.y_cm + item.d_cm / 2))
     ctx.rotate((original.placement?.rotation ?? 0) * Math.PI / 180); ctx.scale(s, s)
     ctx.translate(-original.w_cm / 2, -original.d_cm / 2); ctx.lineWidth = 1.2 / s
-    drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id]); ctx.restore()
+    drawFurniture(ctx, kind, original.w_cm, original.d_cm, room.piece_shapes?.[item.id])
+    if (item.id === selected) {
+      drawAccessSides(ctx, original.w_cm, original.d_cm, s, room.owned_item_info?.[item.id]?.access_sides ?? [])
+    }
+    ctx.restore()
   }
   for (const rect of editableRects(room)) {
     if (room.openings.some(opening => opening.id === rect.id)) continue
@@ -99,4 +125,33 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.beginPath(); ctx.roundRect(X(handle.x) - 5, Y(handle.y) - 5, 10, 10, 3)
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#9497a1'; ctx.lineWidth = 1.3; ctx.stroke()
   }
+}
+
+
+/** Draw feedback in the item's local frame, so the marks rotate with the furniture. */
+function drawAccessSides(ctx: CanvasRenderingContext2D, width: number, depth: number, scale: number, sides: readonly string[]) {
+  const edges = {
+    front: [width / 4, depth, width * .75, depth],
+    left: [0, depth / 4, 0, depth * .75],
+    back: [width / 4, 0, width * .75, 0],
+    right: [width, depth / 4, width, depth * .75],
+  }
+  ctx.strokeStyle = ctx.fillStyle = '#075f9e'
+  ctx.lineWidth = 3 / scale
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  for (const [side, [x0, y0, x1, y1]] of Object.entries(edges)) {
+    if (!sides.includes(side)) continue
+    ctx.moveTo(x0, y0)
+    ctx.lineTo(x1, y1)
+  }
+  ctx.stroke()
+
+  const size = Math.min(6 / scale, width / 5, depth / 5)
+  ctx.beginPath()
+  ctx.moveTo(width / 2, depth - size / 2)
+  ctx.lineTo(width / 2 - size, depth - size * 2)
+  ctx.lineTo(width / 2 + size, depth - size * 2)
+  ctx.closePath()
+  ctx.fill()
 }

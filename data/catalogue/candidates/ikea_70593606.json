@@ -1,0 +1,225 @@
+{
+  "id": "ikea_70593606",
+  "retailer_id": "ikea_de",
+  "variant_id": "70593606",
+  "product_url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+  "title": "RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm",
+  "category": "wardrobe",
+  "style_tags": [
+    "colour_brown",
+    "appearance_walnut_effect"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/radmansoe-kleiderschrank-braun-nussbaumnachbildung__1384140_pe962861_s5.jpg",
+  "image_sha256": "sha256:1093afec3297c1950a4a31b14a8bebbcabab98606da5de11ba5bdf9b85699c85",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+    "observed_at": "2026-11-28T17:42:32.130382Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"705.936.06\",\"name\":\"RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm\",\"width\":\"118 cm\",\"depth\":\"64 cm\",\"height\":\"190 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "118",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "64",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "190",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"118 cm\",\"depth\":\"64 cm\",\"height\":\"190 cm\"},\"assembled_measurements\":{\"Tiefe\":\"64 cm\",\"Höhe\":\"190 cm\",\"Breite\":\"118 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "299",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"299\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+    "observed_at": "2026-11-29T06:51:29.525302+00:00",
+    "locator": "AA-2556564-5-2; PDF pages 31-44; AI visual source interpretation",
+    "excerpt": "Visual interpretation: the sliding-door opening and four drawer fronts share one retrieval face, recorded as canonical front. Source width runs across that face and depth front to back. The sliding leaf does not justify zero clearance for the drawers."
+  },
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Diese Aufbewahrung ist für den allgemeinen Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen gem. EN 16121.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Mit 4 Schubladen, 1 Kleiderstange, 1 Regal und 1 praktischen, platzsparenden Schiebetür, die im geöffneten Zustand den Weg nicht versperren. Ideal für ein kleines Schlafzimmer oder einen engen Flur.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.525302+00:00",
+      "locator": "AA-2556564-5-2; PDF pages 7, 9-10, 29-44; AI visual source interpretation",
+      "excerpt": "Visual interpretation: four drawers on fixed roller runners assembled on pages 35-38; one sliding door with retainers and an included knob on pages 39-44. Stops on pages 29-30 belong to the sliding-door track, not a quantified drawer travel limit. Rod and shelf configuration appears on pages 31-34. No exterior side hook is shown."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/radmansoe-kleiderschrank-braun-nussbaumnachbildung__AA-2556564-5-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.525302+00:00",
+      "locator": "AA-2556564-5-2; PDF pages 2, 23-28; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: wall restraint is required; upright carcass, rear spacers and through-cabinet wall fastening are shown. Page 26 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap interval or overhead allowance is given."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+      "observed_at": "2026-11-28T17:42:32.130382+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70593606 / style-review-2026-11-28.json records[72] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70593606, field name\",\"value\":\"RÅDMANSÖ Kleiderschrank - braun Nussbaumnachbildung 118x64x190 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70593606, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70593606, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_walnut_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"nussbaumnachbildung\",\"normalization\":\"Literal walnut-imitation wording.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "64",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "187",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"187 cm\",\"Gewicht\":\"38.70 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "38.70",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+          "observed_at": "2026-11-28T17:42:32.130382Z",
+          "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"187 cm\",\"Gewicht\":\"38.70 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "64",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "192",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"192 cm\",\"Gewicht\":\"35.90 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "35.90",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+          "observed_at": "2026-11-28T17:42:32.130382Z",
+          "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"64 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"192 cm\",\"Gewicht\":\"35.90 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "63",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "178",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+            "observed_at": "2026-11-28T17:42:32.130382Z",
+            "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"63 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"178 cm\",\"Gewicht\":\"32.40 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "32.40",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/radmansoe-kleiderschrank-braun-nussbaumnachbildung-70593606/",
+          "observed_at": "2026-11-28T17:42:32.130382Z",
+          "locator": "#SEC_measurements-packaging / 705.936.06 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"705.936.06\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"63 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"178 cm\",\"Gewicht\":\"32.40 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -1,0 +1,137 @@
+{
+  "id": "ikea_70492202",
+  "retailer_id": "ikea_de",
+  "variant_id": "70492202",
+  "product_url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+  "title": "FLINTAN Drehstuhl - beige",
+  "category": "chair",
+  "style_tags": [
+    "colour_beige"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/flintan-drehstuhl-beige__1007198_pe825954_s5.jpg",
+  "image_sha256": "sha256:c310ed1ed21949ec50be42e5ba11725c381579b24706439f4447f0807512e02b",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+    "observed_at": "2026-11-28T17:41:24.614208Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"704.922.02\",\"name\":\"FLINTAN Drehstuhl - beige\",\"width\":\"71 cm\",\"depth\":\"71 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "71",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "71",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "114",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"71 cm\",\"depth\":\"71 cm\",\"height\":null},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Tiefe\":\"71 cm\",\"Höhe max.\":\"114 cm\",\"Sitzhöhe max.\":\"58 cm\",\"Sitzhöhe mind.\":\"45 cm\",\"Sitztiefe\":\"49 cm\",\"Sitzbreite\":\"46 cm\",\"Breite\":\"71 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "79.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"79.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Als Ergänzung empfehlen wir KOLON Fußbodenschutz. Verstellbare Sitzhöhe. Automatische Neigungsspannung. Wippmechanismus. Synchronisierter Wippmechanismus. Arretierbarer Wippmechanismus. Stütze im Lendenwirbelbereich. Bezug abnehmbar und waschbar. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Der Stuhl ist für den Bürogebrauch getestet und erfüllt die Anforderungen bezüglich Haltbarkeit und Stabilität gem. EN 1335.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"Exact product details paragraph 7 (1-based scoped paragraph order)\", \"text\": \"Feststellbarer Wippmechanismus: Hält den Stuhl in einer aufrechten Position.\"}, {\"locator\": \"Exact product details paragraph 10 (1-based scoped paragraph order)\", \"text\": \"Sicherheitsfunktion – bei Nichtbenutzung arretieren die Rollen, um den Stuhl sicher an seinem Platz zu halten.\"}, {\"locator\": \"Exact product details paragraph 11 (1-based scoped paragraph order)\", \"text\": \"Zur Entlastung von Armen und Schultern sind Armlehnen separat erhältlich.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+      "observed_at": "2026-11-28T17:41:24.614208+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70492202 / style-review-2026-11-28.json records[71] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70492202, field name\",\"value\":\"FLINTAN Drehstuhl - beige\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "76",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+            "observed_at": "2026-11-28T17:41:24.614208Z",
+            "locator": "#SEC_measurements-packaging / 704.922.02 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"704.922.02\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"14.21 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.21",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/flintan-drehstuhl-beige-70492202/",
+          "observed_at": "2026-11-28T17:41:24.614208Z",
+          "locator": "#SEC_measurements-packaging / 704.922.02 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"704.922.02\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"14.21 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

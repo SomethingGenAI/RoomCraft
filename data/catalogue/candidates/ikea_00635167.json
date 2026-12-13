@@ -1,0 +1,162 @@
+{
+  "id": "ikea_00635167",
+  "retailer_id": "ikea_de",
+  "variant_id": "00635167",
+  "product_url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+  "title": "PINNTORP Stuhl - schwarz lasiert/Kiefer",
+  "category": "chair",
+  "style_tags": [
+    "colour_black",
+    "finish_lasiert"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/pinntorp-stuhl-schwarz-lasiert-kiefer__1508781_pe1009582_s5.jpg",
+  "image_sha256": "sha256:ac25c71ace33a550b0947f2441a068ef13e23140a1297f5281bdc81627f962d5",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+    "observed_at": "2026-11-28T20:53:29.154875Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"006.351.67\",\"name\":\"PINNTORP Stuhl - schwarz lasiert/Kiefer\",\"width\":\"42 cm\",\"depth\":\"49 cm\",\"height\":\"90 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "42",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "49",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "90",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+      "observed_at": "2026-11-28T20:53:29.154875Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"42 cm\",\"depth\":\"49 cm\",\"height\":\"90 cm\"},\"assembled_measurements\":{\"Breite\":\"42 cm\",\"Tiefe\":\"49 cm\",\"Höhe\":\"90 cm\",\"Sitzbreite\":\"42 cm\",\"Sitztiefe\":\"37 cm\",\"Sitzhöhe\":\"45 cm\",\"getestet für\":\"110 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "34.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+      "observed_at": "2026-11-28T20:53:29.154875Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"34.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+      "observed_at": "2026-11-28T20:53:29.154875Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "other_sides_cm": {
+      "left": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {
+      "back": "fixed_chair_straight_pullback_v1"
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-schwarz-lasiert-kiefer__AA-2423708-2-2.pdf",
+      "observed_at": "2026-11-28T20:53:49.716352Z",
+      "locator": "Official assembly manual AA-2423708-2; pages 1–12; AI visual source transcription, not a retailer quotation; fixed-mechanism interpretation and explicit draft policy reference",
+      "excerpt": "{\"source_diagram_observation\": \"Complete assembly sequence shows a fixed chair with a rear backrest and no forward or lateral moving mechanism; see original use_evidence for model-specific observations.\", \"interpretation\": \"Front/left/right mechanical extension is zero in the specified straight rear pull-back use model. This does not establish zero human-use space or desk compatibility.\", \"assumed_rear_use_rule\": \"fixed_chair_straight_pullback_v1\", \"rule_file\": \"data/catalogue/draft-fixed-chair-heuristic.json\", \"status\": \"Unapproved draft assumption; source manual does not prescribe this rear clearance. Physical validation pending.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-schwarz-lasiert-kiefer__AA-2423708-2-2.pdf",
+    "observed_at": "2026-11-28T20:53:49.716352Z",
+    "locator": "Official assembly manual AA-2423708-2; pages 1–12; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"The chair has a fixed rear backrest and an open seat edge opposite it. The source width is the side-to-side envelope; source depth runs from this front to the rear.\",\"interpretation\":\"Canonical front is the open edge opposite the backrest, selected as the required approach side for bare seating. This side classification is not a numerical pull-back clearance, desk-pairing assessment or ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+      "observed_at": "2026-11-28T20:53:29.154875Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Nur für Innenräume geeignet. Um Kratzer zu vermeiden, selbstklebende TRIXIG Bodengleiter ergänzen, die separat erhältlich sind. Zur Montage dieses Stuhls ist ein Schraubendreher mit Einsatz nötig. Ein solcher Schraubendreher ist Bestandteil des (separat erhältlichen) TRIXIG 15-teiligen Werkzeugsatzes. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+      "observed_at": "2026-11-28T20:53:29.154875Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Sitzmöbel sind geprüft und entsprechen den relevanten Normen für Festigkeit und Haltbarkeit. Die Tests simulieren den typischen Gebrauch des Produkts und basieren auf der Nutzung durch Personen mit einem Gewicht von bis zu 110 kg. Dieses Sitzmöbel ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12520 und EN 1022.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/pinntorp-stuhl-schwarz-lasiert-kiefer__AA-2423708-2-2.pdf",
+      "observed_at": "2026-11-28T20:53:49.716352Z",
+      "locator": "Official assembly manual AA-2423708-2; pages 1–12; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1 and 3–12 show four floor-standing legs, fixed slatted back, frame stretchers and a seat joined by screws and dowels. Four brackets screw the seat to the frame. No folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"Page 2 depicts separate cross-head and pointed hand tools; the listed hex key is supplied. The product notes explicitly require a separate screwdriver.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+      "observed_at": "2026-11-28T20:53:29.154875+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00635167 / style-review-2026-11-28.json records[8] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00635167, field name\",\"value\":\"PINNTORP Stuhl - schwarz lasiert/Kiefer\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00635167, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00635167, field material\",\"value\":\"Massivholz\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"finish_lasiert\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"lasiert\",\"normalization\":\"Retain the German retailer finish term without assuming a coating recipe.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "95",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+            "observed_at": "2026-11-28T20:53:29.154875Z",
+            "locator": "#SEC_measurements-packaging / 006.351.67 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"006.351.67\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"3.86 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.86",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/pinntorp-stuhl-schwarz-lasiert-kiefer-00635167/",
+          "observed_at": "2026-11-28T20:53:29.154875Z",
+          "locator": "#SEC_measurements-packaging / 006.351.67 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"006.351.67\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"3.86 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

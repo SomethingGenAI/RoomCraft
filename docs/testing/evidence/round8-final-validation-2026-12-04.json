@@ -1,0 +1,28 @@
+{
+  "code_head": "07f48fe",
+  "code_tree_digest_sha256": "7761eb11b8c22e466527bd8b3ab1d8d1a96b77682592411993ed240d20f07ea6",
+  "code_file_count": 353,
+  "python": {
+    "command": "ROOMCRAFT_TEST_DATABASE_URL=postgresql://localhost:55473/roomcraft_round7_test uv run pytest -q",
+    "passed": 2637,
+    "skipped": 0,
+    "seconds": 160.01
+  },
+  "web": {
+    "node_major": 22,
+    "passed": 222,
+    "files": 16,
+    "build": "passed",
+    "lint": "passed"
+  },
+  "ruff": "passed",
+  "format_files": 241,
+  "schema_json_typescript": "regenerated and fresh",
+  "settings_json": "passed",
+  "whitespace": "passed",
+  "secret_pattern_text_files": 576,
+  "provider_calls_in_final_integration": 0,
+  "held_out_evaluation": false,
+  "temporary_servers_and_browser": "stopped",
+  "tree_scope": "Runtime, tests, schemas, raw data, CI and configuration; documentation excluded"
+}

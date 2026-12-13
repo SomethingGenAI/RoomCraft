@@ -1,0 +1,183 @@
+{
+  "id": "ikea_20599352",
+  "retailer_id": "ikea_de",
+  "variant_id": "20599352",
+  "product_url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+  "title": "LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/lastare-kommode-mit-4-schubladen-weiss__1473016_pe997658_s5.jpg",
+  "image_sha256": "sha256:1eca55b11a08283326758af58d0bfa0dcfd563e828e4d3a671f1039b87b5c5eb",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+    "observed_at": "2026-11-28T17:42:52.635439Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"205.993.52\",\"name\":\"LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm\",\"width\":\"40 cm\",\"depth\":\"42 cm\",\"height\":\"100 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "40",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "42",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "100.7",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "Product JSON-LD plus assembled Maße; selected source height with supplied feet (Höhe mit Füßen 100.7 cm); source axes retained; maximum foot adjustment not established",
+      "excerpt": "{\"json_ld\":{\"width\":\"40 cm\",\"depth\":\"42 cm\",\"height\":\"100 cm\"},\"assembled_measurements\":{\"Breite\":\"40 cm\",\"Tiefe\":\"42 cm\",\"Höhe\":\"100 cm\",\"Höhe mit Füßen\":\"100.7 cm\",\"Schubladenauszug\":\"20.5 cm\",\"Schubladentiefe (innen)\":\"33 cm\",\"Fassungsvermögen\":\"67 l\"}}"
+    }
+  },
+  "price": {
+    "amount": "75",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"75\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Dieses Möbelstück sollte von zwei Personen montiert werden. Die Kommode bietet Platz für ca. 60 mittelgroße T-Shirts. Knöpfe und Griffe sind separat erhältlich. STUK Einsätze, Boxen, Taschen und Kästen sind eine gute Ergänzung. Die vorgebohrten Löcher an der Außenseite der Seitenwände können zum Verbinden mehrerer Korpusse und/oder zur Befestigung von ALTARLIDEN Zubehör verwendet werden. Nicht verwendete Löcher mit den mitgelieferten Abdeckkappen abdecken. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Die Kommode hat 3 tiefe und 1 flache Schublade, sodass du flexibel planen und deine Sachen bestens organisieren kannst.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 20.5 cm. Schubladentiefe (innen): 33 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/lastare-kommode-mit-4-schubladen-weiss__AA-2590407-8-2.pdf",
+      "observed_at": "2026-11-29T06:51:52.556952+00:00",
+      "locator": "ikea_20599352-1 / PDF pages 11, 12, 23, 28, 41, 44 / AI source interpretation, human review pending",
+      "excerpt": "Four pairs of separate cabinet/drawer roller rails attach in pp11-12 and p41. The drawer-control mechanism mounts internally in p23; p44 shows its release and exterior hole caps. Page28 requires levelling with four adjustable feet. Use the exact page measurement Hoehe mit Fuessen 100.7 cm instead of the 100 cm body height; the manual does not dimension the maximum foot adjustment. The exact product page says knobs/handles are sold separately, so this remains an incomplete intended configuration. Added handle geometry/price and full installed height still require review."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+      "observed_at": "2026-11-28T17:42:52.635439+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 20599352 / style-review-2026-11-28.json records[27] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 20599352, field name\",\"value\":\"LASTARE Kommode mit 4 Schubladen - weiß 40x42x100 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "114",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+            "observed_at": "2026-11-28T17:42:52.635439Z",
+            "locator": "#SEC_measurements-packaging / 205.993.52 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.993.52\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"114 cm\",\"Gewicht\":\"26.00 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "26.00",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+          "observed_at": "2026-11-28T17:42:52.635439Z",
+          "locator": "#SEC_measurements-packaging / 205.993.52 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.993.52\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"114 cm\",\"Gewicht\":\"26.00 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "40",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "115",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+            "observed_at": "2026-11-28T17:42:52.635439Z",
+            "locator": "#SEC_measurements-packaging / 205.993.52 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"205.993.52\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"40 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"115 cm\",\"Gewicht\":\"15.32 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.32",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lastare-kommode-mit-4-schubladen-weiss-20599352/",
+          "observed_at": "2026-11-28T17:42:52.635439Z",
+          "locator": "#SEC_measurements-packaging / 205.993.52 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"205.993.52\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"40 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"115 cm\",\"Gewicht\":\"15.32 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

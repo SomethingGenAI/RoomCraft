@@ -1,0 +1,162 @@
+{
+  "id": "ikea_10508625",
+  "retailer_id": "ikea_de",
+  "variant_id": "10508625",
+  "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+  "title": "BILLY Bücherregal - braun Nussbaumnachbildung 40x28x106 cm",
+  "category": "shelf",
+  "style_tags": [
+    "colour_brown",
+    "appearance_walnut_effect"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-braun-nussbaumnachbildung__1590285_pe1038924_s5.jpg",
+  "image_sha256": "sha256:54a1ec40e9f5e9e7174241cbe212e348de655d7f65f14027c9786f123cfff15b",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+    "observed_at": "2026-11-28T17:42:03.759328Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"105.086.25\",\"name\":\"BILLY Bücherregal - braun Nussbaumnachbildung 40x28x106 cm\",\"width\":\"40 cm\",\"depth\":\"28 cm\",\"height\":\"106 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "40",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "28",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "106",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "observed_at": "2026-11-28T17:42:03.759328Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"40 cm\",\"depth\":\"28 cm\",\"height\":\"106 cm\"},\"assembled_measurements\":{\"Breite\":\"40 cm\",\"Tiefe\":\"28 cm\",\"Höhe\":\"106 cm\",\"max. Belastung/Regalboden\":\"14 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "34.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "observed_at": "2026-11-28T17:42:03.759328Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"34.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-10-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "observed_at": "2026-11-28T17:42:03.759328Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "fixed_allowance",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "fixed_storage_front_approach_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf",
+      "observed_at": "2026-11-28T21:42:18.962840+00:00",
+      "locator": "Official manual AA-2287622-4-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [12, 13], configuration pp. [14, 15]; normal-use body mechanisms only; proposed fixed front approach under unapproved policy",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\", \"proposed_human_approach\": {\"prepared_at\": \"2026-11-29T10:37:09.827770+00:00\", \"policy_id\": \"beta_catalogue_policy_proposal_v2\", \"heuristic_id\": \"fixed_storage_front_approach_v1\", \"side\": \"front\", \"allowance_cm\": 60, \"status\": \"Unapproved engineering assumption; not an IKEA measurement or human test.\", \"scope\": \"Single-user retrieval strip in front of the fixed open configuration only. No extra mechanism bound, mounting clearance, body width, standing headroom, accessibility or physical usability is established.\"}}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf",
+    "observed_at": "2026-11-28T21:42:18.962840+00:00",
+    "locator": "Official manual AA-2287622-4-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [12, 13], configuration pp. [14, 15]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "observed_at": "2026-11-28T17:42:03.759328Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Mit 2 versetzbaren Böden. Lässt sich gut mit Fronten in verschiedenen Ausführungen ergänzen. Kann für mehr Aufbewahrungsplatz mit zusätzlichen Böden ergänzt werden. Das Produkt kann dem Recycling oder der Energiegewinnung zugeführt werden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "observed_at": "2026-11-28T17:42:03.759328Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-braun-nussbaumnachbildung__AA-2287622-4-2.pdf",
+      "observed_at": "2026-11-28T21:42:18.962840+00:00",
+      "locator": "Official manual AA-2287622-4-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [12, 13], configuration pp. [14, 15]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two slotted L-brackets are positioned beneath the upper panel at the rear; mark wall through the upper interior and secure from inside the open body.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+      "observed_at": "2026-11-28T17:42:03.759328+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10508625 / style-review-2026-11-28.json records[9] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10508625, field name\",\"value\":\"BILLY Bücherregal - braun Nussbaumnachbildung 40x28x106 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10508625, field color\",\"value\":\"braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10508625, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_walnut_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"nussbaumnachbildung\",\"normalization\":\"Literal walnut-imitation wording.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "39",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "110",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+            "observed_at": "2026-11-28T17:42:03.759328Z",
+            "locator": "#SEC_measurements-packaging / 105.086.25 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"105.086.25\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"39 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"110 cm\",\"Gewicht\":\"14.68 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "14.68",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/billy-buecherregal-braun-nussbaumnachbildung-10508625/",
+          "observed_at": "2026-11-28T17:42:03.759328Z",
+          "locator": "#SEC_measurements-packaging / 105.086.25 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"105.086.25\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"39 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"110 cm\",\"Gewicht\":\"14.68 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

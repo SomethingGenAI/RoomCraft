@@ -1,0 +1,388 @@
+{
+  "version": "product-profile-dev-v1",
+  "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+  "status": "registered_before_ranking; AI-authored labels provisional; not held-out",
+  "scorer_version": "source-relevance-v1",
+  "k": 5,
+  "queries": [
+    {
+      "id": "white_desk",
+      "text": "A simple white desk.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_90493955"
+      ],
+      "required_categories": [
+        "desk"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "black_chair",
+      "text": "A black chair for working at a desk.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_00635167",
+        "ikea_30605423",
+        "ikea_60446786"
+      ],
+      "required_categories": [
+        "chair"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "pine_seat",
+      "text": "A pine stool or bench with a natural wood look.",
+      "coverage": [
+        "category",
+        "material"
+      ],
+      "relevant_product_ids": [
+        "ikea_20611127",
+        "ikea_80485338"
+      ],
+      "required_categories": [
+        "stool",
+        "shoe_storage_bench"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "bamboo_bench",
+      "text": "A bamboo bench.",
+      "coverage": [
+        "category",
+        "material"
+      ],
+      "relevant_product_ids": [
+        "ikea_60549416"
+      ],
+      "required_categories": [
+        "bench"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "upholstered_bed",
+      "text": "An upholstered grey or beige bed.",
+      "coverage": [
+        "category",
+        "construction",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_00571245",
+        "ikea_19564339",
+        "ikea_19627247"
+      ],
+      "required_categories": [
+        "bed"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "green_sofa",
+      "text": "A green upholstered sofa.",
+      "coverage": [
+        "category",
+        "colour",
+        "construction"
+      ],
+      "relevant_product_ids": [
+        "ikea_79561663"
+      ],
+      "required_categories": [
+        "sofa"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "yellow_seating",
+      "text": "A yellow armchair or pouf.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_00613165",
+        "ikea_90570246"
+      ],
+      "required_categories": [
+        "armchair",
+        "pouf"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "oak_effect_table",
+      "text": "A table with an oak effect finish.",
+      "coverage": [
+        "category",
+        "appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_40431535",
+        "ikea_50319029",
+        "ikea_70319028",
+        "ikea_90540706"
+      ],
+      "required_categories": [
+        "side_table",
+        "coffee_table"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "real_oak_armchair",
+      "text": "An oak armchair. Real oak is different from an oak effect finish.",
+      "coverage": [
+        "category",
+        "material",
+        "ambiguity"
+      ],
+      "relevant_product_ids": [
+        "ikea_40517906",
+        "ikea_60506898"
+      ],
+      "required_categories": [
+        "armchair"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "walnut_veneer_table",
+      "text": "A walnut veneer coffee table.",
+      "coverage": [
+        "category",
+        "surface"
+      ],
+      "relevant_product_ids": [
+        "ikea_70239710"
+      ],
+      "required_categories": [
+        "coffee_table"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "birch_stool",
+      "text": "A birch stool.",
+      "coverage": [
+        "category",
+        "material"
+      ],
+      "relevant_product_ids": [
+        "ikea_60416925"
+      ],
+      "required_categories": [
+        "stool"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "white_storage",
+      "text": "White shoe storage or a white shoe storage bench.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_30152638",
+        "ikea_70152702"
+      ],
+      "required_categories": [
+        "shoe_rack",
+        "shoe_storage_bench"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "black_rail",
+      "text": "A black freestanding clothes rail.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_40177233"
+      ],
+      "required_categories": [
+        "clothes_rail"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "white_lamp",
+      "text": "A floor lamp with a sourced white colour label.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_00321317",
+        "ikea_00541526",
+        "ikea_10430368",
+        "ikea_10559257",
+        "ikea_20404095",
+        "ikea_30405042",
+        "ikea_40477726",
+        "ikea_60163862",
+        "ikea_80405073",
+        "ikea_90303106"
+      ],
+      "required_categories": [
+        "floor_lamp"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "red_armchair",
+      "text": "A red armchair.",
+      "coverage": [
+        "category",
+        "colour"
+      ],
+      "relevant_product_ids": [
+        "ikea_50521682"
+      ],
+      "required_categories": [
+        "armchair"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "light_neutral_room",
+      "text": "Scandinavian inspired: a white desk, a pale chair and a white floor lamp.",
+      "coverage": [
+        "style_proxy",
+        "multi_category"
+      ],
+      "relevant_product_ids": [
+        "ikea_00321317",
+        "ikea_00541526",
+        "ikea_10430368",
+        "ikea_10559257",
+        "ikea_10576718",
+        "ikea_10605424",
+        "ikea_20404095",
+        "ikea_30405042",
+        "ikea_40477726",
+        "ikea_60163862",
+        "ikea_80405073",
+        "ikea_90303106",
+        "ikea_90493955"
+      ],
+      "required_categories": [
+        "desk",
+        "chair",
+        "floor_lamp"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "dark_room",
+      "text": "A dark industrial inspired room: a black desk, chair and table.",
+      "coverage": [
+        "style_proxy",
+        "multi_category"
+      ],
+      "relevant_product_ids": [
+        "ikea_00104291",
+        "ikea_00582442",
+        "ikea_00635167",
+        "ikea_20569977",
+        "ikea_30500355",
+        "ikea_30605423",
+        "ikea_40104294",
+        "ikea_40619882",
+        "ikea_59417252",
+        "ikea_60446786",
+        "ikea_69416884",
+        "ikea_80104268",
+        "ikea_80507627"
+      ],
+      "required_categories": [
+        "desk",
+        "chair",
+        "side_table",
+        "coffee_table"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "wood_unspecified",
+      "text": "Something wooden for sitting; no exact wood species specified.",
+      "coverage": [
+        "ambiguity",
+        "material",
+        "category"
+      ],
+      "relevant_product_ids": [
+        "ikea_20576162",
+        "ikea_20611127",
+        "ikea_40517906",
+        "ikea_60416925",
+        "ikea_60506898",
+        "ikea_60549416",
+        "ikea_80485338"
+      ],
+      "required_categories": [
+        "stool",
+        "bench",
+        "armchair",
+        "shoe_storage_bench"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Exact source category and literal attribute tags; style-inspired queries use a disclosed source-fact proxy, not aesthetic ground truth."
+    },
+    {
+      "id": "unknown_material",
+      "text": "A certified recycled resin desk; do not assume missing material facts.",
+      "coverage": [
+        "missing_attributes",
+        "unsupported_material"
+      ],
+      "relevant_product_ids": [],
+      "required_categories": [],
+      "label_status": "ai_authored_provisional",
+      "rationale": "No source-backed relevance labels for the unsupported attribute/category. Unscorable: human review required; returning candidates is not proof they possess the attribute."
+    },
+    {
+      "id": "unknown_style",
+      "text": "Authentic Art Deco wardrobe; do not invent a style label or missing category.",
+      "coverage": [
+        "missing_attributes",
+        "unsupported_style",
+        "category"
+      ],
+      "relevant_product_ids": [],
+      "required_categories": [],
+      "label_status": "ai_authored_provisional",
+      "rationale": "No source-backed relevance labels for the unsupported attribute/category. Unscorable: human review required; returning candidates is not proof they possess the attribute."
+    }
+  ]
+}

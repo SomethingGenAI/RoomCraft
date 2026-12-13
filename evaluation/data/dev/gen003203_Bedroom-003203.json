@@ -1,0 +1,247 @@
+{
+  "kind": "dataset_derived_synthetic",
+  "partition": "dev",
+  "source_id": "gen003203_Bedroom-003203",
+  "source_url": "https://huggingface.co/datasets/Spatial1ntelligence/synthetic-bedroom-layouts",
+  "source_revision": "25e84b957e096691dc93531856561cc0c351ee37",
+  "licence": "CC-BY-4.0",
+  "adapter_version": "bedroom-room-1",
+  "source_hashes": {
+    "boxes.npz": "sha256:1a852f45897be13f8ae301b2f0085dc8300de7d27879b2822e8018fb2f35fe21",
+    "shell.npz": "sha256:5858054212aaa32e571d31fcdb73a765ea7095af9b91ac5da3ef97cffc61e571"
+  },
+  "room": {
+    "schema_version": "1.0",
+    "id": "hf_gen003203",
+    "revision": 1,
+    "name": null,
+    "ceiling_height_cm": 262,
+    "outline": [
+      {
+        "x_cm": 0,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 384,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 384,
+        "y_cm": 424
+      },
+      {
+        "x_cm": 0,
+        "y_cm": 424
+      }
+    ],
+    "openings": [
+      {
+        "id": "entry",
+        "wall": 2,
+        "offset_cm": 35,
+        "width_cm": 90,
+        "kind": "door",
+        "hinge": "start",
+        "swing": "inward"
+      },
+      {
+        "id": "window_0",
+        "wall": 0,
+        "offset_cm": 164,
+        "width_cm": 178,
+        "kind": "window",
+        "sill_height_cm": 90
+      },
+      {
+        "id": "window_1",
+        "wall": 1,
+        "offset_cm": 273,
+        "width_cm": 112,
+        "kind": "window",
+        "sill_height_cm": 90
+      }
+    ],
+    "obstacles": [],
+    "sloped_zones": [],
+    "keep_free_zones": [],
+    "owned_items": []
+  },
+  "source_items": [
+    {
+      "index": 0,
+      "category": "single_bed",
+      "asset_id": "B0718WYQ8D",
+      "centre_m": [
+        0.937250018119812,
+        0.4023999869823456,
+        -0.725849986076355
+      ],
+      "half_extents_m": [
+        0.49904999136924744,
+        0.4023999869823456,
+        0.9814500212669373
+      ],
+      "yaw_rad": 4.71238899230957,
+      "domain_rotation": 90,
+      "support": "floor"
+    },
+    {
+      "index": 1,
+      "category": "nightstand",
+      "asset_id": "B07B4W2FFY",
+      "centre_m": [
+        1.6964000463485718,
+        0.30375000834465027,
+        -1.5535999536514282
+      ],
+      "half_extents_m": [
+        0.2605000138282776,
+        0.30375000834465027,
+        0.2222999930381775
+      ],
+      "yaw_rad": 4.71238899230957,
+      "domain_rotation": 90,
+      "support": "floor"
+    },
+    {
+      "index": 2,
+      "category": "wardrobe",
+      "asset_id": "B07GFRY6WF",
+      "centre_m": [
+        -1.6509000062942505,
+        1.0,
+        0.6884378790855408
+      ],
+      "half_extents_m": [
+        0.8849499821662903,
+        1.0,
+        0.23989999294281006
+      ],
+      "yaw_rad": 1.5707963705062866,
+      "domain_rotation": 270,
+      "support": "floor"
+    },
+    {
+      "index": 3,
+      "category": "desk",
+      "asset_id": "B082YNHQLX",
+      "centre_m": [
+        -0.1076049953699112,
+        0.3700000047683716,
+        1.7817000150680542
+      ],
+      "half_extents_m": [
+        0.6949999928474426,
+        0.3700000047683716,
+        0.29989999532699585
+      ],
+      "yaw_rad": 3.1415927410125732,
+      "domain_rotation": 180,
+      "support": "floor"
+    },
+    {
+      "index": 4,
+      "category": "bookshelf",
+      "asset_id": "B07GP6DMDF",
+      "centre_m": [
+        -0.8056350946426392,
+        0.5333999991416931,
+        -1.9502999782562256
+      ],
+      "half_extents_m": [
+        0.33000001311302185,
+        0.5333999991416931,
+        0.15230000019073486
+      ],
+      "yaw_rad": 0.0,
+      "domain_rotation": 0,
+      "support": "floor"
+    },
+    {
+      "index": 5,
+      "category": "cabinet",
+      "asset_id": "B07PYKJYLQ",
+      "centre_m": [
+        -1.694599986076355,
+        0.6273499727249146,
+        -1.3110413551330566
+      ],
+      "half_extents_m": [
+        0.351749986410141,
+        0.6273499727249146,
+        0.19930000603199005
+      ],
+      "yaw_rad": 1.5707963705062866,
+      "domain_rotation": 270,
+      "support": "floor"
+    },
+    {
+      "index": 6,
+      "category": "shelf",
+      "asset_id": "B07TTY3FYP",
+      "centre_m": [
+        0.5871594548225403,
+        0.43814998865127563,
+        -1.9426000118255615
+      ],
+      "half_extents_m": [
+        0.20829999446868896,
+        0.43814998865127563,
+        0.1462000012397766
+      ],
+      "yaw_rad": 0.0,
+      "domain_rotation": 0,
+      "support": "floor"
+    },
+    {
+      "index": 7,
+      "category": "chair",
+      "asset_id": "B07JJ8XDLC",
+      "centre_m": [
+        -0.04450937733054161,
+        0.38989999890327454,
+        1.0648829936981201
+      ],
+      "half_extents_m": [
+        0.2698499858379364,
+        0.38989999890327454,
+        0.2849999964237213
+      ],
+      "yaw_rad": 0.0,
+      "domain_rotation": 0,
+      "support": "floor"
+    },
+    {
+      "index": 8,
+      "category": "pendant_lamp",
+      "asset_id": "B07DBHKFZP",
+      "centre_m": [
+        -0.4936533570289612,
+        2.4948837757110596,
+        0.05370603874325752
+      ],
+      "half_extents_m": [
+        0.09854999929666519,
+        0.12714999914169312,
+        0.09745000302791595
+      ],
+      "yaw_rad": 0.0,
+      "domain_rotation": 0,
+      "support": "elevated"
+    }
+  ],
+  "source_dimensions_cm": [
+    384.92,
+    424.98,
+    262.2033728603551
+  ],
+  "transformations": [
+    "Source X/Z become domain x/y; source Y is height; shift source minimum X/Z to zero.",
+    "Floor room extents/ceiling and door width to cm; round door offset to nearest cm.",
+    "Expand window intervals outward to whole cm; floor sill height. No boundary clamping.",
+    "Inward swing and high-coordinate hinge come from source code, not measurements.",
+    "Source positive yaw faces +X: domain rotation is negative yaw in degrees modulo 360.",
+    "Store source items separately; none becomes owned furniture automatically.",
+    "Quantized rooms are synthetic derivatives, not exact original-layout checker results."
+  ]
+}
