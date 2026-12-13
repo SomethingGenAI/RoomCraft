@@ -59,7 +59,16 @@
 .design-samples > p { font-size: 12px; color: #555; margin: 4px 0 12px; }
 .design-sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .design-sample-grid article { min-width: 0; }
-.theme-editor .design-sample-grid button { display: block; width: 100%; padding: 5px; background: white; text-align: left; }
+.theme-editor .design-sample-grid .design-sample-apply { display: block; width: 100%; padding: 5px; background: white; text-align: left; }
+.theme-editor .design-sample-download { width: 100%; margin-top: 5px; font-size: 11px; }
+.theme-editor .design-agent-button { width: 100%; white-space: normal; }
+.design-samples textarea { width: 100%; min-height: 120px; font: 12px/1.5 monospace; }
+.saved-designs { padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+.saved-designs label { margin-bottom: 10px; }
+.saved-design-preview { display: flex; align-items: center; justify-content: center; gap: 12px; height: 100px; border-radius: 4px; font: 32px Georgia, serif; }
+.saved-design-preview > span { width: 24px; height: 36px; border-radius: 12px; }
+.theme-editor .saved-design-add { min-height: 143px; width: 100%; border: 2px dashed #888; align-self: start; }
+.saved-design-add > span { display: block; font-size: 44px; line-height: 1.5; }
 .design-sample-grid strong { display: block; padding: 5px 3px 0; font-size: 13px; }
 .design-sample-description { display: block; padding: 2px 3px 5px; color: #555; font-size: 11px; line-height: 1.4; }
 .design-sample-grid a { display: block; padding: 3px; font-size: 10px; text-decoration: underline; color: #555; }
@@ -87,16 +96,12 @@
 [data-sample=atelier] .sample-copy { left: 55%; font-family: Georgia, serif; font-weight: 400; letter-spacing: -.3px; }
 [data-sample=atelier] .sample-copy i { background: transparent; border: 1px solid var(--sample-accent); border-radius: 0; }
 .design-sample-credit { display: block; padding: 3px; font-size: 10px; color: #555; }
-[data-sample=oaklight] img { border: 4px solid #dfc59c; border-radius: 1px; }
-[data-sample=oaklight] .sample-copy, [data-sample=walnut] .sample-copy, [data-sample=cabin] .sample-copy, [data-sample=midcentury] .sample-copy { font-family: Georgia, serif; font-weight: 400; }
-[data-sample=walnut] { background: #30231d; color: #f5ebdb; }
-[data-sample=walnut] img { border-radius: 20px 2px 2px 2px; border-bottom: 4px solid #d8b27b; }
-[data-sample=walnut] .sample-copy i { background: #d8b27b; }
-[data-sample=japandi] img, [data-sample=cabin] img { left: 7px; right: auto; width: 43%; border: 4px solid #d7c8aa; border-radius: 0; }
-[data-sample=japandi] .sample-copy, [data-sample=cabin] .sample-copy { left: 55%; }
-[data-sample=cabin] .sample-nav { color: #35533b; }
-[data-sample=midcentury] img { border-radius: 50% 50% 2px 2px; border: 3px solid #ead8b9; }
-
+[data-sample=oaklight] img, [data-sample=walnut] img, [data-sample=cabin] img { border: 0; border-radius: 5px; }
+[data-sample=japandi] img { left: 7px; right: auto; width: 43%; border-radius: 5px; }
+[data-sample=japandi] .sample-copy { left: 55%; }
+[data-sample=midcentury] .sample-copy { top: 16px; left: 8px; font-size: 9px; }
+[data-sample=midcentury] img { top: 46px; left: 7px; width: calc(100% - 14px); height: 45px; border-radius: 4px; }
+[data-sample=midcentury] .sample-copy i { position: absolute; left: 90px; top: 0; }
 /* Restore Main's light surfaces as well as its brown/cream token values.
    Layout and type remain those of the stacked PR #80 experiment. */
 :root[data-color-base=main] .top { background: white; color: var(--ink); border-bottom: 1px solid var(--line); }

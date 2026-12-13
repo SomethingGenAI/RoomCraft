@@ -61,10 +61,10 @@ export function loadColorsCsv(source: string): { colors: Colors; overrides: Over
   return result
 }
 
-export function downloadColors(colors: Colors, overrides: Overrides, base: string, design?: DesignId): void {
+export function downloadColors(colors: Colors, overrides: Overrides, base: string, design?: DesignId, filename = 'roomcraft-changed-colors.csv'): void {
   const url = URL.createObjectURL(new Blob([colorsCsv(colors, overrides, base, design)], { type: 'text/csv;charset=utf-8' }))
   const link = document.createElement('a')
-  link.href = url; link.download = 'roomcraft-changed-colors.csv'; link.hidden = true
+  link.href = url; link.download = filename; link.hidden = true
   document.body.append(link); link.click(); link.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

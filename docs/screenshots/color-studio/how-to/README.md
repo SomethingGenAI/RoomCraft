@@ -1,5 +1,23 @@
 # Color Studio benutzen
 
+## Eigene Designs speichern
+
+Unter **Your designs** optional einen Namen eingeben und die große **+**-Kachel
+anklicken. Sie speichert Farben, Komponentenänderungen und das Layout lokal.
+Beliebig weitere Designs hinzufügen; eine gespeicherte Kachel lädt ihren Stand
+wieder. **Download CSV** sichert ihn als Datei, **Delete** entfernt die Kachel.
+
+![Eigene Designs und die Plus-Kachel](06-your-designs.png)
+
+## Eigenes Design vom Agenten
+
+**Tell your agent to come up with a design** kopiert den fertigen Prompt.
+Nach **Prompt copied** beim Agenten einfügen. Die erstellte CSV anschließend
+mit **Load colors** laden. Unter jedem Beispiel lädt **Download CSV** genau
+dieses Design herunter, ohne die aktuelle Auswahl zu ändern.
+
+![Prompt kopieren und fertige Design-CSVs herunterladen](05-agent-prompt-and-samples.png)
+
 ## 1. Design auswählen
 
 **Edit Colors** öffnen. Oben ein Designbeispiel anklicken.

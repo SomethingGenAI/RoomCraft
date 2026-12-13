@@ -1,5 +1,28 @@
 # Decisions
 
+## 13 December 2026: personal design library and revised timber collection (Dennis request)
+
+Your designs stores named snapshots in browser localStorage through the validated
+CSV contract. The sample-sized plus tile captures colors, component overrides,
+base and layout; saved tiles restore them through existing undo history. Multiple
+snapshots can be exported or deleted. Storage failure is reported without a
+success claim. Clearing browser storage removes this local library.
+
+The last five timber samples were revised after Dennis rejected the first visual
+direction: bright backgrounds, RoomCraft blue/tan or restrained sage accents,
+consistent sans-serif type and unframed room photography. Thick faux-wood frames,
+decorative grain, dark headers and novelty image shapes were removed. The first
+five sample definitions and layouts are unchanged. Existing IDs remain loadable.
+
+## 13 December 2026: portable design samples and clipboard prompt (Dennis request)
+
+Each of the ten design cards can download a named CSV without changing the
+current design. The existing validated loader restores its layout and colors.
+A clipboard button supplies an external design-agent prompt with the supported
+CSV contract, known layout IDs and theme tokens. Copy confirmation follows a
+successful clipboard write; denied access exposes selectable text instead.
+This is a user-operated design handoff, with no product agent or backend changes.
+
 ## 13 December 2026: five additional timber designs (Dennis request)
 
 The draft studio now has ten samples. The five additional original RoomCraft

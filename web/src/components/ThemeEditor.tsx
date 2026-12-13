@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { ColorWheel } from './ColorWheel'
 import { DesignSamples } from './DesignSamples'
+import { SavedDesigns } from './SavedDesigns'
 import { designPresets, isDesignId, type DesignId } from './designPresets'
 import { downloadColors, loadColorsCsv } from './exportColors'
 import { colorProperties, componentSelector, computedHex, readOverrides, type ColorProperty, type Overrides } from './componentColors'
@@ -175,6 +176,7 @@ export function ThemeEditor() {
         const preset = designPresets.find(item => item.id === id)!
         commit({ colors: { ...preset.colors }, base: 'pr80', overrides: {}, design: id })
       }} />
+      <SavedDesigns current={config} onChoose={commit} />
       <div className="theme-toolbar"><button type="button" disabled={!history.past.length} onClick={undo}>Undo</button><button type="button" disabled={!history.future.length} onClick={redo}>Redo</button><button type="button" onClick={() => downloadColors(config.colors, config.overrides, config.base, config.design)}>Export colors</button><span role="status">{saved ? 'Saved locally' : 'Preview only: storage unavailable'}</span></div>
       <button type="button" onClick={() => fileInput.current?.click()}>Load colors</button>
       <input ref={fileInput} className="sr-only" tabIndex={-1} aria-label="Load color CSV" type="file" accept=".csv,text/csv" onChange={async event => {
