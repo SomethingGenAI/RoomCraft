@@ -1,0 +1,70 @@
+/* Fixed editor colours keep controls readable even when the preview palette is changed. */
+.theme-launch { position: fixed; right: 18px; bottom: 18px; z-index: 100; padding: 9px 16px; border: 1px solid #c8c8c8; background: #fff; color: #242424; border-radius: 24px; box-shadow: 0 3px 16px #0002; font-size: 13px; }
+.theme-editor { position: fixed; z-index: 10002; margin: 0; width: min(432px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 20px; border: 1px solid #ccc; border-radius: 16px; background: #fff; color: #242424; box-shadow: 0 16px 70px #0004; font: 14px/1.5 system-ui, sans-serif; }
+.theme-editor::backdrop { background: transparent; }
+.theme-editor header, .theme-palette > div:first-child, .theme-resets, .theme-current { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.theme-editor h2 { margin: 0; font-size: 22px; }
+.theme-editor header p, .theme-note { color: #555; font-size: 12px; }
+.theme-editor button { color: #242424; background: #f7f7f7; border: 1px solid #ccc; border-radius: 6px; padding: 6px 9px; font-size: 12px; }
+.theme-editor button:hover { background: #e8e8e8; }
+.theme-editor :focus-visible { outline: 2px solid #265cc5; outline-offset: 2px; }
+.theme-status { color: #46513a; font-size: 12px; margin: 10px 0; }
+.theme-resets { margin-bottom: 16px; }
+.theme-editor label { display: grid; gap: 4px; font-size: 12px; flex: 1; min-width: 0; }
+.theme-editor select, .theme-editor input { font: inherit; background: white; color: #242424; border: 1px solid #aaa; border-radius: 6px; padding: 7px; width: 100%; min-width: 0; }
+.theme-current { margin: 12px 0; }
+.theme-editor input[type=color] { height: 44px; padding: 3px; cursor: pointer; }
+.theme-editor input[aria-invalid=true] { border-color: #b82020; }
+.theme-editor h3 { margin-bottom: 6px; }
+.theme-selection { margin: 12px 0; font-weight: 600; }
+.theme-palette { border-top: 1px solid #ddd; padding: 12px 0; }
+.theme-palette h4 { margin: 0; font-size: 13px; }
+.theme-swatches { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.theme-swatches button { flex: 1 1 58px; padding: 3px; background: white; }
+.theme-swatches span { display: block; height: 30px; border-radius: 3px; border: 1px solid #0002; }
+.theme-swatches code { display: block; font-size: 9px; margin-top: 3px; }
+.theme-wheel { width: 184px; height: 184px; border-radius: 50%; position: relative; margin: 16px auto; touch-action: none; cursor: crosshair; background: radial-gradient(circle, white 0%, transparent 70%), conic-gradient(from 90deg, red, yellow, lime, cyan, blue, magenta, red); }
+.theme-wheel-shade { position: absolute; inset: 0; border-radius: inherit; background: black; pointer-events: none; }
+.theme-wheel-cursor { position: absolute; width: 14px; height: 14px; border: 2px solid white; box-shadow: 0 0 0 1px #222; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.theme-rgb { display: flex; gap: 8px; margin-top: 10px; }
+.theme-target { position: fixed; z-index: 10001; pointer-events: none; border: 2px solid #13bd54; background: #13bd541a; box-shadow: 0 0 0 1px white; }
+.theme-drag { cursor: grab; touch-action: none; user-select: none; }
+.theme-drag:active { cursor: grabbing; }
+.theme-toolbar { display: flex; align-items: center; gap: 8px; padding-block: 12px; font-size: 11px; }
+.theme-toolbar span { margin-left: auto; }
+.theme-editor button:disabled { opacity: .45; cursor: default; }
+.theme-editor button[aria-pressed=true] { border-color: #198444; background: #e6f4ea; }
+.theme-selection { overflow-wrap: anywhere; }
+.theme-window { position: fixed; z-index: 10002; min-width: min(280px, calc(100vw - 16px)); min-height: 180px; }
+.theme-window .theme-editor { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; max-height: none; }
+.theme-resize { position: absolute; z-index: 2; touch-action: none; }
+.theme-resize-n, .theme-resize-s { height: 8px; left: 10px; right: 10px; cursor: ns-resize; }
+.theme-resize-n { top: -4px; }.theme-resize-s { bottom: -4px; }
+.theme-resize-e, .theme-resize-w { width: 8px; top: 10px; bottom: 10px; cursor: ew-resize; }
+.theme-resize-e { right: -4px; }.theme-resize-w { left: -4px; }
+.theme-resize-ne, .theme-resize-se, .theme-resize-sw, .theme-resize-nw { width: 16px; height: 16px; }
+.theme-resize-ne { top: -4px; right: -4px; cursor: nesw-resize; }
+.theme-resize-se { bottom: -4px; right: -4px; cursor: nwse-resize; }
+.theme-resize-sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
+.theme-resize-nw { top: -4px; left: -4px; cursor: nwse-resize; }
+.theme-resize:focus-visible { outline: 2px solid #265cc5; }
+.theme-toolbar { flex-wrap: wrap; }
+.theme-resets { flex-wrap: wrap; }
+.theme-recent { margin: 8px 0 14px; }
+.theme-recent .theme-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.theme-recent-empty { height: 52px; border: 1px dashed #ccc; border-radius: 6px; }
+
+/* Restore Main's light surfaces as well as its brown/cream token values.
+   Layout and type remain those of the stacked PR #80 experiment. */
+:root[data-color-base=main] .top { background: white; color: var(--ink); border-bottom: 1px solid var(--line); }
+:root[data-color-base=main] .brand-mark { background: #392c22; color: white; }
+:root[data-color-base=main] .site-footer { background: transparent; color: var(--muted); border-top: 1px solid var(--line); }
+:root[data-color-base=main] .site-footer strong { color: var(--ink); }
+:root[data-color-base=main] .welcome { background: transparent; color: var(--ink); }
+:root[data-color-base=main] .welcome::after { background: transparent; }
+:root[data-color-base=main] .welcome h1 { color: var(--ink); }
+:root[data-color-base=main] .welcome p { color: var(--muted); }
+:root[data-color-base=main] .welcome-actions .primary { background: var(--accent); color: white; }
+:root[data-color-base=main] .welcome-actions .primary:hover { background: var(--accent-dark); }
+:root[data-color-base=main] .steps button[aria-current=step] { color: var(--accent-dark); border-color: var(--accent); }
+:root[data-color-base=main] .steps button[aria-current=step] span { color: white; background: var(--accent); border-color: var(--accent); }

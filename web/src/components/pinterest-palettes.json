@@ -1,0 +1,561 @@
+﻿[
+    {
+        "name":  "Bedroom · Warm neutrals",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            212,
+                            75,
+                            230,
+                            75,
+                            248,
+                            75,
+                            266,
+                            75,
+                            285,
+                            75
+                        ],
+        "colors":  [
+                       "#dfcdba",
+                       "#c5ad99",
+                       "#b19783",
+                       "#8d6a51",
+                       "#50311b"
+                   ]
+    },
+    {
+        "name":  "Bedroom · Sage + cream",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            212,
+                            135,
+                            230,
+                            135,
+                            248,
+                            135,
+                            266,
+                            135,
+                            285,
+                            135
+                        ],
+        "colors":  [
+                       "#8a8a73",
+                       "#b5b29f",
+                       "#e2d7ca",
+                       "#d4bba4",
+                       "#b59c84"
+                   ]
+    },
+    {
+        "name":  "Bedroom · Blush + beige",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            212,
+                            194,
+                            230,
+                            194,
+                            248,
+                            194,
+                            266,
+                            194,
+                            285,
+                            194
+                        ],
+        "colors":  [
+                       "#c49683",
+                       "#dbbcb0",
+                       "#d4c2b2",
+                       "#cab29f",
+                       "#a88f79"
+                   ]
+    },
+    {
+        "name":  "Bedroom · Dusty blue + ivory",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            212,
+                            249,
+                            230,
+                            249,
+                            248,
+                            249,
+                            266,
+                            249,
+                            285,
+                            249
+                        ],
+        "colors":  [
+                       "#798285",
+                       "#aeb0af",
+                       "#e6d9cd",
+                       "#d2c7bb",
+                       "#bfb2a3"
+                   ]
+    },
+    {
+        "name":  "Bedroom · Terracotta + brown",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            212,
+                            309,
+                            230,
+                            309,
+                            248,
+                            309,
+                            266,
+                            309,
+                            285,
+                            309
+                        ],
+        "colors":  [
+                       "#a8643f",
+                       "#bf8b6c",
+                       "#cbad93",
+                       "#8e6750",
+                       "#50321d"
+                   ]
+    },
+    {
+        "name":  "Green interiors · six swatches",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            495,
+                            100,
+                            543,
+                            100,
+                            495,
+                            150,
+                            543,
+                            150,
+                            495,
+                            202,
+                            543,
+                            202
+                        ],
+        "colors":  [
+                       "#f4f0d6",
+                       "#e5d3a6",
+                       "#cb9d6f",
+                       "#b66824",
+                       "#5c6736",
+                       "#434329"
+                   ]
+    },
+    {
+        "name":  "Olive green + walnut + cream",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            700,
+                            100,
+                            700,
+                            220,
+                            700,
+                            320
+                        ],
+        "colors":  [
+                       "#4f472b",
+                       "#5b3d26",
+                       "#cebfb0"
+                   ]
+    },
+    {
+        "name":  "Deep mocha · warm walnut · taupe · ivory · sand",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            900,
+                            90,
+                            1025,
+                            70,
+                            1025,
+                            180,
+                            900,
+                            270,
+                            1025,
+                            285
+                        ],
+        "colors":  [
+                       "#3f3028",
+                       "#6f5746",
+                       "#a49385",
+                       "#e9e0d3",
+                       "#d1c0af"
+                   ]
+    },
+    {
+        "name":  "Bedroom detail · Warm neutrals",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            1242,
+                            25,
+                            1270,
+                            25,
+                            1296,
+                            25,
+                            1323,
+                            25,
+                            1351,
+                            25
+                        ],
+        "colors":  [
+                       "#e0ceba",
+                       "#c7ae9b",
+                       "#b29785",
+                       "#8c6953",
+                       "#52321d"
+                   ]
+    },
+    {
+        "name":  "Bedroom detail · Sage + cream",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            1242,
+                            105,
+                            1270,
+                            105,
+                            1296,
+                            105,
+                            1323,
+                            105,
+                            1351,
+                            105
+                        ],
+        "colors":  [
+                       "#888a73",
+                       "#b7b3a0",
+                       "#e2d6ca",
+                       "#d4bba5",
+                       "#b69c84"
+                   ]
+    },
+    {
+        "name":  "Bedroom detail · Blush + beige",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            1242,
+                            194,
+                            1270,
+                            194,
+                            1296,
+                            194,
+                            1323,
+                            194,
+                            1351,
+                            194
+                        ],
+        "colors":  [
+                       "#c49684",
+                       "#dabdb1",
+                       "#d5c2b3",
+                       "#cab19d",
+                       "#a88f79"
+                   ]
+    },
+    {
+        "name":  "Bedroom detail · Dusty blue + ivory",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            1242,
+                            279,
+                            1270,
+                            279,
+                            1296,
+                            279,
+                            1323,
+                            279,
+                            1351,
+                            279
+                        ],
+        "colors":  [
+                       "#798386",
+                       "#afb1b0",
+                       "#e6dace",
+                       "#d2c7bc",
+                       "#c1b3a4"
+                   ]
+    },
+    {
+        "name":  "Bedroom detail · Terracotta + brown",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            1242,
+                            344,
+                            1270,
+                            344,
+                            1296,
+                            344,
+                            1323,
+                            344,
+                            1351,
+                            344
+                        ],
+        "colors":  [
+                       "#a6643c",
+                       "#bc8c69",
+                       "#caab91",
+                       "#8b674d",
+                       "#4e321e"
+                   ]
+    },
+    {
+        "name":  "Living room · Terracotta + cream",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            216,
+                            467,
+                            233,
+                            467,
+                            251,
+                            467,
+                            268,
+                            467,
+                            285,
+                            467
+                        ],
+        "colors":  [
+                       "#e9dccd",
+                       "#d6b99e",
+                       "#bb6a42",
+                       "#994c2b",
+                       "#573222"
+                   ]
+    },
+    {
+        "name":  "Living room · Olive green + camel",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            216,
+                            529,
+                            233,
+                            529,
+                            251,
+                            529,
+                            268,
+                            529,
+                            285,
+                            529
+                        ],
+        "colors":  [
+                       "#cec4ad",
+                       "#9e976f",
+                       "#686138",
+                       "#c38e5a",
+                       "#523b1e"
+                   ]
+    },
+    {
+        "name":  "Living room · Charcoal + rust",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            216,
+                            590,
+                            233,
+                            590,
+                            251,
+                            590,
+                            268,
+                            590,
+                            285,
+                            590
+                        ],
+        "colors":  [
+                       "#c0b5a9",
+                       "#978b80",
+                       "#4e4742",
+                       "#a4532c",
+                       "#402414"
+                   ]
+    },
+    {
+        "name":  "Living room · Dusty pink + walnut",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            216,
+                            650,
+                            233,
+                            650,
+                            251,
+                            650,
+                            268,
+                            650,
+                            285,
+                            650
+                        ],
+        "colors":  [
+                       "#e9d5ca",
+                       "#d5aa9d",
+                       "#a47468",
+                       "#713d21",
+                       "#442614"
+                   ]
+    },
+    {
+        "name":  "Living room · Mustard + chocolate",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            216,
+                            709,
+                            233,
+                            709,
+                            251,
+                            709,
+                            268,
+                            709,
+                            285,
+                            709
+                        ],
+        "colors":  [
+                       "#e6c694",
+                       "#d3a05a",
+                       "#b2772d",
+                       "#623818",
+                       "#2b1607"
+                   ]
+    },
+    {
+        "name":  "Dried sage · dusty rose · faded rust · warm oak · bone",
+        "source":  "Printed HEX labels",
+        "colors":  [
+                       "#7a816c",
+                       "#d1a9a5",
+                       "#ae6965",
+                       "#a58b71",
+                       "#e5dfd6"
+                   ]
+    },
+    {
+        "name":  "Living room circles · Sage + calm",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            710,
+                            431,
+                            736,
+                            431,
+                            763,
+                            431,
+                            790,
+                            431,
+                            815,
+                            431
+                        ],
+        "colors":  [
+                       "#929779",
+                       "#6a6840",
+                       "#e7ddcd",
+                       "#cfb797",
+                       "#ae7a45"
+                   ]
+    },
+    {
+        "name":  "Living room circles · Dusty blue",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            710,
+                            507,
+                            736,
+                            507,
+                            763,
+                            507,
+                            790,
+                            507,
+                            815,
+                            507
+                        ],
+        "colors":  [
+                       "#738791",
+                       "#b0bbc1",
+                       "#e8dece",
+                       "#d9c3a2",
+                       "#c49157"
+                   ]
+    },
+    {
+        "name":  "Living room circles · Warm neutrals",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            710,
+                            582,
+                            736,
+                            582,
+                            763,
+                            582,
+                            790,
+                            582,
+                            815,
+                            582
+                        ],
+        "colors":  [
+                       "#836f5b",
+                       "#88694d",
+                       "#e1d5c2",
+                       "#cfb78f",
+                       "#5c391e"
+                   ]
+    },
+    {
+        "name":  "Living room circles · Terracotta touch",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            710,
+                            658,
+                            736,
+                            658,
+                            763,
+                            658,
+                            790,
+                            658,
+                            815,
+                            658
+                        ],
+        "colors":  [
+                       "#b15934",
+                       "#8a4526",
+                       "#dac6aa",
+                       "#e4dac6",
+                       "#686d43"
+                   ]
+    },
+    {
+        "name":  "Living room circles · Mauve + linen",
+        "source":  "Screenshot sample",
+        "coordinates":  [
+                            710,
+                            730,
+                            736,
+                            730,
+                            763,
+                            730,
+                            790,
+                            730,
+                            815,
+                            730
+                        ],
+        "colors":  [
+                       "#7e6163",
+                       "#af9ea4",
+                       "#b8afa4",
+                       "#dfd3be",
+                       "#d1a494"
+                   ]
+    },
+    {
+        "name":  "Fig · chambray · storm · manuscript · timber",
+        "source":  "Printed HEX labels",
+        "colors":  [
+                       "#5a4155",
+                       "#8fa4b0",
+                       "#445662",
+                       "#efead9",
+                       "#9d836c"
+                   ]
+    },
+    {
+        "name":  "Cozy earthy bedroom · olive · sage · walnut · cream · warm taupe",
+        "source":  "Printed HEX labels",
+        "colors":  [
+                       "#4b5136",
+                       "#8a8f73",
+                       "#6b4426",
+                       "#e8dcc5",
+                       "#cbb9a3"
+                   ]
+    }
+]

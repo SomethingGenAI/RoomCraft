@@ -1,5 +1,33 @@
 # Decisions
 
+## 13 December 2026: local color studio experiment on PR #80 (Dennis request)
+
+Implemented for review in a separate draft stacked on PR #80; do not merge without
+the team's visual decision. Edit Colors enables click/tap selection with a green
+outline; right-click also selects a component. Component CSS selectors preserve
+colors when matching controls appear again. Background, text, border, outline and
+SVG colors can be edited independently, alongside the global theme tokens.
+The floating studio supports dragging, resizing, Undo/Redo, five persistent recent
+colors and CSV export/import. Colors are stored only in this browser, separately
+from room/plan state. CSV loading accepts only supported selectors/properties and
+validated colors. Arbitrary palettes are experiments, not accessibility approval.
+
+PR80 reset restores that draft's defaults and removes component overrides. Main
+reset uses the actual eight changed Main stylesheets from commit
+`2527c57ea052dc43e5f21c4edb23f16d59923407`, captured with paths and commit in
+`web/src/components/main-color-snapshot.json`; only color-related declarations are
+applied. New PR80-only colored surfaces are neutralized for the Main palette.
+PR80's layout and font remain in place. Refresh this snapshot intentionally if
+the comparison baseline moves.
+
+The supplied Pinterest collage contains 26 visible palette groups / 129 swatches.
+Fifteen readable HEX labels are transcribed; the remaining entries are measured
+screenshot pixels with recorded coordinates, clearly labelled as samples rather
+than asserted original HEX codes. Higher-resolution originals are still needed
+to confirm unreadable printed codes. Original palette swatches remain immutable.
+This changes visual preview only; planning, verification, catalogue and budget
+decisions are unaffected. Only the Vite UI was started, without a backend.
+
 ## 12 December 2026: access-side markers in Furnish (Dennis request)
 
 PR #63's selected-item front arrow and access-side markers also appear in step 5,
