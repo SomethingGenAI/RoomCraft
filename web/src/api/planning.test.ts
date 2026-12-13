@@ -27,3 +27,8 @@ test.each([503, 429, 422])('HTTP %s cannot become a synthetic success', async st
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status, json: async () => ({ detail: 'Synthetic backend refusal.' }) }))
   await expect(planRoom(request)).rejects.toThrow('Synthetic backend refusal.')
 })
+
+test('network failures show the user that the planning server could not be reached', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('NetworkError')))
+  await expect(planRoom(request)).rejects.toThrow('RoomCraft could not reach the planning server')
+})

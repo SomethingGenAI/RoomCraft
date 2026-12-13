@@ -573,7 +573,6 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
-            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"

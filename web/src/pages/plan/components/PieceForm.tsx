@@ -32,6 +32,11 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement
+    if (owned && target.name === 'owned_placement') {
+      const mode = target.value === 'place_anywhere' ? 'place_anywhere' : 'fixed'
+      onSave({ ...room, owned_items: room.owned_items.map(item => item.id === owned.id ? { ...item, mode } : item) })
+      return
+    }
     if (owned && (target.name === 'owned_category' || target.name === 'owned_access')) {
       const data = new FormData(form.current!)
       const category = String(data.get('owned_category') ?? '')
@@ -52,6 +57,12 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
     {owned && !compact && <fieldset className="property-section"><legend>Planning details</legend>
+      {owned.mode !== 'replace' && owned.placement && <label className="field">Placement in Furnish
+        <select name="owned_placement" value={owned.mode}>
+          <option value="fixed">Keep in place</option>
+          <option value="place_anywhere">Allow moving</option>
+        </select>
+      </label>}
       <label className="field">Owned furniture category<select name="owned_category" defaultValue={room.owned_item_info?.[owned.id]?.category ?? ''}>
         <option value="">Confirm category…</option>
         {['bed', 'desk', 'chair', 'wardrobe', 'shelf', 'dresser', 'sofa', 'nightstand', 'table', 'lamp', 'other'].map(category => <option key={category} value={category}>{category}</option>)}

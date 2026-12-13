@@ -113,6 +113,21 @@ resets the database.
 `.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI
 Studio); model IDs, timeouts, retries and the spend cap are settings, not code. Never commit `.env`.
 
+**Local Furnish preview.** After configuring the usual database and Gemini settings, load
+the tracked [preview profile](config/furnish-preview.env) before starting the API:
+
+```bash
+set -a
+source config/furnish-preview.env
+set +a
+uv run uvicorn roomcraft_api.main:app --port 8000
+```
+
+In another terminal, run `npm run dev`. This profile uses prompt v5 and its local model
+limits. The app keeps approved operating and installation clearances and excludes assumed
+human-use margins from its hard constraints. Room boundaries, collision and budget checks
+still run. Results from the preview are development evidence.
+
 **Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
 `snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its
 `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (migrations) as environment variables.

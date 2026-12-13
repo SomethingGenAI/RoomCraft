@@ -17,7 +17,10 @@ SolveStatus = Literal["verified", "infeasible", "timeout", "search_limit", "inva
 class SolveLimits(StrictModel):
     """Runtime settings supplied by code, never by an agent proposal."""
 
-    time_limit_s: Annotated[float, Field(gt=0, allow_inf_nan=False)]
+    time_limit_s: Annotated[float, Field(gt=0, allow_inf_nan=False)] | None
+    search_time_limit_s: Annotated[float, Field(gt=0, allow_inf_nan=False)] | None = Field(
+        default=None, description="Optional placement search limit before independent verification."
+    )
     max_candidates: Annotated[StrictInt, Field(ge=1)]
     max_recovery_candidates: Annotated[StrictInt, Field(ge=0)] = Field(
         default=0,
@@ -58,10 +61,6 @@ class SolveResult(StrictModel):
             "Empty when no measured cause was established; report describes checked placements."
         ),
     )
-    grid_search_attempted: bool = Field(
-        default=False,
-        description="A bounded grid-aligned feasibility search followed a failed walkway check.",
-    )
     rejected_candidates: Annotated[StrictInt, Field(ge=0)] = 0
     first_candidate_rejection: CheckReport | None = None
     candidate_rejection_codes: dict[ViolationCode, Annotated[StrictInt, Field(ge=1)]] = Field(
@@ -101,7 +100,7 @@ class RecoveryFeedback(StrictModel):
     input_issues: list[InputIssue]
     protected_item_ids: list[Id]
     removable_item_ids: list[Id]
-    remaining_time_s: Annotated[float, Field(ge=0, allow_inf_nan=False)] = Field(
+    remaining_time_s: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = Field(
         description=(
             "Unused request time in result feedback; the adapter's maximum time allowance "
             "when invoking substitution, narrowed by scheduled recovery to reserve solve time."

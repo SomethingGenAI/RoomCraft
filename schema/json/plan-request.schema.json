@@ -363,7 +363,7 @@
     },
     "KeepFreeZone": {
       "additionalProperties": false,
-      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances and the walkway may pass through it.",
+      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances may pass through it.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -1324,7 +1324,6 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
-            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"
@@ -1752,7 +1751,7 @@
         }
       ],
       "default": null,
-      "description": "The door walkways start from; may be omitted with one door."
+      "description": "The entrance door; may be omitted with one door."
     },
     "feedback": {
       "description": "Like/Pass votes from Picks.",
@@ -1773,6 +1772,16 @@
         "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
       },
       "type": "object"
+    },
+    "retained_product_ids": {
+      "description": "Explicitly selected catalogue products that must stay but may move.",
+      "items": {
+        "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 30,
+      "type": "array"
     },
     "previous": {
       "anyOf": [

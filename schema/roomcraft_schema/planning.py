@@ -5,7 +5,7 @@ user's own wishes, budget and destination. The backend validates the catalogue, 
 agent, solver and independent checker, and answers with a status. Only ``status == "verified"``
 carries a plan; every other status explains why no plan was released.
 
-The check policy (walkway width, clearances) is not part of the request: the server sets it.
+The check policy (including clearances) is not part of the request: the server sets it.
 Prices, sizes and every number in the response come from validated catalogue data and the
 verification result, never from the model.
 """
@@ -100,13 +100,18 @@ class PlanRequest(StrictModel):
     budget_cents: Annotated[StrictInt, Field(gt=0, description="Budget in whole euro cents.")]
     destination: PlanDestination
     entrance_id: Id | None = Field(
-        default=None, description="The door walkways start from; may be omitted with one door."
+        default=None, description="The entrance door; may be omitted with one door."
     )
     feedback: list[ProductFeedback] = Field(
         default_factory=list, max_length=500, description="Like/Pass votes from Picks."
     )
     owned_items: dict[Id, OwnedItemInfo] = Field(
         default_factory=dict, description="Keyed by the room's owned item IDs."
+    )
+    retained_product_ids: list[Id] = Field(
+        default_factory=list,
+        max_length=30,
+        description="Explicitly selected catalogue products that must stay but may move.",
     )
     previous: PreviousPlan | None = Field(
         default=None, description="Set for an edit; omitted for a first plan."
@@ -122,6 +127,8 @@ class PlanRequest(StrictModel):
         retained = {o.id for o in self.room.owned_items if o.mode != "replace"}
         if unknown := sorted(set(self.owned_items) - retained):
             raise ValueError(f"owned_items names items the room does not keep: {unknown}")
+        if len(set(self.retained_product_ids)) != len(self.retained_product_ids):
+            raise ValueError("retained_product_ids must be unique")
         if self.previous is not None and (
             self.previous.plan.room_id != self.room.id
             or self.previous.plan.room_revision != self.room.revision
@@ -234,6 +241,7 @@ class PlanResponse(StrictModel):
     )
     total_cents: Cents | None = Field(default=None, description="Verified total incl. delivery.")
     explanation: PlanExplanation | None = None
+    design_rationale: str | None = Field(default=None, max_length=240)
     rejection_reason: str | None = None
     rejection_ids: list[Id] = Field(default_factory=list)
     rejection_categories: list[str] = Field(default_factory=list)

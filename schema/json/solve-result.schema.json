@@ -403,7 +403,6 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
-            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -646,7 +645,6 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
-            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -840,7 +838,6 @@
             "MISSING_ACCESS_SIDE",
             "MISSING_ANCHOR_PERMISSION",
             "INVALID_ENTRANCE",
-            "GRID_LIMIT",
             "DELIVERY_MISMATCH"
           ],
           "type": "string"
@@ -1301,7 +1298,6 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
-            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"
@@ -1478,11 +1474,6 @@
       },
       "type": "array"
     },
-    "grid_search_attempted": {
-      "default": false,
-      "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",
-      "type": "boolean"
-    },
     "rejected_candidates": {
       "default": 0,
       "minimum": 0,
@@ -1516,7 +1507,6 @@
           "CEILING_TOO_LOW",
           "ANCHOR_WALL_UNAVAILABLE",
           "INSTALLATION_CLEARANCE_BLOCKED",
-          "NO_WALKWAY",
           "OVER_BUDGET",
           "MISSING_MUST_HAVE",
           "UNPLACED_ITEM"

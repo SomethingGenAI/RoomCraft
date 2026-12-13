@@ -25,6 +25,24 @@ def _back_policy(catalogue: CatalogueFile) -> None:
     approve_record(product)
 
 
+def test_planning_drops_an_assumed_directional_use_allowance(catalogue: CatalogueFile) -> None:
+    _back_policy(catalogue)
+    assessment = validate_catalogue(
+        catalogue, postal_code="80331", as_of=NOW, include_catalogue_use_clearance=False
+    ).assessments[0]
+    assert assessment.eligible, assessment.issues
+    assert assessment.clearance.other_sides_cm["back"] >= 70
+    assert assessment.snapshot.back_clearance_cm == 0
+
+
+def test_planning_retains_a_direct_clearance_measurement(catalogue: CatalogueFile) -> None:
+    assessment = validate_catalogue(
+        catalogue, postal_code="80331", as_of=NOW, include_catalogue_use_clearance=False
+    ).assessments[0]
+    assert assessment.eligible, assessment.issues
+    assert assessment.snapshot.front_clearance_cm == 6
+
+
 @pytest.mark.parametrize("depth,expected", [("40", 70), ("50", 75), ("50.1", 76)])
 def test_directional_assumption_uses_exact_ratio_minimum_and_upward_rounding(
     catalogue: CatalogueFile, depth: str, expected: int

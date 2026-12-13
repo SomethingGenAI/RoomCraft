@@ -14,11 +14,8 @@ simultaneous requests (recorded limitation).
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from datetime import UTC, datetime
-from functools import lru_cache
-from pathlib import Path
 from threading import Lock
 from typing import Annotated
 
@@ -34,6 +31,8 @@ from .config import Settings, get_settings
 from .llm_client import GeminiClient
 from .llm_tasks import TextGenerator
 from .manual_planning import check_manual_plan
+from .orchestrator import PlanningOutcome
+from .planning_policy import check_policy
 from .planning_service import (
     CatalogueRuntime,
     Destination,
@@ -46,16 +45,8 @@ from .planning_service import (
 )
 
 router = APIRouter(prefix="/plans", tags=["planning"])
-POLICY_FILE = Path(__file__).resolve().parent / "policies" / "check_policy.v1.json"
 # Protect first access and shutdown, not generation: each request retains its own ledger.
 _plan_client_lock = Lock()
-
-
-@lru_cache(maxsize=1)
-def check_policy() -> CheckPolicy:
-    data = json.loads(POLICY_FILE.read_text())
-    data.pop("_note", None)
-    return CheckPolicy.model_validate(data)
 
 
 def get_plan_client(
@@ -136,6 +127,7 @@ def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
         feedback=list(request.feedback),
         owned_item_categories={k: v.category for k, v in request.owned_items.items()},
         owned_access_sides={k: list(v.access_sides) for k, v in request.owned_items.items()},
+        retained_product_ids=tuple(request.retained_product_ids),
         plan_id=previous.plan.id if previous is not None else "plan",
         previous=(
             PreviousPlan(
@@ -183,6 +175,82 @@ def shopping_list(plan: Plan, runtime: CatalogueRuntime) -> list[ShoppingLine]:
     return lines
 
 
+def _describe_layout_intent(plan: Plan, request: PlanRequest, runtime: CatalogueRuntime) -> str:
+    """Describe a retained preference when the model did not provide a rationale."""
+    preference = max(plan.preferences, key=lambda preference: preference.weight, default=None)
+    if preference is None:
+        return "The layout fits your selected furniture in the measured room within your budget."
+
+    owned_labels = {item.id: item.label for item in request.room.owned_items}
+    product_titles = {product.id: product.title for product in runtime.catalogue.products}
+    labels = {
+        item.id: (
+            product_titles.get(item.product_id, "the selected furniture").split(" - ", 1)[0]
+            if isinstance(item, CatalogueItem)
+            else owned_labels.get(item.owned_item_id, "your existing furniture")
+        )
+        for item in plan.items
+    }
+    labels.update({opening.id: f"the {opening.kind}" for opening in request.room.openings})
+    labels.update(
+        {
+            obstacle.id: obstacle.label or f"the {obstacle.kind}"
+            for obstacle in request.room.obstacles
+        }
+    )
+    item = labels.get(preference.item, "the selected furniture")[:55].strip()
+    if preference.type == "against_wall":
+        return f"The design aims to place {item} along a wall to leave more open floor space."
+    target = labels.get(preference.target or "", "the reference point")[:55].strip()
+    if preference.type == "facing":
+        return f"The design aims to orient {item} toward {target}."
+    relation = "near" if preference.type == "near" else "away from"
+    return f"The design aims to place {item} {relation} {target}."
+
+
+_INCOMPLETE_MESSAGES = {
+    "step_limit": "The assistant reached its planning step limit before completing a furniture "
+    "selection and layout. Try fewer furniture requirements.",
+    "input_limit": "The planning request is too large. Shorten your wishes or chat instructions.",
+    "time_limit": "Planning ran out of time before a layout could be verified. "
+    "Try again or reduce the number of pieces.",
+    "incomplete": "The assistant returned an incomplete proposal. Try a shorter request.",
+    "no_tool_call": "The assistant did not return a usable furniture or layout proposal. "
+    "Try rephrasing your request.",
+}
+
+
+def _planning_failure_message(outcome: PlanningOutcome) -> str | None:
+    """Public explanation of where planning stopped, using only application-owned facts."""
+    if outcome.status == "agent_incomplete":
+        return _INCOMPLETE_MESSAGES.get(outcome.reason)
+    if outcome.status == "spend_limit":
+        return "This planning request reached its AI usage limit. Try fewer furniture requirements."
+    if outcome.status != "agent_unavailable":
+        return None
+    if outcome.reason.startswith("EmbeddingFailure:"):
+        return "RoomCraft could not prepare the style search for your furniture. Try again shortly."
+    if outcome.reason == "LLMConfigError":
+        return "The planning assistant is not configured for this RoomCraft instance."
+    if outcome.reason != "LLMRequestError":
+        return "The planning assistant is temporarily unavailable. Try again shortly."
+    if outcome.recovery is not None:
+        final = outcome.recovery.attempts[-1].result
+        if final.status == "timeout":
+            return (
+                "The solver ran out of time on the proposed layout. Gemini then rejected the "
+                "request to revise it. Try fewer furniture requirements or move a fixed piece."
+            )
+        return (
+            "Gemini rejected the request to revise the proposed layout. "
+            "Try a shorter request or adjust the furniture selection."
+        )
+    return (
+        "Gemini rejected the initial planning request. "
+        "Try rephrasing your wishes or reducing the number of furniture requirements."
+    )
+
+
 def response(
     request: PlanRequest, result: PlanningResult, runtime: CatalogueRuntime
 ) -> PlanResponse:
@@ -202,9 +270,22 @@ def response(
                 for f in result.explanation.facts
             ],
         )
+    if message := _planning_failure_message(outcome):
+        explanation = (
+            explanation.model_copy(update={"message": message})
+            if explanation is not None
+            else PlanExplanation(state="unavailable", message=message)
+        )
     total = plan.total_cents() if plan is not None else None
     rejection = outcome.rejection or {}
     ids = rejection.get("product_ids") or rejection.get("ids") or []
+    rationale = outcome.reviewed_design_rationale if plan is not None else None
+    if not rationale and plan is not None and outcome.agent_rounds:
+        last_round = outcome.agent_rounds[-1]
+        if last_round.complete:
+            rationale = last_round.design_rationale
+            if not rationale and last_round.prompt_id == "agent_system.v5":
+                rationale = _describe_layout_intent(plan, request, runtime)
     return PlanResponse(
         status=outcome.status,
         reason=outcome.reason,
@@ -218,6 +299,7 @@ def response(
         ),
         total_cents=total,
         explanation=explanation,
+        design_rationale=rationale,
         rejection_reason=str(rejection["reason"]) if "reason" in rejection else None,
         rejection_ids=[str(i) for i in ids],  # type: ignore[union-attr]
         rejection_categories=[str(c) for c in rejection.get("categories") or []],  # type: ignore[union-attr]

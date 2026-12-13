@@ -5,7 +5,7 @@ Models come from settings (see .env.example):
 - ``LLM_MODEL`` (gemini-3.8-flash) answers every chat task first (proposal section 7).
 - ``LLM_FALLBACK_MODEL`` (gemini-3.1-flash-lite) is used only when the primary model cannot be
   reached (team choice, ROO-97). A slow failure (timeout, HTTP 408/504) switches to it at
-  once, because another wait of ``LLM_TIMEOUT_S`` would break K6 (<= 30 s per edit). A fast
+  once to avoid another full ``LLM_TIMEOUT_S`` wait on the same model. A fast
   "busy" failure (network error, HTTP 429/500/502/503) is first retried up to
   ``LLM_MAX_RETRIES`` times with a short backoff. It is never used because an answer was wrong
   or malformed; callers validate output with Pydantic and handle that separately.
@@ -46,6 +46,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
+from math import inf
 from threading import Lock
 from typing import Any
 
@@ -54,7 +55,7 @@ from google.genai import errors, types
 from pydantic_core import to_jsonable_python
 
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
-from .config import Settings, get_settings
+from .config import MIN_ATTEMPT_S, Settings, get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -63,8 +64,6 @@ logger = logging.getLogger(__name__)
 SLOW_HTTP_CODES = frozenset({408, 504})
 BUSY_HTTP_CODES = frozenset({429, 500, 502, 503})
 RETRYABLE_HTTP_CODES = SLOW_HTTP_CODES | BUSY_HTTP_CODES
-# Shortest useful attempt: with less time left before the deadline, no request is sent.
-MIN_ATTEMPT_S = 1.0
 
 
 class LLMConfigError(RuntimeError):
@@ -285,13 +284,16 @@ def without_automatic_function_calling(
     return base.model_copy(update={"automatic_function_calling": _NO_AFC})
 
 
+def _http_timeout(options: types.HttpOptions, timeout_s: float) -> types.HttpOptions:
+    """Apply a timeout in SDK milliseconds while preserving the other HTTP options."""
+    return options.model_copy(update={"timeout": int(timeout_s * 1000)})
+
+
 def _with_timeout(
     config: types.GenerateContentConfig, timeout_s: float
 ) -> types.GenerateContentConfig:
-    """``config`` with this request's HTTP timeout; the SDK applies it over the client default."""
-    options = (config.http_options or types.HttpOptions()).model_copy(
-        update={"timeout": max(1, int(timeout_s * 1000))}
-    )
+    """Apply a per-request timeout over the SDK client's default."""
+    options = _http_timeout(config.http_options or types.HttpOptions(), timeout_s)
     return config.model_copy(update={"http_options": options})
 
 
@@ -328,13 +330,10 @@ class GeminiClient:
                 if key is None or not key.get_secret_value():
                     raise LLMConfigError("GEMINI_API_KEY is not set (see .env.example).")
                 # SDK retries stay off; the generation loop owns retries and accounting.
-                self._client = genai.Client(
-                    api_key=key.get_secret_value(),
-                    http_options=types.HttpOptions(
-                        timeout=int(self.settings.llm_timeout_s * 1000),
-                        retry_options=types.HttpRetryOptions(attempts=1),
-                    ),
-                )
+                options = types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1))
+                if (timeout := self.settings.generation_timeout_s) is not None:
+                    options = _http_timeout(options, timeout)
+                self._client = genai.Client(api_key=key.get_secret_value(), http_options=options)
             return self._client
 
     def is_cooling_down(self, model: str) -> bool:
@@ -427,10 +426,9 @@ class GeminiClient:
         ).encode("utf-8")
         if len(raw) > self.settings.llm_max_input_bytes:
             raise LLMRequestError("Generation input exceeds LLM_MAX_INPUT_BYTES", requests_sent=0)
-        attempt_timeout_s = self.settings.llm_timeout_s
+        cap_s = self.settings.generation_timeout_s or inf
         if safe_config.http_options.timeout is not None:
-            attempt_timeout_s = min(attempt_timeout_s, safe_config.http_options.timeout / 1000)
-            safe_config = _with_timeout(safe_config, attempt_timeout_s)
+            cap_s = min(cap_s, safe_config.http_options.timeout / 1000)
         sdk = self.client  # a missing key is a local LLMConfigError, not a rejected request
         bound = self._attempt_bound() if ledger is not None else None
         failed: list[Attempt] = []
@@ -440,15 +438,14 @@ class GeminiClient:
             logger.info("llm_primary_cooling_down purpose=%s model=%s", purpose, primary)
         for model_id in models:
             for attempt in range(self.settings.llm_max_retries + 1):
-                if attempt:
+                if attempt and self._retry_delay_s:
                     delay = self._retry_delay_s * 2 ** (attempt - 1)
-                    self._time_left(deadline, delay, purpose, failed)
+                    self._attempt_timeout(cap_s, deadline, delay, purpose, failed)
                     self._sleep(delay)
-                left = self._time_left(deadline, 0.0, purpose, failed)
-                call_config = safe_config
-                if left is not None and left < attempt_timeout_s:
-                    call_config = _with_timeout(safe_config, left)
-                cut_short = call_config is not safe_config
+                timeout_s = self._attempt_timeout(cap_s, deadline, 0.0, purpose, failed)
+                call_config = (
+                    _with_timeout(safe_config, timeout_s) if timeout_s != inf else safe_config
+                )
                 ticket = self._reserve(ledger, bound, purpose, failed)
                 started = time.monotonic()
                 try:
@@ -478,7 +475,7 @@ class GeminiClient:
                         _describe(exc),
                     )
                     if _is_slow(exc):
-                        if cut_short:
+                        if timeout_s < cap_s:
                             # Our own shortened limit ran out: the budget is gone, and the
                             # model is not known to be slow, so no fallback and no cooldown.
                             logger.warning(
@@ -532,25 +529,24 @@ class GeminiClient:
                 self._cooling_until[model_id] = self._clock() + self._cooldown_s
         raise LLMUnavailableError(failed)
 
-    def _time_left(
-        self, deadline: float | None, wait_s: float, purpose: str, failed: list[Attempt]
-    ) -> float | None:
-        """Seconds left for an attempt after waiting ``wait_s``; None without a deadline.
-
-        Raises LLMDeadlineError, before anything is sent or reserved, when less than
-        ``MIN_ATTEMPT_S`` would be left.
-        """
-        if deadline is None:
-            return None
-        left = deadline - self._clock() - wait_s
-        if left < MIN_ATTEMPT_S:
+    def _attempt_timeout(
+        self,
+        cap_s: float,
+        deadline: float | None,
+        wait_s: float,
+        purpose: str,
+        failed: list[Attempt],
+    ) -> float:
+        """Bound the next attempt before sending it or reserving its spend."""
+        timeout_s = cap_s if deadline is None else min(cap_s, deadline - self._clock() - wait_s)
+        if timeout_s < MIN_ATTEMPT_S:
             logger.warning(
                 "llm_deadline purpose=%s stage=before_attempt failed_attempts=%d",
                 purpose,
                 len(failed),
             )
             raise LLMDeadlineError(list(failed))
-        return left
+        return timeout_s
 
     def with_ledger(self, ledger: PlanCostLedger) -> LedgerBoundClient:
         """This client with every call charged to ``ledger``, e.g. for one planning request."""

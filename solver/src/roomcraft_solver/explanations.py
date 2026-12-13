@@ -94,7 +94,6 @@ _QUALITATIVE: dict[ViolationCode, str] = {
     "CEILING_TOO_LOW": "Furniture exceeds the available ceiling height.",
     "ANCHOR_WALL_UNAVAILABLE": "The required wall anchoring is unavailable.",
     "INSTALLATION_CLEARANCE_BLOCKED": "Installation clearance exceeds the available height.",
-    "NO_WALKWAY": "The required access route is unavailable.",
     "OVER_BUDGET": "The candidate exceeds the budget.",
     "MISSING_MUST_HAVE": "A required item is missing.",
     "UNPLACED_ITEM": "An item has no placement.",
@@ -289,8 +288,6 @@ def _solve_conflict_fact(violation: Violation, index: int) -> ExplanationFact:
             text += f" Required height exceeds the available height by {cm} cm (rounded up)."
         elif code == "OUT_OF_ROOM":
             text = f"The item envelope exceeds the room bounds by at least {cm} cm."
-        elif code == "NO_WALKWAY":
-            text = f"The entrance is {cm} cm narrower than the required access route."
         else:
             # CLEARANCE_BLOCKED can be horizontal or vertical: retain a qualitative
             # fact until the producer supplies an unambiguous measurement kind.

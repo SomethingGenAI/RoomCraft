@@ -490,32 +490,6 @@ def test_actual_on_off_solve_preserves_hard_gate(
     assert on.feng_shui.not_assessed == 0
 
 
-def test_v2_grid_fallback_reports_final_objective(
-    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    from roomcraft_schema import CheckReport, Violation
-
-    context.feng_shui = FengShuiRoomConfig(targets=[_target(context, "bed", support_side="back")])
-    rejected = False
-
-    def reject_first(room: Room, candidate: Plan, context: VerificationContext) -> CheckReport:
-        nonlocal rejected
-        report = verify_plan(room, candidate, context)
-        if candidate.placements and not rejected:
-            rejected = True
-            report.passed = False
-            report.violations.append(Violation(code="NO_WALKWAY", items=["cabinet"]))
-        return report
-
-    monkeypatch.setattr("roomcraft_solver.placement.verify_plan", reject_first)
-    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=5, max_candidates=20))
-    assert result.status == "verified", result
-    assert result.feng_shui.objective_mode == "grid_feasibility_without_soft_objective"
-    assert any("cleared every soft objective" in x for x in result.feng_shui.limitations)
-    report = verify_plan(room, result.plan, context)
-    assert result.feng_shui.rules == score_feng_shui(room, result.plan, context, report).rules
-
-
 @pytest.mark.parametrize("x,y,clear", [(150, 10, True), (150, 11, False), (85, 20, True)])
 def test_diagonal_entry_buffer_uses_actual_strip(
     room: Room, plan: Plan, context: VerificationContext, x: int, y: int, clear: bool

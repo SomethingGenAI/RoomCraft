@@ -137,6 +137,7 @@ def validate_catalogue(
     bed_access_profile: BedAccessProfile = "catalogue_default",
     fulfilment_mode: FulfilmentMode = "delivery",
     pickup_store_id: str | None = None,
+    include_catalogue_use_clearance: bool = True,
 ) -> CatalogueValidation:
     """Release only eligible snapshots at an explicit instant and delivery destination.
 
@@ -220,6 +221,12 @@ def validate_catalogue(
             options.rejected[product.id] = rejected
         # Failed alternatives remain diagnostic data, not blockers for a usable option.
         assessments.append(accepted if accepted is not None else assessment)
+    if not include_catalogue_use_clearance:
+        for product, assessment in zip(catalogue.products, assessments, strict=True):
+            if assessment.snapshot is not None and assessment.clearance is not None:
+                assessment.snapshot = _operating_snapshot(
+                    product, assessment.snapshot, assessment.clearance
+                )
     return CatalogueValidation(
         snapshot_id=catalogue_snapshot_id(catalogue),
         validated_at=as_of,
@@ -229,6 +236,28 @@ def validate_catalogue(
         if fulfilment_mode == "delivery" and any(p.delivery_rule_ids for p in catalogue.products)
         else None,
         bed_access_profile=bed_access_profile,
+    )
+
+
+def _operating_snapshot(
+    product: CatalogueProduct, snapshot: ProductSnapshot, clearance: DerivedClearance
+) -> ProductSnapshot:
+    """Keep approved measurements and mechanism geometry. Drop generic human-use allowances."""
+    data = product.clearance
+    assert data is not None
+    front = clearance.front_cm
+    if data.method in {"depth_ratio", "fixed_allowance"}:
+        front = 0
+    elif data.method == "motion_with_allowance":
+        assert data.extent is not None
+        front = _ceil(centimetres(data.extent))
+    return snapshot.model_copy(
+        update={
+            "front_clearance_cm": front,
+            "left_clearance_cm": data.other_sides_cm.get("left", 0),
+            "back_clearance_cm": data.other_sides_cm.get("back", 0),
+            "right_clearance_cm": data.other_sides_cm.get("right", 0),
+        }
     )
 
 

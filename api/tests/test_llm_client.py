@@ -66,9 +66,14 @@ def ok(text: str) -> SimpleNamespace:
 class Clock:
     def __init__(self) -> None:
         self.now = 1000.0
+        self.sleeps: list[float] = []
 
     def __call__(self) -> float:
         return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
 
 
 def make(
@@ -85,12 +90,13 @@ def make(
         llm_max_retries=retries,
     )
     models = FakeModels(script)
+    clock = clock or Clock()
     client = GeminiClient(
         settings,
         client=SimpleNamespace(models=models),
-        sleep=lambda _: None,
+        sleep=clock.sleep,
         cooldown_s=cooldown_s,
-        clock=clock or Clock(),
+        clock=clock,
     )
     return client, models
 
@@ -485,15 +491,44 @@ def test_far_deadline_keeps_the_client_timeout() -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
     client.generate("hello", purpose="agent", deadline=clock.now + 100)
-    assert sent_timeout_ms(models.configs[0]) is None  # the client default LLM_TIMEOUT_S
+    assert sent_timeout_ms(models.configs[0]) == 30_000
 
 
-def test_near_deadline_cuts_the_call_timeout_to_the_time_left() -> None:
+@pytest.mark.parametrize(("keep_llm_timeout", "milliseconds"), [(False, None), (True, 30_000)])
+def test_preview_can_keep_the_gemini_timeout_without_an_overall_deadline(
+    monkeypatch: pytest.MonkeyPatch, keep_llm_timeout: bool, milliseconds: int | None
+) -> None:
+    client, models = make({PRIMARY: [ok("hi")]})
+    preview = Settings(
+        _env_file=None,
+        gemini_api_key="test-key",
+        llm_model=PRIMARY,
+        preview_disable_time_limits=True,
+        preview_keep_llm_timeout=keep_llm_timeout,
+    )
+
+    def fake_sdk(*, api_key: str, http_options: types.HttpOptions) -> object:
+        assert api_key == "test-key"
+        assert http_options.timeout == milliseconds
+        assert http_options.headers is None
+        return client.client
+
+    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", fake_sdk)
+
+    assert GeminiClient(preview).generate("hello", purpose="agent").text == "hi"
+    assert sent_timeout_ms(models.configs[0]) == milliseconds
+
+
+@pytest.mark.parametrize(("remaining_s", "timeout_ms"), [(12.5, 12_500), (10, 10_000)])
+def test_near_deadline_cuts_the_call_timeout_to_the_time_left(
+    remaining_s: float, timeout_ms: int
+) -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
-    client.generate("hello", purpose="agent", deadline=clock.now + 12.5)
+    client.generate("hello", purpose="agent", deadline=clock.now + remaining_s)
     assert client.settings.llm_timeout_s == 30
-    assert sent_timeout_ms(models.configs[0]) == 12_500
+    assert sent_timeout_ms(models.configs[0]) == timeout_ms
+    assert models.configs[0].http_options.headers is None
 
 
 def test_too_little_time_left_sends_and_reserves_nothing() -> None:
@@ -515,7 +550,7 @@ def test_cut_short_timeout_stops_without_fallback_or_cooldown() -> None:
         {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("unused")]}, clock=clock
     )
     with pytest.raises(LLMDeadlineError) as caught:
-        client.generate("hello", purpose="agent", deadline=clock.now + 5)
+        client.generate("hello", purpose="agent", deadline=clock.now + 12)
     assert caught.value.requests_sent == 1
     assert models.calls == [PRIMARY]
     assert not client.is_cooling_down(PRIMARY)
@@ -528,7 +563,7 @@ def test_full_length_timeout_still_switches_to_the_fallback() -> None:
     )
     result = client.generate("hello", purpose="agent", deadline=clock.now + 100)
     assert (models.calls, result.used_fallback) == ([PRIMARY, FALLBACK], True)
-    assert sent_timeout_ms(models.configs[1]) is None
+    assert sent_timeout_ms(models.configs[1]) == 30_000
 
 
 def test_busy_retry_backoff_does_not_run_past_the_deadline() -> None:
@@ -536,8 +571,8 @@ def test_busy_retry_backoff_does_not_run_past_the_deadline() -> None:
     busy = api_error(503, "UNAVAILABLE")
     client, models = make({PRIMARY: [busy, ok("late")], FALLBACK: [ok("unused")]}, clock=clock)
     with pytest.raises(LLMDeadlineError) as caught:
-        # 1.5 s left: the first attempt runs; after the 1 s backoff less than MIN_ATTEMPT_S is left
-        client.generate("hello", purpose="agent", deadline=clock.now + 1.5)
+        # The first attempt runs, but a one-second backoff would leave only 9.5 seconds.
+        client.generate("hello", purpose="agent", deadline=clock.now + 10.5)
     assert caught.value.requests_sent == 1
     assert models.calls == [PRIMARY]
 
@@ -548,9 +583,10 @@ def test_caller_http_options_are_kept_when_the_timeout_is_cut() -> None:
     config = types.GenerateContentConfig(
         http_options=types.HttpOptions(headers={"x-test": "1"}), temperature=0.2
     )
-    client.generate("hello", purpose="agent", config=config, deadline=clock.now + 8)
+    client.generate("hello", purpose="agent", config=config, deadline=clock.now + 18)
     sent = models.configs[0]
-    assert sent.http_options.timeout == 8_000 and sent.http_options.headers == {"x-test": "1"}
+    assert sent.http_options.timeout == 18_000
+    assert sent.http_options.headers == {"x-test": "1"}
     assert sent.temperature == 0.2
     assert config.http_options.timeout is None  # the caller's config is not changed
 
@@ -559,5 +595,5 @@ def test_ledger_bound_client_passes_the_deadline() -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
     bound = priced(client).with_ledger(ledger("1"))
-    bound.generate("hello", purpose="agent", deadline=clock.now + 4)
-    assert sent_timeout_ms(models.configs[0]) == 4_000
+    bound.generate("hello", purpose="agent", deadline=clock.now + 14)
+    assert sent_timeout_ms(models.configs[0]) == 14_000

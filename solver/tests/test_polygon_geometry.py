@@ -206,7 +206,6 @@ def test_diagonal_opening_body_and_operation_checks(
             )
         )
     _pin(plan, context, 150, 0 if clearance else 80)
-    context.policy.walkway_width_cm = 1
     assert _possible(PlacementModel(room, plan, context).model) != blocked
     report = verify_plan(room, plan, context)
     actual = [v for v in report.violations if v.target == "diagonal"]
@@ -241,7 +240,6 @@ def test_diagonal_swing_rejects_a_pose_between_the_inscribed_strips(
     product.w_cm = product.d_cm = 5
     product.front_clearance_cm = 0
     plan.items[0].snapshot = product.model_copy(deep=True)
-    context.policy.require_walkway = False
     context.policy.allowed_rotations = [0]
 
     previous = plan.placements[0]
@@ -258,29 +256,6 @@ def test_diagonal_swing_rejects_a_pose_between_the_inscribed_strips(
     assert result.status == "verified", result.reason
     assert result.candidate_rejection_codes == {"DOOR_SWING_BLOCKED": 1}
     assert result.plan.placements != [previous]
-
-
-@pytest.mark.parametrize("width,expected", [(100, True), (84, False)])
-def test_diagonal_entry_projects_whole_walkway_square(
-    room: Room, plan: Plan, context: VerificationContext, width: int, expected: bool
-) -> None:
-    _outline(room, [(0, 0), (300, 0), (0, 300)])
-    room.openings = [
-        DoorOpening(
-            id="entry",
-            kind="door",
-            wall=1,
-            offset_cm=100,
-            width_cm=width,
-            hinge="start",
-            swing="outward",
-        )
-    ]
-    _pin(plan, context, 20, 20)
-    report = verify_plan(room, plan, context)
-    assert report.passed == expected, report
-    if not expected:
-        assert [v.code for v in report.violations] == ["NO_WALKWAY"]
 
 
 def test_polygon_solve_drag_budget_and_advisory(
@@ -337,78 +312,6 @@ def test_fractional_sweep_roof_deficit_not_truncated(room: Room) -> None:
     room.sloped_zones = [SlopedZone(id="roof", wall=0, low_height_cm=100, full_height_at_cm=150)]
     assert _headroom_deficits(room, (10, Fraction(299, 3), 80, 120), 200) == [("roof", 1)]
     assert _headroom_deficits(room, (10, 100, 80, 120), 200) == []
-
-
-@pytest.mark.parametrize("width,expected", [(84, True), (83, False)])
-def test_rational_diagonal_entry_exact_projected_width(
-    room: Room, plan: Plan, context: VerificationContext, width: int, expected: bool
-) -> None:
-    _outline(room, [(0, 0), (300, 0), (0, 400)])
-    room.openings = [
-        DoorOpening(
-            id="entry",
-            kind="door",
-            wall=1,
-            offset_cm=52,
-            width_cm=width,
-            hinge="start",
-            swing="outward",
-        )
-    ]
-    _pin(plan, context, 20, 20)
-    report = verify_plan(room, plan, context)
-    assert report.passed == expected, report
-
-
-def test_diagonal_entry_thin_barrier_cannot_be_crossed(
-    room: Room, plan: Plan, context: VerificationContext
-) -> None:
-    from roomcraft_schema import Obstacle
-
-    _outline(room, [(0, 0), (300, 0), (0, 400)])
-    room.openings = [
-        DoorOpening(
-            id="entry",
-            kind="door",
-            wall=1,
-            offset_cm=52,
-            width_cm=100,
-            hinge="start",
-            swing="outward",
-        )
-    ]
-    _pin(plan, context, 20, 20)
-    assert verify_plan(room, plan, context).passed
-    # A 1 cm divider lies between grid columns, reaching within 2 cm of the diagonal wall.
-    # No 60 cm route goes around its end; checking only grid points would miss its width.
-    room.obstacles = [
-        Obstacle(id="thin", kind="pillar", x_cm=102, y_cm=0, w_cm=1, d_cm=261, height_cm=250)
-    ]
-    report = verify_plan(room, plan, context)
-    assert [v.code for v in report.violations] == ["NO_WALKWAY"]
-
-
-def test_diagonal_entrance_standing_roof_rejects_low_sweep(
-    room: Room, plan: Plan, context: VerificationContext
-) -> None:
-    _outline(room, [(0, 0), (300, 0), (0, 400)])
-    room.openings = [
-        DoorOpening(
-            id="entry",
-            kind="door",
-            wall=1,
-            offset_cm=52,
-            width_cm=84,
-            hinge="start",
-            swing="outward",
-        )
-    ]
-    _pin(plan, context, 20, 20)
-    room.sloped_zones = [SlopedZone(id="roof", wall=0, low_height_cm=100, full_height_at_cm=150)]
-    assert verify_plan(room, plan, context).passed
-    context.policy.standing_headroom_cm = 200
-    report = verify_plan(room, plan, context)
-    assert "NO_WALKWAY" in {v.code for v in report.violations}
 
 
 def test_polygon_preserves_fixed_owned_and_pinned_items(

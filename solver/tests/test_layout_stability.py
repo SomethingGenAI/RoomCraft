@@ -95,40 +95,20 @@ def test_adding_an_item_keeps_unrelated_feasible_positions(
     assert "new" in poses
 
 
-@pytest.mark.parametrize("grid_trial", [False, True])
 def test_explicit_preference_dominates_complete_movement_cost(
-    room: Room, plan: Plan, context: VerificationContext, grid_trial: bool
+    room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     plan.preferences = [Preference(type="against_wall", item="cabinet", weight=1)]
     previous = ItemPlacement(item="cabinet", x_cm=100, y_cm=100, rotation=0)
     model = PlacementModel(room, plan, context, previous_placements=[previous])
-    trial = model.grid_trial(set(), 5) if grid_trial else model.model
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = 2
     solver.parameters.num_search_workers = 1
-    assert solver.solve(trial) == cp_model.OPTIMAL
+    assert solver.solve(model.model) == cp_model.OPTIMAL
     item = model.items["cabinet"]
     x, y, x1, y1 = (solver.value(edge) for edge in item.box)
     assert min(x, y, model.width - x1, model.depth - y1) == 0
     assert (x, y) != (previous.x_cm, previous.y_cm)
-
-
-def test_grid_trial_prefers_nearest_grid_pose_and_same_rotation(
-    room: Room, plan: Plan, context: VerificationContext
-) -> None:
-    previous = ItemPlacement(item="cabinet", x_cm=102, y_cm=103, rotation=180)
-    model = PlacementModel(room, plan, context, previous_placements=[previous])
-    trial = model.grid_trial(set(), 5)
-    solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = 2
-    solver.parameters.num_search_workers = 1
-    assert solver.solve(trial) == cp_model.OPTIMAL
-    item = model.items["cabinet"]
-    assert (solver.value(item.x), solver.value(item.y), solver.value(item.rotation)) == (
-        100,
-        105,
-        180,
-    )
 
 
 @pytest.mark.parametrize("stale", ["removed", "out_of_bounds", "duplicate"])

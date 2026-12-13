@@ -107,7 +107,6 @@ def bed_case(catalogue: CatalogueFile, profile: str, rotation: int = 0) -> tuple
     context = VerificationContext(
         policy=CheckPolicy(
             id="authored_bed_use",
-            walkway_width_cm=60,
             window_clearance_cm=60,
             radiator_clearance_cm=0,
             allowed_rotations=[0, 90, 180, 270],

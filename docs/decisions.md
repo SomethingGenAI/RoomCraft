@@ -1264,3 +1264,33 @@ fixed obstacles above sill height against its 90° sweep. Outward-hinged, slidin
 fixed and untyped windows add no inward obstacle check. The existing furniture/window
 clearance remains a separate rule. Frontend input for measured window operation
 needs the Group B handoff. Human boundary review is pending.
+
+### Furnish designer preview (11 December 2026)
+
+The local Furnish preview combines prompt v5, a short user-facing design rationale and a
+progress indicator with the existing solver and independent verification. The model describes
+its proposed relationships. Code still owns coordinates and verification. The preview
+uses 4,096 output tokens per request, low thinking, and deadlines of 110 seconds for initial
+planning and 30 seconds for an edit. Prompt v2 remains the default outside this profile.
+
+Human boundary review and prompt promotion remain pending.
+
+### Removal of walking connectivity on the Furnish branch (11 December 2026)
+
+The checker and solver no longer require a route from the entrance to furniture. The active
+policy has no route width or enable flag. Older input files can still be read. Their retired
+policy fields are discarded, and older verification results must be checked again against
+the current policy. Existing evidence files and the proposal retain their original scope.
+The branch continues to validate door swings, window clearance, radiator clearance, protected
+areas, room boundaries and budget. Reachability is outside the fit claim for new runs.
+
+### Operating clearance only in the Furnish app (11 December 2026)
+
+The app's planning policy carries approved operating measurements, derived hinge geometry
+and manufacturer-backed installation requirements into product snapshots. Generic human-use
+margins, such as the fixed chair pull-back and fixed bed approach assumptions, are kept in
+the catalogue evidence. They are excluded from the app's hard constraints. When a record
+combines sourced movement with a use allowance, the planner keeps only the sourced movement.
+Product eligibility, measured owned furniture and other room rules still apply. Historical
+and offline catalogue assessments keep their original interpretation unless requested with
+the app policy.

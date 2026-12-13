@@ -1,5 +1,5 @@
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { catalogue, white, grey } from '../../api/planning.fixtures'
 import { FurnishPanels } from './FurnishPanels'
@@ -80,13 +80,46 @@ test('Furnish cannot turn a forged owned-palette preset drop into measured furni
 })
 
 test('assistant submits the user request to its controller, without scripted products', async () => {
-  const onGenerate = vi.fn(async () => 'Backend returned no verified layout.')
+  let resolveReply: (reply: string) => void = () => {}
+  const onGenerate = vi.fn(() => new Promise<string>(resolve => { resolveReply = resolve }))
   render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={catalogue.products} onGenerate={onGenerate} status="No plan." />)
   fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'a cheaper desk' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  vi.useFakeTimers()
+  try {
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    expect(screen.getByText('Planning your room…')).toBeInTheDocument()
+    expect(screen.getByText('0:00')).toBeInTheDocument()
+    for (const message of ['Putting your room together…', 'Putting your layout together…', 'Working on your request…', 'One moment…', 'Planning your room…']) {
+      act(() => { vi.advanceTimersByTime(3_000) })
+      expect(screen.getByText(message, { selector: 'p' })).toBeInTheDocument()
+    }
+    expect(screen.getByText('0:15')).toBeInTheDocument()
+  } finally {
+    vi.useRealTimers()
+  }
   expect(onGenerate).toHaveBeenCalledWith('a cheaper desk')
+  resolveReply('Backend returned no verified layout.')
   expect(await screen.findByText('Backend returned no verified layout.')).toBeInTheDocument()
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
+  expect(screen.queryByText('0:15')).not.toBeInTheDocument()
   expect(screen.queryByText(/MICKE|examples/)).not.toBeInTheDocument()
+})
+
+test('assistant keeps the last verified rationale after a manual edit', () => {
+  const design_rationale = 'The desk uses daylight from the window.'
+  const response = { status: 'verified' as const, reason: 'Verified.', total_cents: 0, shopping_list: [], design_rationale }
+  const props = { attachment: null, onAttach: vi.fn(), products: catalogue.products }
+  const { rerender } = render(<StudioAssistant {...props} response={{ ...response, status: 'not_verified' }} />)
+  const chat = within(screen.getByRole('log', { name: 'Conversation' }))
+  expect(chat.queryByText(design_rationale)).not.toBeInTheDocument()
+
+  rerender(<StudioAssistant {...props} response={response} />)
+  expect(chat.getByText('Design rationale')).toBeInTheDocument()
+  expect(chat.getByText(design_rationale)).toBeInTheDocument()
+
+  rerender(<StudioAssistant {...props} response={{ ...response, design_rationale: null }} />)
+  expect(chat.getByText('Previous design rationale')).toBeInTheDocument()
+  expect(chat.getByText(design_rationale)).toBeInTheDocument()
 })
 
 test.each([60, 100, 200])('In plan retains %s separately selectable/removable rows', count => {

@@ -154,7 +154,6 @@ def quantized_fixture(
     context = VerificationContext(
         policy=CheckPolicy(
             id="source_diagnostic_v1",
-            walkway_width_cm=50,
             window_clearance_cm=60,
             radiator_clearance_cm=0,
             allowed_rotations=[0, 90, 180, 270],

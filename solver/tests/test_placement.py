@@ -33,21 +33,6 @@ def limits() -> SolveLimits:
     return SolveLimits(time_limit_s=5, max_candidates=30)
 
 
-def test_grid_trial_preserves_exact_off_grid_pin(
-    room: Room, plan: Plan, context: VerificationContext
-) -> None:
-    context.pinned_placements = [ItemPlacement(item="cabinet", x_cm=101, y_cm=103, rotation=0)]
-    context.pinned_product_ids = {"cabinet": "test_product"}
-    plan.items[0].pinned = True
-    model = PlacementModel(room, plan, context)
-    trial = model.grid_trial({"cabinet"}, 5)
-    solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = 1
-    assert solver.solve(trial) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
-    assert solver.value(model.items["cabinet"].x) == 101
-    assert solver.value(model.items["cabinet"].y) == 103
-
-
 def _resize(plan: Plan, context: VerificationContext, **values: int) -> None:
     snapshot = context.products["test_product"].model_copy(update=values)
     context.products["test_product"] = snapshot
@@ -63,8 +48,7 @@ def _pin(plan: Plan, context: VerificationContext, x: int, y: int, rotation: int
 
 
 def _geometry_agrees(room: Room, plan: Plan, context: VerificationContext, valid: bool) -> None:
-    """Use fixed candidates to compare independent geometry, excluding walkway policy."""
-    context.policy.walkway_width_cm = 1
+    """Use fixed candidates to compare independent geometry, with trusted fixed positions."""
     model = PlacementModel(room, plan, context)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = 2
@@ -73,7 +57,7 @@ def _geometry_agrees(room: Room, plan: Plan, context: VerificationContext, valid
     assert result in ((cp_model.OPTIMAL, cp_model.FEASIBLE) if valid else (cp_model.INFEASIBLE,))
     report = verify_plan(room, plan, context)
     assert not report.input_issues
-    assert (not [v for v in report.violations if v.code != "NO_WALKWAY"]) == valid
+    assert (not report.violations) == valid
 
 
 def test_places_and_verifies_without_mutating_proposal(
@@ -287,32 +271,6 @@ def test_budget_failure_precedes_placement(
     assert any(v.code == "OVER_BUDGET" and v.amount_cents == 1 for v in result.report.violations)
 
 
-def test_no_walkway_candidate_is_excluded(
-    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
-) -> None:
-    # Local access exists, but a full-height room divider disconnects it from the door.
-    _pin(plan, context, 180, 100)
-    room.obstacles = [
-        Obstacle(id="divider", kind="pillar", x_cm=100, y_cm=0, w_cm=10, d_cm=300, height_cm=250)
-    ]
-    result = solve_layout(room, plan, context, limits)
-    assert result.status == "infeasible", result
-    assert result.attempts == 1
-    assert {v.code for v in result.report.violations} == {"NO_WALKWAY"}
-
-
-def test_candidate_limit_is_not_infeasibility(
-    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
-) -> None:
-    _pin(plan, context, 180, 100)
-    room.obstacles = [
-        Obstacle(id="divider", kind="pillar", x_cm=100, y_cm=0, w_cm=10, d_cm=300, height_cm=250)
-    ]
-    limits.max_candidates = 1
-    result = solve_layout(room, plan, context, limits)
-    assert result.status == "search_limit" and result.plan is None
-
-
 def test_timeout_is_not_infeasibility(
     room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
 ) -> None:
@@ -321,12 +279,29 @@ def test_timeout_is_not_infeasibility(
     assert result.status == "timeout" and result.plan is None
 
 
-def test_verifier_resource_limit_blocks_release(
-    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+def test_search_deadline_still_verifies_the_best_feasible_candidate(
+    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    context.policy.max_grid_nodes = 1
+    now = 0.0
+    real_solver = cp_model.CpSolver
+
+    class FeasibleAtDeadline(real_solver):
+        def solve(self, model: cp_model.CpModel) -> cp_model.CpSolverStatus:
+            nonlocal now
+            assert self.parameters.max_time_in_seconds == 2
+            assert super().solve(model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+            now = 2.001
+            return cp_model.FEASIBLE
+
+    monkeypatch.setattr("roomcraft_solver.placement.monotonic", lambda: now)
+    monkeypatch.setattr(cp_model, "CpSolver", FeasibleAtDeadline)
+    limits = SolveLimits(time_limit_s=None, search_time_limit_s=2, max_candidates=30)
+
     result = solve_layout(room, plan, context, limits)
-    assert result.status == "search_limit" and result.plan is None
+
+    assert result.status == "verified"
+    assert result.plan is not None
+    assert verify_plan(room, result.plan, context).passed
 
 
 def test_fixed_owned_and_trusted_pins_override_proposal_positions(
@@ -427,7 +402,7 @@ def test_display_gate_requires_the_exact_trusted_context(
     assert not can_show_plan(result.plan, room)
     assert can_show_plan(result.plan, room, context)
     if change == "policy":
-        context.policy.walkway_width_cm += 1
+        context.policy.window_clearance_cm += 1
     elif change == "pins":
         context.pinned_placements = [result.plan.placements[0]]
         context.pinned_product_ids = {"cabinet": "test_product"}

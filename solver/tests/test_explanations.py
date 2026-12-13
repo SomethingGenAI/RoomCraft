@@ -173,7 +173,7 @@ def test_every_identity_change_blocks_old_numbers(
     elif change == "price":
         _resize(plan, context, price_cents=10001)
     elif change == "policy":
-        context.policy.walkway_width_cm += 1
+        context.policy.window_clearance_cm += 1
     elif change == "pin":
         context.pinned_placements = [plan.placements[0].model_copy()]
         context.pinned_product_ids = {"cabinet": "test_product"}
@@ -196,7 +196,7 @@ def test_same_hash_forgery_is_not_authentic(
         report.total_cents = 0
     elif change == "passed":
         report.passed = False
-        report.violations = [Violation(code="NO_WALKWAY", items=["cabinet"])]
+        report.violations = [Violation(code="ITEM_OVERLAP", items=["cabinet"])]
     elif change == "complete":
         report.complete = report.passed = False
     else:
@@ -214,7 +214,7 @@ def test_only_report_timestamp_is_excluded_from_comparison(
     assert render_verification_explanation(room, plan, context, report).state == "verified"
 
 
-@pytest.mark.parametrize("kind", ["missing", "bad_room", "bad_report", "input_issue", "grid"])
+@pytest.mark.parametrize("kind", ["missing", "bad_room", "bad_report", "input_issue"])
 def test_missing_invalid_and_incomplete_states_have_no_facts(
     room: Room, plan: Plan, context: VerificationContext, kind: str
 ) -> None:
@@ -227,9 +227,6 @@ def test_missing_invalid_and_incomplete_states_have_no_facts(
         report.total_cents = True
     elif kind == "input_issue":
         plan.budget_cents += 1
-        report = verify_plan(room, plan, context)
-    else:
-        context.policy.max_grid_nodes = 1
         report = verify_plan(room, plan, context)
     panel = render_verification_explanation(room, plan, context, report)
     assert panel.state in {"unavailable", "incomplete"}
@@ -412,16 +409,11 @@ def test_installation_overhead_is_not_assembled_furniture_height(
         )
 
 
-@pytest.mark.parametrize("kind", ["walkway", "outside", "clearance"])
+@pytest.mark.parametrize("kind", ["outside", "clearance"])
 def test_unknown_distances_remain_qualitative(
     room: Room, plan: Plan, context: VerificationContext, kind: str
 ) -> None:
-    if kind == "walkway":
-        _resize(plan, context, front_clearance_cm=0)
-        plan.placements[0].x_cm = 0
-        context.access_sides["cabinet"] = ["front", "left"]
-        code = "NO_WALKWAY"
-    elif kind == "outside":
+    if kind == "outside":
         plan.placements[0].x_cm = 251
         code = "OUT_OF_ROOM"
     else:
@@ -517,7 +509,6 @@ def test_ambiguous_cross_document_target_suppresses_measurement(
     [
         Violation(code="OVER_BUDGET", amount_cm=1),
         Violation(code="OVER_BUDGET", amount_cents=1),  # Does not equal trusted budget deficit.
-        Violation(code="NO_WALKWAY", items=["cabinet"], amount_cm=1),
         Violation(code="ITEM_OVERLAP", items=["cabinet"], amount_cents=1),
         Violation(code="ITEM_OVERLAP", items=["cabinet"], amount_cm=0),
         Violation(code="ITEM_OVERLAP", items=["cabinet"], amount_cm=1, amount_cents=1),

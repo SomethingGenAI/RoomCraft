@@ -2,7 +2,12 @@ import { noticeLockedResponse } from './access'
 import type { IntakeRequest, IntakeResponse, ManualPlanRequest, PlanRequest, PlanResponse } from '../../../schema/ts/roomcraft'
 
 async function post<T>(path: string, request: unknown, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal })
+  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal }).catch(error => {
+    if (error instanceof TypeError && !signal?.aborted) {
+      throw new Error('RoomCraft could not reach the planning server. Check your connection and try again.')
+    }
+    throw error
+  })
   noticeLockedResponse(response)
   if (!response.ok) {
     let message = 'Planning is unavailable. Please try again.'

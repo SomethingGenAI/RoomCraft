@@ -124,7 +124,7 @@ def build_cases(
     profile_id = "synthetic:" + sha256(profile.model_dump_json().encode())
     cases = []
     for index, record in enumerate(records):
-        room, variant = _augment(record.room, index, profile.policy.walkway_width_cm)
+        room, variant = _augment(record.room, index)
         for budget in profile.budgets_cents:
             context = VerificationContext(
                 policy=profile.policy.model_copy(deep=True),
@@ -170,12 +170,12 @@ def build_cases(
     return cases
 
 
-def _augment(original: Room, index: int, walkway_width_cm: int = 60) -> tuple[Room, str]:
+def _augment(original: Room, index: int) -> tuple[Room, str]:
     room = original.model_copy(deep=True)
     w, d = room.bounding_box()
     variant = ("flat", "slope", "radiator", "keep_free")[index % 4]
     if variant == "slope":
-        wall = _slope_wall(room, 120 + walkway_width_cm)
+        wall = _slope_wall(room, 180)
         if wall is None:
             return room, "slope_skipped_no_safe_wall"
         room.sloped_zones.append(
@@ -320,10 +320,6 @@ def summarize(results: list[CaseResult]) -> dict[str, object]:
         "independently_passed": passed,
         "recheck_scope": "same_release_checker_consistency",
         "release_gate_failures": released - passed,
-        "requests_using_grid_search": sum(
-            bool(r.recovery and any(a.result.grid_search_attempted for a in r.recovery.attempts))
-            for r in results
-        ),
         "pass_rate_of_released": passed / released if released else None,
         "plan_found_rate_all_requests": passed / len(results) if results else None,
         "outcomes": dict(Counter(r.outcome for r in results)),

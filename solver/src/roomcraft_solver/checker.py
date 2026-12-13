@@ -38,7 +38,7 @@ from .checker_polygon import (
     opening_overlaps,
 )
 
-CHECKER_VERSION = "independent-0.7.4"
+CHECKER_VERSION = "independent-0.8.0"
 
 
 @dataclass(frozen=True)
@@ -168,14 +168,6 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
     _check_fixed_window_conflicts(room, violations)
     _check_geometry(room, items, context, violations)
     complete = not issues and len(items) == len(plan.items)
-    if complete and context.policy.require_walkway:
-        # This module shares only checker-private geometry, never solver geometry.
-        from .checker_walkway import check_access
-
-        access_issues, unreachable = check_access(room, items, context)
-        issues.extend(access_issues)
-        violations.extend(Violation(code="NO_WALKWAY", items=[item]) for item in unreachable)
-        complete = not access_issues
     return CheckReport(
         checker_version=CHECKER_VERSION,
         checked_at=datetime.now(UTC),

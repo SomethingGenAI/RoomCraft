@@ -8,7 +8,7 @@ Pattern from Tutorial 07: the model only *proposes* tool calls; this module deci
   conflict codes must come from the solver feedback.
 - Every result is structured JSON. Retailer text is returned only under
   ``untrusted_retailer_text`` and is never treated as an instruction.
-- Placement, fit, walkway and budget checks are not tools. The orchestrator runs them after
+- Placement, fit and budget checks are not tools. The orchestrator runs them after
   every ``propose_selection``; a result here never means a plan is valid.
 
 The catalogue search is injected. It receives a ``CatalogQuery`` that mirrors the catalogue's
@@ -171,6 +171,19 @@ class SetLayoutPreferencesArgs(_Args):
     preferences: list[LayoutPreference] = Field(
         min_length=1, max_length=20, description="Weighted soft preferences for the solver."
     )
+    design_rationale: str | None = Field(
+        default=None,
+        max_length=240,
+        description="Optional user-facing sentence about the proposed design intent.",
+    )
+
+
+class SetLayoutPreferencesWithRationaleArgs(SetLayoutPreferencesArgs):
+    design_rationale: str = Field(
+        min_length=1,
+        max_length=240,
+        description="Explain in one short paragraph why the arrangement suits the room and user.",
+    )
 
 
 class ExplainConflictArgs(_Args):
@@ -265,6 +278,7 @@ class TurnState:
     """
 
     pinned_product_ids: frozenset[str] = frozenset()
+    retained_product_ids: frozenset[str] = frozenset()
     violation_codes: frozenset[str] = frozenset()
     must_have_categories: frozenset[str] = frozenset()
     unsupported_must_have_categories: frozenset[str] = frozenset()
@@ -300,22 +314,33 @@ def _inline_refs(schema: dict[str, object]) -> dict[str, object]:
     return result
 
 
-def tool_declarations() -> list[types.FunctionDeclaration]:
+def tool_declarations(*, require_design_rationale: bool = False) -> list[types.FunctionDeclaration]:
+    models = TOOL_ARGS.copy()
+    if require_design_rationale:
+        models["set_layout_preferences"] = SetLayoutPreferencesWithRationaleArgs
     return [
         types.FunctionDeclaration(
             name=name,
             description=TOOL_DESCRIPTIONS[name],
             parameters_json_schema=_inline_refs(model.model_json_schema()),
         )
-        for name, model in TOOL_ARGS.items()
+        for name, model in models.items()
     ]
 
 
-def agent_generate_config(system_instruction: str) -> types.GenerateContentConfig:
+def agent_generate_config(
+    system_instruction: str, *, require_design_rationale: bool = False
+) -> types.GenerateContentConfig:
     """Config for agent calls: the four tools, and the model must answer with a tool call."""
     return types.GenerateContentConfig(
         system_instruction=system_instruction,
-        tools=[types.Tool(function_declarations=tool_declarations())],
+        tools=[
+            types.Tool(
+                function_declarations=tool_declarations(
+                    require_design_rationale=require_design_rationale
+                )
+            )
+        ],
         tool_config=types.ToolConfig(
             function_calling_config=types.FunctionCallingConfig(
                 mode=types.FunctionCallingConfigMode.ANY,
@@ -404,6 +429,20 @@ class ToolDispatcher:
                 "tool": "propose_selection",
                 **TurnStateError("pin_pass_conflict", ids=tuple(conflicts)).as_result(),
             }
+        conflicts = sorted(
+            key
+            for key in self.state.retained_product_ids
+            if key in self.state.excluded_product_ids
+            or self.state.product_style_tags[key] & self.state.disliked_attribute_tags
+        )
+        if conflicts:
+            return _rejected(
+                "propose_selection",
+                "retained_product_conflicts_with_preferences",
+                product_ids=conflicts,
+                requires_user_action=True,
+                recovery="remove_selected_product_or_change_preferences",
+            )
         if self.state.unsupported_must_have_categories:
             return _rejected(
                 "propose_selection",
@@ -553,6 +592,13 @@ class ToolDispatcher:
         missing = sorted(self.state.pinned_product_ids - set(ids))
         if missing:
             return _rejected("propose_selection", "pinned_item_missing", product_ids=missing)
+        if missing := sorted(self.state.retained_product_ids - set(ids)):
+            return _rejected(
+                "propose_selection",
+                "retained_product_missing",
+                product_ids=missing,
+                hint="Include these exact products in the selection. They may move.",
+            )
         selected = {self.state.product_categories.get(i) for i in ids}
         missing_must = sorted(
             must
@@ -593,7 +639,10 @@ class ToolDispatcher:
         self.state.preferences = [
             Preference.model_validate(p.model_dump()) for p in args.preferences
         ]
-        return {"status": "received", "tool": "set_layout_preferences"}
+        response: dict[str, object] = {"status": "received", "tool": "set_layout_preferences"}
+        if rationale := (args.design_rationale or "").strip():
+            response["design_rationale"] = rationale
+        return response
 
     def _explain_conflict(self, args: ExplainConflictArgs) -> dict[str, object]:
         if args.violation_code not in self.state.violation_codes:

@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from collections.abc import Collection, Mapping
 from datetime import datetime
+from math import inf
 from time import monotonic
 
 from roomcraft_schema import CatalogueItem, Plan, Room, VerificationContext
@@ -90,6 +91,7 @@ def find_similar_for_less(
         bed_access_profile=bed_access_profile,
         fulfilment_mode=context.delivery.fulfilment_mode,
         pickup_store_id=context.delivery.pickup_store_id,
+        include_catalogue_use_clearance=context.policy.include_catalogue_use_clearance,
     )
     if source.catalogue_snapshot != validation.snapshot_id or (
         context.catalogue_snapshot != validation.snapshot_id
@@ -139,10 +141,10 @@ def find_similar_for_less(
     used_solver_candidates = 0
     tried_products = 0
     incomplete_solve = False
+    deadline = started + limits.solve.time_limit_s if limits.solve.time_limit_s is not None else inf
     for hit in candidates:
-        remaining = limits.solve.time_limit_s - (monotonic() - started)
         candidate_budget = limits.solve.max_candidates - used_solver_candidates
-        if remaining <= 0 or candidate_budget <= 0:
+        if monotonic() >= deadline or candidate_budget <= 0:
             return finish(
                 "limited", "Search resource limit reached; remaining alternatives are unknown."
             )
@@ -177,11 +179,14 @@ def find_similar_for_less(
             continue
         if tried_products >= limits.max_products:
             return finish("limited", "Placement product limit reached; remaining fits are unknown.")
-        remaining = limits.solve.time_limit_s - (monotonic() - started)
+        remaining = deadline - monotonic()
         if remaining <= 0:
             return finish("limited", "Search deadline reached before placement.")
         solve_limits = limits.solve.model_copy(
-            update={"time_limit_s": remaining, "max_candidates": candidate_budget}
+            update={
+                "time_limit_s": remaining if deadline != inf else None,
+                "max_candidates": candidate_budget,
+            }
         )
         tried_products += 1
         if require_lower_item_price:
@@ -204,7 +209,7 @@ def find_similar_for_less(
                 elapsed_s=result.elapsed_s,
             )
         )
-        if monotonic() - started > limits.solve.time_limit_s:
+        if monotonic() > deadline:
             return finish("limited", "Search deadline reached; late candidate was not released.")
         if result.status in {"error", "invalid_input"}:
             report = result.report
@@ -212,10 +217,7 @@ def find_similar_for_less(
                 not report.complete
                 or report.passed
                 or report.input_issues
-                or any(
-                    violation.code not in {"UNPLACED_ITEM", "NO_WALKWAY"}
-                    for violation in report.violations
-                )
+                or any(violation.code != "UNPLACED_ITEM" for violation in report.violations)
             ):
                 return finish("error", "Trusted context or independent verification failed.")
             # Earlier options retain their own exact passed reports. An isolated failed

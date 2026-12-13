@@ -9,6 +9,7 @@ from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+MIN_ATTEMPT_S = 10.0  # Gemini's minimum server deadline in seconds.
 
 
 class Settings(BaseSettings):
@@ -47,7 +48,7 @@ class Settings(BaseSettings):
     # Relative paths resolve from the repository root, like catalogue_path.
     catalogue_media_path: Path = Path("data/catalogue/picks-media.json")
     catalogue_vectors_path: Path = Path("data/catalogue/expanded-image-vectors-2026-11-30.json")
-    llm_timeout_s: float = Field(default=30, gt=0, le=120, allow_inf_nan=False)
+    llm_timeout_s: float = Field(default=30, ge=MIN_ATTEMPT_S, le=120, allow_inf_nan=False)
     llm_max_retries: int = Field(default=2, ge=0, le=2)
     # After LLM_MODEL fails, try LLM_FALLBACK_MODEL first for this long (0 = off).
     llm_primary_cooldown_s: float = Field(default=60.0, ge=0)
@@ -55,11 +56,18 @@ class Settings(BaseSettings):
     agent_max_steps: int = Field(default=6, ge=1, le=20)
     agent_max_calls_per_step: int = Field(default=6, ge=1, le=20)
     # One planning request (orchestrator): agent rounds, solve, checks and substitutions share
-    # the time limit. K6: first plan <= 120 s, edit <= 30 s, so the two get separate limits.
+    # the time limit. K6 targets medians of 120 s for a first plan and 30 s for an edit.
     # 110 s leaves room under 120 s for intake and the response; Vercel's function limit must
     # be at least as long, or the platform cuts the request off first.
     plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
-    plan_edit_time_limit_s: float = Field(default=25, gt=0, le=30, allow_inf_nan=False)
+    plan_edit_time_limit_s: float = Field(default=60, gt=0, le=60, allow_inf_nan=False)
+    # Opt in for a local preview only. Cost limits and revision counts still apply.
+    preview_disable_time_limits: bool = False
+    preview_keep_llm_timeout: bool = False
+    preview_review_layout: bool = False
+    plan_solver_search_time_limit_s: float | None = Field(
+        default=None, gt=0, le=120, allow_inf_nan=False
+    )
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
     agent_prompt_version: int = Field(default=2, ge=1)
     plan_max_candidates: int = Field(default=200, ge=1, le=1000)
@@ -98,6 +106,12 @@ class Settings(BaseSettings):
     # labelled as such (team decision, docs/decisions.md). It never marks a photo licensed
     # and is refused unless the app is password-protected.
     photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
+
+    @property
+    def generation_timeout_s(self) -> float | None:
+        if self.preview_disable_time_limits and not self.preview_keep_llm_timeout:
+            return None
+        return self.llm_timeout_s
 
     @field_validator("embedding_dimensions")
     @classmethod

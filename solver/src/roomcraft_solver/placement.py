@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Sequence
+from math import inf
 from time import monotonic
 
 from ortools.sat.python import cp_model
@@ -28,7 +29,6 @@ from .checker import report_is_current, verify_plan
 from .costing import DeliveryConstraintError, quote_delivery
 from .feng_shui import score_feng_shui
 from .placement_model import PlacementModel
-from .placement_precheck import entrance_conflict
 
 
 def solve_layout(
@@ -44,7 +44,8 @@ def solve_layout(
     Pins come from context and fixed furniture from room. Every other position is
     decided here. Timeout and candidate exhaustion are never proof of infeasibility.
     The elapsed budget includes preprocessing and verification; a single checker
-    call is synchronous and additionally bounded by its grid-node policy.
+    call is synchronous. A search-only limit still allows the checker to verify an incumbent
+    returned by CP-SAT before the overall deadline.
     ``previous_placements`` are advisory poses for caller-matched retained identities,
     never pins or acceptance evidence. Explicit preferences outrank avoiding movement.
     """
@@ -52,7 +53,6 @@ def solve_layout(
     attempts = 0
     report = None
     feng_shui = None
-    grid_search_attempted = False
     rejected_candidates = 0
     first_rejection = None
     rejection_codes: Counter[str] = Counter()
@@ -68,7 +68,6 @@ def solve_layout(
             feng_shui=feng_shui,
             attempts=attempts,
             elapsed_s=monotonic() - started,
-            grid_search_attempted=grid_search_attempted,
             rejected_candidates=rejected_candidates,
             first_candidate_rejection=first_rejection,
             candidate_rejection_codes=dict(rejection_codes),
@@ -108,8 +107,6 @@ def solve_layout(
         return outcome("invalid_input", "Selection references do not match the room.")
     report = verify_plan(room, selection, context)
     if report.input_issues:
-        if all(issue.code == "GRID_LIMIT" for issue in report.input_issues):
-            return outcome("search_limit", "Verification grid exceeds the configured limit.")
         return outcome("invalid_input", "Selection conflicts with trusted requirements.")
     conflicts = [
         v
@@ -127,7 +124,7 @@ def solve_layout(
     conflicts = [
         v
         for v in report.violations
-        if v.code not in {"UNPLACED_ITEM", "NO_WALKWAY", "MISSING_MUST_HAVE"}
+        if v.code not in {"UNPLACED_ITEM", "MISSING_MUST_HAVE"}
         and v.items
         and set(v.items) <= fixed
         and (v.target not in known or v.target in fixed)
@@ -138,28 +135,8 @@ def solve_layout(
         if first.amount_cm is not None:
             detail += f" by {first.amount_cm} cm"
         return outcome("infeasible", detail + ".")
-    if (
-        context.policy.require_walkway
-        and selection.items
-        and (entrance := entrance_conflict(room, context)) is not None
-    ):
-        conflicts = [entrance]
-        if entrance.code == "NO_WALKWAY":
-            return outcome(
-                "infeasible", f"Entrance is {entrance.amount_cm} cm narrower than required access."
-            )
-        return outcome(
-            "infeasible",
-            f"Entrance headroom is insufficient; rounded-up shortfall {entrance.amount_cm} cm.",
-        )
     width = max(p.x_cm for p in room.outline)
     depth = max(p.y_cm for p in room.outline)
-    if context.policy.require_walkway:
-        step = context.policy.grid_cm
-        if (width // step + 1) * (depth // step + 1) > context.policy.max_grid_nodes:
-            return outcome("search_limit", "Verification grid exceeds the configured limit.")
-        if selection.items and context.policy.walkway_width_cm > min(width, depth):
-            return outcome("infeasible", "Required access width exceeds the room bounds.")
     for item in selection.items:
         facts = (
             context.products[item.product_id]
@@ -194,8 +171,6 @@ def solve_layout(
     model = PlacementModel(room, selection, context, previous_placements=previous_placements)
     if model.model.validate():
         return outcome("error", "CP-SAT rejected the constructed constraint model.")
-    search_model = model.model
-    grid_model = None
     walls = room.walls()
     diagonal_doors = {
         door.id
@@ -205,25 +180,21 @@ def solve_layout(
         and walls[door.wall][0].x_cm != walls[door.wall][1].x_cm
         and walls[door.wall][0].y_cm != walls[door.wall][1].y_cm
     }
+    deadline = started + limits.time_limit_s if limits.time_limit_s is not None else inf
+    if limits.search_time_limit_s is not None:
+        deadline = min(deadline, monotonic() + limits.search_time_limit_s)
     while attempts < limits.max_candidates:
-        remaining = limits.time_limit_s - (monotonic() - started)
+        remaining = deadline - monotonic()
         if remaining <= 0:
-            return outcome("timeout", "Placement time budget exhausted.")
+            return outcome("timeout", "Placement search time budget exhausted.")
         solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = remaining
+        if remaining != inf:
+            solver.parameters.max_time_in_seconds = remaining
         solver.parameters.num_search_workers = limits.num_workers
         solver.parameters.random_seed = limits.random_seed
-        if search_model is grid_model:
-            grid_search_attempted = True
-        status = solver.solve(search_model)
+        status = solver.solve(model.model)
         if status == cp_model.INFEASIBLE:
-            if search_model is grid_model:
-                # The grid trial is stricter. Only the unrestricted model can prove infeasibility.
-                search_model = model.model
-                continue
-            return outcome(
-                "infeasible", "No layout satisfies the configured constraints and access checks."
-            )
+            return outcome("infeasible", "No layout satisfies the configured constraints.")
         if status == cp_model.UNKNOWN:
             return outcome("timeout", "CP-SAT did not resolve feasibility within the time budget.")
         if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
@@ -241,11 +212,9 @@ def solve_layout(
         ]
         candidate = Plan.model_validate(data)
         report = verify_plan(room, candidate, context)
-        if monotonic() - started >= limits.time_limit_s:
+        if limits.time_limit_s is not None and monotonic() - started >= limits.time_limit_s:
             return outcome("timeout", "Time budget exhausted before verified completion.")
         if not report.complete:
-            if report.input_issues and all(i.code == "GRID_LIMIT" for i in report.input_issues):
-                return outcome("search_limit", "Verification grid exceeds the configured limit.")
             return outcome("error", "Independent verification could not complete.")
         if not report_is_current(report, room, candidate, context):
             return outcome("error", "Independent report does not match the candidate inputs.")
@@ -264,11 +233,7 @@ def solve_layout(
                 candidate,
                 context,
                 report,
-                objective_mode=(
-                    "grid_feasibility_without_soft_objective"
-                    if search_model is grid_model and not model.has_movement_preference
-                    else "spatial_soft_objective"
-                ),
+                objective_mode="spatial_soft_objective",
             )
             return outcome("verified", "Placement passed every independent check.", candidate)
         rejected_candidates += 1
@@ -276,11 +241,8 @@ def solve_layout(
             first_rejection = report
         rejection_codes.update(v.code for v in report.violations)
         door_items = set()
-        blocked_route = False
         for violation in report.violations:
-            if violation.code == "NO_WALKWAY":
-                blocked_route = True
-            elif (
+            if (
                 violation.target in diagonal_doors
                 and violation.items
                 and violation.code in {"DOOR_SWING_BLOCKED", "CLEARANCE_BLOCKED"}
@@ -289,23 +251,10 @@ def solve_layout(
             else:
                 return outcome("error", "Solver geometry disagrees with the independent checker.")
 
-        # Unlike route connectivity, a door collision only depends on the named item's pose.
-        cuts = [
-            [item.x, item.y, item.rotation]
-            for key, item in model.items.items()
-            if key in door_items
-        ]
-        if blocked_route and not cuts:
-            cuts.append(model.assignment_variables())
-        for variables in cuts:
-            rejected = [[solver.value(v) for v in variables]]
-            model.model.add_forbidden_assignments(variables, rejected)
-            if grid_model is not None:
-                grid_model.add_forbidden_assignments(variables, rejected)
-        if grid_model is None and blocked_route:
-            grid_model = model.grid_trial(set(positions), context.policy.grid_cm)
-            search_model = grid_model
-    reason = "Candidate limit reached while checking reachable access."
-    if diagonal_doors:
-        reason = "Candidate limit reached while checking door swings or reachable access."
-    return outcome("search_limit", reason)
+        # A door collision depends only on the affected item's pose.
+        for key, item in model.items.items():
+            if key not in door_items:
+                continue
+            variables = [item.x, item.y, item.rotation]
+            model.model.add_forbidden_assignments(variables, [[solver.value(v) for v in variables]])
+    return outcome("search_limit", "Candidate limit reached while checking door swings.")

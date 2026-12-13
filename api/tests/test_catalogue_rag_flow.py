@@ -31,7 +31,6 @@ from roomcraft_schema import (
     ProductFeedback,
     Room,
     SolveLimits,
-    SolveResult,
     VerificationContext,
 )
 from roomcraft_solver.checker import report_is_current, verify_plan
@@ -214,7 +213,6 @@ def make_real_candidate() -> tuple[Room, Plan, VerificationContext]:
     context = VerificationContext(
         policy=CheckPolicy(
             id="authored_rag_60cm",
-            walkway_width_cm=60,
             standing_headroom_cm=200,
             window_clearance_cm=60,
             radiator_clearance_cm=10,
@@ -264,7 +262,8 @@ def test_committed_example_matches_source_facts_and_fresh_independent_checks() -
     catalogue, _, _, _, _ = load_real_inputs()
     room = Room.model_validate(artifact["room"])
     context = VerificationContext.model_validate(artifact["context"])
-    result = SolveResult.model_validate(artifact["result"])
+    archived = artifact["result"]
+    plan = Plan.model_validate(archived["plan"])
     checked = validate_catalogue(
         catalogue,
         postal_code="80331",
@@ -280,9 +279,9 @@ def test_committed_example_matches_source_facts_and_fresh_independent_checks() -
         if assessment.eligible
     }
     assert all(snapshot == current[product_id] for product_id, snapshot in context.products.items())
-    assert result.status == "verified" and result.plan.total_cents() == 30494
-    # The committed example preserves the checker version that produced it.
-    fresh = verify_plan(room, result.plan, context)
-    assert result.report.input_hash == fresh.input_hash
-    assert result.report.context_hash == fresh.context_hash
-    assert fresh.passed and report_is_current(fresh, room, result.plan, context)
+    assert archived["status"] == "verified" and plan.total_cents() == 30494
+    # Keep the historical report verbatim. It cannot certify the current policy.
+    fresh = verify_plan(room, plan, context)
+    assert archived["report"]["input_hash"] == fresh.input_hash
+    assert archived["report"]["context_hash"] != fresh.context_hash
+    assert fresh.passed and report_is_current(fresh, room, plan, context)

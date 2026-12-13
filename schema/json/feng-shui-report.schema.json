@@ -158,7 +158,6 @@
     "objective_mode": {
       "enum": [
         "spatial_soft_objective",
-        "grid_feasibility_without_soft_objective",
         "recheck_only"
       ],
       "type": "string"

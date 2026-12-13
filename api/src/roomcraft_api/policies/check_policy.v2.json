@@ -1,0 +1,9 @@
+{
+  "_note": "Server-side policy for fit, operating clearance, and budget checks.",
+  "id": "check_policy_v2",
+  "include_catalogue_use_clearance": false,
+  "standing_headroom_cm": 200,
+  "window_clearance_cm": 60,
+  "radiator_clearance_cm": 10,
+  "allowed_rotations": [0, 90, 180, 270]
+}

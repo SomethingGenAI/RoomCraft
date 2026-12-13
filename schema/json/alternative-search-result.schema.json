@@ -152,14 +152,9 @@
           "pattern": "^[a-z][a-z0-9_-]{0,63}$",
           "type": "string"
         },
-        "walkway_width_cm": {
-          "description": "Length in whole centimetres, > 0.",
-          "exclusiveMinimum": 0,
-          "type": "integer"
-        },
-        "require_walkway": {
+        "include_catalogue_use_clearance": {
           "default": true,
-          "description": "Require a route from the entrance to each required furniture side.",
+          "description": "Include assumed use allowances alongside sourced operating clearance.",
           "type": "boolean"
         },
         "standing_headroom_cm": {
@@ -174,7 +169,7 @@
             }
           ],
           "default": null,
-          "description": "Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom."
+          "description": "Minimum upright height across reserved use rectangles on required access sides. None preserves legacy checks without standing headroom."
         },
         "grid_cm": {
           "const": 5,
@@ -204,16 +199,10 @@
           },
           "minItems": 1,
           "type": "array"
-        },
-        "max_grid_nodes": {
-          "default": 250000,
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "id",
-        "walkway_width_cm",
         "window_clearance_cm",
         "radiator_clearance_cm",
         "allowed_rotations"
@@ -1090,7 +1079,6 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
-            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -1361,7 +1349,6 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
-            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -1693,7 +1680,6 @@
             "MISSING_ACCESS_SIDE",
             "MISSING_ANCHOR_PERMISSION",
             "INVALID_ENTRANCE",
-            "GRID_LIMIT",
             "DELIVERY_MISMATCH"
           ],
           "type": "string"
@@ -2196,11 +2182,6 @@
           },
           "type": "array"
         },
-        "grid_search_attempted": {
-          "default": false,
-          "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",
-          "type": "boolean"
-        },
         "rejected_candidates": {
           "default": 0,
           "minimum": 0,
@@ -2234,7 +2215,6 @@
               "CEILING_TOO_LOW",
               "ANCHOR_WALL_UNAVAILABLE",
               "INSTALLATION_CLEARANCE_BLOCKED",
-              "NO_WALKWAY",
               "OVER_BUDGET",
               "MISSING_MUST_HAVE",
               "UNPLACED_ITEM"
@@ -2452,7 +2432,6 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
-            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"

@@ -118,7 +118,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
       const facts = choice.product.facts
       const added = createFurniture(next, { name: choice.product.title, width: facts.width_cm, depth: facts.depth_cm, height: facts.height_cm }, point, 'catalogue_')
       added.room.owned_items = added.room.owned_items.map(item => item.id === added.id ? {
-        ...item, label: choice.product.title, product_id: choice.product.facts.product_id,
+        ...item, label: choice.product.title, product_id: choice.product.facts.product_id, manuallyAdded: true,
       } : item)
       if (furnishIssue(next, added.room, pins)) {
         if (choices.length === 1) save(added.room)

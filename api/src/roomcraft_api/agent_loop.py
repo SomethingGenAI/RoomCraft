@@ -8,7 +8,7 @@ of workers; course practices, Agent design):
   answered with a ``too_many_tool_calls`` rejection and never run, so one turn cannot trigger
   dozens of catalogue searches (embedding calls).
 - The round ends as soon as code holds both a selection and layout preferences. It does NOT
-  mean the plan is valid: the orchestrator then runs the solver and the fit, walkway and budget
+  mean the plan is valid: the orchestrator then runs the solver and the fit and budget
   checks, which are not tools. Revision rounds (at most three) are counted by the orchestrator.
 
 The model's own turn is appended to the history unchanged, so Gemini's thought signatures are
@@ -55,6 +55,7 @@ class AgentRoundResult:
     prompt_id: str | None = None
     # Requests sent by a call that ended without an answer (time budget used up), for K6 logs.
     failed_llm_requests: int = 0
+    design_rationale: str | None = None
 
     @property
     def complete(self) -> bool:
@@ -93,7 +94,9 @@ def run_agent_round(
     timeout to the time left, so a call in flight cannot overrun it by ``LLM_TIMEOUT_S``.
     """
     limits = settings or get_settings()  # AGENT_MAX_STEPS, AGENT_MAX_CALLS_PER_STEP
-    config = agent_generate_config(system_prompt)
+    config = agent_generate_config(
+        system_prompt, require_design_rationale=prompt_id == "agent_system.v5"
+    )
     history: list[types.Content] = [
         types.Content(role="user", parts=[types.Part.from_text(text=user_message)])
     ]
@@ -171,8 +174,11 @@ def run_agent_round(
             if accepted and call.name == "propose_selection":
                 selection_proposed = True
                 preferences_for_selection = False
+                result.design_rationale = None
             elif accepted and call.name == "set_layout_preferences":
                 preferences_for_selection = selection_proposed
+                rationale = response_json.get("design_rationale")
+                result.design_rationale = rationale if isinstance(rationale, str) else None
             if response_json and response_json.get("status") == "rejected":
                 result.rejections.append(str(response_json.get("reason")))
             parts.append(part)

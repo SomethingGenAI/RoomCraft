@@ -40,6 +40,21 @@ test('backend defaults and key order preserve the exact request values', async (
   expect(result.current.response?.status).toBe('verified')
 })
 
+test('Let AI choose retains explicit products without pinning their positions', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  expect(vi.mocked(planRoom).mock.calls[0][0]).not.toHaveProperty('retained_product_ids')
+  act(() => result.current.draft([{ ...result.current.pieces[0], manuallyAdded: true }]))
+  await waitFor(() => expect(result.current.response?.status).toBe('verified'))
+
+  await act(() => result.current.generate())
+
+  const request = vi.mocked(planRoom).mock.calls[1][0]
+  expect(request.retained_product_ids).toEqual([white.facts.product_id])
+  expect(request.previous?.pinned_item_ids).toEqual([])
+  expect(result.current.pieces[0].manuallyAdded).toBe(true)
+})
+
 test.each(['budget', 'room', 'catalogue', 'certificate'])('rejects a verified response with mismatched %s facts', async kind => {
   vi.mocked(planRoom).mockImplementation(async request => {
     const response = verified(request)
@@ -59,6 +74,18 @@ test('never renders a plan supplied under a failed backend status', async () => 
   const { result } = hook(); await act(() => result.current.generate())
   expect(result.current.response).toBeNull()
   expect(result.current.message).toBe('No layout released.')
+})
+
+test('a planning failure shows the backend guidance instead of its internal code', async () => {
+  const message = 'Gemini rejected the request to revise the proposed layout.'
+  vi.mocked(planRoom).mockResolvedValueOnce({
+    status: 'agent_unavailable', reason: 'LLMRequestError', plan: null,
+    explanation: { state: 'unavailable', message },
+  })
+  const { result } = hook()
+  await act(async () => { expect(await result.current.generate()).toBe(message) })
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toBe(message)
 })
 
 test('measurement edits immediately clear verification and discard a late response', async () => {
@@ -99,6 +126,30 @@ test('owned metadata must be explicit and visual catalogue overlays stay out of 
   expect(measuredRoom({ ...room, owned_item_info: { owned_bed: { category: 'desk', access_sides: ['front'] } } })).not.toHaveProperty('owned_item_info')
 })
 
+test('Furnish renders and rechecks the solver position of movable owned furniture', async () => {
+  const room = roomFixture()
+  const originalPosition = { x_cm: 40, y_cm: 90, rotation: 0 as const }
+  const solverPosition = { x_cm: 150, y_cm: 120, rotation: 90 as const }
+  room.owned_items = [{ id: 'my_chair', label: 'Chair', w_cm: 45, d_cm: 45, height_cm: 80, mode: 'place_anywhere', placement: originalPosition }]
+  const measured = { ...room, owned_item_info: { my_chair: { category: 'chair', access_sides: ['front' as const] as ['front'] } } }
+  vi.mocked(planRoom).mockImplementationOnce(async request => {
+    const response = verified(request)
+    response.plan!.items.push({ id: 'my_chair', source: 'owned', owned_item_id: 'my_chair' })
+    response.plan!.placements!.push({ item: 'my_chair', ...solverPosition })
+    return response
+  })
+  const { result } = renderHook(() => useFurnishing(measured, wishes, catalogue, [], 1))
+
+  await act(() => result.current.generate())
+
+  expect(result.current.ownedItems[0].placement).toEqual(solverPosition)
+  expect(vi.mocked(planRoom).mock.calls[0][0].room.owned_items?.[0].placement).toEqual(originalPosition)
+  act(() => result.current.draft(result.current.pieces))
+  await waitFor(() => expect(checkPlan).toHaveBeenCalled())
+  expect(vi.mocked(checkPlan).mock.calls[0][0].candidate.placements).toContainEqual({ item: 'my_chair', ...solverPosition })
+  expect(vi.mocked(checkPlan).mock.calls[0][0].request.room.owned_items?.[0].placement).toEqual(originalPosition)
+})
+
 test('NL edits reuse backend verified previous plan and pins without changing user budget', async () => {
   const { result } = hook(); await act(() => result.current.generate())
   act(() => result.current.draft(result.current.pieces, ['catalogue_desk']))
@@ -132,7 +183,7 @@ test('manual exact-SKU change clears verification and sends no invented snapshot
 })
 
 test('rejected manual placement reverts the piece and keeps verification cleared', async () => {
-  vi.mocked(checkPlan).mockResolvedValue({ status: 'not_verified', reason: 'Synthetic blocked walkway.', plan: null })
+  vi.mocked(checkPlan).mockResolvedValue({ status: 'not_verified', reason: 'Synthetic blocked door swing.', plan: null })
   const { result } = hook(); await act(() => result.current.generate())
   const before = result.current.pieces
   act(() => result.current.draft(before.map(piece => ({ ...piece, placement: { x_cm: 300, y_cm: 200, rotation: 0 } }))))

@@ -3,7 +3,7 @@ import type { RoomDraft } from '../plan/model/room'
 import type { Pick } from '../picks/picks'
 import type { CatalogueView } from '../../../../schema/ts/roomcraft'
 import type { FurnishingController } from '../../api/useFurnishing'
-import { previewRoom, type CataloguePiece } from './cataloguePreview'
+import { matchesInput, previewRoom, type CataloguePiece, type CataloguePreviewItem } from './cataloguePreview'
 
 type Props = {
   room: RoomDraft; onChange: (room: RoomDraft) => void; picks: Pick[]; photos: File[]
@@ -13,15 +13,25 @@ type Props = {
 /** Explicit visual overlays are split out before updating measured room input. */
 export default function FurnishPage({ room, onChange, picks, photos, catalogue, controller, onColourChoice, loading, error }: Props) {
   const products = catalogue?.products ?? []
-  const preview = previewRoom(room, controller.pieces, products, controller.response?.plan, catalogue?.catalogue_snapshot)
+  const preview = previewRoom({ ...room, owned_items: controller.ownedItems }, controller.pieces, products, controller.response?.plan, catalogue?.catalogue_snapshot)
   function save(next: RoomDraft) {
-    const overlays = next.owned_items.filter(item => 'product_id' in item) as (RoomDraft['owned_items'][number] & { product_id: string })[]
-    const pieces: CataloguePiece[] = overlays.map(item => ({ id: item.id, product_id: item.product_id, ...(item.placement ? { placement: item.placement } : {}) }))
+    const overlays = next.owned_items.filter((item): item is CataloguePreviewItem => 'product_id' in item)
+    const pieces: CataloguePiece[] = overlays.map(item => ({ id: item.id, product_id: item.product_id,
+      ...(item.placement ? { placement: item.placement } : {}), ...(item.manuallyAdded ? { manuallyAdded: true } : {}) }))
     for (const piece of pieces) {
       const previous = controller.pieces.find(item => item.id === piece.id)
       if (previous && previous.product_id !== piece.product_id) onColourChoice(previous.product_id, piece.product_id)
     }
-    const measured = { ...next, revision: room.revision, owned_items: next.owned_items.filter(item => !('product_id' in item)) }
+    const owned = next.owned_items.filter(item => !('product_id' in item)).map(item => {
+      const displayed = controller.ownedItems.find(furniture => furniture.id === item.id)
+      const measured = room.owned_items.find(furniture => furniture.id === item.id)
+      // Editing a catalogue piece must not feed solver-generated positions back into Plan.
+      if (displayed && measured && matchesInput(item.placement, displayed.placement)) {
+        return { ...item, placement: measured.placement }
+      }
+      return item
+    })
+    const measured = { ...next, revision: room.revision, owned_items: owned }
     if (JSON.stringify(measured) !== JSON.stringify(room)) onChange({ ...measured, revision: room.revision + 1 })
     controller.draft(pieces, controller.pins.filter(id => pieces.some(piece => piece.id === id)))
   }

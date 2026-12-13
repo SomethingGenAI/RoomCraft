@@ -403,7 +403,6 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
-            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -646,7 +645,6 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
-            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -840,7 +838,6 @@
             "MISSING_ACCESS_SIDE",
             "MISSING_ANCHOR_PERMISSION",
             "INVALID_ENTRANCE",
-            "GRID_LIMIT",
             "DELIVERY_MISMATCH"
           ],
           "type": "string"
@@ -1272,9 +1269,16 @@
           "type": "array"
         },
         "remaining_time_s": {
-          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.",
-          "minimum": 0,
-          "type": "number"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time."
         },
         "remaining_candidates": {
           "description": "Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.",
@@ -1404,11 +1408,6 @@
           },
           "type": "array"
         },
-        "grid_search_attempted": {
-          "default": false,
-          "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",
-          "type": "boolean"
-        },
         "rejected_candidates": {
           "default": 0,
           "minimum": 0,
@@ -1442,7 +1441,6 @@
               "CEILING_TOO_LOW",
               "ANCHOR_WALL_UNAVAILABLE",
               "INSTALLATION_CLEARANCE_BLOCKED",
-              "NO_WALKWAY",
               "OVER_BUDGET",
               "MISSING_MUST_HAVE",
               "UNPLACED_ITEM"
@@ -1530,7 +1528,6 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
-            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"

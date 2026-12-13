@@ -37,7 +37,6 @@ Feature = Literal[
     "footprint_width",
     "footprint_depth",
     "reserved_use_space",
-    "walkway_width",
     "ceiling_height",
     "furniture_height",
     "door_swing_space",
@@ -192,7 +191,6 @@ def score_physical(
                     "footprint_width",
                     "footprint_depth",
                     "reserved_use_space",
-                    "walkway_width",
                 }:
                     raise ValueError("tape marks cannot measure vertical or moving geometry")
                 if claim.feature in {"furniture_height", "furniture_operation_travel"} and (

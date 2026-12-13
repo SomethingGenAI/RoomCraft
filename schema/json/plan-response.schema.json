@@ -422,7 +422,7 @@
     },
     "KeepFreeZone": {
       "additionalProperties": false,
-      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances and the walkway may pass through it.",
+      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances may pass through it.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -1319,7 +1319,6 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
-            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"
@@ -1649,6 +1648,18 @@
       "anyOf": [
         {
           "$ref": "#/$defs/PlanExplanation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "design_rationale": {
+      "anyOf": [
+        {
+          "maxLength": 240,
+          "type": "string"
         },
         {
           "type": "null"

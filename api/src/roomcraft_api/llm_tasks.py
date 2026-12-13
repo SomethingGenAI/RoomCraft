@@ -30,7 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from roomcraft_schema.plan import Violation, ViolationCode
 
-from .agent_tools import _inline_refs
+from .agent_tools import LayoutPreference, _inline_refs
 from .api_cost import PlanCostLedger
 from .intake.catalogue_terms import read_catalogue_categories
 from .llm_client import LLMConfigError, LLMResult
@@ -136,6 +136,11 @@ class ExplanationDraft(_Out):
     text: str = Field(min_length=1, max_length=300, description="Explanation with [[slots]].")
 
 
+class LayoutReview(_Out):
+    preference: LayoutPreference | None
+    rationale: str = Field(min_length=1, max_length=240)
+
+
 # --- shared JSON call ---------------------------------------------------------------------
 
 
@@ -198,6 +203,23 @@ def _run_json_task[M: _Out](
         raise LLMOutputError(
             prompt.id, f"invalid JSON output: {exc.error_count()} errors", result=result
         ) from exc
+
+
+def review_layout(
+    client: TextGenerator,
+    layout: Mapping[str, object],
+    user_wish: str,
+    *,
+    deadline: float | None = None,
+) -> tuple[LayoutReview, LLMResult]:
+    return _run_json_task(
+        client,
+        "layout_review",
+        {"layout": layout, "user_wish": user_wish},
+        LayoutReview,
+        "layout_review",
+        deadline=deadline,
+    )
 
 
 # --- edit commands ------------------------------------------------------------------------

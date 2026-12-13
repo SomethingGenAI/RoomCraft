@@ -40,7 +40,6 @@ from roomcraft_schema.intake import WishProfile
 DEV = Path(__file__).parent / "dev"
 DEV_POLICY = CheckPolicy(
     id="dev_policy_60cm",
-    walkway_width_cm=60,
     standing_headroom_cm=200,
     window_clearance_cm=60,
     radiator_clearance_cm=10,

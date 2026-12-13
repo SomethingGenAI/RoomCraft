@@ -132,7 +132,6 @@ def test_exact_arithmetic_does_not_depend_on_callers_decimal_precision() -> None
         "footprint_width",
         "footprint_depth",
         "reserved_use_space",
-        "walkway_width",
         "ceiling_height",
         "furniture_height",
         "door_swing_space",
@@ -174,7 +173,6 @@ def test_negative_coordinates_preserve_signed_deviation(feature: str) -> None:
     "feature",
     [
         "reserved_use_space",
-        "walkway_width",
         "ceiling_height",
         "door_swing_space",
         "furniture_operation_travel",

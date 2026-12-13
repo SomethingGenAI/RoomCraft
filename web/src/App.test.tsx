@@ -314,6 +314,20 @@ test('edits a rotated furniture label without changing its name or rotation', ()
   expect(screen.getByRole('button', { name: 'Edit Existing bed dimensions' })).toBeInTheDocument()
 })
 
+test('Plan allows moving owned furniture and retains that choice when its dimensions change', () => {
+  render(<App />)
+  openSample()
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
+  const placement = screen.getByRole('combobox', { name: 'Placement in Furnish' })
+  expect(placement).toHaveValue('fixed')
+  fireEvent.change(placement, { target: { value: 'place_anywhere' } })
+  fireEvent.change(screen.getByLabelText('Width (cm)'), { target: { value: '120' } })
+  expect(screen.getByLabelText('Width (cm)')).toHaveValue(120)
+  expect(placement).toHaveValue('place_anywhere')
+  fireEvent.change(placement, { target: { value: 'fixed' } })
+  expect(placement).toHaveValue('fixed')
+})
+
 // jsdom has no native dialog implementation; browser checks cover the real modal.
 beforeAll(() => Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
   configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute('open', '') },

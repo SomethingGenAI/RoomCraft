@@ -4,6 +4,7 @@ The agent turns are authored tool calls (dev fixtures), not live model selection
 quality measurements. Catalogue, vectors and solver are the real ones from the A stack.
 """
 
+import json
 import logging
 import time
 from collections.abc import Callable, Iterator
@@ -26,9 +27,14 @@ from roomcraft_api.llm_client import LLMResult, LLMSpendLimitError, LLMUnavailab
 from roomcraft_api.orchestrator import PlanningInputs, build_context, plan_room
 from roomcraft_schema import (
     CatalogueRecommendationRequest,
+    KeepFreeZone,
+    Obstacle,
+    OwnedItem,
     OwnedRef,
+    Placement,
     ProductFeedback,
     RecoveryFeedback,
+    WindowOpening,
 )
 from roomcraft_schema.embeddings import EmbeddingVector
 from roomcraft_schema.intake import WishProfile
@@ -97,6 +103,84 @@ def setup(
         user_wish=WISH,
     )
     return ToolDispatcher(state, search=search), inputs, [i.product_id for i in original.items]
+
+
+@pytest.mark.parametrize("version", [2, 5])
+def test_measured_room_in_designer_prompt(version: int) -> None:
+    dispatcher, inputs, _ = setup()
+    placement = Placement(x_cm=120, y_cm=40, rotation=90)
+    fixed = OwnedItem(
+        id="cupboard",
+        label="Cupboard",
+        w_cm=80,
+        d_cm=45,
+        height_cm=150,
+        mode="fixed",
+        placement=placement,
+    )
+    movable = fixed.model_copy(update={"id": "movable", "mode": "place_anywhere"})
+    unplaced = movable.model_copy(update={"id": "unplaced", "placement": None})
+    replaced = fixed.model_copy(update={"id": "replaced", "mode": "replace"})
+    window = WindowOpening(
+        id="window", kind="window", wall=0, offset_cm=60, width_cm=100, sill_height_cm=90
+    )
+    radiator = Obstacle(
+        id="radiator", kind="radiator", x_cm=60, y_cm=0, w_cm=90, d_cm=10, height_cm=60
+    )
+    free = KeepFreeZone(id="free", x_cm=30, y_cm=280, w_cm=75, d_cm=160)
+    inputs = replace(
+        inputs,
+        room=inputs.room.model_copy(
+            update={
+                "owned_items": [fixed, movable, unplaced, replaced],
+                "openings": [*inputs.room.openings, window],
+                "obstacles": [radiator],
+                "keep_free_zones": [free],
+            }
+        ),
+        owned_item_categories={"cupboard": "wardrobe"},
+        owned_access_sides={"cupboard": ["front", "right"]},
+    )
+    model = RecordingModel([])
+    planner = orchestrator._Planner(
+        model, dispatcher, inputs, SETTINGS.model_copy(update={"agent_prompt_version": version})
+    )
+
+    planner.agent_round(inputs.original, 0, None)
+
+    room_data = model.system_prompts[0].split("<room>\n", 1)[1].split("\n</room>", 1)[0]
+    room = json.loads(room_data)
+    owned = {item["id"]: item for item in room["owned_items"]}
+    assert set(owned) == {"cupboard", "movable", "unplaced"}
+    assert "placement" not in owned["unplaced"]
+    if version == 2:
+        assert set(room) == {"openings", "obstacles", "owned_items"}
+        assert all(set(item) == {"id", "label", "mode"} for item in owned.values())
+        assert room["openings"] == [
+            {"id": "entry", "kind": "door"},
+            {"id": "window", "kind": "window"},
+        ]
+        assert room["obstacles"] == [{"id": "radiator", "kind": "radiator"}]
+        return
+
+    assert room["outline"] == [point.model_dump() for point in inputs.room.outline]
+    assert room["ceiling_height_cm"] == 250
+    assert room["entrance_id"] == "entry"
+    assert room["openings"] == [opening.model_dump() for opening in inputs.room.openings]
+    assert room["obstacles"] == [radiator.model_dump(exclude={"label"})]
+    assert room["keep_free_zones"] == [free.model_dump(exclude_none=True)]
+    assert owned["cupboard"] == {
+        "id": "cupboard",
+        "label": "Cupboard",
+        "mode": "fixed",
+        "placement": {"x_cm": 120, "y_cm": 40, "rotation": 90},
+        "w_cm": 80,
+        "d_cm": 45,
+        "height_cm": 150,
+        "category": "wardrobe",
+        "access_sides": ["front", "right"],
+    }
+    assert owned["movable"]["placement"] == owned["cupboard"]["placement"]
 
 
 def proposal(products: list[str], *, search: bool = True) -> list[list[object]]:
@@ -492,11 +576,10 @@ def test_slow_agent_round_cannot_spend_more_than_the_request_time_budget() -> No
 
 
 def test_first_plan_and_edit_have_separate_time_limits() -> None:
-    # K6: a first plan may take up to 120 s, an edit up to 30 s.
     defaults = Settings(_env_file=None)
-    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 25
+    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 60
     with pytest.raises(ValueError):
-        Settings(_env_file=None, plan_edit_time_limit_s=31)
+        Settings(_env_file=None, plan_edit_time_limit_s=61)
 
 
 @pytest.mark.parametrize("extra", [0, 5, 800])

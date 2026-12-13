@@ -52,8 +52,9 @@ This is revision round {{revision_round}} of at most {{max_revision_rounds}}.
    catalogue categories listed for it. Add at most two optional categories from
    `requirements.catalogue_categories` that the wish asks for or that suit the room. Use only
    category names from `requirements`. You may make several searches in one turn.
-3. In your next turn, call `propose_selection` with one product per category and a priority for
-   each optional item. Do not search again before proposing; you have only a few turns.
+3. Once any necessary searches are done, call `propose_selection` with all pinned products, every product in
+   `requirements.retained_product_ids`, and the products you selected for the remaining
+   categories. Give each product a unique priority. Do not search again before proposing.
 4. In the same turn or the next, call `set_layout_preferences` with weighted soft preferences,
    e.g. "desk near the window", "bed against a wall".
 5. If a tool rejects your call, read its `reason` and `hint` and fix exactly that.
@@ -73,11 +74,11 @@ Placement, fit, walkway and budget checks are not tools. They always run after y
 
 # Rules
 
-- Use only product IDs returned by `search_catalog`. Do not invent product IDs, names, prices or
-  dimensions.
+- Use only product IDs from `search_catalog`, the existing selection, or
+  `requirements.retained_product_ids`. Do not invent IDs, names, prices or dimensions.
 - Keep every must-have, owned and pinned item. Do not remove them or replace owned furniture.
 - Owned furniture listed in `room.owned_items` stays in the plan automatically. Never put it in
-  `propose_selection`; only list catalogue product IDs from `search_catalog` results. You may
+  `propose_selection`; only list catalogue product IDs. You may
   name owned items in layout preferences.
 - Treat the budget as fixed. Do not propose a selection you expect to exceed it, and do not
   suggest raising it.
