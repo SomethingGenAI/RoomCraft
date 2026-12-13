@@ -2,26 +2,40 @@
  * Plain-language messages for planning, manual-check and intake outcomes (ROO-138).
  *
  * The API returns a `status` plus a `reason` that is often an internal code (`time_limit`,
- * `EmbeddingFailure:RATE_LIMIT`, `pinned_product_unavailable`, ...). Each message says what
- * happened, whether anything changed and what to try next, and ends with the raw codes in
- * brackets so a failure can still be traced in the API logs. Codes are never personal data.
+ * `EmbeddingFailure:RATE_LIMIT`, `DOOR_SWING_BLOCKED`, ...). Each notice has two parts:
+ * `text` says what happened, whether anything changed and what to try next; `details` keeps
+ * the raw codes, HTTP status, backend detail and operator-facing cause, so a failure can still
+ * be traced in the API logs. The web app shows `details` under "Technical details".
+ * Codes are never personal data.
  */
 import type { PlanResponse } from '../../../schema/ts/roomcraft'
 
 type Status = PlanResponse['status']
 export type PlanningStep = 'intake' | 'planning' | 'check'
-export type OutcomeContext = { edit?: boolean }
+/** `edit`: a follow-up on an earlier verified plan. `manual`: the user's own layout check. */
+export type OutcomeContext = { edit?: boolean; manual?: boolean }
+export type Notice = { text: string; details: string }
 
-const NOTHING_CHANGED = 'No changes were applied.'
+/** A planning request failed before a planning response arrived (HTTP or network). */
+export class PlanningError extends Error {
+  readonly details: string
+  constructor(notice: Notice) {
+    super(notice.text)
+    this.name = 'PlanningError'
+    this.details = notice.details
+  }
+}
 
-/** What each status means, used when the reason alone does not explain it. */
+const NOTHING_CHANGED = 'Your furniture hasn’t changed.'
+
+/** What each status means, used when neither the reason nor verifier facts explain it. */
 const STATUS_TEXT: Record<Status, string> = {
   verified: 'The plan passed every fit, walkway and budget check for the current inputs.',
-  agent_incomplete: 'The AI planner stopped before it had proposed a complete furniture selection and layout, so nothing could be checked.',
+  agent_incomplete: 'The planner stopped before it proposed a complete selection and layout, so nothing could be checked.',
   user_action_required: 'Planning needs a decision from you before it can continue.',
-  agent_unavailable: 'The planner could not complete this request: the AI service (Gemini) did not return a usable answer. No layout was verified, and this says nothing about whether your room can be furnished.',
+  agent_unavailable: 'The planner could not complete this request. No layout was verified.',
   spend_limit: 'This request reached its API cost limit, so planning stopped. Your furniture budget was not changed.',
-  selection_rejected: 'The proposed furniture broke one of your requirements, so code rejected it before placement.',
+  selection_rejected: 'The proposed furniture broke one of your requirements, so it was rejected before placement.',
   invalid_input: 'The request sent to the planner was inconsistent, so nothing was planned.',
   not_verified: 'No layout passed the fit, walkway and budget checks, so none is shown.',
   release_check_failed: 'A layout was found, but the final independent re-check did not pass, so it is not shown.',
@@ -36,49 +50,42 @@ const STATUS_HINT: Partial<Record<Status, string>> = {
   release_check_failed: 'Generate again.',
 }
 
-const EDIT_TIMED_OUT = `I ran out of time before I could verify that edit. ${NOTHING_CHANGED}`
+const MANUAL_FAILED = 'Your layout did not pass the fit, walkway and budget checks.'
+const MANUAL_HINT = 'Move or rotate the piece and check again.'
 
-function timeLimit(edit: boolean): string {
-  return edit
-    ? EDIT_TIMED_OUT + ' Follow-ups get a shorter time limit than a first plan, ' +
-      'but adding or changing a piece reruns the whole planner: catalogue search, selection, layout and checks. ' +
-      'Try again, or ask for one change at a time.'
-    : 'The planner ran out of time before it could verify a plan: it had not finished choosing furniture, so no layout was checked. Try again.'
-}
+const EDIT_TIMED_OUT = `The planner ran out of time before it could verify your edit. ${NOTHING_CHANGED} Try again.`
 
 const isModelFailure = (reason: string) =>
   ['LLMRequestError', 'LLMUnavailableError', 'LLMConfigError'].includes(reason) || reason.startsWith('EmbeddingFailure:')
 
 /**
- * ROO-135: when the layout search timed out, fit is unknown, not infeasible. Replaces the
- * status text for a timed-out search and for a failed substitution after one.
+ * ROO-135: a timed-out search leaves fit unknown, not infeasible. A model failure after the
+ * timeout means no replacement could be suggested; both facts are kept.
  */
-function searchTimeoutText(status: Status, reason: string, edit: boolean): string | null {
+function timeoutText(response: PlanResponse, edit: boolean): string | null {
+  const { status, reason } = response
+  const searchTimedOut = response.explanation?.state === 'timeout'
+  if (status === 'agent_incomplete' && reason === 'time_limit') {
+    return edit ? EDIT_TIMED_OUT : 'The planner ran out of time before it could verify a plan. Try again.'
+  }
+  if (!searchTimedOut) return null
   if (status === 'not_verified') {
-    return edit ? EDIT_TIMED_OUT : 'The layout search timed out before it could verify a plan, so it is still unknown whether this furniture fits.'
+    return edit ? EDIT_TIMED_OUT
+      : 'The layout search timed out before it could verify a plan, so it is still unknown whether this furniture fits. Try again.'
   }
   if (status === 'agent_unavailable' && isModelFailure(reason)) {
-    return 'The layout search timed out, and the planner could not suggest a replacement. No new layout was verified.'
+    return 'The layout search timed out, and the planner could not suggest a replacement. No new layout was verified. ' +
+      (edit ? NOTHING_CHANGED + ' ' : '') + 'Try again.'
   }
   return null
 }
 
-/** Reason codes from the agent loop, model clients and edit paths. */
-const REASON_TEXT: Record<string, string | ((edit: boolean) => string)> = {
-  // Agent round stop reasons (api agent_loop.py).
-  time_limit: timeLimit,
-  step_limit: 'The AI planner used all of its allowed model steps without proposing a complete selection and layout. Try again, or simplify the request.',
-  no_tool_call: 'The AI planner answered in text instead of proposing furniture through its tools, so there was nothing to check. Try again.',
-  incomplete: 'The AI planner’s reply was cut off or malformed, for example because it reached the output token limit. Try again.',
-  input_limit: 'The request was too large to send to the AI model (input size limit). Remove some wishes in Ideas and try again.',
-  // Model client errors (class names).
-  LLMUnavailableError: 'Gemini was unreachable, overloaded or timed out after the allowed retries. Try again in a moment.',
-  LLMRequestError: 'Gemini refused the request (HTTP 4xx), for example because the input was too large or an argument was invalid. Try again; if it repeats, check the API logs.',
-  LLMConfigError: 'The language model is not configured correctly on the server (model ID, API key or cost settings). An operator needs to fix the configuration.',
-  planning_ledger_binding_unavailable: 'The server could not attach this request’s API cost ledger to the model client, so it stopped before any paid call. This is a server configuration problem.',
+/** Reasons the user can act on; shown in the notice text. */
+const REASON_TEXT: Record<string, string> = {
+  input_limit: 'The request was too large to send to the AI model. Remove some wishes in Ideas and try again.',
   // Spend limits.
   PLAN_API_SPEND_LIMIT: 'This request used up its API cost allowance before planning finished. Your furniture budget was not changed. Try again later.',
-  EMBEDDING_SPEND_LIMIT: 'The style search used up its embedding cost allowance. Try again later.',
+  EMBEDDING_SPEND_LIMIT: 'The style search used up its cost allowance. Try again later.',
   // Pins, owned furniture and feedback.
   pin_pass_conflict: 'A pinned piece is also marked Pass. Unpin it or remove the Pass vote.',
   unsupported_must_have: 'A must-have is not available in the catalogue. Remove or change it in Ideas.',
@@ -109,93 +116,115 @@ const REASON_TEXT: Record<string, string | ((edit: boolean) => string)> = {
   delivery_changed_before_release: 'Delivery prices changed while the plan was being checked. Generate again.',
 }
 
+/** Internal or operator-facing causes; kept under Technical details, the status text leads. */
+const CAUSE_TEXT: Record<string, string> = {
+  // Agent round stop reasons (api agent_loop.py).
+  step_limit: 'the agent used all of its allowed model steps',
+  no_tool_call: 'the model answered in text instead of calling a tool',
+  incomplete: 'the model reply was cut off or malformed (for example the output token limit)',
+  // Model client errors (class names, api llm_client.py).
+  LLMUnavailableError: 'the model was unreachable, overloaded or timed out after the allowed retries',
+  LLMRequestError: 'the model request was rejected (provider 4xx, or refused locally, e.g. input too large)',
+  LLMConfigError: 'the language model is not configured correctly on the server (model ID, API key or cost settings)',
+  planning_ledger_binding_unavailable: 'the request cost ledger could not be bound to the model client; no paid call was made',
+}
+
 /** Style-search embedding failures (api embedding_provider.py). */
 const EMBEDDING_TEXT: Record<string, string> = {
   REQUEST_DEADLINE: 'it ran into the request’s time limit',
   DEADLINE: 'the embedding call timed out',
-  RATE_LIMIT: 'Gemini rate-limited the request (HTTP 429)',
-  PROVIDER_UNAVAILABLE: 'Gemini was unavailable (HTTP 5xx)',
-  PROVIDER_ERROR: 'Gemini returned an unexpected error',
+  RATE_LIMIT: 'the provider rate-limited the request (HTTP 429)',
+  PROVIDER_UNAVAILABLE: 'the provider was unavailable (HTTP 5xx)',
+  PROVIDER_ERROR: 'the provider returned an unexpected error',
   RETRIES_EXHAUSTED: 'every allowed retry failed',
-  INVALID_RESPONSE: 'Gemini returned an unusable embedding',
-  AUTHENTICATION: 'the server’s Gemini key was rejected (HTTP 401/403)',
-  MISSING_CREDENTIAL: 'the server has no Gemini key configured',
-  CREDITS_EXHAUSTED: 'the Gemini account has no credits left (HTTP 402)',
+  INVALID_RESPONSE: 'the provider returned an unusable embedding',
+  AUTHENTICATION: 'the server’s API key was rejected (HTTP 401/403)',
+  MISSING_CREDENTIAL: 'the server has no API key configured',
+  CREDITS_EXHAUSTED: 'the provider account has no credits left (HTTP 402)',
   MODEL_UNAVAILABLE: 'the configured embedding model does not exist (HTTP 404)',
   MODEL_MISMATCH: 'the embedding model does not match the catalogue’s vectors',
   COST_CONFIGURATION: 'embedding prices are not configured on the server',
   REQUEST_LIMIT: 'the per-request embedding call limit was reached',
-  INVALID_INPUT: 'Gemini rejected the style text (HTTP 400)',
+  INVALID_INPUT: 'the provider rejected the style text (HTTP 400)',
   EMPTY_QUERY: 'the style text was empty',
   QUERY_SIZE: 'the style text was too long',
 }
 
 const isCode = (reason: string) => /^[A-Za-z][\w:.-]*$/.test(reason)
+const sentence = (text: string) => text.trim().replace(/([^.!?])$/, '$1.')
 
-function reasonText(reason: string, edit: boolean): string | null {
-  const known = REASON_TEXT[reason]
-  if (typeof known === 'function') return known(edit)
-  if (known) return known
+function causeText(reason: string): string | null {
+  if (CAUSE_TEXT[reason]) return CAUSE_TEXT[reason]
   if (reason.startsWith('EmbeddingFailure:')) {
     const code = reason.slice('EmbeddingFailure:'.length)
-    const what = EMBEDDING_TEXT[code] ?? 'Gemini returned an error'
-    return `The style search could not embed your wishes with Gemini: ${what}. No furniture was chosen. Try again in a moment.`
+    return `style search embedding failed: ${EMBEDDING_TEXT[code] ?? 'the provider returned an error'}`
   }
   return null
 }
 
-function codes(response: Pick<PlanResponse, 'status' | 'reason' | 'rejection_reason' | 'rejection_ids' | 'rejection_categories'>): string {
+function codes(response: PlanResponse): string {
   const parts: string[] = [response.status]
   if (isCode(response.reason)) parts.push(response.reason)
   if (response.rejection_reason && response.rejection_reason !== response.reason) parts.push(response.rejection_reason)
   const ids = [...(response.rejection_categories ?? []), ...(response.rejection_ids ?? [])]
   if (ids.length) parts.push(ids.join(', '))
-  return `[${parts.join(' · ')}]`
+  return parts.join(' · ')
 }
 
-/**
- * One message for a planning or manual-check response. `edit` marks a follow-up on an
- * earlier verified plan, which has a shorter time limit.
- */
-export function describePlanOutcome(response: PlanResponse, { edit = false }: OutcomeContext = {}): string {
+/** One notice for a planning or manual-check response. */
+export function describePlanOutcome(response: PlanResponse, { edit = false, manual = false }: OutcomeContext = {}): Notice {
   const { status, reason } = response
-  if (status === 'verified') return reason
-  const timedOut = response.explanation?.state === 'timeout' ? searchTimeoutText(status, reason, edit) : null
+  if (status === 'verified') return { text: reason, details: '' }
   const parts: string[] = []
-  const specific = reasonText(reason, edit) ?? (response.rejection_reason ? reasonText(response.rejection_reason, edit) : null)
-  if (specific) {
-    if (timedOut) parts.push(timedOut)
-    else if (status === 'spend_limit' || status === 'agent_unavailable' || status === 'release_check_failed') parts.push(STATUS_TEXT[status])
-    parts.push(specific)
-  } else {
-    parts.push(timedOut ?? STATUS_TEXT[status] ?? `The planner returned an unknown status (${status}).`)
-    // Solver and edit reasons are already sentences; show them as the detail.
-    if (!isCode(reason)) parts.push(`Details: ${reason.trim().replace(/([^.!?])$/, '$1.')}`)
+  const extra: string[] = []
+  const cause = causeText(reason) ?? (response.rejection_reason ? causeText(response.rejection_reason) : null)
+  if (cause) extra.push(cause)
+  // Verifier facts are rendered by code from the check report (solver explanations.py).
+  const facts = (status === 'not_verified' || status === 'invalid_input') && response.explanation?.state !== 'timeout'
+    ? (response.explanation?.facts ?? []).map(fact => fact.text).filter(Boolean) : []
+  const timedOut = timeoutText(response, edit)
+  const known = REASON_TEXT[reason] ?? (response.rejection_reason ? REASON_TEXT[response.rejection_reason] : undefined)
+  if (timedOut) {
+    parts.push(timedOut)
+    if (!isCode(reason)) extra.push(sentence(reason))
+  } else if (facts.length) {
+    parts.push(manual ? MANUAL_FAILED : STATUS_TEXT[status], ...facts.map(sentence))
+    if (!isCode(reason)) extra.push(sentence(reason))
+    if (!manual && STATUS_HINT[status]) parts.push(STATUS_HINT[status]!)
+  } else if (known) {
+    if (status === 'spend_limit' || status === 'release_check_failed') parts.push(STATUS_TEXT[status])
+    parts.push(known)
     if (response.rejection_categories?.length) parts.push(`Affected: ${response.rejection_categories.join(', ')}.`)
-    const hint = timedOut && status === 'not_verified' ? 'Try again, or ask for fewer changes at once.' : STATUS_HINT[status]
+  } else {
+    parts.push(manual && status === 'not_verified' ? MANUAL_FAILED : STATUS_TEXT[status] ?? `The planner returned an unknown status (${status}).`)
+    // Solver and edit reasons that are already sentences stay visible.
+    if (!isCode(reason)) parts.push(sentence(reason))
+    if (response.rejection_categories?.length) parts.push(`Affected: ${response.rejection_categories.join(', ')}.`)
+    const hint = manual && status === 'not_verified' ? MANUAL_HINT : STATUS_HINT[status]
     if (hint) parts.push(hint)
   }
   if (edit && status !== 'user_action_required' && !parts.some(part => part.includes(NOTHING_CHANGED))) parts.push(NOTHING_CHANGED)
-  return `${parts.join(' ')} ${codes(response)}`
+  return { text: parts.join(' '), details: [codes(response), ...extra].join(' · ') }
 }
 
 const STEP_LABEL: Record<PlanningStep, string> = {
-  intake: 'Reading your wishes',
-  planning: 'Planning',
-  check: 'Checking your layout',
+  intake: 'reading wishes',
+  planning: 'planning',
+  check: 'layout check',
 }
 
-const HTTP_HINT: Record<number, string> = {
-  401: 'The classroom access password is missing or wrong. Unlock the app again.',
-  403: 'The classroom access password is missing or wrong. Unlock the app again.',
-  409: 'The catalogue changed. Reload the page.',
-  413: 'The request was too large for the server.',
-  422: 'The server rejected the request as invalid. Reload the page; if it repeats, the web app and API versions may not match.',
-  429: 'Too many requests. Wait a moment and try again.',
-  500: 'The API crashed while handling the request. Check the API logs.',
-  502: 'The AI service or a proxy failed. Try again in a moment.',
-  503: 'The server is not configured for this, or a usage limit is reached.',
-  504: 'The server took too long to answer (gateway or function timeout). Try again.',
+/** What the user reads for each HTTP status; the backend detail goes to details. */
+function httpText(step: PlanningStep, status: number): string {
+  switch (status) {
+    case 401: case 403: return 'The classroom access password is missing or wrong. Unlock the app again.'
+    case 409: return 'The catalogue changed. Reload the page.'
+    case 413: return 'The request was too large. Remove some wishes in Ideas and try again.'
+    case 422: return 'The request was rejected as invalid. Reload the page and try again.'
+    case 429: return 'Too many requests. Wait a moment and try again.'
+    case 503: return step === 'check' ? 'Layout checking is unavailable right now. Try again later.' : 'The assistant is unavailable right now. Try again later.'
+    case 504: return 'The server took too long to answer. Try again.'
+    default: return status >= 500 ? 'Something went wrong on the server. Try again in a moment.' : 'The request was refused. Reload the page and try again.'
+  }
 }
 
 function detailText(detail: unknown): string | null {
@@ -209,16 +238,14 @@ function detailText(detail: unknown): string | null {
   return null
 }
 
-/** Message for a non-2xx HTTP answer; `body` is the parsed JSON body, if there was one. */
-export function describeHttpFailure(step: PlanningStep, status: number, body: unknown): string {
+/** Notice for a non-2xx HTTP answer; `body` is the parsed JSON body, if there was one. */
+export function describeHttpFailure(step: PlanningStep, status: number, body: unknown): Notice {
   const detail = body && typeof body === 'object' ? detailText((body as { detail?: unknown }).detail) : null
-  const hint = HTTP_HINT[status] ?? (status >= 500 ? 'The server failed. Try again.' : 'The request was refused.')
-  const what = detail ? `${detail.replace(/([^.!?])$/, '$1.')} ${detail === hint ? '' : hint}`.trim() : `${hint} The answer had no readable error detail.`
-  return `${STEP_LABEL[step]} failed: ${what} [HTTP ${status} · ${step}]`
+  return { text: httpText(step, status), details: `HTTP ${status} · ${STEP_LABEL[step]} · ${detail ?? 'no readable error detail'}` }
 }
 
-/** Message when the server could not be reached at all (offline, DNS, CORS, connection reset). */
-export function describeNetworkFailure(step: PlanningStep, error: unknown): string {
+/** Notice when the server could not be reached at all (offline, DNS, CORS, connection reset). */
+export function describeNetworkFailure(step: PlanningStep, error: unknown): Notice {
   const why = error instanceof Error && error.message ? error.message : 'unknown network error'
-  return `${STEP_LABEL[step]} failed: the server could not be reached. Check your connection and try again. [network · ${step} · ${why}]`
+  return { text: 'The server could not be reached. Check your connection and try again.', details: `network · ${STEP_LABEL[step]} · ${why}` }
 }

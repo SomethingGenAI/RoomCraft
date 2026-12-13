@@ -1,97 +1,144 @@
-/** ROO-138: every planning outcome reads as an explanation and keeps its codes. */
+/** ROO-138: every planning outcome reads as an explanation and keeps its codes in details. */
 import { expect, test } from 'vitest'
 import { describeHttpFailure, describeNetworkFailure, describePlanOutcome } from './planningMessages'
 import type { PlanResponse } from '../../../schema/ts/roomcraft'
 
 const outcome = (status: PlanResponse['status'], reason: string, extra: Partial<PlanResponse> = {}): PlanResponse => ({ status, reason, ...extra } as PlanResponse)
 const statuses: PlanResponse['status'][] = ['agent_incomplete', 'user_action_required', 'agent_unavailable', 'spend_limit', 'selection_rejected', 'invalid_input', 'not_verified', 'release_check_failed']
+const timeout = { state: 'timeout', message: 'Fit remains unknown.', facts: [] } as PlanResponse['explanation']
 
-test.each(statuses)('%s with an unknown code still explains the status and keeps the codes', status => {
-  const message = describePlanOutcome(outcome(status, 'some_new_code'))
-  expect(message).toMatch(/[a-z].*\. /)
-  expect(message.endsWith(`[${status} · some_new_code]`)).toBe(true)
-  expect(message).not.toBe('some_new_code')
+test.each(statuses)('%s with an unknown code still explains the status and keeps the codes in details', status => {
+  const { text, details } = describePlanOutcome(outcome(status, 'some_new_code'))
+  expect(text).toMatch(/[a-z].*\./)
+  expect(text).not.toContain('some_new_code')
+  expect(details).toBe(`${status} · some_new_code`)
 })
 
-test('a timed-out follow-up explains the shorter edit limit and that nothing changed', () => {
-  const message = describePlanOutcome(outcome('agent_incomplete', 'time_limit'), { edit: true })
-  expect(message).toContain('Follow-ups get a shorter time limit')
-  expect(message).toContain('reruns the whole planner')
-  expect(message).toMatch(/^I ran out of time before I could verify that edit\./)
-  expect(message.match(/No changes were applied\./g)).toHaveLength(1)
-  expect(message.endsWith('[agent_incomplete · time_limit]')).toBe(true)
+test('a timed-out follow-up states the outcome without describing planner internals', () => {
+  const { text, details } = describePlanOutcome(outcome('agent_incomplete', 'time_limit'), { edit: true })
+  expect(text).toBe('The planner ran out of time before it could verify your edit. Your furniture hasn’t changed. Try again.')
+  expect(details).toBe('agent_incomplete · time_limit')
 })
 
-test('a timed-out first plan does not talk about follow-ups', () => {
-  const message = describePlanOutcome(outcome('agent_incomplete', 'time_limit'))
-  expect(message).toContain('planner ran out of time before it could verify a plan')
-  expect(message).not.toContain('Follow-up')
+test('a timed-out first plan does not talk about edits', () => {
+  const { text } = describePlanOutcome(outcome('agent_incomplete', 'time_limit'))
+  expect(text).toContain('planner ran out of time before it could verify a plan')
+  expect(text).not.toContain('edit')
+})
+
+test.each(['step_limit', 'no_tool_call', 'incomplete'])('agent stop reason %s leads with the outcome and keeps the cause in details', reason => {
+  const { text, details } = describePlanOutcome(outcome('agent_incomplete', reason))
+  expect(text).toContain('planner stopped before it proposed a complete selection')
+  expect(details.startsWith(`agent_incomplete · ${reason} · `)).toBe(true)
+})
+
+test('an input that is too large tells the user what to do', () => {
+  expect(describePlanOutcome(outcome('agent_incomplete', 'input_limit')).text).toContain('Remove some wishes in Ideas')
 })
 
 test.each([
-  ['step_limit', 'allowed model steps'],
-  ['no_tool_call', 'answered in text'],
-  ['incomplete', 'output token limit'],
-  ['input_limit', 'too large'],
-])('agent stop reason %s is explained', (reason, text) => {
-  expect(describePlanOutcome(outcome('agent_incomplete', reason))).toContain(text)
-})
-
-test.each([
-  ['LLMRequestError', 'Gemini refused the request'],
+  ['LLMRequestError', 'request was rejected'],
   ['LLMUnavailableError', 'unreachable, overloaded or timed out'],
   ['LLMConfigError', 'not configured correctly'],
   ['EmbeddingFailure:RATE_LIMIT', 'rate-limited'],
-  ['EmbeddingFailure:SOMETHING_NEW', 'Gemini returned an error'],
-])('model failure %s names the cause and keeps the code', (reason, text) => {
-  const message = describePlanOutcome(outcome('agent_unavailable', reason))
-  expect(message).toContain('did not return a usable answer')
-  expect(message).toContain(text)
-  expect(message.endsWith(`[agent_unavailable · ${reason}]`)).toBe(true)
+  ['EmbeddingFailure:SOMETHING_NEW', 'returned an error'],
+])('model failure %s shows a plain outcome and moves the cause to details', (reason, cause) => {
+  const { text, details } = describePlanOutcome(outcome('agent_unavailable', reason))
+  expect(text).toBe('The planner could not complete this request. No layout was verified. Try again in a moment.')
+  expect(details).toContain(`agent_unavailable · ${reason} · `)
+  expect(details).toContain(cause)
 })
 
-test('user actions name the product IDs and categories involved', () => {
+test('LLMRequestError is not described as an HTTP 4xx answer', () => {
+  const { text, details } = describePlanOutcome(outcome('agent_unavailable', 'LLMRequestError'))
+  expect(text + details).not.toMatch(/HTTP 4xx|Gemini refused/)
+})
+
+test('PR #73: a search timeout followed by a failed substitution keeps both facts', () => {
+  const first = describePlanOutcome(outcome('agent_unavailable', 'LLMRequestError', { explanation: timeout }))
+  expect(first.text).toMatch(/layout search timed out, and the planner could not suggest a replacement/)
+  expect(first.text).not.toMatch(/Gemini|HTTP/)
+  expect(first.details).toContain('agent_unavailable · LLMRequestError')
+  const edit = describePlanOutcome(outcome('agent_unavailable', 'LLMRequestError', { explanation: timeout }), { edit: true })
+  expect(edit.text).toMatch(/timed out.*could not suggest a replacement.*Your furniture hasn’t changed/)
+})
+
+test('user actions name the categories involved and keep IDs in details', () => {
   const pinned = describePlanOutcome(outcome('user_action_required', 'pinned_product_unavailable', { rejection_reason: 'pinned_product_unavailable', rejection_ids: ['ikea_1'] }))
-  expect(pinned).toContain('Unpin it to continue')
-  expect(pinned.endsWith('[user_action_required · pinned_product_unavailable · ikea_1]')).toBe(true)
+  expect(pinned.text).toContain('Unpin it to continue')
+  expect(pinned.details).toBe('user_action_required · pinned_product_unavailable · ikea_1')
   const unsupported = describePlanOutcome(outcome('user_action_required', 'unsupported_must_have', { rejection_categories: ['piano'] }))
-  expect(unsupported).toContain('not available in the catalogue')
-  expect(unsupported).toContain('piano')
+  expect(unsupported.text).toContain('not available in the catalogue')
+  expect(unsupported.text).toContain('Affected: piano.')
 })
 
-test('solver sentences are kept as the detail, with a hint', () => {
-  const message = describePlanOutcome(outcome('not_verified', 'Selection exceeds the trusted budget, including delivery.'))
-  expect(message).toContain('No layout passed')
-  expect(message).toContain('Details: Selection exceeds the trusted budget, including delivery.')
-  expect(message).toContain('larger budget')
-  expect(message.endsWith('[not_verified]')).toBe(true)
+test('solver sentences stay visible, with a hint', () => {
+  const { text, details } = describePlanOutcome(outcome('not_verified', 'Selection exceeds the trusted budget, including delivery.'))
+  expect(text).toBe('No layout passed the fit, walkway and budget checks, so none is shown. Selection exceeds the trusted budget, including delivery. Try a larger budget, fewer pieces or smaller furniture.')
+  expect(details).toBe('not_verified')
 })
 
-test('a layout search timeout says so', () => {
-  const message = describePlanOutcome(outcome('not_verified', 'Placement time budget exhausted.', { explanation: { state: 'timeout', message: '', facts: [] } }))
-  expect(message).toContain('layout search timed out')
-  expect(message).toContain('still unknown whether this furniture fits')
-  expect(message).not.toContain('No layout passed')
+test('a layout search timeout says fit is unknown', () => {
+  const { text, details } = describePlanOutcome(outcome('not_verified', 'Placement time budget exhausted.', { explanation: timeout }))
+  expect(text).toContain('layout search timed out')
+  expect(text).toContain('still unknown whether this furniture fits')
+  expect(text).not.toContain('No layout passed')
+  expect(details).toBe('not_verified · Placement time budget exhausted.')
+})
+
+const doorSwing = { state: 'rejected', message: 'This candidate failed verification.', facts: [
+  { text: 'Furniture blocks the reserved door swing. Minimum axis-aligned separation for this conflict: 12 cm (rounded up).', code: 'DOOR_SWING_BLOCKED', items: ['bed'], value: 12, unit: 'cm' },
+] } as PlanResponse['explanation']
+
+test('a failed manual check shows the verifier’s facts instead of generic advice', () => {
+  const { text, details } = describePlanOutcome(outcome('not_verified', 'DOOR_SWING_BLOCKED', { explanation: doorSwing }), { manual: true })
+  expect(text).toBe('Your layout did not pass the fit, walkway and budget checks. Furniture blocks the reserved door swing. Minimum axis-aligned separation for this conflict: 12 cm (rounded up).')
+  expect(text).not.toMatch(/budget,|smaller furniture/)
+  expect(details).toBe('not_verified · DOOR_SWING_BLOCKED')
+})
+
+test('a failed manual check without facts falls back to manual advice', () => {
+  const { text } = describePlanOutcome(outcome('not_verified', 'manual_check_incomplete'), { manual: true })
+  expect(text).toBe('Your layout did not pass the fit, walkway and budget checks. Move or rotate the piece and check again.')
+})
+
+test('a generated plan with verifier facts shows them before the generic hint', () => {
+  const overBudget = { state: 'infeasible', message: '', facts: [{ text: 'Over budget by €12.00.', code: 'OVER_BUDGET', items: [], value: 1200, unit: 'cents' }] } as PlanResponse['explanation']
+  const { text } = describePlanOutcome(outcome('not_verified', 'No layout satisfies the constraints.', { explanation: overBudget }))
+  expect(text).toBe('No layout passed the fit, walkway and budget checks, so none is shown. Over budget by €12.00. Try a larger budget, fewer pieces or smaller furniture.')
 })
 
 test('a sentence reason with a code-only rejection explains the rejection code', () => {
-  const message = describePlanOutcome(outcome('selection_rejected', 'Agent selection omits a required furniture category', { rejection_reason: 'missing_must_have' }))
-  expect(message).toContain('must-have piece is missing')
-  expect(message.endsWith('[selection_rejected · missing_must_have]')).toBe(true)
+  const { text, details } = describePlanOutcome(outcome('selection_rejected', 'Agent selection omits a required furniture category', { rejection_reason: 'missing_must_have' }))
+  expect(text).toContain('must-have piece is missing')
+  expect(details).toBe('selection_rejected · missing_must_have')
 })
 
 test('a verified outcome keeps its reason', () => {
-  expect(describePlanOutcome(outcome('verified', 'all checks passed'))).toBe('all checks passed')
+  expect(describePlanOutcome(outcome('verified', 'all checks passed'))).toEqual({ text: 'all checks passed', details: '' })
 })
 
-test('HTTP failures name the step, status and detail', () => {
-  expect(describeHttpFailure('intake', 502, { detail: 'The language model is unavailable. Try again.' }))
-    .toBe('Reading your wishes failed: The language model is unavailable. Try again. The AI service or a proxy failed. Try again in a moment. [HTTP 502 · intake]')
-  expect(describeHttpFailure('planning', 504, null)).toBe('Planning failed: The server took too long to answer (gateway or function timeout). Try again. The answer had no readable error detail. [HTTP 504 · planning]')
-  expect(describeHttpFailure('check', 422, { detail: [{ loc: ['body', 'room', 'width_cm'], msg: 'too small' }, { loc: ['body'], msg: 'x' }] }))
-    .toContain('Invalid body.room.width_cm: too small (+1 more).')
+test('a 503 shows one plain sentence and keeps the backend detail and status in details', () => {
+  expect(describeHttpFailure('intake', 503, { detail: 'The language model is not configured.' })).toEqual({
+    text: 'The assistant is unavailable right now. Try again later.',
+    details: 'HTTP 503 · reading wishes · The language model is not configured.',
+  })
+  expect(describeHttpFailure('check', 503, null).text).toBe('Layout checking is unavailable right now. Try again later.')
+})
+
+test('other HTTP failures name what to do and keep the detail', () => {
+  expect(describeHttpFailure('planning', 504, null)).toEqual({
+    text: 'The server took too long to answer. Try again.',
+    details: 'HTTP 504 · planning · no readable error detail',
+  })
+  expect(describeHttpFailure('check', 422, { detail: [{ loc: ['body', 'room', 'width_cm'], msg: 'too small' }, { loc: ['body'], msg: 'x' }] }).details)
+    .toBe('HTTP 422 · layout check · Invalid body.room.width_cm: too small (+1 more).')
+  expect(describeHttpFailure('planning', 401, null).text).toContain('access password')
 })
 
 test('network failures say the server was not reached', () => {
-  expect(describeNetworkFailure('planning', new TypeError('Failed to fetch'))).toBe('Planning failed: the server could not be reached. Check your connection and try again. [network · planning · Failed to fetch]')
+  expect(describeNetworkFailure('planning', new TypeError('Failed to fetch'))).toEqual({
+    text: 'The server could not be reached. Check your connection and try again.',
+    details: 'network · planning · Failed to fetch',
+  })
 })
