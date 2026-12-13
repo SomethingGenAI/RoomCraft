@@ -1,0 +1,95 @@
+/* These are RoomCraft interpretations; all photography stays local. */
+:root:where([data-design]:not([data-design=""])) { --font: "72", ui-sans-serif, system-ui, sans-serif; }
+:root:where([data-design]:not([data-design=""])) .top { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); }
+:root:where([data-design]:not([data-design=""])) .brand-mark { background: var(--accent); color: white; }
+:root:where([data-design]:not([data-design=""])) .site-footer { background: var(--paper); color: var(--muted); border-top: 1px solid var(--line); }
+:root:where([data-design]:not([data-design=""])) .site-footer strong { color: var(--ink); }
+:root:where([data-design]:not([data-design=""])) .welcome { margin-top: 4px; background: transparent; color: var(--ink); min-height: 480px; }
+:root:where([data-design]:not([data-design=""])) .welcome::after { display: none; }
+:root:where([data-design]:not([data-design=""])) .welcome h1 { color: var(--ink); }
+:root:where([data-design]:not([data-design=""])) .welcome p { color: var(--muted); }
+:root:where([data-design]:not([data-design=""])) .welcome .welcome-eyebrow { text-transform: none; letter-spacing: 0; font-size: 13px; }
+:root:where([data-design]:not([data-design=""])) .welcome img { box-shadow: none; }
+:root:where([data-design]:not([data-design=""])) .primary,
+:root:where([data-design]:not([data-design=""])) .welcome-actions .primary { background: var(--accent); color: white; }
+:root:where([data-design]:not([data-design=""])) .primary:hover:not(:disabled) { background: var(--accent-dark); }
+:root:where([data-design]:not([data-design=""])) .welcome-steps li { background: transparent; border-color: var(--line); }
+:root:where([data-design]:not([data-design=""])) .steps button[aria-current=step] { border-color: var(--accent); color: var(--ink); }
+:root:where([data-design]:not([data-design=""])) .steps button[aria-current=step] span { background: var(--accent); color: white; border-color: var(--accent); }
+:root:where([data-design]:not([data-design=""])) .room-editor .panel-head { background: var(--surface-tan); }
+
+/* Air: a centered introduction, a wide photograph and quiet white space. */
+:root[data-design=air] { --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+:root[data-design=air] .welcome { grid-template-columns: 1fr; text-align: center; gap: 30px; padding: 32px 0 0; border-radius: 0; }
+:root[data-design=air] .welcome-copy { display: grid; justify-items: center; }
+:root[data-design=air] .welcome h1 { max-width: 17ch; font: 650 clamp(42px, 5.2vw, 72px)/1.02 var(--font); letter-spacing: -.055em; }
+:root[data-design=air] .welcome p { max-width: 46ch; margin-block: 16px 20px; }
+:root[data-design=air] .welcome .welcome-eyebrow { margin-bottom: 12px; color: var(--accent); }
+:root[data-design=air] .welcome img { height: 280px; border-radius: 20px; object-position: center 57%; }
+:root[data-design=air] .primary { border-radius: 999px; padding-inline: 22px; }
+:root[data-design=air] .welcome-steps li { border: 0; padding: 18px 12px; }
+:root[data-design=air] .welcome-steps span { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+:root[data-design=air] .stage-header h1 { font-family: var(--font); letter-spacing: -.045em; }
+
+/* Gallery: immersive photography with a calm, dark text area. */
+:root[data-design=gallery] { --font: "72", Arial, sans-serif; }
+:root[data-design=gallery] .welcome { grid-template-columns: 1fr; min-height: 570px; padding: 52px; border-radius: 24px; background: #101010; }
+:root[data-design=gallery] .welcome-image { position: absolute; inset: 0; z-index: -2; }
+:root[data-design=gallery] .welcome img { width: 100%; height: 100%; border-radius: 0; object-position: center 58%; }
+:root[data-design=gallery] .welcome::after { display: block; inset: 0; height: auto; border-radius: 0; background: linear-gradient(90deg, #000e 0%, #000b 45%, #0000 90%); }
+:root[data-design=gallery] .welcome-copy { position: relative; z-index: 1; max-width: 510px; }
+:root[data-design=gallery] .welcome h1 { color: white; max-width: 10ch; font-size: clamp(44px, 6vw, 82px); line-height: .98; letter-spacing: -.055em; font-weight: 700; }
+:root[data-design=gallery] .welcome p { color: #ffffff; }
+:root[data-design=gallery] .welcome-actions .primary { background: white; color: #101010; border-radius: 999px; }
+:root[data-design=gallery] .welcome-actions .primary:hover { background: #e5e5e5; }
+:root[data-design=gallery] .primary { border-radius: 999px; }
+:root[data-design=gallery] .welcome-steps li { background: white; border: 0; border-radius: 20px; }
+:root[data-design=gallery] .welcome-steps span { background: var(--ink); color: white; }
+
+/* Habitat: green surroundings and an arched, sunlit room photograph. */
+:root[data-design=habitat] .welcome { grid-template-columns: .95fr 1.2fr; background: var(--accent-soft); padding: 42px; border-radius: 28px; gap: 42px; }
+:root[data-design=habitat] .welcome h1 { font-weight: 400; font-size: clamp(42px, 4.7vw, 65px); line-height: 1.06; letter-spacing: -.04em; max-width: 11ch; }
+:root[data-design=habitat] .welcome img { height: 470px; border-radius: 180px 180px 14px 14px; object-position: center; }
+:root[data-design=habitat] .primary { border-radius: 8px; padding-inline: 24px; }
+:root[data-design=habitat] .welcome-steps li { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+:root[data-design=habitat] .welcome-steps span { border-radius: 50%; }
+:root[data-design=habitat] .room-editor .planner { border-radius: 18px; }
+
+/* Grid: straight edges, a clear grid and one useful orange accent. */
+:root[data-design=grid] { --font: Arial, Helvetica, sans-serif; }
+:root[data-design=grid] .welcome { grid-template-columns: 1fr 1.25fr; padding: 32px 0; border-radius: 0; border-block: 1px solid var(--line); gap: 46px; }
+:root[data-design=grid] .welcome h1 { font-weight: 400; font-size: clamp(42px, 4.8vw, 66px); line-height: 1.02; letter-spacing: -.055em; }
+:root[data-design=grid] .welcome img { height: 440px; border-radius: 0; }
+:root[data-design=grid] .brand-mark, :root[data-design=grid] .primary, :root[data-design=grid] .secondary,
+:root[data-design=grid] .room-editor .planner, :root[data-design=grid] .review-panel { border-radius: 0; }
+:root[data-design=grid] .welcome-steps { gap: 0; }
+:root[data-design=grid] .welcome-steps li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 20px 16px; }
+:root[data-design=grid] .welcome-steps li + li { border-left: 1px solid var(--line); }
+:root[data-design=grid] .welcome-steps span { border-radius: 0; color: var(--accent); background: transparent; }
+
+/* Atelier: a photograph on the left, paper and serif type on the right. */
+:root[data-design=atelier] .welcome { grid-template-columns: 1.2fr 1fr; padding: 28px 0; gap: 60px; border-radius: 0; }
+:root[data-design=atelier] .welcome-copy { order: 2; }
+:root[data-design=atelier] .welcome-image { order: 1; }
+:root[data-design=atelier] .welcome h1 { font: 400 clamp(42px, 4.5vw, 62px)/1.08 Georgia, serif; letter-spacing: -.04em; max-width: 11ch; }
+:root[data-design=atelier] .welcome img { height: 480px; border-radius: 0; }
+:root[data-design=atelier] .welcome-actions .primary { background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; min-width: 190px; }
+:root[data-design=atelier] .welcome-actions .primary:hover { background: var(--ink); color: var(--paper); }
+:root[data-design=atelier] .primary, :root[data-design=atelier] .secondary { border-radius: 0; }
+:root[data-design=atelier] .stage-header h1 { font-family: Georgia, serif; font-weight: 400; }
+:root[data-design=atelier] .welcome-steps li { display: block; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+:root[data-design=atelier] .welcome-steps span { display: none; }
+:root[data-design=atelier] .welcome-steps strong { font: 400 22px/1.3 Georgia, serif; margin-bottom: 10px; }
+
+@media (max-width: 760px) {
+  :root[data-design]:not([data-design=""]) .welcome { grid-template-columns: 1fr; padding: 26px 20px; gap: 24px; min-height: 0; }
+  :root[data-design]:not([data-design=""]) .welcome h1 { font-size: clamp(36px, 9vw, 54px); }
+  :root[data-design]:not([data-design=""]) .welcome img { height: 300px; }
+  :root[data-design=air] .welcome { padding-inline: 0; }
+  :root[data-design=air] .welcome img { height: 240px; }
+  :root[data-design=gallery] .welcome { min-height: 520px; }
+  :root[data-design=gallery] .welcome img { height: 100%; }
+  :root[data-design=gallery] .welcome::after { background: linear-gradient(90deg, #000e, #0008); }
+  :root[data-design=atelier] .welcome-copy { order: 0; }
+  :root[data-design=grid] .welcome-steps li + li { border-left: 0; }
+}

@@ -1,5 +1,23 @@
 # Decisions
 
+## 13 December 2026: five selectable design samples (Dennis request)
+
+The draft color studio now offers five complete RoomCraft design interpretations
+above its color controls: Air ([Apple](https://www.apple.com/mac/)), Gallery
+([Samsung](https://www.samsung.com/uk/lifestyle-tvs/)), Habitat
+([Muuto](https://www.muuto.com/)), Grid
+([Vitsœ](https://www.vitsoe.com/us/about/good-design)) and Atelier
+([Aesop](https://www.aesop.com/)). These are original local CSS variations using
+RoomCraft's existing photograph, not copied brand assets or fonts. They change
+palette, typography, welcome composition and control shapes. The room editor's
+geometry and verification behavior remain unchanged.
+
+Selecting a sample saves its ID and colors locally and clears component overrides;
+Undo restores the previous state. Palette changes retain the selected layout;
+Main/PR80 reset removes it. CSV export/import preserves the sample ID. No new
+dependencies, services or backend process. Proposed for visual review only;
+PR #85 stays a draft stacked on PR #80.
+
 ## 13 December 2026: local color studio experiment on PR #80 (Dennis request)
 
 Implemented for review in a separate draft stacked on PR #80; do not merge without

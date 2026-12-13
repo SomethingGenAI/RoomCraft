@@ -2,6 +2,8 @@ import { expect, test } from 'vitest'
 import { colorsCsv, loadColorsCsv } from './exportColors'
 import { mainColors, paletteTheme, palettes, pr80, tokens, isHex } from './themePalettes'
 import { readOverrides } from './componentColors'
+import { designPresets } from './designPresets'
+import { contrast } from './themePalettes'
 
 test('CSV exports changed theme tokens and every component color, excluding unchanged tokens', () => {
   const csv = colorsCsv({ ...pr80, accent: '#aabbcc' }, {
@@ -58,4 +60,19 @@ test('CSV load rejects unsafe or malformed content before changing the current t
   expect(() => loadColorsCsv(header + 'component,body{},color,#123456,pr80')).toThrow('invalid')
   expect(() => loadColorsCsv(header + 'theme,:root,--unknown,#123456,pr80')).toThrow('invalid')
   expect(() => loadColorsCsv(header + '"unterminated')).toThrow('unclosed')
+})
+
+test('all five design samples survive CSV export/load with their edited component colors', () => {
+  expect(designPresets).toHaveLength(5)
+  for (const preset of designPresets) {
+    const overrides = { 'button.primary': { color: '#112233' } }
+    expect(loadColorsCsv(colorsCsv(preset.colors, overrides, 'pr80', preset.id)))
+      .toEqual({ colors: preset.colors, overrides, base: 'pr80', design: preset.id })
+    expect(contrast(preset.colors.ink, preset.colors.paper)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast('#ffffff', preset.colors.accent)).toBeGreaterThanOrEqual(4.5)
+  }
+})
+
+test('CSV cannot load arbitrary design names or CSS through a design row', () => {
+  expect(() => loadColorsCsv('scope,component_selector,property,color,base\ndesign,:root,preset,unknown,pr80\n')).toThrow('unknown design')
 })

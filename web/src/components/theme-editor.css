@@ -54,6 +54,39 @@
 .theme-recent .theme-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .theme-recent-empty { height: 52px; border: 1px dashed #ccc; border-radius: 6px; }
 
+.design-samples { margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+.design-samples summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+.design-samples > p { font-size: 12px; color: #555; margin: 4px 0 12px; }
+.design-sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.design-sample-grid article { min-width: 0; }
+.theme-editor .design-sample-grid button { display: block; width: 100%; padding: 5px; background: white; text-align: left; }
+.design-sample-grid strong { display: block; padding: 5px 3px 0; font-size: 13px; }
+.design-sample-description { display: block; padding: 2px 3px 5px; color: #555; font-size: 11px; line-height: 1.4; }
+.design-sample-grid a { display: block; padding: 3px; font-size: 10px; text-decoration: underline; color: #555; }
+.design-sample-preview { position: relative; display: block; height: 100px; overflow: hidden; background: var(--sample-paper); color: var(--sample-ink); border-radius: 4px; }
+.sample-nav { position: absolute; top: 5px; left: 7px; font: 600 6px/1 system-ui; }
+.sample-copy { position: absolute; left: 10px; top: 27px; font: 600 12px/1.05 system-ui; letter-spacing: -.5px; }
+.sample-copy > i { display: block; width: 25px; height: 6px; margin-top: 7px; background: var(--sample-accent); border-radius: 4px; }
+.design-sample-preview img { position: absolute; right: 7px; top: 21px; width: 43%; height: 65px; object-fit: cover; border-radius: 3px; }
+.sample-bottom { position: absolute; bottom: 4px; left: 8px; right: 8px; display: flex; gap: 5px; }
+.sample-bottom i { width: 32%; height: 2px; background: var(--sample-ink); opacity: .2; }
+[data-sample=air] .sample-copy { top: 15px; left: 0; width: 100%; text-align: center; font-size: 11px; }
+[data-sample=air] .sample-copy br { display: none; }
+[data-sample=air] .sample-copy i { margin: 4px auto; }
+[data-sample=air] img { top: 46px; left: 9px; width: calc(100% - 18px); height: 43px; object-position: center 60%; }
+[data-sample=gallery] { background: #101010; color: white; }
+[data-sample=gallery] img { inset: 14px 0 0; width: 100%; height: 80px; opacity: .5; border-radius: 0; }
+[data-sample=gallery] .sample-copy { z-index: 1; font-size: 17px; top: 30px; text-shadow: 0 1px 5px black; }
+[data-sample=gallery] .sample-copy i { background: white; }
+[data-sample=habitat] img { border-radius: 40px 40px 4px 4px; }
+[data-sample=habitat] .sample-copy { font-weight: 400; }
+[data-sample=grid] img { border-radius: 0; }
+[data-sample=grid] .sample-copy i { border-radius: 0; }
+[data-sample=grid] .sample-bottom i { height: 6px; background: transparent; border-top: 1px solid; border-bottom: 1px solid; }
+[data-sample=atelier] img { left: 6px; right: auto; border-radius: 0; width: 45%; }
+[data-sample=atelier] .sample-copy { left: 55%; font-family: Georgia, serif; font-weight: 400; letter-spacing: -.3px; }
+[data-sample=atelier] .sample-copy i { background: transparent; border: 1px solid var(--sample-accent); border-radius: 0; }
+
 /* Restore Main's light surfaces as well as its brown/cream token values.
    Layout and type remain those of the stacked PR #80 experiment. */
 :root[data-color-base=main] .top { background: white; color: var(--ink); border-bottom: 1px solid var(--line); }

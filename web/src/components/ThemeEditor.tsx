@@ -1,20 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { ColorWheel } from './ColorWheel'
+import { DesignSamples } from './DesignSamples'
+import { designPresets, isDesignId, type DesignId } from './designPresets'
 import { downloadColors, loadColorsCsv } from './exportColors'
 import { colorProperties, componentSelector, computedHex, readOverrides, type ColorProperty, type Overrides } from './componentColors'
 import { mainColorCommit, mainColorStyles } from './mainColorStyles'
 import { isHex, mainColors, paletteTheme, palettes, pr80, tokens, type Colors, type Token } from './themePalettes'
 import './theme-editor.css'
+import './design-presets.css'
 
 const storageKey = 'roomcraft.color-studio.v2'
-type Config = { colors: Colors; base: 'pr80' | 'main'; overrides: Overrides }
+type Config = { colors: Colors; base: 'pr80' | 'main'; overrides: Overrides; design?: DesignId }
 type Selection = { element: Element; selector: string }
 const initialConfig = (): Config => ({ colors: { ...pr80 }, base: 'pr80', overrides: {} })
 function readConfig(): Config {
   try {
     const raw = JSON.parse(localStorage.getItem(storageKey) || 'null')
     if (!raw || typeof raw !== 'object') return initialConfig()
-    return { base: raw.base === 'main' ? 'main' : 'pr80', overrides: readOverrides(raw.overrides),
+    return { base: raw.base === 'main' ? 'main' : 'pr80', overrides: readOverrides(raw.overrides), ...(isDesignId(raw.design) ? { design: raw.design } : {}),
       colors: Object.fromEntries(tokens.map(key => [key, isHex(raw.colors?.[key]) ? raw.colors[key] : pr80[key]])) as Colors }
   } catch { return initialConfig() }
 }
@@ -69,6 +72,7 @@ export function ThemeEditor() {
   useEffect(() => {
     tokens.forEach(key => document.documentElement.style.setProperty(`--${key}`, config.colors[key]))
     document.documentElement.dataset.colorBase = config.base
+    document.documentElement.dataset.design = config.design ?? ''
     // Re-read computed colours after applying a reset or history entry.
     const frame = requestAnimationFrame(() => setSelected(value => value ? { ...value } : null))
     return () => cancelAnimationFrame(frame)
@@ -108,8 +112,9 @@ export function ThemeEditor() {
     function clamp() {
       setPosition(value => ({ x: Math.max(8, Math.min(value.x, window.innerWidth - Math.min(size.width, window.innerWidth - 16) - 8)), y: Math.max(8, Math.min(value.y, window.innerHeight - 80)) }))
     }
+    const frame = requestAnimationFrame(clamp)
     window.addEventListener('resize', clamp)
-    return () => window.removeEventListener('resize', clamp)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', clamp) }
   }, [editing, size.width])
 
   const rawColor = scope === 'theme' ? config.colors[token] : selected
@@ -166,7 +171,11 @@ export function ThemeEditor() {
         <div><h2 id="theme-title">Color studio</h2><p>Drag here to move. Click or tap any UI element.</p></div>
         <button type="button" aria-label="Close color editor" onClick={() => setEditing(false)}>×</button>
       </header>
-      <div className="theme-toolbar"><button type="button" disabled={!history.past.length} onClick={undo}>Undo</button><button type="button" disabled={!history.future.length} onClick={redo}>Redo</button><button type="button" onClick={() => downloadColors(config.colors, config.overrides, config.base)}>Export colors</button><span role="status">{saved ? 'Saved locally' : 'Preview only: storage unavailable'}</span></div>
+      <DesignSamples active={config.design} onChoose={id => {
+        const preset = designPresets.find(item => item.id === id)!
+        commit({ colors: { ...preset.colors }, base: 'pr80', overrides: {}, design: id })
+      }} />
+      <div className="theme-toolbar"><button type="button" disabled={!history.past.length} onClick={undo}>Undo</button><button type="button" disabled={!history.future.length} onClick={redo}>Redo</button><button type="button" onClick={() => downloadColors(config.colors, config.overrides, config.base, config.design)}>Export colors</button><span role="status">{saved ? 'Saved locally' : 'Preview only: storage unavailable'}</span></div>
       <button type="button" onClick={() => fileInput.current?.click()}>Load colors</button>
       <input ref={fileInput} className="sr-only" tabIndex={-1} aria-label="Load color CSV" type="file" accept=".csv,text/csv" onChange={async event => {
         const file = event.target.files?.[0]; event.target.value = ''
@@ -196,7 +205,7 @@ export function ThemeEditor() {
       </>}
       <h3>Pinterest palettes · {palettes.length}</h3><p className="theme-note">Click a swatch for the selected color. Apply palette changes the whole theme and resets component overrides. Screenshot samples are distinct from printed HEX labels.</p>
       {palettes.map(palette => <section className="theme-palette" key={palette.name} aria-label={palette.name}>
-        <div><h4>{palette.name}</h4><button type="button" onClick={() => commit({ colors: paletteTheme(palette.colors), base: 'pr80', overrides: {} })}>Apply palette</button></div>
+        <div><h4>{palette.name}</h4><button type="button" onClick={() => commit({ ...config, colors: paletteTheme(palette.colors), base: 'pr80', overrides: {} })}>Apply palette</button></div>
         <p className="theme-note">{palette.source}</p><div className="theme-swatches">{palette.colors.map((hex, i) => <button type="button" key={`${hex}-${i}`} disabled={scope === 'component' && !selected} title={hex} aria-label={`${palette.name} ${hex}`} onClick={() => change(hex)}><span style={{ backgroundColor: hex }} /><code>{hex.toUpperCase()}</code></button>)}</div>
       </section>)}
     </aside>{['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'].map(edge => <div key={edge} className={`theme-resize theme-resize-${edge}`} role="separator" tabIndex={0} aria-label={`Resize color studio ${edge}`} aria-orientation={edge === 'n' || edge === 's' ? 'horizontal' : 'vertical'}
