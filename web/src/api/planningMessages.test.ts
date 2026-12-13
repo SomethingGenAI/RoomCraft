@@ -114,8 +114,15 @@ test('a sentence reason with a code-only rejection explains the rejection code',
   expect(details).toBe('selection_rejected · missing_must_have')
 })
 
-test('a verified outcome keeps its reason', () => {
-  expect(describePlanOutcome(outcome('verified', 'all checks passed'))).toEqual({ text: 'all checks passed', details: '' })
+test('a verified outcome reads as a user message, not the backend log string', () => {
+  const plan = describePlanOutcome(outcome('verified', 'all checks passed'))
+  expect(plan).toEqual({ text: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.', details: '' })
+  expect(describePlanOutcome(outcome('verified', 'all checks passed'), { edit: true }).text).toMatch(/^Done\. Your updated plan still fits/)
+  expect(describePlanOutcome(outcome('verified', 'Verified a cheaper replacement.'), { edit: true }).text).toMatch(/^Done\. I found a cheaper piece/)
+  expect(describePlanOutcome(outcome('verified', 'all manual checks passed'), { manual: true }).text).toBe('Your layout works. Everything fits, the walkways stay clear and the total is within your budget.')
+  for (const reason of ['all checks passed', 'all manual checks passed']) {
+    expect(describePlanOutcome(outcome('verified', reason)).text).not.toContain('checks passed')
+  }
 })
 
 test('a 503 shows one plain sentence and keeps the backend detail and status in details', () => {

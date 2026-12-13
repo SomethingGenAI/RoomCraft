@@ -50,6 +50,23 @@ const STATUS_HINT: Partial<Record<Status, string>> = {
   release_check_failed: 'Generate again.',
 }
 
+/**
+ * What the user reads when every check passed. The backend reason ("all checks passed") is a
+ * log string; the verified panel shows the code-inserted total, delivery and facts.
+ */
+const VERIFIED_TEXT = {
+  plan: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.',
+  edit: 'Done. Your updated plan still fits your room, keeps the walkways clear and stays within your budget.',
+  cheaper: 'Done. I found a cheaper piece, and your plan still fits your room, keeps the walkways clear and stays within your budget.',
+  manual: 'Your layout works. Everything fits, the walkways stay clear and the total is within your budget.',
+}
+
+function verifiedText(reason: string, edit: boolean, manual: boolean): string {
+  if (manual) return VERIFIED_TEXT.manual
+  if (reason === 'Verified a cheaper replacement.') return VERIFIED_TEXT.cheaper
+  return edit ? VERIFIED_TEXT.edit : VERIFIED_TEXT.plan
+}
+
 const MANUAL_FAILED = 'Your layout did not pass the fit, walkway and budget checks.'
 const MANUAL_HINT = 'Move or rotate the piece and check again.'
 
@@ -174,7 +191,7 @@ function codes(response: PlanResponse): string {
 /** One notice for a planning or manual-check response. */
 export function describePlanOutcome(response: PlanResponse, { edit = false, manual = false }: OutcomeContext = {}): Notice {
   const { status, reason } = response
-  if (status === 'verified') return { text: reason, details: '' }
+  if (status === 'verified') return { text: verifiedText(reason, edit, manual), details: '' }
   const parts: string[] = []
   const extra: string[] = []
   const cause = causeText(reason) ?? (response.rejection_reason ? causeText(response.rejection_reason) : null)

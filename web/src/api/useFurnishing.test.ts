@@ -167,8 +167,21 @@ test('manual exact-SKU change clears verification and sends no invented snapshot
   await act(async () => { resolve(checked(body)) })
   expect(result.current.response?.status).toBe('verified')
   expect(result.current.pieces[0].product_id).toBe('desk_grey')
+  expect(result.current.message).toMatch(/^Your layout works\./)
   expect(interpretWishes).toHaveBeenCalledTimes(1)
   expect(planRoom).toHaveBeenCalledTimes(1)
+})
+
+test('a verified plan and a verified follow-up answer as RoomCraft in user language', async () => {
+  const { result } = hook()
+  let reply: Reply | null = null
+  await act(async () => { reply = await result.current.generate() })
+  expect(reply).toEqual({ kind: 'assistant', text: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.' })
+  expect(result.current.message).toBe(reply!.text)
+  expect(result.current.details).toBeUndefined()
+  await act(async () => { reply = await result.current.generate('Move the desk to the window') })
+  expect(reply!.kind).toBe('assistant')
+  expect(reply!.text).toMatch(/^Done\. Your updated plan still fits your room/)
 })
 
 test('rejected manual placement reverts the piece and keeps verification cleared', async () => {

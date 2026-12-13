@@ -94,7 +94,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
             (item.source === 'catalogue' ? actual.source === 'catalogue' && actual.product_id === item.product_id : actual.source === 'owned' && actual.owned_item_id === item.owned_item_id))) &&
           plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
           lastVerified.current = { response, inputKey: key, request }
-          update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: response.reason, inputKey: key })
+          update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
         } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
           update({ ...current.current, pieces: queued.pieces, pins: queued.pins, response: null, pending: false, message: 'Unverified draft. Add the remaining must-have furniture before checking this draft.', inputKey: key })
         } else {
