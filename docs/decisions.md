@@ -1303,3 +1303,7 @@ stripped from API room serialization. Server window policy and exclusion-zone ch
 unchanged and can reject a locally allowed draft. The preview states this limitation;
 verification remains enforced by the existing API and assistant status. No schema, solver,
 backend API or prompt changes are included. Human review pending.
+
+### 2026-12-13: ROO-151 review follow-up
+
+Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.

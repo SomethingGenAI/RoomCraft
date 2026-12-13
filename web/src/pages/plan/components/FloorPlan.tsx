@@ -179,6 +179,6 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
     {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
     </div>
-    <div className="drawing-status">{furnitureOnly ? <p className="plan-help">Drag to move.</p> : <><p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></>}</div>
+    <div className="drawing-status">{furnitureOnly ? <><p className="plan-help">Drag to move.</p><span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></> : <><p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></>}</div>
   </div>
 }

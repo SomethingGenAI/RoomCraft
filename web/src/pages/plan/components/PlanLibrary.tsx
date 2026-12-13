@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { roomSize, snapToWall } from '../model/room'
 import type { RoomDraft } from '../model/room'
@@ -21,6 +21,32 @@ export function PlanLibrary({ room, onFurniture, onElement }: Props) {
   const suppressClick = useRef(false)
   const [preview, setPreview] = useState<{ kind: ElementKind; x: number; y: number; width: number; depth: number; wall: number } | null>(null)
 
+  const capture = useRef<{ button: HTMLButtonElement; pointerId: number } | null>(null)
+  function cancelDrag() {
+    drag.current = null; setPreview(null)
+    const active = capture.current
+    capture.current = null
+    if (active) {
+      active.button.draggable = true
+      if (active.button.hasPointerCapture?.(active.pointerId)) active.button.releasePointerCapture(active.pointerId)
+    }
+  }
+  useEffect(() => {
+    const cancel = () => cancelDrag()
+    const visibility = () => { if (document.hidden) cancel() }
+    window.addEventListener('blur', cancel)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      window.removeEventListener('blur', cancel)
+      document.removeEventListener('visibilitychange', visibility)
+      const active = capture.current
+      if (active) {
+        active.button.draggable = true
+        if (active.button.hasPointerCapture?.(active.pointerId)) active.button.releasePointerCapture(active.pointerId)
+      }
+    }
+  }, [])
+
   function placement(button: HTMLButtonElement, kind: ElementKind, clientX: number, clientY: number) {
     const canvas = button.closest('.canvas-workspace')?.querySelector<HTMLCanvasElement>('canvas[data-floor-scale]:not([hidden])')
     if (!canvas) return null
@@ -39,7 +65,7 @@ export function PlanLibrary({ room, onFurniture, onElement }: Props) {
   }
 
   function dragElement(event: React.DragEvent<HTMLButtonElement>, kind: ElementKind) {
-    if (drag.current) { event.preventDefault(); return }
+    if (event.currentTarget.closest('.canvas-workspace')?.querySelector('canvas[data-floor-scale]:not([hidden])')) { event.preventDefault(); cancelDrag(); return }
     event.dataTransfer.setData('application/roomcraft-element', kind)
     event.dataTransfer.effectAllowed = 'copy'
   }
@@ -55,26 +81,31 @@ export function PlanLibrary({ room, onFurniture, onElement }: Props) {
               <button key={kind} type="button" aria-label={name} draggable
                 style={{ touchAction: 'none' }}
                 onPointerDown={event => {
-                  if (event.button !== 0 || !placement(event.currentTarget, kind, event.clientX, event.clientY)) return
+                  if (capture.current || event.button !== 0 || !placement(event.currentTarget, kind, event.clientX, event.clientY)) return
                   suppressClick.current = false
                   drag.current = { x: event.clientX, y: event.clientY, moved: false }
+                  capture.current = { button: event.currentTarget, pointerId: event.pointerId }
+                  event.currentTarget.draggable = false
                   event.currentTarget.setPointerCapture(event.pointerId)
                 }}
                 onPointerMove={event => {
                   const current = drag.current
-                  if (!current || (!current.moved && Math.hypot(event.clientX - current.x, event.clientY - current.y) < 4)) return
+                  if (!current || capture.current?.pointerId !== event.pointerId || (!current.moved && Math.hypot(event.clientX - current.x, event.clientY - current.y) < 4)) return
                   current.moved = true; suppressClick.current = true
                   setPreview(placement(event.currentTarget, kind, event.clientX, event.clientY)?.preview ?? null)
                 }}
                 onPointerUp={event => {
                   const current = drag.current
-                  drag.current = null; setPreview(null)
+                  if (capture.current?.pointerId !== event.pointerId) return
+                  cancelDrag()
                   if (!current?.moved) return
                   const target = document.elementFromPoint(event.clientX, event.clientY)
                   const next = placement(event.currentTarget, kind, event.clientX, event.clientY)
                   if (target?.closest('.surface') && next) onElement(kind, next.point)
                 }}
-                onPointerCancel={() => { drag.current = null; setPreview(null) }}
+                onPointerCancel={cancelDrag}
+                onLostPointerCapture={cancelDrag}
+                onDragEnd={cancelDrag}
                 onDragStart={event => dragElement(event, kind)}
                 onClick={() => { if (suppressClick.current) { suppressClick.current = false; return } onElement(kind, { x: width / 2, y: kind === 'reserved' ? depth / 2 : 0 }) }}>
                 <PlanIcon name={kind} />{kind === 'reserved' ? 'Reserved' : name}
