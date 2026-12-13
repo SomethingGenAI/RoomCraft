@@ -1,13 +1,15 @@
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { catalogue, white, grey } from '../../api/planning.fixtures'
+import { catalogue, white, grey, roomFixture, verified, wishes } from '../../api/planning.fixtures'
+import * as planning from '../../api/planning'
+import { useFurnishing } from '../../api/useFurnishing'
+import FurnishPage from './FurnishPage'
 import { FurnishPanels } from './FurnishPanels'
 import { RoomPhotos } from './RoomPhotos'
 import { readProductDrop } from './products'
 import { StudioAssistant } from './StudioAssistant'
 import PlanPage from '../plan/PlanPage'
-import { roomFixture } from '../../api/planning.fixtures'
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
@@ -87,6 +89,37 @@ test('assistant submits the user request to its controller, without scripted pro
   expect(onGenerate).toHaveBeenCalledWith('a cheaper desk')
   expect(await screen.findByText('Backend returned no verified layout.')).toBeInTheDocument()
   expect(screen.queryByText(/MICKE|examples/)).not.toBeInTheDocument()
+})
+
+test('a timed-out edit clears verification and leaves the previous furniture as a draft', async () => {
+  const room = roomFixture()
+  vi.spyOn(planning, 'interpretWishes').mockResolvedValue({
+    profile: { must_haves: ['desk'] }, reply: '', follow_up_question: null,
+    catalogue: { categories: ['desk'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic',
+  })
+  const plan = vi.spyOn(planning, 'planRoom').mockImplementation(async request => verified(request))
+  function Workspace() {
+    const controller = useFurnishing(room, wishes, catalogue, [], 1)
+    return <FurnishPage room={room} onChange={vi.fn()} picks={[]} photos={[]} catalogue={catalogue}
+      controller={controller} onColourChoice={vi.fn()} loading={false} error="" />
+  }
+  render(<Workspace />)
+  fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' }))
+  expect(await screen.findByRole('list', { name: 'Verified shopping list' })).toBeInTheDocument()
+
+  plan.mockResolvedValueOnce({ status: 'not_verified', reason: 'Placement time budget exhausted.',
+    explanation: { state: 'timeout', message: 'Fit remains unknown.', facts: [] }, plan: null })
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'Move the desk to the right.' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  expect(screen.getByText('Verification pending')).toBeInTheDocument()
+  expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
+
+  const chat = within(screen.getByRole('log', { name: 'Conversation' }))
+  const reply = await chat.findByText(/^I ran out of time.*No changes were applied/i)
+  expect(chat.getByRole('status')).toHaveTextContent('Unverified · ' + reply.textContent)
+  expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
+  expect(screen.getByText('Unverified draft')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Edit ' + white.title })).toBeInTheDocument()
 })
 
 test.each([60, 100, 200])('In plan retains %s separately selectable/removable rows', count => {

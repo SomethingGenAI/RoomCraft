@@ -12,14 +12,14 @@ type Status = PlanResponse['status']
 export type PlanningStep = 'intake' | 'planning' | 'check'
 export type OutcomeContext = { edit?: boolean }
 
-const NOTHING_CHANGED = 'Your current plan was not changed.'
+const NOTHING_CHANGED = 'No changes were applied.'
 
 /** What each status means, used when the reason alone does not explain it. */
 const STATUS_TEXT: Record<Status, string> = {
   verified: 'The plan passed every fit, walkway and budget check for the current inputs.',
   agent_incomplete: 'The AI planner stopped before it had proposed a complete furniture selection and layout, so nothing could be checked.',
   user_action_required: 'Planning needs a decision from you before it can continue.',
-  agent_unavailable: 'The AI service (Gemini) did not return a usable answer, so planning could not finish. This says nothing about whether your room can be furnished.',
+  agent_unavailable: 'The planner could not complete this request: the AI service (Gemini) did not return a usable answer. No layout was verified, and this says nothing about whether your room can be furnished.',
   spend_limit: 'This request reached its API cost limit, so planning stopped. Your furniture budget was not changed.',
   selection_rejected: 'The proposed furniture broke one of your requirements, so code rejected it before placement.',
   invalid_input: 'The request sent to the planner was inconsistent, so nothing was planned.',
@@ -36,12 +36,31 @@ const STATUS_HINT: Partial<Record<Status, string>> = {
   release_check_failed: 'Generate again.',
 }
 
+const EDIT_TIMED_OUT = `I ran out of time before I could verify that edit. ${NOTHING_CHANGED}`
+
 function timeLimit(edit: boolean): string {
   return edit
-    ? 'The follow-up ran out of time before the AI planner finished. Follow-ups get a shorter time limit than a first plan, ' +
+    ? EDIT_TIMED_OUT + ' Follow-ups get a shorter time limit than a first plan, ' +
       'but adding or changing a piece reruns the whole planner: catalogue search, selection, layout and checks. ' +
-      NOTHING_CHANGED + ' Try again, or ask for one change at a time.'
-    : 'Planning ran out of time before the AI planner finished choosing furniture, so no layout was checked. Try again.'
+      'Try again, or ask for one change at a time.'
+    : 'The planner ran out of time before it could verify a plan: it had not finished choosing furniture, so no layout was checked. Try again.'
+}
+
+const isModelFailure = (reason: string) =>
+  ['LLMRequestError', 'LLMUnavailableError', 'LLMConfigError'].includes(reason) || reason.startsWith('EmbeddingFailure:')
+
+/**
+ * ROO-135: when the layout search timed out, fit is unknown, not infeasible. Replaces the
+ * status text for a timed-out search and for a failed substitution after one.
+ */
+function searchTimeoutText(status: Status, reason: string, edit: boolean): string | null {
+  if (status === 'not_verified') {
+    return edit ? EDIT_TIMED_OUT : 'The layout search timed out before it could verify a plan, so it is still unknown whether this furniture fits.'
+  }
+  if (status === 'agent_unavailable' && isModelFailure(reason)) {
+    return 'The layout search timed out, and the planner could not suggest a replacement. No new layout was verified.'
+  }
+  return null
 }
 
 /** Reason codes from the agent loop, model clients and edit paths. */
@@ -54,7 +73,7 @@ const REASON_TEXT: Record<string, string | ((edit: boolean) => string)> = {
   input_limit: 'The request was too large to send to the AI model (input size limit). Remove some wishes in Ideas and try again.',
   // Model client errors (class names).
   LLMUnavailableError: 'Gemini was unreachable, overloaded or timed out after the allowed retries. Try again in a moment.',
-  LLMRequestError: 'Gemini refused the request (HTTP 4xx), for example because too little time was left for a call or an argument was invalid. Try again; if it repeats, check the API logs.',
+  LLMRequestError: 'Gemini refused the request (HTTP 4xx), for example because the input was too large or an argument was invalid. Try again; if it repeats, check the API logs.',
   LLMConfigError: 'The language model is not configured correctly on the server (model ID, API key or cost settings). An operator needs to fix the configuration.',
   planning_ledger_binding_unavailable: 'The server could not attach this request’s API cost ledger to the model client, so it stopped before any paid call. This is a server configuration problem.',
   // Spend limits.
@@ -141,19 +160,19 @@ function codes(response: Pick<PlanResponse, 'status' | 'reason' | 'rejection_rea
 export function describePlanOutcome(response: PlanResponse, { edit = false }: OutcomeContext = {}): string {
   const { status, reason } = response
   if (status === 'verified') return reason
-  const searchTimedOut = response.explanation?.state === 'timeout'
+  const timedOut = response.explanation?.state === 'timeout' ? searchTimeoutText(status, reason, edit) : null
   const parts: string[] = []
   const specific = reasonText(reason, edit) ?? (response.rejection_reason ? reasonText(response.rejection_reason, edit) : null)
   if (specific) {
-    if (status === 'spend_limit' || status === 'agent_unavailable' || status === 'release_check_failed') parts.push(STATUS_TEXT[status])
+    if (timedOut) parts.push(timedOut)
+    else if (status === 'spend_limit' || status === 'agent_unavailable' || status === 'release_check_failed') parts.push(STATUS_TEXT[status])
     parts.push(specific)
   } else {
-    parts.push(STATUS_TEXT[status] ?? `The planner returned an unknown status (${status}).`)
+    parts.push(timedOut ?? STATUS_TEXT[status] ?? `The planner returned an unknown status (${status}).`)
     // Solver and edit reasons are already sentences; show them as the detail.
     if (!isCode(reason)) parts.push(`Details: ${reason.trim().replace(/([^.!?])$/, '$1.')}`)
-    if (searchTimedOut && status === 'not_verified') parts.push('The layout search ran out of time before it found a layout that passes.')
     if (response.rejection_categories?.length) parts.push(`Affected: ${response.rejection_categories.join(', ')}.`)
-    const hint = searchTimedOut && status === 'not_verified' ? 'Try again, or ask for fewer changes at once.' : STATUS_HINT[status]
+    const hint = timedOut && status === 'not_verified' ? 'Try again, or ask for fewer changes at once.' : STATUS_HINT[status]
     if (hint) parts.push(hint)
   }
   if (edit && status !== 'user_action_required' && !parts.some(part => part.includes(NOTHING_CHANGED))) parts.push(NOTHING_CHANGED)

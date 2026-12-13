@@ -17,13 +17,14 @@ test('a timed-out follow-up explains the shorter edit limit and that nothing cha
   const message = describePlanOutcome(outcome('agent_incomplete', 'time_limit'), { edit: true })
   expect(message).toContain('Follow-ups get a shorter time limit')
   expect(message).toContain('reruns the whole planner')
-  expect(message.match(/Your current plan was not changed\./g)).toHaveLength(1)
+  expect(message).toMatch(/^I ran out of time before I could verify that edit\./)
+  expect(message.match(/No changes were applied\./g)).toHaveLength(1)
   expect(message.endsWith('[agent_incomplete · time_limit]')).toBe(true)
 })
 
 test('a timed-out first plan does not talk about follow-ups', () => {
   const message = describePlanOutcome(outcome('agent_incomplete', 'time_limit'))
-  expect(message).toContain('Planning ran out of time')
+  expect(message).toContain('planner ran out of time before it could verify a plan')
   expect(message).not.toContain('Follow-up')
 })
 
@@ -68,7 +69,9 @@ test('solver sentences are kept as the detail, with a hint', () => {
 
 test('a layout search timeout says so', () => {
   const message = describePlanOutcome(outcome('not_verified', 'Placement time budget exhausted.', { explanation: { state: 'timeout', message: '', facts: [] } }))
-  expect(message).toContain('layout search ran out of time')
+  expect(message).toContain('layout search timed out')
+  expect(message).toContain('still unknown whether this furniture fits')
+  expect(message).not.toContain('No layout passed')
 })
 
 test('a sentence reason with a code-only rejection explains the rejection code', () => {
