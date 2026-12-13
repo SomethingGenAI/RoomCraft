@@ -61,6 +61,30 @@ test('never renders a plan supplied under a failed backend status', async () => 
   expect(result.current.message).toBe('No layout released.')
 })
 
+const timeout = { state: 'timeout', message: 'Fit remains unknown.', facts: [] }
+test.each<[PlanResponse, RegExp]>([
+  [{ status: 'agent_incomplete', reason: 'time_limit' }, /planner ran out of time.*a plan/i],
+  [{ status: 'not_verified', reason: 'Search timed out.', explanation: timeout }, /layout search timed out.*a plan/i],
+  [{ status: 'agent_unavailable', reason: 'LLMRequestError', explanation: timeout }, /search timed out.*could not suggest a replacement/i],
+  [{ status: 'agent_unavailable', reason: 'LLMRequestError' }, /planner could not complete this request/i],
+  [{ status: 'agent_unavailable', reason: 'Could not interpret the cheaper-item edit.' }, /could not interpret the cheaper-item edit/i],
+  [{ status: 'user_action_required', reason: 'Unpin the item first.', explanation: timeout }, /unpin the item first/i],
+])('explains %j in both the chat reply and status', async (failure, expected) => {
+  vi.mocked(planRoom).mockResolvedValueOnce(failure)
+  const { result } = hook()
+  await act(async () => { expect(await result.current.generate()).toMatch(expected) })
+  expect(result.current.message).toMatch(expected)
+  expect(result.current.response).toBeNull()
+})
+
+test('regenerating a previous plan without a chat message still uses edit timeout wording', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  vi.mocked(planRoom).mockResolvedValueOnce({ status: 'agent_incomplete', reason: 'time_limit' })
+  await act(() => result.current.generate())
+  expect(result.current.message).toMatch(/verify that edit.*no changes were applied/i)
+})
+
 test('measurement edits immediately clear verification and discard a late response', async () => {
   let resolve!: (response: PlanResponse) => void
   vi.mocked(planRoom).mockImplementationOnce(async () => new Promise(done => { resolve = done }))

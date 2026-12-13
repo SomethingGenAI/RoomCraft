@@ -8,6 +8,7 @@ import { drawFloor } from '../plan/drawing/floor'
 import PlanPage from '../plan/PlanPage'
 import { usePlanPointer } from '../plan/interaction/usePlanPointer'
 import { moveItem } from '../plan/model/room'
+import { createRoom } from '../plan/model/sample'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 const sourced: ProductSnapshot = { w_cm: 60, d_cm: 40, height_cm: 75, front_clearance_cm: 10, left_clearance_cm: 20,
@@ -29,6 +30,26 @@ function plan() {
   item.snapshot = { ...sourced, left_clearance_cm: 0, right_clearance_cm: 70 }
   return response.plan!
 }
+
+test('Furnish draws the same selected access markers as Plan without changing room input', () => {
+  const room = createRoom(true)
+  const item = room.owned_items[0]
+  room.owned_item_info = { [item.id]: { access_sides: ['front', 'left'] } }
+  const original = structuredClone(room)
+  function markers(furnitureOnly: boolean, selected?: string) {
+    const strokes: string[] = []
+    const ctx = new Proxy({ strokeStyle: '', fillStyle: '',
+      stroke: () => { if (ctx.strokeStyle === '#075f9e') strokes.push('edges') },
+      fill: () => { if (ctx.fillStyle === '#075f9e') strokes.push('front') },
+    }, { get: (target, key) => key in target ? target[key as keyof typeof target] : () => {} }) as unknown as CanvasRenderingContext2D
+    drawFloor(ctx, room, 500, selected, layout, false, furnitureOnly)
+    return strokes
+  }
+  expect(markers(true, item.id)).toEqual(['edges', 'front'])
+  expect(markers(true, item.id)).toEqual(markers(false, item.id))
+  expect(markers(true)).toEqual([])
+  expect(room).toEqual(original)
+})
 
 test.each([
   [0, [[100, 140, 60, 10], [80, 100, 20, 40], [100, 70, 60, 30], [160, 100, 40, 40]]],

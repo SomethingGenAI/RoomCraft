@@ -521,6 +521,20 @@ test('room conflicts block Continue and previously visited steps until corrected
   expect(screen.getByRole('heading', { name: 'Add room photos' })).toBeInTheDocument()
 })
 
+test('explains access sides and saves the selection for a custom piece', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Make your own piece' }))
+  const options = screen.getByRole('group', { name: 'Access sides needed' })
+  expect(options).toHaveAccessibleDescription(/Select at least one side.*arrow marks the front/)
+  fireEvent.click(within(options).getByRole('checkbox', { name: 'left' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Custom piece' }))
+  expect(screen.getByRole('checkbox', { name: 'left' })).toBeChecked()
+  expect(screen.getByRole('checkbox', { name: 'front' })).not.toBeChecked()
+})
+
 test('loads the sample furniture and preserves an edited ceiling across navigation', () => {
   render(<App />)
   openSample()

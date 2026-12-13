@@ -43,6 +43,7 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
+
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
         <svg viewBox="0 0 24 18" aria-hidden="true">{value === 'oval' ? <ellipse cx="12" cy="9" rx="10" ry="6" /> : <rect x="2" y="3" width="20" height="12" rx={value === 'rounded' ? 3.5 : .6} />}</svg>{value[0].toUpperCase() + value.slice(1)}
