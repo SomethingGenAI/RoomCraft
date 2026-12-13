@@ -3,7 +3,7 @@ import { designPresets, type DesignId } from './designPresets'
 
 export function DesignSamples({ active, onChoose }: { active?: DesignId; onChoose: (id: DesignId) => void }) {
   return <details className="design-samples" open>
-    <summary>5 design samples</summary>
+    <summary>{designPresets.length} design samples</summary>
     <p>Try a complete look. Undo brings yours back.</p>
     <div className="design-sample-grid">{designPresets.map(preset => <article key={preset.id}>
       <button type="button" aria-label={`Apply ${preset.name} design`} aria-pressed={active === preset.id} onClick={() => onChoose(preset.id)}>
@@ -12,7 +12,7 @@ export function DesignSamples({ active, onChoose }: { active?: DesignId; onChoos
         </span>
         <strong>{preset.name}</strong><span className="design-sample-description">{preset.description}</span>
       </button>
-      <a href={preset.source} target="_blank" rel="noreferrer">Inspired by {preset.inspiration}</a>
+      {preset.source ? <a href={preset.source} target="_blank" rel="noreferrer">Inspired by {preset.inspiration}</a> : <span className="design-sample-credit">RoomCraft original</span>}
     </article>)}</div>
   </details>
 }

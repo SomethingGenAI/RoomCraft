@@ -62,8 +62,8 @@ test('CSV load rejects unsafe or malformed content before changing the current t
   expect(() => loadColorsCsv(header + '"unterminated')).toThrow('unclosed')
 })
 
-test('all five design samples survive CSV export/load with their edited component colors', () => {
-  expect(designPresets).toHaveLength(5)
+test('all ten design samples survive CSV export/load with their edited component colors', () => {
+  expect(designPresets).toHaveLength(10)
   for (const preset of designPresets) {
     const overrides = { 'button.primary': { color: '#112233' } }
     expect(loadColorsCsv(colorsCsv(preset.colors, overrides, 'pr80', preset.id)))

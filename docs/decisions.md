@@ -1,5 +1,16 @@
 # Decisions
 
+## 13 December 2026: five additional timber designs (Dennis request)
+
+The draft studio now has ten samples. The five additional original RoomCraft
+variations are Oaklight (light oak and linen), Walnut (dark walnut and brass),
+Japandi (pale wood and olive), Cabin (pine and forest green) and Midcentury
+(honey teak and mustard). They reuse the existing photograph; wood-like grain
+is limited to narrow CSS decorative edges. They use the existing persistence,
+history, CSV and reset behavior. Desktop/mobile screenshots checked; visual
+team review remains open. PR #85 stays draft and unmerged with its existing
+review requests, assignee and labels.
+
 ## 13 December 2026: five selectable design samples (Dennis request)
 
 The draft color studio now offers five complete RoomCraft design interpretations

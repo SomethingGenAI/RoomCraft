@@ -21,6 +21,26 @@ export const designPresets = [
     id: 'atelier', name: 'Atelier', description: 'Paper tones. Quiet serif type. Fine borders.', inspiration: 'Aesop', source: 'https://www.aesop.com/',
     colors: { ...pr80, paper: '#f2eee4', ink: '#342c26', muted: '#6f655c', line: '#d2c8b9', accent: '#554334', 'accent-dark': '#33271d', 'accent-soft': '#e7dfd1', 'accent-line': '#cabeac', 'surface-tan': '#e7dfd1', 'on-dark': '#f2eee4', highlight: '#ddd0bb', 'highlight-shadow': '#cbb89c' } satisfies Colors,
   },
+  {
+    id: 'oaklight', name: 'Oaklight', description: 'Light oak. Linen tones. A bright timber frame.', inspiration: 'RoomCraft', source: '',
+    colors: { ...pr80, paper: '#f5f0e5', ink: '#3c3225', muted: '#6f6556', line: '#d9c8ac', accent: '#795835', 'accent-dark': '#573c23', 'accent-soft': '#e9ddc7', 'accent-line': '#cdb38c', 'surface-tan': '#eee3cf', 'on-dark': '#faf4e9', highlight: '#dfc59c', 'highlight-shadow': '#ccb084' } satisfies Colors,
+  },
+  {
+    id: 'walnut', name: 'Walnut', description: 'Dark walnut. Warm brass. A quiet evening mood.', inspiration: 'RoomCraft', source: '',
+    colors: { ...pr80, paper: '#eee4d6', ink: '#30231d', muted: '#6b5c50', line: '#cdbba6', accent: '#6a402b', 'accent-dark': '#45291e', 'accent-soft': '#e2d2bd', 'accent-line': '#b79977', 'surface-tan': '#e2d2bd', 'on-dark': '#f5ebdb', highlight: '#d8b27b', 'highlight-shadow': '#bf945d' } satisfies Colors,
+  },
+  {
+    id: 'japandi', name: 'Japandi', description: 'Pale wood. Olive accents. Room to breathe.', inspiration: 'RoomCraft', source: '',
+    colors: { ...pr80, paper: '#f2efe6', ink: '#333a2c', muted: '#626653', line: '#d3cbb9', accent: '#475637', 'accent-dark': '#303e25', 'accent-soft': '#e5dfcf', 'accent-line': '#bcb396', 'surface-tan': '#e5dfcf', 'on-dark': '#f4f0e6', highlight: '#d7c8aa', 'highlight-shadow': '#bfae8a' } satisfies Colors,
+  },
+  {
+    id: 'cabin', name: 'Cabin', description: 'Pine and forest green. A cozy woodland room.', inspiration: 'RoomCraft', source: '',
+    colors: { ...pr80, paper: '#edf0e7', ink: '#26382b', muted: '#56634f', line: '#c6cfba', accent: '#35533b', 'accent-dark': '#243b29', 'accent-soft': '#e0e6d4', 'accent-line': '#b3c09e', 'surface-tan': '#e0e6d4', 'on-dark': '#f4f1e4', highlight: '#d4b68a', 'highlight-shadow': '#b99561' } satisfies Colors,
+  },
+  {
+    id: 'midcentury', name: 'Midcentury', description: 'Honey teak. Mustard details. Soft sculptural shapes.', inspiration: 'RoomCraft', source: '',
+    colors: { ...pr80, paper: '#f3e7d4', ink: '#3d2c20', muted: '#71604c', line: '#d9c19e', accent: '#835025', 'accent-dark': '#603816', 'accent-soft': '#ead8b9', 'accent-line': '#c8a772', 'surface-tan': '#ead8b9', 'on-dark': '#fff3df', highlight: '#dfb864', 'highlight-shadow': '#c69a43' } satisfies Colors,
+  },
 ] as const
 export type DesignId = typeof designPresets[number]['id']
 export function isDesignId(value: unknown): value is DesignId {

@@ -2,7 +2,7 @@
 
 ## 1. Design auswählen
 
-**Edit Colors** öffnen. Oben eines der fünf Beispiele anklicken.
+**Edit Colors** öffnen. Oben ein Designbeispiel anklicken.
 
 ![Studio öffnen und ein Design auswählen](01-choose-design.png)
 
