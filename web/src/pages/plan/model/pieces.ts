@@ -46,7 +46,7 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
   const reserved = room.keep_free_zones.find(item => item.id === selection.id)
   const number = (name: string) => Number(data.get(name))
   const measurements = ['width', ...(kind !== 'door' ? ['depth'] : []), ...(kind === 'furniture' || kind === 'radiator' ? ['height'] : [])]
-  if (!measurements.every(name => Number.isSafeInteger(number(name)) && number(name) > 0 && number(name) <= 850)) return 'Use whole centimetres between 1 and 850.'
+  if (!measurements.every(name => Number.isSafeInteger(number(name)) && number(name) > 0 && number(name) <= 100_000)) return 'Use whole centimetres between 1 and 100000.'
   const next = structuredClone(room)
   const id = selection.id ?? newElementId(kind)
   const label = kind === 'door' || kind === 'window' ? kind : String(data.get('label') ?? '').trim()

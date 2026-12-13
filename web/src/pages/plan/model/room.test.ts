@@ -10,10 +10,10 @@ test('the prototype sample is a structurally valid draft', () => {
 
 test('rejects fractional and invalid heights; accepts whole centimetres at the limit', () => {
   const room = createRoom(false)
-  for (const height of [0, -1, 850.1, NaN, Infinity]) {
+  for (const height of [0, -1, 100_000.1, 100_001, NaN, Infinity]) {
     expect(roomIssue({ ...room, ceiling_height_cm: height })).not.toBe('')
   }
-  expect(roomIssue({ ...room, ceiling_height_cm: 850 })).toBe('')
+  expect(roomIssue({ ...room, ceiling_height_cm: 100_000 })).toBe('')
 })
 
 test('wall offsets follow all four clockwise wall directions', () => {
