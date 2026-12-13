@@ -310,11 +310,17 @@
       "additionalProperties": false,
       "properties": {
         "type": {
+          "description": "Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.",
           "enum": [
             "near",
             "far_from",
             "facing",
-            "against_wall"
+            "against_wall",
+            "in_corner",
+            "beside_left",
+            "beside_right",
+            "long_side_against_wall",
+            "side_light"
           ],
           "type": "string"
         },
@@ -335,7 +341,7 @@
             }
           ],
           "default": null,
-          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+          "description": "Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner."
         },
         "weight": {
           "maximum": 5,

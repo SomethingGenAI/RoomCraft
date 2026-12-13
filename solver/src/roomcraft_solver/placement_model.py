@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
@@ -13,6 +13,7 @@ from roomcraft_schema import (
     DoorOpening,
     ItemPlacement,
     Plan,
+    Preference,
     Room,
     VerificationContext,
     WallAnchoring,
@@ -20,10 +21,19 @@ from roomcraft_schema import (
 )
 
 from .feng_shui import HEADBOARD_GAP_CM, LOCAL_SIDE, OBJECTIVE_SCALE, RULE_WEIGHTS, target_issue
-from .placement_polygon import PolygonPlacement
+from .feng_shui_room_geometry import side_gap
+from .placement_polygon import PolygonPlacement, convex_corners
 
 Expr = cp_model.LinearExpr | int
 Box = tuple[Expr, Expr, Expr, Expr]
+
+# Provisional seated-use preference from spatial-room-v2, never an access clearance.
+DESK_CHAIR_MAX_GAP_CM = 80
+# Provisional design preference for adjacent furniture, separate from hard clearances.
+NEAR_MIN_GAP_CM = 10
+NEAR_MAX_GAP_CM = 30
+SIDE_ACCESSORIES = {"floor_lamp", "side_table"}
+SIDE_ANCHORS = {"sofa", "armchair", "bed", "desk"}
 
 
 @dataclass
@@ -47,6 +57,7 @@ class PlacementModel:
         context: VerificationContext,
         *,
         previous_placements: Sequence[ItemPlacement] = (),
+        product_categories: Mapping[str, str | None] | None = None,
     ) -> None:
         self.model = cp_model.CpModel()
         self.items: dict[str, ItemVariables] = {}
@@ -169,7 +180,7 @@ class PlacementModel:
             for clearance in b.clearances:
                 self._separate(clearance, a.occupied)
         self._access_approaches(room, context, outside)
-        preferences = self._preferences(room, plan, context)
+        preferences = self._preferences(room, plan, context, product_categories or {})
         movement, movement_bound = self._movement(
             previous_placements, fixed.keys(), context.policy.grid_cm
         )
@@ -185,20 +196,34 @@ class PlacementModel:
     def grid_trial(self, fixed_item_ids: set[str], grid_cm: int) -> cp_model.CpModel:
         """Try grid-aligned movable poses for feasibility; never replace the unrestricted model.
 
-        Without advisory poses this retains the existing feasibility-only fallback. With
-        them, preserve the full preference/movement objective so the fallback can still
-        prefer a stable layout, with explicit preferences first. The driver's same time
-        and candidate limits apply. A failed stricter trial cannot prove unrestricted
-        infeasibility. Original pins/fixed owned items keep their exact positions.
+        Score the first grid candidate for furniture pairs and corners. A further
+        rejection can trigger one scored attempt with an entrance aisle.
+        Edits with advisory poses keep their preference/movement objective throughout.
+        Original pins/fixed owned items keep their exact positions.
         """
         trial = self.model.clone()
-        if not self.has_movement_preference:
+        if not self.has_movement_preference and not self.score_first_grid_candidate:
             trial.clear_objective()
         for key, variables in self.items.items():
             if key not in fixed_item_ids:
                 for variable in (variables.x, variables.y):
                     cloned = trial.get_int_var_from_proto_index(variable.index)
                     trial.add_modulo_equality(0, cloned, grid_cm)
+        return trial
+
+    def entrance_aisle_trial(
+        self, grid: cp_model.CpModel, room: Room, context: VerificationContext
+    ) -> cp_model.CpModel:
+        """Try keeping furniture off the entrance wall. Only the checker proves access."""
+        door = next(o for o in room.openings if o.id == context.entrance_id)
+        a, b = room.walls()[door.wall]
+        if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+            return grid  # No axis-aligned strip along a diagonal entrance.
+        length = abs(b.x_cm - a.x_cm) + abs(b.y_cm - a.y_cm)
+        aisle = _strip(room, door.wall, 0, length, context.policy.walkway_width_cm)
+        trial = grid.clone()
+        for item in self.items.values():
+            self._separate(item.occupied, aisle, model=trial)
         return trial
 
     def _name(self, prefix: str) -> str:
@@ -335,13 +360,15 @@ class PlacementModel:
         self.model.add_exactly_one(choices)
         return envelope
 
-    def _separate(self, a: Box, b: Box) -> None:
-        choices = [self.model.new_bool_var(self._name("apart")) for _ in range(4)]
+    def _separate(self, a: Box, b: Box, *, model: cp_model.CpModel | None = None) -> None:
+        if model is None:
+            model = self.model
+        choices = [model.new_bool_var(self._name("apart")) for _ in range(4)]
         for choice, comparison in zip(
             choices, (a[2] <= b[0], b[2] <= a[0], a[3] <= b[1], b[3] <= a[1]), strict=True
         ):
-            self.model.add(comparison).only_enforce_if(choice)
-        self.model.add_bool_or(choices)
+            model.add(comparison).only_enforce_if(choice)
+        model.add_bool_or(choices)
 
     def _contain(self, box: Box, outside: list[Box]) -> None:
         for constraint in (box[0] >= 0, box[1] >= 0, box[2] <= self.width, box[3] <= self.depth):
@@ -399,9 +426,131 @@ class PlacementModel:
         bound = len(penalties) * (self.width + self.depth + rotation_penalty_cm)
         return sum(penalties), bound
 
-    def _preferences(self, room: Room, plan: Plan, context: VerificationContext) -> Expr:
-        # All penalties use twice-centimetres, including centre-to-centre distances.
-        bound = 4 * (self.width + self.depth)
+    @staticmethod
+    def _workstation(
+        plan: Plan, context: VerificationContext, roles: Mapping[str, str | None]
+    ) -> tuple[str, str] | None:
+        """Pair only one unambiguous catalogue chair and desk with known front access."""
+        chairs = [key for key, category in roles.items() if category == "chair"]
+        desks = [key for key, category in roles.items() if category == "desk"]
+        if len(chairs) != 1 or len(desks) != 1:
+            return None
+        chair, desk = chairs[0], desks[0]
+        if any(context.access_sides[i] != ["front"] for i in (chair, desk)):
+            return None
+        for p in plan.preferences:
+            if p.type == "far_from" and {p.item, p.target} == {chair, desk}:
+                return None
+            if p.item == chair and p.type == "facing" and p.target != desk:
+                return None
+        return chair, desk
+
+    def _workstation_penalty(
+        self, chair: ItemVariables, desk: ItemVariables, bound: int, approach_cm: int
+    ) -> Expr:
+        """Soft distance to a centred seat facing the desk across the access gap."""
+        offset = self.model.new_int_var(0, bound, self._name("seat_offset"))
+        distance = self.model.new_int_var(0, bound, self._name("seat_gap"))
+        turned = self.model.new_bool_var(self._name("seat_turned"))
+        for angle in (0, 90, 180, 270):
+            active = self._truth(desk.rotation == angle)
+            axis = 0 if angle in (0, 180) else 1
+            delta = chair.box[axis] + chair.box[axis + 2] - desk.box[axis] - desk.box[axis + 2]
+            gap = side_gap(chair.box, desk.box, angle)
+            self.model.add(offset >= delta).only_enforce_if(active)
+            self.model.add(offset >= -delta).only_enforce_if(active)
+            self.model.add(distance >= approach_cm - gap).only_enforce_if(active)
+            self.model.add(
+                distance >= gap - max(approach_cm, DESK_CHAIR_MAX_GAP_CM)
+            ).only_enforce_if(active)
+            self.model.add(chair.rotation == (angle + 180) % 360).only_enforce_if(
+                [active, turned.Not()]
+            )
+        # One approach width for an incorrect facing. All terms in doubled centimetres.
+        return offset + 2 * (distance + approach_cm * turned)
+
+    def _adjacency_penalty(
+        self, pref: Preference, roles: Mapping[str, str | None], bound: int
+    ) -> Expr:
+        """Prefer a small edge gap with the shorter edge fully alongside the longer one."""
+        gap_cost = self.model.new_int_var(0, bound + NEAR_MIN_GAP_CM, self._name("near_gap"))
+        overhang = self.model.new_int_var(0, bound, self._name("overhang"))
+        across_x = self.model.new_bool_var(self._name("near_across_x"))
+        before = self.model.new_bool_var(self._name("near_before"))
+        first, second = pref.item, pref.target
+        assert second is not None
+        if pref.requires_item_target:
+            # Facing down or left, the seated person's left is +x or +y.
+            # Select the scoring direction only. Any geometry can still pay the penalty.
+            right_side = int(pref.type == "beside_right")
+            self.model.add_allowed_assignments(
+                [self.items[second].rotation, across_x, before],
+                [
+                    (0, 1, right_side),
+                    (90, 0, right_side),
+                    (180, 1, 1 - right_side),
+                    (270, 0, 1 - right_side),
+                ],
+            )
+        else:
+            for accessory, anchor in ((first, second), (second, first)):
+                if roles.get(accessory) in SIDE_ACCESSORIES and roles.get(anchor) in SIDE_ANCHORS:
+                    self.model.add_allowed_assignments(
+                        [self.items[anchor].rotation, across_x],
+                        [(0, 1), (90, 0), (180, 1), (270, 0)],
+                    )
+        a, b = self.items[first].box, self.items[second].box
+        inside = self.model.new_bool_var(self._name("near_inside"))
+        for axis, active in enumerate((across_x, across_x.Not())):
+            # Either order along the gap axis. Either edge can be shorter on the other axis.
+            for left, right, order in ((a, b, before), (b, a, before.Not())):
+                gap = right[axis] - left[axis + 2]
+                self.model.add(gap_cost >= NEAR_MIN_GAP_CM - gap).only_enforce_if([active, order])
+                self.model.add(gap_cost >= gap - NEAR_MAX_GAP_CM).only_enforce_if([active, order])
+            for inner, outer, fit in ((a, b, inside), (b, a, inside.Not())):
+                self.model.add(overhang >= outer[axis] - inner[axis]).only_enforce_if(
+                    [active.Not(), fit]
+                )
+                self.model.add(overhang >= inner[axis + 2] - outer[axis + 2]).only_enforce_if(
+                    [active.Not(), fit]
+                )
+        return 2 * (gap_cost + overhang)
+
+    def _long_side_penalty(self, room: Room, box: Box, bound: int) -> Expr:
+        """Distance to a parallel wall, including any overhang beyond its ends."""
+        spans = (box[2] - box[0], box[3] - box[1])
+        costs = []
+        for a, b in room.walls():
+            if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+                continue  # Axis-aligned furniture cannot sit flush along a diagonal.
+            axis = 0 if a.y_cm == b.y_cm else 1
+            start, end = sorted((a.x_cm, b.x_cm) if axis == 0 else (a.y_cm, b.y_cm))
+            wall = a.y_cm if axis == 0 else a.x_cm
+            gap = self._max([0, wall - box[3 - axis], box[1 - axis] - wall], bound)
+            overhang = self._max([0, start - box[axis], box[axis + 2] - end], bound)
+            short = self._truth(spans[axis] < spans[1 - axis])
+            costs.append(2 * (gap + overhang) + bound * short)
+        if not costs:
+            return 0
+        result = self.model.new_int_var(0, bound, self._name("long_side"))
+        self.model.add_min_equality(result, [bound, *costs])
+        return result
+
+    def _wall_penalty(self, room: Room, box: Box, bound: int, *, corner: bool) -> Expr:
+        # A convex corner is a zero-length wall segment.
+        segments = [(p, p) for p in convex_corners(room)] if corner else room.walls()
+        x, y, right, bottom = box
+        distances = []
+        for a, b in segments:
+            xgap = self._max([0, min(a.x_cm, b.x_cm) - right, x - max(a.x_cm, b.x_cm)], bound)
+            ygap = self._max([0, min(a.y_cm, b.y_cm) - bottom, y - max(a.y_cm, b.y_cm)], bound)
+            distances.append(2 * (xgap + ygap))
+        penalty = self.model.new_int_var(0, bound, self._name("wall"))
+        self.model.add_min_equality(penalty, distances)
+        return penalty
+
+    def _target_centres(self, room: Room) -> dict[str, tuple[Expr, Expr]]:
+        """Item and feature centres in doubled centimetres, including half-centimetres."""
         targets: dict[str, tuple[Expr, Expr]] = {
             key: (v.box[0] + v.box[2], v.box[1] + v.box[3]) for key, v in self.items.items()
         }
@@ -418,47 +567,91 @@ class PlacementModel:
                 2 * obstacle.x_cm + obstacle.w_cm,
                 2 * obstacle.y_cm + obstacle.d_cm,
             )
+        return targets
+
+    def _point_penalty(
+        self, pref: Preference, target: tuple[Expr, Expr], room: Room, bound: int, approach_cm: int
+    ) -> Expr:
+        item = self.items[pref.item]
+        x, y, right, bottom = item.box
+        dx, dy = target[0] - (x + right), target[1] - (y + bottom)
+        ax, ay = self._abs(dx, bound), self._abs(dy, bound)
+        if pref.type == "near":
+            return ax + ay
+        if pref.type == "far_from":
+            return bound - ax - ay
+        if pref.type == "side_light":
+            window = next(o for o in room.openings if o.id == pref.target)
+            a, b = room.walls()[window.wall]
+            # Facing along the window wall puts the light to one side.
+            horizontal = abs(b.x_cm - a.x_cm) >= abs(b.y_cm - a.y_cm)
+            turned = self.model.new_bool_var(self._name("front_or_back_light"))
+            self.model.add_allowed_assignments(
+                [item.rotation, turned],
+                [(angle, int((angle % 180 == 90) != horizontal)) for angle in (0, 90, 180, 270)],
+            )
+            return ax + ay + 2 * approach_cm * turned
+
+        assert pref.type == "facing"
+        # Zero inside the forward 90-degree cone.
+        penalty = self.model.new_int_var(0, bound, self._name("facing"))
+        for angle, expression in ((0, ax - dy), (90, ay + dx), (180, ax + dy), (270, ay - dx)):
+            active = self._truth(item.rotation == angle)
+            value = self._max([0, expression], bound)
+            self.model.add(penalty == value).only_enforce_if(active)
+        return penalty
+
+    def _preferences(
+        self,
+        room: Room,
+        plan: Plan,
+        context: VerificationContext,
+        categories: Mapping[str, str | None],
+    ) -> Expr:
+        # All penalties use twice-centimetres, including centre-to-centre distances.
+        bound = 4 * (self.width + self.depth)
+        targets = self._target_centres(room)
+        approach_cm = context.policy.walkway_width_cm
+        roles = {
+            i.id: categories.get(i.product_id) for i in plan.items if isinstance(i, CatalogueItem)
+        }
+        pair = self._workstation(plan, context, roles) if context.feng_shui is None else None
+        self.score_first_grid_candidate = False
+        pair_weight = 0
         penalties = []
         for pref in plan.preferences:
+            if pair and (
+                (pref.type == "near" and {pref.item, pref.target} == set(pair))
+                or (pref.type == "facing" and (pref.item, pref.target) == pair)
+            ):
+                # Score the relationship once. Centre proximity alone rewards sideways chairs.
+                pair_weight = max(pair_weight, pref.weight)
+                continue
             item = self.items[pref.item]
-            cx, cy = item.box[0] + item.box[2], item.box[1] + item.box[3]
-            if pref.type == "against_wall":
-                distances = []
-                for a, b in zip(room.outline, room.outline[1:] + room.outline[:1], strict=True):
-                    xgap = self._max(
-                        [0, min(a.x_cm, b.x_cm) - item.box[2], item.box[0] - max(a.x_cm, b.x_cm)],
-                        bound,
-                    )
-                    ygap = self._max(
-                        [0, min(a.y_cm, b.y_cm) - item.box[3], item.box[1] - max(a.y_cm, b.y_cm)],
-                        bound,
-                    )
-                    distances.append(2 * (xgap + ygap))
-                penalty = self.model.new_int_var(0, bound, self._name("wall"))
-                self.model.add_min_equality(penalty, distances)
+            if pref.requires_item_target or (
+                pref.type == "near" and pref.target in self.items and context.feng_shui is None
+            ):
+                penalty = self._adjacency_penalty(pref, roles, bound)
+                self.score_first_grid_candidate = True
+            elif pref.type == "long_side_against_wall":
+                penalty = self._long_side_penalty(room, item.box, bound)
+                self.score_first_grid_candidate = True
+            elif pref.type in ("against_wall", "in_corner"):
+                corner = pref.type == "in_corner"
+                penalty = self._wall_penalty(room, item.box, bound, corner=corner)
+                self.score_first_grid_candidate |= corner
             else:
-                tx, ty = targets[pref.target]
-                dx, dy = tx - cx, ty - cy
-                ax, ay = self._abs(dx, bound), self._abs(dy, bound)
-                if pref.type == "near":
-                    penalty = ax + ay
-                elif pref.type == "far_from":
-                    penalty = bound - ax - ay
-                else:
-                    # Zero inside the forward 90-degree cone; soft penalty outside it.
-                    penalty = self.model.new_int_var(0, bound, self._name("facing"))
-                    for angle, expression in (
-                        (0, ax - dy),
-                        (90, ay + dx),
-                        (180, ax + dy),
-                        (270, ay - dx),
-                    ):
-                        active = self.model.new_bool_var(self._name("direction"))
-                        self.model.add(item.rotation == angle).only_enforce_if(active)
-                        self.model.add(item.rotation != angle).only_enforce_if(active.Not())
-                        value = self._max([0, expression], bound)
-                        self.model.add(penalty == value).only_enforce_if(active)
+                assert pref.target is not None
+                penalty = self._point_penalty(pref, targets[pref.target], room, bound, approach_cm)
+                self.score_first_grid_candidate |= pref.type == "side_light"
             penalties.append(pref.weight * penalty)
+        if pair and pair_weight:
+            self.score_first_grid_candidate = True
+            chair, desk = pair
+            cost = self._workstation_penalty(
+                self.items[chair], self.items[desk], bound, approach_cm
+            )
+            penalties.append(pair_weight * cost)
         # #22 Feng Shui costs join explicit preferences, above advisory movement.
         feng_shui = self._feng_shui_penalties(room, plan, context)
         self.has_soft_preferences = bool(plan.preferences or feng_shui)
