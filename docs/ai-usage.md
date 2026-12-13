@@ -489,3 +489,5 @@ remain on ROO-19/verified-engine at 4f4fa68; copied implementation is not new hu
 >>>>>>> origin/main
 
 | 2026-12-13 (PR #82 main sync) | Dennis; Codex (exact model ID unknown) | Resolved main merge conflicts: retained removal of owned category/access controls and preserved both AI log histories. | Frontend build, lint and focused clearance/access marker tests; no new backend changes. | Pending |
+
+| 2026-12-13 (ROO-151 PR cleanup) | Dennis; Codex (exact model ID unknown) | Kept PR #84 on the valid ROO-151 branch and closed duplicate PR #82 after confirming identical head commits. | GitHub branch-name check for PR #84 passed; duplicate PR check failures belonged to the old branch. No application changes. | Pending |
