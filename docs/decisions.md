@@ -1284,6 +1284,17 @@ could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` 
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
 
+### 2026-12-12: Room side input limit
+
+At Dennis's request, allow room sides up to 100000 cm (1 km) in the editor and draft validation. Room height and furniture dimension limits remain 850 cm. This changes accepted editor input, not a claim of solver performance at that scale; verified plans still require the existing checks. Pending team review in the PR.
+
+### 2026-12-13: Extend the PR #81 editor limit to all measurements
+
+At Dennis's request, implement Nam's feedback on PR #81: the 100000 cm editor limit also applies to room height, furniture and architecture dimensions, and position fields. This supersedes the retained 850 cm height/furniture limits above. PR #81 remains marked DO NOT MERGE; this is not a promotion or a solver performance claim. The separate request for inline room-size errors remains outside this change.
+
+### 2026-12-14: PR #81 astronomical editor limit
+
+At Dennis's request, replace the 1 km editor limit with 150 million km (15000000000000 cm) for all previously bounded measurements and distance fields. This supersedes the two prior PR #81 limits. The joke PR remains DO NOT MERGE. This is only an editor input limit; geometry precision and solver support at this scale have not been established.
 ## 12 December 2026 - restore editor UI (Dennis request)
 
 Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture

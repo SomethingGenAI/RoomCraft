@@ -10,10 +10,10 @@ test('the prototype sample is a structurally valid draft', () => {
 
 test('rejects fractional and invalid heights; accepts whole centimetres at the limit', () => {
   const room = createRoom(false)
-  for (const height of [0, -1, 850.1, NaN, Infinity]) {
+  for (const height of [0, -1, 15_000_000_000_000.1, 15_000_000_000_001, NaN, Infinity]) {
     expect(roomIssue({ ...room, ceiling_height_cm: height })).not.toBe('')
   }
-  expect(roomIssue({ ...room, ceiling_height_cm: 850 })).toBe('')
+  expect(roomIssue({ ...room, ceiling_height_cm: 15_000_000_000_000 })).toBe('')
 })
 
 test('wall offsets follow all four clockwise wall directions', () => {
@@ -171,4 +171,13 @@ test('international catalogue titles still produce unique shared-schema item IDs
     expect(first).toMatch(/^[a-z][a-z0-9_-]{0,63}$/)
     expect(newElementId(kind)).not.toBe(first)
   }
+})
+
+test('room sides accept 150 million kilometres and reject dimensions beyond it', () => {
+  const room = createRoom(false)
+  for (const [width, depth] of [[15_000_000_000_000, 500], [340, 15_000_000_000_000], [15_000_000_000_000, 15_000_000_000_000]]) {
+    expect(roomIssue(resizeRoom(room, width, depth))).toBe('')
+  }
+  expect(roomIssue(resizeRoom(room, 15_000_000_000_001, 500))).toContain('room sides')
+  expect(roomIssue(resizeRoom(room, 340, 15_000_000_000_001))).toContain('room sides')
 })

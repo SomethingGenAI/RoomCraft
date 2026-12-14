@@ -23,7 +23,7 @@ export function RoomMeasurements({ room, onSave }: Props) {
     const w = Number(data.get(changed === 'bottom' ? 'bottom' : 'top'))
     const d = Number(data.get(changed === 'right' ? 'right' : 'left'))
     const height = Number(data.get('height'))
-    if (![w, d, height].every(n => Number.isSafeInteger(n) && n > 0 && n <= 850)) return
+    if (![w, d].every(n => Number.isSafeInteger(n) && n > 0 && n <= 15_000_000_000_000) || !Number.isSafeInteger(height) || height <= 0 || height > 15_000_000_000_000) return
     onSave({ ...resizeRoom(room, w, d), ceiling_height_cm: height })
   }
 
@@ -31,7 +31,7 @@ export function RoomMeasurements({ room, onSave }: Props) {
     <div className="inspector-heading"><h3>Room size</h3></div>
     <form ref={form} onChange={applyMeasurements} onSubmit={event => event.preventDefault()}>
       <div className="inspector-grid">{([['top', 'Top wall', width], ['bottom', 'Bottom wall', width], ['left', 'Left wall', depth], ['right', 'Right wall', depth], ['height', 'Room height', room.ceiling_height_cm]] as const).map(([name, label, value]) =>
-        <Measurement key={name} name={name} label={label} value={value} min={1} />)}
+        <Measurement key={name} name={name} label={label} value={value} min={1} max={15_000_000_000_000} />)}
       </div>
     </form>
     <p className="inspector-hint">Opposite walls stay equal. Drag the wall handles to resize your room.</p>

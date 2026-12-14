@@ -60,8 +60,8 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       <div className="feature-fields">
         <Measurement name="x" label="From left wall" value={x} />
         <Measurement name="y" label="From top wall" value={y} />
-        <Measurement name="right" label="From right wall" value={right} min={-850} />
-        <Measurement name="bottom" label="From bottom wall" value={bottom} min={-850} />
+        <Measurement name="right" label="From right wall" value={right} min={-15_000_000_000_000} />
+        <Measurement name="bottom" label="From bottom wall" value={bottom} min={-15_000_000_000_000} />
       </div>
     </fieldset>}
     {owned && !compact && <div className="field"><span>Rotation</span><div className="rotation-controls" role="group" aria-label="Rotation">

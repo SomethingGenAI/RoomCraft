@@ -8,8 +8,9 @@ export function roomIssues(room: RoomDraft): RoomIssue[] {
   const issues: RoomIssue[] = []
   const add = (message: string, ...ids: string[]) => issues.push({ message, ids })
   const [w, d] = roomSize(room)
-  const positive = (n: number) => Number.isSafeInteger(n) && n > 0 && n <= 850
-  if (![w, d, room.ceiling_height_cm].every(positive)) return [{ message: 'Use whole centimetres between 1 and 850.', ids: [] }]
+  const positive = (n: number) => Number.isSafeInteger(n) && n > 0 && n <= 15_000_000_000_000
+  if (![w, d].every(n => Number.isSafeInteger(n) && n > 0 && n <= 15_000_000_000_000)) return [{ message: 'Use whole centimetres between 1 and 15000000000000 for room sides.', ids: [] }]
+  if (!positive(room.ceiling_height_cm)) return [{ message: 'Use whole centimetres between 1 and 15000000000000 for room height.', ids: [] }]
   for (const opening of room.openings) {
     if (!Number.isInteger(opening.wall) || opening.wall < 0 || opening.wall > 3) { add('Choose one of the four walls.', opening.id); continue }
     const length = opening.wall % 2 === 0 ? w : d
