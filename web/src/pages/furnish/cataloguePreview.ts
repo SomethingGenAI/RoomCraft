@@ -22,7 +22,7 @@ export function matchesInput(actual: unknown, expected: unknown): boolean {
   return actual === expected
 }
 export function measuredRoom(room: RoomDraft): Room {
-  const { piece_shapes: _shapes, owned_item_info: _info, radiator_walls: _walls, origin_offset: _origin, ...measured } = room
+  const { piece_shapes: _shapes, owned_item_info: _info, radiator_walls: _walls, origin_offset: _origin, window_clearance_depths: _depths, ...measured } = room
   return measured
 }
 export function previewRoom(room: RoomDraft, pieces: CataloguePiece[], products: CatalogueProductView[], plan?: Plan | null, catalogueSnapshot?: string): RoomDraft {

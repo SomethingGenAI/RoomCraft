@@ -16,9 +16,18 @@ test('keeps IDs for each invalid item and its window clearance', () => {
   const room = createRoom(false)
   room.openings = [{ id: 'window', kind: 'window', wall: 0, offset_cm: 50, width_cm: 80, sill_height_cm: 90 }]
   room.keep_free_zones = [{ id: 'window_clearance', x_cm: 50, y_cm: 0, w_cm: 80, d_cm: 10 }]
-  room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 40, d_cm: 40, height_cm: 80,
+  room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 40, d_cm: 40, height_cm: 91,
     mode: 'fixed', placement: { x_cm: 60, y_cm: 5, rotation: 0 } }]
   expect(roomIssues(room)).toContainEqual({ code: 'blocked-area', message: 'Chair overlaps a blocked area.', ids: ['chair', 'window_clearance'] })
   room.owned_items[0].placement!.x_cm = 380
   expect(roomIssues(room)).toContainEqual({ message: 'Every item and blocked area must stay inside the room.', ids: ['chair'] })
+})
+
+test.each([89, 90, 91])('window clearance respects furniture height %s at a 90 cm sill', height => {
+  const room = createRoom(false)
+  room.openings = [{ id: 'window', kind: 'window', wall: 0, offset_cm: 50, width_cm: 80, sill_height_cm: 90 }]
+  room.keep_free_zones = [{ id: 'window_clearance', x_cm: 50, y_cm: 0, w_cm: 80, d_cm: 10 }]
+  room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 40, d_cm: 40, height_cm: height,
+    mode: 'fixed', placement: { x_cm: 60, y_cm: 5, rotation: 0 } }]
+  expect(roomIssues(room).some(issue => issue.ids.includes('window_clearance'))).toBe(height > 90)
 })

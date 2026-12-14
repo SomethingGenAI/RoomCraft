@@ -21,7 +21,7 @@ export function pieceDetails(room: RoomDraft, selection: ElementSelection) {
   const obstacleDepth = obstacle ? (horizontal ? obstacle.d_cm : obstacle.w_cm) : undefined
   const width = opening?.width_cm ?? owned?.w_cm ?? reserved?.w_cm ?? obstacleWidth ?? 80
   const defaultDepth = { door: 0, window: 10, radiator: 17, reserved: 50, furniture: 50 }[kind]
-  const depth = reserve ? (horizontal ? reserve.d_cm : reserve.w_cm) : owned?.d_cm ?? reserved?.d_cm ?? obstacleDepth ?? defaultDepth
+  const depth = opening?.kind === 'window' && room.window_clearance_depths?.[opening.id] != null ? room.window_clearance_depths[opening.id] : reserve ? (horizontal ? reserve.d_cm : reserve.w_cm) : owned?.d_cm ?? reserved?.d_cm ?? obstacleDepth ?? defaultDepth
   const height = owned?.height_cm ?? obstacle?.height_cm ?? (kind === 'radiator' ? 60 : 75)
   const names = { door: 'Door', window: 'Window', radiator: 'Radiator', reserved: 'Reserved area', furniture: 'Custom piece' }
   const label = owned?.label ?? obstacle?.label ?? reserved?.label ?? names[kind]
@@ -43,7 +43,7 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
   const reserved = room.keep_free_zones.find(item => item.id === selection.id)
   const number = (name: string) => Number(data.get(name))
   const measurements = ['width', ...(kind !== 'door' ? ['depth'] : []), ...(kind === 'furniture' || kind === 'radiator' ? ['height'] : [])]
-  if (!measurements.every(name => Number.isSafeInteger(number(name)) && number(name) > 0 && number(name) <= 850)) return 'Use whole centimetres between 1 and 850.'
+  if (!measurements.every(name => Number.isSafeInteger(number(name)) && number(name) >= (kind === 'window' && name === 'depth' ? 0 : 1) && number(name) <= 850)) return 'Use whole centimetres between 1 and 850; window keep-clear depth may be zero.'
   const next = structuredClone(room)
   const id = selection.id ?? newElementId(kind)
   const label = kind === 'door' || kind === 'window' ? kind : String(data.get('label') ?? '').trim()
@@ -70,7 +70,9 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
     next.openings = replaceOrAdd(next.openings, { id, kind, wall: selectedWall, offset_cm: offset, width_cm: number('width'), hinge: data.get('hinge') as 'start' | 'end', swing: data.get('swing') as 'inward' | 'outward' })
   } else if (kind === 'window') {
     next.openings = replaceOrAdd(next.openings, { id, kind, wall: selectedWall, offset_cm: offset, width_cm: number('width'), sill_height_cm: number('sill') })
-    next.keep_free_zones = replaceOrAdd(next.keep_free_zones, { ...wallRect(room, selectedWall, offset, number('width'), number('depth')), id: `${id}_clearance`, label: 'Window access' })
+    next.window_clearance_depths = { ...next.window_clearance_depths, [id]: number('depth') }
+    next.keep_free_zones = next.keep_free_zones.filter(zone => zone.id !== `${id}_clearance`)
+    if (number('depth') > 0) next.keep_free_zones.push({ ...wallRect(room, selectedWall, offset, number('width'), number('depth')), id: `${id}_clearance`, label: 'Window access' })
   } else if (kind === 'radiator') {
     next.obstacles = replaceOrAdd(next.obstacles, { ...wallRect(room, selectedWall, offset, number('width'), number('depth')), id, label, kind, height_cm: number('height') })
     next.radiator_walls = { ...next.radiator_walls, [id]: selectedWall }
