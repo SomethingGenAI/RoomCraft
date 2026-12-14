@@ -1,5 +1,5 @@
 import { intersects, ownedRects, type RoomDraft } from '../plan/model/room'
-import { roomIssue } from '../plan/model/validation'
+import { roomIssues } from '../plan/model/validation'
 
 export type MockItem = RoomDraft['owned_items'][number] & { product_id?: string; finish?: string }
 export type MockFurniture = { items: MockItem[]; pins: string[] }
