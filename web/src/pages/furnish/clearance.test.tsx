@@ -131,7 +131,7 @@ test.each(['catalogue', 'plan', 'missing'])('selection exposes accessible operat
   const expected = source === 'missing' ? 'Access and use space unavailable.' : source === 'plan' ?
     'Shaded: access and use space (plan allowance).' :
     'Shaded: access and use space (catalogue allowance).'
-  expect(screen.getByText(expected)).toBeInTheDocument()
+  expect(screen.getByText('Drag to move.')).toBeInTheDocument()
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(expect.stringContaining(expected))
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(expect.stringContaining('Fit requires verification.'))
 })

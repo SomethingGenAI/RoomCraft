@@ -132,7 +132,7 @@ test('owned metadata must be explicit and visual catalogue overlays stay out of 
   const room = roomFixture(); room.owned_items = [{ id: 'owned_bed', label: 'Desk-like label', w_cm: 70, d_cm: 40, height_cm: 70, mode: 'fixed', placement: { x_cm: 100, y_cm: 100, rotation: 0 } }]
   const { result } = renderHook(() => useFurnishing(room, wishes, catalogue, [], 1))
   let message = ''; await act(async () => { message = (await result.current.generate())?.text ?? '' })
-  expect(message).toContain('Confirm the category'); expect(interpretWishes).not.toHaveBeenCalled()
+  expect(message).toContain('Existing furniture details are missing'); expect(interpretWishes).not.toHaveBeenCalled()
   const pieces = [{ id: 'catalogue_piece', product_id: white.facts.product_id, placement: { x_cm: 10, y_cm: 10, rotation: 0 as const } }]
   expect(previewRoom(room, pieces, catalogue.products).owned_items).toHaveLength(2)
   expect(measuredRoom(room).owned_items).toEqual(room.owned_items)

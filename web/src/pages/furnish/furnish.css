@@ -11,7 +11,7 @@
   .panel-head { height: 43px; padding: 0 14px; }
   .panel-head h2 { display: flex; align-items: center; gap: 7px; }
   .drawing-column { flex: 1; min-height: 170px; height: auto; }
-  .drawing-status { justify-content: flex-end; min-height: 24px; }
+  .drawing-status { min-height: 24px; }
   .canvas-toolbar { flex-wrap: wrap; row-gap: 4px; padding: 6px 9px; }
   .view-switch { margin-left: auto; }
   .view-switch button { cursor: pointer; }

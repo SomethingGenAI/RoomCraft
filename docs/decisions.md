@@ -1283,3 +1283,27 @@ Production cost settings were also added on 5 December so recommendations and pl
 could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` (from the
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
+
+## 12 December 2026 - restore editor UI (Dennis request)
+
+Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture
+category/access controls, and keep only a left-aligned "Drag to move." footer in Furnish.
+No replacement confirmation dialog remains. Existing backend metadata requirements still
+apply, so planning can be unavailable for retained furniture without these details.
+
+Wall snapping uses a fixed 5 cm in both views. The 2D furniture and architecture palettes
+use pointer gestures to avoid the embedded browser's native drag coordinate mismatch;
+previews use the displayed floor scale. Doors, windows and radiators follow the nearest wall.
+Furnish product cards use proportionate native drag artwork. Picks cards have equal heights.
+Dialog backdrops use a tint without blur to avoid the reported duplicated scene.
+
+Window preview clearance permits zero by removing its generated zone. The local overlap
+warning allows furniture up to the sill height. Zero is retained as editor metadata and
+stripped from API room serialization. Server window policy and exclusion-zone checks are
+unchanged and can reject a locally allowed draft. The preview states this limitation;
+verification remains enforced by the existing API and assistant status. No schema, solver,
+backend API or prompt changes are included. Human review pending.
+
+### 2026-12-13: ROO-151 review follow-up
+
+Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.

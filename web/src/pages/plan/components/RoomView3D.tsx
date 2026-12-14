@@ -24,7 +24,7 @@ type Props = {
 type Drag = { pointer: number; id: string; source: RoomDraft; item: Rect; start: { x: number; y: number }; next?: RoomDraft; moved: boolean }
 /** Pointer travel (px) before a press becomes a drag, and the wall-snap distance (cm), as in 2D. */
 const DRAG_PX = 4
-const SNAP_CM = 8
+const SNAP_CM = 5
 const FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
 
 /** Plan cm (x right, y down, z up) to three.js metres (x right, y up, z towards the viewer). */
