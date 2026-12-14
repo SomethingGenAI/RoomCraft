@@ -482,6 +482,23 @@ test('real catalogue products stay separate from owned furniture and retain exac
   expect(screen.getByRole('region', { name: 'Furniture in plan' })).toHaveTextContent('Your new furniture will appear here')
 })
 
+test('opening the 17 m² example in Plan clears catalogue pieces from the previous room', async () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  for (const name of ['Continue to photos', 'Continue to ideas', 'See furniture picks', 'Start furnishing']) {
+    if (name === 'See furniture picks') fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
+    fireEvent.click(screen.getByRole('button', { name }))
+  }
+  const [chair] = await screen.findAllByRole('article', { name: 'Lounge chair' })
+  fireEvent.click(within(chair).getByRole('button', { name: 'Add to plan' }))
+  expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(/1 catalogue items/)
+  fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
+  fireEvent.click(screen.getByRole('button', { name: /^Open 17 m.*example$/ }))
+  fireEvent.click(screen.getByRole('button', { name: '5 Furnish' }))
+  expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAccessibleName(/0 catalogue items/)
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
 test('returns home through the brand and allows choosing an empty room instead', () => {
   render(<App />)
   openSample()
