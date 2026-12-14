@@ -1,12 +1,11 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import ValidationError
 
+from ..catalogue_routes import CatalogueData, get_current_catalogue
 from ..config import Settings, get_settings
 from ..llm import JsonLLM, LLMError, ModelNotConfigured, SpendLimitReached, get_llm
 from ..llm_client import plan_cost_ledger
-from .catalogue_terms import read_catalogue_categories
 from .models import IntakeRequest, IntakeResponse
 from .service import IntakeFailed, run_intake
 
@@ -14,13 +13,14 @@ router = APIRouter(prefix="/intake", tags=["intake"])
 
 
 def get_catalogue_categories(
-    settings: Annotated[Settings, Depends(get_settings)],
+    data: Annotated[CatalogueData, Depends(get_current_catalogue)],
 ) -> frozenset[str]:
-    """Load actual source capabilities before asking a model; stock is checked later."""
-    try:
-        return read_catalogue_categories(settings)
-    except (OSError, ValidationError) as error:
-        raise HTTPException(503, "The catalogue is unavailable. Try again later.") from error
+    """Source categories of the current database catalogue, as for Picks and planning.
+
+    An unavailable catalogue is 503 before any model call; stock is checked later.
+    """
+    catalogue, _ = data
+    return frozenset(product.category for product in catalogue.products)
 
 
 @router.post("/messages")

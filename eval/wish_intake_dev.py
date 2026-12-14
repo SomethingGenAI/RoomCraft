@@ -29,10 +29,11 @@ from typing import Any
 from pydantic import ValidationError
 
 from roomcraft_api.api_cost import PlanCostLedger
-from roomcraft_api.config import get_settings
+from roomcraft_api.config import REPO_ROOT, get_settings
 from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction
 from roomcraft_api.intake.service import IntakeFailed, run_intake
 from roomcraft_api.llm import GeminiJsonLLM, JsonLLM, LLMError, LLMResult
+from roomcraft_schema import CatalogueFile
 
 DEV_SET = Path(__file__).parent / "dev" / "wish_intake.jsonl"
 
@@ -241,9 +242,13 @@ def main() -> int:
     if args.version:
         settings = settings.model_copy(update={"wish_intake_prompt_version": args.version})
     recorder = RecordingLLM(GeminiJsonLLM(settings))
+    # Offline dev run: categories come from the checked-in catalogue file, not the database.
+    catalogue_path = REPO_ROOT / settings.catalogue_path
+    catalogue = CatalogueFile.model_validate_json(catalogue_path.read_bytes())
+    categories = frozenset(product.category for product in catalogue.products)
 
     def intake(request: IntakeRequest) -> IntakeResponse:
-        return run_intake(request, recorder, settings)
+        return run_intake(request, recorder, settings, available_categories=categories)
 
     cases = [json.loads(line) for line in DEV_SET.read_text(encoding="utf-8").splitlines()]
     result = score(run_case(case, intake, recorder) for case in cases)

@@ -27,6 +27,9 @@ from roomcraft_schema import (
 )
 from roomcraft_schema.plan import ItemPlacement
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @lru_cache(maxsize=1)
 def base() -> Plan:

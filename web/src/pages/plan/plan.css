@@ -23,7 +23,7 @@
   .plan-tool-group svg { width: 15px; height: 15px; flex-shrink: 0; color: #68635d; }
   .furniture-palette > p { margin: -3px 0 9px; color: var(--muted); font-size: 11px; }
   .preset-grid { display: flex; flex-direction: column; gap: 1px; }
-  .preset-grid button { display: flex; align-items: center; gap: 9px; min-height: 45px; width: 100%; padding: 4px; background: none; border: 0; border-radius: 5px; text-align: left; }
+  .preset-grid button { display: flex; align-items: center; gap: 9px; min-height: 45px; width: 100%; padding: 4px; background: none; border: 0; border-radius: 5px; text-align: left; touch-action: none; }
   .preset-grid button:hover, .plan-tool-group button:hover { background: var(--paper); }
   .preset-grid canvas { width: 34px; height: 34px; flex-shrink: 0; }
   .preset-grid strong { display: block; font-size: 12px; font-weight: 560; }
