@@ -25,9 +25,9 @@ import type { CataloguePiece } from '../furnish/cataloguePreview'
 import { StudioAssistant, type ChatAttachment } from '../furnish/StudioAssistant'
 import type { Reply } from '../../api/useFurnishing'
 
-type Props = { room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void; products?: CatalogueProductView[]; pieces?: CataloguePiece[]; loading?: boolean; catalogueError?: string; pending?: boolean; status?: string; statusDetails?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<Reply | null>; onDraftPreview?: () => void; onColourChoice?: (fromId: string, toId: string) => void }
+type Props = { room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void; products?: CatalogueProductView[]; pieces?: CataloguePiece[]; loading?: boolean; catalogueError?: string; pending?: boolean; status?: string; statusDetails?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<Reply | null>; onDraftPreview?: () => void; onColourChoice?: (fromId: string, toId: string) => void; onReplaceRoom?: () => void }
 
-export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, products = [], pieces = [], loading, catalogueError, pending, status, statusDetails, response, onGenerate, onDraftPreview, onColourChoice }: Props) {
+export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, products = [], pieces = [], loading, catalogueError, pending, status, statusDetails, response, onGenerate, onDraftPreview, onColourChoice, onReplaceRoom }: Props) {
   const furnishing = picks !== undefined
   const [rejection, setRejection] = useState({ message: '', version: 0 })
   const [discuss, setDiscuss] = useState<ChatAttachment | null>(null)
@@ -76,6 +76,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   function replaceWithSample() {
     select(null)
     save(createRoom(true))
+    onReplaceRoom?.()
   }
 
   function remove(element: Selection & { id: string }) {
