@@ -27,13 +27,18 @@ export function RoomMeasurements({ room, onSave }: Props) {
     onSave({ ...resizeRoom(room, w, d), ceiling_height_cm: height })
   }
 
+  // Typed sizes take a lot of space in the panel, so they sit in a collapsed section.
+  // Dragging the wall handles on the plan still resizes the room.
   return <>
     <div className="inspector-heading"><h3>Room size</h3></div>
-    <form ref={form} onChange={applyMeasurements} onSubmit={event => event.preventDefault()}>
-      <div className="inspector-grid">{([['top', 'Top wall', width], ['bottom', 'Bottom wall', width], ['left', 'Left wall', depth], ['right', 'Right wall', depth], ['height', 'Room height', room.ceiling_height_cm]] as const).map(([name, label, value]) =>
-        <Measurement key={name} name={name} label={label} value={value} min={1} />)}
-      </div>
-    </form>
-    <p className="inspector-hint">Opposite walls stay equal. Drag the wall handles to resize your room.</p>
+    <details className="advanced-preferences">
+      <summary>Advanced preferences</summary>
+      <form ref={form} onChange={applyMeasurements} onSubmit={event => event.preventDefault()}>
+        <div className="inspector-grid">{([['top', 'Top wall', width], ['bottom', 'Bottom wall', width], ['left', 'Left wall', depth], ['right', 'Right wall', depth], ['height', 'Room height', room.ceiling_height_cm]] as const).map(([name, label, value]) =>
+          <Measurement key={name} name={name} label={label} value={value} min={1} />)}
+        </div>
+      </form>
+      <p className="inspector-hint">Opposite walls stay equal. Drag the wall handles to resize your room.</p>
+    </details>
   </>
 }

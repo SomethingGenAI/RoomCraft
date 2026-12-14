@@ -166,3 +166,7 @@
     .canvas-tools:last-child { width: 100%; justify-content: center; }
   }
 }
+
+.advanced-preferences { margin: 4px 0 10px; }
+.advanced-preferences > summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 4px 0; }
+.advanced-preferences[open] > summary { margin-bottom: 6px; }
