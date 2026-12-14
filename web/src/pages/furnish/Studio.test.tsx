@@ -82,13 +82,26 @@ test('Furnish cannot turn a forged owned-palette preset drop into measured furni
 })
 
 test('assistant submits the user request to its controller, without scripted products', async () => {
-  const onGenerate = vi.fn(async () => 'Backend returned no verified layout.')
+  const onGenerate = vi.fn(async () => ({ kind: 'system' as const, text: 'Backend returned no verified layout.' }))
   render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={catalogue.products} onGenerate={onGenerate} status="No plan." />)
   fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'a cheaper desk' } })
   fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
   expect(onGenerate).toHaveBeenCalledWith('a cheaper desk')
   expect(await screen.findByText('Backend returned no verified layout.')).toBeInTheDocument()
   expect(screen.queryByText(/MICKE|examples/)).not.toBeInTheDocument()
+})
+
+test('a failed request appears as a System notice with collapsed technical details', async () => {
+  const onGenerate = vi.fn(async () => ({ kind: 'system' as const, text: 'The assistant is unavailable right now. Try again later.', details: 'HTTP 503 · reading wishes · The language model is not configured.' }))
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={catalogue.products} onGenerate={onGenerate} status="No plan." />)
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'hey' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  const notice = (await screen.findByText('The assistant is unavailable right now. Try again later.')).closest('.studio-notice')!
+  expect(notice).toHaveTextContent(/^System/)
+  expect(within(notice as HTMLElement).getByText('Technical details')).toBeInTheDocument()
+  expect(notice.querySelector('details')).not.toHaveAttribute('open')
+  expect(notice).toHaveTextContent('HTTP 503 · reading wishes · The language model is not configured.')
+  expect(screen.getAllByText('RoomCraft')).toHaveLength(1)
 })
 
 test('a timed-out edit clears verification and leaves the previous furniture as a draft', async () => {
@@ -115,8 +128,11 @@ test('a timed-out edit clears verification and leaves the previous furniture as 
   expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
 
   const chat = within(screen.getByRole('log', { name: 'Conversation' }))
-  const reply = await chat.findByText(/^I ran out of time.*No changes were applied/i)
+  const reply = await chat.findByText(/^The planner ran out of time before it could verify your edit.*furniture hasn’t changed/i)
   expect(chat.getByRole('status')).toHaveTextContent('Unverified · ' + reply.textContent)
+  // ROO-138 review: a failure is a System notice, not an answer in an assistant bubble.
+  expect(reply.closest('.studio-notice')).toHaveTextContent(/^System/)
+  expect(reply.closest('.studio-message')).toBeNull()
   expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
   expect(screen.getByText('Unverified draft')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Edit ' + white.title })).toBeInTheDocument()

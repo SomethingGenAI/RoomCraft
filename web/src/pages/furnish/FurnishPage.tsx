@@ -26,6 +26,6 @@ export default function FurnishPage({ room, onChange, picks, photos, catalogue, 
     controller.draft(pieces, controller.pins.filter(id => pieces.some(piece => piece.id === id)))
   }
   return <PlanPage room={preview} onChange={save} picks={picks} photos={photos} pins={controller.pins} products={products} pieces={controller.pieces}
-    loading={loading} catalogueError={error} pending={controller.pending} status={controller.message} response={controller.response} onGenerate={controller.generate} onDraftPreview={controller.invalidate} onColourChoice={onColourChoice}
+    loading={loading} catalogueError={error} pending={controller.pending} status={controller.message} statusDetails={controller.details} response={controller.response} onGenerate={controller.generate} onDraftPreview={controller.invalidate} onColourChoice={onColourChoice}
     onPin={id => controller.draft(controller.pieces, controller.pins.includes(id) ? controller.pins.filter(pin => pin !== id) : [...controller.pins, id])} />
 }

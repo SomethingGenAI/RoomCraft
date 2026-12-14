@@ -4,26 +4,14 @@ import type { RoomDraft } from '../pages/plan/model/room'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { matchesInput, measuredRoom, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { checkPlan, interpretWishes, planRoom } from './planning'
+import { describePlanOutcome, PlanningError } from './planningMessages'
 
-type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; pending: boolean; message: string; inputKey: string }
+/** `details` belongs to `message`: technical codes shown under Technical details. */
+type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; pending: boolean; message: string; details?: string; inputKey: string }
+/** A verified plan is the assistant's answer; anything else is a System notice, not an assistant reply. */
+export type Reply = { text: string; kind: 'assistant' | 'system'; details?: string }
+const system = (text: string, details?: string): Reply => ({ text, kind: 'system', ...(details ? { details } : {}) })
 const initial = (): State => ({ pieces: [], pins: [], response: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
-
-function planningMessage({ status, reason, explanation }: PlanResponse, isEdit: boolean): string {
-  const searchTimedOut = explanation?.state === 'timeout'
-  if ((status === 'agent_incomplete' && reason === 'time_limit') || (status === 'not_verified' && searchTimedOut)) {
-    if (isEdit) return 'I ran out of time before I could verify that edit. No changes were applied.'
-    return status === 'not_verified' ? 'The layout search timed out before it could verify a plan. Please try again.'
-      : 'The planner ran out of time before it could verify a plan. Please try again.'
-  }
-  if (status === 'agent_unavailable' && (
-    ['LLMRequestError', 'LLMUnavailableError', 'LLMConfigError'].includes(reason) || reason.startsWith('EmbeddingFailure:')
-  )) {
-    return searchTimedOut
-      ? 'The layout search timed out, and the planner could not suggest a replacement. No new layout was verified. Please try again.'
-      : 'The planner could not complete this request. No layout was verified. Please try again.'
-  }
-  return reason
-}
 
 /** The manual checker seam accepts a draft; only a backend verified response can release it. */
 export type ManualPlanChange = (pieces: CataloguePiece[], pins: string[]) => void
@@ -42,12 +30,16 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const identity = JSON.stringify([room, wishes.style, wishes.budget, wishes.mustHave, wishes.messages, catalogue?.catalogue_snapshot, preferenceRevision, feedback, selectedVariantIds])
   const latestIdentity = useRef(identity)
   useLayoutEffect(() => { latestIdentity.current = identity }, [identity])
-  const update = (next: State) => { current.current = next; setState(next) }
+  const update = (next: State) => {
+    // A new message without its own details must not inherit the previous message's details.
+    if (next.message !== current.current.message && next.details === current.current.details) next = { ...next, details: undefined }
+    current.current = next; setState(next)
+  }
   const released = state.inputKey === identity ? state.response : null
 
   useEffect(() => {
     pending.current?.abort(); ++sequence.current
-    const next = { ...current.current, response: null, pending: false, message: 'Inputs changed. Generate a plan to verify this room.', inputKey: identity }
+    const next = { ...current.current, response: null, pending: false, message: 'Inputs changed. Generate a plan to verify this room.', details: undefined, inputKey: identity }
     current.current = next; setState(next)
     return () => { pending.current?.abort() }
   }, [identity])
@@ -102,14 +94,17 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
             (item.source === 'catalogue' ? actual.source === 'catalogue' && actual.product_id === item.product_id : actual.source === 'owned' && actual.owned_item_id === item.owned_item_id))) &&
           plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
           lastVerified.current = { response, inputKey: key, request }
-          update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: response.reason, inputKey: key })
+          update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
         } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
           update({ ...current.current, pieces: queued.pieces, pins: queued.pins, response: null, pending: false, message: 'Unverified draft. Add the remaining must-have furniture before checking this draft.', inputKey: key })
-        } else update({ ...current.current, ...queued.before, response: null, pending: false, message: (response.status === 'verified' ? 'The check response did not match this edit.' : response.reason) + ' Your last edit was not applied.', inputKey: key })
+        } else {
+          const notice = response.status === 'verified' ? { text: 'The check response did not match this edit.', details: '' } : describePlanOutcome(response, { manual: true })
+          update({ ...current.current, ...queued.before, response: null, pending: false, message: notice.text + ' Your last edit was not applied.', details: notice.details || undefined, inputKey: key })
+        }
       } catch (error) {
         if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return
         manualQueue.current = null
-        update({ ...current.current, ...queued.before, response: null, pending: false, message: (error instanceof Error ? error.message : 'Manual check unavailable.') + ' Your last edit was not applied.', inputKey: key })
+        update({ ...current.current, ...queued.before, response: null, pending: false, message: (error instanceof Error ? error.message : 'Manual check unavailable.') + ' Your last edit was not applied.', details: error instanceof PlanningError ? error.details : undefined, inputKey: key })
       }
     }
     void check()
@@ -118,16 +113,16 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manualRevision, identity])
 
-  async function generate(change?: string): Promise<string> {
+  async function generate(change?: string): Promise<Reply | null> {
     manualQueue.current = null
-    if (!room || !catalogue) return 'The real catalogue is unavailable. Browsing will return when it is loaded.'
+    if (!room || !catalogue) return system('The real catalogue is unavailable. Browsing will return when it is loaded.')
     const budget = budgetCents(wishes.budget)
-    if (!budget) return 'Enter a furniture budget greater than zero in Ideas.'
+    if (!budget) return system('Enter a furniture budget greater than zero in Ideas.')
     const doors = room.openings.filter(opening => opening.kind === 'door')
-    if (doors.length !== 1) return 'Choose a room with one entrance door in Plan before generating.'
+    if (doors.length !== 1) return system('Choose a room with one entrance door in Plan before generating.')
     const kept = room.owned_items.filter(item => item.mode !== 'replace')
     const owned = Object.fromEntries(kept.flatMap(item => room.owned_item_info?.[item.id] ? [[item.id, room.owned_item_info[item.id]]] : []))
-    if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return 'Existing furniture details are missing. Planning is unavailable for this draft.'
+    if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return system('Existing furniture details are missing. Planning is unavailable for this draft.')
     const version = ++sequence.current, key = identity
     const controller = new AbortController()
     pending.current?.abort(); pending.current = controller
@@ -136,7 +131,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     if (!previous && current.current.pins.length) {
       const message = 'Room measurements changed. Review the pinned pieces and choose Allow moving before generating a new layout.'
       update({ ...current.current, pending: false, response: null, message, inputKey: identity })
-      return message
+      return system(message)
     }
     update({ ...current.current, response: null, pending: true, message: 'Planning and independent verification in progress…', inputKey: key })
     try {
@@ -163,7 +158,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         // Keep established required pieces until the user edits the Ideas requirements.
         const mustHave = [...new Set([...explicit, ...(history?.profile.must_haves ?? [])])]
         const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: mustHave as IntakeRequest['must_have'] }, controller.signal)
-        if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
+        if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
         profile = intake.profile
       }
       if (!profile) throw new Error('Wish interpretation is unavailable.')
@@ -172,8 +167,9 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
         ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
-      if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
-      const message = planningMessage(response, Boolean(request.previous))
+      if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
+      const notice = describePlanOutcome(response, { edit: Boolean(request.previous) })
+      const message = notice.text, details = notice.details || undefined
       if (response.status === 'verified') {
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
             response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||
@@ -183,13 +179,16 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         }
         lastVerified.current = { response, inputKey: key, request }
         update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message, inputKey: key })
-      } else update({ ...current.current, response: null, pending: false, message, inputKey: key })
-      return message
+        return { text: message, kind: 'assistant' }
+      }
+      update({ ...current.current, response: null, pending: false, message, details, inputKey: key })
+      return system(message, details)
     } catch (error) {
-      if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return ''
+      if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'
-      update({ ...current.current, response: null, pending: false, message, inputKey: key })
-      return message
+      const details = error instanceof PlanningError ? error.details : undefined
+      update({ ...current.current, response: null, pending: false, message, details, inputKey: key })
+      return system(message, details)
     }
   }
   return { ...state, response: released, reset, draft, generate, invalidate }
