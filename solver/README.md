@@ -111,6 +111,10 @@ competing preferences.
 footprint edge to a parallel wall and any overhang past the wall ends. Either
 edge works for a square. Diagonal walls cannot be parallel to these items.
 
+Both wall preferences accept an optional `wall_side` of `left`, `right`, `top`
+or `bottom` on the floor plan. This selects the outermost wall on that side
+for scoring. The item's access requirements still apply.
+
 `side_light` takes a window ID. Use the seat as the subject and link it to
 the desk as usual. It prefers the seat close to the window centre and facing
 along the wall. Turning across the wall costs one walkway width in the soft
@@ -139,8 +143,9 @@ They can yield to a blocked side or a pin.
 If both the initial candidate and the first scored grid candidate fail walkway
 verification, the solver can try one more scored layout with furniture kept
 one walkway width off the entrance wall. This trial applies to straight,
-axis-aligned entrance walls. Failure returns to ordinary grid search within
-the same time and candidate limits. Edits that score movement keep their
+axis-aligned entrance walls. Each scored retry gets at most a quarter of
+the remaining time. A timeout returns to ordinary grid search within
+the original time and candidate limits. Edits that score movement keep their
 existing search. Every candidate still needs independent access verification.
 
 A fixed desk's zero mechanical extension does not mean zero approach space: the declared
