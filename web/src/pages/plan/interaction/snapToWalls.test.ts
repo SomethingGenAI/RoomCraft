@@ -3,6 +3,14 @@ import { createRoom } from '../model/sample'
 import { ownedRects } from '../model/room'
 import { snapToWalls } from './snapToWalls'
 
+test('five centimetres snaps, six does not', () => {
+  const room = createRoom(false)
+  room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 50, d_cm: 50, height_cm: 75,
+    mode: 'fixed', placement: { x_cm: 50, y_cm: 100, rotation: 0 } }]
+  expect(snapToWalls(room, ownedRects(room)[0], 5, 100, 5).x).toBe(0)
+  expect(snapToWalls(room, ownedRects(room)[0], 6, 100, 5).x).toBe(6)
+})
+
 test.each([0, 90, 180, 270] as const)('snaps the rotated footprint to every wall at %s degrees', rotation => {
   const room = createRoom(false)
   room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 100, d_cm: 50, height_cm: 75,

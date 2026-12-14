@@ -123,13 +123,15 @@ test('reserved space allows edge contact and furniture marked for replacement', 
   expect(roomIssue(room)).toContain('another piece')
 })
 
-test('window clearance rejects even low furniture; touching its edge is allowed', () => {
+test('window clearance allows low furniture and rejects tall furniture; touching its edge is allowed', () => {
   const room = createRoom(false)
   room.openings = [{ id: 'window', kind: 'window', wall: 0, offset_cm: 0, width_cm: 150, sill_height_cm: 88 }]
   room.keep_free_zones = [{ id: 'window_clearance', label: 'Window access', x_cm: 0, y_cm: 0, w_cm: 150, d_cm: 10 }]
   room.owned_items = [{ id: 'desk', label: 'Desk', w_cm: 100, d_cm: 55, height_cm: 75, mode: 'fixed', placement: { x_cm: 0, y_cm: 10, rotation: 0 } }]
   expect(roomIssue(room)).toBe('')
   room.owned_items[0].placement!.y_cm = 9
+  expect(roomIssue(room)).toBe('')
+  room.owned_items[0].height_cm = 89
   expect(roomIssue(room)).toContain('Window access')
   room.owned_items[0].placement!.y_cm = 10
   room.obstacles = [{ id: 'radiator', label: 'Radiator', kind: 'radiator', x_cm: 0, y_cm: 0, w_cm: 80, d_cm: 17, height_cm: 60 }]

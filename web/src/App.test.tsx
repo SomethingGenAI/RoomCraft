@@ -521,6 +521,20 @@ test('room conflicts block Continue and previously visited steps until corrected
   expect(screen.getByRole('heading', { name: 'Add room photos' })).toBeInTheDocument()
 })
 
+test('custom furniture keeps measured dimensions without removed planning controls', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Make your own piece' }))
+  expect(screen.queryByRole('group', { name: 'Access sides needed' })).not.toBeInTheDocument()
+  expect(screen.queryByLabelText('Owned furniture category')).not.toBeInTheDocument()
+  fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '92' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Custom piece' }))
+  expect(screen.getByLabelText('Height (cm)')).toHaveValue(92)
+  expect(screen.queryByRole('group', { name: 'Access sides needed' })).not.toBeInTheDocument()
+})
+
 test('loads the sample furniture and preserves an edited ceiling across navigation', () => {
   render(<App />)
   openSample()
@@ -593,12 +607,13 @@ test('out-of-room edits remain visible with a warning and can be undone', () => 
   expect(screen.getByLabelText('Depth (cm)')).toHaveValue(209)
 })
 
-test('windows default to 10 cm clearance and report furniture entering it', () => {
+test('windows default to 10 cm clearance and report tall furniture entering it', () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
   fireEvent.click(screen.getByRole('button', { name: 'Window' }))
   expect(screen.getByLabelText('Keep-clear depth (cm)')).toHaveValue(10)
   fireEvent.click(screen.getByRole('button', { name: 'Make your own piece' }))
+  fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '91' } })
   fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
   fireEvent.change(screen.getByLabelText('From left wall (cm)'), { target: { value: '160' } })
   fireEvent.change(screen.getByLabelText('From top wall (cm)'), { target: { value: '9' } })

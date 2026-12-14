@@ -1,5 +1,22 @@
 # Decisions
 
+## 12 December 2026: access-side markers in Furnish (Dennis request)
+
+PR #63's selected-item front arrow and access-side markers also appear in step 5,
+Furnish, in both 2D and 3D. They use the same local orientation and existing
+owned-item access choices as Plan. Catalogue pieces get a front arrow; no access
+side is inferred when user access metadata is absent. Existing sourced clearance
+shading remains separate. These are visual aids, not evidence that an item fits
+or is reachable, and do not change room input, pins, solver checks or verification.
+Requested by Dennis and implemented for review; team visual review remains open.
+
+## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
+
+Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
+The K6 median edit target is still ≤30 s. If less than 10 s is available for generation,
+skip the attempt without reserving spend. A slow search can therefore end without an
+agent substitution (K2); a timeout leaves fit unknown, not infeasible.
+
 ## 5 December 2026 — scheduled search recovery (Nam)
 
 Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
@@ -68,6 +85,15 @@ The [proposal](proposal.md) is the submitted baseline; [README](../README.md) ho
 | 4 Dec 2026, Nam (A), Zishan's [PR33 R1 review](https://github.com/SomethingGenAI/RoomCraft/pull/33#issuecomment-7418494990) (B) | Scoped intake alias boundary accepted: Ideas request IDs `shelf`/`lamp` map to canonical `shelving`/`lighting`; responses and model profiles retain canonical IDs. This implements Dennis's 3 Dec R1 request and Zishan's ownership confirmation. Unknown/non-string values and more than seven raw selections still fail; duplicate canonical/alias choices are now removed in input order before the prompt. No broader vocabulary, eligibility, unsupported-requirement substitution or UI change is accepted here. Zishan read the existing diff only and did not run tests; renewed combined-head review of this merge/deduplication remains pending. |
 
 ## Proposed
+
+- 10 December, Luis / Claude (test speed, ROO-139): `uv run pytest` runs in parallel by default
+  (`pytest-xdist`, `-n auto --dist worksteal`; full suite 12.5 → 3 min on 4 cores). The 13
+  end-to-end planning test files carry a `slow` marker (~80 % of suite time) so
+  `-m "not slow"` gives a ~45 s local loop; CI keeps running every test. The duplicate
+  `test_expanded_catalogue_artifact.py` was removed (its cases run in
+  `test_catalogue_artifacts.py`, also on Windows CI). Open: whether to cache time-independent
+  catalogue work (copies, snapshot/review hashes) across searches; ~60 % of each search,
+  but it restructures the eligibility gate, so it needs A+B review.
 
 - 4 December, Luis's earlier Furnish clearance request / Nam implementation: selected
   furniture shows its four local use/operating clearance strips using the existing reserved-area
@@ -999,6 +1025,19 @@ cheaper-desk edit failed after a solver timeout/provider HTTP400 and remains und
 Owners: Nam (A integration), Zishan/Ishani (B provider/planning); human review pending.
 
 
+## 9 December: LLM_THINKING_LEVEL=low in production and .env.example (Luis)
+
+On production, chat follow-ups often failed with "The language model is unavailable. Try
+again." It is the same cause as the 4 December entry above: with no thinking level, Gemini
+spends almost all of LLM_MAX_OUTPUT_TOKENS=2048 on thinking, the reply is cut off, and the
+completion guard rejects it. Luis's local check: 10/10 follow-ups succeeded with low, 3/10
+failed with the setting unset (development smoke, not K6 or UAT evidence).
+
+Decision: set LLM_THINKING_LEVEL=low for Vercel Production and Preview (set and production
+redeployed on 9 December) and make low the documented value in `.env.example`. The output cap,
+spend bounds and LLM_ATTEMPT_RESERVE_EUR=0.04 are unchanged, and no prompt was changed. Not
+yet confirmed on production after the redeploy. Human review pending.
+
 ## Retained 2 December catalogue review notes
 
 These dated proposals/access observations are preserved from the current published
@@ -1246,3 +1285,27 @@ Production cost settings were also added on 5 December so recommendations and pl
 could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` (from the
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
+
+## 12 December 2026 - restore editor UI (Dennis request)
+
+Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture
+category/access controls, and keep only a left-aligned "Drag to move." footer in Furnish.
+No replacement confirmation dialog remains. Existing backend metadata requirements still
+apply, so planning can be unavailable for retained furniture without these details.
+
+Wall snapping uses a fixed 5 cm in both views. The 2D furniture and architecture palettes
+use pointer gestures to avoid the embedded browser's native drag coordinate mismatch;
+previews use the displayed floor scale. Doors, windows and radiators follow the nearest wall.
+Furnish product cards use proportionate native drag artwork. Picks cards have equal heights.
+Dialog backdrops use a tint without blur to avoid the reported duplicated scene.
+
+Window preview clearance permits zero by removing its generated zone. The local overlap
+warning allows furniture up to the sill height. Zero is retained as editor metadata and
+stripped from API room serialization. Server window policy and exclusion-zone checks are
+unchanged and can reject a locally allowed draft. The preview states this limitation;
+verification remains enforced by the existing API and assistant status. No schema, solver,
+backend API or prompt changes are included. Human review pending.
+
+### 2026-12-13: ROO-151 review follow-up
+
+Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.

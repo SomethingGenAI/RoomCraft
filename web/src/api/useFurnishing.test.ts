@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { catalogue, roomFixture, verified, wishes, white } from './planning.fixtures'
 import { checkPlan, interpretWishes, planRoom } from './planning'
-import { useFurnishing } from './useFurnishing'
+import { useFurnishing, type Reply } from './useFurnishing'
 import { measuredRoom, previewRoom } from '../pages/furnish/cataloguePreview'
 import type { CatalogueItem, ManualPlanRequest, PlanResponse, WishProfile } from '../../../schema/ts/roomcraft'
 vi.mock('./planning', () => ({ checkPlan: vi.fn(), interpretWishes: vi.fn(), planRoom: vi.fn() }))
@@ -58,7 +58,47 @@ test('never renders a plan supplied under a failed backend status', async () => 
   vi.mocked(planRoom).mockImplementation(async request => ({ ...verified(request), status: 'not_verified', reason: 'No layout released.' }))
   const { result } = hook(); await act(() => result.current.generate())
   expect(result.current.response).toBeNull()
-  expect(result.current.message).toBe('No layout released.')
+  expect(result.current.message).toContain('No layout released.')
+  expect(result.current.details).toBe('not_verified')
+})
+
+test('ROO-138: a timed-out follow-up explains itself instead of showing the bare code', async () => {
+  const { result } = hook(); await act(() => result.current.generate())
+  vi.mocked(planRoom).mockImplementation(async () => ({ status: 'agent_incomplete', reason: 'time_limit' } as PlanResponse))
+  let reply: Reply | null = null
+  await act(async () => { reply = await result.current.generate('I need a bed') })
+  expect(vi.mocked(planRoom).mock.calls[1][0].previous?.change_request).toBe('I need a bed')
+  expect(reply).toEqual({ kind: 'system', text: 'The planner ran out of time before it could verify your edit. Your furniture hasn’t changed. Try again.', details: 'agent_incomplete · time_limit' })
+  expect(result.current.message).toBe(reply!.text)
+  expect(result.current.details).toBe('agent_incomplete · time_limit')
+})
+
+const timeout = { state: 'timeout', message: 'Fit remains unknown.', facts: [] }
+test.each<[PlanResponse, RegExp]>([
+  [{ status: 'agent_incomplete', reason: 'time_limit' }, /planner ran out of time.*a plan/i],
+  [{ status: 'not_verified', reason: 'Search timed out.', explanation: timeout }, /layout search timed out.*a plan/i],
+  [{ status: 'agent_unavailable', reason: 'LLMRequestError', explanation: timeout }, /search timed out.*could not suggest a replacement/i],
+  [{ status: 'agent_unavailable', reason: 'LLMRequestError' }, /planner could not complete this request/i],
+  [{ status: 'agent_unavailable', reason: 'Could not interpret the cheaper-item edit.' }, /could not interpret the cheaper-item edit/i],
+  [{ status: 'user_action_required', reason: 'Unpin the item first.', explanation: timeout }, /unpin the item first/i],
+])('explains %j in both the chat reply and status', async (failure, expected) => {
+  vi.mocked(planRoom).mockResolvedValueOnce(failure)
+  const { result } = hook()
+  await act(async () => {
+    const reply = await result.current.generate()
+    expect(reply?.kind).toBe('system')
+    expect(reply?.text).toMatch(expected)
+  })
+  expect(result.current.message).toMatch(expected)
+  expect(result.current.response).toBeNull()
+})
+
+test('regenerating a previous plan without a chat message still uses edit timeout wording', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  vi.mocked(planRoom).mockResolvedValueOnce({ status: 'agent_incomplete', reason: 'time_limit' })
+  await act(() => result.current.generate())
+  expect(result.current.message).toMatch(/verify your edit.*furniture hasn’t changed/i)
 })
 
 test('measurement edits immediately clear verification and discard a late response', async () => {
@@ -66,7 +106,7 @@ test('measurement edits immediately clear verification and discard a late respon
   vi.mocked(planRoom).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
   const room = roomFixture()
   const { result, rerender } = renderHook(({ currentRoom }) => useFurnishing(currentRoom, wishes, catalogue, [], 1), { initialProps: { currentRoom: room } })
-  let promise!: Promise<string>
+  let promise!: Promise<Reply | null>
   act(() => { promise = result.current.generate() })
   await waitFor(() => expect(planRoom).toHaveBeenCalled())
   const request = vi.mocked(planRoom).mock.calls[0][0]
@@ -79,7 +119,7 @@ test('measurement edits immediately clear verification and discard a late respon
 test('reset discards an in-flight response and cannot restore catalogue pieces', async () => {
   let resolve!: (response: PlanResponse) => void
   vi.mocked(planRoom).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
-  const { result } = hook(); let promise!: Promise<string>
+  const { result } = hook(); let promise!: Promise<Reply | null>
   act(() => { promise = result.current.generate() })
   await waitFor(() => expect(planRoom).toHaveBeenCalled())
   const request = vi.mocked(planRoom).mock.calls[0][0]
@@ -91,8 +131,8 @@ test('reset discards an in-flight response and cannot restore catalogue pieces',
 test('owned metadata must be explicit and visual catalogue overlays stay out of Room', async () => {
   const room = roomFixture(); room.owned_items = [{ id: 'owned_bed', label: 'Desk-like label', w_cm: 70, d_cm: 40, height_cm: 70, mode: 'fixed', placement: { x_cm: 100, y_cm: 100, rotation: 0 } }]
   const { result } = renderHook(() => useFurnishing(room, wishes, catalogue, [], 1))
-  let message = ''; await act(async () => { message = await result.current.generate() })
-  expect(message).toContain('Confirm the category'); expect(interpretWishes).not.toHaveBeenCalled()
+  let message = ''; await act(async () => { message = (await result.current.generate())?.text ?? '' })
+  expect(message).toContain('Existing furniture details are missing'); expect(interpretWishes).not.toHaveBeenCalled()
   const pieces = [{ id: 'catalogue_piece', product_id: white.facts.product_id, placement: { x_cm: 10, y_cm: 10, rotation: 0 as const } }]
   expect(previewRoom(room, pieces, catalogue.products).owned_items).toHaveLength(2)
   expect(measuredRoom(room).owned_items).toEqual(room.owned_items)
@@ -127,8 +167,21 @@ test('manual exact-SKU change clears verification and sends no invented snapshot
   await act(async () => { resolve(checked(body)) })
   expect(result.current.response?.status).toBe('verified')
   expect(result.current.pieces[0].product_id).toBe('desk_grey')
+  expect(result.current.message).toMatch(/^Your layout works\./)
   expect(interpretWishes).toHaveBeenCalledTimes(1)
   expect(planRoom).toHaveBeenCalledTimes(1)
+})
+
+test('a verified plan and a verified follow-up answer as RoomCraft in user language', async () => {
+  const { result } = hook()
+  let reply: Reply | null = null
+  await act(async () => { reply = await result.current.generate() })
+  expect(reply).toEqual({ kind: 'assistant', text: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.' })
+  expect(result.current.message).toBe(reply!.text)
+  expect(result.current.details).toBeUndefined()
+  await act(async () => { reply = await result.current.generate('Move the desk to the window') })
+  expect(reply!.kind).toBe('assistant')
+  expect(reply!.text).toMatch(/^Done\. Your updated plan still fits your room/)
 })
 
 test('rejected manual placement reverts the piece and keeps verification cleared', async () => {
@@ -140,6 +193,19 @@ test('rejected manual placement reverts the piece and keeps verification cleared
   expect(result.current.pieces).toEqual(before)
   expect(result.current.response).toBeNull()
   expect(result.current.message).toContain('Your last edit was not applied.')
+})
+
+test('a manual edit that blocks the door swing shows the verifier’s explanation', async () => {
+  vi.mocked(checkPlan).mockResolvedValue({ status: 'not_verified', reason: 'DOOR_SWING_BLOCKED', plan: null, explanation: { state: 'rejected', message: 'This candidate failed verification.',
+    facts: [{ text: 'Furniture blocks the reserved door swing.', code: 'DOOR_SWING_BLOCKED', items: ['desk'], value: null, unit: null }] } })
+  const { result } = hook(); await act(() => result.current.generate())
+  const before = result.current.pieces
+  act(() => result.current.draft(before.map(piece => ({ ...piece, placement: { x_cm: 0, y_cm: 0, rotation: 90 } }))))
+  await waitFor(() => expect(result.current.pending).toBe(false))
+  expect(result.current.message).toBe('Your layout did not pass the fit, walkway and budget checks. Furniture blocks the reserved door swing. Your last edit was not applied.')
+  expect(result.current.details).toBe('not_verified · DOOR_SWING_BLOCKED')
+  act(() => result.current.invalidate())
+  expect(result.current.details).toBeUndefined()
 })
 
 test('a late manual rejection cannot revert a newer accepted move', async () => {
@@ -226,7 +292,7 @@ test('a known wish limit with colour choices stops before paid intake', async ()
   const many = { ...wishes, messages: Array.from({ length: 20 }, (_, i) => ({ id: 'wish_' + i, text: 'Synthetic wish ' + i })) }
   const { result } = renderHook(() => useFurnishing(roomFixture(), many, catalogue, [], 1, ['desk_grey']))
   let reason = ''
-  await act(async () => { reason = await result.current.generate() })
+  await act(async () => { reason = (await result.current.generate())?.text ?? '' })
   expect(reason).toContain('colour choices')
   expect(interpretWishes).not.toHaveBeenCalled()
   expect(planRoom).not.toHaveBeenCalled()
