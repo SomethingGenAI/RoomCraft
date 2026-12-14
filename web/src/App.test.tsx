@@ -852,3 +852,16 @@ test('3D view toggles with the 2D plan and keeps the room unchanged', async () =
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAttribute('aria-label', geometry)
   expect(screen.queryByText(/The 3D view needs WebGL/)).not.toBeInTheDocument()
 })
+
+
+test('overlapping radiators block navigation and recover when moved apart', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
+  fireEvent.click(screen.getByRole('button', { name: /^Radiator$/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Radiator$/ }))
+  expect(screen.getAllByRole('alert').some(alert => alert.textContent?.includes('Radiator overlaps Radiator'))).toBe(true)
+  expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeDisabled()
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  for (let i = 0; i < 80; i++) fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeEnabled()
+})

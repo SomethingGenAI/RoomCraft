@@ -62,6 +62,8 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
   const [photoReset, setPhotoReset] = useState(0)
   const zoomPhoto = (value: number) => { if (Number.isFinite(value)) setPhotoZoom(Math.max(.4, Math.min(3, value))) }
   const photoOnly = viewMode === 'photo' && showingPhotos
+  const [zoomTarget, setZoomTarget] = useState<'plan' | 'photo'>('plan')
+  const controllingPhoto = photoOnly || (viewMode === 'split' && zoomTarget === 'photo')
   const canvas = useRef<HTMLCanvasElement>(null)
   const [grid, setGrid] = useState(true)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
@@ -159,14 +161,14 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
 
 
   return <div className="drawing-column">
-    <PlanToolbar zoom={photoOnly ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
-      threeD={viewMode === '3d'} onThreeD={() => setViewMode('3d')} onPlanView={() => setViewMode('plan')} photoView={photoOnly} onPhotoView={photos.length ? active => setViewMode(active ? 'photo' : 'plan') : undefined}
+    <PlanToolbar zoom={controllingPhoto ? photoZoom : zoom} panMode={panMode} grid={grid} measurements={measurements}
+      threeD={viewMode === '3d'} onThreeD={() => setViewMode('3d')} onPlanView={() => { setViewMode('plan'); setZoomTarget('plan') }} photoView={photoOnly} onPhotoView={photos.length ? active => { setViewMode(active ? 'photo' : 'plan'); setZoomTarget(active ? 'photo' : 'plan') } : undefined}
       splitView={showingPhotos && viewMode === 'split'} onSplitView={photos.length ? () => setViewMode('split') : undefined}
       canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo}
-      onZoom={photoOnly ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (photoOnly) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
+      onZoom={controllingPhoto ? zoomPhoto : zoomTo} onPan={setPanMode} onFit={() => { if (controllingPhoto) { setPhotoZoom(1); setPhotoReset(value => value + 1) } else fit() }}
       onGrid={() => setGrid(!grid)} onMeasurements={onMeasurements} />
     <div className={`floor-media${showingPhotos && viewMode === 'split' ? ' split-view' : ''}`}>
-    <div className="surface" hidden={photoOnly}><canvas ref={canvas} data-floor-scale={layout?.scale} data-floor-left={layout?.left} data-floor-top={layout?.top} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
+    <div className="surface" hidden={photoOnly} onPointerDownCapture={() => setZoomTarget('plan')} onWheelCapture={() => setZoomTarget('plan')} onFocusCapture={() => setZoomTarget('plan')}><canvas ref={canvas} data-floor-scale={layout?.scale} data-floor-left={layout?.left} data-floor-top={layout?.top} {...pointer} hidden={viewMode === '3d'} style={{ cursor: panMode ? 'grab' : 'default' }} tabIndex={0} onKeyDown={moveWithKeys} onDrop={drop}
       onDragOver={allowDrop} onDragStart={event => event.preventDefault()}
       role="img" aria-label={`Floor plan: ${width} by ${depth} cm, ceiling ${room.ceiling_height_cm} cm, ${room.owned_items.filter(item => !catalogueItemIds.includes(item.id)).length} owned items. ${room.owned_items.filter(item => catalogueItemIds.includes(item.id)).length} catalogue items. ${active ? `${active.label ?? room.openings.find(opening => opening.id === selected)?.kind ?? 'Element'}: ${active.w_cm} by ${active.d_cm} cm, ` : 'Select a piece to edit.'} ${clearanceHelp ? clearanceHelp + ' Fit requires verification.' : ''} Drag or use arrow keys to move; Delete to remove.`} />
       {viewMode === '3d' && <Suspense fallback={<p className="view-3d-fallback" role="status">Loading the 3D view…</p>}>
@@ -177,7 +179,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
       </Suspense>}
       {viewMode !== '3d' && layout && <DimensionLabels furnitureOnly={furnitureOnly} room={room} selected={selected} layout={layout} onSave={onCommit} />}
       {error && <p role="alert" className="canvas-error">{error}</p>}</div>
-    {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} />}
+    {showingPhotos && <RoomPhotos files={photos} zoom={photoZoom} onZoom={zoomPhoto} panMode={panMode} resetKey={photoReset} onActivate={() => setZoomTarget('photo')} />}
     </div>
     <div className="drawing-status">{furnitureOnly ? <><p className="plan-help">Drag to move.</p><span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></> : <><p className="plan-help">{viewMode === '3d' ? 'Drag a piece to move it, or drop one from the library. Click a selected door to open or close it; its swing area always stays free. Arrow keys move and Delete removes the selected piece. Drag empty space to orbit, scroll to zoom.' : panMode ? 'Drag the canvas to pan.' : 'Drag to move. Drag handles to resize.'}</p><span className="state" role="status">{verificationStatus ?? 'Unverified draft'}</span></>}</div>
   </div>

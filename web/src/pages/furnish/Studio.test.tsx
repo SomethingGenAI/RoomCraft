@@ -1,3 +1,4 @@
+import { useState } from 'react'
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -158,4 +159,29 @@ test('photo browsing retains original photos and no catalogue overlay', () => {
   fireEvent.keyDown(screen.getByRole('region', { name: 'Room photos' }), { key: 'ArrowLeft' })
   expect(screen.getByRole('img')).toHaveAccessibleName('Room photo 1: first.jpg')
   expect(screen.getAllByRole('img')).toHaveLength(1)
+})
+
+
+test('catalogue draft history works without changing the measured revision and respects current pins', () => {
+  function Editor() {
+    const [room, setRoom] = useState(() => ({ ...roomFixture(), owned_items: [{
+      id: 'catalogue_piece', product_id: white.facts.product_id, label: white.title,
+      w_cm: 40, d_cm: 40, height_cm: 60, mode: 'fixed' as const,
+      placement: { x_cm: 100, y_cm: 100, rotation: 0 as const },
+    }] }))
+    const [pins, setPins] = useState<string[]>([])
+    return <PlanPage room={room} onChange={next => setRoom({ ...next, revision: room.revision } as typeof room)} picks={[]}
+      products={catalogue.products} pieces={[{ id: 'catalogue_piece', product_id: white.facts.product_id }]}
+      pins={pins} onPin={id => setPins(pins.length ? [] : [id])} />
+  }
+  render(<Editor />)
+  fireEvent.click(screen.getByRole('button', { name: 'Edit ' + white.title }))
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+  expect(screen.getByRole('button', { name: 'Redo' })).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Keep in place' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Redo' }))
+  expect(screen.getByRole('alert')).toHaveTextContent('Allow moving')
 })
