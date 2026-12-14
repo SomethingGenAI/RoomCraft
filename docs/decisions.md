@@ -1,5 +1,35 @@
 # Decisions
 
+## 14 December 2026 — wall targeting and bed access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On this branch, `against_wall` and `long_side_against_wall` accept an optional
+`wall_side` naming the left, right, top or bottom edge of the room. Code scores
+distance to that wall. Contact does not guarantee headboard orientation.
+Optional scored walkway retries each get at most a quarter of the remaining
+search time to preserve time for a feasible fallback. Movement edits keep
+their objective. Proposed schema owners are Nam (A) and Ishani (B).
+
+Beds keep catalogue clearances by default. An explicit user request such as
+`Bed access: left.`, `right`, `either` or `both` can select an approved profile.
+An explicit destination setting takes precedence. Sides rotate with the bed.
+For either side, current symmetric beds can turn 180° during placement.
+Pins retain their previous side where possible and manual checks can try
+both profiles at the exact pose. A wall request alone leaves access unchanged.
+
+V6 is the branch default unless overridden. With the v5 model settings below,
+v6 tied v5 on the planning dev set (7/8 normal, 2/2 expected statuses, 3/3
+adversarial, dev-p07 over budget). Median/max times were 8.12/23.04 s.
+All 38 live development trials verified under the supplied pickup and
+single-side profiles. Wish checks tied v5 at 21/22 original and 55/60 fresh.
+Replaying the 11 bed selections with 80331 delivery and default two-sided
+access verified 8/11 without reselection. Both delivery and access changed.
+
+Eight of nine targeted live trials passed initially. After correcting the
+parser for “access to one side of my bed”, the failed trial passed on rerun.
+All nine final layouts passed a fixed-position recheck. Visual inspection
+found the blocked wall respected and recurring misses in the conversation
+and exercise layouts. These are development results and AI review only.
+
 ## 13 December 2026 — final live development review ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
 
 All 38 live v5 trials verified with the supplied intake profiles and the model
@@ -27,7 +57,7 @@ wall. This is a geometric proxy for light direction. Pins, fit, access and
 budget still take precedence. Proposed schema owners are Nam (A) and
 Ishani (B), pending team review.
 
-V5 is the branch default. Explicit environment settings still win. With
+V5 was the branch default before v6. Explicit environment settings still win. With
 Gemini 3.8 Flash, 3.1 Flash Lite fallback, temperature 0.2, low thinking and
 a 110 s limit, v5 matched v4 on the planning dev set in one run per version.
 Both verified 7/8 normal cases, matched 2/2 expected statuses and passed
