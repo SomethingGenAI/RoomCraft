@@ -6,6 +6,33 @@ import { elementAt, moveItem, ownedRects, resizeHandles, resizeWall, resizeRoom,
 import { roomIssue } from './validation'
 import { pieceDetails, readPiece } from './pieces'
 
+test.each(['door', 'window', 'radiator'] as const)('%s drop chooses the nearest wall and centres on the release point', kind => {
+  const source = createRoom(false)
+  for (const [point, wall, offset] of [
+    [{ x: 150, y: 3 }, 0, 110], [{ x: 387, y: 150 }, 1, 110],
+    [{ x: 150, y: 322 }, 2, 200], [{ x: 3, y: 150 }, 3, 135],
+  ] as const) {
+    const { room, id } = addRoomElement(source, kind, point)
+    const details = pieceDetails(room, { kind, id })
+    expect(details.wall).toBe(wall)
+    expect(details.offset).toBe(offset)
+  }
+})
+
+test('zero window clearance removes its exclusion zone and survives subsequent edits', () => {
+  const { room, id } = addRoomElement(createRoom(false), 'window', { x: 100, y: 0 })
+  const data = new FormData()
+  for (const [name, value] of Object.entries({ width: 80, depth: 0, sill: 90 })) data.set(name, String(value))
+  const next = readPiece(room, { kind: 'window', id }, data)
+  expect(typeof next).not.toBe('string')
+  if (typeof next === 'string') return
+  expect(next.keep_free_zones).toEqual([])
+  expect(pieceDetails(next, { kind: 'window', id }).depth).toBe(0)
+  expect(roomIssue(next)).toBe('')
+  data.set('depth', '-1')
+  expect(typeof readPiece(next, { kind: 'window', id }, data)).toBe('string')
+})
+
 test.each(['door', 'window', 'radiator'] as const)('editing %s dimensions preserves its wall without a Wall field', kind => {
   const { room, id } = addRoomElement(createRoom(false), kind, { x: 390, y: 120 })
   const selection = { kind, id }

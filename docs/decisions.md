@@ -1,5 +1,15 @@
 # Decisions
 
+## 12 December 2026: access-side markers in Furnish (Dennis request)
+
+PR #63's selected-item front arrow and access-side markers also appear in step 5,
+Furnish, in both 2D and 3D. They use the same local orientation and existing
+owned-item access choices as Plan. Catalogue pieces get a front arrow; no access
+side is inferred when user access metadata is absent. Existing sourced clearance
+shading remains separate. These are visual aids, not evidence that an item fits
+or is reachable, and do not change room input, pins, solver checks or verification.
+Requested by Dennis and implemented for review; team visual review remains open.
+
 ## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
 
 Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
@@ -1285,3 +1295,26 @@ At Dennis's request, implement Nam's feedback on PR #81: the 100000 cm editor li
 ### 2026-12-14: PR #81 astronomical editor limit
 
 At Dennis's request, replace the 1 km editor limit with 150 million km (15000000000000 cm) for all previously bounded measurements and distance fields. This supersedes the two prior PR #81 limits. The joke PR remains DO NOT MERGE. This is only an editor input limit; geometry precision and solver support at this scale have not been established.
+## 12 December 2026 - restore editor UI (Dennis request)
+
+Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture
+category/access controls, and keep only a left-aligned "Drag to move." footer in Furnish.
+No replacement confirmation dialog remains. Existing backend metadata requirements still
+apply, so planning can be unavailable for retained furniture without these details.
+
+Wall snapping uses a fixed 5 cm in both views. The 2D furniture and architecture palettes
+use pointer gestures to avoid the embedded browser's native drag coordinate mismatch;
+previews use the displayed floor scale. Doors, windows and radiators follow the nearest wall.
+Furnish product cards use proportionate native drag artwork. Picks cards have equal heights.
+Dialog backdrops use a tint without blur to avoid the reported duplicated scene.
+
+Window preview clearance permits zero by removing its generated zone. The local overlap
+warning allows furniture up to the sill height. Zero is retained as editor metadata and
+stripped from API room serialization. Server window policy and exclusion-zone checks are
+unchanged and can reject a locally allowed draft. The preview states this limitation;
+verification remains enforced by the existing API and assistant status. No schema, solver,
+backend API or prompt changes are included. Human review pending.
+
+### 2026-12-13: ROO-151 review follow-up
+
+Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
