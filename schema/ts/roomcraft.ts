@@ -437,6 +437,10 @@ export interface Preference {
    * Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner.
    */
   target?: string | null;
+  /**
+   * Requested room side on the floor plan, only for wall preferences.
+   */
+  wall_side?: ("left" | "right" | "top" | "bottom") | null;
   weight: number;
 }
 /**

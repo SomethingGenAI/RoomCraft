@@ -386,6 +386,46 @@ def test_corner_scores_real_convex_vertices_and_respects_pins(
     assert solver.objective_value == 2 * expected_cm
 
 
+@pytest.mark.parametrize("side", ["left", "right", "top", "bottom"])
+@pytest.mark.parametrize("kind", ["against_wall", "long_side_against_wall"])
+def test_requested_outer_wall_in_l_room(
+    l_room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    kind: str,
+    side: str,
+) -> None:
+    if side == "bottom":
+        l_room.openings[0].wall = 0  # Leave the short bottom leg clear of the door swing.
+    _resize(plan, context, w_cm=100, d_cm=50)
+    plan.preferences = [Preference(type=kind, item="cabinet", weight=5, wall_side=side)]
+    result = solve_layout(l_room, plan, context, limits)
+    assert result.plan and verify_plan(l_room, result.plan, context).passed
+    (pose,) = result.plan.placements
+    w, d = (100, 50) if pose.rotation % 180 == 0 else (50, 100)
+    gaps = {
+        "left": pose.x_cm,
+        "right": 300 - pose.x_cm - w,
+        "top": pose.y_cm,
+        "bottom": 300 - pose.y_cm - d,
+    }
+    assert gaps[side] == 0
+    if kind == "long_side_against_wall":
+        assert (w > d) == (side in ("top", "bottom"))
+
+
+def test_requested_wall_never_overrides_pin(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _pin(plan, context, 0, 80)
+    plan.preferences = [
+        Preference(type="against_wall", item="cabinet", weight=5, wall_side="right")
+    ]
+    result = solve_layout(room, plan, context, limits)
+    assert result.plan and result.plan.placements == context.pinned_placements
+
+
 @pytest.mark.parametrize("rotation,expected_cm", [(0, 100), (270, 0)])
 def test_long_edge_distinguishes_which_side_touches_the_wall(
     room: Room, plan: Plan, context: VerificationContext, rotation: int, expected_cm: int

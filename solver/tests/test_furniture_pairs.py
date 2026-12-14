@@ -82,7 +82,7 @@ def test_scored_retry_timeout_preserves_fallback(
     calls = 0
     solve = cp_model.CpSolver.solve
 
-    def run(solver, model):
+    def run(solver: cp_model.CpSolver, model: cp_model.CpModel) -> cp_model.CpSolverStatus:
         nonlocal elapsed, calls
         calls += 1
         budget = solver.parameters.max_time_in_seconds
@@ -95,7 +95,7 @@ def test_scored_retry_timeout_preserves_fallback(
             assert LIMITS.time_limit_s / 2 <= budget <= LIMITS.time_limit_s - elapsed
         return solve(solver, model)
 
-    def check(room, plan, context):
+    def check(room: Room, plan: Plan, context: VerificationContext) -> CheckReport:
         report = verify_plan(room, plan, context)
         if 0 < calls < expire_on:
             report.passed = False

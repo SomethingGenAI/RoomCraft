@@ -257,6 +257,8 @@ def test_preference_shape_matches_the_shared_schema() -> None:
     "pref",
     [
         {"type": "against_wall", "item": "desk-1", "target": "window-1", "weight": 3},
+        {"type": "against_wall", "item": "desk-1", "wall_side": "northwest", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "wall_side": "right", "weight": 3},
         {"type": "in_corner", "item": "desk-1", "target": "window-1", "weight": 3},
         {"type": "in_corner", "item": "desk-1", "x_cm": 0, "weight": 3},
         {"type": "near", "item": "desk-1", "target": None, "weight": 3},

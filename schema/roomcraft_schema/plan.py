@@ -135,6 +135,10 @@ class Preference(StrictModel):
             "Empty for against_wall, long_side_against_wall and in_corner."
         ),
     )
+    wall_side: Literal["left", "right", "top", "bottom"] | None = Field(
+        default=None,
+        description="Requested room side on the floor plan, only for wall preferences.",
+    )
     weight: Annotated[StrictInt, Field(ge=1, le=5)]
 
     @property
@@ -143,6 +147,11 @@ class Preference(StrictModel):
 
     @model_validator(mode="after")
     def _target_matches_type(self) -> Preference:
+        if self.wall_side is not None and self.type not in (
+            "against_wall",
+            "long_side_against_wall",
+        ):
+            raise ValueError("wall_side requires a wall preference")
         if self.type in ("against_wall", "long_side_against_wall", "in_corner"):
             if self.target is not None:
                 raise ValueError(f"{self.type} takes no target")

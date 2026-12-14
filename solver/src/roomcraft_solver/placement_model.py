@@ -13,6 +13,7 @@ from roomcraft_schema import (
     DoorOpening,
     ItemPlacement,
     Plan,
+    Point,
     Preference,
     Room,
     VerificationContext,
@@ -516,11 +517,28 @@ class PlacementModel:
                 )
         return 2 * (gap_cost + overhang)
 
-    def _long_side_penalty(self, room: Room, box: Box, bound: int) -> Expr:
+    @staticmethod
+    def _walls(room: Room, side: str | None) -> list[tuple[Point, Point]]:
+        """Use the outermost segments, independent of outline winding or start vertex."""
+        if side is None:
+            return room.walls()
+
+        def coordinate(p: Point) -> int:
+            return p.x_cm if side in ("left", "right") else p.y_cm
+
+        extreme = min if side in ("left", "top") else max
+        edge = extreme(map(coordinate, room.outline))
+        walls = [(a, b) for a, b in room.walls() if coordinate(a) == coordinate(b) == edge]
+        # A sloping boundary can have just a vertex at the requested extreme.
+        return walls or [(p, p) for p in room.outline if coordinate(p) == edge]
+
+    def _long_side_penalty(self, room: Room, box: Box, bound: int, side: str | None) -> Expr:
         """Distance to a parallel wall, including any overhang beyond its ends."""
         spans = (box[2] - box[0], box[3] - box[1])
         costs = []
-        for a, b in room.walls():
+        for a, b in self._walls(room, side):
+            if a == b:
+                return self._wall_penalty(room, box, bound, corner=False, side=side)
             if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
                 continue  # Axis-aligned furniture cannot sit flush along a diagonal.
             axis = 0 if a.y_cm == b.y_cm else 1
@@ -536,9 +554,11 @@ class PlacementModel:
         self.model.add_min_equality(result, [bound, *costs])
         return result
 
-    def _wall_penalty(self, room: Room, box: Box, bound: int, *, corner: bool) -> Expr:
+    def _wall_penalty(
+        self, room: Room, box: Box, bound: int, *, corner: bool, side: str | None
+    ) -> Expr:
         # A convex corner is a zero-length wall segment.
-        segments = [(p, p) for p in convex_corners(room)] if corner else room.walls()
+        segments = [(p, p) for p in convex_corners(room)] if corner else self._walls(room, side)
         x, y, right, bottom = box
         distances = []
         for a, b in segments:
@@ -634,12 +654,14 @@ class PlacementModel:
                 penalty = self._adjacency_penalty(pref, roles, bound)
                 self.score_first_grid_candidate = True
             elif pref.type == "long_side_against_wall":
-                penalty = self._long_side_penalty(room, item.box, bound)
+                penalty = self._long_side_penalty(room, item.box, bound, pref.wall_side)
                 self.score_first_grid_candidate = True
             elif pref.type in ("against_wall", "in_corner"):
                 corner = pref.type == "in_corner"
-                penalty = self._wall_penalty(room, item.box, bound, corner=corner)
-                self.score_first_grid_candidate |= corner
+                penalty = self._wall_penalty(
+                    room, item.box, bound, corner=corner, side=pref.wall_side
+                )
+                self.score_first_grid_candidate |= corner or pref.wall_side is not None
             else:
                 assert pref.target is not None
                 penalty = self._point_penalty(pref, targets[pref.target], room, bound, approach_cm)
