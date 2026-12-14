@@ -1,0 +1,3477 @@
+{
+  "kind": "unapproved_desk_use_source_review",
+  "reviewed_at": "2026-11-28T21:53:02.230206+00:00",
+  "reviewed_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "based_on_commit": "952bb959faf758c430b920b6bfe1537890af5b38",
+  "scope": "Evidence-only review of exactly 16 existing desk candidates. No candidate, runtime code, shared docs, approvals, database, embeddings or external service records changed.",
+  "review_status": "research evidence; all 16 candidates remain unapproved and unchanged",
+  "source_policy": "Existing cached exact-variant German product pages retain their original acquisition time/hash. Official manufacturer assembly/care PDFs acquired once with bounded requests, grouped only after exact byte hashes matched. No price/availability freshness advancement.",
+  "counts": {
+    "products": 16,
+    "exact_manual_urls": 25,
+    "unique_manual_byte_groups": 18,
+    "assembly_manual_groups_reviewed_in_full": 12,
+    "product_records_with_freestanding_construction": 10,
+    "product_records_requiring_wall_anchoring": 6,
+    "drawer_only_records_with_supported_travel_bound": 5,
+    "additional_drawer_bound_records_with_unresolved_hinged_door": 2,
+    "fixed_open_combination_records_with_unresolved_anchoring_access": 2,
+    "fixed_main_worktop_records_with_unresolved_lid_tray_service": 2,
+    "unknown_soft_close_or_telescopic_drawer_stroke_records": 4,
+    "unknown_pullout_work_surface_records": 1,
+    "candidates_modified": 0,
+    "approvals_created": 0
+  },
+  "interpretation_limits": [
+    "Manufacturer facts, diagram-derived conservative bounds and proposed human-space assumptions are distinct. No actual drawer travel or physical usability was measured.",
+    "A source drawing supports construction/topology, not invented dimensions from pixel ratios. Internal drawer depth is not stroke. A telescopic runner lock is not proof of T <= D.",
+    "The draft ordinary-drawer policy max(2D,120) cm applies only where mechanism evidence supports T <= D, using seat-facing canonical depth. Extra standing room is an unapproved 60 cm engineering assumption.",
+    "Fixed main surfaces do not imply no moving lids/accessories. MITTZON cable access remains unresolved; KALLAX is fixed only after selected assembly/height locking and required wall fixing.",
+    "Source-backed complete bare desk means component completeness; required clearance, chair pairing, wall conditions, accessibility and human head/standing space are separate. Furniture height checks under a slope do not establish human headroom.",
+    "The proposed typed field dictionaries are review suggestions validated in memory against the current CatalogueProduct model, not changes or authorization to import. clearance and wall_anchoring remain null.",
+    "No participant data, manufacturer safety certification by RoomCraft, stock/delivery promises or approvals created. Raw research PDFs/HTML/images stay in ignored cache."
+  ],
+  "manual_groups": [
+    {
+      "id": "d4a295f7fc5bfc68",
+      "family": "TRAPPEDAL",
+      "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+      "revision": "27.08.2025 Rev.5",
+      "page_count": 22,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "pages_relevant_to_findings": [
+        2,
+        7,
+        9,
+        18,
+        21,
+        22
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+          "final_url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.104839+00:00",
+          "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+          "bytes": 7913016,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68.pdf"
+        },
+        {
+          "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+          "final_url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.205927+00:00",
+          "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+          "bytes": 7913016,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/1af6e388740d571d.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "823799411eb6b84e",
+      "family": "KNABSTRUP",
+      "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+      "revision": "10.12.2025 Rev.1",
+      "page_count": 22,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "pages_relevant_to_findings": [
+        1,
+        2,
+        5,
+        9,
+        12,
+        14,
+        17,
+        20,
+        21
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+          "final_url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:43:42.601371+00:00",
+          "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+          "bytes": 26947919,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/e99baf9d6b7894a2.pdf",
+          "initial_attempt": "Stopped by 20 MB research size cap; completed within revised 30 MB cap after verifying PDF type."
+        },
+        {
+          "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+          "final_url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:42:38.007420+00:00",
+          "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+          "bytes": 26947919,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e.pdf",
+          "initial_attempt": "Stopped by 20 MB research size cap; completed within revised 30 MB cap after verifying PDF type."
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "19e86d0e8b9ba082",
+      "family": "MICKE 73x50",
+      "sha256": "sha256:d2c560375a424e55c192f47366bd0985506f000cb05dc66b9bca8efde60b835e",
+      "revision": "AA-476626-10",
+      "page_count": 24,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/19e86d0e8b9ba082.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        8,
+        10,
+        15,
+        18,
+        23
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.953311+00:00",
+          "sha256": "sha256:d2c560375a424e55c192f47366bd0985506f000cb05dc66b9bca8efde60b835e",
+          "bytes": 2612815,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/19e86d0e8b9ba082.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "a73ed74ce6a9c719",
+      "family": "MICKE 105x50",
+      "sha256": "sha256:49a915bb6ff439716bc31987004f2992ae99f8720df7101f5272fd16a60b5edf",
+      "revision": "AA-476615-12",
+      "page_count": 40,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/a73ed74ce6a9c719.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        9,
+        12,
+        14,
+        22,
+        23,
+        24,
+        27,
+        29,
+        37,
+        38,
+        39,
+        40
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.626644+00:00",
+          "sha256": "sha256:49a915bb6ff439716bc31987004f2992ae99f8720df7101f5272fd16a60b5edf",
+          "bytes": 4487503,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/a73ed74ce6a9c719.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "bdcd48130d88c076",
+      "family": "MALM drawer/cabinet",
+      "sha256": "sha256:3d19fc951ae0be701ac431cce503c73de3b6a681f7dc17cc42cf04e9b99f6ba7",
+      "revision": "AA-516949-7",
+      "page_count": 32,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/bdcd48130d88c076.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        7,
+        8,
+        21,
+        22,
+        23,
+        28,
+        29,
+        30,
+        31
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.577003+00:00",
+          "sha256": "sha256:3d19fc951ae0be701ac431cce503c73de3b6a681f7dc17cc42cf04e9b99f6ba7",
+          "bytes": 3895591,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/bdcd48130d88c076.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "2a7af483cd6239e5",
+      "family": "MALM pull-out work surface",
+      "sha256": "sha256:3219e985129975e4d483db9df7184b39a61dd45ca8bb12d640c04204b354ee09",
+      "revision": "AA-516263-9",
+      "page_count": 16,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/2a7af483cd6239e5.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "pages_relevant_to_findings": [
+        3,
+        9,
+        12,
+        13,
+        14
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-mit-ausziehplatte-weiss__AA-516263-9-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-mit-ausziehplatte-weiss__AA-516263-9-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.071504+00:00",
+          "sha256": "sha256:3219e985129975e4d483db9df7184b39a61dd45ca8bb12d640c04204b354ee09",
+          "bytes": 1553723,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/2a7af483cd6239e5.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "8e9dae130c4eebd2",
+      "family": "TONSTAD",
+      "sha256": "sha256:869844da39e6e79b0d4cee86f82b9c890cbd0562b007b249a9a57f190ed2c586",
+      "revision": "AA-2388547-4",
+      "page_count": 24,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/8e9dae130c4eebd2.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        6,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__AA-2388547-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__AA-2388547-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.535670+00:00",
+          "sha256": "sha256:869844da39e6e79b0d4cee86f82b9c890cbd0562b007b249a9a57f190ed2c586",
+          "bytes": 3110731,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/8e9dae130c4eebd2.pdf"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.870815+00:00",
+          "sha256": "sha256:869844da39e6e79b0d4cee86f82b9c890cbd0562b007b249a9a57f190ed2c586",
+          "bytes": 3110731,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/5fb640a97704adc7.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "d711bd4b475e8f6b",
+      "family": "BRYTNING assembly",
+      "sha256": "sha256:3f31369f04d26a4a86574a8654d32140bbfd4691fcc25e2930358f8dd9837d62",
+      "revision": "AA-2635380-4",
+      "page_count": 28,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/d711bd4b475e8f6b.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        17,
+        25,
+        26,
+        27
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:51.925456+00:00",
+          "sha256": "sha256:3f31369f04d26a4a86574a8654d32140bbfd4691fcc25e2930358f8dd9837d62",
+          "bytes": 5459632,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/d711bd4b475e8f6b.pdf"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:52.712444+00:00",
+          "sha256": "sha256:3f31369f04d26a4a86574a8654d32140bbfd4691fcc25e2930358f8dd9837d62",
+          "bytes": 5459632,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/eeca9f878dac1076.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "2e8f5e9ee9989a67",
+      "family": "MITTZON assembly",
+      "sha256": "sha256:8a0a189c36af040a7d047b20a0cdf2bfdffe89b41c6b936003a5823bd41ceae0",
+      "revision": "AA-2382925-8",
+      "page_count": 24,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/2e8f5e9ee9989a67.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.112975+00:00",
+          "sha256": "sha256:8a0a189c36af040a7d047b20a0cdf2bfdffe89b41c6b936003a5823bd41ceae0",
+          "bytes": 2666522,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/2e8f5e9ee9989a67.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "b8eec01e451ec239",
+      "family": "KALLAX assembly",
+      "sha256": "sha256:d2b90287bf71e706dbf65efc4de06a9f92215aa2b51ced8272b28294b1272789",
+      "revision": "AA-2703433-1",
+      "page_count": 36,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/b8eec01e451ec239.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "pages_relevant_to_findings": [
+        2,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-eicheneff-wlas__AA-2703433-1-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-eicheneff-wlas__AA-2703433-1-2.pdf",
+          "observed_at": "2026-11-28T21:40:53.802030+00:00",
+          "sha256": "sha256:d2b90287bf71e706dbf65efc4de06a9f92215aa2b51ced8272b28294b1272789",
+          "bytes": 3152149,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/b8eec01e451ec239.pdf"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+          "observed_at": "2026-11-28T21:40:53.991114+00:00",
+          "sha256": "sha256:d2b90287bf71e706dbf65efc4de06a9f92215aa2b51ced8272b28294b1272789",
+          "bytes": 3152149,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/aaff3b001d1181db.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "994b62b152a19b09",
+      "family": "INLAGG connector assembly",
+      "sha256": "sha256:cf88f5f687cb34b8d9e1f47fbd575f1e507cc3649a58824432aa66a828a466fe",
+      "revision": "AA-2292955-1",
+      "page_count": 12,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/994b62b152a19b09.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+          "observed_at": "2026-11-28T21:40:53.311476+00:00",
+          "sha256": "sha256:cf88f5f687cb34b8d9e1f47fbd575f1e507cc3649a58824432aa66a828a466fe",
+          "bytes": 1141226,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/994b62b152a19b09.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "1f9111abdac43f3f",
+      "family": "OLOV leg assembly",
+      "sha256": "sha256:2877383c79984ce1bb05b008fac4da230e67070a3d7065170e249d86b3bba205",
+      "revision": "AA-837959-10",
+      "page_count": 8,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/1f9111abdac43f3f.pdf",
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "pages_relevant_to_findings": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Entire assembly manual",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.371491+00:00",
+          "sha256": "sha256:2877383c79984ce1bb05b008fac4da230e67070a3d7065170e249d86b3bba205",
+          "bytes": 1154590,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/1f9111abdac43f3f.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "de80959c755ef1e1",
+      "family": "BRYTNING safety/care",
+      "sha256": "sha256:2a81be0802e67c1eb523e41b71be4518023aa131ae35fcf92e1f172cd827b92c",
+      "revision": "AA-2622959-3",
+      "page_count": 28,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/de80959c755ef1e1.pdf",
+      "pages_visually_inspected": [
+        4,
+        5
+      ],
+      "pages_relevant_to_findings": [
+        4,
+        5
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Care-sheet layout and English/German text; translations not independently verified",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-gruen__AA-2622959-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-gruen__AA-2622959-3-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.969415+00:00",
+          "sha256": "sha256:2a81be0802e67c1eb523e41b71be4518023aa131ae35fcf92e1f172cd827b92c",
+          "bytes": 830156,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/de80959c755ef1e1.pdf"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-weiss__AA-2622959-3-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-weiss__AA-2622959-3-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.186690+00:00",
+          "sha256": "sha256:2a81be0802e67c1eb523e41b71be4518023aa131ae35fcf92e1f172cd827b92c",
+          "bytes": 830156,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/6d107dd15a2adfc2.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "09f7c870808e07bf",
+      "family": "KALLAX care",
+      "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+      "revision": "AA-2180177-2",
+      "page_count": 1,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/09f7c870808e07bf.pdf",
+      "pages_visually_inspected": [
+        1
+      ],
+      "pages_relevant_to_findings": [
+        1
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Care-sheet layout and English/German text; translations not independently verified",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/kallax-regal-eicheneff-wlas__AA-2180177-2-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/kallax-regal-eicheneff-wlas__AA-2180177-2-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.335757+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/09f7c870808e07bf.pdf"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/kallax-regal-weiss__AA-2180177-2-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/kallax-regal-weiss__AA-2180177-2-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.474713+00:00",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+          "bytes": 829587,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/1c80c3de7d269312.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "0c03463c14665b25",
+      "family": "MITTZON module care",
+      "sha256": "sha256:2105b9091983a99b7864be576ed105616ccebe25d41551a11d1c929be75413ee",
+      "revision": "AA-2410195-2",
+      "page_count": 2,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/0c03463c14665b25.pdf",
+      "pages_visually_inspected": [
+        1,
+        2
+      ],
+      "pages_relevant_to_findings": [
+        1
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Care-sheet layout and English/German text; translations not independently verified",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-ansatzmodul-weiss__AA-2410195-2-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/mittzon-ansatzmodul-weiss__AA-2410195-2-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.505228+00:00",
+          "sha256": "sha256:2105b9091983a99b7864be576ed105616ccebe25d41551a11d1c929be75413ee",
+          "bytes": 316219,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/0c03463c14665b25.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "39dbf73e9e4282b1",
+      "family": "MITTZON tabletop care",
+      "sha256": "sha256:388474c7c3ba0121853ea0978669aaa6bbb9524e2c88a3b6b1b9f8f7b56d0565",
+      "revision": "AA-2179340-4",
+      "page_count": 1,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/39dbf73e9e4282b1.pdf",
+      "pages_visually_inspected": [
+        1
+      ],
+      "pages_relevant_to_findings": [
+        1
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Care-sheet layout and English/German text; translations not independently verified",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2179340-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2179340-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.641898+00:00",
+          "sha256": "sha256:388474c7c3ba0121853ea0978669aaa6bbb9524e2c88a3b6b1b9f8f7b56d0565",
+          "bytes": 294446,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/39dbf73e9e4282b1.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "124846126bdb0c17",
+      "family": "MITTZON tabletop care/standards",
+      "sha256": "sha256:5c1ba13c9e3fb326a284c045c8d2b136165ffafb5e238bf0c3b2b3f7d535991c",
+      "revision": "AA-2413306-4",
+      "page_count": 2,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/124846126bdb0c17.pdf",
+      "pages_visually_inspected": [
+        1,
+        2
+      ],
+      "pages_relevant_to_findings": [
+        1
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Care-sheet layout and English/German text; translations not independently verified",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2413306-4-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2413306-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.671652+00:00",
+          "sha256": "sha256:5c1ba13c9e3fb326a284c045c8d2b136165ffafb5e238bf0c3b2b3f7d535991c",
+          "bytes": 368553,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/124846126bdb0c17.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    },
+    {
+      "id": "326a2998ba39d123",
+      "family": "MITTZON frame care/standards",
+      "sha256": "sha256:dd4ede6cc20306f0281d5a50f9893daf89c41ee17362ea051e62b1b6ffc3eed2",
+      "revision": "AA-2413314-2",
+      "page_count": 2,
+      "representative_cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/326a2998ba39d123.pdf",
+      "pages_visually_inspected": [
+        1,
+        2
+      ],
+      "pages_relevant_to_findings": [
+        1
+      ],
+      "inspection_method": "Rendered page contact sheets; selected mechanism/warning pages also inspected individually. Text extraction supplements diagrams; no dimensional estimates from pixels.",
+      "inspection_scope": "Care-sheet layout and English/German text; translations not independently verified",
+      "source_receipts": [
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2413314-2-2.pdf",
+          "final_url": "https://www.ikea.com/de/de/manuals/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2413314-2-2.pdf",
+          "observed_at": "2026-11-28T21:40:56.876047+00:00",
+          "sha256": "sha256:dd4ede6cc20306f0281d5a50f9893daf89c41ee17362ea051e62b1b6ffc3eed2",
+          "bytes": 364926,
+          "cache_path": ".roomcraft-cache/desk-use-review-2026-11-28/326a2998ba39d123.pdf"
+        }
+      ],
+      "byte_identity_checked_for_every_listed_url": true
+    }
+  ],
+  "records": [
+    {
+      "product_id": "ikea_20538212",
+      "variant_id": "20538212",
+      "title": "TONSTAD Schreibtisch - braun gebeiztes Eichenfurnier 140x75 cm",
+      "family": "tonstad",
+      "candidate_file": "data/catalogue/candidates/ikea_20538212.json",
+      "candidate_before_sha256": "sha256:c7fcb5b4b6ab8ea41d8c8650814e08e235b7fed2951de89099cb47f527c0e919",
+      "candidate_after_sha256": "sha256:c7fcb5b4b6ab8ea41d8c8650814e08e235b7fed2951de89099cb47f527c0e919",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+        "observed_at": "2026-11-28T17:41:02.116473+00:00",
+        "sha256": "sha256:56c970c186154db8be070fe7213956fc21f73315dd7d91bf6a1fcfe37ed4d65e",
+        "cache_path": ".roomcraft-cache/catalogue-pages/d34edc673fe33d0d39b908656f2dce20bf8895ef4ae25ace926f667b1f483180.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__AA-2388547-4-2.pdf",
+          "manual_group_id": "8e9dae130c4eebd2",
+          "sha256": "sha256:869844da39e6e79b0d4cee86f82b9c890cbd0562b007b249a9a57f190ed2c586"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Die Furnieroberfläche ist strapazierfähig, fleckabweisend und leicht zu reinigen.",
+        "Dank der Schublade sind deine Sachen immer gut geordnet und griffbereit.",
+        "Schublade schließt langsam und geräuschlos dank integrierter Schnappfunktion.",
+        "Die Möbel der TONSTAD Serie sind genau aufeinander abgestimmt. Du kannst sie als dekoratives Einzelstück verwenden oder sie zu einer individuellen Lösung kombinieren.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "140",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+          "observed_at": "2026-11-28T17:41:02.116473Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"75 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"2 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"75 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"66 cm\",\"Schubladentiefe (innen)\":\"35 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "205.382.12",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+            "observed_at": "2026-11-28T17:41:02.116473Z",
+            "locator": "#SEC_measurements-packaging / 205.382.12 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.382.12\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"15.81 kg\"}}"
+          }
+        },
+        {
+          "article_number": "205.382.12",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+            "observed_at": "2026-11-28T17:41:02.116473Z",
+            "locator": "#SEC_measurements-packaging / 205.382.12 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"205.382.12\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"76 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"151 cm\",\"Gewicht\":\"15.47 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed four-legged desk frame/worktop with one shallow wide drawer on concealed soft-close runners.",
+      "configuration": "Bare desk with its supplied drawer and runners installed; no extra storage or accessories.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Source/manual supports a structurally complete bare desk; no extra required furniture component identified. This is not clearance or usability approval.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "140",
+        "depth_cm": "75",
+        "height_cm": "75",
+        "front": "Drawer face and knee opening on the 140 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "soft_close_drawer_unknown_stroke",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Runner parts 10096394/10096393 include soft-close/telescoping elements. Drawer clips/locks establish retention, not a numeric stroke or exclusion of overtravel. Internal drawer depth is not travel."
+      },
+      "blockers": [
+        "Exact runner stroke/overtravel specification or physical maximum envelope including all protrusions is still needed."
+      ],
+      "clearance_status": "unknown; do not use either no_motion or a depth-ratio shortcut for the drawer",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+            "observed_at": "2026-11-28T17:41:02.116473Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier-20538212/",
+            "observed_at": "2026-11-28T17:41:02.116473Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__AA-2388547-4-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.535670+00:00",
+            "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24",
+            "excerpt": "Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-braun-gebeiztes-eichenfurnier__AA-2388547-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.535670+00:00",
+          "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24",
+          "excerpt": "Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_29481659",
+      "variant_id": "29481659",
+      "title": "KALLAX / LAGKAPTEN Schreibtischkombination - weiß 77x159x147 cm",
+      "family": "kallax",
+      "candidate_file": "data/catalogue/candidates/ikea_29481659.json",
+      "candidate_before_sha256": "sha256:ca81a9c2345d203262676cf2ad9779a093fbcbdcfc03808c0d08b5e58bf5f4ac",
+      "candidate_after_sha256": "sha256:ca81a9c2345d203262676cf2ad9779a093fbcbdcfc03808c0d08b5e58bf5f4ac",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+        "observed_at": "2026-11-28T17:41:09.138335+00:00",
+        "sha256": "sha256:09e460c18b326865d523aca3206099908c53b2077dd6d84cc04d704f30941a0f",
+        "cache_path": ".roomcraft-cache/catalogue-pages/a3794757412261733e1fea83b23fcd27dbfe9af984c10dfd85ce480439f2c6fb.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+          "manual_group_id": "b8eec01e451ec239",
+          "sha256": "sha256:d2b90287bf71e706dbf65efc4de06a9f92215aa2b51ced8272b28294b1272789"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+          "manual_group_id": "994b62b152a19b09",
+          "sha256": "sha256:cf88f5f687cb34b8d9e1f47fbd575f1e507cc3649a58824432aa66a828a466fe"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+          "manual_group_id": "1f9111abdac43f3f",
+          "sha256": "sha256:2877383c79984ce1bb05b008fac4da230e67070a3d7065170e249d86b3bba205"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/kallax-regal-weiss__AA-2180177-2-2.pdf",
+          "manual_group_id": "09f7c870808e07bf",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Mit diesen Beschlägen kannst du eine LAGKAPTEN oder LINNMON Tischplatte mit einem KALLAX Regal deiner Wahl verbinden.",
+        "Kann längs oder quer eingesetzt werden – als Regal oder Sideboard geeignet.",
+        "Durch Kombination von offener und geschlossener Aufbewahrung lässt sich Dekoratives und Nützliches nach Bedarf zeigen oder verbergen.",
+        "Dank der vorgebohrten Löcher kannst du ganz einfach die Beine deiner Wahl anbringen und den Tisch ganz persönlich gestalten.",
+        "Der Tisch lässt sich problemlos umstellen; Kunststoffkappen schützen den Fußboden vor Kratzern.",
+        "Die Tischplatte kann in der gewünschten Höhe montiert werden, da die Beine zwischen 60 und 90 cm verstellbar sind.",
+        "Mit den Einsätzen lässt sich das KALLAX Regal ganz dem eigenen Bedarf anpassen.",
+        "Dieses Möbelstück sollte von zwei Personen montiert werden.",
+        "Der separat erhältliche KALLAX Einsatz ist eine gute Ergänzung.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "76.5",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "159",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "146.5",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+          "observed_at": "2026-11-28T17:41:09.138335Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"},\"assembled_measurements\":{\"Breite\":\"76.5 cm\",\"Tiefe\":\"159 cm\",\"Höhe\":\"146.5 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "802.758.87",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 802.758.87 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"802.758.87\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"150 cm\",\"Gewicht\":\"20.30 kg\"}}"
+          },
+          "component_role": "KALLAX upright shelf, white"
+        },
+        {
+          "article_number": "104.606.66",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 104.606.66 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"104.606.66\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+          },
+          "component_role": "LAGKAPTEN tabletop, white"
+        },
+        {
+          "article_number": "505.223.75",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 505.223.75 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.223.75\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"41 cm\",\"Gewicht\":\"0.87 kg\"}}"
+          },
+          "component_role": "INLAGG connector kit"
+        },
+        {
+          "article_number": "102.643.02",
+          "component_quantity": 2,
+          "package_quantity": 2,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 102.643.02 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"102.643.02\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"11 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"58 cm\",\"Gewicht\":\"1.34 kg\"}}"
+          },
+          "component_role": "OLOV adjustable leg, white"
+        }
+      ],
+      "construction": "Rigid open eight-cubby KALLAX shelf joined to LAGKAPTEN top by INLAGG bars/brackets, with two height-locking OLOV legs.",
+      "configuration": "Upright 146.5 cm shelf configuration with open cubbies, listed tabletop/connector kit and two OLOV legs; tabletop height set and legs locked at assembly. Horizontal shelf orientation and optional KALLAX inserts excluded.",
+      "installation": "wall_anchored",
+      "complete_for_use": null,
+      "completeness_scope": "Sold combination includes shelf, top, connector kit and two legs. Wall-specific screws/plugs are additional and unresolved; parts completeness does not establish installed usability.",
+      "axes": {
+        "status": "configuration decision pending",
+        "source_width_cm": "76.5",
+        "source_depth_cm": "159",
+        "source_height_cm": "146.5",
+        "front": null,
+        "normalization_applied": false,
+        "interpretation": "Source rectangle is shelf-width by projecting-table length. With chair at the free narrow table end, retain 76.5 x 159 and place shelf anchoring behind it. Seating along a long tabletop edge would instead use a 159 x 76.5 rectangle and rotate shelf-anchor/retrieval sides. The product photo establishes this arrangement but does not choose user seating or demonstrate reachability of cubbies obstructed by the tabletop."
+      },
+      "mechanism": {
+        "classification": "fixed_open_combination_after_assembly",
+        "travel_upper_bound_cm": 0,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Shelf joints and tabletop brackets are rigidly screwed; OLOV height is selected then locked. No doors/drawers/folding leaves in selected open configuration. Reconfiguration and unlocking legs are assembly operations, not normal mechanism motion."
+      },
+      "blockers": [
+        "Suitable wall screws/plugs are not included; choose for the actual wall and account for any required purchase.",
+        "No quantitative permitted wall gap or assembly clearance above was established; WallAnchoringEvidence remains null, not zero.",
+        "Wall type, usable fixing position and permission to anchor must be supplied for the actual room.",
+        "Choose seating/front and shelf retrieval sides explicitly; verify cubby access around the projecting tabletop before recording access_sides.",
+        "No mechanism motion can be proposed for the selected assembly, but not an unqualified zero human-use envelope. Pair with an explicit chair and validate the open-shelf retrieval allowance."
+      ],
+      "clearance_status": "fixed mechanism evidence supports zero normal mechanism motion; whole usable/anchored configuration remains unresolved",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "wall_anchored",
+        "complete_for_use": null,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Dieses Möbelstück sollte von zwei Personen montiert werden. Der separat erhältliche KALLAX Einsatz ist eine gute Ergänzung. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+            "observed_at": "2026-11-28T21:40:53.991114+00:00",
+            "locator": "pp. 2, 13-30; complete manual pp. 1-36",
+            "excerpt": "Wall fixing mandatory; wall screws/plugs not supplied. Fixed open shelf; upright installation/restraints shown separately from horizontal alternative."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+            "observed_at": "2026-11-28T21:40:53.311476+00:00",
+            "locator": "pp. 4-8; complete manual pp. 1-12",
+            "excerpt": "Two legs and rigid bars/brackets screw the top to the upright shelf; not a hinged/folding tabletop."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.371491+00:00",
+            "locator": "pp. 5-8; complete manual pp. 1-8",
+            "excerpt": "Mounting plate fixed to top; height adjusted by rotation and locked."
+          }
+        ]
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null,
+      "image_visually_inspected": {
+        "url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss__1090539_pe862076_s5.jpg",
+        "observed_at": "2026-11-28T17:47:27.299952+00:00",
+        "sha256": "sha256:5c8ee168ce9442acb5c9f55e6cc57ce6f5472d97e0a2a2a4029a16dfc746897f",
+        "bytes": 60745,
+        "scope": "Construction/orientation only; no measurement inferred from pixels."
+      }
+    },
+    {
+      "product_id": "ikea_30538198",
+      "variant_id": "30538198",
+      "title": "TONSTAD Schreibtisch - Eichenfurnier 140x75 cm",
+      "family": "tonstad",
+      "candidate_file": "data/catalogue/candidates/ikea_30538198.json",
+      "candidate_before_sha256": "sha256:9450e7fffb8fa7cc4b34ddce797020eaad8d34106b973b920b79582d49fb5957",
+      "candidate_after_sha256": "sha256:9450e7fffb8fa7cc4b34ddce797020eaad8d34106b973b920b79582d49fb5957",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+        "observed_at": "2026-11-28T17:41:17.777575+00:00",
+        "sha256": "sha256:1f5b54b35ef24591af934290cdfa8e7114466a64b2545b6634a2e92e3611ca2f",
+        "cache_path": ".roomcraft-cache/catalogue-pages/b913debe5ea3b70bbfee3c89ae9c000bdbca561435bbe7de864a8a08a2aad898.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+          "manual_group_id": "8e9dae130c4eebd2",
+          "sha256": "sha256:869844da39e6e79b0d4cee86f82b9c890cbd0562b007b249a9a57f190ed2c586"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Die Furnieroberfläche ist strapazierfähig, fleckabweisend und leicht zu reinigen.",
+        "Dank der Schublade sind deine Sachen immer gut geordnet und griffbereit.",
+        "Schublade schließt langsam und geräuschlos dank integrierter Schnappfunktion.",
+        "Die Möbel der TONSTAD Serie sind genau aufeinander abgestimmt. Du kannst sie als dekoratives Einzelstück verwenden oder sie zu einer individuellen Lösung kombinieren.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "140",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+          "observed_at": "2026-11-28T17:41:17.777575Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"75 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"2 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"75 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"66 cm\",\"Schubladentiefe (innen)\":\"35 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "305.381.98",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"15.81 kg\"}}"
+          }
+        },
+        {
+          "article_number": "305.381.98",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"76 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"15.47 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed four-legged desk frame/worktop with one shallow wide drawer on concealed soft-close runners.",
+      "configuration": "Bare desk with its supplied drawer and runners installed; no extra storage or accessories.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Source/manual supports a structurally complete bare desk; no extra required furniture component identified. This is not clearance or usability approval.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "140",
+        "depth_cm": "75",
+        "height_cm": "75",
+        "front": "Drawer face and knee opening on the 140 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "soft_close_drawer_unknown_stroke",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Runner parts 10096394/10096393 include soft-close/telescoping elements. Drawer clips/locks establish retention, not a numeric stroke or exclusion of overtravel. Internal drawer depth is not travel."
+      },
+      "blockers": [
+        "Exact runner stroke/overtravel specification or physical maximum envelope including all protrusions is still needed."
+      ],
+      "clearance_status": "unknown; do not use either no_motion or a depth-ratio shortcut for the drawer",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.870815+00:00",
+            "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24",
+            "excerpt": "Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.870815+00:00",
+          "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24",
+          "excerpt": "Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_39525851",
+      "variant_id": "39525851",
+      "title": "MITTZON Schreibtisch - Birkenfurnier/weiß 120x60 cm",
+      "family": "mittzon",
+      "candidate_file": "data/catalogue/candidates/ikea_39525851.json",
+      "candidate_before_sha256": "sha256:e4679e768013f8cb8cda439105cd75c95b9e001d00d8fce25790d93f0b6904b5",
+      "candidate_after_sha256": "sha256:e4679e768013f8cb8cda439105cd75c95b9e001d00d8fce25790d93f0b6904b5",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+        "observed_at": "2026-11-28T17:41:00.110389+00:00",
+        "sha256": "sha256:d706aea53989bf4f8a5d5860b602c24d5da5b4ea2a3b3fd6213e62077a6e9b51",
+        "cache_path": ".roomcraft-cache/catalogue-pages/504db6d95ebdd2d7efa085981de30b356065b5fa2a28936ca1cea44078b9a36a.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+          "manual_group_id": "2e8f5e9ee9989a67",
+          "sha256": "sha256:8a0a189c36af040a7d047b20a0cdf2bfdffe89b41c6b936003a5823bd41ceae0"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2179340-4-2.pdf",
+          "manual_group_id": "39dbf73e9e4282b1",
+          "sha256": "sha256:388474c7c3ba0121853ea0978669aaa6bbb9524e2c88a3b6b1b9f8f7b56d0565"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2413306-4-2.pdf",
+          "manual_group_id": "124846126bdb0c17",
+          "sha256": "sha256:5c1ba13c9e3fb326a284c045c8d2b136165ffafb5e238bf0c3b2b3f7d535991c"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2413314-2-2.pdf",
+          "manual_group_id": "326a2998ba39d123",
+          "sha256": "sha256:dd4ede6cc20306f0281d5a50f9893daf89c41ee17362ea051e62b1b6ffc3eed2"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-ansatzmodul-weiss__AA-2410195-2-2.pdf",
+          "manual_group_id": "0c03463c14665b25",
+          "sha256": "sha256:2105b9091983a99b7864be576ed105616ccebe25d41551a11d1c929be75413ee"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "10 Jahre Garantie. Mehr über die Bedingungen in der Garantiebroschüre.",
+        "Für geschäftliche Nutzung geeignet.",
+        "Bei der Montage des Tisches wählst du die bequemste und ergonomischste Arbeitshöhe für deine Körpergröße aus. Zur Anpassung der Schreibtischhöhe müssen die Beine neu montiert werden.",
+        "Die robuste, fleckenabweisende Oberfläche lässt sich leicht abwischen.",
+        "Die mitgelieferte Ablage für das Kabelmanagement sorgt für einen aufgeräumten Schreibtisch. Sie ist von oben und von den Seiten zugänglich.",
+        "Das Ansatzmodul hat ein kleines Fach, das bestens für eine KOPPLA Mehrfachsteckdose (separat erhältlich) und kleinere Gegenstände wie Stifte und Post-its geeignet ist.",
+        "Die Kabel können im Schreibtischfach mit Deckel verstaut und unter dem Tisch in die Ablage für das Kabelmanagement geführt werden.",
+        "Das Untergestell bietet viel Platz, sodass du deinen Stuhl und deine Beine frei unter dem Tisch bewegen kannst, egal ob du sitzt oder stehst. Mit 2 Haken zum Aufhängen von Kopfhörern und Taschen.",
+        "Das in der Breite verstellbare Untergestell für den Schreibtisch kann mit MITTZON Tischplatten in der Breite 120 cm, 140 cm und 160 cm kombiniert werden. Somit eignet sich das gleiche Untergestell für größere oder kleinere Tische.",
+        "Kann mit den einfach zu montierenden MITTZON Abschirmungen für Schreibtische kombiniert werden. Sie reduzieren visuelle Ablenkungen, wirken schalldämpfend und helfen dir, dich auf deine Arbeit zu konzentrieren.",
+        "Ideale Kombination zum GRÖNFJÄLL Drehstuhl und ideal, um gesunde Gewohnheiten und ein Gefühl von Einbezogenheit zu fördern.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "120",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "60",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "85",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+          "observed_at": "2026-11-28T17:41:00.110389Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"120 cm\",\"depth\":\"60 cm\",\"height\":null},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"120 cm\",\"Tiefe\":\"60 cm\",\"Höhe max.\":\"85 cm\",\"Höhe mind.\":\"65 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "505.278.15",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+            "observed_at": "2026-11-28T17:41:00.110389Z",
+            "locator": "#SEC_measurements-packaging / 505.278.15 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.278.15\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"130 cm\",\"Gewicht\":\"9.38 kg\"}}"
+          },
+          "component_role": "MITTZON tabletop, 120 cm configuration"
+        },
+        {
+          "article_number": "305.279.20",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+            "observed_at": "2026-11-28T17:41:00.110389Z",
+            "locator": "#SEC_measurements-packaging / 305.279.20 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.279.20\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"31 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"16.35 kg\"}}"
+          },
+          "component_role": "MITTZON frame, 120x60 configuration"
+        },
+        {
+          "article_number": "105.312.68",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+            "observed_at": "2026-11-28T17:41:00.110389Z",
+            "locator": "#SEC_measurements-packaging / 105.312.68 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"105.312.68\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"13 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"127 cm\",\"Gewicht\":\"2.25 kg\"}}"
+          },
+          "component_role": "MITTZON rear module, 120 cm configuration"
+        }
+      ],
+      "construction": "Bolted main tabletop on a T-leg frame with rear add-on cable module, accessible compartment/lid and detachable/flexible cable tray.",
+      "configuration": "Exact sold tabletop + matching frame + rear module combination, at a bolted height selected within 65-85 cm. No KOPPLA powerbar, screen, monitor or other separately sold accessory.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "The sold combination contains the tabletop, frame and rear module shown in the assembly manual. No required additional structural component identified; optional powered accessories excluded.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "front": "Long main-tabletop seating edge opposite rear cable module.",
+        "normalization_applied": false,
+        "height_note": "Candidate maximum closed height 85 cm conservatively covers all bolted working heights 65-85; it does not establish open-lid/service height.",
+        "width_cm": "120",
+        "depth_cm": "60",
+        "height_cm": "85"
+      },
+      "mechanism": {
+        "classification": "fixed_main_worktop_with_unresolved_cable_access_envelope",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Height changes require leg reassembly; main top is fixed during use. However the included cable compartment has a lid, and tray opens/detaches for access. Manufacturer description explicitly advertises top/side access. Whole-product no_motion would omit this operation; no verified numeric lid/lift/removal envelope or servicing wall gap was established."
+      },
+      "blockers": [
+        "Establish cable-compartment lid/removal and tray-access horizontal/vertical envelope, or explicitly review and validate a narrower normal-use scope before whole-product no_motion.",
+        "No source-backed overhead allowance for opening the lid under sloped ceilings was established."
+      ],
+      "clearance_status": "fixed main table only; retain whole-product clearance null until cable-access scope is resolved",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+            "observed_at": "2026-11-28T17:41:00.110389Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s39525851/",
+            "observed_at": "2026-11-28T17:41:00.110389Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Der Tisch wurde für den Gebrauch im Büro und zu Hause getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gemäß der folgenden Standards: EN 527, ANSI/BIFMA x6.5 und ANSI/BIFMA 5.5.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.112975+00:00",
+            "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24",
+            "excerpt": "Reviewer interpretation: fixed screwed worktop/frame, height bolts, rear-module fastening, folding/clipped cable tray and optional powerbar access. No wall fixing specified."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.112975+00:00",
+          "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24",
+          "excerpt": "Reviewer interpretation: fixed screwed worktop/frame, height bolts, rear-module fastening, folding/clipped cable tray and optional powerbar access. No wall fixing specified."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null,
+      "image_visually_inspected": {
+        "url": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-birkenfurnier-weiss__1206000_pe907334_s5.jpg",
+        "observed_at": "2026-11-28T17:47:39.959511+00:00",
+        "sha256": "sha256:0c7e97e3af8861ae584a5f828dd1cbab5f69e13f5677a75c0c85b03f759540b9",
+        "bytes": 50006,
+        "scope": "Construction/orientation only; no measurement inferred from pixels."
+      }
+    },
+    {
+      "product_id": "ikea_49528118",
+      "variant_id": "49528118",
+      "title": "MITTZON Schreibtisch - Birkenfurnier/weiß 140x80 cm",
+      "family": "mittzon",
+      "candidate_file": "data/catalogue/candidates/ikea_49528118.json",
+      "candidate_before_sha256": "sha256:a3383ce3f0aecda297ef0309bd0948bf32b83676ccd4c2839198f7895202a647",
+      "candidate_after_sha256": "sha256:a3383ce3f0aecda297ef0309bd0948bf32b83676ccd4c2839198f7895202a647",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+        "observed_at": "2026-11-28T17:41:16.328217+00:00",
+        "sha256": "sha256:be0f2c0be853a8702de1299a4f74c5434c769d0d5998ea80bd1feb39e2f80072",
+        "cache_path": ".roomcraft-cache/catalogue-pages/d7eee507f4167dfd42620b52b85d7dd538778cd4f4956a8cd3de194d09714df2.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+          "manual_group_id": "2e8f5e9ee9989a67",
+          "sha256": "sha256:8a0a189c36af040a7d047b20a0cdf2bfdffe89b41c6b936003a5823bd41ceae0"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2179340-4-2.pdf",
+          "manual_group_id": "39dbf73e9e4282b1",
+          "sha256": "sha256:388474c7c3ba0121853ea0978669aaa6bbb9524e2c88a3b6b1b9f8f7b56d0565"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-tischplatte-birkenfurnier__AA-2413306-4-2.pdf",
+          "manual_group_id": "124846126bdb0c17",
+          "sha256": "sha256:5c1ba13c9e3fb326a284c045c8d2b136165ffafb5e238bf0c3b2b3f7d535991c"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2413314-2-2.pdf",
+          "manual_group_id": "326a2998ba39d123",
+          "sha256": "sha256:dd4ede6cc20306f0281d5a50f9893daf89c41ee17362ea051e62b1b6ffc3eed2"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/mittzon-ansatzmodul-weiss__AA-2410195-2-2.pdf",
+          "manual_group_id": "0c03463c14665b25",
+          "sha256": "sha256:2105b9091983a99b7864be576ed105616ccebe25d41551a11d1c929be75413ee"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "10 Jahre Garantie. Mehr über die Bedingungen in der Garantiebroschüre.",
+        "Für geschäftliche Nutzung geeignet.",
+        "Bei der Montage des Tisches wählst du die bequemste und ergonomischste Arbeitshöhe für deine Körpergröße aus. Zur Anpassung der Schreibtischhöhe müssen die Beine neu montiert werden.",
+        "Die robuste, fleckenabweisende Oberfläche lässt sich leicht abwischen.",
+        "Die mitgelieferte Ablage für das Kabelmanagement sorgt für einen aufgeräumten Schreibtisch. Sie ist von oben und von den Seiten zugänglich.",
+        "Das Ansatzmodul hat ein kleines Fach, das bestens für eine KOPPLA Mehrfachsteckdose (separat erhältlich) und kleinere Gegenstände wie Stifte und Post-its geeignet ist.",
+        "Die Kabel können im Schreibtischfach mit Deckel verstaut und unter dem Tisch in die Ablage für das Kabelmanagement geführt werden.",
+        "Das Untergestell bietet viel Platz, sodass du deinen Stuhl und deine Beine frei unter dem Tisch bewegen kannst, egal ob du sitzt oder stehst. Mit 2 Haken zum Aufhängen von Kopfhörern und Taschen.",
+        "Das in der Breite verstellbare Untergestell für den Schreibtisch kann mit MITTZON Tischplatten in der Breite 120 cm, 140 cm und 160 cm kombiniert werden. Somit eignet sich das gleiche Untergestell für größere oder kleinere Tische.",
+        "Kann mit den einfach zu montierenden MITTZON Abschirmungen für Schreibtische kombiniert werden. Sie reduzieren visuelle Ablenkungen, wirken schalldämpfend und helfen dir, dich auf deine Arbeit zu konzentrieren.",
+        "Ideale Kombination zum GRÖNFJÄLL Drehstuhl und ideal, um gesunde Gewohnheiten und ein Gefühl von Einbezogenheit zu fördern.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "140",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "80",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "85",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+          "observed_at": "2026-11-28T17:41:16.328217Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"80 cm\",\"height\":null},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"80 cm\",\"Höhe max.\":\"85 cm\",\"Höhe mind.\":\"65 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "505.277.59",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_measurements-packaging / 505.277.59 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.277.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"150 cm\",\"Gewicht\":\"15.40 kg\"}}"
+          },
+          "component_role": "MITTZON tabletop, 140 cm configuration"
+        },
+        {
+          "article_number": "705.279.23",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_measurements-packaging / 705.279.23 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"705.279.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"31 cm\",\"Höhe\":\"15 cm\",\"Länge\":\"85 cm\",\"Gewicht\":\"17.60 kg\"}}"
+          },
+          "component_role": "MITTZON frame, 140x80 configuration"
+        },
+        {
+          "article_number": "305.312.67",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_measurements-packaging / 305.312.67 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.312.67\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"13 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"2.70 kg\"}}"
+          },
+          "component_role": "MITTZON rear module, 140 cm configuration"
+        }
+      ],
+      "construction": "Bolted main tabletop on a T-leg frame with rear add-on cable module, accessible compartment/lid and detachable/flexible cable tray.",
+      "configuration": "Exact sold tabletop + matching frame + rear module combination, at a bolted height selected within 65-85 cm. No KOPPLA powerbar, screen, monitor or other separately sold accessory.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "The sold combination contains the tabletop, frame and rear module shown in the assembly manual. No required additional structural component identified; optional powered accessories excluded.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "front": "Long main-tabletop seating edge opposite rear cable module.",
+        "normalization_applied": false,
+        "height_note": "Candidate maximum closed height 85 cm conservatively covers all bolted working heights 65-85; it does not establish open-lid/service height.",
+        "width_cm": "140",
+        "depth_cm": "80",
+        "height_cm": "85"
+      },
+      "mechanism": {
+        "classification": "fixed_main_worktop_with_unresolved_cable_access_envelope",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Height changes require leg reassembly; main top is fixed during use. However the included cable compartment has a lid, and tray opens/detaches for access. Manufacturer description explicitly advertises top/side access. Whole-product no_motion would omit this operation; no verified numeric lid/lift/removal envelope or servicing wall gap was established."
+      },
+      "blockers": [
+        "Establish cable-compartment lid/removal and tray-access horizontal/vertical envelope, or explicitly review and validate a narrower normal-use scope before whole-product no_motion.",
+        "No source-backed overhead allowance for opening the lid under sloped ceilings was established."
+      ],
+      "clearance_status": "fixed main table only; retain whole-product clearance null until cable-access scope is resolved",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/mittzon-schreibtisch-birkenfurnier-weiss-s49528118/",
+            "observed_at": "2026-11-28T17:41:16.328217Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Der Tisch wurde für den Gebrauch im Büro und zu Hause getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gemäß der folgenden Standards: EN 527, ANSI/BIFMA x6.5 und ANSI/BIFMA 5.5.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.112975+00:00",
+            "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24",
+            "excerpt": "Reviewer interpretation: fixed screwed worktop/frame, height bolts, rear-module fastening, folding/clipped cable tray and optional powerbar access. No wall fixing specified."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/mittzon-untergestell-fuer-schreibtisch-weiss__AA-2382925-8-2.pdf",
+          "observed_at": "2026-11-28T21:40:55.112975+00:00",
+          "locator": "pp. 4-10, 15, 18-23; complete manual pp. 1-24",
+          "excerpt": "Reviewer interpretation: fixed screwed worktop/frame, height bolts, rear-module fastening, folding/clipped cable tray and optional powerbar access. No wall fixing specified."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_50609750",
+      "variant_id": "50609750",
+      "title": "BRYTNING Schreibtisch - grün 110x53x75 cm",
+      "family": "brytning",
+      "candidate_file": "data/catalogue/candidates/ikea_50609750.json",
+      "candidate_before_sha256": "sha256:8ac67313f3b48f66eb6ec0cc839da16dfd8c35a303069d64f75e6708778ee01e",
+      "candidate_after_sha256": "sha256:8ac67313f3b48f66eb6ec0cc839da16dfd8c35a303069d64f75e6708778ee01e",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+        "observed_at": "2026-11-28T17:40:50.885721+00:00",
+        "sha256": "sha256:cce257c5a54b8a088aff04cc231a3909c4297972a1ef3b41fd9af3d2b72c3fcb",
+        "cache_path": ".roomcraft-cache/catalogue-pages/303a359494578b11ac5e49412ba418f2793e9897ae167cdfe9d3db58fb489332.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+          "manual_group_id": "d711bd4b475e8f6b",
+          "sha256": "sha256:3f31369f04d26a4a86574a8654d32140bbfd4691fcc25e2930358f8dd9837d62"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-gruen__AA-2622959-3-2.pdf",
+          "manual_group_id": "de80959c755ef1e1",
+          "sha256": "sha256:2a81be0802e67c1eb523e41b71be4518023aa131ae35fcf92e1f172cd827b92c"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Basteln, lernen, schminken – dieser Tisch ist groß genug für die verschiedensten Aktivitäten und eignet sich als Kinderschreibtisch vom ersten Schuljahr bis ins Teenageralter.",
+        "Großzügige Aufbewahrungslösung, die dir hilft, deine Sachen bei der Arbeit oder zu Hause zu organisieren.",
+        "Mit integriertem Kabelmanagement, das unordentliche Kabel geschickt verbirgt.",
+        "Kombiniere dazu den separat erhältlichen BRYTNING Schreibtischaufsatz, um zusätzlichen Stauraum zu schaffen.",
+        "Ergänze die separat erhältliche BRYTNING Aufbewahrungslösung auf Rollen, die du einfach unter den Schreibtisch schieben kannst, wenn du sie nicht brauchst.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "110",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "53",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+          "observed_at": "2026-11-28T17:40:50.885721Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"110 cm\",\"depth\":\"53 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"3 kg\",\"Breite\":\"110 cm\",\"Tiefe\":\"53 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"93 cm\",\"Schubladentiefe (innen)\":\"38 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "506.097.50",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+            "observed_at": "2026-11-28T17:40:50.885721Z",
+            "locator": "#SEC_measurements-packaging / 506.097.50 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"506.097.50\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"116 cm\",\"Gewicht\":\"22.80 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed side frames, top and cable shelf with one drawer on telescopic ball-bearing runners.",
+      "configuration": "Bare desk including supplied drawer; separately sold upper add-on and rolling storage excluded.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Bare desk assembly is structurally complete. Optional add-ons alter the configuration and are not silently included.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "110",
+        "depth_cm": "53",
+        "height_cm": "75",
+        "front": "Drawer face and knee opening on the 110 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "telescopic_drawer_unknown_stroke",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Ball-bearing telescopic rails, click-in attachment and release lever shown. Retention does not prove stroke <= 53 cm; no stroke or exclusion of overtravel established."
+      },
+      "blockers": [
+        "Exact runner stroke/overtravel specification or physically measured maximum drawer envelope is missing."
+      ],
+      "clearance_status": "unknown; telescopic construction does not justify generic T <= D",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+            "observed_at": "2026-11-28T17:40:50.885721Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-gruen-50609750/",
+            "observed_at": "2026-11-28T17:40:50.885721Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Den Schreibtisch nicht in Nähe eines Rollos, einer Treppe oder eines anderen Objekts stellen, das für dein Kind eine Gefahr darstellen könnte. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Gebrauch durch Kinder getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gem. EN 16122 und EN 1730. Empfohlen ab 7 Jahren. ACHTUNG: Muss von Erwachsenen montiert werden. Vorsicht beim Auspacken. Enthält Kleinteile, die im unmontierten Zustand eine Gefahr für Kinder darstellen.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+            "observed_at": "2026-11-28T21:40:51.925456+00:00",
+            "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28",
+            "excerpt": "Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-gruen__AA-2622959-3-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.969415+00:00",
+            "locator": "English/German pp. 4-5",
+            "excerpt": "Manufacturer safety notes: recommended from age 7; do not place near blind, stairs or other child hazard; maximum 50 kg evenly distributed and 15 kg concentrated; retighten screws after about two weeks. No independent compliance claim is made by this review."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-gruen__AA-2635380-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:51.925456+00:00",
+          "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28",
+          "excerpt": "Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_59481667",
+      "variant_id": "59481667",
+      "title": "KALLAX / LAGKAPTEN Schreibtischkombination - weiß/Eicheneff wlas 77x159x147 cm",
+      "family": "kallax",
+      "candidate_file": "data/catalogue/candidates/ikea_59481667.json",
+      "candidate_before_sha256": "sha256:6d79a296afbe9261e26a4190ec7d5223de6c98c333cf6f9984f23813cff673a1",
+      "candidate_after_sha256": "sha256:6d79a296afbe9261e26a4190ec7d5223de6c98c333cf6f9984f23813cff673a1",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+        "observed_at": "2026-11-28T17:40:52.598171+00:00",
+        "sha256": "sha256:2e17463e33c7cacd9c45e87c51f792bd17d50005db10417625d7dc055184b66b",
+        "cache_path": ".roomcraft-cache/catalogue-pages/dbc921fe5559b03b2150fba0d1585d4dc419064743d4e9f57da2aadb9448fee2.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-eicheneff-wlas__AA-2703433-1-2.pdf",
+          "manual_group_id": "b8eec01e451ec239",
+          "sha256": "sha256:d2b90287bf71e706dbf65efc4de06a9f92215aa2b51ced8272b28294b1272789"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+          "manual_group_id": "994b62b152a19b09",
+          "sha256": "sha256:cf88f5f687cb34b8d9e1f47fbd575f1e507cc3649a58824432aa66a828a466fe"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+          "manual_group_id": "1f9111abdac43f3f",
+          "sha256": "sha256:2877383c79984ce1bb05b008fac4da230e67070a3d7065170e249d86b3bba205"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/kallax-regal-eicheneff-wlas__AA-2180177-2-2.pdf",
+          "manual_group_id": "09f7c870808e07bf",
+          "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Mit diesen Beschlägen kannst du eine LAGKAPTEN oder LINNMON Tischplatte mit einem KALLAX Regal deiner Wahl verbinden.",
+        "Kann längs oder quer eingesetzt werden – als Regal oder Sideboard geeignet.",
+        "Durch Kombination von offener und geschlossener Aufbewahrung lässt sich Dekoratives und Nützliches nach Bedarf zeigen oder verbergen.",
+        "Dank der vorgebohrten Löcher kannst du ganz einfach die Beine deiner Wahl anbringen und den Tisch ganz persönlich gestalten.",
+        "Der Tisch lässt sich problemlos umstellen; Kunststoffkappen schützen den Fußboden vor Kratzern.",
+        "Die Tischplatte kann in der gewünschten Höhe montiert werden, da die Beine zwischen 60 und 90 cm verstellbar sind.",
+        "Mit den Einsätzen lässt sich das KALLAX Regal ganz dem eigenen Bedarf anpassen.",
+        "Dieses Möbelstück sollte von zwei Personen montiert werden.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "76.5",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "159",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "146.5",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+          "observed_at": "2026-11-28T17:40:52.598171Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"},\"assembled_measurements\":{\"Breite\":\"76.5 cm\",\"Tiefe\":\"159 cm\",\"Höhe\":\"146.5 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "003.245.18",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 003.245.18 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"003.245.18\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"149 cm\",\"Gewicht\":\"20.30 kg\"}}"
+          },
+          "component_role": "KALLAX upright shelf, oak effect"
+        },
+        {
+          "article_number": "504.606.69",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 504.606.69 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"504.606.69\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+          },
+          "component_role": "LAGKAPTEN tabletop, oak effect"
+        },
+        {
+          "article_number": "505.223.75",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 505.223.75 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.223.75\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"41 cm\",\"Gewicht\":\"0.87 kg\"}}"
+          },
+          "component_role": "INLAGG connector kit"
+        },
+        {
+          "article_number": "102.643.02",
+          "component_quantity": 2,
+          "package_quantity": 2,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_measurements-packaging / 102.643.02 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"102.643.02\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"11 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"58 cm\",\"Gewicht\":\"1.34 kg\"}}"
+          },
+          "component_role": "OLOV adjustable leg, white"
+        }
+      ],
+      "construction": "Rigid open eight-cubby KALLAX shelf joined to LAGKAPTEN top by INLAGG bars/brackets, with two height-locking OLOV legs.",
+      "configuration": "Upright 146.5 cm shelf configuration with open cubbies, listed tabletop/connector kit and two OLOV legs; tabletop height set and legs locked at assembly. Horizontal shelf orientation and optional KALLAX inserts excluded.",
+      "installation": "wall_anchored",
+      "complete_for_use": null,
+      "completeness_scope": "Sold combination includes shelf, top, connector kit and two legs. Wall-specific screws/plugs are additional and unresolved; parts completeness does not establish installed usability.",
+      "axes": {
+        "status": "configuration decision pending",
+        "source_width_cm": "76.5",
+        "source_depth_cm": "159",
+        "source_height_cm": "146.5",
+        "front": null,
+        "normalization_applied": false,
+        "interpretation": "Source rectangle is shelf-width by projecting-table length. With chair at the free narrow table end, retain 76.5 x 159 and place shelf anchoring behind it. Seating along a long tabletop edge would instead use a 159 x 76.5 rectangle and rotate shelf-anchor/retrieval sides. The product photo establishes this arrangement but does not choose user seating or demonstrate reachability of cubbies obstructed by the tabletop."
+      },
+      "mechanism": {
+        "classification": "fixed_open_combination_after_assembly",
+        "travel_upper_bound_cm": 0,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Shelf joints and tabletop brackets are rigidly screwed; OLOV height is selected then locked. No doors/drawers/folding leaves in selected open configuration. Reconfiguration and unlocking legs are assembly operations, not normal mechanism motion."
+      },
+      "blockers": [
+        "Suitable wall screws/plugs are not included; choose for the actual wall and account for any required purchase.",
+        "No quantitative permitted wall gap or assembly clearance above was established; WallAnchoringEvidence remains null, not zero.",
+        "Wall type, usable fixing position and permission to anchor must be supplied for the actual room.",
+        "Choose seating/front and shelf retrieval sides explicitly; verify cubby access around the projecting tabletop before recording access_sides.",
+        "No mechanism motion can be proposed for the selected assembly, but not an unqualified zero human-use envelope. Pair with an explicit chair and validate the open-shelf retrieval allowance."
+      ],
+      "clearance_status": "fixed mechanism evidence supports zero normal mechanism motion; whole usable/anchored configuration remains unresolved",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "wall_anchored",
+        "complete_for_use": null,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Dieses Möbelstück sollte von zwei Personen montiert werden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-eicheneff-wlas-s59481667/",
+            "observed_at": "2026-11-28T17:40:52.598171Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-eicheneff-wlas__AA-2703433-1-2.pdf",
+            "observed_at": "2026-11-28T21:40:53.802030+00:00",
+            "locator": "pp. 2, 13-30; complete manual pp. 1-36",
+            "excerpt": "Wall fixing mandatory; wall screws/plugs not supplied. Fixed open shelf; upright installation/restraints shown separately from horizontal alternative."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+            "observed_at": "2026-11-28T21:40:53.311476+00:00",
+            "locator": "pp. 4-8; complete manual pp. 1-12",
+            "excerpt": "Two legs and rigid bars/brackets screw the top to the upright shelf; not a hinged/folding tabletop."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+            "observed_at": "2026-11-28T21:40:55.371491+00:00",
+            "locator": "pp. 5-8; complete manual pp. 1-8",
+            "excerpt": "Mounting plate fixed to top; height adjusted by rotation and locked."
+          }
+        ]
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_60214159",
+      "variant_id": "60214159",
+      "title": "MALM Schreibtisch - weiß 140x65 cm",
+      "family": "malm_cabinet",
+      "candidate_file": "data/catalogue/candidates/ikea_60214159.json",
+      "candidate_before_sha256": "sha256:80a3faba7f9cbceeedf44d360437e3c01b05ca1cab96fb3e39dd57427fc809bc",
+      "candidate_after_sha256": "sha256:80a3faba7f9cbceeedf44d360437e3c01b05ca1cab96fb3e39dd57427fc809bc",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+        "observed_at": "2026-11-28T17:41:12.957686+00:00",
+        "sha256": "sha256:e9a98f017663feedae52960f069de4dff22ec5c9b32df80aacad10a35768177b",
+        "cache_path": ".roomcraft-cache/catalogue-pages/2ecf1c36cce173d2b303b4fdadcb4505cbd5d39d53aee1db0b9b0698fa8fbb82.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+          "manual_group_id": "bdcd48130d88c076",
+          "sha256": "sha256:3d19fc951ae0be701ac431cce503c73de3b6a681f7dc17cc42cf04e9b99f6ba7"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Im Fach unter der Tischplatte sind Kabel und Mehrfachsteckdosen griffbereit und doch außer Sichtweite.",
+        "Kann frei im Raum stehen, da es auch auf der Rückseite behandelt ist.",
+        "Die Aufbewahrung kann rechts oder links montiert werden – ganz nach Wunsch oder entsprechend den räumlichen Gegebenheiten.",
+        "Passt zu anderen Möbeln aus der MALM Serie.",
+        "Der SUMMERA Einsatz 6-fach ist eine gute Ergänzung; hilft Ordnung halten in Schubladen.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "140",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "65",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "73",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+          "observed_at": "2026-11-28T17:41:12.957686Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"65 cm\",\"height\":\"73 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"1 kg\",\"max. Belastung/Regalboden\":\"14 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"65 cm\",\"Höhe\":\"73 cm\",\"freie Höhe unter d. Möbel\":\"68 cm\",\"Schubladenbreite (innen)\":\"32 cm\",\"Schubladentiefe (innen)\":\"39 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "602.141.59",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+            "observed_at": "2026-11-28T17:41:12.957686Z",
+            "locator": "#SEC_measurements-packaging / 602.141.59 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"602.141.59\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"25.76 kg\"}}"
+          }
+        },
+        {
+          "article_number": "602.141.59",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+            "observed_at": "2026-11-28T17:41:12.957686Z",
+            "locator": "#SEC_measurements-packaging / 602.141.59 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"602.141.59\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"67 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"13.08 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed desk with one drawer above a hinged lower cabinet door; cabinet may be fitted left or right.",
+      "configuration": "Bare desk with supplied drawer, cabinet door and shelves; storage side must be selected. Optional SUMMERA insert excluded.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Bare desk/cabinet supplied as complete structural product; side choice changes configuration, not purchased parts.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "140",
+        "depth_cm": "65",
+        "height_cm": "73",
+        "front": "Drawer/cabinet front and knee opening on 140 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "stopped_roller_drawer_plus_unknown_hinged_door_sweep",
+        "travel_upper_bound_cm": "65",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level drawer translation only; NOT door or total use envelope",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "The moving drawer rail has a rear roller retained on a single fixed rail inside the closed desk depth; insertion/removal requires tilting over its stop. In ordinary level opening with stops engaged, rear-roller translation cannot exceed the length of that fixed rail, which lies within assembled depth D. Thus T <= D is a conservative geometric bound, not a sourced or physically measured stroke. This does not cover lift-out, damaged/misassembled stops or separate doors.",
+        "door_sweep_upper_bound_cm": null
+      },
+      "blockers": [
+        "Choose cabinet side and establish actual leaf width, thickness, hinge offset, handle protrusion and maximum opening, or measure full front/side sweep.",
+        "The drawer bound cannot stand in for the larger/sideways door operating envelope."
+      ],
+      "clearance_status": "drawer-only conservative bound supported; complete clearance remains unknown because of hinged door",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+            "observed_at": "2026-11-28T17:41:12.957686Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Passt zu anderen Möbeln aus der MALM Serie. Der SUMMERA Einsatz 6-fach ist eine gute Ergänzung; hilft Ordnung halten in Schubladen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-weiss-60214159/",
+            "observed_at": "2026-11-28T17:41:12.957686Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+            "observed_at": "2026-11-28T21:40:54.577003+00:00",
+            "locator": "pp. 4, 7-8, 21-23, 28-31; complete manual pp. 1-32",
+            "excerpt": "Reviewer interpretation: single-stage roller rails and lift-in stopped drawer; concealed cabinet hinges/adjustment; both cabinet sides supported. No full door leaf/hinge/sweep dimensions."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-weiss__AA-516949-7-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.577003+00:00",
+          "locator": "pp. 4, 7-8, 21-23, 28-31; complete manual pp. 1-32",
+          "excerpt": "Reviewer interpretation: single-stage roller rails and lift-in stopped drawer; concealed cabinet hinges/adjustment; both cabinet sides supported. No full door leaf/hinge/sweep dimensions."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 65,
+        "derived_front_cm": 130,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 125.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_60484764",
+      "variant_id": "60484764",
+      "title": "MICKE Schreibtisch - Eicheneff wlas 73x50 cm",
+      "family": "micke_small",
+      "candidate_file": "data/catalogue/candidates/ikea_60484764.json",
+      "candidate_before_sha256": "sha256:268262de98218d2f82ccbf0864dba02976490a0724178cedbf66a3e8fe8881b8",
+      "candidate_after_sha256": "sha256:268262de98218d2f82ccbf0864dba02976490a0724178cedbf66a3e8fe8881b8",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+        "observed_at": "2026-11-28T17:40:57.605906+00:00",
+        "sha256": "sha256:5e9e1964e3d9d4a1c7c7e20c0ac13a3086ee027e94f721fd85b9db03d1acda3d",
+        "cache_path": ".roomcraft-cache/catalogue-pages/2231bec1853b1eeefb610083b8747d1c2ad4f3cf629c0b47e5b719b8355e648c.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+          "manual_group_id": "19e86d0e8b9ba082",
+          "sha256": "sha256:d2c560375a424e55c192f47366bd0985506f000cb05dc66b9bca8efde60b835e"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Mit Öffnung auf der Rückseite; Kabel und Mehrfachsteckdosen sind verdeckt, aber immer griffbereit.",
+        "Die Beine können je nach den räumlichen Gegebenheiten links oder rechts montiert werden.",
+        "Ausziehsperre verhindert, dass die Schubladen ganz herausgezogen werden und herunterfallen.",
+        "Kann frei im Raum stehen, da es auch auf der Rückseite behandelt ist.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "73",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "50",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+          "observed_at": "2026-11-28T17:40:57.605906Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"73 cm\",\"depth\":\"50 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"3 kg\",\"Breite\":\"73 cm\",\"Tiefe\":\"50 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"63 cm\",\"Schubladenbreite (innen)\":\"62 cm\",\"Schubladentiefe (innen)\":\"36 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "604.847.64",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+            "observed_at": "2026-11-28T17:40:57.605906Z",
+            "locator": "#SEC_measurements-packaging / 604.847.64 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"604.847.64\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"52 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"78 cm\",\"Gewicht\":\"13.64 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed top/side-panel/metal-leg desk with one wide drawer on stopped single-stage roller rails.",
+      "configuration": "Bare MICKE 73x50 with supplied drawer; side-panel/metal-leg arrangement may be mirrored without changing front/depth or drawer bound. No add-on.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Manual and page support a complete bare desk; page expressly permits standing freely because the back is finished.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "73",
+        "depth_cm": "50",
+        "height_cm": "75",
+        "front": "Drawer face and knee opening on 73 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "stopped_single_stage_roller_drawer",
+        "travel_upper_bound_cm": "50",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level drawer translation with rails/stops correctly installed",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "The moving drawer rail has a rear roller retained on a single fixed rail inside the closed desk depth; insertion/removal requires tilting over its stop. In ordinary level opening with stops engaged, rear-roller translation cannot exceed the length of that fixed rail, which lies within assembled depth D. Thus T <= D is a conservative geometric bound, not a sourced or physically measured stroke. This does not cover lift-out, damaged/misassembled stops or separate doors."
+      },
+      "blockers": [
+        "The 120 cm standing-plus-drawer allowance is only a draft assumption; policy approval and physical validation still required.",
+        "Chair placement/use, knees, standing/entry and access under sloped ceilings must be checked separately; a full-front operating strip can exclude the intended chair if naively modelled as simultaneous use."
+      ],
+      "clearance_status": "best immediate research candidate for ordinary-drawer policy after review; source-backed bound plus unapproved use allowance",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+            "observed_at": "2026-11-28T17:40:57.605906Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-60484764/",
+            "observed_at": "2026-11-28T17:40:57.605906Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+            "observed_at": "2026-11-28T21:40:54.953311+00:00",
+            "locator": "pp. 4, 8, 10, 15; mirror pp. 18, 23; complete manual pp. 1-24",
+            "excerpt": "Reviewer interpretation: moving rear roller retained on fixed single-stage rail inside desk footprint; tilting insertion over roller stop. Product page also explicitly states an extraction stop prevents drawers being pulled fully out."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476626-10-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.953311+00:00",
+          "locator": "pp. 4, 8, 10, 15; mirror pp. 18, 23; complete manual pp. 1-24",
+          "excerpt": "Reviewer interpretation: moving rear roller retained on fixed single-stage rail inside desk footprint; tilting insertion over roller stop. Product page also explicitly states an extraction stop prevents drawers being pulled fully out."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 50,
+        "derived_front_cm": 120,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 110.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_70214192",
+      "variant_id": "70214192",
+      "title": "MALM Schreibtisch mit Ausziehplatte - weiß 151x65 cm",
+      "family": "malm_pullout",
+      "candidate_file": "data/catalogue/candidates/ikea_70214192.json",
+      "candidate_before_sha256": "sha256:054a527fb1315048a091058232d0801c7e8810fe024ce5b856ecaeba58efcdbb",
+      "candidate_after_sha256": "sha256:054a527fb1315048a091058232d0801c7e8810fe024ce5b856ecaeba58efcdbb",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+        "observed_at": "2026-11-28T17:40:55.659080+00:00",
+        "sha256": "sha256:c4bef62de951c5887a1be314e8d8df63efa357745f27fde7517578c7513ace76",
+        "cache_path": ".roomcraft-cache/catalogue-pages/adec4e6d18125d374622499d767bde7fa3816fe5802fcac7fa3f4a6a12ed3bef.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-mit-ausziehplatte-weiss__AA-516263-9-2.pdf",
+          "manual_group_id": "2a7af483cd6239e5",
+          "sha256": "sha256:3219e985129975e4d483db9df7184b39a61dd45ca8bb12d640c04204b354ee09"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Die Ausziehplatte bietet zusätzliche Arbeitsfläche.",
+        "Im Fach unter der Tischplatte sind Kabel und Mehrfachsteckdosen griffbereit und doch außer Sichtweite.",
+        "Die ausziehbare Arbeitsfläche kann nach Bedarf links oder rechts angebracht werden.",
+        "Kann frei im Raum stehen, da es auch auf der Rückseite behandelt ist.",
+        "Passt zu anderen Möbeln aus der MALM Serie.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "151",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "65",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "73",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+          "observed_at": "2026-11-28T17:40:55.659080Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"151 cm\",\"depth\":\"65 cm\",\"height\":\"73 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"151 cm\",\"Tiefe\":\"65 cm\",\"Höhe\":\"73 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "702.141.92",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+            "observed_at": "2026-11-28T17:40:55.659080Z",
+            "locator": "#SEC_measurements-packaging / 702.141.92 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"702.141.92\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"68 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"28.84 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed desk with a pull-out extra work surface supported by a rolling floor end-panel and captured guide-rod/bracket assembly.",
+      "configuration": "Bare pull-out desk; choose left or right pull-out location as source permits. Pull-out surface is a work surface, not an ordinary drawer.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Supplied frame, extra top, guides and casters form the bare assembled product; no extra required structural component identified.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "151",
+        "depth_cm": "65",
+        "height_cm": "73",
+        "front": "Open knee/pull-out side along 151 cm front; extension projects forwards, with left/right location selected.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "rolling_pullout_work_surface_unknown_extension",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Guide rods/sliding brackets and floor casters are visible; source confirms left/right choice. No explicit maximum extension, end-stop travel or complete opened envelope established. Do not copy ordinary-drawer T <= D without a separate guide/stop proof."
+      },
+      "blockers": [
+        "Obtain exact guide stroke/stop geometry or measure the fully extended surface plus rolling panel/casters; then choose left/right configuration and human approach."
+      ],
+      "clearance_status": "unknown; exclude from ordinary drawer fallback",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+            "observed_at": "2026-11-28T17:40:55.659080Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Passt zu anderen Möbeln aus der MALM Serie. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/malm-schreibtisch-mit-ausziehplatte-weiss-70214192/",
+            "observed_at": "2026-11-28T17:40:55.659080Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-mit-ausziehplatte-weiss__AA-516263-9-2.pdf",
+            "observed_at": "2026-11-28T21:40:54.071504+00:00",
+            "locator": "pp. 3, 9, 12-14; complete manual pp. 1-16",
+            "excerpt": "Reviewer interpretation: two long guide rods, sliding brackets attached to extra surface, casters and rolling support panel. No numeric extended dimension or travel given."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/malm-schreibtisch-mit-ausziehplatte-weiss__AA-516263-9-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.071504+00:00",
+          "locator": "pp. 3, 9, 12-14; complete manual pp. 1-16",
+          "excerpt": "Reviewer interpretation: two long guide rods, sliding brackets attached to extra surface, casters and rolling support panel. No numeric extended dimension or travel given."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null,
+      "image_visually_inspected": {
+        "url": "https://www.ikea.com/de/de/images/products/malm-schreibtisch-mit-ausziehplatte-weiss__0735980_pe740314_s5.jpg",
+        "observed_at": "2026-11-28T17:48:16.629718+00:00",
+        "sha256": "sha256:6b5a63e19daec1fddcb3f040998869010d7e48447f926ea40acd975c00e04d5a",
+        "bytes": 43173,
+        "scope": "Construction/orientation only; no measurement inferred from pixels."
+      }
+    },
+    {
+      "product_id": "ikea_80484763",
+      "variant_id": "80484763",
+      "title": "MICKE Schreibtisch - Eicheneff wlas 105x50 cm",
+      "family": "micke_large",
+      "candidate_file": "data/catalogue/candidates/ikea_80484763.json",
+      "candidate_before_sha256": "sha256:651c4b692ae3590400c85871a7aaec04ad97284010fc654b125e780595f9e94c",
+      "candidate_after_sha256": "sha256:651c4b692ae3590400c85871a7aaec04ad97284010fc654b125e780595f9e94c",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+        "observed_at": "2026-11-28T17:41:14.720736+00:00",
+        "sha256": "sha256:af7084ecfc34913d4bbadf80ffde2a1631bb3955e82c058b8b397767d2096d4b",
+        "cache_path": ".roomcraft-cache/catalogue-pages/7dbdd8eaf2024c44391bfe01ddb9c04bb7efc88dda38a5238dfa2aa57d516903.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+          "manual_group_id": "a73ed74ce6a9c719",
+          "sha256": "sha256:49a915bb6ff439716bc31987004f2992ae99f8720df7101f5272fd16a60b5edf"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Dank Kabelöffnung in der Schreibtischplatte sind Kabel und Mehrfachsteckdosen verdeckt, aber griffbereit.",
+        "Die Aufbewahrung kann rechts oder links montiert werden – ganz nach Wunsch oder entsprechend den räumlichen Gegebenheiten.",
+        "Öffnung auf der Rückseite sorgt für effektive Luftzirkulation rund um elektronische Geräte.",
+        "Ausziehsperre verhindert, dass die Schubladen ganz herausgezogen werden und herunterfallen.",
+        "Die versetzbaren Böden lassen sich dem jeweiligen Aufbewahrungsbedarf anpassen und jederzeit neu anordnen; so nutzt man den vorhandenen Raum effektiv.",
+        "Das MICKE Anbauelement hoch ist eine gute Ergänzung.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "105",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "50",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+          "observed_at": "2026-11-28T17:41:14.720736Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"105 cm\",\"depth\":\"50 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Max. Belastung/Schublade klein\":\"1 kg\",\"max. Belastung/Schublade\":\"31 kg\",\"max. Belastung/Regalboden\":\"8 kg\",\"Breite\":\"105 cm\",\"Tiefe\":\"50 cm\",\"Höhe\":\"75 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "804.847.63",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+            "observed_at": "2026-11-28T17:41:14.720736Z",
+            "locator": "#SEC_measurements-packaging / 804.847.63 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.847.63\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"111 cm\",\"Gewicht\":\"26.72 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed desk with two stopped-roller drawers, lower hinged cabinet door and adjustable shelves; cabinet may be fitted left or right.",
+      "configuration": "Bare MICKE 105x50 with supplied drawers, lower door and shelves; choose cabinet side. Optional high add-on excluded.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Bare desk is structurally complete. The optional high add-on changes stability requirements: product page says that combination must stand against a wall; no add-on is included here.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "105",
+        "depth_cm": "50",
+        "height_cm": "75",
+        "front": "Drawer/cabinet fronts and knee opening on the 105 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "stopped_roller_drawers_plus_unknown_hinged_door_sweep",
+        "travel_upper_bound_cm": "50",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level drawer translations only; NOT cabinet door or complete use envelope",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "The moving drawer rail has a rear roller retained on a single fixed rail inside the closed desk depth; insertion/removal requires tilting over its stop. In ordinary level opening with stops engaged, rear-roller translation cannot exceed the length of that fixed rail, which lies within assembled depth D. Thus T <= D is a conservative geometric bound, not a sourced or physically measured stroke. This does not cover lift-out, damaged/misassembled stops or separate doors.",
+        "door_sweep_upper_bound_cm": null
+      },
+      "blockers": [
+        "Select cabinet side and establish actual door leaf dimensions, hinge offset, thickness, protrusions and maximum opening, or measure full front/side sweep.",
+        "Drawer bounds do not bound the cabinet door. Reassess wall/stability requirements if the optional high add-on is included."
+      ],
+      "clearance_status": "drawer-only conservative bounds supported; complete clearance remains unknown because of hinged door",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+            "observed_at": "2026-11-28T17:41:14.720736Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Das MICKE Anbauelement hoch ist eine gute Ergänzung. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/micke-schreibtisch-eicheneff-wlas-80484763/",
+            "observed_at": "2026-11-28T17:41:14.720736Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Wenn das Produkt mit einem Anbauelement ergänzt wird, muss die Kombination an der Wand stehen, um ein Kipprisiko auszuschließen. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+            "observed_at": "2026-11-28T21:40:54.626644+00:00",
+            "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40",
+            "excerpt": "Reviewer interpretation: single-stage roller rails, tilt-over-stop drawer insertion, and separate concealed door hinges/adjustment; mirrored cabinet sides. Source page states extraction stops prevent drawers being pulled fully out."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/micke-schreibtisch-eicheneff-wlas__AA-476615-12-2.pdf",
+          "observed_at": "2026-11-28T21:40:54.626644+00:00",
+          "locator": "pp. 4, 9, 12, 14, 22-24, 27, 29, 37-40; complete manual pp. 1-40",
+          "excerpt": "Reviewer interpretation: single-stage roller rails, tilt-over-stop drawer insertion, and separate concealed door hinges/adjustment; mirrored cabinet sides. Source page states extraction stops prevent drawers being pulled fully out."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 50,
+        "derived_front_cm": 120,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 110.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "ikea_80609744",
+      "variant_id": "80609744",
+      "title": "BRYTNING Schreibtisch - weiß 110x53x75 cm",
+      "family": "brytning",
+      "candidate_file": "data/catalogue/candidates/ikea_80609744.json",
+      "candidate_before_sha256": "sha256:0d8c3d043d7f74ebfcd92401b6b518fc67fcbc1eb933ba6bdbb65cfa5dca135e",
+      "candidate_after_sha256": "sha256:0d8c3d043d7f74ebfcd92401b6b518fc67fcbc1eb933ba6bdbb65cfa5dca135e",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+        "observed_at": "2026-11-28T17:41:07.374279+00:00",
+        "sha256": "sha256:a7326b2d0fdabe03433286d80e0584c14459f50b4fd3f3dbb196264173354ce2",
+        "cache_path": ".roomcraft-cache/catalogue-pages/cd142838b00c2788dcf84667c1d2a0d1bff602bf93fd98498b596c14e3de3584.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+          "manual_group_id": "d711bd4b475e8f6b",
+          "sha256": "sha256:3f31369f04d26a4a86574a8654d32140bbfd4691fcc25e2930358f8dd9837d62"
+        },
+        {
+          "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-weiss__AA-2622959-3-2.pdf",
+          "manual_group_id": "de80959c755ef1e1",
+          "sha256": "sha256:2a81be0802e67c1eb523e41b71be4518023aa131ae35fcf92e1f172cd827b92c"
+        }
+      ],
+      "source_product_description_paragraphs": [
+        "Basteln, lernen, schminken – dieser Tisch ist groß genug für die verschiedensten Aktivitäten und eignet sich als Kinderschreibtisch vom ersten Schuljahr bis ins Teenageralter.",
+        "Großzügige Aufbewahrungslösung, die dir hilft, deine Sachen bei der Arbeit oder zu Hause zu organisieren.",
+        "Mit integriertem Kabelmanagement, das unordentliche Kabel geschickt verbirgt.",
+        "Kombiniere dazu den separat erhältlichen BRYTNING Schreibtischaufsatz, um zusätzlichen Stauraum zu schaffen.",
+        "Ergänze die separat erhältliche BRYTNING Aufbewahrungslösung auf Rollen, die du einfach unter den Schreibtisch schieben kannst, wenn du sie nicht brauchst.",
+        "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
+      ],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "110",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "53",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+          "observed_at": "2026-11-28T17:41:07.374279Z",
+          "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+          "excerpt": "{\"json_ld\":{\"width\":\"110 cm\",\"depth\":\"53 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"3 kg\",\"Breite\":\"110 cm\",\"Tiefe\":\"53 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"93 cm\",\"Schubladentiefe (innen)\":\"38 cm\"}}"
+        }
+      },
+      "included_component_package_evidence": [
+        {
+          "article_number": "806.097.44",
+          "component_quantity": 1,
+          "package_quantity": 1,
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+            "observed_at": "2026-11-28T17:41:07.374279Z",
+            "locator": "#SEC_measurements-packaging / 806.097.44 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"806.097.44\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"117 cm\",\"Gewicht\":\"25.10 kg\"}}"
+          }
+        }
+      ],
+      "construction": "Fixed side frames, top and cable shelf with one drawer on telescopic ball-bearing runners.",
+      "configuration": "Bare desk including supplied drawer; separately sold upper add-on and rolling storage excluded.",
+      "installation": "freestanding",
+      "complete_for_use": true,
+      "completeness_scope": "Bare desk assembly is structurally complete. Optional add-ons alter the configuration and are not silently included.",
+      "axes": {
+        "status": "source axes consistent with reviewed front",
+        "width_cm": "110",
+        "depth_cm": "53",
+        "height_cm": "75",
+        "front": "Drawer face and knee opening on the 110 cm seating edge.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "telescopic_drawer_unknown_stroke",
+        "travel_upper_bound_cm": null,
+        "measured_travel_cm": null,
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Ball-bearing telescopic rails, click-in attachment and release lever shown. Retention does not prove stroke <= 53 cm; no stroke or exclusion of overtravel established."
+      },
+      "blockers": [
+        "Exact runner stroke/overtravel specification or physically measured maximum drawer envelope is missing."
+      ],
+      "clearance_status": "unknown; telescopic construction does not justify generic T <= D",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "freestanding",
+        "complete_for_use": true,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+            "observed_at": "2026-11-28T17:41:07.374279Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/brytning-schreibtisch-weiss-80609744/",
+            "observed_at": "2026-11-28T17:41:07.374279Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730. Den Schreibtisch nicht in Nähe eines Rollos, einer Treppe oder eines anderen Objekts stellen, das für dein Kind eine Gefahr darstellen könnte. Das maximale, gleichmäßig verteilte Gewicht beträgt 50 kg. Kein Gewicht von mehr als 15 kg auf eine kleine Fläche auf dem Schreibtisch konzentrieren. Dieser Schreibtisch ist für den Gebrauch durch Kinder getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gem. EN 16122 und EN 1730. Empfohlen ab 7 Jahren. ACHTUNG: Muss von Erwachsenen montiert werden. Vorsicht beim Auspacken. Enthält Kleinteile, die im unmontierten Zustand eine Gefahr für Kinder darstellen.\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+            "observed_at": "2026-11-28T21:40:52.712444+00:00",
+            "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28",
+            "excerpt": "Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel."
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/brytning-schreibtisch-weiss__AA-2622959-3-2.pdf",
+            "observed_at": "2026-11-28T21:40:56.186690+00:00",
+            "locator": "English/German pp. 4-5",
+            "excerpt": "Manufacturer safety notes: recommended from age 7; do not place near blind, stairs or other child hazard; maximum 50 kg evenly distributed and 15 kg concentrated; retighten screws after about two weeks. No independent compliance claim is made by this review."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://www.ikea.com/de/de/assembly_instructions/brytning-schreibtisch-weiss__AA-2635380-4-2.pdf",
+          "observed_at": "2026-11-28T21:40:52.712444+00:00",
+          "locator": "pp. 4, 17, 25-27; complete manual pp. 1-28",
+          "excerpt": "Reviewer interpretation: fixed desk structure; telescopic rails fixed to casing/drawer, click insertion, release lever for removal; no numeric operating travel."
+        }
+      },
+      "draft_drawer_allowance_not_applied": null,
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3601094",
+      "variant_id": "3601094",
+      "title": "Schreibtisch TRAPPEDAL 48x95 Eiche/schwarz",
+      "family": "trappedal",
+      "candidate_file": "data/catalogue/candidates/jysk_3601094.json",
+      "candidate_before_sha256": "sha256:9d753ee312ee33bad2bacb33eb307f638a723da2a64805504e3c75ee0038b8f5",
+      "candidate_after_sha256": "sha256:9d753ee312ee33bad2bacb33eb307f638a723da2a64805504e3c75ee0038b8f5",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+        "observed_at": "2026-11-28T17:41:01.144164+00:00",
+        "sha256": "sha256:f26a7ce54c5f39882af093abdbd542372e03cbee6dff07836200c35df25bece8",
+        "cache_path": ".roomcraft-cache/catalogue-pages/3361b84cd66bfd2e11f37757acd722ee6ee6799264fd1fb59b64131dbb8788d4.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+          "manual_group_id": "d4a295f7fc5bfc68",
+          "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1"
+        }
+      ],
+      "source_product_description_paragraphs": [],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "48",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "95",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "76",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+          "observed_at": "2026-11-28T17:41:01.144164Z",
+          "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+          "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+        }
+      },
+      "included_component_package_evidence": [],
+      "construction": "Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.",
+      "configuration": "Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.",
+      "installation": "wall_anchored",
+      "complete_for_use": null,
+      "completeness_scope": "Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.",
+      "axes": {
+        "status": "axis normalization and source height conflict require review",
+        "source_width_cm": "48",
+        "source_depth_cm": "95",
+        "source_height_cm": "76",
+        "proposed_width_cm": "95",
+        "proposed_depth_cm": "48",
+        "manual_height_cm": "76.3",
+        "front": "Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.",
+        "normalization_applied": false,
+        "conflict": "Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid."
+      },
+      "mechanism": {
+        "classification": "stopped_simple_drawer",
+        "travel_upper_bound_cm": "48",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level drawer motion with K stops installed; depth is normalized 48 cm, not raw candidate 95",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Drawer has no telescoping/nested rails; p. 21 installs and turns two K stops under housing after insertion. In ordinary level motion the retained drawer cannot travel farther than its closed housing depth. This conservatively supports T <= 48 cm; the manual does not state actual travel. Drawer internal depth 416 mm is not used as travel."
+      },
+      "blockers": [
+        "Suitable wall screws/plugs are not included; choose for the actual wall and account for any required purchase.",
+        "No quantitative permitted wall gap or assembly clearance above was established; WallAnchoringEvidence remains null, not zero.",
+        "Wall type, usable fixing position and permission to anchor must be supplied for the actual room.",
+        "Normalize seat-facing axes explicitly and resolve 76 versus 76.3 cm source height conflict; no candidate dimensions changed.",
+        "Drawer bound permits a research draft only; it is not anchoring or physical-usability approval."
+      ],
+      "clearance_status": "drawer bound supported after axes normalization; anchoring and source height conflict still block use",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "wall_anchored",
+        "complete_for_use": null,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+            "observed_at": "2026-11-28T17:41:01.144164Z",
+            "locator": "Technical table: Art",
+            "excerpt": "\"Schreibtisch\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+            "observed_at": "2026-11-28T17:41:01.144164Z",
+            "locator": "Technical table: Montagestatus",
+            "excerpt": "\"Selbstmontage\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+            "observed_at": "2026-11-28T17:41:01.144164Z",
+            "locator": "Technical table: Größe unmontiert",
+            "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+            "observed_at": "2026-11-28T17:41:01.144164Z",
+            "locator": "Technical table: Gewicht",
+            "excerpt": "\"18 kg\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+            "observed_at": "2026-11-28T17:41:01.144164Z",
+            "locator": "Technical table: Anzahl der Pakete",
+            "excerpt": "\"1\""
+          },
+          {
+            "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+            "observed_at": "2026-11-28T21:40:49.205927+00:00",
+            "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+            "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.205927+00:00",
+          "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+          "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 48,
+        "derived_front_cm": 120,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 108.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3601264",
+      "variant_id": "3601264",
+      "title": "Schreibtisch TRAPPEDAL 48x95 1 Schublade Eiche/weiß",
+      "family": "trappedal",
+      "candidate_file": "data/catalogue/candidates/jysk_3601264.json",
+      "candidate_before_sha256": "sha256:c1eb2353a5955ccf2c2eaec926860e3b6165e4d3e0d5a94aa8703b0567a88b1c",
+      "candidate_after_sha256": "sha256:c1eb2353a5955ccf2c2eaec926860e3b6165e4d3e0d5a94aa8703b0567a88b1c",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+        "observed_at": "2026-11-28T17:40:59.899800+00:00",
+        "sha256": "sha256:ed2ae97d4ba83cd24b1b60d9b7c12976f918e3c5f4bb61636d7295532e8e1a1c",
+        "cache_path": ".roomcraft-cache/catalogue-pages/2ccb623289b3419f1909ab52b5c8a882ec5a5dd72072205c36e3d1d0905aec38.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+          "manual_group_id": "d4a295f7fc5bfc68",
+          "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1"
+        }
+      ],
+      "source_product_description_paragraphs": [],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "48",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "95",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "76",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+          "observed_at": "2026-11-28T17:40:59.899800Z",
+          "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+          "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+        }
+      },
+      "included_component_package_evidence": [],
+      "construction": "Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.",
+      "configuration": "Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.",
+      "installation": "wall_anchored",
+      "complete_for_use": null,
+      "completeness_scope": "Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.",
+      "axes": {
+        "status": "axis normalization and source height conflict require review",
+        "source_width_cm": "48",
+        "source_depth_cm": "95",
+        "source_height_cm": "76",
+        "proposed_width_cm": "95",
+        "proposed_depth_cm": "48",
+        "manual_height_cm": "76.3",
+        "front": "Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.",
+        "normalization_applied": false,
+        "conflict": "Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid."
+      },
+      "mechanism": {
+        "classification": "stopped_simple_drawer",
+        "travel_upper_bound_cm": "48",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level drawer motion with K stops installed; depth is normalized 48 cm, not raw candidate 95",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "Drawer has no telescoping/nested rails; p. 21 installs and turns two K stops under housing after insertion. In ordinary level motion the retained drawer cannot travel farther than its closed housing depth. This conservatively supports T <= 48 cm; the manual does not state actual travel. Drawer internal depth 416 mm is not used as travel."
+      },
+      "blockers": [
+        "Suitable wall screws/plugs are not included; choose for the actual wall and account for any required purchase.",
+        "No quantitative permitted wall gap or assembly clearance above was established; WallAnchoringEvidence remains null, not zero.",
+        "Wall type, usable fixing position and permission to anchor must be supplied for the actual room.",
+        "Normalize seat-facing axes explicitly and resolve 76 versus 76.3 cm source height conflict; no candidate dimensions changed.",
+        "Drawer bound permits a research draft only; it is not anchoring or physical-usability approval."
+      ],
+      "clearance_status": "drawer bound supported after axes normalization; anchoring and source height conflict still block use",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "wall_anchored",
+        "complete_for_use": null,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+            "observed_at": "2026-11-28T17:40:59.899800Z",
+            "locator": "Technical table: Art",
+            "excerpt": "\"Schreibtisch\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+            "observed_at": "2026-11-28T17:40:59.899800Z",
+            "locator": "Technical table: Montagestatus",
+            "excerpt": "\"Selbstmontage\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+            "observed_at": "2026-11-28T17:40:59.899800Z",
+            "locator": "Technical table: Größe unmontiert",
+            "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+            "observed_at": "2026-11-28T17:40:59.899800Z",
+            "locator": "Technical table: Gewicht",
+            "excerpt": "\"18 kg\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+            "observed_at": "2026-11-28T17:40:59.899800Z",
+            "locator": "Technical table: Anzahl der Pakete",
+            "excerpt": "\"1\""
+          },
+          {
+            "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+            "observed_at": "2026-11-28T21:40:49.104839+00:00",
+            "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+            "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.104839+00:00",
+          "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+          "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 48,
+        "derived_front_cm": 120,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 108.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3630134",
+      "variant_id": "3630134",
+      "title": "Schreibtisch KNABSTRUP 40x100 1 Schublade Eiche",
+      "family": "knabstrup",
+      "candidate_file": "data/catalogue/candidates/jysk_3630134.json",
+      "candidate_before_sha256": "sha256:5c12222c20467f28555c75ffa30e6108ffbf778c0076f96f5c1659fd68ce3ca6",
+      "candidate_after_sha256": "sha256:5c12222c20467f28555c75ffa30e6108ffbf778c0076f96f5c1659fd68ce3ca6",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+        "observed_at": "2026-11-28T17:40:53.312346+00:00",
+        "sha256": "sha256:7ac69d6f8f33fa27da5d9662e06b3c64c3ee6b4f5248b6f88ed29f18695bce32",
+        "cache_path": ".roomcraft-cache/catalogue-pages/8f97590356845c631ed3084642782a3d141bf64bcf3091986bf3327bb96e9cf6.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+          "manual_group_id": "823799411eb6b84e",
+          "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1"
+        }
+      ],
+      "source_product_description_paragraphs": [],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "40",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "100",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+          "observed_at": "2026-11-28T17:40:53.312346Z",
+          "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+          "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+        }
+      },
+      "included_component_package_evidence": [],
+      "construction": "Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.",
+      "configuration": "Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.",
+      "installation": "wall_anchored",
+      "complete_for_use": null,
+      "completeness_scope": "Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.",
+      "axes": {
+        "status": "axis normalization required",
+        "source_width_cm": "40",
+        "source_depth_cm": "100",
+        "source_height_cm": "75",
+        "proposed_width_cm": "100",
+        "proposed_depth_cm": "40",
+        "proposed_height_cm": "75",
+        "front": "Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "stopped_single_stage_300_mm_roller_drawer",
+        "travel_upper_bound_cm": "30",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level retained drawer translation before lift-out; <= 30 cm implies <= normalized depth 40 cm",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "p. 9 dimensions each CL/CR/DL/DR single-stage rail as 300 mm; fixed rails are mounted inside desk on pp. 12/14; moving rails fitted p. 20; p. 21 shows tilt-over-stop insertion. Rear roller remains on the fixed rail during ordinary level use, so its translation is bounded by the 300 mm fixed rail length. This is an engineering upper bound, not a manufacturer-stated or measured actual stroke."
+      },
+      "blockers": [
+        "Suitable wall screws/plugs are not included; choose for the actual wall and account for any required purchase.",
+        "No quantitative permitted wall gap or assembly clearance above was established; WallAnchoringEvidence remains null, not zero.",
+        "Wall type, usable fixing position and permission to anchor must be supplied for the actual room.",
+        "Normalize width/depth to 100 x 40 cm before applying any front depth ratio.",
+        "The stopped-rail bound and assumed standing room require review; no physical validation was performed."
+      ],
+      "clearance_status": "drawer upper bound supported; actual wall installation and assumed use allowance still block use",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "wall_anchored",
+        "complete_for_use": null,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+            "observed_at": "2026-11-28T17:40:53.312346Z",
+            "locator": "Technical table: Art",
+            "excerpt": "\"Schreibtisch\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+            "observed_at": "2026-11-28T17:40:53.312346Z",
+            "locator": "Technical table: Montagestatus",
+            "excerpt": "\"Selbstmontage\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+            "observed_at": "2026-11-28T17:40:53.312346Z",
+            "locator": "Technical table: Größe unmontiert",
+            "excerpt": "\"Breite: 42 cm, Länge: 107 cm, Höhe: 9 cm\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+            "observed_at": "2026-11-28T17:40:53.312346Z",
+            "locator": "Technical table: Gewicht",
+            "excerpt": "\"17 kg\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+            "observed_at": "2026-11-28T17:40:53.312346Z",
+            "locator": "Technical table: Anzahl der Pakete",
+            "excerpt": "\"1\""
+          },
+          {
+            "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+            "observed_at": "2026-11-28T21:42:38.007420+00:00",
+            "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+            "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:42:38.007420+00:00",
+          "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+          "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 40,
+        "derived_front_cm": 120,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 90.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3630135",
+      "variant_id": "3630135",
+      "title": "Schreibtisch KNABSTRUP 40x100 1 Schublade weiß",
+      "family": "knabstrup",
+      "candidate_file": "data/catalogue/candidates/jysk_3630135.json",
+      "candidate_before_sha256": "sha256:eb13935b8e3f6832ca63552eb5d7f79b02a53e56835323d9aa204ecab6330641",
+      "candidate_after_sha256": "sha256:eb13935b8e3f6832ca63552eb5d7f79b02a53e56835323d9aa204ecab6330641",
+      "candidate_changed": false,
+      "source": {
+        "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+        "observed_at": "2026-11-28T17:40:54.693682+00:00",
+        "sha256": "sha256:ea4949b601fd3a54766fe4108431048c985505a519069c465f7fda389e18f7dd",
+        "cache_path": ".roomcraft-cache/catalogue-pages/c9982251b12af09ee4ad361521149953edad8244b9135ed9fc8cf9f88c091a70.html"
+      },
+      "manual_links": [
+        {
+          "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+          "manual_group_id": "823799411eb6b84e",
+          "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1"
+        }
+      ],
+      "source_product_description_paragraphs": [],
+      "retained_source_dimensions": {
+        "width": {
+          "value": "40",
+          "unit": "cm"
+        },
+        "depth": {
+          "value": "100",
+          "unit": "cm"
+        },
+        "height": {
+          "value": "75",
+          "unit": "cm"
+        },
+        "kind": "assembled",
+        "evidence": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+          "observed_at": "2026-11-28T17:40:54.693682Z",
+          "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+          "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+        }
+      },
+      "included_component_package_evidence": [],
+      "construction": "Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.",
+      "configuration": "Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.",
+      "installation": "wall_anchored",
+      "complete_for_use": null,
+      "completeness_scope": "Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.",
+      "axes": {
+        "status": "axis normalization required",
+        "source_width_cm": "40",
+        "source_depth_cm": "100",
+        "source_height_cm": "75",
+        "proposed_width_cm": "100",
+        "proposed_depth_cm": "40",
+        "proposed_height_cm": "75",
+        "front": "Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.",
+        "normalization_applied": false
+      },
+      "mechanism": {
+        "classification": "stopped_single_stage_300_mm_roller_drawer",
+        "travel_upper_bound_cm": "30",
+        "measured_travel_cm": null,
+        "bound_scope": "ordinary level retained drawer translation before lift-out; <= 30 cm implies <= normalized depth 40 cm",
+        "fixed_main_worktop_horizontal_motion_cm": 0,
+        "rationale": "p. 9 dimensions each CL/CR/DL/DR single-stage rail as 300 mm; fixed rails are mounted inside desk on pp. 12/14; moving rails fitted p. 20; p. 21 shows tilt-over-stop insertion. Rear roller remains on the fixed rail during ordinary level use, so its translation is bounded by the 300 mm fixed rail length. This is an engineering upper bound, not a manufacturer-stated or measured actual stroke."
+      },
+      "blockers": [
+        "Suitable wall screws/plugs are not included; choose for the actual wall and account for any required purchase.",
+        "No quantitative permitted wall gap or assembly clearance above was established; WallAnchoringEvidence remains null, not zero.",
+        "Wall type, usable fixing position and permission to anchor must be supplied for the actual room.",
+        "Normalize width/depth to 100 x 40 cm before applying any front depth ratio.",
+        "The stopped-rail bound and assumed standing room require review; no physical validation was performed."
+      ],
+      "clearance_status": "drawer upper bound supported; actual wall installation and assumed use allowance still block use",
+      "proposed_candidate_fields_not_applied": {
+        "installation": "wall_anchored",
+        "complete_for_use": null,
+        "clearance": null,
+        "wall_anchoring": null,
+        "approval": null,
+        "use_evidence": [
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+            "observed_at": "2026-11-28T17:40:54.693682Z",
+            "locator": "Technical table: Art",
+            "excerpt": "\"Schreibtisch\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+            "observed_at": "2026-11-28T17:40:54.693682Z",
+            "locator": "Technical table: Montagestatus",
+            "excerpt": "\"Selbstmontage\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+            "observed_at": "2026-11-28T17:40:54.693682Z",
+            "locator": "Technical table: Größe unmontiert",
+            "excerpt": "\"Breite: 42 cm, Länge: 107 cm, Höhe: 9 cm\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+            "observed_at": "2026-11-28T17:40:54.693682Z",
+            "locator": "Technical table: Gewicht",
+            "excerpt": "\"17 kg\""
+          },
+          {
+            "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+            "observed_at": "2026-11-28T17:40:54.693682Z",
+            "locator": "Technical table: Anzahl der Pakete",
+            "excerpt": "\"1\""
+          },
+          {
+            "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+            "observed_at": "2026-11-28T21:43:42.601371+00:00",
+            "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+            "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+          }
+        ],
+        "access_sides": [
+          "front"
+        ],
+        "access_evidence": {
+          "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:43:42.601371+00:00",
+          "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+          "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+        }
+      },
+      "draft_drawer_allowance_not_applied": {
+        "status": "unapproved engineering assumption; not applied",
+        "method": "depth_ratio",
+        "suggested_heuristic_id": "ordinary_drawer_standing_v1",
+        "numerator": 2,
+        "denominator": 1,
+        "minimum_cm": 120,
+        "canonical_depth_cm": 40,
+        "derived_front_cm": 120,
+        "standing_allowance_assumed_cm": 60,
+        "bound_plus_standing_cm": 90.0,
+        "scope": "drawer operation only; separate door/installation/chair constraints remain",
+        "rationale": "With a reviewed T <= D mechanism, max(2D,120) >= D+60 >= T+60. The extra 60 cm is a provisional single-person standing assumption, not source data or measured ergonomics. max(D,60) would not reserve a person beyond a fully extended drawer."
+      },
+      "other_eligibility_requirements": "Existing price, destination availability, delivery, style, image, freshness, policy and product approval gates still apply; none were advanced or approved by this review.",
+      "human_review": "pending",
+      "approval": null
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      "16 candidate byte hashes equal acquisition-of-review before hashes; candidates unchanged.",
+      "16 cached product-page SHA-256 hashes match discovery receipts.",
+      "25 exact official manual URL receipts match cached file SHA-256 and byte length; 18 unique byte groups, exact per-product URL membership preserved.",
+      "16 original candidate records and 16 evidence-only suggested field dictionaries merged in memory pass current CatalogueProduct Pydantic validation.",
+      "3 inspected cached product-image hashes match original receipts and candidate image hashes.",
+      "Unique IDs, expected scope/counts, proposal types and manuscript JSON serialization checked."
+    ],
+    "not_run": "Runtime/UI/full regression tests: evidence-only change with no candidate/schema/runtime edits. Physical usability, manufacturer consultation and human review not performed."
+  }
+}

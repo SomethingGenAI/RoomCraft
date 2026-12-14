@@ -4,7 +4,7 @@ import { addFurniture } from './furniture'
 import { addRoomElement } from './elements'
 import { elementAt, moveItem, resizeRoom, resizeWall, roomSize } from './room'
 import { pieceDetails, readPiece } from './pieces'
-import { roomIssue } from './validation'
+import { roomIssue, roomIssues } from './validation'
 
 test('automatic placement finds a one-centimetre-aligned gap and tries rotation', () => {
   let room = resizeRoom(createRoom(false), 100, 205)
@@ -53,4 +53,14 @@ test('wall origin metadata records the translation to apply to separately held f
   const room = resizeWall(createRoom(false), 3, -50)
   expect(roomSize(room)).toEqual([440, 325])
   expect(room.origin_offset).toEqual({ x_cm: -50, y_cm: 0 })
+})
+
+
+test('radiators added in the same millisecond have distinct IDs and report overlap', () => {
+  const first = addRoomElement(createRoom(false), 'radiator', { x: 195, y: 0 })
+  const second = addRoomElement(first.room, 'radiator', { x: 195, y: 0 })
+  expect(second.id).not.toBe(first.id)
+  expect(roomIssues(second.room)).toContainEqual({ code: 'obstacle-overlap', message: 'Radiator overlaps Radiator.', ids: [first.id, second.id] })
+  expect(roomIssue(moveItem(second.room, second.id, 235, 0))).toBe('')
+  expect(roomIssue(moveItem(second.room, second.id, 234, 0))).toContain('overlaps')
 })

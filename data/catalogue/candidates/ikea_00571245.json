@@ -1,0 +1,364 @@
+{
+  "id": "ikea_00571245",
+  "retailer_id": "ikea_de",
+  "variant_id": "00571245",
+  "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+  "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+  "category": "bed",
+  "style_tags": [
+    "colour_dark_grey",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/slattum-bettgestell-gepolstert-vissle-dunkelgrau__1259335_pe926650_s5.jpg",
+  "image_sha256": "sha256:5b1d1f532c9a311896568baffe1a7a539bed3f304dd3e9fff68f02af3c8492bb",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+    "observed_at": "2026-11-28T17:43:14.975232Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"005.712.45\",\"name\":\"SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm\",\"width\":\"144 cm\",\"depth\":\"206 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "144",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "206",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "85",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"144 cm\",\"depth\":\"206 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"206 cm\",\"Breite\":\"144 cm\",\"Fußteilhöhe\":\"40 cm\",\"Kopfteilhöhe\":\"85 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "locator": "AA-2141869-4, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14"
+    },
+    "other_sides_cm": {
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
+    }
+  },
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+    "observed_at": "2026-11-28T21:59:37.195089+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [
+    "ikea_20480843"
+  ],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Mit Federholzrahmen und Mittelbalken. Matratze und Bettzeug separat erhältlich. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"005.712.45\",\"quantity\":1,\"role\":\"frame, beam and slats sold as one article\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "locator": "AA-2141869-4, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+      "observed_at": "2026-11-28T17:43:14.975232+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 00571245 / style-review-2026-11-28.json records[4] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00571245, field name\",\"value\":\"SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00571245, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 00571245, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_dark_grey\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"dunkelgrau\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\"],\"title_tags_used\":[\"colour_dark_grey\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "73",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "155",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "observed_at": "2026-11-28T17:43:14.975232Z",
+            "locator": "#SEC_measurements-packaging / 005.712.45 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"005.712.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"33.43 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "33.43",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+          "observed_at": "2026-11-28T17:43:14.975232Z",
+          "locator": "#SEC_measurements-packaging / 005.712.45 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"005.712.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"73 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"155 cm\",\"Gewicht\":\"33.43 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null,
+  "assembly": {
+    "configuration": "SLATTUM 00571245 with one 140x200 mattress; fixed, no optional boxes",
+    "dimensions": {
+      "width": {
+        "value": "144",
+        "unit": "cm"
+      },
+      "depth": {
+        "value": "206",
+        "unit": "cm"
+      },
+      "height": {
+        "value": "95",
+        "unit": "cm"
+      },
+      "kind": "assembled",
+      "evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+        "observed_at": "2026-11-28T21:59:37.195089Z",
+        "locator": "AI source interpretation of assembly pages [13, 14, 15, 16]; fixed-bed-recipes-2026-11-29.json arithmetic",
+        "excerpt": "Conservative furniture bound, not a measured sleeping height or retailer finished-height quotation. W=max(144,140)=144; D=max(206,200)=206; H=max(85,85+10)=95. SLATTUM is sold as one article including its slats. Manual pages [13, 14, 15, 16] install these on internal supports within the assembled article. Its 85 cm source maximum bounds this included bed base; add the 10 cm mattress. No unsupported separate slat thickness is invented. Input records base_00571245, component_20480843 retain their source hashes/timestamps in the manifest."
+      }
+    },
+    "parts": [
+      {
+        "product_id": "ikea_20480843",
+        "retailer_id": "ikea_de",
+        "variant_id": "20480843",
+        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "quantity": 1,
+        "identity_evidence": {
+          "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+          "observed_at": "2026-11-29T00:05:45.350665Z",
+          "locator": "Product JSON-LD exact variant and dimensions",
+          "excerpt": "{\"mpn\":\"204.808.43\",\"name\":\"ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm\",\"width\":\"140 cm\",\"depth\":\"200 cm\",\"height\":null}"
+        },
+        "dimensions": {
+          "width": {
+            "value": "140",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+            "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"140 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+          }
+        },
+        "price": {
+          "amount": "60",
+          "currency": "EUR",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+            "excerpt": "{\"price\":\"60\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+          },
+          "valid_from": null,
+          "valid_until": null
+        },
+        "availability": {
+          "state": "unknown",
+          "postal_codes": [],
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "Product JSON-LD offers.availability",
+            "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+          }
+        },
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "observed_at": "2026-11-29T00:05:45.350665Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+          }
+        ],
+        "fulfilment": {
+          "reference_price": null,
+          "surcharge": null,
+          "packages": [
+            {
+              "dimensions": {
+                "width": {
+                  "value": "31",
+                  "unit": "cm"
+                },
+                "depth": {
+                  "value": "148",
+                  "unit": "cm"
+                },
+                "height": {
+                  "value": "31",
+                  "unit": "cm"
+                },
+                "kind": "packaging",
+                "evidence": {
+                  "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                  "observed_at": "2026-11-29T00:05:45.350665Z",
+                  "locator": "#SEC_measurements-packaging / 204.808.43 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                  "excerpt": "{\"component_article_number\":\"204.808.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"148 cm\",\"Gewicht\":\"8.93 kg\",\"Durchmesser\":\"31 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+                }
+              },
+              "weight": {
+                "value": "8.93",
+                "unit": "kg"
+              },
+              "quantity": 1,
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                "observed_at": "2026-11-29T00:05:45.350665Z",
+                "locator": "#SEC_measurements-packaging / 204.808.43 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                "excerpt": "{\"component_article_number\":\"204.808.43\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"148 cm\",\"Gewicht\":\"8.93 kg\",\"Durchmesser\":\"31 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+              }
+            }
+          ],
+          "packages_complete": true
+        },
+        "delivery_rule_id": null
+      }
+    ],
+    "compatibility_evidence": [
+      {
+        "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+        "observed_at": "2026-11-28T17:43:14.975232Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"144 cm\",\"depth\":\"206 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"206 cm\",\"Breite\":\"144 cm\",\"Fußteilhöhe\":\"40 cm\",\"Kopfteilhöhe\":\"85 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"140 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+        "observed_at": "2026-11-28T17:43:14.975232Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Mit Federholzrahmen und Mittelbalken. Matratze und Bettzeug separat erhältlich. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+        "observed_at": "2026-11-28T17:43:14.975232Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "observed_at": "2026-11-29T00:05:45.350665Z",
+        "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+        "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"140 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "observed_at": "2026-11-29T00:05:45.350665Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+        "observed_at": "2026-11-29T00:05:45.350665Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+        "observed_at": "2026-11-28T21:59:37.195089Z",
+        "locator": "AI source interpretation of assembly pages [13, 14, 15, 16]; fixed-bed-recipes-2026-11-29.json arithmetic",
+        "excerpt": "Conservative furniture bound, not a measured sleeping height or retailer finished-height quotation. W=max(144,140)=144; D=max(206,200)=206; H=max(85,85+10)=95. SLATTUM is sold as one article including its slats. Manual pages [13, 14, 15, 16] install these on internal supports within the assembled article. Its 85 cm source maximum bounds this included bed base; add the 10 cm mattress. No unsupported separate slat thickness is invented. Input records base_00571245, component_20480843 retain their source hashes/timestamps in the manifest."
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+        "observed_at": "2026-11-28T17:43:14.975232Z",
+        "locator": "Exact bundle subProducts/package enumeration; article quantities, not package-card count",
+        "excerpt": "{\"included_articles\": [{\"variant_id\": \"00571245\", \"quantity\": 1, \"role\": \"frame, beam and supplied slats\"}], \"basis\": \"Source-backed interpretation; included parts are never purchased again.\"}"
+      }
+    ]
+  }
+}

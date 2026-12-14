@@ -1,0 +1,167 @@
+{
+  "id": "ikea_80507627",
+  "retailer_id": "ikea_de",
+  "variant_id": "80507627",
+  "product_url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+  "title": "UTESPELARE Gamingschreibtisch - schwarz 160x80 cm",
+  "category": "desk",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/utespelare-gamingschreibtisch-schwarz__0985179_pe816538_s5.jpg",
+  "image_sha256": "sha256:36a026fac4f483fee967247d8f6f876ddc54e049d6c3f531ddfeea82af17e2f4",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+    "observed_at": "2026-11-28T17:41:19.222619Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"805.076.27\",\"name\":\"UTESPELARE Gamingschreibtisch - schwarz 160x80 cm\",\"width\":\"160 cm\",\"depth\":\"80 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "160",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "78",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"160 cm\",\"depth\":\"80 cm\",\"height\":null},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"Breite\":\"160 cm\",\"Tiefe\":\"80 cm\",\"Höhe max.\":\"78 cm\",\"Höhe mind.\":\"68 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "199",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"199\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-schwarz__AA-2262321-2-2.pdf",
+      "observed_at": "2026-11-28T20:20:02.839650+00:00",
+      "locator": "Official assembly manual AA-2262321-2, pages 1–12; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 3–9 assemble and bolt together the floor-standing leg frames, fixed top and rear metal mesh. Height is selected by bolting the legs into one of six positions during assembly. Pages 7 and 11 show that changing top orientation requires removing/refitting screws, rather than unfolding an operating surface. The bare assembled desk has no door, drawer or horizontal operating projection. Page 10 shows the seated side opposite the rear mesh. No wall attachment is shown.\",\"configured_use\":\"Complete bare UTESPELARE desk; six source height settings 68–78 cm are conservatively covered by the existing 78 cm maximum-height snapshot. Optional monitor arms, computer equipment and chair are excluded.\",\"interpretation\":\"Zero horizontal operating clearance for the fixed assembled desk. Assembly/height adjustment, levelling, chair movement and ergonomics remain separate.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-schwarz__AA-2262321-2-2.pdf",
+    "observed_at": "2026-11-28T20:20:02.839650+00:00",
+    "locator": "Official assembly manual AA-2262321-2, pages 1–12; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"Assembly manual page 10 shows use from the long edge opposite the rear metal mesh; pages 7/11 show the two screw-fixed top orientations.\",\"axis_mapping\":\"Front is the 160 cm long seated approach edge; depth is 80 cm. Required front access is independent of the selectable position of the curved top edge.\",\"interpretation\":\"A side to reach, not a retailer-measured numerical chair-use clearance.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Gamingschreibtisch erfüllt die Anforderungen hinsichtlich Haltbarkeit und Stabilität gem. der Norm: EN 527-2.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/utespelare-gamingschreibtisch-schwarz__AA-2262321-2-2.pdf",
+      "observed_at": "2026-11-28T20:20:02.839650+00:00",
+      "locator": "Official assembly manual AA-2262321-2, pages 1–12; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 3–9 assemble and bolt together the floor-standing leg frames, fixed top and rear metal mesh. Height is selected by bolting the legs into one of six positions during assembly. Pages 7 and 11 show that changing top orientation requires removing/refitting screws, rather than unfolding an operating surface. The bare assembled desk has no door, drawer or horizontal operating projection. Page 10 shows the seated side opposite the rear mesh. No wall attachment is shown.\",\"configured_use\":\"Complete bare UTESPELARE desk; six source height settings 68–78 cm are conservatively covered by the existing 78 cm maximum-height snapshot. Optional monitor arms, computer equipment and chair are excluded.\",\"interpretation\":\"Zero horizontal operating clearance for the fixed assembled desk. Assembly/height adjustment, levelling, chair movement and ergonomics remain separate.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/utespelare-gamingschreibtisch-schwarz__AA-2179340-4-2.pdf",
+      "observed_at": "2026-11-28T20:20:03.089567+00:00",
+      "locator": "Official use/care document AA-2179340-4; page 1, Deutsch",
+      "excerpt": "Für ein Maximum an Qualität die Schrauben bei Bedarf erneut anziehen. Mit einem leicht feuchten Tuch und mildem Reinigungsmittel abwischen. Mit einem sauberen Tuch nachtrocknen."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+      "observed_at": "2026-11-28T17:41:19.222619+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80507627 / style-review-2026-11-28.json records[79] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80507627, field name\",\"value\":\"UTESPELARE Gamingschreibtisch - schwarz 160x80 cm\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "61",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "165",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+            "observed_at": "2026-11-28T17:41:19.222619Z",
+            "locator": "#SEC_measurements-packaging / 805.076.27 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"805.076.27\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"165 cm\",\"Gewicht\":\"30.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/utespelare-gamingschreibtisch-schwarz-80507627/",
+          "observed_at": "2026-11-28T17:41:19.222619Z",
+          "locator": "#SEC_measurements-packaging / 805.076.27 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"805.076.27\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"61 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"165 cm\",\"Gewicht\":\"30.50 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

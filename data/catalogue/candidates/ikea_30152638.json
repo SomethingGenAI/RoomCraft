@@ -1,0 +1,172 @@
+{
+  "id": "ikea_30152638",
+  "retailer_id": "ikea_de",
+  "variant_id": "30152638",
+  "product_url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+  "title": "TJUSIG Schuhaufbewahrung - weiß 79x32x37 cm",
+  "category": "shoe_rack",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/tjusig-schuhaufbewahrung-weiss__0710717_pe727738_s5.jpg",
+  "image_sha256": "sha256:f59b7bf3b70d324da15685d079232dbc8c903bc24fef91893ff8764be62c8e5f",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+    "observed_at": "2026-11-30T15:12:58.593210Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"301.526.38\",\"name\":\"TJUSIG Schuhaufbewahrung - weiß 79x32x37 cm\",\"width\":\"79 cm\",\"depth\":\"32 cm\",\"height\":\"37 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "79",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "32",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "37",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+      "observed_at": "2026-11-30T15:12:58.593210Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"79 cm\",\"depth\":\"32 cm\",\"height\":\"37 cm\"},\"assembled_measurements\":{\"Breite\":\"79 cm\",\"Tiefe\":\"32 cm\",\"Höhe\":\"37 cm\",\"freie Höhe unter d. Möbel\":\"10 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "49.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+      "observed_at": "2026-11-30T15:12:58.593210Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"49.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+      "observed_at": "2026-11-30T15:12:58.593210Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-schuhaufbewahrung-weiss__AA-1144848-2-2.pdf",
+      "observed_at": "2026-11-30T15:13:17.976200Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Fixed sideframes and rail shelves joined by dowels/screws; no moving door/drawer, folding or wall fixing in the complete single-unit instructions. Optional stacking connectors are not used. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-schuhaufbewahrung-weiss__AA-1144848-2-2.pdf",
+    "observed_at": "2026-11-30T15:13:17.976200Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One standalone unstacked rack; local front is the long open shoe-access side. Fit claim covers the complete furniture frame only. Optional shoes/objects projecting beyond it are outside the verified envelope; do not invent a universal shoe size."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+      "observed_at": "2026-11-30T15:12:58.593210Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Platz für ca. 6 Paar Schuhe. Inkl. Verbindungsbeschlag zum Stapeln von 2 Schuhaufbewahrungen. Passt gut zu den anderen Produkten der Serie TJUSIG. Um Kratzer auf empfindlichen Oberflächen zu vermeiden, selbstklebende TRIXIG Bodengleiter hinzufügen. Separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tjusig-schuhaufbewahrung-weiss__AA-1144848-2-2.pdf",
+      "observed_at": "2026-11-30T15:13:17.976200Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Fixed sideframes and rail shelves joined by dowels/screws; no moving door/drawer, folding or wall fixing in the complete single-unit instructions. Optional stacking connectors are not used."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+      "observed_at": "2026-11-30T15:12:58.593210Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One standalone unstacked rack; local front is the long open shoe-access side. Fit claim covers the complete furniture frame only. Optional shoes/objects projecting beyond it are outside the verified envelope; do not invent a universal shoe size."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+      "observed_at": "2026-11-30T15:12:58.593210Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"TJUSIG Schuhaufbewahrung - weiß 79x32x37 cm\", \"tokens\": [\"colour_white\"]}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/tjusig-schuhaufbewahrung-weiss__AA-2180177-2-2.pdf",
+      "observed_at": "2026-11-30T15:22:23.586277Z",
+      "locator": "Complete linked additional care/safety PDF; English/German text plus all-page visual layout review",
+      "excerpt": "One-page multilingual care instructions: wipe with mild cleaner, wipe dry. No installation, moving-use or numeric geometry requirement."
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "23",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "79",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+            "observed_at": "2026-11-30T15:12:58.593210Z",
+            "locator": "#SEC_measurements-packaging / 301.526.38 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"301.526.38\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"3.96 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.96",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tjusig-schuhaufbewahrung-weiss-30152638/",
+          "observed_at": "2026-11-30T15:12:58.593210Z",
+          "locator": "#SEC_measurements-packaging / 301.526.38 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"301.526.38\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"23 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"3.96 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

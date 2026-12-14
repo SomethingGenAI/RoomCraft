@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/feng-shui-config.schema.json",
+  "$defs": {
+    "FengShuiBed": {
+      "additionalProperties": false,
+      "description": "User-designated bed/headboard edge, bound to the confirmed source version.",
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owned_item_id": {
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "catalogue_snapshot": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "room_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "headboard_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "front",
+                "left",
+                "back",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "semantics_confirmed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "FengShuiBed",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "spatial-bedroom-v1",
+      "default": "spatial-bedroom-v1",
+      "type": "string"
+    },
+    "beds": {
+      "items": {
+        "$ref": "#/$defs/FengShuiBed"
+      },
+      "type": "array"
+    }
+  },
+  "title": "FengShuiConfig",
+  "type": "object"
+}

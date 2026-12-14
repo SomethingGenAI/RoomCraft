@@ -1,0 +1,490 @@
+{
+  "id": "ikea_19627247",
+  "retailer_id": "ikea_de",
+  "variant_id": "19627247",
+  "product_url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+  "title": "RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm",
+  "category": "bed",
+  "style_tags": [
+    "colour_beige",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey__1540717_pe1017855_s5.jpg",
+  "image_sha256": "sha256:99cb1f0141b0641dd9591610ecab7300dd73d82664391f5765138eb43e6b720d",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+    "observed_at": "2026-11-28T17:43:11.594466Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"196.272.47\",\"name\":\"RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm\",\"width\":\"174 cm\",\"depth\":\"210 cm\",\"height\":null}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "174",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "210",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "100",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"174 cm\",\"depth\":\"210 cm\",\"height\":null},\"assembled_measurements\":{\"Fußteilhöhe\":\"43 cm\",\"Kopfteilhöhe\":\"100 cm\",\"Länge\":\"210 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"160 cm\",\"Breite\":\"174 cm\",\"freie Höhe unter d. Bett\":\"22 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:42.230378+00:00",
+      "locator": "AA-2351199-3, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:41fad2c0726a59e4309cf48d6ade9303257362e1e44bfbcf8d04d114cdbb1f1b"
+    },
+    "other_sides_cm": {
+      "back": 0
+    },
+    "side_heuristic_ids": {
+      "left": "fixed_bed_long_side_approach_v1",
+      "right": "fixed_bed_long_side_approach_v1"
+    }
+  },
+  "access_sides": [
+    "left",
+    "right"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+    "observed_at": "2026-11-28T21:59:42.230378+00:00",
+    "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+    "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [
+    "ikea_10480848"
+  ],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Rückseite des Kopfteils ist mit grauem Stoff bezogen. Inkl. Mittelbalken. Matratze und Bettzeug separat erhältlich. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "locator": "#SEC_measurements-packaging; included article quantities from existing bundle review",
+      "excerpt": "Source-backed bundle summary, not a verbatim quotation: [{\"article_number\":\"905.196.58\",\"quantity\":1,\"role\":\"RAMNEFJÄLL frame with beam\"},{\"article_number\":\"706.308.83\",\"quantity\":1,\"role\":\"Idekulla cover\"},{\"article_number\":\"301.602.09\",\"quantity\":2,\"role\":\"LURÖY slat-base component\"}]. Quantities count article units, not package cards. These are included in the advertised bundle price, not additional purchases."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "locator": "#SEC_measurements; source dimension interpretation from existing bed-use review",
+      "excerpt": "Source-review interpretation, not a verbatim quotation: The source label freie Höhe unter d. Bett = 22 cm is the vertical underbed gap, not approach or operating clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:42.230378+00:00",
+      "locator": "AA-2351199-3, cumulative full assembly review 1-16; exact prior/new page scopes in fixed-bed-use-integration-2026-11-29.json",
+      "excerpt": "AI source interpretation: supplied fixed frame, bolted head/foot/side structure and internal base/centre support stand on the floor; the complete assembly sequence contains no required wall-restraint step or normal-use lift, drawer, caster or folding mechanism. This applies only to the stored frame/base/mattress recipe without optional storage, risers or add-ons. Zero refers to normal hardware operating extension; it excludes assembly, moving furniture, bedding, elastic deformation and human space. Not physical validation or manufacturer approval. Source PDF hash: sha256:41fad2c0726a59e4309cf48d6ade9303257362e1e44bfbcf8d04d114cdbb1f1b"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+      "observed_at": "2026-11-28T21:59:42.230378+00:00",
+      "locator": "RoomCraft proposed both-long-side access configuration; source construction interpreted separately from the use policy",
+      "excerpt": "RoomCraft DRAFT configuration: retain source width across the mattress and depth along its length. Require both local left and right long sides to be reachable. The separate unapproved fixed_bed_long_side_approach_v1 policy reserves 80 cm on each long side. This is a conservative chosen access profile, not a source measurement or an inference of occupant count. No extra head/foot mechanical extension is selected; this does not guarantee foot-end passage, bed-making, shoulders, sitting/standing headroom or accessibility. A different access profile requires a new content-bound review. Feng shui headboard direction still needs its own explicit confirmation."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+      "observed_at": "2026-11-28T17:43:11.594466+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 19627247 / style-review-2026-11-28.json records[18] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19627247, field name\",\"value\":\"RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19627247, field color\",\"value\":\"beige\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 19627247, field material\",\"value\":\"gepolstert\"}],\"attribute_mapping\":[{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"construction_upholstered\",\"kind\":\"sourced_construction_label\",\"source_refs\":[\"jsonld_material\"],\"matched_text\":\"gepolstert\",\"normalization\":\"Explicit retailer upholstery label; no composition or comfort inferred.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "74",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "177",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"177 cm\",\"Gewicht\":\"16.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"74 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"177 cm\",\"Gewicht\":\"16.50 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "37",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "205",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"12.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 905.196.58 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"905.196.58\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"37 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"205 cm\",\"Gewicht\":\"12.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "57",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 706.308.83 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"706.308.83\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.43 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.43",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 706.308.83 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"706.308.83\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"57 cm\",\"Gewicht\":\"2.43 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "24",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "80",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+            "observed_at": "2026-11-28T17:43:11.594466Z",
+            "locator": "#SEC_measurements-packaging / 301.602.09 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"301.602.09\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"24 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"80 cm\",\"Gewicht\":\"6.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "6.30",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+          "observed_at": "2026-11-28T17:43:11.594466Z",
+          "locator": "#SEC_measurements-packaging / 301.602.09 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"301.602.09\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"24 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"80 cm\",\"Gewicht\":\"6.30 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null,
+  "assembly": {
+    "configuration": "RAMNEFJÄLL 19627247 with one 160x200 mattress; fixed, no optional boxes",
+    "dimensions": {
+      "width": {
+        "value": "174",
+        "unit": "cm"
+      },
+      "depth": {
+        "value": "210",
+        "unit": "cm"
+      },
+      "height": {
+        "value": "114",
+        "unit": "cm"
+      },
+      "kind": "assembled",
+      "evidence": {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+        "observed_at": "2026-11-28T21:59:42.230378Z",
+        "locator": "AI source interpretation of assembly pages [11, 12, 13, 14, 15, 16]; fixed-bed-recipes-2026-11-29.json arithmetic",
+        "excerpt": "Conservative furniture bound, not a measured sleeping height or retailer finished-height quotation. W=max(174,2*80,160)=174; D=max(210,200,200)=210; H=max(100,100+4+10)=114. Assembly pages [11, 12, 13, 14, 15, 16] show two roll-slat halves side by side on ledges/centre beam inside the frame. Bound that support plane by frame maximum 100 cm, add sourced 4 cm slat height once (not twice) and 10 cm mattress. Counting included LURÖY height again is intentionally conservative and adds no purchase charge. Input records base_19627247, component_10480848, component_30160209 retain their source hashes/timestamps in the manifest."
+      }
+    },
+    "parts": [
+      {
+        "product_id": "ikea_10480848",
+        "retailer_id": "ikea_de",
+        "variant_id": "10480848",
+        "title": "ÅGOTNES Schaummatratze - fest/hellblau 160x200 cm",
+        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+        "quantity": 1,
+        "identity_evidence": {
+          "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+          "observed_at": "2026-11-29T00:05:47.007640Z",
+          "locator": "Product JSON-LD exact variant and dimensions",
+          "excerpt": "{\"mpn\":\"104.808.48\",\"name\":\"ÅGOTNES Schaummatratze - fest/hellblau 160x200 cm\",\"width\":\"160 cm\",\"depth\":\"200 cm\",\"height\":null}"
+        },
+        "dimensions": {
+          "width": {
+            "value": "160",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "200",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+            "observed_at": "2026-11-29T00:05:47.007640Z",
+            "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+            "excerpt": "{\"json_ld\":{\"width\":\"160 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"160 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+          }
+        },
+        "price": {
+          "amount": "80",
+          "currency": "EUR",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+            "observed_at": "2026-11-29T00:05:47.007640Z",
+            "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+            "excerpt": "{\"price\":\"80\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+          },
+          "valid_from": null,
+          "valid_until": null
+        },
+        "availability": {
+          "state": "unknown",
+          "postal_codes": [],
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+            "observed_at": "2026-11-29T00:05:47.007640Z",
+            "locator": "Product JSON-LD offers.availability",
+            "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+          }
+        },
+        "use_evidence": [
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+            "observed_at": "2026-11-29T00:05:47.007640Z",
+            "locator": "#SEC_product-details-good-to-know",
+            "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+          },
+          {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+            "observed_at": "2026-11-29T00:05:47.007640Z",
+            "locator": "#SEC_product-details-safety-and-compliance",
+            "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+          }
+        ],
+        "fulfilment": {
+          "reference_price": null,
+          "surcharge": null,
+          "packages": [
+            {
+              "dimensions": {
+                "width": {
+                  "value": "30",
+                  "unit": "cm"
+                },
+                "depth": {
+                  "value": "166",
+                  "unit": "cm"
+                },
+                "height": {
+                  "value": "30",
+                  "unit": "cm"
+                },
+                "kind": "packaging",
+                "evidence": {
+                  "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+                  "observed_at": "2026-11-29T00:05:47.007640Z",
+                  "locator": "#SEC_measurements-packaging / 104.808.48 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                  "excerpt": "{\"component_article_number\":\"104.808.48\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"166 cm\",\"Gewicht\":\"9.10 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+                }
+              },
+              "weight": {
+                "value": "9.10",
+                "unit": "kg"
+              },
+              "quantity": 1,
+              "evidence": {
+                "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+                "observed_at": "2026-11-29T00:05:47.007640Z",
+                "locator": "#SEC_measurements-packaging / 104.808.48 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+                "excerpt": "{\"component_article_number\":\"104.808.48\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"166 cm\",\"Gewicht\":\"9.10 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+              }
+            }
+          ],
+          "packages_complete": true
+        },
+        "delivery_rule_id": null
+      }
+    ],
+    "compatibility_evidence": [
+      {
+        "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+        "observed_at": "2026-11-28T17:43:11.594466Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"174 cm\",\"depth\":\"210 cm\",\"height\":null},\"assembled_measurements\":{\"Fußteilhöhe\":\"43 cm\",\"Kopfteilhöhe\":\"100 cm\",\"Länge\":\"210 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"160 cm\",\"Breite\":\"174 cm\",\"freie Höhe unter d. Bett\":\"22 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+        "observed_at": "2026-11-28T17:43:11.594466Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Die Rückseite des Kopfteils ist mit grauem Stoff bezogen. Inkl. Mittelbalken. Matratze und Bettzeug separat erhältlich. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+        "observed_at": "2026-11-28T17:43:11.594466Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+        "observed_at": "2026-11-29T00:05:47.007640Z",
+        "locator": "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height",
+        "excerpt": "{\"json_ld\":{\"width\":\"160 cm\",\"depth\":\"200 cm\",\"height\":null},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"160 cm\",\"Stärke\":\"10 cm\"},\"height_mapping\":{\"category\":\"bed_mattress\",\"source_label\":\"Stärke\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+        "observed_at": "2026-11-29T00:05:47.007640Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Mit Federholzrahmen oder Lattenrost ergänzen. Alle Matratzen von IKEA können direkt benutzt werden. Eine vorher verpackte Matratze entwickelt erst nach ca. 72 Std. ihr volles Volumen und den optimalen Komfort. Auch der Körper braucht einige Wochen, um sich an eine neue Matratze zu gewöhnen. Bei neuen Materialien zeigt sich manchmal beim Öffnen der Verpackung ein Eigengeruch. Er hat keine gesundheitlichen Auswirkungen und verschwindet mit der Zeit. Das geht schneller, wenn du die Matratze staubsaugst und lüftest. Die Pflegeanleitung findet sich auf der Innenseite des Bezugs. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-10480848/",
+        "observed_at": "2026-11-29T00:05:47.007640Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Diese Matratze wurde getestet und erfüllt die Anforderungen bezüglich Haltbarkeit gemäß des Standards EN 1957 sowie die Anforderungen bezüglich Entflammbarkeit gemäß EN 597-1.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+        "observed_at": "2026-11-28T21:59:42.230378Z",
+        "locator": "AI source interpretation of assembly pages [11, 12, 13, 14, 15, 16]; fixed-bed-recipes-2026-11-29.json arithmetic",
+        "excerpt": "Conservative furniture bound, not a measured sleeping height or retailer finished-height quotation. W=max(174,2*80,160)=174; D=max(210,200,200)=210; H=max(100,100+4+10)=114. Assembly pages [11, 12, 13, 14, 15, 16] show two roll-slat halves side by side on ledges/centre beam inside the frame. Bound that support plane by frame maximum 100 cm, add sourced 4 cm slat height once (not twice) and 10 cm mattress. Counting included LURÖY height again is intentionally conservative and adds no purchase charge. Input records base_19627247, component_10480848, component_30160209 retain their source hashes/timestamps in the manifest."
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-30160209/",
+        "observed_at": "2026-11-29T00:05:50.422736Z",
+        "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+        "excerpt": "{\"json_ld\":{\"width\":\"80 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"80 cm\",\"Höhe\":\"4 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"80 cm\"}}"
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-30160209/",
+        "observed_at": "2026-11-29T00:05:50.422736Z",
+        "locator": "#SEC_product-details-good-to-know",
+        "excerpt": "\"Passend für ein 80x200 cm großes Bettgestell oder ein 160x200 cm großes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-30160209/",
+        "observed_at": "2026-11-29T00:05:50.422736Z",
+        "locator": "#SEC_product-details-safety-and-compliance",
+        "excerpt": "\"Dieser Federholzrahmen ist für Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten.\""
+      },
+      {
+        "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+        "observed_at": "2026-11-28T17:43:11.594466Z",
+        "locator": "Exact bundle subProducts/package enumeration; article quantities, not package-card count",
+        "excerpt": "{\"included_articles\": [{\"variant_id\": \"90519658\", \"quantity\": 1, \"role\": \"upholstered frame with beam\"}, {\"variant_id\": \"70630883\", \"quantity\": 1, \"role\": \"Idekulla cover\"}, {\"variant_id\": \"30160209\", \"quantity\": 2, \"role\": \"LURÖY 80x200\"}], \"basis\": \"Source-backed interpretation; included parts are never purchased again.\"}"
+      }
+    ]
+  }
+}

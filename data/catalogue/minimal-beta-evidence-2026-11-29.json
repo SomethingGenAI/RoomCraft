@@ -1,0 +1,147 @@
+{
+  "reviewed_at": "2026-11-29T12:05:11.618305+00:00",
+  "reviewer": "Codex (automated source review under Nam Tran session delegation)",
+  "catalogue_snapshot": "sha256:cd82cdbe21a9d14e05f20eb982ce0c1a09ec9412a4158fdd2c0c957d17a89501",
+  "policy_hash": "sha256:45c5240e73bfc7b0e1584667babb630a5cdea4ad02b368415314e91d4f415afd",
+  "eligible_furniture": 3,
+  "purchase_articles": 5,
+  "goods_subtotal_cents": 18499,
+  "observed_delivery_cents": 5900,
+  "delivered_total_cents": 24399,
+  "source_review_sha256": "sha256:42c289f5a2bf5537ffae8105492217aebe6fee356d633fdc4fd11aebbba16b5a",
+  "quote_request_sha256": "sha256:6fb01ad4761e4ee2eb844f8ecd09ce9ed94193319aa3b01971455890c2b55f83",
+  "quote_response_sha256": "sha256:aaa1fb10816a0e8a152071a875f05e93a694e3cda7bfa60a63ea7b1b8b95d805",
+  "image_receipts": [
+    {
+      "sku": "90493955",
+      "url": "https://www.ikea.com/de/de/images/products/torald-schreibtisch-weiss__1055403_pe847976_s5.jpg",
+      "observed_at": "2026-11-29T12:02:43.479Z",
+      "bytes": 58032,
+      "content_type": "image/jpeg",
+      "sha256": "sha256:fd557c4708d6d4de23560598897598e6a35513fb444f92d9f2992e0d40d7780f"
+    },
+    {
+      "sku": "30576717",
+      "url": "https://www.ikea.com/de/de/images/products/hauga-stuhl-grau__1336853_pe947480_s5.jpg",
+      "observed_at": "2026-11-29T12:02:43.835Z",
+      "bytes": 70492,
+      "content_type": "image/jpeg",
+      "sha256": "sha256:daaf1fa0a66c754868ec9cd57fe669248e887acb7b3cb7e15247dd9f3f8bad9e"
+    },
+    {
+      "sku": "40395245",
+      "url": "https://www.ikea.com/de/de/images/products/neiden-bettgestell-kiefer__0749132_pe745501_s5.jpg",
+      "observed_at": "2026-11-29T12:02:43.903Z",
+      "bytes": 74111,
+      "content_type": "image/jpeg",
+      "sha256": "sha256:c357bc68a67c599f80f858d5171805a3b3d29f86ca2fc01f38e3e3317bdcb2c7"
+    }
+  ],
+  "revisions": [
+    {
+      "product_id": "ikea_90493955",
+      "before_sha256": "sha256:279cf9e9eb0ec985d0337ca619ef36029e6b58da9af91e9cce3a4b21a3b2ed1f",
+      "fresh_page_sha256": "sha256:6a21ed7ce4b77fc00b1bf43ec6997677418120eb77e7faf3387aef50cacd3498",
+      "refresh_output_sha256": "sha256:645d93a66a1910ae4c1d70a5466ea495fc1cb759ff8393b0e63df5e9a9aadb84",
+      "stock_source_sha256": "sha256:7c454a963394e58edc0b7182f3f47384d338858cf9c5602a679c2979813e30f1",
+      "stock_observed_at": "2026-11-29T11:59:02.340Z",
+      "stock_captured_at": "2026-11-29T11:59:14Z",
+      "all_compared_source_facts_unchanged": true,
+      "after_sha256": "sha256:7919530a662caabe0aafed0297dac01f00f92aa06608f7c8e83035eda42a94f3"
+    },
+    {
+      "product_id": "ikea_30576717",
+      "before_sha256": "sha256:14176c2920ab91fedeb395dffe5fe77247686e9f1b454d7ece330a03c2b554dd",
+      "fresh_page_sha256": "sha256:356769e7ddd5e180ff3a39e8b3bc142be3c4233c526eacf3a4d44926f1fbf5a4",
+      "refresh_output_sha256": "sha256:720f1852ddc9c4f570829b2eef5ecdba2dcdf357606dfcf2d9dbd28b77defd68",
+      "stock_source_sha256": "sha256:70a205eb13596d368303b040875689e3eb7b1005a328542fb3f32c5e3d17536f",
+      "stock_observed_at": "2026-11-29T11:59:16.284Z",
+      "stock_captured_at": "2026-11-29T11:59:24Z",
+      "all_compared_source_facts_unchanged": true,
+      "after_sha256": "sha256:89ddb3ae3ed34c5c3dd97cf86f5d28c91237b2a273505685990f19c9e686810c"
+    },
+    {
+      "product_id": "ikea_40395245",
+      "before_sha256": "sha256:94250932ef1604ceada165c7ca06892163f4e608cc6213a5713c93ee921af02c",
+      "fresh_page_sha256": "sha256:319bd0b2ecf5baf3fae8675899929a236d4f357d01d149a77306f9e187ec3bdd",
+      "refresh_output_sha256": "sha256:752e61f45b7230b46765f524ed99bcddbde6330bd1266a8a2c66a30102c175f6",
+      "stock_source_sha256": "sha256:a7ea939db5d49ef9670de917e25da3853275e08e7344a6ae37358618621bd7ae",
+      "stock_observed_at": "2026-11-29T11:59:29.255Z",
+      "stock_captured_at": "2026-11-29T11:59:42Z",
+      "all_compared_source_facts_unchanged": true,
+      "after_sha256": "sha256:b2180de3ab59bf3218d5433c450902f92a44e8b76ae6293fb5b6dbb4691932b8"
+    },
+    {
+      "product_id": "ikea_90160211",
+      "before_sha256": "sha256:2b1327b5dfb291e4bc011586f57c8b18ec769e490ce8e96db35c5d6bb9ab8db4",
+      "fresh_page_sha256": "sha256:cd885783b2765ef201401659ed2cdc2d4599de1da2e0c63cae1899bf599edda6",
+      "refresh_output_sha256": "sha256:2045eeae1286167826faac4d6fcfa667f1a15e56809052c4ac430f62eb39914d",
+      "stock_source_sha256": "sha256:a05618da7e801977119407cf3de327785e0877ff5bdfaf6a76ce7930e7ea7001",
+      "stock_observed_at": "2026-11-29T11:59:43.508Z",
+      "stock_captured_at": "2026-11-29T12:00:16Z",
+      "all_compared_source_facts_unchanged": true,
+      "after_sha256": "sha256:1e5a9e2abc37e0a22ac902fd8d30abf5d03afb2ae80590d7fcb070d03f24a8d6"
+    },
+    {
+      "product_id": "ikea_00480858",
+      "before_sha256": "sha256:8c1aba1336335cbd7eeea3957d33a61b2afd9c0ce6e7c762bae7706ee444d7ac",
+      "fresh_page_sha256": "sha256:e6eaf6a12251e47fe9f5d7ee2edcfe93b64b2c9b772016e084eefcddb7b1639d",
+      "refresh_output_sha256": "sha256:5d2a93de9d0f10fdbc0e98faabdd91b98af6ef741fd50dc6d1b80caec8dce419",
+      "stock_source_sha256": "sha256:08cc60b62758bd85e4b900c14c7b8de547e246b39182afcd92075b18e2eb68c8",
+      "stock_observed_at": "2026-11-29T12:00:17.738Z",
+      "stock_captured_at": "2026-11-29T12:00:27Z",
+      "all_compared_source_facts_unchanged": true,
+      "after_sha256": "sha256:241f1f21dee460c421e14192e75c6510497311911b5f4855d9de0dd82ea4efdc"
+    }
+  ],
+  "quote_scope": "Ordinary non-member indicative delivery option for this exact basket. Standard kerbside matches the cart price-information panel (59 EUR). No booking, reservation, checkout or purchase. Final payable charge/service and address access remain subject to IKEA checkout. Subsets, additions, quantity/price changes need a fresh quote.",
+  "limits": [
+    "Provisional accepted use assumptions; no physical/human validation",
+    "Only exact basket at80331; other selections need separate quotes",
+    "Stock6h/price24h/delivery24h expiry from original observations",
+    "Bed79cm conservative envelope, not sleeping height or human headroom",
+    "Historical source dates preserved"
+  ],
+  "quote_response_receipt": {
+    "page_url": "https://www.ikea.com/de/de/shoppingcart/",
+    "endpoint": "https://web-api.ikea.com/cart-bff-cf/api/v2/fulfilment",
+    "method": "POST",
+    "request_id": 2409,
+    "captured_at": "2026-11-29T11:58:43Z",
+    "selected_response_headers": [
+      "- content-type:application/json",
+      "- date:Sun, 29 Nov 2026 11:57:18 GMT"
+    ],
+    "acquisition": "Chrome DevTools get_network_request, page10, ordinary anonymous cart; only selected non-secret response headers retained; request/response bodies saved separately."
+  },
+  "quote_response_receipt_sha256": "sha256:34a93daacb2b928a9608b4c167d67008e64dcbf9276d7df817530dbc9eb6e36a",
+  "storage_scope": "Reviewed derivative CatalogueFile at data/catalogue/minimal-beta-catalogue.json. Original106 research candidates and separate component archives are unchanged; revisions refer to reviewed derivatives in the retained source cache.",
+  "catalogue_file_sha256": "sha256:af887fb4daf0ea68f0b1e87f3b4e16b4164b5d41c7b17f048e2a16e1f67f4f09",
+  "engine_smoke": {
+    "artifact": ".roomcraft-cache/minimal-beta-refresh-2026-11-29/reviewed/engine-smoke.json",
+    "sha256": "sha256:bed12144571ff284f1e7ce110bb341efe236117b9ea51a3d72a336239b7ba652",
+    "status": "verified",
+    "total_cents": 24399,
+    "room_source": "authored400x500cm software test, not measured",
+    "independent_pass": true,
+    "expired_sources_blocked": true,
+    "different_postcode_blocked": true
+  },
+  "database_smoke": {
+    "run_at": "2026-11-29T12:22:21.705126+00:00",
+    "kind": "actual_postgresql_real_beta_roundtrip",
+    "snapshot_id": "sha256:cd82cdbe21a9d14e05f20eb982ce0c1a09ec9412a4158fdd2c0c957d17a89501",
+    "product_count": 3,
+    "eligible_count": 3,
+    "exact_basket_lines": 5,
+    "isolated_test_schema_removed": true,
+    "production_database_used": false,
+    "artifact_sha256": "sha256:e7b56e7d56cc563f1389240e26da1629263995a731201d618b519753f7c0b5b7"
+  },
+  "source_peer_review": {
+    "reviewer": "Codex catalogue_readiness; automated independent source/code review",
+    "blocking_findings": 0,
+    "real_packet_mutations_rejected": 4,
+    "header_receipt_followup": "Root subsequently retained inspected non-secret Date/Content-Type headers in quote_response_receipt; reviewer initially saw body-only evidence."
+  }
+}

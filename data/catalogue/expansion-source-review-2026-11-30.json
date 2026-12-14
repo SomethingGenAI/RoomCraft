@@ -1,0 +1,1211 @@
+{
+  "generated_at": "2026-11-29T23:50:04.273256+00:00",
+  "scope": "21 new exact fixed freestanding configurations; source records only; no eligibility approvals, commerce or human-use policy inferred",
+  "operator": "Nam Tran",
+  "reviewer": "Codex automated source review under session delegation",
+  "model": "unknown",
+  "new_vocabulary": [
+    "material_birch",
+    "material_pine",
+    "colour_ivory",
+    "colour_dark_brown"
+  ],
+  "products": [
+    {
+      "product_id": "ikea_90449905",
+      "category": "coffee_table",
+      "raw_candidate_path": ".roomcraft-cache/freestanding-coverage-2026-11-29/ikea_90449905.json",
+      "raw_candidate_sha256": "sha256:e7c6da6a0381ae9cb9fd14c45f97dd113b63e4cdb84dfe4f4485464885aeba81",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-couchtisch-weiss-90449905/",
+        "variant_id": "90449905",
+        "started_at": "2026-11-29T13:48:52.180310+00:00",
+        "observed_at": "2026-11-29T13:48:53.322757+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:3ef7349d28d4475ac4d5fb16017789f565690f7c3cf9de27c1462cc16c643c1c",
+        "bytes": 1175440
+      },
+      "manuals": [
+        {
+          "sku": "90449905",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-couchtisch-weiss__AA-472482-3-2.pdf",
+          "started_at": "2026-11-29T13:49:24.255637+00:00",
+          "observed_at": "2026-11-29T13:49:25.068481+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 13:49:24 GMT",
+          "content_type": "application/pdf",
+          "complete": true,
+          "bytes": 603775,
+          "sha256": "sha256:267310e6c272197f46c8d8f2465c6c70b33a974a4796359557eb113b4c659ecc",
+          "pages": 8,
+          "file": ".roomcraft-cache/freestanding-coverage-2026-11-29/90449905.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_90449905",
+        "url": "https://www.ikea.com/de/de/images/products/lack-couchtisch-weiss__0750652_pe746803_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.436859+00:00",
+        "observed_at": "2026-11-29T23:50:05.518063+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:05 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 44999,
+        "sha256": "sha256:3747ee7b4d3650056e0c4879fac3b8006fe60d3c19cfd6ba983ae86c83c8d8fd"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_90449905.json",
+      "candidate_sha256": "sha256:412810d8818aea16896de2413f07a1353010396056c10adf499a0f783b064ae2"
+    },
+    {
+      "product_id": "ikea_50319029",
+      "category": "coffee_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-audit-2026-11-30/ikea_50319029.json",
+      "raw_candidate_sha256": "sha256:e418743db94bbecb92e8fe681d027b7530236c6e05b3d96b1ba2c46c97d9ebdf",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-couchtisch-eicheneff-wlas-50319029/",
+        "sku": "50319029",
+        "category": "coffee_table",
+        "started_at": "2026-11-29T23:42:38.603513+00:00",
+        "observed_at": "2026-11-29T23:42:39.764312+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:4b30b1b51669a4c8e1cb3e6477484d13b1823f50eb0f936f3bb8940882cd79e6",
+        "bytes": 1152031
+      },
+      "manuals": [
+        {
+          "sku": "50319029",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-couchtisch-eicheneff-wlas__AA-472482-3-2.pdf",
+          "started_at": "2026-11-29T23:43:30.398629+00:00",
+          "observed_at": "2026-11-29T23:43:30.573692+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:43:30 GMT",
+          "content_type": "application/pdf",
+          "bytes": 603775,
+          "sha256": "sha256:267310e6c272197f46c8d8f2465c6c70b33a974a4796359557eb113b4c659ecc",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-audit-2026-11-30/50319029-AA-472482-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_50319029",
+        "url": "https://www.ikea.com/de/de/images/products/lack-couchtisch-eicheneff-wlas__0411538_pe570463_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.437135+00:00",
+        "observed_at": "2026-11-29T23:50:05.535630+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:05 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 74654,
+        "sha256": "sha256:dd2e49de3c526d351aceac5e09ba45e5377f609135f901df6a40ee6272d5d884"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_50319029.json",
+      "candidate_sha256": "sha256:f7223e4a00a9a2bc76695619b8434ea33cde756123cdd947591ce04ee44058f1"
+    },
+    {
+      "product_id": "ikea_40104294",
+      "category": "coffee_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-audit-2026-11-30/ikea_40104294.json",
+      "raw_candidate_sha256": "sha256:b93558c41da27376de3b87ed36290616f2246a62f16cff5e47c6b324067f3b48",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-couchtisch-schwarzbraun-40104294/",
+        "sku": "40104294",
+        "category": "coffee_table",
+        "started_at": "2026-11-29T23:42:38.604477+00:00",
+        "observed_at": "2026-11-29T23:42:39.673064+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:778b69ea4fee563de930287a2ec5c0c3fa7a45995ddda759dcf5ba2d48006cdb",
+        "bytes": 1177796
+      },
+      "manuals": [
+        {
+          "sku": "40104294",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-couchtisch-schwarzbraun__AA-472482-3-2.pdf",
+          "started_at": "2026-11-29T23:43:30.399417+00:00",
+          "observed_at": "2026-11-29T23:43:30.573602+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:43:30 GMT",
+          "content_type": "application/pdf",
+          "bytes": 603775,
+          "sha256": "sha256:267310e6c272197f46c8d8f2465c6c70b33a974a4796359557eb113b4c659ecc",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-audit-2026-11-30/40104294-AA-472482-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_40104294",
+        "url": "https://www.ikea.com/de/de/images/products/lack-couchtisch-schwarzbraun__57540_pe163122_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.569202+00:00",
+        "observed_at": "2026-11-29T23:50:05.756598+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:05 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 70361,
+        "sha256": "sha256:aae1cf3e27b68c27b4a5ea8b5a78e4cf1873a030cf99ddacc5d47fc844230189"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_40104294.json",
+      "candidate_sha256": "sha256:e34f9e8de8eb501780fcca48366f811e00c7324020a28531edd39e367efc799e"
+    },
+    {
+      "product_id": "ikea_60416925",
+      "category": "stool",
+      "raw_candidate_path": ".roomcraft-cache/expansion-audit-2026-11-30/ikea_60416925.json",
+      "raw_candidate_sha256": "sha256:d4827d1dd3ef2a14adf2770bd9f02c37f99aad2541d32e8d9edf9cb9e46677a6",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kyrre-hocker-birke-60416925/",
+        "sku": "60416925",
+        "category": "stool",
+        "started_at": "2026-11-29T23:42:39.814810+00:00",
+        "observed_at": "2026-11-29T23:42:40.700534+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:031983c1cbde7ddd0914569758c16c594b3c14373c875ca29ecd63e85c65115f",
+        "bytes": 1167631
+      },
+      "manuals": [
+        {
+          "sku": "60416925",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kyrre-hocker-birke__AA-2118871-4-2.pdf",
+          "started_at": "2026-11-29T23:43:31.426580+00:00",
+          "observed_at": "2026-11-29T23:43:31.649040+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:43:31 GMT",
+          "content_type": "application/pdf",
+          "bytes": 656464,
+          "sha256": "sha256:ef9fa2a0bda7ee6c37ccea96849342ca573c99e79ae2336ce59ea65e3e22b3a4",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion-audit-2026-11-30/60416925-AA-2118871-4-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "One unstacked standalone stool, approach from the declared local front edge of the42x48cm rectangular envelope. Stackability does not authorize a stacked solver configuration. Translation under a desk/table, legroom, turning and simultaneous passage are not represented.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_60416925",
+        "url": "https://www.ikea.com/de/de/images/products/kyrre-hocker-birke__1488024_pe1003293_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.569263+00:00",
+        "observed_at": "2026-11-29T23:50:05.741215+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:05 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 58818,
+        "sha256": "sha256:f24e024760afad74c5aa5cbe334b5bc24a8d6a90206953e0be013352881d194c"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_60416925.json",
+      "candidate_sha256": "sha256:cff2c0f3d629c5f510b80a719fe31bd2d42dd780b1b0021eee860d8f6885f418"
+    },
+    {
+      "product_id": "ikea_80485338",
+      "category": "stool",
+      "raw_candidate_path": ".roomcraft-cache/expansion-audit-2026-11-30/ikea_80485338.json",
+      "raw_candidate_sha256": "sha256:e9cca3f534edb5b41c8c6757dc5e272b64b9d7a9619749d37bddc05779248a91",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/perjohan-hocker-mit-aufbewahrung-kiefer-80485338/",
+        "sku": "80485338",
+        "category": "stool",
+        "started_at": "2026-11-29T23:42:40.543675+00:00",
+        "observed_at": "2026-11-29T23:42:41.414154+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:b78fdd3bd8da1a420f9a27e9b5b99cfe9a639c05a56c38b24b83e77d9d8e29d4",
+        "bytes": 1159559
+      },
+      "manuals": [
+        {
+          "sku": "80485338",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/perjohan-hocker-mit-aufbewahrung-kiefer__AA-2242616-4-2.pdf",
+          "started_at": "2026-11-29T23:43:32.058366+00:00",
+          "observed_at": "2026-11-29T23:43:32.284953+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:43:32 GMT",
+          "content_type": "application/pdf",
+          "bytes": 1048273,
+          "sha256": "sha256:a1e0bece625ed3e3ca52ef0a3354a9dca56c8dc153b053f26ef43d56e888c6a7",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-audit-2026-11-30/80485338-AA-2242616-4-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Front is the open49cm seating/storage side. Single standalone stool with contents contained within the outer body envelope; no desk/table pairing, translation, projecting storage or storage-capacity guarantee.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_80485338",
+        "url": "https://www.ikea.com/de/de/images/products/perjohan-hocker-mit-aufbewahrung-kiefer__1018243_pe831131_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.766495+00:00",
+        "observed_at": "2026-11-29T23:50:05.875238+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:05 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 183294,
+        "sha256": "sha256:8b5cdb3ef9eeca243482478a76f13140433ae185302272eb1933277f2a2dbbdd"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_80485338.json",
+      "candidate_sha256": "sha256:2d72cc9277cea22f7d3b9d7d96a74f369b47582ac06816506c48abafcf8e53ca"
+    },
+    {
+      "product_id": "ikea_79010614",
+      "category": "sofa",
+      "raw_candidate_path": ".roomcraft-cache/expansion-audit-2026-11-30/ikea_79010614.json",
+      "raw_candidate_sha256": "sha256:b90f07c91091772ff495559d22b18c351f2a41409c3a648ab5c8e131100e5799",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-vissle-grau-s79010614/",
+        "sku": "79010614",
+        "category": "sofa",
+        "started_at": "2026-11-29T23:42:40.755494+00:00",
+        "observed_at": "2026-11-29T23:42:41.716150+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:3d425589ed3d37d7dca7936ca1114015eaaa37b00b9d98f3c6d37e562ca7feda",
+        "bytes": 1188873
+      },
+      "manuals": [
+        {
+          "sku": "79010614",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-bezug-2er-sofa-vissle-grau__AA-2036961-2-2.pdf",
+          "started_at": "2026-11-29T23:43:32.190128+00:00",
+          "observed_at": "2026-11-29T23:43:32.331475+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:43:32 GMT",
+          "content_type": "application/pdf",
+          "bytes": 311955,
+          "sha256": "sha256:3bd4b647b37c69f767ad05827711f106bd3c36af0ea1e9c04d583547e4676eb0",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-audit-2026-11-30/79010614-AA-2036961-2-2.pdf"
+        },
+        {
+          "sku": "79010614",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-gestell-2er-sofa-weisspolster__AA-133006-3-2.pdf",
+          "started_at": "2026-11-29T23:43:32.946552+00:00",
+          "observed_at": "2026-11-29T23:43:33.174034+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:43:33 GMT",
+          "content_type": "application/pdf",
+          "bytes": 339791,
+          "sha256": "sha256:72b58b121081310a9dda5dfd7eff9446077cd2268b20ae384a4904ae2963450e",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-audit-2026-11-30/79010614-AA-133006-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Local front is the open180cm seating edge opposite the backrest. One stationary sofa with front approach; no chair-style pull-back, sleeper, recline or removable-cover maintenance envelope.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_79010614",
+        "url": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-vissle-grau__1576907_pe1032801_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.781301+00:00",
+        "observed_at": "2026-11-29T23:50:05.896134+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:05 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 98459,
+        "sha256": "sha256:c7896e1954570f2965dcae755a17b42bf5f791a472e8fc1b49ca20b12004ceef"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_79010614.json",
+      "candidate_sha256": "sha256:9ad60cad7893a3dd48f6d3eb203171592ee9005a21f5e860c0a4c8b7eb5241a6"
+    },
+    {
+      "product_id": "ikea_10608130",
+      "category": "stool",
+      "raw_candidate_path": ".roomcraft-cache/expansion-intake-2026-11-30/ikea_10608130.json",
+      "raw_candidate_sha256": "sha256:f2cc87534da7dfbc8790585cd8df8b91cc00e2bac24c930f52b784e7fb801e99",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/kyrre-hocker-elfenbeinweiss-10608130/",
+        "sku": "10608130",
+        "category": "stool",
+        "started_at": "2026-11-29T23:46:22.542165+00:00",
+        "observed_at": "2026-11-29T23:46:23.661731+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:dc4142ed7e6985e40b9b6c01a7c287dcf0717ace65e1860eff72a8035677ad28",
+        "bytes": 1159555
+      },
+      "manuals": [
+        {
+          "sku": "10608130",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/kyrre-hocker-elfenbeinweiss__AA-2118871-4-2.pdf",
+          "started_at": "2026-11-29T23:46:36.115847+00:00",
+          "observed_at": "2026-11-29T23:46:36.280248+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:36 GMT",
+          "content_type": "application/pdf",
+          "bytes": 656464,
+          "sha256": "sha256:ef9fa2a0bda7ee6c37ccea96849342ca573c99e79ae2336ce59ea65e3e22b3a4",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/10608130-AA-2118871-4-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "One unstacked standalone stool, approach from the declared local front edge of the42x48cm rectangular envelope. Stackability does not authorize a stacked solver configuration. Translation under a desk/table, legroom, turning and simultaneous passage are not represented.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_10608130",
+        "url": "https://www.ikea.com/de/de/images/products/kyrre-hocker-elfenbeinweiss__1402126_pe969107_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.896256+00:00",
+        "observed_at": "2026-11-29T23:50:05.984072+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 47104,
+        "sha256": "sha256:f24c8011c2755ad3480c1173f4dda783904960c16a85a4f956ec7e96a5b1bd99"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_10608130.json",
+      "candidate_sha256": "sha256:9210e82060355d648629d93e0e63cfc48a5c6adb05f15d6973ebf2d04b2413b0"
+    },
+    {
+      "product_id": "ikea_79561663",
+      "category": "sofa",
+      "raw_candidate_path": ".roomcraft-cache/expansion-intake-2026-11-30/ikea_79561663.json",
+      "raw_candidate_sha256": "sha256:87ee1671ca02e96d3eb5533aacbafc11e80155ac1d7c06376a46726805db038c",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-vissle-gruen-s79561663/",
+        "sku": "79561663",
+        "category": "sofa",
+        "started_at": "2026-11-29T23:46:22.546227+00:00",
+        "observed_at": "2026-11-29T23:46:23.658326+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:a79ad16f92afea0a09f97b170e0480214974e633a2306b3a14bb354bf0992bcf",
+        "bytes": 1181627
+      },
+      "manuals": [
+        {
+          "sku": "79561663",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-bezug-2er-sofa-vissle-gruen__AA-2036961-2-2.pdf",
+          "started_at": "2026-11-29T23:46:36.116307+00:00",
+          "observed_at": "2026-11-29T23:46:36.258510+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:36 GMT",
+          "content_type": "application/pdf",
+          "bytes": 311955,
+          "sha256": "sha256:3bd4b647b37c69f767ad05827711f106bd3c36af0ea1e9c04d583547e4676eb0",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/79561663-AA-2036961-2-2.pdf"
+        },
+        {
+          "sku": "79561663",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-gestell-2er-sofa-weisspolster__AA-133006-3-2.pdf",
+          "started_at": "2026-11-29T23:46:36.791304+00:00",
+          "observed_at": "2026-11-29T23:46:36.926620+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:36 GMT",
+          "content_type": "application/pdf",
+          "bytes": 339791,
+          "sha256": "sha256:72b58b121081310a9dda5dfd7eff9446077cd2268b20ae384a4904ae2963450e",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/79561663-AA-133006-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Local front is the open180cm seating edge opposite the backrest. One stationary sofa with front approach; no chair-style pull-back, sleeper, recline or removable-cover maintenance envelope.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_79561663",
+        "url": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-vissle-gruen__1577876_pe1033622_s5.jpg",
+        "started_at": "2026-11-29T23:50:05.909770+00:00",
+        "observed_at": "2026-11-29T23:50:06.025021+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 84071,
+        "sha256": "sha256:596791a6ac35dbe02707a8c18c65a9a76a7842eea0479ae951ed17bb82cb3b75"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_79561663.json",
+      "candidate_sha256": "sha256:8e9f0d2975b634192c1dffe40c9506f0f6fb16c20973fe90094fdd42d12b499d"
+    },
+    {
+      "product_id": "ikea_89625202",
+      "category": "sofa",
+      "raw_candidate_path": ".roomcraft-cache/expansion-intake-2026-11-30/ikea_89625202.json",
+      "raw_candidate_sha256": "sha256:a5331d9bd21567f3fe4dc6e1b57e23df0c5e44a67c6eff5468df1cd982214ca8",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/klippan-2er-sofa-grimsmala-schwarz-beige-s89625202/",
+        "sku": "89625202",
+        "category": "sofa",
+        "started_at": "2026-11-29T23:46:23.766929+00:00",
+        "observed_at": "2026-11-29T23:46:24.871786+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:063a5cacb2cf4d04109589128b156e27471e58ba4d7981a2a61a5e6b17b934e5",
+        "bytes": 1268309
+      },
+      "manuals": [
+        {
+          "sku": "89625202",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-bezug-2er-sofa-grimsmala-schwarz-beige__AA-2036961-2-2.pdf",
+          "started_at": "2026-11-29T23:46:37.042467+00:00",
+          "observed_at": "2026-11-29T23:46:37.197674+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:37 GMT",
+          "content_type": "application/pdf",
+          "bytes": 311955,
+          "sha256": "sha256:3bd4b647b37c69f767ad05827711f106bd3c36af0ea1e9c04d583547e4676eb0",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/89625202-AA-2036961-2-2.pdf"
+        },
+        {
+          "sku": "89625202",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/klippan-gestell-2er-sofa-weisspolster__AA-133006-3-2.pdf",
+          "started_at": "2026-11-29T23:46:37.596327+00:00",
+          "observed_at": "2026-11-29T23:46:37.729884+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:37 GMT",
+          "content_type": "application/pdf",
+          "bytes": 339791,
+          "sha256": "sha256:72b58b121081310a9dda5dfd7eff9446077cd2268b20ae384a4904ae2963450e",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/89625202-AA-133006-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Local front is the open180cm seating edge opposite the backrest. One stationary sofa with front approach; no chair-style pull-back, sleeper, recline or removable-cover maintenance envelope.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_89625202",
+        "url": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-grimsmala-schwarz-beige__1545383_pe1019727_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.008718+00:00",
+        "observed_at": "2026-11-29T23:50:06.119999+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 170613,
+        "sha256": "sha256:f6b9b772444702f696f6abeb63eb1f3b9d2326fd5e24aef77c4baab39cb09b00"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_89625202.json",
+      "candidate_sha256": "sha256:de5737cca637227c4ddb680273b6e38ff798e43f847d044348b1333cba02a1c5"
+    },
+    {
+      "product_id": "ikea_30449908",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-intake-2026-11-30/ikea_30449908.json",
+      "raw_candidate_sha256": "sha256:c7a4c679e17ac70fa443d1696216b9db72f04539349fdd3395f6fb7d60dd79f2",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-beistelltisch-weiss-30449908/",
+        "sku": "30449908",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:46:23.775711+00:00",
+        "observed_at": "2026-11-29T23:46:24.639380+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:bb20edba46cb7675dd07ce5449d44164331cd4555d6d33b64e4c18b6fb1fa9a1",
+        "bytes": 1153791
+      },
+      "manuals": [
+        {
+          "sku": "30449908",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-beistelltisch-weiss__AA-207276-4-1.pdf",
+          "started_at": "2026-11-29T23:46:38.338095+00:00",
+          "observed_at": "2026-11-29T23:46:38.470998+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:38 GMT",
+          "content_type": "application/pdf",
+          "bytes": 240992,
+          "sha256": "sha256:5f8ae60c8e7ac6707df08bcc49b2a5322839153f40c317948d70ab9e5f446025",
+          "complete": true,
+          "pages": 1,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/30449908-AA-207276-4-1.pdf"
+        },
+        {
+          "sku": "30449908",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-beistelltisch-weiss__AA-2606170-1-2.pdf",
+          "started_at": "2026-11-29T23:46:38.408481+00:00",
+          "observed_at": "2026-11-29T23:46:38.649643+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:46:38 GMT",
+          "content_type": "application/pdf",
+          "bytes": 570449,
+          "sha256": "sha256:a8c1a7c41489e7017fa402be06605a551c8397bf3ef0b540bc3ca035039bb5e4",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion-intake-2026-11-30/30449908-AA-2606170-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_30449908",
+        "url": "https://www.ikea.com/de/de/images/products/lack-beistelltisch-weiss__0702210_pe724345_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.037930+00:00",
+        "observed_at": "2026-11-29T23:50:06.120361+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 43617,
+        "sha256": "sha256:ded3e2dd44a75b6824cb8e7a27141517615533846d44415a82a46baf6c5853e0"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_30449908.json",
+      "candidate_sha256": "sha256:004fd0a2ff6805c2a4a2e986fbab5ce582ee5d692b94d25307c3962c1ec779bc"
+    },
+    {
+      "product_id": "ikea_70319028",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_70319028.json",
+      "raw_candidate_sha256": "sha256:b1713aff1309e98ce5566c27a7e8e49eebea4f209313d813437ff8fda4d6ab8d",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-beistelltisch-eicheneff-wlas-70319028/",
+        "sku": "70319028",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:08.183880+00:00",
+        "observed_at": "2026-11-29T23:47:09.248932+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:fd104290970c17bd2647491ee1eebbb0532b667d081cf7f94726e637c9eb8811",
+        "bytes": 1148473
+      },
+      "manuals": [
+        {
+          "sku": "70319028",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-beistelltisch-eicheneff-wlas__AA-207276-4-1.pdf",
+          "started_at": "2026-11-29T23:47:32.997950+00:00",
+          "observed_at": "2026-11-29T23:47:33.287473+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:33 GMT",
+          "content_type": "application/pdf",
+          "bytes": 240992,
+          "sha256": "sha256:5f8ae60c8e7ac6707df08bcc49b2a5322839153f40c317948d70ab9e5f446025",
+          "complete": true,
+          "pages": 1,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/70319028-AA-207276-4-1.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_70319028",
+        "url": "https://www.ikea.com/de/de/images/products/lack-beistelltisch-eicheneff-wlas__0411514_pe570468_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.136279+00:00",
+        "observed_at": "2026-11-29T23:50:06.331067+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 90762,
+        "sha256": "sha256:02e0cb7bd5d300f6381806f55b588a03cb460cb4ec5b710338e239458f22f6a1"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_70319028.json",
+      "candidate_sha256": "sha256:1b556e5002beb268803af28232e13c34e8a3b84f2aeb53a516ab02dc6b93cf7e"
+    },
+    {
+      "product_id": "ikea_80104268",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_80104268.json",
+      "raw_candidate_sha256": "sha256:aa7c333c05a51f369c30d0380b12e1649b4ef0d358dfd52b526e99cc2b4261ef",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-beistelltisch-schwarzbraun-80104268/",
+        "sku": "80104268",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:08.184962+00:00",
+        "observed_at": "2026-11-29T23:47:09.136073+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:63c9515940797e158f32f5fdf1b8af989ac123acb25b6c16d95500b7a4efd3bf",
+        "bytes": 1143604
+      },
+      "manuals": [
+        {
+          "sku": "80104268",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-beistelltisch-schwarzbraun__AA-207276-4-1.pdf",
+          "started_at": "2026-11-29T23:47:32.998514+00:00",
+          "observed_at": "2026-11-29T23:47:33.294931+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:33 GMT",
+          "content_type": "application/pdf",
+          "bytes": 240992,
+          "sha256": "sha256:5f8ae60c8e7ac6707df08bcc49b2a5322839153f40c317948d70ab9e5f446025",
+          "complete": true,
+          "pages": 1,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/80104268-AA-207276-4-1.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_80104268",
+        "url": "https://www.ikea.com/de/de/images/products/lack-beistelltisch-schwarzbraun__57544_pe163126_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.136418+00:00",
+        "observed_at": "2026-11-29T23:50:06.314223+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 55777,
+        "sha256": "sha256:17db74d78c6bbc1ec5c068c170b74af47a060589ea57f80c19bdfdb756143cd9"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_80104268.json",
+      "candidate_sha256": "sha256:731f3e2e0b05ae99ac8f571fd22af3b2d7e8e2bd38ba8be1e1b1eb63540b1c36"
+    },
+    {
+      "product_id": "ikea_30514791",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_30514791.json",
+      "raw_candidate_sha256": "sha256:3aa628f05c8288ae489e7ad507c0a39f3c82c63def6731a0290e5fbdf2903685",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/lack-beistelltisch-weiss-30514791/",
+        "sku": "30514791",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:09.190896+00:00",
+        "observed_at": "2026-11-29T23:47:10.154119+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:c584a6552674df928ba38ae3c7c86585a0adbd3a5e0942a5b985ea1988fcfee5",
+        "bytes": 1162523
+      },
+      "manuals": [
+        {
+          "sku": "30514791",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/lack-beistelltisch-weiss__AA-2606712-1-2.pdf",
+          "started_at": "2026-11-29T23:47:33.412886+00:00",
+          "observed_at": "2026-11-29T23:47:33.589754+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:33 GMT",
+          "content_type": "application/pdf",
+          "bytes": 570526,
+          "sha256": "sha256:b3f97a64962393a732795e4e133013d4b2d183d1d6f90da77ab2c8551ce3a574",
+          "complete": true,
+          "pages": 4,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/30514791-AA-2606712-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose one open approach edge; for coffee table use the long90cm edge as local front. One standalone table; nesting, stacking, objects projecting past the published body and seated dining/desk use are outside this configuration.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_30514791",
+        "url": "https://www.ikea.com/de/de/images/products/lack-beistelltisch-weiss__1057250_pe848800_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.342810+00:00",
+        "observed_at": "2026-11-29T23:50:06.424621+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 51258,
+        "sha256": "sha256:2a8c61d95c45a5fa469a7e9d7230da16fab67d0921349bb35a0f19299967ac13"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_30514791.json",
+      "candidate_sha256": "sha256:7a75be0db940dba5bec896fbb658af54d2c9f09aba342728439c342ed34807eb"
+    },
+    {
+      "product_id": "ikea_20538721",
+      "category": "open_storage_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_20538721.json",
+      "raw_candidate_sha256": "sha256:3ec653431d18542dc6fc6332885c88eb39ab63e9c5e67921468c0edcd0752b0e",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/holmerud-beistelltisch-dunkelbraun-20538721/",
+        "sku": "20538721",
+        "category": "open_storage_table",
+        "started_at": "2026-11-29T23:47:09.307438+00:00",
+        "observed_at": "2026-11-29T23:47:10.411471+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:99864860cac5b53e9b5b2e8d5913897c7a3ea28d4deec7bfa1d9ed463b196073",
+        "bytes": 1165850
+      },
+      "manuals": [
+        {
+          "sku": "20538721",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/holmerud-beistelltisch-dunkelbraun__AA-2583944-3-2.pdf",
+          "started_at": "2026-11-29T23:47:33.413387+00:00",
+          "observed_at": "2026-11-29T23:47:33.739604+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:33 GMT",
+          "content_type": "application/pdf",
+          "bytes": 2116556,
+          "sha256": "sha256:ffd0182e0ab989c91cdb67ad7b7abfa02464be891cf5b9bac956d59d3534d58f",
+          "complete": true,
+          "pages": 16,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/20538721-AA-2583944-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Local front is the long80cm open shelf face pictured on the cover; raw source length80/width31 maps to canonical width80/depth31. Contents remain within the complete body envelope; approach only, not reach/load/ergonomic certification.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_20538721",
+        "url": "https://www.ikea.com/de/de/images/products/holmerud-beistelltisch-dunkelbraun__1193661_pe901561_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.346969+00:00",
+        "observed_at": "2026-11-29T23:50:06.457828+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 86637,
+        "sha256": "sha256:996d7151b9c4f47aefb1e2f526174120a68816a9ce2fbbef55262883d4853cbb"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20538721.json",
+      "candidate_sha256": "sha256:5c575dd078c2f0736ec2ae2a60615e2d2015be52c751e6e07c5d2cba2e4696fa"
+    },
+    {
+      "product_id": "ikea_40541421",
+      "category": "open_storage_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_40541421.json",
+      "raw_candidate_sha256": "sha256:e85d8ea255b5118daf681d958f8833a0aab6fba84f3210a331b0dccfbe6d4480",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/holmerud-beistelltisch-eichenachbildung-40541421/",
+        "sku": "40541421",
+        "category": "open_storage_table",
+        "started_at": "2026-11-29T23:47:10.208137+00:00",
+        "observed_at": "2026-11-29T23:47:11.067896+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:815e37b988f646d217dd8ac12269462b59a846a6aa7f77b71d04d677e2fb2baf",
+        "bytes": 1158266
+      },
+      "manuals": [
+        {
+          "sku": "40541421",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/holmerud-beistelltisch-eichenachbildung__AA-2583944-3-2.pdf",
+          "started_at": "2026-11-29T23:47:34.053367+00:00",
+          "observed_at": "2026-11-29T23:47:34.386558+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:34 GMT",
+          "content_type": "application/pdf",
+          "bytes": 2116556,
+          "sha256": "sha256:ffd0182e0ab989c91cdb67ad7b7abfa02464be891cf5b9bac956d59d3534d58f",
+          "complete": true,
+          "pages": 16,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/40541421-AA-2583944-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Local front is the long80cm open shelf face pictured on the cover; raw source length80/width31 maps to canonical width80/depth31. Contents remain within the complete body envelope; approach only, not reach/load/ergonomic certification.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_40541421",
+        "url": "https://www.ikea.com/de/de/images/products/holmerud-beistelltisch-eichenachbildung__1193662_pe901564_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.440713+00:00",
+        "observed_at": "2026-11-29T23:50:06.538009+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 128779,
+        "sha256": "sha256:a186d5cabdf76c6b5ca3fb81ca7e6129a468648b101547db6786886b563802a9"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_40541421.json",
+      "candidate_sha256": "sha256:5ac2667196677255c943b63fcf673dd77b39950e77a7ce2f2cfd5a9bee7ce2d7"
+    },
+    {
+      "product_id": "ikea_20569977",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_20569977.json",
+      "raw_candidate_sha256": "sha256:1e41775e7fe4a80ef2fce9a9d6a2cb1721756c958b44c53557b5156893580707",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+        "sku": "20569977",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:10.466571+00:00",
+        "observed_at": "2026-11-29T23:47:11.422246+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:7fe367e76d23394659e075f88361ed3c75c3273f9db052a86b2000c8350c914b",
+        "bytes": 1143350
+      },
+      "manuals": [
+        {
+          "sku": "20569977",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/knarrevik-ablagetisch-schwarz__AA-2547698-1-2.pdf",
+          "started_at": "2026-11-29T23:47:35.044859+00:00",
+          "observed_at": "2026-11-29T23:47:35.399990+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:35 GMT",
+          "content_type": "application/pdf",
+          "bytes": 2767722,
+          "sha256": "sha256:66631f9195fec9ed8329e2c5e0a5095585b82d18d338874fda8a729b779e8fab",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/20569977-AA-2547698-1-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Local front is one open42cm shelf edge. Complete33.5cm source depth is retained and compiler rounds outward to34cm. Contents stay inside the body; not seating.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_20569977",
+        "url": "https://www.ikea.com/de/de/images/products/knarrevik-ablagetisch-schwarz__1255278_pe924478_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.467848+00:00",
+        "observed_at": "2026-11-29T23:50:06.567933+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 85613,
+        "sha256": "sha256:ffb88bdd90cb6a507e74729152873736d27f636735f2329823d6a7f853a611e5"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_20569977.json",
+      "candidate_sha256": "sha256:34e5556b2f130fff76f9279b7e074b9f9595652b3624f6db441b562994f787b8"
+    },
+    {
+      "product_id": "ikea_80619880",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_80619880.json",
+      "raw_candidate_sha256": "sha256:444391fdcc635b4cdbf60307a8a338ac99809a2996fab9f9f0ea136169f5f09d",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-birkenfurnier-80619880/",
+        "sku": "80619880",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:11.120904+00:00",
+        "observed_at": "2026-11-29T23:47:11.951858+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:18bf23dd647e73a54ca635eb0a1545942fbcaeadaa51af6e0b51f33fd502ef20",
+        "bytes": 1145080
+      },
+      "manuals": [
+        {
+          "sku": "80619880",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-beistelltisch-birkenfurnier__AA-2593343-2-2.pdf",
+          "started_at": "2026-11-29T23:47:35.699925+00:00",
+          "observed_at": "2026-11-29T23:47:35.964518+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:35 GMT",
+          "content_type": "application/pdf",
+          "bytes": 1458878,
+          "sha256": "sha256:fa766ff9683f981ba1845dd38f5bbb1278b05cf4e9109257457cda9371159c95",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/80619880-AA-2593343-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_80619880",
+        "url": "https://www.ikea.com/de/de/images/products/borgeby-beistelltisch-birkenfurnier__1472146_pe997462_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.550301+00:00",
+        "observed_at": "2026-11-29T23:50:06.657447+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 106163,
+        "sha256": "sha256:47bdacb8a696cfa796709bed017be7d8e976947bf95b77ed9f9d7a136e9f6fc4"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_80619880.json",
+      "candidate_sha256": "sha256:8aac70d720e7084988b1fff89496c9f9ac5a0e6964cd06eb58afc2f61bab5039"
+    },
+    {
+      "product_id": "ikea_40619882",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_40619882.json",
+      "raw_candidate_sha256": "sha256:6af43462716f0070a43cbb35bc05e0562aef8e1b6b255e6f01a60d98919a1cfe",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/borgeby-beistelltisch-schwarz-40619882/",
+        "sku": "40619882",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:11.484686+00:00",
+        "observed_at": "2026-11-29T23:47:12.495767+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:94ea3151d8315a2036123f79fa6e3a19fbb00d5840eb458440fea50f81082417",
+        "bytes": 1175166
+      },
+      "manuals": [
+        {
+          "sku": "40619882",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-beistelltisch-schwarz__AA-2593343-2-2.pdf",
+          "started_at": "2026-11-29T23:47:36.535904+00:00",
+          "observed_at": "2026-11-29T23:47:36.726613+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:36 GMT",
+          "content_type": "application/pdf",
+          "bytes": 1458878,
+          "sha256": "sha256:fa766ff9683f981ba1845dd38f5bbb1278b05cf4e9109257457cda9371159c95",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/40619882-AA-2593343-2-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_40619882",
+        "url": "https://www.ikea.com/de/de/images/products/borgeby-beistelltisch-schwarz__1472145_pe997463_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.580571+00:00",
+        "observed_at": "2026-11-29T23:50:06.686841+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 104078,
+        "sha256": "sha256:3f45b68191c6dbe8c45e8ce6e53ece0265c00fd104dd150444a2732c7aa53daa"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_40619882.json",
+      "candidate_sha256": "sha256:eb710f7686404ae78d2c7c6cb0f88e03f80cf212c8ab55ee193ba1fa475e148f"
+    },
+    {
+      "product_id": "ikea_30500355",
+      "category": "coffee_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_30500355.json",
+      "raw_candidate_sha256": "sha256:7bf5d9e0ada247749802a2173dad9a26e179b0cc2fcb2b2b5f31c17fbd7f7719",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/borgeby-couchtisch-schwarz-30500355/",
+        "sku": "30500355",
+        "category": "coffee_table",
+        "started_at": "2026-11-29T23:47:12.548853+00:00",
+        "observed_at": "2026-11-29T23:47:13.360031+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:b4eeef0f9b24ac0dc4545111847420bd8256d85a56fada0d6a877e2bf37d65a7",
+        "bytes": 1156912
+      },
+      "manuals": [
+        {
+          "sku": "30500355",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/borgeby-couchtisch-schwarz__AA-2246013-3-2.pdf",
+          "started_at": "2026-11-29T23:47:36.747640+00:00",
+          "observed_at": "2026-11-29T23:47:36.960073+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:37 GMT",
+          "content_type": "application/pdf",
+          "bytes": 269038,
+          "sha256": "sha256:e4027a8411f11aa8c2757288a52c1956e3d3419feef23b71ac62f0d4bc51c19e",
+          "complete": true,
+          "pages": 8,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/30500355-AA-2246013-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Published overall diameter is conservatively enclosed in an equal-width/equal-depth square, not estimated from images. Choose an open inter-leg sector as local front; no geometric gain from the circular shape. Contents remain within the published envelope; not seating.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_30500355",
+        "url": "https://www.ikea.com/de/de/images/products/borgeby-couchtisch-schwarz__0983032_pe815898_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.673980+00:00",
+        "observed_at": "2026-11-29T23:50:06.904489+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 148476,
+        "sha256": "sha256:f141364b4f4e82c316d36dc5139a03fa8b35742bd69184273f94db908ef4cc78"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_30500355.json",
+      "candidate_sha256": "sha256:ab506f6cd178109de8f6eff0b5ab7396dc93f6cdce32114218643056f2eaa363"
+    },
+    {
+      "product_id": "ikea_70609122",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_70609122.json",
+      "raw_candidate_sha256": "sha256:9cfe0b8e643179dd4022877feb42658f49e6c042f6aafaacc42c3bb63204472d",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/aemmaryd-beistelltisch-grau-70609122/",
+        "sku": "70609122",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:13.062286+00:00",
+        "observed_at": "2026-11-29T23:47:14.340671+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:54c43fcc528a5a0c7a21711fc14b3350c94e2189090c5bcd22b6293cbe171593",
+        "bytes": 1131999
+      },
+      "manuals": [
+        {
+          "sku": "70609122",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/aemmaryd-beistelltisch-grau__AA-2583164-3-2.pdf",
+          "started_at": "2026-11-29T23:47:37.481630+00:00",
+          "observed_at": "2026-11-29T23:47:37.721963+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:37 GMT",
+          "content_type": "application/pdf",
+          "bytes": 2562794,
+          "sha256": "sha256:62acc087f0b3ae1b5f128de8e2703a71749ff9e320c5175bde402069d693cf17",
+          "complete": true,
+          "pages": 24,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/70609122-AA-2583164-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose the long59cm open shelf side as local front, mapping source length59/width40 to width59/depth40. Contents remain within the body. Page says max tabletop15kg while linked manual states10kg: preserve discrepancy and apply the lower stated limit10kg pending retailer clarification; no engineering load certification.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_70609122",
+        "url": "https://www.ikea.com/de/de/images/products/aemmaryd-beistelltisch-grau__1447803_pe989267_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.697469+00:00",
+        "observed_at": "2026-11-29T23:50:06.885271+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:06 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 83550,
+        "sha256": "sha256:ef4dd49646995c0b01165675d755c2b6e4b1a44a1ba7ae1be632736854f75f3e"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_70609122.json",
+      "candidate_sha256": "sha256:98e7c25f02d1b2f06ac4a7da85347fcc5639f0faa70ebeeeb7cc5bc6c13480c6"
+    },
+    {
+      "product_id": "ikea_80609126",
+      "category": "side_table",
+      "raw_candidate_path": ".roomcraft-cache/expansion-tables-2026-11-30/ikea_80609126.json",
+      "raw_candidate_sha256": "sha256:f61155c702d76d23e90dd9e5c3cd26710924370e54bf3c38e91016719ae272e1",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/aemmaryd-beistelltisch-weiss-80609126/",
+        "sku": "80609126",
+        "category": "side_table",
+        "started_at": "2026-11-29T23:47:13.410595+00:00",
+        "observed_at": "2026-11-29T23:47:14.668318+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:bc71d829b5ef08dfa7dedd00f881d8f7b30b8841a28ff01c4e5a0044f912cd4d",
+        "bytes": 1220957
+      },
+      "manuals": [
+        {
+          "sku": "80609126",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/aemmaryd-beistelltisch-weiss__AA-2583164-3-2.pdf",
+          "started_at": "2026-11-29T23:47:37.560814+00:00",
+          "observed_at": "2026-11-29T23:47:37.912673+00:00",
+          "status": 200,
+          "http_date": "Sun, 29 Nov 2026 23:47:37 GMT",
+          "content_type": "application/pdf",
+          "bytes": 2562794,
+          "sha256": "sha256:62acc087f0b3ae1b5f128de8e2703a71749ff9e320c5175bde402069d693cf17",
+          "complete": true,
+          "pages": 24,
+          "file": ".roomcraft-cache/expansion-tables-2026-11-30/80609126-AA-2583164-3-2.pdf"
+        }
+      ],
+      "manual_review_scope": "all pages visually reviewed, or exact linked byte-identical manual whose all-page review is retained in this batch",
+      "configuration": "Choose the long59cm open shelf side as local front, mapping source length59/width40 to width59/depth40. Contents remain within the body. Page says max tabletop15kg while linked manual states10kg: preserve discrepancy and apply the lower stated limit10kg pending retailer clarification; no engineering load certification.",
+      "human_review": "pending",
+      "approval": "none",
+      "image": {
+        "product_id": "ikea_80609126",
+        "url": "https://www.ikea.com/de/de/images/products/aemmaryd-beistelltisch-weiss__1447804_pe989266_s5.jpg",
+        "started_at": "2026-11-29T23:50:06.896150+00:00",
+        "observed_at": "2026-11-29T23:50:07.007295+00:00",
+        "status": 200,
+        "http_date": "Sun, 29 Nov 2026 23:50:07 GMT",
+        "content_type": "image/jpeg",
+        "bytes": 76019,
+        "sha256": "sha256:2ba6751124c1b0bd5806c3c4c6e298ba0261b1717483d1136234667d0228e617"
+      },
+      "candidate_path": "data/catalogue/candidates/ikea_80609126.json",
+      "candidate_sha256": "sha256:8ad4b9d829aa444c3e09f279b4860dbcb5eef1be42c58883d525f8c13906af80"
+    }
+  ],
+  "remaining": [
+    "Root policy for declared front human-use approach; source mechanics do not imply zero human space",
+    "Applicable sourced fulfilment/availability under accepted mode",
+    "Content-bound product review after policy/commerce integration",
+    "Actual embeddings for the acquired images",
+    "Human physical/use review remains pending"
+  ]
+}

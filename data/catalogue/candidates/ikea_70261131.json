@@ -1,0 +1,161 @@
+{
+  "id": "ikea_70261131",
+  "retailer_id": "ikea_de",
+  "variant_id": "70261131",
+  "product_url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+  "title": "GERSBY Bücherregal - weiß 60x180 cm",
+  "category": "shelf",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/gersby-buecherregal-weiss__1590290_pe1038929_s5.jpg",
+  "image_sha256": "sha256:dfd0c3b236ab0c5a32911b3a483a13a395fb3e13db0e2b33d5c4c94e495a2bac",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+    "observed_at": "2026-11-28T17:41:56.621998Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"702.611.31\",\"name\":\"GERSBY Bücherregal - weiß 60x180 cm\",\"width\":\"60 cm\",\"depth\":\"24 cm\",\"height\":\"180 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "24",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "180",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"60 cm\",\"depth\":\"24 cm\",\"height\":\"180 cm\"},\"assembled_measurements\":{\"Breite\":\"60 cm\",\"Tiefe\":\"24 cm\",\"Höhe\":\"180 cm\",\"max. Belastung/Regalboden\":\"13 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "29",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"29\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "fixed_allowance",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "fixed_storage_front_approach_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf",
+      "observed_at": "2026-11-28T21:42:59.399771+00:00",
+      "locator": "Official manual AA-987869-12-2; completed review of all 12 pages; parts pp. [7], anchoring pp. [11], configuration pp. [12]; normal-use body mechanisms only; proposed fixed front approach under unapproved policy",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\", \"proposed_human_approach\": {\"prepared_at\": \"2026-11-29T10:37:09.827770+00:00\", \"policy_id\": \"beta_catalogue_policy_proposal_v2\", \"heuristic_id\": \"fixed_storage_front_approach_v1\", \"side\": \"front\", \"allowance_cm\": 60, \"status\": \"Unapproved engineering assumption; not an IKEA measurement or human test.\", \"scope\": \"Single-user retrieval strip in front of the fixed open configuration only. No extra mechanism bound, mounting clearance, body width, standing headroom, accessibility or physical usability is established.\"}}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf",
+    "observed_at": "2026-11-28T21:42:59.399771+00:00",
+    "locator": "Official manual AA-987869-12-2; completed review of all 12 pages; parts pp. [7], anchoring pp. [11], configuration pp. [12]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gersby-buecherregal-weiss__AA-987869-12-2.pdf",
+      "observed_at": "2026-11-28T21:42:59.399771+00:00",
+      "locator": "Official manual AA-987869-12-2; completed review of all 12 pages; parts pp. [7], anchoring pp. [11], configuration pp. [12]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two top L-brackets anchor to the rear wall; fixed frame/back, open shelves. No doors, drawers or hinged extensions appear in the reviewed bare configuration.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+      "observed_at": "2026-11-28T17:41:56.621998+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70261131 / style-review-2026-11-28.json records[66] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261131, field name\",\"value\":\"GERSBY Bücherregal - weiß 60x180 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261131, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70261131, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "27",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "182",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+            "observed_at": "2026-11-28T17:41:56.621998Z",
+            "locator": "#SEC_measurements-packaging / 702.611.31 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"702.611.31\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"27 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"182 cm\",\"Gewicht\":\"19.12 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.12",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/gersby-buecherregal-weiss-70261131/",
+          "observed_at": "2026-11-28T17:41:56.621998Z",
+          "locator": "#SEC_measurements-packaging / 702.611.31 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"702.611.31\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"27 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"182 cm\",\"Gewicht\":\"19.12 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -15,6 +15,7 @@ from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from .commerce import DeliveryContext, PurchaseIdentity
 from .common import Cents, Cm, Id, PositiveCm, Rotation, StrictModel
+from .feng_shui import FengShuiConfig, FengShuiRoomConfig
 from .plan import ItemPlacement, ProductSnapshot, Violation
 
 AccessSide = Literal["front", "left", "back", "right"]
@@ -64,6 +65,7 @@ class VerificationContext(StrictModel):
     pinned_assemblies: dict[Id, list[PurchaseIdentity]] = Field(default_factory=dict)
     access_sides: dict[Id, list[AccessSide]]
     entrance_id: Id
+    feng_shui: FengShuiConfig | FengShuiRoomConfig | None = None
 
     @model_validator(mode="after")
     def _unique_references(self) -> VerificationContext:
@@ -146,6 +148,8 @@ class CheckReport(StrictModel):
 def context_hash(context: VerificationContext) -> str:
     """Bind a result to trusted requirements and the complete constraint policy."""
     data = context.model_dump(mode="json")
+    if data["feng_shui"] is None:
+        del data["feng_shui"]  # Preserve identities when optional spatial preferences are off.
     if data["policy"]["standing_headroom_cm"] is None:
         del data["policy"]["standing_headroom_cm"]
     if data["delivery"] is not None:

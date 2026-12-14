@@ -1,0 +1,463 @@
+{
+  "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+  "catalogue_as_of": "2026-11-30T18:44:53.926427+00:00",
+  "space": {
+    "provider": "google",
+    "model": "gemini-embedding-2",
+    "model_revision": "2",
+    "dimensions": 768,
+    "recipe_id": "image-raw-text-retrieval-v1"
+  },
+  "results": [
+    {
+      "query": {
+        "id": "light-desk",
+        "style": "light-wood desk",
+        "category": "desk",
+        "max_price_cents": 15000,
+        "max_width_cm": 140,
+        "relevant_ids": [
+          "ikea_69416884",
+          "ikea_59417252"
+        ],
+        "label_basis": "Light oak-effect top."
+      },
+      "candidate_count": 4,
+      "top3": [
+        {
+          "product_id": "ikea_59417252",
+          "cosine_similarity": 0.6491907622149218,
+          "unit_price_cents": 4499,
+          "title": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 140x60 cm",
+          "width_cm": "140",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_69416884",
+          "cosine_similarity": 0.648652184673053,
+          "unit_price_cents": 3999,
+          "title": "LAGKAPTEN / ADILS Schreibtisch - Eicheneff wlas/schwarz 120x60 cm",
+          "width_cm": "120",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_90493955",
+          "cosine_similarity": 0.5944403754546804,
+          "unit_price_cents": 2000,
+          "title": "TORALD Schreibtisch - weiß 65x40 cm",
+          "width_cm": "65",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "compact-oak-table",
+        "style": "light oak coffee table",
+        "category": "coffee_table",
+        "max_price_cents": 6000,
+        "max_width_cm": 80,
+        "relevant_ids": [
+          "ikea_40431535",
+          "ikea_90540706"
+        ],
+        "label_basis": "Light oak effect."
+      },
+      "candidate_count": 5,
+      "top3": [
+        {
+          "product_id": "ikea_40431535",
+          "cosine_similarity": 0.6624393478521242,
+          "unit_price_cents": 3999,
+          "title": "LACK Couchtisch - Eicheneff wlas 118x78 cm",
+          "width_cm": "78",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_90540706",
+          "cosine_similarity": 0.6356026919320146,
+          "unit_price_cents": 5999,
+          "title": "HOLMERUD Couchtisch - Eichenachbildung 90x55 cm",
+          "width_cm": "55",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_00104291",
+          "cosine_similarity": 0.6141952964937639,
+          "unit_price_cents": 3999,
+          "title": "LACK Couchtisch - schwarzbraun 118x78 cm",
+          "width_cm": "78",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "white-side-table",
+        "style": "plain white side table",
+        "category": "side_table",
+        "max_price_cents": 1500,
+        "max_width_cm": 55,
+        "relevant_ids": [
+          "ikea_30449908",
+          "ikea_30514791"
+        ],
+        "label_basis": "White finish."
+      },
+      "candidate_count": 5,
+      "top3": [
+        {
+          "product_id": "ikea_30514791",
+          "cosine_similarity": 0.6815588633506805,
+          "unit_price_cents": 699,
+          "title": "LACK Beistelltisch - weiß 35x35 cm",
+          "width_cm": "35",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_30449908",
+          "cosine_similarity": 0.6750300281808379,
+          "unit_price_cents": 999,
+          "title": "LACK Beistelltisch - weiß 55x55 cm",
+          "width_cm": "55",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_80104268",
+          "cosine_similarity": 0.6442040283047419,
+          "unit_price_cents": 999,
+          "title": "LACK Beistelltisch - schwarzbraun 55x55 cm",
+          "width_cm": "55",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "black-chair",
+        "style": "black dining chair",
+        "category": "chair",
+        "max_price_cents": 4000,
+        "max_width_cm": 46,
+        "relevant_ids": [
+          "ikea_00635167",
+          "ikea_30605423",
+          "ikea_60446786"
+        ],
+        "label_basis": "Black finish."
+      },
+      "candidate_count": 7,
+      "top3": [
+        {
+          "product_id": "ikea_60446786",
+          "cosine_similarity": 0.6831733260564553,
+          "unit_price_cents": 3999,
+          "title": "LISABO Stuhl - schwarz",
+          "width_cm": "46",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_00635167",
+          "cosine_similarity": 0.6682118602412259,
+          "unit_price_cents": 3499,
+          "title": "PINNTORP Stuhl - schwarz lasiert/Kiefer",
+          "width_cm": "42",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_30605423",
+          "cosine_similarity": 0.6402092481277709,
+          "unit_price_cents": 1200,
+          "title": "SANDSBERG Stuhl - schwarz",
+          "width_cm": "39",
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "green-sofa",
+        "style": "green fabric two-seat sofa",
+        "category": "sofa",
+        "max_price_cents": 25000,
+        "max_width_cm": 180,
+        "relevant_ids": [
+          "ikea_79561663"
+        ],
+        "label_basis": "Green upholstery."
+      },
+      "candidate_count": 3,
+      "top3": [
+        {
+          "product_id": "ikea_79561663",
+          "cosine_similarity": 0.6924137798903729,
+          "unit_price_cents": 22900,
+          "title": "KLIPPAN 2er-Sofa - Vissle grün",
+          "width_cm": "180",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_79010614",
+          "cosine_similarity": 0.6320000097592394,
+          "unit_price_cents": 22900,
+          "title": "KLIPPAN 2er-Sofa - Vissle grau",
+          "width_cm": "180",
+          "relevant": false
+        },
+        {
+          "product_id": "ikea_89625202",
+          "cosine_similarity": 0.6128533951489871,
+          "unit_price_cents": 24900,
+          "title": "KLIPPAN 2er-Sofa - Grimsmåla schwarz/beige",
+          "width_cm": "180",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "yellow-armchair",
+        "style": "yellow upholstered armchair",
+        "category": "armchair",
+        "max_price_cents": 23000,
+        "max_width_cm": 82,
+        "relevant_ids": [
+          "ikea_00613165"
+        ],
+        "label_basis": "Yellow upholstery."
+      },
+      "candidate_count": 2,
+      "top3": [
+        {
+          "product_id": "ikea_00613165",
+          "cosine_similarity": 0.6752013521671253,
+          "unit_price_cents": 22900,
+          "title": "STRANDMON Ohrensessel - Tibbleby gelb",
+          "width_cm": "82",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_20343224",
+          "cosine_similarity": 0.5961988665160547,
+          "unit_price_cents": 17900,
+          "title": "STRANDMON Ohrensessel - Nordvalla dunkelgrau",
+          "width_cm": "82",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "storage-stool",
+        "style": "wooden stool with built-in storage",
+        "category": "stool",
+        "max_price_cents": 3000,
+        "max_width_cm": 50,
+        "relevant_ids": [
+          "ikea_80485338"
+        ],
+        "label_basis": "Catalogue title explicitly states built-in storage."
+      },
+      "candidate_count": 3,
+      "top3": [
+        {
+          "product_id": "ikea_80485338",
+          "cosine_similarity": 0.679669229705522,
+          "unit_price_cents": 2999,
+          "title": "PERJOHAN Hocker mit Aufbewahrung - Kiefer",
+          "width_cm": "49",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_60416925",
+          "cosine_similarity": 0.6152752560298547,
+          "unit_price_cents": 1999,
+          "title": "KYRRE Hocker - Birke",
+          "width_cm": "42",
+          "relevant": false
+        },
+        {
+          "product_id": "ikea_10608130",
+          "cosine_similarity": 0.5952018298503736,
+          "unit_price_cents": 1999,
+          "title": "KYRRE Hocker - elfenbeinweiß",
+          "width_cm": "42",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "brass-lamp",
+        "style": "brass floor lamp with a white shade",
+        "category": "floor_lamp",
+        "max_price_cents": 6000,
+        "max_width_cm": 40,
+        "relevant_ids": [
+          "ikea_00321317"
+        ],
+        "label_basis": "Brass and white finish."
+      },
+      "candidate_count": 5,
+      "top3": [
+        {
+          "product_id": "ikea_00321317",
+          "cosine_similarity": 0.7013356887195368,
+          "unit_price_cents": 4498,
+          "title": "ÅRSTID Standleuchte - Messing/weiß",
+          "width_cm": "36",
+          "relevant": true
+        },
+        {
+          "product_id": "ikea_60163862",
+          "cosine_similarity": 0.6563375391019725,
+          "unit_price_cents": 4498,
+          "title": "ÅRSTID Standleuchte - vernickelt/weiß",
+          "width_cm": "36",
+          "relevant": false
+        },
+        {
+          "product_id": "ikea_10430368",
+          "cosine_similarity": 0.6437008342677375,
+          "unit_price_cents": 979,
+          "title": "BARLAST Standleuchte - schwarz/weiß 150 cm",
+          "width_cm": "34",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "red-side-table",
+        "style": "red side table",
+        "category": "side_table",
+        "max_price_cents": 8000,
+        "max_width_cm": 55,
+        "relevant_ids": [],
+        "label_basis": "No side table has a documented red finish."
+      },
+      "candidate_count": 7,
+      "top3": [
+        {
+          "product_id": "ikea_40619882",
+          "cosine_similarity": 0.6264427409820624,
+          "unit_price_cents": 7999,
+          "title": "BORGEBY Beistelltisch - schwarz 46 cm",
+          "width_cm": "46",
+          "relevant": false
+        },
+        {
+          "product_id": "ikea_80104268",
+          "cosine_similarity": 0.6127147411945781,
+          "unit_price_cents": 999,
+          "title": "LACK Beistelltisch - schwarzbraun 55x55 cm",
+          "width_cm": "55",
+          "relevant": false
+        },
+        {
+          "product_id": "ikea_80619880",
+          "cosine_similarity": 0.6094517347997781,
+          "unit_price_cents": 7999,
+          "title": "BORGEBY Beistelltisch - Birkenfurnier 46 cm",
+          "width_cm": "46",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "id": "too-narrow-desk",
+        "style": "light-wood desk",
+        "category": "desk",
+        "max_price_cents": 15000,
+        "max_width_cm": 60,
+        "relevant_ids": [],
+        "label_basis": "No desk meets the width ceiling."
+      },
+      "candidate_count": 0,
+      "top3": []
+    }
+  ],
+  "provider_calls": [
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.3094219170016004,
+      "input_tokens": 21,
+      "accounted_usd": "0.0000042",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.28899079200346023,
+      "input_tokens": 21,
+      "accounted_usd": "0.0000042",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.280904917002772,
+      "input_tokens": 21,
+      "accounted_usd": "0.0000042",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.31417599999986123,
+      "input_tokens": 20,
+      "accounted_usd": "0.000004",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.3673415000012028,
+      "input_tokens": 23,
+      "accounted_usd": "0.0000046",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.3103765830019256,
+      "input_tokens": 20,
+      "accounted_usd": "0.000004",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.3134250000002794,
+      "input_tokens": 24,
+      "accounted_usd": "0.0000048",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.29030608299945015,
+      "input_tokens": 24,
+      "accounted_usd": "0.0000048",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.2690541249976377,
+      "input_tokens": 20,
+      "accounted_usd": "0.000004",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "input_kind": "text",
+      "outcome": "ok",
+      "elapsed_s": 0.31325187499896856,
+      "input_tokens": 21,
+      "accounted_usd": "0.0000042",
+      "cost_basis": "reported_tokens"
+    }
+  ]
+}

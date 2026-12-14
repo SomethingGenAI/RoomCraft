@@ -1,5 +1,13 @@
 """RoomCraft shared room/plan schema (v1). Pydantic models are the source of truth."""
 
+from .alternatives import AlternativeSearchLimits, AlternativeSearchResult, CheaperAlternative
+from .catalogue import CatalogueFile, CatalogueValidation
+from .catalogue_api import (
+    CatalogueProductView,
+    CatalogueView,
+    StyleRecommendationsRequest,
+    StyleRecommendationsResponse,
+)
 from .checking import CheckPolicy, CheckReport, InputIssue, VerificationContext
 from .commerce import (
     DeliveryBasketLine,
@@ -9,7 +17,32 @@ from .commerce import (
     DeliverySummary,
 )
 from .common import SCHEMA_VERSION, Placement, Point, footprint
+from .embeddings import EmbeddingSpace, EmbeddingVector, RankedProduct, RankingResult
+from .feng_shui import (
+    FengShuiBed,
+    FengShuiConfig,
+    FengShuiFacts,
+    FengShuiRelationship,
+    FengShuiReport,
+    FengShuiRoomConfig,
+    FengShuiRoomFacts,
+    FengShuiRoomPolicy,
+    FengShuiRoomReport,
+    FengShuiRoomRuleResult,
+    FengShuiRuleResult,
+    FengShuiTarget,
+)
 from .installation import WallAnchoring, WallAnchorPermission
+from .intake import CatalogueTerms, IntakeRequest, IntakeResponse, WishProfile
+from .media import (
+    CatalogueMedia,
+    ImageGrantSubject,
+    ImagePermissionGrant,
+    ImageRights,
+    PhotoReference,
+    ProductMedia,
+    VariantGroup,
+)
 from .plan import (
     CatalogueItem,
     ItemPlacement,
@@ -24,6 +57,26 @@ from .plan import (
     compute_input_hash,
     is_verification_current,
 )
+from .planning import (
+    ManualCatalogueItem,
+    ManualPlanDraft,
+    ManualPlanRequest,
+    OwnedItemInfo,
+    PlanDestination,
+    PlanRequest,
+    PlanResponse,
+    PlanStatus,
+    PreviousPlan,
+    ShoppingLine,
+)
+from .recommendations import (
+    CatalogueRAGContext,
+    CatalogueRecommendation,
+    CatalogueRecommendationRequest,
+    CatalogueRecommendations,
+    GroundedCatalogueProduct,
+    ProductFeedback,
+)
 from .room import (
     DoorOpening,
     KeepFreeZone,
@@ -36,27 +89,78 @@ from .room import (
 from .solving import RecoveryFeedback, RecoveryResult, RevisionAttempt, SolveLimits, SolveResult
 
 __all__ = [
+    "ManualPlanRequest",
+    "ManualPlanDraft",
+    "ManualCatalogueItem",
+    "CatalogueProductView",
+    "CatalogueView",
+    "StyleRecommendationsRequest",
+    "StyleRecommendationsResponse",
+    "OwnedItemInfo",
+    "PlanDestination",
+    "PlanRequest",
+    "PlanResponse",
+    "PlanStatus",
+    "PreviousPlan",
+    "ShoppingLine",
     "SCHEMA_VERSION",
+    "AlternativeSearchLimits",
+    "AlternativeSearchResult",
+    "CheaperAlternative",
     "CatalogueItem",
+    "CatalogueFile",
+    "CatalogueMedia",
+    "CatalogueRecommendation",
+    "CatalogueRecommendationRequest",
+    "CatalogueRecommendations",
+    "CatalogueRAGContext",
+    "CatalogueValidation",
     "CheckPolicy",
     "CheckReport",
+    "CatalogueTerms",
+    "IntakeRequest",
+    "IntakeResponse",
+    "WishProfile",
     "DoorOpening",
     "DeliveryBasketLine",
     "DeliveryContext",
     "DeliveryOrder",
     "DeliveryRule",
     "DeliverySummary",
+    "FengShuiBed",
+    "FengShuiConfig",
+    "FengShuiFacts",
+    "FengShuiReport",
+    "FengShuiRuleResult",
+    "FengShuiTarget",
+    "FengShuiRelationship",
+    "FengShuiRoomConfig",
+    "FengShuiRoomFacts",
+    "FengShuiRoomPolicy",
+    "FengShuiRoomReport",
+    "FengShuiRoomRuleResult",
+    "EmbeddingSpace",
+    "EmbeddingVector",
     "ItemPlacement",
     "InputIssue",
+    "ImageRights",
+    "ImageGrantSubject",
+    "ImagePermissionGrant",
+    "GroundedCatalogueProduct",
     "KeepFreeZone",
     "Obstacle",
     "OwnedItem",
     "OwnedRef",
     "Placement",
+    "PhotoReference",
     "Plan",
     "Point",
     "Preference",
     "ProductSnapshot",
+    "ProductMedia",
+    "ProductFeedback",
+    "RankedProduct",
+    "RankingResult",
     "RecoveryFeedback",
     "RecoveryResult",
     "RevisionAttempt",
@@ -66,6 +170,7 @@ __all__ = [
     "SolveResult",
     "Verification",
     "VerificationContext",
+    "VariantGroup",
     "Violation",
     "WindowOpening",
     "WallAnchoring",

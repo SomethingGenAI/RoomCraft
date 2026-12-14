@@ -1,0 +1,178 @@
+{
+  "id": "ikea_40301223",
+  "retailer_id": "ikea_de",
+  "variant_id": "40301223",
+  "product_url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+  "title": "BRIMNES Bücherregal - schwarz 60x190 cm",
+  "category": "shelf",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/brimnes-buecherregal-schwarz__1590307_pe1038946_s5.jpg",
+  "image_sha256": "sha256:ccadc443c8ded29fde39b0f9d4afae2b8cf0e78990e8d00329c47068857d2b59",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+    "observed_at": "2026-11-28T17:41:55.209364Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"403.012.23\",\"name\":\"BRIMNES Bücherregal - schwarz 60x190 cm\",\"width\":\"60 cm\",\"depth\":\"35 cm\",\"height\":\"190 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "60",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "35",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "190",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"60 cm\",\"depth\":\"35 cm\",\"height\":\"190 cm\"},\"assembled_measurements\":{\"Breite\":\"60 cm\",\"Tiefe\":\"35 cm\",\"Höhe\":\"190 cm\",\"max. Belastung/Regalboden\":\"18 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "79.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"79.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-schwarz__AA-1357641-10-2.pdf",
+    "observed_at": "2026-11-28T21:42:49.960983+00:00",
+    "locator": "Official manual AA-1357641-10-2; completed review of all 28 pages; parts pp. [6, 7], anchoring pp. [19], configuration pp. [17, 18, 20, 21, 22, 23, 24, 25, 26]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone shelf body and shelves, with two supplied drawers.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Bitte beachten, dass zwischen der Oberseite des Möbelstücks und der Decke genügend Platz sein muss, damit das Produkt an der Wand verankert werden kann. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-buecherregal-schwarz__AA-1357641-10-2.pdf",
+      "observed_at": "2026-11-28T21:42:49.960983+00:00",
+      "locator": "Official manual AA-1357641-10-2; completed review of all 28 pages; parts pp. [6, 7], anchoring pp. [19], configuration pp. [17, 18, 20, 21, 22, 23, 24, 25, 26]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone shelf body and shelves, with two supplied drawers.\", \"mechanism\": \"straight_forward_drawers_on_roller_runners\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel; drawer handles and travel are on that same front.\", \"hardware_method\": \"Two top L-brackets anchor to the rear wall. Upper open shelves and two lower drawers are part of the supplied configuration; the drawer boxes travel forwards on paired roller runners.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+      "observed_at": "2026-11-28T17:41:55.209364+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 40301223 / style-review-2026-11-28.json records[42] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40301223, field name\",\"value\":\"BRIMNES Bücherregal - schwarz 60x190 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40301223, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 40301223, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "36",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "87",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+            "observed_at": "2026-11-28T17:41:55.209364Z",
+            "locator": "#SEC_measurements-packaging / 403.012.23 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"403.012.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"36 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"87 cm\",\"Gewicht\":\"16.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "16.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+          "observed_at": "2026-11-28T17:41:55.209364Z",
+          "locator": "#SEC_measurements-packaging / 403.012.23 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"403.012.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"36 cm\",\"Höhe\":\"11 cm\",\"Länge\":\"87 cm\",\"Gewicht\":\"16.10 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "36",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+            "observed_at": "2026-11-28T17:41:55.209364Z",
+            "locator": "#SEC_measurements-packaging / 403.012.23 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"403.012.23\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"36 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"25.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-buecherregal-schwarz-40301223/",
+          "observed_at": "2026-11-28T17:41:55.209364Z",
+          "locator": "#SEC_measurements-packaging / 403.012.23 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"403.012.23\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"36 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"25.60 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

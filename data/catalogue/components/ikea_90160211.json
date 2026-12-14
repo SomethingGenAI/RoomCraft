@@ -1,0 +1,127 @@
+{
+  "id": "ikea_90160211",
+  "retailer_id": "ikea_de",
+  "variant_id": "90160211",
+  "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+  "title": "LURÖY Federholzrahmen 90x200 cm",
+  "category": "bed_slats",
+  "style_tags": [],
+  "image_url": "https://www.ikea.com/de/de/images/products/luroey-federholzrahmen__0268301_pe406268_s5.jpg",
+  "image_sha256": null,
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+    "observed_at": "2026-11-28T19:05:14.519791Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"901.602.11\",\"name\":\"LURÖY Federholzrahmen 90x200 cm\",\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "90",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "200",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "4",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+      "observed_at": "2026-11-28T19:05:14.519791Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"90 cm\",\"depth\":\"200 cm\",\"height\":\"4 cm\"},\"assembled_measurements\":{\"Länge\":\"200 cm\",\"Breite\":\"90 cm\",\"Höhe\":\"4 cm\",\"Matratzenlänge\":\"200 cm\",\"Matratzenbreite\":\"90 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "25",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+      "observed_at": "2026-11-28T19:05:14.519791Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"25\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "available",
+    "postal_codes": [
+      "80331"
+    ],
+    "evidence": {
+      "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+      "observed_at": "2026-11-28T22:51:05.415000Z",
+      "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+      "excerpt": "{\"response_sha256\":\"sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2\",\"acquired_at\":\"2026-11-28T22:51:17+00:00\",\"response_timestamp\":\"2026-11-28T22:51:05.415000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90160211\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-05-27T12:48:08.309000Z\"},\"updateDateTime\":\"2026-10-30T08:25:17.527000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": null,
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+      "observed_at": "2026-11-28T19:05:14.519791Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Passend für ein 90x200 cm großes Bettgestell oder ein 180x200 cm großes Bettgestell, wenn man zwei verwendet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+      "observed_at": "2026-11-28T19:05:14.519791Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Federholzrahmen ist für Bettgestelle aus dem Sortiment von IKEA ausgelegt. Bei Verwendung in anderen Bettgestellen bitte auf die Konstruktion achten.\""
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "26",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "90",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "6.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+          "observed_at": "2026-11-28T19:05:14.519791Z",
+          "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

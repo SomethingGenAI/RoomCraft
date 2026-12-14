@@ -1,0 +1,257 @@
+{
+  "id": "ikea_29481659",
+  "retailer_id": "ikea_de",
+  "variant_id": "29481659",
+  "product_url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+  "title": "KALLAX / LAGKAPTEN Schreibtischkombination - weiß 77x159x147 cm",
+  "category": "desk",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/kallax-lagkapten-schreibtischkombination-weiss__1090539_pe862076_s5.jpg",
+  "image_sha256": "sha256:5c8ee168ce9442acb5c9f55e6cc57ce6f5472d97e0a2a2a4029a16dfc746897f",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+    "observed_at": "2026-11-28T17:41:09.138335Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"294.816.59\",\"name\":\"KALLAX / LAGKAPTEN Schreibtischkombination - weiß 77x159x147 cm\",\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "76.5",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "159",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "146.5",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"76.5 cm\",\"depth\":\"159 cm\",\"height\":\"146.5 cm\"},\"assembled_measurements\":{\"Breite\":\"76.5 cm\",\"Tiefe\":\"159 cm\",\"Höhe\":\"146.5 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "109.98",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"109.98\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-09-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Dieses Möbelstück sollte von zwei Personen montiert werden. Der separat erhältliche KALLAX Einsatz ist eine gute Ergänzung. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.991114+00:00",
+      "locator": "pp. 2, 13-30; complete manual pp. 1-36",
+      "excerpt": "Wall fixing mandatory; wall screws/plugs not supplied. Fixed open shelf; upright installation/restraints shown separately from horizontal alternative."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/inlaegg-verbindungsbeschlag__AA-2292955-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.311476+00:00",
+      "locator": "pp. 4-8; complete manual pp. 1-12",
+      "excerpt": "Two legs and rigid bars/brackets screw the top to the upright shelf; not a hinged/folding tabletop."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/olov-bein-verstellbar-weiss__AA-837959-10-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.371491+00:00",
+      "locator": "pp. 5-8; complete manual pp. 1-8",
+      "excerpt": "Mounting plate fixed to top; height adjusted by rotation and locked."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/kallax-regal-weiss__AA-2703433-1-2.pdf",
+      "observed_at": "2026-11-28T21:40:53.991114+00:00",
+      "locator": "pp. 2, 13-30; complete manual pp. 1-36; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Rigid open eight-cubby KALLAX shelf joined to LAGKAPTEN top by INLAGG bars/brackets, with two height-locking OLOV legs.\", \"configuration\": \"Upright 146.5 cm shelf configuration with open cubbies, listed tabletop/connector kit and two OLOV legs; tabletop height set and legs locked at assembly. Horizontal shelf orientation and optional KALLAX inserts excluded.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Sold combination includes shelf, top, connector kit and two legs. Wall-specific screws/plugs are additional and unresolved; parts completeness does not establish installed usability.\", \"front_and_axes_status\": {\"status\": \"configuration decision pending\", \"source_width_cm\": \"76.5\", \"source_depth_cm\": \"159\", \"source_height_cm\": \"146.5\", \"front\": null, \"normalization_applied\": false, \"interpretation\": \"Source rectangle is shelf-width by projecting-table length. With chair at the free narrow table end, retain 76.5 x 159 and place shelf anchoring behind it. Seating along a long tabletop edge would instead use a 159 x 76.5 rectangle and rotate shelf-anchor/retrieval sides. The product photo establishes this arrangement but does not choose user seating or demonstrate reachability of cubbies obstructed by the tabletop.\"}, \"remaining_mechanism_limit\": \"fixed mechanism evidence supports zero normal mechanism motion; whole usable/anchored configuration remains unresolved\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+      "observed_at": "2026-11-28T17:41:09.138335+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 29481659 / style-review-2026-11-28.json records[29] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 29481659, field name\",\"value\":\"KALLAX / LAGKAPTEN Schreibtischkombination - weiß 77x159x147 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 29481659, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 29481659, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "150",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 802.758.87 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"802.758.87\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"150 cm\",\"Gewicht\":\"20.30 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.30",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+          "observed_at": "2026-11-28T17:41:09.138335Z",
+          "locator": "#SEC_measurements-packaging / 802.758.87 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"802.758.87\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"16 cm\",\"Länge\":\"150 cm\",\"Gewicht\":\"20.30 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "60",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "120",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 104.606.66 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"104.606.66\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "8.76",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+          "observed_at": "2026-11-28T17:41:09.138335Z",
+          "locator": "#SEC_measurements-packaging / 104.606.66 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"104.606.66\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"60 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"120 cm\",\"Gewicht\":\"8.76 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "41",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 505.223.75 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"505.223.75\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"41 cm\",\"Gewicht\":\"0.87 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "0.87",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+          "observed_at": "2026-11-28T17:41:09.138335Z",
+          "locator": "#SEC_measurements-packaging / 505.223.75 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"505.223.75\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"7 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"41 cm\",\"Gewicht\":\"0.87 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "11",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+            "observed_at": "2026-11-28T17:41:09.138335Z",
+            "locator": "#SEC_measurements-packaging / 102.643.02 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"102.643.02\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"11 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"58 cm\",\"Gewicht\":\"1.34 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "1.34",
+          "unit": "kg"
+        },
+        "quantity": 2,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/kallax-lagkapten-schreibtischkombination-weiss-s29481659/",
+          "observed_at": "2026-11-28T17:41:09.138335Z",
+          "locator": "#SEC_measurements-packaging / 102.643.02 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"102.643.02\",\"component_quantity\":2,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"11 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"58 cm\",\"Gewicht\":\"1.34 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

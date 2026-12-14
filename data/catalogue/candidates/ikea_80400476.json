@@ -1,0 +1,184 @@
+{
+  "id": "ikea_80400476",
+  "retailer_id": "ikea_de",
+  "variant_id": "80400476",
+  "product_url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+  "title": "BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm",
+  "category": "wardrobe",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/brimnes-kleiderschrank-2-tuerig-schwarz__0417153_pe574714_s5.jpg",
+  "image_sha256": "sha256:36b1eb2f474898d4d8b52d3c3754d0e3a873dfe37896bdfbcbf40f5036980405",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+    "observed_at": "2026-11-28T17:42:37.327335Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"804.004.76\",\"name\":\"BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm\",\"width\":\"78 cm\",\"depth\":\"50 cm\",\"height\":\"190 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "78",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "50",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "190",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"78 cm\",\"depth\":\"50 cm\",\"height\":\"190 cm\"},\"assembled_measurements\":{\"Breite\":\"78 cm\",\"Tiefe\":\"50 cm\",\"Höhe\":\"190 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "89.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"89.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-10-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+    "observed_at": "2026-11-29T06:51:29.638644+00:00",
+    "locator": "AA-2114674-4-2; PDF pages 29-34; AI visual source interpretation",
+    "excerpt": "Visual interpretation: rod and shelf retrieval is through the two hinged-door/long-handle face, recorded as canonical front. Source width runs across that face and depth front to back. Handle projection and door sweep remain unresolved."
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden (separat erhältlich). Passt gut zu den anderen Produkten der Serie BRIMNES. Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 10 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.638644+00:00",
+      "locator": "AA-2114674-4-2; PDF pages 8-9, 29-34; AI visual source interpretation",
+      "excerpt": "Visual interpretation: two hinged doors with six hinges, two supplied long handles, rod and shelf. Handles are installed on page 32. No drawer or sliding-door mechanism appears in the reviewed construction."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kleiderschrank-2-tuerig-schwarz__AA-2114674-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:29.638644+00:00",
+      "locator": "AA-2114674-4-2; PDF pages 2, 8, 23-28; AI visual source interpretation",
+      "excerpt": "Source conflict retained: the exact product page says wall screws/plugs are separately available; manual page 2 says supplied screws/plugs can be used with most solid/hollow walls, and page 8 depicts them in the hardware list. Pages 23-28 show upright lifting, rear top brackets and above-cabinet tool access. Completeness remains false pending sold-pack/manual applicability and appropriate wall-fixing review; no numeric gap/overhead allowance is established."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+      "observed_at": "2026-11-28T17:42:37.327335+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80400476 / style-review-2026-11-28.json records[76] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80400476, field name\",\"value\":\"BRIMNES Kleiderschrank 2-türig - schwarz 78x50x190 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80400476, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80400476, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "51",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+            "observed_at": "2026-11-28T17:42:37.327335Z",
+            "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"32.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "32.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+          "observed_at": "2026-11-28T17:42:37.327335Z",
+          "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"51 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"32.60 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "49",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "194",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+            "observed_at": "2026-11-28T17:42:37.327335Z",
+            "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"28.10 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "28.10",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/brimnes-kleiderschrank-2-tuerig-schwarz-80400476/",
+          "observed_at": "2026-11-28T17:42:37.327335Z",
+          "locator": "#SEC_measurements-packaging / 804.004.76 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"804.004.76\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"49 cm\",\"Höhe\":\"6 cm\",\"Länge\":\"194 cm\",\"Gewicht\":\"28.10 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

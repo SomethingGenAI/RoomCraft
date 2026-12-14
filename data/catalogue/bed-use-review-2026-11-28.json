@@ -1,0 +1,2364 @@
+{
+  "kind": "unapproved_bed_use_source_review",
+  "reviewed_at": "2026-11-28T22:08:01.183371+00:00",
+  "review_date": "2026-11-28",
+  "reviewed_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "approval": null,
+  "based_on_commit": "cbcf11adc1542c1725f8ab594b685967418e8cf5",
+  "scope": "Exactly all 12 existing bed candidates; evidence-only files. No candidate, component, schema, runtime, shared log, approvals, database or external service records modified.",
+  "counts": {
+    "products": 12,
+    "fixed_frame_without_selected_operating_storage": 6,
+    "storage_or_transforming_configurations": 6,
+    "all_require_additional_purchases": 12,
+    "prior_complete_recipe_referenced": 1,
+    "exact_manual_urls": 27,
+    "total_pdf_pages_available": 387,
+    "assembly_documents_visually_inspected_in_this_review": 16,
+    "entire_assembly_documents_visually_inspected_in_this_review": 4,
+    "previous_full_assembly_review_reused": 1,
+    "candidate_changes": 0,
+    "approvals_created": 0
+  },
+  "interpretation_limits": [
+    "This is research evidence, not a CatalogueFile, schema extension, product approval or import-ready clearance. Unknown fields remain null.",
+    "The exact cached product page/receipt hashes and dates are retained. Official linked manuals were read using GET only; 26 missing documents fetched and one NEIDEN manual reused. Cached pages were not refreshed. Price/availability are dated observations.",
+    "All 387 available PDF pages had text extraction; selected assembly pages were visually inspected, not all 387. Exact scopes below distinguish this review, prior NEIDEN review and text-only care sheets.",
+    "Frame dimensions and mattress sleeping dimensions are not interchangeable with a complete usable bed or a maximum moving envelope. No distances calculated from unscaled diagrams.",
+    "Drawer interior depth is not travel. Wheeled boxes have no intrinsic finite maximum translation; intended extracted positions need a configuration. Nested underbeds, lift lids and extending daybeds require separate envelope modelling.",
+    "Fixed-frame classification is for the selected article configuration; optional boxes are excluded. It is not blanket approval of anchoring, human access, mattress compatibility, comfort or safety.",
+    "80 cm at chosen bed approach sides is only the draft engineering assumption in clearance-heuristics.md. It does not replace manufacturer constraints or bound storage motion. No zero clearance has been assigned.",
+    "Sloped-roof verification needs complete configured furniture/mattress and moving envelope. Furniture fitting under a roof does not establish user sitting-up, standing or storage-retrieval headroom.",
+    "No new mattress SKUs chosen in this review. The one earlier NEIDEN recipe is linked as unapproved evidence; no duplicate component acquisition or price addition.",
+    "Bedding, topper/protector, delivery, assembly service and aftermarket risers are outside the bare sleeping-furniture scope unless explicitly selected; extra height/cost must not be silently ignored when added."
+  ],
+  "source_documents": [
+    {
+      "path": "data/catalogue/clearance-heuristics.md",
+      "sha256": "sha256:af8925c54e2b03176abc8646c989cada54cdb7a3f220ce78593f5e9b2bd889a4"
+    },
+    {
+      "path": "data/catalogue/neiden-assembly-research-2026-11-28.json",
+      "sha256": "sha256:f6a512bf61f8dd3c64e3f963feb0cc0830cd22638565d66758eb3a2a1f191402"
+    },
+    {
+      "path": "data/catalogue/neiden-assembly-research-2026-11-28.md",
+      "sha256": "sha256:39f1be948640aac41f36916b513b58b8b7a580e36ea33fcc4f1342ce2045b218"
+    },
+    {
+      "path": "data/catalogue/mattress-component-reextraction-2026-11-28.json",
+      "sha256": "sha256:3f3931ce3130e24aa59dfb5faeb9b092f8fa6455275d9128035ab64d979c5b1f"
+    }
+  ],
+  "manuals": [
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf",
+      "revision": "AA-2141869-4",
+      "product_ids": [
+        "ikea_00571245"
+      ],
+      "observed_at": "2026-11-28T21:59:37.195089+00:00",
+      "sha256": "sha256:39085250d54635c06f41a293c5ad68fc38265fd0069479fab45a6639e6a82d14",
+      "bytes": 2182686,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/5da57543885500899d7c57a1f54125294a12f139ad6c340ee837bba5ba8ce693.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/5da57543885500899d7c57a1f54125294a12f139ad6c340ee837bba5ba8ce693.receipt.json",
+      "page_count": 16,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed frame; centre beam/support feet and supplied slat installation shown.",
+      "finding_pages": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malm-bettgestell-hoch-weiss__AA-2558683-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/malm-bettgestell-hoch-weiss__AA-2558683-1-2.pdf",
+      "revision": "AA-2558683-1",
+      "product_ids": [
+        "ikea_19175976"
+      ],
+      "observed_at": "2026-11-28T21:59:37.951684+00:00",
+      "sha256": "sha256:5d50945cc428096521d1341d6fdf6bb82299db50ca5fd162140653cd4e1b7dcc",
+      "bytes": 1485044,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/7b596ccfa7468d2cfc1d211222007d6f6e74dff74491e06bba235ae29692257d.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/7b596ccfa7468d2cfc1d211222007d6f6e74dff74491e06bba235ae29692257d.receipt.json",
+      "page_count": 20,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed MALM frame; alternatives for slat bases and separately assembled storage boxes shown. Does not establish drawer travel.",
+      "finding_pages": [
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-732469-8-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-732469-8-2.pdf",
+      "revision": "AA-732469-8",
+      "product_ids": [
+        "ikea_19175976"
+      ],
+      "observed_at": "2026-11-28T21:59:38.630965+00:00",
+      "sha256": "sha256:aa25aefc8f7293bdc8745fc1887e9e091b26f777114c5d5d1bf0f896737b4b97",
+      "bytes": 465205,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/a07d989c043baee0a104ca49bfc3d2d8d9dee0b98a3637d89c00bef7d2de1901.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/a07d989c043baee0a104ca49bfc3d2d8d9dee0b98a3637d89c00bef7d2de1901.receipt.json",
+      "page_count": 12,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Entire document via contact sheet",
+      "visual_findings": "Two boxes, each with four wheels; free rolling out of bed side shown, not a constrained telescopic stroke.",
+      "finding_pages": [
+        3,
+        4,
+        10,
+        11
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/malm-bettgestell-hoch-weiss__AA-2551000-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/malm-bettgestell-hoch-weiss__AA-2551000-2-2.pdf",
+      "revision": "AA-2551000-2",
+      "product_ids": [
+        "ikea_19175976"
+      ],
+      "observed_at": "2026-11-28T21:59:39.316185+00:00",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/d738c7419fb8ae3e0ec9c6436b5877a76ad10dc932b3a10eb19d5dbf72fc98e2.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/d738c7419fb8ae3e0ec9c6436b5877a76ad10dc932b3a10eb19d5dbf72fc98e2.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-2180177-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-2180177-2-2.pdf",
+      "revision": "AA-2180177-2",
+      "product_ids": [
+        "ikea_19175976"
+      ],
+      "observed_at": "2026-11-28T21:59:39.981018+00:00",
+      "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+      "bytes": 829587,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/47e5d9ef475e8682cbb493e8452f8cbab19102d6673f315e7f6266286d0146d1.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/47e5d9ef475e8682cbb493e8452f8cbab19102d6673f315e7f6266286d0146d1.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+      "revision": "AA-2436028-4",
+      "product_ids": [
+        "ikea_19564339"
+      ],
+      "observed_at": "2026-11-28T21:59:40.689122+00:00",
+      "sha256": "sha256:009ecc758beaa24d96e6fef88fa79feb34c2290f70bb1fc10521a6ee10e96f8b",
+      "bytes": 2846834,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/add489cece00f6e08b07095e408b9700db03e5da82f5f6c50b5ba5e8553744ea.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/add489cece00f6e08b07095e408b9700db03e5da82f5f6c50b5ba5e8553744ea.receipt.json",
+      "page_count": 20,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed TÄRNKULLEN frame, centre beam and slat installation shown; separate cover manual.",
+      "finding_pages": [
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bezug-bettgestell-tibbleby-beige-grau__AA-2474818-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bezug-bettgestell-tibbleby-beige-grau__AA-2474818-1-2.pdf",
+      "revision": "AA-2474818-1",
+      "product_ids": [
+        "ikea_19564339"
+      ],
+      "observed_at": "2026-11-28T21:59:41.517751+00:00",
+      "sha256": "sha256:d7432606c228d5594c29a8555c4103eee09123da6759f6d3474200d181eabf8c",
+      "bytes": 1023252,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/9a77298f0d38a9ff0cc85f8ca4ef22795336833ce7308a355bc0169a684a088f.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/9a77298f0d38a9ff0cc85f8ca4ef22795336833ce7308a355bc0169a684a088f.receipt.json",
+      "page_count": 8,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Entire document via contact sheet",
+      "visual_findings": "Textile cover fits headboard and sides; its installation is not an operational lifting mechanism.",
+      "finding_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf",
+      "revision": "AA-2351199-3",
+      "product_ids": [
+        "ikea_19627247"
+      ],
+      "observed_at": "2026-11-28T21:59:42.230378+00:00",
+      "sha256": "sha256:41fad2c0726a59e4309cf48d6ade9303257362e1e44bfbcf8d04d114cdbb1f1b",
+      "bytes": 3321615,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/852cbc1c7aa31c9f76ab7b1b0f401e99f3889b42ff446acdd2e8b7210c3c3f23.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/852cbc1c7aa31c9f76ab7b1b0f401e99f3889b42ff446acdd2e8b7210c3c3f23.receipt.json",
+      "page_count": 16,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed RAMNEFJÄLL frame, beam, cover and slat installation shown.",
+      "finding_pages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2661968-6-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2661968-6-2.pdf",
+      "revision": "AA-2661968-6",
+      "product_ids": [
+        "ikea_20607154"
+      ],
+      "observed_at": "2026-11-28T21:59:43.307643+00:00",
+      "sha256": "sha256:646d3ce76b6abb8c3e92c0ab9c7fb5942fbfb1238ca46364b9530c9953294885",
+      "bytes": 6610880,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/a64385777fb8b9000dc2a3b814b50a93b9f134aea13dd92a4892f782bc8dab3c.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/a64385777fb8b9000dc2a3b814b50a93b9f134aea13dd92a4892f782bc8dab3c.receipt.json",
+      "page_count": 32,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed FÅGELFJÄLLET frame; separately selected slat-base types installed. Diagram does not make them included in this SKU.",
+      "finding_pages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2551000-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2551000-2-2.pdf",
+      "revision": "AA-2551000-2",
+      "product_ids": [
+        "ikea_20607154"
+      ],
+      "observed_at": "2026-11-28T21:59:44.281351+00:00",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/e29ea44bee31280009b4716a436ae7f2e70711fad3be7ca6b099971de1d3165b.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/e29ea44bee31280009b4716a436ae7f2e70711fad3be7ca6b099971de1d3165b.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettgestell-mittelbalken-weiss__AA-2614403-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettgestell-mittelbalken-weiss__AA-2614403-2-2.pdf",
+      "revision": "AA-2614403-2",
+      "product_ids": [
+        "ikea_39626765"
+      ],
+      "observed_at": "2026-11-28T21:59:45.141472+00:00",
+      "sha256": "sha256:79bdb97ce0d0229aba29cf13de341bb612055406166d3e99e263175628200770",
+      "bytes": 3086586,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/94e7fa66c351b7c19d06743e09ef64c341021acb86b4f1f56f33bef3d5fa1ee8.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/94e7fa66c351b7c19d06743e09ef64c341021acb86b4f1f56f33bef3d5fa1ee8.receipt.json",
+      "page_count": 24,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed STORKLINTA frame with centre support; slat installation alternatives shown.",
+      "finding_pages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettkasten-2er-set-weiss__AA-2614642-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettkasten-2er-set-weiss__AA-2614642-3-2.pdf",
+      "revision": "AA-2614642-3",
+      "product_ids": [
+        "ikea_39626765"
+      ],
+      "observed_at": "2026-11-28T21:59:45.884188+00:00",
+      "sha256": "sha256:667316f3e9a8577874b0868a2acf962c28c3f03f53edd1cfc148b395a1356e91",
+      "bytes": 1283660,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/200dc5de8978701bfcfb5a9bbe40222523582119a8cfb8db3502b12f6194c6cb.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/200dc5de8978701bfcfb5a9bbe40222523582119a8cfb8db3502b12f6194c6cb.receipt.json",
+      "page_count": 8,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Entire document via contact sheet",
+      "visual_findings": "Two separate wheeled boxes, four wheels each; pull out by hand; do not step on box. No finite maximum travel stated.",
+      "finding_pages": [
+        3,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/storklinta-bettgestell-mittelbalken-weiss__AA-2551000-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/storklinta-bettgestell-mittelbalken-weiss__AA-2551000-2-2.pdf",
+      "revision": "AA-2551000-2",
+      "product_ids": [
+        "ikea_39626765"
+      ],
+      "observed_at": "2026-11-28T21:59:46.505144+00:00",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/22ba4084c8548a36b78766da809e3ae47b92ac4c0bbb4ef1e8cf089b32347afb.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/22ba4084c8548a36b78766da809e3ae47b92ac4c0bbb4ef1e8cf089b32347afb.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+      "revision": "AA-2044866-4",
+      "product_ids": [
+        "ikea_40395245"
+      ],
+      "observed_at": "2026-11-28T21:19:58.163443+00:00",
+      "sha256": "sha256:220a74d162ea0910b12c3d1f1b2e5e445cac8af6eb2af6d74ca05ba663232f5e",
+      "bytes": 2226621,
+      "cache_path": ".roomcraft-cache/neiden-assembly-2026-11-28/neiden_manual.pdf",
+      "receipt_path": ".roomcraft-cache/neiden-assembly-2026-11-28/neiden_manual.receipt.json",
+      "page_count": 16,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Prior review reused; no pages visually re-inspected here.",
+      "prior_review": "data/catalogue/neiden-assembly-research-2026-11-28.json",
+      "pages_visually_inspected_in_prior_review": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "visual_findings": "Prior NEIDEN research inspected all 16 pages; fixed frame with slat support below headboard maximum. Refer to that review, not a new visual inspection here.",
+      "finding_pages": [
+        1,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/neiden-bettgestell-kiefer__AA-2553522-1-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/neiden-bettgestell-kiefer__AA-2553522-1-2.pdf",
+      "revision": "AA-2553522-1",
+      "product_ids": [
+        "ikea_40395245"
+      ],
+      "observed_at": "2026-11-28T21:59:47.326962+00:00",
+      "sha256": "sha256:cad930a40e329c9c7ab629062ab3a39823695bf2ba6b0c0b3e19ceb07a15d843",
+      "bytes": 729261,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/d044a6d42e2836e0f60040808daf28bfeabd7aeec00908c1b9105960b81c1fde.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/d044a6d42e2836e0f60040808daf28bfeabd7aeec00908c1b9105960b81c1fde.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-bettgestell-mit-schubladen-weiss__AA-473492-22-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-bettgestell-mit-schubladen-weiss__AA-473492-22-2.pdf",
+      "revision": "AA-473492-22",
+      "product_ids": [
+        "ikea_59099136"
+      ],
+      "observed_at": "2026-11-28T21:59:48.058275+00:00",
+      "sha256": "sha256:be58557946b6455b901b608a966bdf346d7488a89bfc427863c2b787eff2c086",
+      "bytes": 3985207,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/10b54d971745ebba34f6f353d7376d4f96c49d3df9697268b0d6ccbae9cae054.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/10b54d971745ebba34f6f353d7376d4f96c49d3df9697268b0d6ccbae9cae054.receipt.json",
+      "page_count": 36,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "BRIMNES has four guided drawers on both long sides; slats/beam and four-drawer installation shown. Last page warns against standing on a pulled-out drawer.",
+      "finding_pages": [
+        25,
+        26,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kopfteil-mit-ablage-weiss__AA-472733-16-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/brimnes-kopfteil-mit-ablage-weiss__AA-472733-16-2.pdf",
+      "revision": "AA-472733-16",
+      "product_ids": [
+        "ikea_59099136"
+      ],
+      "observed_at": "2026-11-28T21:59:48.946334+00:00",
+      "sha256": "sha256:f41821b134219de23b908f8a809f3f4793919397c2052ed51a5e8032a89f787d",
+      "bytes": 1771762,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/89160ce623df6370fa1b747dccbe8a87d1aac28f4cf02d6967a6e5c498f1c51b.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/89160ce623df6370fa1b747dccbe8a87d1aac28f4cf02d6967a6e5c498f1c51b.receipt.json",
+      "page_count": 24,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Headboard tip-over warning requires permanent anchoring; wall fixing shown at pages 19–20. Side shelves shown; exact room/wall anchoring remains unverified.",
+      "finding_pages": [
+        2,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/brimnes-bettgestell-mit-schubladen-weiss__AA-2551000-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/brimnes-bettgestell-mit-schubladen-weiss__AA-2551000-2-2.pdf",
+      "revision": "AA-2551000-2",
+      "product_ids": [
+        "ikea_59099136"
+      ],
+      "observed_at": "2026-11-28T21:59:49.560290+00:00",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/e791440f8b232c9ca244e74a09777ecf8d7318ad87e370ebf0be05f6ced10f7f.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/e791440f8b232c9ca244e74a09777ecf8d7318ad87e370ebf0be05f6ced10f7f.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/brimnes-kopfteil-mit-ablage-weiss__AA-2180177-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/brimnes-kopfteil-mit-ablage-weiss__AA-2180177-2-2.pdf",
+      "revision": "AA-2180177-2",
+      "product_ids": [
+        "ikea_59099136"
+      ],
+      "observed_at": "2026-11-28T21:59:50.162270+00:00",
+      "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+      "bytes": 829587,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/bd5cea846f504cc93424241e8394f820942ae7846002c2340dda415c908652b9.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/bd5cea846f504cc93424241e8394f820942ae7846002c2340dda415c908652b9.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__AA-2281050-4-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__AA-2281050-4-2.pdf",
+      "revision": "AA-2281050-4",
+      "product_ids": [
+        "ikea_80458976"
+      ],
+      "observed_at": "2026-11-28T21:59:51.096658+00:00",
+      "sha256": "sha256:f0dc65a3bef49d5e2048dca7f5cf7e0b42520c5643068b95ed83cb6b670ae960",
+      "bytes": 6761430,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/902f0bd9cdda71154cb540222c816fd13478c6e938a8bcfc4ca1f0e4bb2f677a.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/902f0bd9cdda71154cb540222c816fd13478c6e938a8bcfc4ca1f0e4bb2f677a.receipt.json",
+      "page_count": 40,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Lift platform opens from foot end; p36 requires mattress before operating and lists 180 cm / 60 kg. Pages 37–38 illustrate operating/pinch and body-under-platform warnings. Page 15 shows 20 cm internal assembly positions, NOT room clearance.",
+      "finding_pages": [
+        15,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "pages_also_inspected_individually": [
+        15,
+        36
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+      "revision": "AA-2610597-3",
+      "product_ids": [
+        "ikea_80608122"
+      ],
+      "observed_at": "2026-11-28T21:59:52.118252+00:00",
+      "sha256": "sha256:a04be192fbb79ad858e73ab1c897861f5ae4939a43b8250e99af708c0843edc9",
+      "bytes": 2572255,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/220d878bd29fc06797dfe17a8fb80fa6185938b6a9ef09ea2fc60ad70a923089.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/220d878bd29fc06797dfe17a8fb80fa6185938b6a9ef09ea2fc60ad70a923089.receipt.json",
+      "page_count": 32,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Fixed GULLABERG frame; slat installation shown. Assembly illustrations do not make a slat base included in this SKU.",
+      "finding_pages": [
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/gullaberg-bettgestell-mittelbalken-weiss__AA-2551000-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/gullaberg-bettgestell-mittelbalken-weiss__AA-2551000-2-2.pdf",
+      "revision": "AA-2551000-2",
+      "product_ids": [
+        "ikea_80608122"
+      ],
+      "observed_at": "2026-11-28T21:59:53.013995+00:00",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/4cf811d860f6045be97b70bc7d3bcf6ba9c18cbdcf34b36d353c56f4e57bd12b.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/4cf811d860f6045be97b70bc7d3bcf6ba9c18cbdcf34b36d353c56f4e57bd12b.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slaekt-bettrahmen-weiss__AA-2000760-7-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/slaekt-bettrahmen-weiss__AA-2000760-7-2.pdf",
+      "revision": "AA-2000760-7",
+      "product_ids": [
+        "ikea_89227731"
+      ],
+      "observed_at": "2026-11-28T21:59:53.657951+00:00",
+      "sha256": "sha256:ba76a0af7112aa5bc230c56f26e54d2fc33fe54618752227ad81e6155e38d57e",
+      "bytes": 1721558,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/4a7d066176648cfa971736384319108538978f1b1da8a0316a262f669722091e.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/4a7d066176648cfa971736384319108538978f1b1da8a0316a262f669722091e.receipt.json",
+      "page_count": 12,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Entire document via contact sheet",
+      "visual_findings": "Fixed SLÄKT main frame and slat installation. Separate underbed and wall-gap warning must also be considered.",
+      "finding_pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/slaekt-unterbett-mit-aufbewahrung-weiss__AA-2007924-5-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/slaekt-unterbett-mit-aufbewahrung-weiss__AA-2007924-5-2.pdf",
+      "revision": "AA-2007924-5",
+      "product_ids": [
+        "ikea_89227731"
+      ],
+      "observed_at": "2026-11-28T21:59:54.558310+00:00",
+      "sha256": "sha256:4b574a39ec939205b294081d95a59d40456013b671b4080f7139d130f59c04ad",
+      "bytes": 3305586,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/2523ceee4a72a51b96cb639b24fb1333e8a792dc4abb0c6ff2f1dc564a63985e.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/2523ceee4a72a51b96cb639b24fb1333e8a792dc4abb0c6ff2f1dc564a63985e.receipt.json",
+      "page_count": 24,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "Wheeled underbed contains two guided drawers; slats installed into underbed. Pages 23–24 show wheel locking states and use of underbed with mattress no thicker than 10 cm. No maximum outer operating envelope obtained.",
+      "finding_pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/slaekt-bettrahmen-weiss__AA-2097936-3-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/slaekt-bettrahmen-weiss__AA-2097936-3-2.pdf",
+      "revision": "AA-2097936-3",
+      "product_ids": [
+        "ikea_89227731"
+      ],
+      "observed_at": "2026-11-28T21:59:55.380129+00:00",
+      "sha256": "sha256:b0856997d20537cfc36639482b40ff34ebb04cd175f7d16fbe76f6524ac37136",
+      "bytes": 1609799,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/c5b0390a91ab310d4c9a6c4a10e426c172e4c262598f6d78c989879600300680.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/c5b0390a91ab310d4c9a6c4a10e426c172e4c262598f6d78c989879600300680.receipt.json",
+      "page_count": 2,
+      "pages_visually_inspected_in_this_review": [
+        1
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Page 1, English/German warning; other language sections/pages not individually reviewed.",
+      "visual_findings": "English/German warning: bed-to-wall gap must be strictly below 65 mm or strictly above 230 mm; endpoints are not allowed by these texts.",
+      "finding_pages": [
+        1
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-tagesbettgestell-3-schubladen-weiss__AA-1913852-7-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/assembly_instructions/hemnes-tagesbettgestell-3-schubladen-weiss__AA-1913852-7-2.pdf",
+      "revision": "AA-1913852-7",
+      "product_ids": [
+        "ikea_90349326"
+      ],
+      "observed_at": "2026-11-28T21:59:56.250566+00:00",
+      "sha256": "sha256:e34532ee1784a75f7ae92e58cd25afb020a662885f328629fc4b9ddfd647e9d5",
+      "bytes": 5717094,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/d705edcd86211e14c87f397222b58fb9efafc039a65a6dbc9e6af979fab531bd.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/d705edcd86211e14c87f397222b58fb9efafc039a65a6dbc9e6af979fab531bd.receipt.json",
+      "page_count": 36,
+      "pages_visually_inspected_in_this_review": [
+        1,
+        2,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Selected contact-sheet pages only; unlisted pages not visually reviewed.",
+      "visual_findings": "HEMNES three drawers and connected extending sleeping platform; p34 warns against one-sided pulling, p35 shows sofa/single/extended double configurations. No dimensioned expanded outer footprint or drawer stroke obtained.",
+      "finding_pages": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "url": "https://www.ikea.com/de/de/manuals/hemnes-tagesbettgestell-3-schubladen-weiss__AA-2551000-2-2.pdf",
+      "final_url": "https://www.ikea.com/de/de/manuals/hemnes-tagesbettgestell-3-schubladen-weiss__AA-2551000-2-2.pdf",
+      "revision": "AA-2551000-2",
+      "product_ids": [
+        "ikea_90349326"
+      ],
+      "observed_at": "2026-11-28T21:59:57.209850+00:00",
+      "sha256": "sha256:13de5653ec2990103e58633e1eff801ea59c388d274b5eeb86ccb26bb87e3baa",
+      "bytes": 839975,
+      "cache_path": ".roomcraft-cache/bed-use-review-2026-11-28/dc04db0f24942c5fce5cac8c1d61e17c66af990a0e22cbb71c7c72111a485cb4.pdf",
+      "receipt_path": ".roomcraft-cache/bed-use-review-2026-11-28/dc04db0f24942c5fce5cac8c1d61e17c66af990a0e22cbb71c7c72111a485cb4.receipt.json",
+      "page_count": 1,
+      "pages_visually_inspected_in_this_review": [],
+      "text_extraction": "All pages extracted; targeted English/German constraint search. Extraction is not full visual review.",
+      "inspection_scope": "Text-only care/maintenance sheet; no page visually inspected.",
+      "finding": "Care/maintenance text; no use-envelope quantity adopted."
+    }
+  ],
+  "products": [
+    {
+      "product_id": "ikea_00571245",
+      "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+      "family": "SLATTUM",
+      "candidate_file": "data/catalogue/candidates/ikea_00571245.json",
+      "candidate_sha256": "sha256:c7d9844428a27d2e604bfb664c8a45b6d700574d5d24dba8e23b5790aa9099f5",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+        "final_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+        "observed_at": "2026-11-28T17:43:14.975232+00:00",
+        "sha256": "sha256:03419adc9138d244afaf14dd4336ba79527731186f5acab111d3323457e64bb4",
+        "bytes": 1168685,
+        "cache_path": ".roomcraft-cache/catalogue-pages/6daecd42b1218525ff65ad0708419865d5c0c38b73de71aa59fd9494484670bf.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/6daecd42b1218525ff65ad0708419865d5c0c38b73de71aa59fd9494484670bf.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame",
+        "source_included_summary": "Fixed upholstered frame, slatted base and centre beam.",
+        "included_article_quantities": [
+          {
+            "article_number": "005.712.45",
+            "quantity": 1,
+            "role": "frame, beam and slats sold as one article",
+            "evidence_locator": "#SEC_measurements-packaging / 005.712.45 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "One compatible 140×200 cm mattress; exact SKU/thickness/price not selected."
+        ],
+        "intended_states": [
+          "Fixed 140×200 sleeping surface after adding a mattress. Occupant count/access-side choice is not specified."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 144,
+        "closed_frame_length_cm": 206,
+        "closed_frame_max_height_cm": 85,
+        "mattress_width_cm": 140,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Länge": "206 cm",
+          "Breite": "144 cm",
+          "Fußteilhöhe": "40 cm",
+          "Kopfteilhöhe": "85 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "140 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "No operating storage selected; fixed frame and slat system.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "Fixed furniture does not remove approach/installation requirements; no numeric human-space policy approved."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "99",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:14.975232Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Mit Federholzrahmen und Mittelbalken. Matratze und Bettzeug separat erhältlich. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/slattum-bettgestell-gepolstert-vissle-dunkelgrau__AA-2141869-4-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Confirm complete mattress configuration and maximum assembled height before slope checking."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_19175976",
+      "title": "MALM Bettgestell hoch mit 2 Schubkästen - weiß/Luröy 140x200 cm",
+      "family": "MALM",
+      "candidate_file": "data/catalogue/candidates/ikea_19175976.json",
+      "candidate_sha256": "sha256:862a5aaf2c93860b9d30221add7ff3b57dfed25dbf0de244821496339f7c5ee9",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+        "final_url": "https://www.ikea.com/de/de/p/malm-bettgestell-hoch-mit-2-schubkaesten-weiss-luroey-s19175976/",
+        "observed_at": "2026-11-28T17:43:08.518687+00:00",
+        "sha256": "sha256:0c50e9d82535a15ef10dcb250138bdd8581286fd471fd3ddb1b824a94dd0ef73",
+        "bytes": 1248723,
+        "cache_path": ".roomcraft-cache/catalogue-pages/62614df9b2ca198ad64e5de20754dc5458698c8e918c38195db13e6d1001a93c.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/62614df9b2ca198ad64e5de20754dc5458698c8e918c38195db13e6d1001a93c.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame_with_wheeled_boxes",
+        "source_included_summary": "Frame, SKORVA, one two-box set and two LURÖY slat-base components.",
+        "included_article_quantities": [
+          {
+            "article_number": "602.494.70",
+            "quantity": 1,
+            "role": "MALM frame",
+            "evidence_locator": "#SEC_measurements-packaging / 602.494.70 / Paket 1"
+          },
+          {
+            "article_number": "901.245.34",
+            "quantity": 1,
+            "role": "SKORVA centre beam",
+            "evidence_locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1"
+          },
+          {
+            "article_number": "402.495.41",
+            "quantity": 1,
+            "role": "MALM two-box set",
+            "evidence_locator": "#SEC_measurements-packaging / 402.495.41 / Paket 1"
+          },
+          {
+            "article_number": "501.602.08",
+            "quantity": 2,
+            "role": "LURÖY slat-base component",
+            "evidence_locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "One compatible 140×200 cm mattress; exact SKU/thickness/price not selected."
+        ],
+        "intended_states": [
+          "Fixed 140×200 sleeping surface; two included boxes must have a selected retrieval side and room to roll out."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 156,
+        "closed_frame_length_cm": 209,
+        "closed_frame_max_height_cm": 100,
+        "mattress_width_cm": 140,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Schubladenhöhe (innen)": "15 cm",
+          "Länge": "209 cm",
+          "Breite": "156 cm",
+          "Schubladenbreite (innen)": "97 cm",
+          "Schubladentiefe (innen)": "59 cm",
+          "Fußteilhöhe": "38 cm",
+          "Kopfteilhöhe": "100 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "140 cm",
+          "Höhe": "100 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Two loose wheeled storage boxes, not fixed-stroke telescopic drawers. Pulling them out farther is possible; a bounded intended use position must be specified.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "No complete dimensioned maximum operating envelope established for this exact configuration."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "229",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:08.518687Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Matratze und Bettzeug separat erhältlich. Mit dem LURÖY",
+          "excerpt_truncated": true
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/malm-bettgestell-hoch-weiss__AA-2558683-1-2.pdf",
+        "https://www.ikea.com/de/de/assembly_instructions/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-732469-8-2.pdf",
+        "https://www.ikea.com/de/de/manuals/malm-bettgestell-hoch-weiss__AA-2551000-2-2.pdf",
+        "https://www.ikea.com/de/de/manuals/malm-bettkasten-fuer-bettgestell-hoch-weiss__AA-2180177-2-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Obtain outer box depth and intended fully extracted position, and choose which side(s) the two boxes serve.",
+        "Confirm space for the user beyond the extracted box; internal drawer depth 59 cm is not travel."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_19564339",
+      "title": "TÄRNKULLEN Bettgestell, gepolstert - Tibbleby beige/grau/Luröy 140x200 cm",
+      "family": "TÄRNKULLEN",
+      "candidate_file": "data/catalogue/candidates/ikea_19564339.json",
+      "candidate_sha256": "sha256:2bd9d1a1e1944c20e9f7f835ee84b3e15005e9a6a4ab280029cd52fdfe708cb3",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "final_url": "https://www.ikea.com/de/de/p/taernkullen-bettgestell-gepolstert-tibbleby-beige-grau-luroey-s19564339/",
+        "observed_at": "2026-11-28T17:43:18.355415+00:00",
+        "sha256": "sha256:44fb5007907f34e479cc9aa0d109e569268fbedd1b8bb41eab13a82cb9548450",
+        "bytes": 1227734,
+        "cache_path": ".roomcraft-cache/catalogue-pages/839941bbb650042a5894a6af99521ef45e8ca755cc9b713ec1c39bda3365c454.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/839941bbb650042a5894a6af99521ef45e8ca755cc9b713ec1c39bda3365c454.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame",
+        "source_included_summary": "Frame with centre beam, Tibbleby cover and two LURÖY slat-base components.",
+        "included_article_quantities": [
+          {
+            "article_number": "005.846.72",
+            "quantity": 1,
+            "role": "TÄRNKULLEN frame with beam",
+            "evidence_locator": "#SEC_measurements-packaging / 005.846.72 / Paket 1"
+          },
+          {
+            "article_number": "005.876.37",
+            "quantity": 1,
+            "role": "Tibbleby cover",
+            "evidence_locator": "#SEC_measurements-packaging / 005.876.37 / Paket 1"
+          },
+          {
+            "article_number": "501.602.08",
+            "quantity": 2,
+            "role": "LURÖY slat-base component",
+            "evidence_locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "One compatible 140×200 cm mattress; exact SKU/thickness/price not selected."
+        ],
+        "intended_states": [
+          "Fixed 140×200 sleeping surface after adding a mattress."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 159,
+        "closed_frame_length_cm": 210,
+        "closed_frame_max_height_cm": 112,
+        "mattress_width_cm": 140,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "140 cm",
+          "Fußteilhöhe": "41 cm",
+          "Kopfteilhöhe": "112 cm",
+          "Länge": "210 cm",
+          "Breite": "159 cm",
+          "freie Höhe unter d. Bett": "19 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Fixed bed; textile cover removal is maintenance, not an operating storage/lift mode.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "Fixed furniture does not remove approach/installation requirements; no numeric human-space policy approved."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "249",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:18.355415Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Die Rückseite des Kopfteils ist mit grauem Stoff bezogen. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Inkl. Mittelbalken. Matratze und Bettzeug separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bettgestell-gepolstert-weisspolster__AA-2436028-4-2.pdf",
+        "https://www.ikea.com/de/de/assembly_instructions/taernkullen-bezug-bettgestell-tibbleby-beige-grau__AA-2474818-1-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Confirm mattress configuration and complete height; 19 cm underbed gap is not human approach clearance."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_19627247",
+      "title": "RAMNEFJÄLL Bettgestell, gepolstert - Idekulla beige/Luröy 160x200 cm",
+      "family": "RAMNEFJÄLL",
+      "candidate_file": "data/catalogue/candidates/ikea_19627247.json",
+      "candidate_sha256": "sha256:363451b82de02794ab50554733721a11285dde85744740636834a3e56c7d0a1a",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+        "final_url": "https://www.ikea.com/de/de/p/ramnefjaell-bettgestell-gepolstert-idekulla-beige-luroey-s19627247/",
+        "observed_at": "2026-11-28T17:43:11.594466+00:00",
+        "sha256": "sha256:6fd47346f13b022a16ed744369aecb88592a89f4650f934f549e775c2197e006",
+        "bytes": 1231967,
+        "cache_path": ".roomcraft-cache/catalogue-pages/68418eb99b5ccbb2c157b8ece9ffe091eab718e10ab780a3be513b8d0505dd33.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/68418eb99b5ccbb2c157b8ece9ffe091eab718e10ab780a3be513b8d0505dd33.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame",
+        "source_included_summary": "Frame with centre beam, Idekulla cover and two LURÖY slat-base components.",
+        "included_article_quantities": [
+          {
+            "article_number": "905.196.58",
+            "quantity": 1,
+            "role": "RAMNEFJÄLL frame with beam",
+            "evidence_locator": "#SEC_measurements-packaging / 905.196.58 / Paket 1"
+          },
+          {
+            "article_number": "706.308.83",
+            "quantity": 1,
+            "role": "Idekulla cover",
+            "evidence_locator": "#SEC_measurements-packaging / 706.308.83 / Paket 1"
+          },
+          {
+            "article_number": "301.602.09",
+            "quantity": 2,
+            "role": "LURÖY slat-base component",
+            "evidence_locator": "#SEC_measurements-packaging / 301.602.09 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "One compatible 160×200 cm mattress; exact SKU/thickness/price not selected."
+        ],
+        "intended_states": [
+          "Fixed 160×200 sleeping surface after adding a mattress; single-user versus two-user approach remains a user/configuration choice."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 174,
+        "closed_frame_length_cm": 210,
+        "closed_frame_max_height_cm": 100,
+        "mattress_width_cm": 160,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Fußteilhöhe": "43 cm",
+          "Kopfteilhöhe": "100 cm",
+          "Länge": "210 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "160 cm",
+          "Breite": "174 cm",
+          "freie Höhe unter d. Bett": "22 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Fixed frame; no storage mechanism included.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "Fixed furniture does not remove approach/installation requirements; no numeric human-space policy approved."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "229",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:11.594466Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Die Rückseite des Kopfteils ist mit grauem Stoff bezogen. Inkl. Mittelbalken. Matratze und Bettzeug separat erhältlich. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/ramnefjaell-bettgestell-gepolstert-weisspolster__AA-2351199-3-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Confirm mattress configuration and complete height; 22 cm underbed gap is not human approach clearance."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_20607154",
+      "title": "FÅGELFJÄLLET Bettgestell + Mittelbalken - elfenbeinweiß 140x200 cm",
+      "family": "FÅGELFJÄLLET",
+      "candidate_file": "data/catalogue/candidates/ikea_20607154.json",
+      "candidate_sha256": "sha256:c94e18aaf4bbc3347875573f40c788acaccab087bd8a80441ce082e5eca18fe0",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+        "final_url": "https://www.ikea.com/de/de/p/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss-20607154/",
+        "observed_at": "2026-11-28T17:43:02.375033+00:00",
+        "sha256": "sha256:c13ed73e3ecfaea112f3251e0c1a66dea6eb47b3d0bb2096849d65d8269aaed8",
+        "bytes": 1148408,
+        "cache_path": ".roomcraft-cache/catalogue-pages/1d947ba42f99d2cc5241a91c4bab74e46ad28621f2c3331961c89927164fef58.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/1d947ba42f99d2cc5241a91c4bab74e46ad28621f2c3331961c89927164fef58.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame",
+        "source_included_summary": "Frame and centre support beam only.",
+        "included_article_quantities": [
+          {
+            "article_number": "206.071.54",
+            "quantity": 1,
+            "role": "FÅGELFJÄLLET frame with beam",
+            "evidence_locator": "#SEC_measurements-packaging / 206.071.54 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Compatible slat-base configuration for 140×200 cm, with exact SKU(s), quantities, thickness and price.",
+          "One compatible 140×200 cm mattress with exact SKU/thickness/price."
+        ],
+        "intended_states": [
+          "Fixed 140×200 bed after adding slats and mattress; optional matching storage boxes are outside this selected SKU."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 152,
+        "closed_frame_length_cm": 207,
+        "closed_frame_max_height_cm": 101,
+        "mattress_width_cm": 140,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Fußteilhöhe": "39 cm",
+          "freie Höhe unter d. Möbel": "20 cm",
+          "Kopfteilhöhe": "101 cm",
+          "Kopfteilbreite": "152 cm",
+          "Höhe": "101 cm",
+          "Länge": "207 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "140 cm",
+          "Breite": "152 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Selected frame fixed. The advertised optional two/four storage boxes would create a different configuration requiring separate review.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "Fixed furniture does not remove approach/installation requirements; no numeric human-space policy approved."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "149",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:02.375033Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Mit 2 oder 4 FÅGELFJÄLLET Bettkästen entsteht viel zusätzlicher Platz zum Aufbewahren. Zentraler Stützbalken enthalten. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2661968-6-2.pdf",
+        "https://www.ikea.com/de/de/manuals/fagelfjaellet-bettgestell-mittelbalken-elfenbeinweiss__AA-2551000-2-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Do not mark optional FÅGELFJÄLLET boxes included or silently use their storage.",
+        "20 cm underbed gap does not establish box travel or user approach."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_39626765",
+      "title": "STORKLINTA Bettgestell +2 -kästn/Mitba/Fedhzra - weiß/Luröy 140x200 cm",
+      "family": "STORKLINTA",
+      "candidate_file": "data/catalogue/candidates/ikea_39626765.json",
+      "candidate_sha256": "sha256:a2032cba61719581a11408c6c2c088c9b4f03b2e2ed6b06d95caab0d7aea40dd",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+        "final_url": "https://www.ikea.com/de/de/p/storklinta-bettgestell-2-kaestn-mitba-fedhzra-weiss-luroey-s39626765/",
+        "observed_at": "2026-11-28T17:43:16.635680+00:00",
+        "sha256": "sha256:2488d54ee5528c2e8a3f2868650235170439f2df64937718b576a30e005f61e9",
+        "bytes": 1187699,
+        "cache_path": ".roomcraft-cache/catalogue-pages/127cd59f68a97e0989798bf3f76fa94ce0f1fa8ea608e1197a0ea028810660e2.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/127cd59f68a97e0989798bf3f76fa94ce0f1fa8ea608e1197a0ea028810660e2.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame_with_wheeled_boxes",
+        "source_included_summary": "Frame with centre beam, one two-box set and two LURÖY slat-base components; package components establish bundle contents.",
+        "included_article_quantities": [
+          {
+            "article_number": "006.155.41",
+            "quantity": 1,
+            "role": "STORKLINTA frame with beam",
+            "evidence_locator": "#SEC_measurements-packaging / 006.155.41 / Paket 1"
+          },
+          {
+            "article_number": "106.183.08",
+            "quantity": 1,
+            "role": "STORKLINTA two-box set",
+            "evidence_locator": "#SEC_measurements-packaging / 106.183.08 / Paket 1"
+          },
+          {
+            "article_number": "501.602.08",
+            "quantity": 2,
+            "role": "LURÖY slat-base component",
+            "evidence_locator": "#SEC_measurements-packaging / 501.602.08 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "One compatible 140×200 cm mattress; no mattress article in bundle package evidence; exact mattress SKU/thickness/price not selected."
+        ],
+        "intended_states": [
+          "Fixed 140×200 sleeping surface, with use of two included roll-out boxes to be configured."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 149,
+        "closed_frame_length_cm": 209,
+        "closed_frame_max_height_cm": 101,
+        "mattress_width_cm": 140,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "140 cm",
+          "Schubladentiefe (innen)": "60 cm",
+          "Fußteilhöhe": "39 cm",
+          "Kopfteilhöhe": "101 cm",
+          "Schubladenhöhe (innen)": "13 cm",
+          "Länge": "209 cm",
+          "Breite": "149 cm",
+          "Schubladenbreite (innen)": "95 cm",
+          "Fassungsvermögen": "148 l"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Two wheeled storage boxes, not constrained-travel drawers. Manual shows pulling box out and warns against standing on it.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "No complete dimensioned maximum operating envelope established for this exact configuration."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "249",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:16.635680Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettgestell-mittelbalken-weiss__AA-2614403-2-2.pdf",
+        "https://www.ikea.com/de/de/assembly_instructions/storklinta-bettkasten-2er-set-weiss__AA-2614642-3-2.pdf",
+        "https://www.ikea.com/de/de/manuals/storklinta-bettgestell-mittelbalken-weiss__AA-2551000-2-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "The generic good-to-know paragraph is insufficient alone; use title plus exact component-package evidence.",
+        "Confirm outer box geometry, retrieval sides and intended extracted position; internal drawer depth 60 cm is not travel."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_40395245",
+      "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+      "family": "NEIDEN",
+      "candidate_file": "data/catalogue/candidates/ikea_40395245.json",
+      "candidate_sha256": "sha256:f840ec5b9289f5cb7fd55cf6836080e932d4ce6b530b3bdb3e7a9377e577fb28",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+        "final_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+        "observed_at": "2026-11-28T17:43:10.024904+00:00",
+        "sha256": "sha256:bcb00ca862873e3ee7dcdd9a017a5e399d47189c95c68b5d34036d29a5b33f49",
+        "bytes": 1152846,
+        "cache_path": ".roomcraft-cache/catalogue-pages/c6836393bc183aaed8adc595df4aa7e18eb18c7eb97ce4c9e290bdc69200b0d6.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/c6836393bc183aaed8adc595df4aa7e18eb18c7eb97ce4c9e290bdc69200b0d6.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame",
+        "source_included_summary": "Pine frame only; slats and mattress excluded.",
+        "included_article_quantities": [
+          {
+            "article_number": "403.952.45",
+            "quantity": 1,
+            "role": "NEIDEN frame",
+            "evidence_locator": "#SEC_measurements-packaging / 403.952.45 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Existing separate research recipe specifies one LURÖY 901.602.11 and one ÅGOTNES 004.808.58; these remain additional purchases and unapproved."
+        ],
+        "intended_states": [
+          "Single 90×200 sleeping surface; prior complete-recipe research exists and is referenced without duplicating its source acquisition."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 94,
+        "closed_frame_length_cm": 205,
+        "closed_frame_max_height_cm": 65,
+        "mattress_width_cm": 90,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Länge": "205 cm",
+          "Breite": "94 cm",
+          "Fußteilhöhe": "30 cm",
+          "Kopfteilhöhe": "65 cm",
+          "freie Höhe unter d. Möbel": "20 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "90 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "Prior recipe has conservative 79 cm bound; candidate frame record unchanged and unapproved.",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Fixed frame; no storage selected.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "Fixed furniture does not remove approach/installation requirements; no numeric human-space policy approved."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "70",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:10.024904Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Dieses Bettgestell mit einem Federholzrahmen mit einer maximalen Stärke von 4 cm kombinieren, damit die Federhölzer im Bettgestell verborgen bleiben. Bei einem höheren Federholzrahmen können die Federhölzer an den Seiten sichtbar",
+          "excerpt_truncated": true
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/neiden-bettgestell-kiefer__AA-2044866-4-2.pdf",
+        "https://www.ikea.com/de/de/manuals/neiden-bettgestell-kiefer__AA-2553522-1-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Review the existing recipe and its conservative 79 cm furniture-height bound; do not treat 65 cm frame height as complete bed height.",
+        "Validate the selected approach side and human sitting-up/headroom separately."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ],
+      "prior_complete_recipe": {
+        "reference": "data/catalogue/neiden-assembly-research-2026-11-28.json",
+        "quantities": {
+          "ikea_40395245": 1,
+          "ikea_90160211": 1,
+          "ikea_00480858": 1
+        },
+        "source_price_sum_cents": 13500,
+        "delivery_included": false,
+        "conservative_furniture_envelope_cm": {
+          "width": 94,
+          "length": 205,
+          "height": 79
+        },
+        "bound": "Prior review: frame support plane ≤65 cm + slat thickness 4 cm + mattress 10 cm. Conservative furniture envelope, not measured finished height or human headroom.",
+        "status": "prior_unapproved_research_not_imported"
+      }
+    },
+    {
+      "product_id": "ikea_59099136",
+      "title": "BRIMNES Bettgestell, Kopfteil und Schublade - weiß 140x200 cm",
+      "family": "BRIMNES",
+      "candidate_file": "data/catalogue/candidates/ikea_59099136.json",
+      "candidate_sha256": "sha256:1444d93492cbdc7afa5daf492e0735e13277c1256abdcabef72e82f0da8df61c",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+        "final_url": "https://www.ikea.com/de/de/p/brimnes-bettgestell-kopfteil-und-schublade-weiss-s59099136/",
+        "observed_at": "2026-11-28T17:43:00.664144+00:00",
+        "sha256": "sha256:f3ac20dbfe53fca7977c38f320398b16b950d085cce504660ba224d081a677e0",
+        "bytes": 1210706,
+        "cache_path": ".roomcraft-cache/catalogue-pages/a3ac5d92dfcea6d6f73367c5330207b838e62d3a4a51c7e0bed46c51a5bf4c6d.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/a3ac5d92dfcea6d6f73367c5330207b838e62d3a4a51c7e0bed46c51a5bf4c6d.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame_with_guided_drawers_and_wall_headboard",
+        "source_included_summary": "Bed frame with four drawers, storage headboard and SKORVA centre beam.",
+        "included_article_quantities": [
+          {
+            "article_number": "202.287.09",
+            "quantity": 1,
+            "role": "BRIMNES frame with four drawers",
+            "evidence_locator": "#SEC_measurements-packaging / 202.287.09 / Paket 1"
+          },
+          {
+            "article_number": "502.287.17",
+            "quantity": 1,
+            "role": "BRIMNES storage headboard",
+            "evidence_locator": "#SEC_measurements-packaging / 502.287.17 / Paket 1"
+          },
+          {
+            "article_number": "901.245.34",
+            "quantity": 1,
+            "role": "SKORVA centre beam",
+            "evidence_locator": "#SEC_measurements-packaging / 901.245.34 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Compatible slat-base configuration for 140×200 cm with exact SKU(s), quantities, thickness and price.",
+          "One compatible 140×200 cm mattress with exact SKU/thickness/price.",
+          "Wall-specific screws/plugs for mandatory headboard fixing; supplied brackets are not the wall fixing fasteners."
+        ],
+        "intended_states": [
+          "Fixed 140×200 sleeping surface with four drawers across both long sides and side-access headboard shelves."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 146,
+        "closed_frame_length_cm": 234,
+        "closed_frame_max_height_cm": 111,
+        "mattress_width_cm": 140,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Länge": "234 cm",
+          "Breite": "146 cm",
+          "Höhe": "111 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "140 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Four guided roller drawers; no numeric stroke established. Included headboard is a wall-anchored installation, not an arbitrary freestanding bed.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "No complete dimensioned maximum operating envelope established for this exact configuration."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": true,
+        "status": "Source-backed required headboard anchoring; room-specific suitability/fixings not verified.",
+        "other_constraints": [
+          "Headboard must use supplied bracket and suitable separately purchased wall fasteners. Side shelf retrieval needs access."
+        ],
+        "source_locator": "Product #SEC_product-details-good-to-know; AA-472733-16 pp2,19–20"
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "269",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:00.664144Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "SKORVA Mittelbalken ist im Preis enthalten, aber separat verpackt. Er ist zur Stabilisierung des Bettgestells nötig und verhindert das Verrutschen der Matratzen. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und",
+          "excerpt_truncated": true
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/brimnes-bettgestell-mit-schubladen-weiss__AA-473492-22-2.pdf",
+        "https://www.ikea.com/de/de/assembly_instructions/brimnes-kopfteil-mit-ablage-weiss__AA-472733-16-2.pdf",
+        "https://www.ikea.com/de/de/manuals/brimnes-bettgestell-mit-schubladen-weiss__AA-2551000-2-2.pdf",
+        "https://www.ikea.com/de/de/manuals/brimnes-kopfteil-mit-ablage-weiss__AA-2180177-2-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Room wall suitability and permission/ability to drill must be confirmed; record suitable fixings.",
+        "Obtain drawer outer depth/stroke and side-shelf retrieval access, and preserve both drawer sides.",
+        "234 cm length includes this headboard configuration; do not replace it with a shorter frame-only length."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_80458976",
+      "title": "IDANÄS Bettgestell gepolstert mit Aufbew. - Gunnared dunkelgrau 180x200 cm",
+      "family": "IDANÄS",
+      "candidate_file": "data/catalogue/candidates/ikea_80458976.json",
+      "candidate_sha256": "sha256:cd97ea19c6d6b8abfa06c6776f38a126cac71454b92aa8dc363a9cb670d60d52",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+        "final_url": "https://www.ikea.com/de/de/p/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau-80458976/",
+        "observed_at": "2026-11-28T17:43:06.862137+00:00",
+        "sha256": "sha256:9b0cf703ac4c1a6c925542697fe50f8e7c76bc69aaba6c22bcd19d1f9d231552",
+        "bytes": 1221165,
+        "cache_path": ".roomcraft-cache/catalogue-pages/4aa03f367fe83bb5dfc2884b1d213202a53f2595d17dd20494282d921af1446b.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/4aa03f367fe83bb5dfc2884b1d213202a53f2595d17dd20494282d921af1446b.receipt.json"
+      },
+      "configuration": {
+        "type": "lift_storage_frame",
+        "source_included_summary": "Upholstered storage frame, lifting slatted platform and centre support beam.",
+        "included_article_quantities": [
+          {
+            "article_number": "804.589.76",
+            "quantity": 1,
+            "role": "IDANÄS lift-storage frame including platform/beam",
+            "evidence_locator": "#SEC_measurements-packaging / 804.589.76 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Compatible 180×200 cm mattress with verified mass ≤60 kg plus exact thickness/SKU/price."
+        ],
+        "intended_states": [
+          "Closed sleeping position and raised storage-access position operated from the foot end. Both furniture and mattress move through the lift sweep."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases",
+        "mattress_max_weight_kg": 60
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 190,
+        "closed_frame_length_cm": 224,
+        "closed_frame_max_height_cm": 120,
+        "mattress_width_cm": 180,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Länge": "224 cm",
+          "Breite": "190 cm",
+          "Fußteilhöhe": "39 cm",
+          "Kopfteilhöhe": "120 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "180 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Gas-strut/linkage lift of the mattress platform from the foot end; not a drawer. Exact lift angle, maximum height and swept outer envelope remain unknown.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "No complete dimensioned maximum operating envelope established for this exact configuration."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": [
+          "Operate lift with mattress installed; p36.",
+          "Pinch/body-under-platform warnings on pp37–38.",
+          "Page15 20 cm assembly marks are not an operating/room clearance."
+        ]
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "599",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:06.862137Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Matratze und Bettzeug separat erhältlich. Mit Federholzrahmen und Mittelbalken. Die Rückseite des Kopfteils ist mit schwarzem Fasermaterial bezogen. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Für dieses Bettgestell mit Aufbewahrung eine Matratze mit einem Höchstgewicht von 60 kg verwenden. Ist die Matratze zu schwer, kann der Federholzrahmen plötzlich herunterfallen und Verletzungen verursachen. Die Abriebfestigkeit dieses Bezugs wurde in 50.000 Zyklen getestet. 15.000 Zyklen und mehr",
+          "excerpt_truncated": true
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__AA-2281050-4-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Get source-backed or measured sweep including the chosen mattress and retention hardware; verify every raised state against sloped ceiling.",
+        "Enforce mattress ≤60 kg, mattress present during operation, and manual pinch/body-under-platform instructions.",
+        "Provide foot-end operating/retrieval space; do not use an ordinary drawer-depth heuristic."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_80608122",
+      "title": "GULLABERG Bettgestell + Mittelbalken - weiß 180x200 cm",
+      "family": "GULLABERG",
+      "candidate_file": "data/catalogue/candidates/ikea_80608122.json",
+      "candidate_sha256": "sha256:1eb31c3f7986b98ee623d2a6f4d0aec3b455277fc466dd8489502d0dcfda305c",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
+        "final_url": "https://www.ikea.com/de/de/p/gullaberg-bettgestell-mittelbalken-weiss-80608122/",
+        "observed_at": "2026-11-28T17:43:03.901669+00:00",
+        "sha256": "sha256:458d0eaa8661c2a0269f87d5b980e028ee0c650056f96c7d8917a064335b8005",
+        "bytes": 1183321,
+        "cache_path": ".roomcraft-cache/catalogue-pages/5d0a974ba839c041da186720498e849c805d855bb574b4579bd5ed5e0cab13c7.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/5d0a974ba839c041da186720498e849c805d855bb574b4579bd5ed5e0cab13c7.receipt.json"
+      },
+      "configuration": {
+        "type": "fixed_frame",
+        "source_included_summary": "Frame and centre support beam only.",
+        "included_article_quantities": [
+          {
+            "article_number": "806.081.22",
+            "quantity": 1,
+            "role": "GULLABERG frame with beam",
+            "evidence_locator": "#SEC_measurements-packaging / 806.081.22 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Compatible slat-base configuration for 180×200 cm with exact SKU(s), quantities, thickness and price.",
+          "Compatible 180×200 cm mattress with exact SKU/thickness/price."
+        ],
+        "intended_states": [
+          "Fixed 180×200 sleeping surface after adding slats/mattress; optional matching boxes excluded."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 191,
+        "closed_frame_length_cm": 208,
+        "closed_frame_max_height_cm": 113,
+        "mattress_width_cm": 180,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "180 cm",
+          "Fußteilhöhe": "41 cm",
+          "freie Höhe unter d. Möbel": "20 cm",
+          "Kopfteilhöhe": "113 cm",
+          "Kopfteilbreite": "191 cm",
+          "Höhe": "113 cm",
+          "Länge": "208 cm",
+          "Breite": "191 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement."
+      },
+      "mechanism_review": {
+        "description": "Fixed frame for selected SKU; optional two/four matching GULLABERG boxes not included or reviewed here.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "Fixed furniture does not remove approach/installation requirements; no numeric human-space policy approved."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "299",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:03.901669Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Zentraler Stützbalken enthalten. Federholzrahmen, Matratze und Bettwäsche sind separat erhältlich. Mit 2 oder 4 GULLABERG Bettkästen entsteht viel zusätzlicher Platz zum Aufbewahren. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Dieses Bettgestell ist getestet und erfüllt die Anforderungen zu Sicherheit, Haltbarkeit und Stabilität gem. EN1725.",
+          "excerpt_truncated": false
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/gullaberg-bettgestell-mittelbalken-weiss__AA-2610597-3-2.pdf",
+        "https://www.ikea.com/de/de/manuals/gullaberg-bettgestell-mittelbalken-weiss__AA-2551000-2-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Do not add optional storage without a new configuration review.",
+        "20 cm underbed gap is not box operating space or human approach."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_89227731",
+      "title": "SLÄKT Bettgestell, Unterbett+Aufbewahrung - weiß 90x200 cm",
+      "family": "SLÄKT",
+      "candidate_file": "data/catalogue/candidates/ikea_89227731.json",
+      "candidate_sha256": "sha256:5398a4a25e3e6ca5d1c1bc54c588395c9df9d9a916c6f9b824d48250288c54cb",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+        "final_url": "https://www.ikea.com/de/de/p/slaekt-bettgestell-unterbett-aufbewahrung-weiss-s89227731/",
+        "observed_at": "2026-11-28T17:43:13.489361+00:00",
+        "sha256": "sha256:f584e62a9b918fbbbe7af778b1887d3f8bf7d3e7761232577d11b2cce7f32b4e",
+        "bytes": 1215501,
+        "cache_path": ".roomcraft-cache/catalogue-pages/7215438b8a62d72ab7217b5927b59d406646b8b27029701f8bca702db6473c32.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/7215438b8a62d72ab7217b5927b59d406646b8b27029701f8bca702db6473c32.receipt.json"
+      },
+      "configuration": {
+        "type": "main_bed_with_wheeled_underbed_and_drawers",
+        "source_included_summary": "Main frame, underbed with two drawers and two LURÖY 90×200 slat-base components.",
+        "included_article_quantities": [
+          {
+            "article_number": "003.627.51",
+            "quantity": 1,
+            "role": "SLÄKT main frame",
+            "evidence_locator": "#SEC_measurements-packaging / 003.627.51 / Paket 1"
+          },
+          {
+            "article_number": "901.602.11",
+            "quantity": 2,
+            "role": "LURÖY 90×200 slat-base component",
+            "evidence_locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1"
+          },
+          {
+            "article_number": "003.627.46",
+            "quantity": 1,
+            "role": "SLÄKT underbed with two drawers",
+            "evidence_locator": "#SEC_measurements-packaging / 003.627.46 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Main-bed 90×200 cm mattress, exact SKU/thickness/price.",
+          "Underbed 90×200 cm mattress no thicker than 10 cm, exact SKU/price; needed to demonstrate the included second sleeping place."
+        ],
+        "intended_states": [
+          "Stowed underbed: main single bed.",
+          "Pulled-out and wheel-locked underbed: two separate sleeping levels; drawers require additional opening/retrieval space."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases"
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 96,
+        "closed_frame_length_cm": 206,
+        "closed_frame_max_height_cm": 78,
+        "mattress_width_cm": 90,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Länge": "206 cm",
+          "Breite": "96 cm",
+          "Kopfteilhöhe": "78 cm",
+          "Fußteilhöhe": "57 cm",
+          "Matratzenbreite": "90 cm",
+          "Matratzenlänge": "200 cm",
+          "Schubladenbreite (innen)": "90 cm",
+          "Schubladentiefe (innen)": "57 cm",
+          "Bettmaß (Breite)": "189 cm",
+          "Max. Stärke, Matratze für Unterbett": "10 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement.",
+        "underbed_mattress_max_thickness_cm": 10
+      },
+      "mechanism_review": {
+        "description": "Wheeled underbed plus two guided drawers inside it. It is a nested moving assembly and cannot use an ordinary drawer depth as its entire clearance.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "No complete dimensioned maximum operating envelope established for this exact configuration."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": [
+          {
+            "name": "bed_wall_gap",
+            "source_unit": "mm",
+            "allowed": "gap <65 mm OR gap >230 mm",
+            "normalised_cm": "gap <6.5 cm OR gap >23 cm",
+            "strict_endpoints": true,
+            "source": "AA-2097936-3 p1 English/German"
+          },
+          "Do not attach hooks/handles or hang ropes/belts on bed; retailer safety text."
+        ]
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "229",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:13.489361Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Inklusive Lattenrost. Matratze und Bettzeug separat erhältlich. Der LURÖY Federholzrahmen ist im Preis enthalten, aber separat verpackt. Die Matratze im Unterbett darf höchstens 10 cm stark sein. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com",
+          "excerpt_truncated": false
+        },
+        {
+          "locator": "#SEC_product-details-safety-and-compliance",
+          "excerpt": "Zur Vermeidung von Verletzungen muss der Abstand zwischen Bett und Wand immer weniger als 65 mm resp. soll mehr als 230 mm betragen. Bitte auf keinen Fall Haken oder Griffe am Bett befestigen und keine Seile oder Gürtel aufhängen, in denen sich spielende Kinder verfangen können. Dieser",
+          "excerpt_truncated": true
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/slaekt-bettrahmen-weiss__AA-2000760-7-2.pdf",
+        "https://www.ikea.com/de/de/assembly_instructions/slaekt-unterbett-mit-aufbewahrung-weiss__AA-2007924-5-2.pdf",
+        "https://www.ikea.com/de/de/manuals/slaekt-bettrahmen-weiss__AA-2097936-3-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Establish outer envelopes for stowed, extended sleeping and drawer-open states plus the transition path.",
+        "The source 189 cm Bettmaß (Breite) is retained as labelled; it does not prove maximum outside width with drawers operating.",
+        "Apply wall-gap warning strictly: gap <6.5 cm OR gap >23 cm, including the relevant operating positions; choose/enforce states rather than silently accepting the endpoints.",
+        "Respect underbed mattress maximum thickness 10 cm and wheel-lock instructions."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    },
+    {
+      "product_id": "ikea_90349326",
+      "title": "HEMNES Tagesbettgestell/3 Schubladen - weiß 80x200 cm",
+      "family": "HEMNES",
+      "candidate_file": "data/catalogue/candidates/ikea_90349326.json",
+      "candidate_sha256": "sha256:6a4b5589f945c4ca7cd77384186ac213fffe3d2b9bdc2912437cc228b3a9616e",
+      "status": "research_only_unapproved",
+      "human_review": "pending",
+      "approval_created": false,
+      "source": {
+        "url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+        "final_url": "https://www.ikea.com/de/de/p/hemnes-tagesbettgestell-3-schubladen-weiss-90349326/",
+        "observed_at": "2026-11-28T17:43:05.378586+00:00",
+        "sha256": "sha256:ad3b1353e2b8a82a18d875a210f94d3c70320ead3bfb3c4a906cbf31ba8dfca6",
+        "bytes": 1234255,
+        "cache_path": ".roomcraft-cache/catalogue-pages/ab84d13cff266dde9c246d19003ba99d24483f855fb50113cd86cb35a129afbd.html",
+        "receipt_path": ".roomcraft-cache/catalogue-pages/ab84d13cff266dde9c246d19003ba99d24483f855fb50113cd86cb35a129afbd.receipt.json"
+      },
+      "configuration": {
+        "type": "extendable_daybed_with_drawers",
+        "source_included_summary": "Connected daybed/extendable sleeping-platform structure, slats and three drawers.",
+        "included_article_quantities": [
+          {
+            "article_number": "903.493.26",
+            "quantity": 1,
+            "role": "HEMNES daybed structure, slats and three drawers",
+            "evidence_locator": "#SEC_measurements-packaging / 903.493.26 / Paket 1"
+          }
+        ],
+        "quantity_rule": "Quantity counts article units, not package cards. A two-box set is one article unit containing two boxes. Included bundle articles must not be charged again.",
+        "missing_purchases": [
+          "Two compatible 80×200 cm mattresses, exact SKUs/thicknesses/prices. Both are required even in the specified single-bed mode."
+        ],
+        "intended_states": [
+          "Sofa/single: two 80×200 mattresses stacked.",
+          "Extended double: the two mattresses placed side by side, sleeping surface 160×200 cm.",
+          "Not two independent single beds: the slat bases remain connected."
+        ],
+        "mattress_included": false,
+        "purchase_completeness": "incomplete_without_additional_purchases",
+        "mattress_quantity": 2
+      },
+      "source_dimensions": {
+        "closed_frame_width_cm": 89,
+        "closed_frame_length_cm": 209,
+        "closed_frame_max_height_cm": 83,
+        "mattress_width_cm": 80,
+        "mattress_length_cm": 200,
+        "source_labels": {
+          "Schubladenhöhe (innen)": "20 cm",
+          "Länge": "209 cm",
+          "Breite": "89 cm",
+          "Höhe": "83 cm",
+          "Schubladenbreite (innen)": "55 cm",
+          "Schubladentiefe (innen)": "70 cm",
+          "Bettmaß (Breite)": "160 cm",
+          "Bettmaß (Länge)": "200 cm",
+          "Matratzenlänge": "200 cm",
+          "Matratzenbreite": "80 cm"
+        },
+        "interpretation": "Frame/configuration dimensions exclude separately purchased mattress(es); packaging dimensions never become assembled geometry."
+      },
+      "height_and_slope": {
+        "complete_bed_max_height_cm": null,
+        "moving_max_height_cm": null,
+        "status": "unknown_until_complete_configuration_review",
+        "rule": "Use complete assembled height, not frame-only height. Support-plane elevation, base thickness and mattress thickness/state must be known or conservatively bounded; human sitting/standing headroom is a separate requirement.",
+        "mattress_layers_by_mode": {
+          "single_or_sofa": 2,
+          "extended_double": 1
+        }
+      },
+      "mechanism_review": {
+        "description": "Extending connected bed platform plus three drawers. Source sleeping size 160×200 is not the maximum outer footprint, and drawer interior depth 70 cm is not stroke.",
+        "maximum_operating_outer_envelope_cm": null,
+        "clearance_cm": null,
+        "reason_unknown": "No complete dimensioned maximum operating envelope established for this exact configuration."
+      },
+      "installation_review": {
+        "mandatory_wall_anchoring": null,
+        "status": "No wall-anchor conclusion adopted from selected-page inspection; verify full installation requirements before promotion.",
+        "other_constraints": []
+      },
+      "draft_access_policy": {
+        "status": "unapproved_not_applied",
+        "reference": "data/catalogue/clearance-heuristics.md",
+        "candidate_approach_cm": 80,
+        "interpretation": "For a configured single user choose at least one long approach side; two independent users need both long sides under the draft. These sides/80 cm are engineering assumptions, not manufacturer requirements. Additional storage operation and foot-end access remain separate.",
+        "selected_access_sides": null
+      },
+      "price_review": {
+        "amount": "259",
+        "currency": "EUR",
+        "observed_at": "2026-11-28T17:43:05.378586Z",
+        "scope": "Selected frame/bundle only. Excludes additional mattresses, separately required slats/fixings and unverified delivery. No availability/price freshness advancement."
+      },
+      "source_excerpts": [
+        {
+          "locator": "#SEC_product-details-good-to-know",
+          "excerpt": "Das Tagesbett muss mit zwei 80x200 cm großen Matratzen ergänzt werden. Sie werden übereinandergelegt, wenn das Produkt als Einzelbett benutzt wird und nebeneinander, wenn man es als Doppelbett benutzt. Alle Produkte der Serie HEMNES passen gut dazu. Matratze und Bettzeug separat erhältlich.",
+          "excerpt_truncated": true
+        }
+      ],
+      "official_manual_urls": [
+        "https://www.ikea.com/de/de/assembly_instructions/hemnes-tagesbettgestell-3-schubladen-weiss__AA-1913852-7-2.pdf",
+        "https://www.ikea.com/de/de/manuals/hemnes-tagesbettgestell-3-schubladen-weiss__AA-2551000-2-2.pdf"
+      ],
+      "remaining_source_configuration_work": [
+        "Determine maximum outer extended width/length, drawer stroke and transitional/approach envelope.",
+        "Use two mattress thicknesses in stacked-mode height and one-layer height in extended mode; frame-only height 83 cm does not settle either.",
+        "Verify slope clearance in both selected modes; ordinary drawer heuristic cannot cover the extendable platform."
+      ],
+      "remaining_team_physical_work": [
+        "Select occupant/use modes and required approach sides; review any assumed human-space policy.",
+        "Validate actual use, sitting-up/standing headroom and intended storage operation with measured configuration.",
+        "Complete catalogue-wide delivery/availability/price freshness and review gates before solver eligibility."
+      ]
+    }
+  ],
+  "next_work_in_order": [
+    "Use the existing NEIDEN recipe as the narrowest complete-bed review path; validate approval/clearance independently.",
+    "For other fixed frames, select exact compatible mattress/slat recipes and price/height bounds before clearance promotion.",
+    "For the six storage/transforming configurations, obtain dimensioned moving envelopes and specify access/state requirements; verify BRIMNES anchoring, SLÄKT gap rule and IDANÄS mass/operation requirements.",
+    "Validate human-use assumptions with measured configurations before claiming real usability; ordinary software checks cannot supply that evidence."
+  ]
+}

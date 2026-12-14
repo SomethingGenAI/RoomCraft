@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/feng-shui-report.schema.json",
+  "$defs": {
+    "FengShuiFacts": {
+      "additionalProperties": false,
+      "description": "Measured geometry; missing semantics leaves the measurements absent.",
+      "properties": {
+        "headboard_direction": {
+          "anyOf": [
+            {
+              "description": "Direction the item's front faces, degrees clockwise on screen. 0 = front faces +y (down), 90 = -x (left), 180 = -y (up), 270 = +x (right). v1 is axis-aligned only.",
+              "enum": [
+                0,
+                90,
+                180,
+                270
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "edge_length_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "minimum_wall_gap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "maximum_opening_overlap_cm": {
+          "anyOf": [
+            {
+              "description": "Length in whole centimetres.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_ids": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "opening_ids": {
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "support_gap_limit_cm": {
+          "const": 5,
+          "default": 5,
+          "type": "integer"
+        }
+      },
+      "title": "FengShuiFacts",
+      "type": "object"
+    },
+    "FengShuiRuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "rule_id": {
+          "enum": [
+            "solid_headboard_support",
+            "avoid_headboard_window",
+            "avoid_foot_door_alignment"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "satisfied",
+            "unsatisfied",
+            "not_assessed"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "$ref": "#/$defs/FengShuiFacts"
+        }
+      },
+      "required": [
+        "item_id",
+        "rule_id",
+        "status",
+        "reason",
+        "weight",
+        "source_ids",
+        "facts"
+      ],
+      "title": "FengShuiRuleResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Soft preferences for a checked layout, separate from hard verification.",
+  "properties": {
+    "profile": {
+      "const": "spatial-bedroom-v1",
+      "type": "string"
+    },
+    "input_hash": {
+      "type": "string"
+    },
+    "context_hash": {
+      "type": "string"
+    },
+    "objective_mode": {
+      "enum": [
+        "spatial_soft_objective",
+        "grid_feasibility_without_soft_objective",
+        "recheck_only"
+      ],
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/FengShuiRuleResult"
+      },
+      "type": "array"
+    },
+    "satisfied": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "unsatisfied": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "not_assessed": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "weighted_penalty": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile",
+    "input_hash",
+    "context_hash",
+    "objective_mode",
+    "rules",
+    "satisfied",
+    "unsatisfied",
+    "not_assessed",
+    "weighted_penalty",
+    "limitations"
+  ],
+  "title": "FengShuiReport",
+  "type": "object"
+}

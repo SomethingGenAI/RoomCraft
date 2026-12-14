@@ -4,9 +4,11 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
-import type { MockFurniture } from './pages/furnish/mocks'
-import { furnishDraftIssue } from './pages/furnish/mocks'
-import { createPicks } from './pages/picks/picks'
+import { previewRoom } from './pages/furnish/cataloguePreview'
+import { furnishDraftIssue } from './pages/furnish/draftRules'
+import { useFurnishing } from './api/useFurnishing'
+import ReviewPage from './pages/review/ReviewPage'
+import { useCataloguePicks } from './api/useCataloguePicks'
 import IdeasPage from './pages/ideas/IdeasPage'
 import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
@@ -20,7 +22,7 @@ const steps = [
   { label: 'Ideas', title: 'Describe your ideal room', description: 'Choose a look, tell us what you need and set a budget.', next: 'See furniture picks' },
   { label: 'Picks', title: 'Two furniture picks', description: 'Tell us what you like, or go straight to furnishing.', next: 'Start furnishing' },
   { label: 'Furnish', title: 'Furnish your room', description: 'Arrange your existing furniture and explore your room in 2D.', next: 'Review my room' },
-  { label: 'Review', title: 'Your room at a glance', description: 'See how everything comes together and save your project.', next: '' },
+  { label: 'Review', title: 'My room', description: 'Your ideas, brought together in one plan.', next: '' },
 ]
 
 export default function App() {
@@ -29,17 +31,19 @@ export default function App() {
   const [useExample, setUseExample] = useState(false)
   const [room, setRoom] = useState<RoomDraft | null>(null)
   const [photos, setPhotos] = useState<File[]>([])
-  const [picks, setPicks] = useState(createPicks)
-  const [mocks, setMocks] = useState<MockFurniture>({ items: [], pins: [] })
   const [wishes, setWishes] = useState(emptyWishes)
+  const catalogue = useCataloguePicks(wishes, step >= 3)
+  const picks = catalogue.picks
+  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
   const [measurementsValid, setMeasurementsValid] = useState(true)
   const heading = useRef<HTMLHeadingElement>(null)
+  const [stageActions, setStageActions] = useState<HTMLDivElement | null>(null)
   const current = steps[step]
   const roomError = !measurementsValid ? 'Correct the room measurements.' : room ? roomIssue(room) : 'Create a room first.'
-  const furnishedRoom = room ? { ...room, owned_items: [...room.owned_items, ...mocks.items] } : null
+  const furnishedRoom = room ? previewRoom(room, furnishing.pieces, catalogue.catalogue?.products ?? [], furnishing.response?.plan, catalogue.catalogue?.catalogue_snapshot) : null
   const furnishError = furnishedRoom ? furnishDraftIssue(furnishedRoom) : ''
   const wishesError = budgetCents(wishes.budget) === null
 
@@ -58,7 +62,7 @@ export default function App() {
 
   /** Preserve an existing draft; confirm before replacing furniture or photos. */
   function startRoom(example: boolean) {
-    if (room && example !== useExample && (room.owned_items.length || mocks.items.length || photos.length)) { setPendingStart(example); return }
+    if (room && example !== useExample && (room.owned_items.length || furnishing.pieces.length || photos.length)) { setPendingStart(example); return }
     openRoom(example)
   }
 
@@ -67,8 +71,8 @@ export default function App() {
     if (!room || example !== useExample) {
       setRoom(createRoom(example))
       setPhotos([])
-      setPicks(createPicks())
-      setMocks({ items: [], pins: [] })
+      catalogue.reset()
+      furnishing.reset()
       setFurthestStep(0)
       setEditorSession(previous => previous + 1)
       setMeasurementsValid(true)
@@ -80,8 +84,8 @@ export default function App() {
   function resetRoom() {
     setRoom(createRoom(true))
     setPhotos([])
-    setPicks(createPicks())
-    setMocks({ items: [], pins: [] })
+    catalogue.reset()
+    furnishing.reset()
     setUseExample(true)
     setEditorSession(previous => previous + 1)
     setReset(false)
@@ -91,7 +95,7 @@ export default function App() {
   function changeMeasuredRoom(next: RoomDraft) {
     const dx = (next.origin_offset?.x_cm ?? 0) - (room?.origin_offset?.x_cm ?? 0)
     const dy = (next.origin_offset?.y_cm ?? 0) - (room?.origin_offset?.y_cm ?? 0)
-    if (dx || dy) setMocks(previous => ({ ...previous, items: previous.items.map(item => ({ ...item, placement: item.placement ? { ...item.placement, x_cm: item.placement.x_cm - dx, y_cm: item.placement.y_cm - dy } : item.placement })) }))
+    if (dx || dy) furnishing.draft(furnishing.pieces.map(item => ({ ...item, placement: item.placement ? { ...item.placement, x_cm: item.placement.x_cm - dx, y_cm: item.placement.y_cm - dy } : item.placement })), furnishing.pins)
     setRoom(next); setUseExample(next.id === 'sample_room')
   }
 
@@ -131,7 +135,7 @@ export default function App() {
                 <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
                 <p>{current.description}</p>
               </div>
-              <div className="stage-actions">
+              <div className="stage-actions" ref={setStageActions}>
                 <button type="button" className="secondary" onClick={() => step === 0 ? setReset(true) : goToStep(step - 1)}>{step === 0 ? 'Reset' : 'Back'}</button>
                 {current.next && (
                   <button type="button" className="primary" disabled={!!roomError || (step === 2 && wishesError) || (step === 4 && !!furnishError)}
@@ -142,21 +146,23 @@ export default function App() {
             </header>
             {room && <div hidden={step !== 0}>
               <PlanPage key={editorSession} room={room} onChange={changeMeasuredRoom} onValidityChange={setMeasurementsValid}
-                onReplaceRoom={() => { setMocks({ items: [], pins: [] }); setEditorSession(previous => previous + 1) }} />
+                onReplaceRoom={() => { furnishing.reset(); setEditorSession(previous => previous + 1) }} />
             </div>}
             {room && furthestStep >= 4 && <div hidden={step !== 4}>
-              <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} mocks={mocks} onMocksChange={setMocks} />
+              <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} catalogue={catalogue.catalogue} controller={furnishing} onColourChoice={catalogue.selectVariant} loading={catalogue.loading} error={catalogue.error} />
             </div>}
             {step === 0 || step === 4 ? null : step === 1 ? (
               <PhotosPage files={photos} onChange={setPhotos} onSkip={() => goToStep(2)} />
             ) : step === 2 ? (
               <IdeasPage wishes={wishes} onChange={setWishes} />
             ) : step === 3 ? (
-              <PicksPage picks={picks} onChange={setPicks} />
+              <PicksPage picks={picks} onChange={catalogue.change} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry} />
+            ) : step === 5 && room ? (
+              <ReviewPage room={room} plan={furnishing.response?.status === 'verified' ? furnishing.response.plan ?? null : null} photos={photos} budgetCents={budgetCents(wishes.budget) ?? 0} actionsContainer={stageActions} onBack={() => goToStep(4)} />
             ) : <section className="step-placeholder" aria-label={`${current.label} preview`}>
               <p>{useExample ? '17 m² example selected.' : 'Empty room selected.'}</p>
               <p>{current.label} is not available yet. You can explore the steps with Back and Continue.</p>
-              <p>No furnishing plan has been verified.</p>
+              <p>{furnishing.response?.status === 'verified' ? 'A plan is verified for the current inputs. Return to Furnish for its measurements and shopping list.' : 'No furnishing plan has been verified.'}</p>
             </section>}
           </>
         )}

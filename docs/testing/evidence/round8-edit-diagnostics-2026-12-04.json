@@ -1,0 +1,54 @@
+{
+  "kind": "direct development diagnostics; not native browser acceptance",
+  "recorded_at": "2026-12-04",
+  "receipts": [
+    {
+      "source": "round8-edit-provider-diagnostic.json",
+      "text": "{\"operations\":[{\"action\":\"swap\",\"item_id\":\"catalogue_ikea_59417252\",\"category\":null,\"change\":\"cheaper\"}],\"clarification_question\":null}",
+      "finish_reason": "STOP",
+      "model": "gemini-3.8-flash",
+      "usage": {
+        "prompt_tokens": 562,
+        "cached_tokens": 0,
+        "output_tokens": 43,
+        "thinking_tokens": 0,
+        "tool_use_prompt_tokens": 0
+      },
+      "latency_s": 2.312433166021947,
+      "accepted": true,
+      "ledger_eur": "0.0005652675"
+    },
+    {
+      "source": "round8-real-id-diagnostic.json",
+      "text": "{\"operations\":[{\"action\":\"swap\",\"item_id\":\"catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8\",\"category\":null,\"change\":\"cheaper\"}],\"clarification_question\":null}",
+      "finish_reason": "STOP",
+      "usage": {
+        "prompt_tokens": 587,
+        "cached_tokens": 0,
+        "output_tokens": 68,
+        "thinking_tokens": 0,
+        "tool_use_prompt_tokens": 0
+      },
+      "model": "gemini-3.8-flash",
+      "latency_s": 2.6116648750030436,
+      "accepted": true,
+      "ledger_eur": "0.0006743925"
+    },
+    {
+      "source": "round8-deadline-diagnostic.json",
+      "text": "{\"operations\":[{\"action\":\"swap\",\"item_id\":\"catalogue_lagkapten___adils_sch_743ff55dd48045d992c2cc5c48ca4ee8\",\"category\":null,\"change\":\"cheaper\"}],\"clarification_question\":null}",
+      "finish_reason": "STOP",
+      "usage": {
+        "prompt_tokens": 587,
+        "cached_tokens": 0,
+        "output_tokens": 68,
+        "thinking_tokens": 0,
+        "tool_use_prompt_tokens": 0
+      },
+      "model": "gemini-3.8-flash",
+      "latency_s": 2.401489667012356,
+      "accepted": true,
+      "ledger_eur": "0.0006743925"
+    }
+  ]
+}

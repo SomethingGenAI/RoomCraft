@@ -1,0 +1,218 @@
+{
+  "id": "ikea_70453762",
+  "retailer_id": "ikea_de",
+  "variant_id": "70453762",
+  "product_url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+  "title": "RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm",
+  "category": "wardrobe",
+  "style_tags": [
+    "colour_black_brown"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__0823987_pe776018_s5.jpg",
+  "image_sha256": "sha256:7e9e838e58b264673d0249f17e68e9ab9bcfb69d169feb87a278f19606b561d7",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+    "observed_at": "2026-11-28T17:42:33.797961Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"704.537.62\",\"name\":\"RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm\",\"width\":\"117 cm\",\"depth\":\"55 cm\",\"height\":\"176 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "117",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "55",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "176",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"117 cm\",\"depth\":\"55 cm\",\"height\":\"176 cm\"},\"assembled_measurements\":{\"Breite\":\"117 cm\",\"Tiefe\":\"55 cm\",\"Höhe\":\"176 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "149",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"149\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+    "observed_at": "2026-11-29T06:51:28.650018+00:00",
+    "locator": "AA-2213860-4-2; PDF pages 31-35; AI visual source interpretation",
+    "excerpt": "Visual interpretation: clothing and shelf retrieval is through the three hinged-door/knob face, recorded as canonical front. Source width runs across that face; depth runs front to back. Similarity to another wardrobe is not used to infer leaf dimensions."
+  },
+  "complete_for_use": null,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Bietet Platz für ca. 20 Hemden auf Kleiderbügeln. Auf einen Boden passen ca. 10 Paar gefaltete Hosen oder 20 T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:28.650018+00:00",
+      "locator": "AA-2213860-4-2; PDF pages 7-8, 31-35; AI visual source interpretation",
+      "excerpt": "Visual interpretation: three separately hinged doors, nine hinges, three supplied knobs, clothing rod and shelf compartments. Knobs are installed on page 33. No drawer or sliding-door mechanism appears in the reviewed construction."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun__AA-2213860-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:28.650018+00:00",
+      "locator": "AA-2213860-4-2; PDF pages 2, 24-30; AI visual source interpretation",
+      "excerpt": "Visual/text interpretation: wall restraint is required. Page 24 lifts the assembled carcass upright; pages 25-30 show rear top attachment and above-cabinet tool access. Page 27 describes supplied screws/plugs and wall-dependent suitability. No numeric rear gap or overhead allowance is given."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+      "observed_at": "2026-11-28T17:42:33.797961+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 70453762 / style-review-2026-11-28.json records[69] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70453762, field name\",\"value\":\"RAKKESTAD Kleiderschrank mit 3 Türen - schwarzbraun 117x176 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70453762, field color\",\"value\":\"braun, schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 70453762, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_black_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarzbraun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_black\",\"colour_brown\"],\"title_tags_used\":[\"colour_black_brown\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "174",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+            "observed_at": "2026-11-28T17:42:33.797961Z",
+            "locator": "#SEC_measurements-packaging / 704.537.62 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"704.537.62\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"174 cm\",\"Gewicht\":\"30.80 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "30.80",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+          "observed_at": "2026-11-28T17:42:33.797961Z",
+          "locator": "#SEC_measurements-packaging / 704.537.62 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"704.537.62\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"174 cm\",\"Gewicht\":\"30.80 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "173",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+            "observed_at": "2026-11-28T17:42:33.797961Z",
+            "locator": "#SEC_measurements-packaging / 704.537.62 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"704.537.62\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"173 cm\",\"Gewicht\":\"15.34 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.34",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+          "observed_at": "2026-11-28T17:42:33.797961Z",
+          "locator": "#SEC_measurements-packaging / 704.537.62 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"704.537.62\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"173 cm\",\"Gewicht\":\"15.34 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "56",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "181",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+            "observed_at": "2026-11-28T17:42:33.797961Z",
+            "locator": "#SEC_measurements-packaging / 704.537.62 / Paket 3",
+            "excerpt": "{\"component_article_number\":\"704.537.62\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"181 cm\",\"Gewicht\":\"25.51 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "25.51",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/rakkestad-kleiderschrank-mit-3-tueren-schwarzbraun-70453762/",
+          "observed_at": "2026-11-28T17:42:33.797961Z",
+          "locator": "#SEC_measurements-packaging / 704.537.62 / Paket 3",
+          "excerpt": "{\"component_article_number\":\"704.537.62\",\"component_quantity\":1,\"package_index\":3,\"component_package_cards\":3,\"declared_total_packages\":3,\"measurements\":{\"Breite\":\"56 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"181 cm\",\"Gewicht\":\"25.51 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

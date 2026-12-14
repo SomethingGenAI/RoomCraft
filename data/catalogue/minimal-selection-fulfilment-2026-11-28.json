@@ -1,0 +1,858 @@
+{
+  "kind": "unapproved_minimal_selection_fulfilment_research",
+  "prepared_at": "2026-11-28T22:54:31.970294+00:00",
+  "prepared_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "approval": null,
+  "scope": "Five exact articles, quantity one each; ordinary anonymous German product-page UI at 80331. The later applied-revisions chain records stock-only updates to three research candidates and two separate components. Not a CatalogueFile, fulfilment quote, approval, policy or solver input.",
+  "method": "Set 80331 once in the ordinary product-page postcode dialog; navigate exact product pages in an isolated anonymous browser context; capture their own successful availability response bodies and scoped visible DOM text. Read product-linked delivery service page and public online terms. No replay, custom endpoint fetch, cart, account, purchase, paid API or external-service writes.",
+  "products": [
+    {
+      "article_id": "90493955",
+      "product_id": "ikea_90493955",
+      "title": "TORALD Schreibtisch - weiß 65x40 cm",
+      "candidate_before": {
+        "path": "data/catalogue/candidates/ikea_90493955.json",
+        "bytes": 7919,
+        "sha256": "sha256:91b4d92c0daf85e9421d0618099e4fcf1b5aafa8688ca5c9198c8c4e038d8b44"
+      },
+      "quantity_researched": 1,
+      "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+      "stock": {
+        "state": "available",
+        "postal_code": "80331",
+        "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+        "ordinary_browser_request_id": 2092,
+        "captured_at": "2026-11-28T22:51:42+00:00",
+        "response_timestamp": "2026-11-28T22:50:08.843Z",
+        "response_age_at_capture_seconds": 93.157,
+        "response_receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90493955_80331.json",
+          "bytes": 877,
+          "sha256": "sha256:1d41dfc3ed26052c3678ba1e7230cfbf7888c57cfe9605913e19027700d7a95c"
+        },
+        "capture_representation": "UTF-8 encoding of the complete decoded Response Body text returned by Chrome DevTools; not compressed network-wire bytes. No request headers or cookies stored.",
+        "minimal_validated_availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+            "observed_at": "2026-11-28T22:50:08.843000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:1d41dfc3ed26052c3678ba1e7230cfbf7888c57cfe9605913e19027700d7a95c\",\"acquired_at\":\"2026-11-28T22:51:42+00:00\",\"response_timestamp\":\"2026-11-28T22:50:08.843000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90493955\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-10-10T05:37:43.783000Z\"},\"updateDateTime\":\"2026-10-30T12:44:15.488000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "adapter_validated_in_memory": true,
+        "candidate_updated_at_capture": false
+      },
+      "product_ui": {
+        "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+        "captured_at": "2026-11-28T22:51:42.322Z",
+        "receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90493955_ui.json",
+          "bytes": 1929,
+          "sha256": "sha256:3af1eed17060d88d976d639150fce9e144bee416fd2151b9b30223a322a8ad50"
+        },
+        "receipt_representation": "JSON wrapper of a read-only DOM extraction through Chrome DevTools, limited to product content before customer reviews.",
+        "availability_text": "Lieferservice nach Hause an 80331",
+        "displayed_price_text": "Preis 20.00€",
+        "price_matches_existing_candidate": true
+      },
+      "dated_unit_price_cents_excluding_delivery": 2000,
+      "packages": [
+        {
+          "dimensions_cm": [
+            41,
+            79,
+            7
+          ],
+          "weight_g": 13010,
+          "quantity": 1,
+          "enclosing_box_volume_cm3": 22673,
+          "longest_side_cm": 79,
+          "each_kerbside_package_limit_satisfied": true,
+          "measurement_evidence": {
+            "url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "observed_at": "2026-11-28T17:41:03.990959Z",
+            "locator": "#SEC_measurements-packaging / 904.939.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"904.939.55\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"41 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"79 cm\",\"Gewicht\":\"13.01 kg\"}}"
+          },
+          "shape_note": "Retailer product package dimensions reused from the unchanged source record."
+        }
+      ],
+      "eligibility_changed": false,
+      "candidate_unchanged_at_capture": true
+    },
+    {
+      "article_id": "30576717",
+      "product_id": "ikea_30576717",
+      "title": "HAUGA Stuhl - grau",
+      "candidate_before": {
+        "path": "data/catalogue/candidates/ikea_30576717.json",
+        "bytes": 9329,
+        "sha256": "sha256:7b511fbbd7f21ed9ce8a15372f251f486ea8f08a434669f5b63e83b6de668459"
+      },
+      "quantity_researched": 1,
+      "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+      "stock": {
+        "state": "available",
+        "postal_code": "80331",
+        "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+        "ordinary_browser_request_id": 730,
+        "captured_at": "2026-11-28T22:50:46+00:00",
+        "response_timestamp": "2026-11-28T22:50:22.561Z",
+        "response_age_at_capture_seconds": 23.439,
+        "response_receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_30576717_80331.json",
+          "bytes": 841,
+          "sha256": "sha256:faa10984bae633adfc695291fc9f8b9cf1830c8d5ec500e9a34189283066f647"
+        },
+        "capture_representation": "UTF-8 encoding of the complete decoded Response Body text returned by Chrome DevTools; not compressed network-wire bytes. No request headers or cookies stored.",
+        "minimal_validated_availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+            "observed_at": "2026-11-28T22:50:22.561000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:faa10984bae633adfc695291fc9f8b9cf1830c8d5ec500e9a34189283066f647\",\"acquired_at\":\"2026-11-28T22:50:46+00:00\",\"response_timestamp\":\"2026-11-28T22:50:22.561000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"30576717\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"},\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "adapter_validated_in_memory": true,
+        "candidate_updated_at_capture": false
+      },
+      "product_ui": {
+        "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+        "captured_at": "2026-11-28T22:50:46.540Z",
+        "receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_30576717_ui.json",
+          "bytes": 2313,
+          "sha256": "sha256:f6d36c3fa2e8486f9060d7ad5634f74296cace4a62b460984a4edf1af764b805"
+        },
+        "receipt_representation": "JSON wrapper of a read-only DOM extraction through Chrome DevTools, limited to product content before customer reviews.",
+        "availability_text": "Lieferservice nach Hause an 80331",
+        "displayed_price_text": "Preis 29.99€",
+        "price_matches_existing_candidate": true
+      },
+      "dated_unit_price_cents_excluding_delivery": 2999,
+      "packages": [
+        {
+          "dimensions_cm": [
+            47,
+            92,
+            8
+          ],
+          "weight_g": 4000,
+          "quantity": 1,
+          "enclosing_box_volume_cm3": 34592,
+          "longest_side_cm": 92,
+          "each_kerbside_package_limit_satisfied": true,
+          "measurement_evidence": {
+            "url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "observed_at": "2026-11-28T20:53:28.519003Z",
+            "locator": "#SEC_measurements-packaging / 305.767.17 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.767.17\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"92 cm\",\"Gewicht\":\"4.00 kg\"}}"
+          },
+          "shape_note": "Retailer product package dimensions reused from the unchanged source record."
+        }
+      ],
+      "eligibility_changed": false,
+      "candidate_unchanged_at_capture": true
+    },
+    {
+      "article_id": "40395245",
+      "product_id": "ikea_40395245",
+      "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+      "candidate_before": {
+        "path": "data/catalogue/candidates/ikea_40395245.json",
+        "bytes": 5428,
+        "sha256": "sha256:f840ec5b9289f5cb7fd55cf6836080e932d4ce6b530b3bdb3e7a9377e577fb28"
+      },
+      "quantity_researched": 1,
+      "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+      "stock": {
+        "state": "available",
+        "postal_code": "80331",
+        "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=40395245&zip=80331",
+        "ordinary_browser_request_id": 1081,
+        "captured_at": "2026-11-28T22:51:04+00:00",
+        "response_timestamp": "2026-11-28T22:50:51.721Z",
+        "response_age_at_capture_seconds": 12.279,
+        "response_receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_40395245_80331.json",
+          "bytes": 879,
+          "sha256": "sha256:bf9be6c52a091f3d7aee0c00b36b2aff927ff08ed03d99c108b4dd5a981874e6"
+        },
+        "capture_representation": "UTF-8 encoding of the complete decoded Response Body text returned by Chrome DevTools; not compressed network-wire bytes. No request headers or cookies stored.",
+        "minimal_validated_availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=40395245&zip=80331",
+            "observed_at": "2026-11-28T22:50:51.721000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:bf9be6c52a091f3d7aee0c00b36b2aff927ff08ed03d99c108b4dd5a981874e6\",\"acquired_at\":\"2026-11-28T22:51:04+00:00\",\"response_timestamp\":\"2026-11-28T22:50:51.721000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"40395245\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":false,\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"},\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "adapter_validated_in_memory": true,
+        "candidate_updated_at_capture": false
+      },
+      "product_ui": {
+        "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+        "captured_at": "2026-11-28T22:51:04.398Z",
+        "receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_40395245_ui.json",
+          "bytes": 2153,
+          "sha256": "sha256:a5b1de7c6cf05870c4f60644febe4e419bc354e425228f7e2c19808d1fc679d2"
+        },
+        "receipt_representation": "JSON wrapper of a read-only DOM extraction through Chrome DevTools, limited to product content before customer reviews.",
+        "availability_text": "Lieferservice nach Hause an 80331",
+        "displayed_price_text": "Preis 70.00€",
+        "price_matches_existing_candidate": true
+      },
+      "dated_unit_price_cents_excluding_delivery": 7000,
+      "packages": [
+        {
+          "dimensions_cm": [
+            22,
+            200,
+            8
+          ],
+          "weight_g": 12000,
+          "quantity": 1,
+          "enclosing_box_volume_cm3": 35200,
+          "longest_side_cm": 200,
+          "each_kerbside_package_limit_satisfied": true,
+          "measurement_evidence": {
+            "url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+            "observed_at": "2026-11-28T17:43:10.024904Z",
+            "locator": "#SEC_measurements-packaging / 403.952.45 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"403.952.45\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"22 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"200 cm\",\"Gewicht\":\"12.00 kg\"}}"
+          },
+          "shape_note": "Retailer product package dimensions reused from the unchanged source record."
+        }
+      ],
+      "eligibility_changed": false,
+      "candidate_unchanged_at_capture": true
+    },
+    {
+      "article_id": "90160211",
+      "product_id": "ikea_90160211",
+      "title": "LURÖY Federholzrahmen 90x200 cm",
+      "candidate_before": {
+        "path": "data/catalogue/components/ikea_90160211.json",
+        "bytes": 5136,
+        "sha256": "sha256:39e2978f4e1be708412aeef6039366120254babfdbbc566490535ecdaeddf0fa"
+      },
+      "quantity_researched": 1,
+      "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+      "stock": {
+        "state": "available",
+        "postal_code": "80331",
+        "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+        "ordinary_browser_request_id": 1403,
+        "captured_at": "2026-11-28T22:51:17+00:00",
+        "response_timestamp": "2026-11-28T22:51:05.415Z",
+        "response_age_at_capture_seconds": 11.585,
+        "response_receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90160211_80331.json",
+          "bytes": 877,
+          "sha256": "sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2"
+        },
+        "capture_representation": "UTF-8 encoding of the complete decoded Response Body text returned by Chrome DevTools; not compressed network-wire bytes. No request headers or cookies stored.",
+        "minimal_validated_availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+            "observed_at": "2026-11-28T22:51:05.415000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2\",\"acquired_at\":\"2026-11-28T22:51:17+00:00\",\"response_timestamp\":\"2026-11-28T22:51:05.415000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90160211\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-05-27T12:48:08.309000Z\"},\"updateDateTime\":\"2026-10-30T08:25:17.527000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "adapter_validated_in_memory": true,
+        "candidate_updated_at_capture": false
+      },
+      "product_ui": {
+        "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+        "captured_at": "2026-11-28T22:51:17.395Z",
+        "receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90160211_ui.json",
+          "bytes": 1955,
+          "sha256": "sha256:d89b6db7b4f7f11be0d262e3651ebcf0dd751c0997219ad00dbf796ea543ed44"
+        },
+        "receipt_representation": "JSON wrapper of a read-only DOM extraction through Chrome DevTools, limited to product content before customer reviews.",
+        "availability_text": "Lieferservice nach Hause an 80331",
+        "displayed_price_text": "Preis 25.00€",
+        "price_matches_existing_candidate": true
+      },
+      "dated_unit_price_cents_excluding_delivery": 2500,
+      "packages": [
+        {
+          "dimensions_cm": [
+            26,
+            90,
+            5
+          ],
+          "weight_g": 6600,
+          "quantity": 1,
+          "enclosing_box_volume_cm3": 11700,
+          "longest_side_cm": 90,
+          "each_kerbside_package_limit_satisfied": true,
+          "measurement_evidence": {
+            "url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "observed_at": "2026-11-28T19:05:14.519791Z",
+            "locator": "#SEC_measurements-packaging / 901.602.11 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"901.602.11\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"26 cm\",\"Höhe\":\"5 cm\",\"Länge\":\"90 cm\",\"Gewicht\":\"6.60 kg\"}}"
+          },
+          "shape_note": "Retailer product package dimensions reused from the unchanged source record."
+        }
+      ],
+      "eligibility_changed": false,
+      "candidate_unchanged_at_capture": true
+    },
+    {
+      "article_id": "00480858",
+      "product_id": "ikea_00480858",
+      "title": "ÅGOTNES Schaummatratze - fest/hellblau 90x200 cm",
+      "candidate_before": {
+        "path": "data/catalogue/components/ikea_00480858.json",
+        "bytes": 6277,
+        "sha256": "sha256:7f3937a581b3c9cd8c41c5a3c40d1fb0614c4ed0a237c5e840859938bc35da9f"
+      },
+      "quantity_researched": 1,
+      "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+      "stock": {
+        "state": "available",
+        "postal_code": "80331",
+        "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+        "ordinary_browser_request_id": 1765,
+        "captured_at": "2026-11-28T22:51:29+00:00",
+        "response_timestamp": "2026-11-28T22:51:18.612Z",
+        "response_age_at_capture_seconds": 10.388,
+        "response_receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_00480858_80331.json",
+          "bytes": 878,
+          "sha256": "sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8"
+        },
+        "capture_representation": "UTF-8 encoding of the complete decoded Response Body text returned by Chrome DevTools; not compressed network-wire bytes. No request headers or cookies stored.",
+        "minimal_validated_availability": {
+          "state": "available",
+          "postal_codes": [
+            "80331"
+          ],
+          "evidence": {
+            "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+            "observed_at": "2026-11-28T22:51:18.612000Z",
+            "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+            "excerpt": "{\"response_sha256\":\"sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8\",\"acquired_at\":\"2026-11-28T22:51:29+00:00\",\"response_timestamp\":\"2026-11-28T22:51:18.612000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"00480858\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-07-07T03:52:37.514000Z\"},\"updateDateTime\":\"2026-10-30T09:44:48.872000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+          }
+        },
+        "adapter_validated_in_memory": true,
+        "candidate_updated_at_capture": false
+      },
+      "product_ui": {
+        "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+        "captured_at": "2026-11-28T22:51:29.191Z",
+        "receipt": {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_00480858_ui.json",
+          "bytes": 2322,
+          "sha256": "sha256:e691db50171c5309c1df20899cf156effa892f7299ef0781e90232e194c242eb"
+        },
+        "receipt_representation": "JSON wrapper of a read-only DOM extraction through Chrome DevTools, limited to product content before customer reviews.",
+        "availability_text": "Lieferservice nach Hause an 80331",
+        "displayed_price_text": "Preis 40.00€",
+        "price_matches_existing_candidate": true
+      },
+      "dated_unit_price_cents_excluding_delivery": 4000,
+      "packages": [
+        {
+          "dimensions_cm": [
+            30,
+            104,
+            30
+          ],
+          "weight_g": 5200,
+          "quantity": 1,
+          "enclosing_box_volume_cm3": 93600,
+          "longest_side_cm": 104,
+          "each_kerbside_package_limit_satisfied": true,
+          "measurement_evidence": {
+            "url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "observed_at": "2026-11-28T21:20:17.581836Z",
+            "locator": "#SEC_measurements-packaging / 004.808.58 / Paket 1 / cylinder enclosing box, not actual carton dimensions",
+            "excerpt": "{\"component_article_number\":\"004.808.58\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Länge\":\"104 cm\",\"Gewicht\":\"5.20 kg\",\"Durchmesser\":\"30 cm\"},\"shape\":\"cylinder\",\"dimensions_interpretation\":\"conservative_enclosing_box\",\"dimension_mapping\":{\"width\":\"Durchmesser\",\"depth\":\"Länge\",\"height\":\"Durchmesser\"}}"
+          },
+          "shape_note": "Cylindrical rolled mattress: dimensions are a conservative enclosing box, not a rectangular carton."
+        }
+      ],
+      "eligibility_changed": false,
+      "candidate_unchanged_at_capture": true
+    }
+  ],
+  "delivery_sources": {
+    "service_page": {
+      "product_link_url": "https://www.ikea.com/de/de/customer-service/lieferservice-pubc12c8f11",
+      "final_url": "https://www.ikea.com/de/de/customer-service/services/delivery/",
+      "captured_at": "2026-11-28T22:51:57.347Z",
+      "expanded_footnotes": [
+        "Kosten der Speditionslieferung",
+        "Betroffene PLZ bei Insellieferung"
+      ],
+      "receipts": [
+        {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/delivery-expanded.json",
+          "bytes": 68379,
+          "sha256": "sha256:359a79b0ccd4c1638d27a66abc42a9b27bacc9bd34d8cc15ab7bd2f78a28048c"
+        },
+        {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/delivery-expanded.txt",
+          "bytes": 8710,
+          "sha256": "sha256:47cd74611fd46c1ee703301209dd4d23500c72027c002d206316acb3fcfb7c43"
+        },
+        {
+          "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/delivery-expanded.html",
+          "bytes": 57493,
+          "sha256": "sha256:5d1fe1a4db9b05312e0c60d88532ea7cfcd57af365af424930bb969dd5d9d9a5"
+        }
+      ],
+      "capture_representation": "Read-only DOM main.innerText and main.outerHTML after expanding the public footnotes; not original response bytes."
+    },
+    "online_terms": {
+      "url": "https://www.ikea.com/de/de/customer-service/terms-conditions/agb-online-shop-pub8dc42571/",
+      "captured_at": "2026-11-28T22:52:20.109Z",
+      "receipt": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/delivery-terms-section4.json",
+        "bytes": 4144,
+        "sha256": "sha256:49cbd6e7952700b0b335fff5fbb57df9ab617f0762e76b193ea54bdb523bf93d"
+      },
+      "locator": "4. Lieferung; especially 4.2 Lieferkosten and 4.3 Lieferort",
+      "excerpt": "4. Lieferung\n\nIKEA liefert die bestellte Ware an jede Adresse innerhalb Deutschland per Paketversand oder Spedition; eine Lieferung außerhalb Deutschlands findet nicht statt.\n\n4.1. Liefertermin: IKEA teilt Ihnen vor Aufgabe Ihrer Bestellung den Liefertermin mit. Bei Insellieferungen teilen wir Ihnen den Termin der Übergabe an den Inselspediteur mit. Bei Speditionslieferung aus dem Zentrallager werden der Liefertag und das konkrete Zeitfenster bis spätestens 2 Tage vor der geplanten Auslieferung bestätigt; bei vereinbarter Bordsteinkantenlieferung erfolgt zusätzlich eine Information des Kunden eine Stunde vor der Lieferung. Bei der Verwendung des Rechnungskaufs mit Ratepay wird die Bestellung nur gegen Vorlage eines amtlichen Lichtbildausweises an dich übergeben. Solltest du als Besteller/in die Ware nicht entgegen nehmen können, so kannst du eine andere Person zur Annahme der Ware bevollmächtigen. Die bevollmächtigte Person benötigt die von dir ausgefüllte und unterschrieben Vollmacht, sowie seinen/ihren Lichtbildausweis. Eine Vorlage für die Vollmacht findest du hier. \n\n4.2. Lieferkosten: Der Preis der Paketlieferung richtet sich nach dem Gewicht und der Größe des Pakets. Die Lieferkosten für Lieferungen per Spedition sind abhängig vom Gesamtwarenwert der Bestellung. Bei Großaufträgen über 3000kg wird der Preis gesondert mit Ihnen vereinbart. Die Lieferkosten für Bordsteinkanten-Lieferung sind abhängig von Gewichtsbeschränkungen und Abmessungen.  Bei Insellieferungen werden für einige Orte ein Zuschlag auf den Lieferpreis in Höhe von 220€ erhoben. Eine Übersicht der Staffelung der Lieferkosten finden Sie auf IKEA.de/Lieferung.\n\n4.3. Lieferort: Bestellte Waren werden nach Ermessen des Verkäufers entweder als Paket oder per Spedition versandt. Der Spediteur liefert die Ware in die Wohnung an einen gewünschten Verwendungsort. Eine Verteilung der Waren auf mehrere Räume oder Orte erfolgt nicht. Bei vereinbarter Bordsteinkanten-Lieferung liefert der Spediteur die Ware an die Bordsteinkante der angegebenen Lieferadresse außerhalb des Gebäudes oder so nah an die Grundstücksgrenze der angegebenen Lieferadresse, wie es das Befahren mit dem Lieferfahrzeug erlaubt. Der Transport der Ware von der Bordsteinkante zum Verwendungsort obliegt bei der Borsteinkantenlieferung dem Kunden. Bei Insellieferungen erfolgt die Lieferung der Ware durch den Inselspediteur an die Bordsteinkante. Um eine Anlieferung zu ermöglichen, müssen Sie im Rahmen Ihrer Möglichkeiten für ausreichende Parkmöglichkeiten am Anlieferungsort sorgen. Wenn die Ware aufgrund der örtlichen Gegebenheiten, z.B. mangels Parkplatz, oder nicht auf üblichem Wege (Hauseingang, Treppenhaus) bis zur Wohnungstür geliefert werden kann, ist der Spediteur berechtigt, die Lieferung bis zur Wohnungstür abzulehnen. IKEA muss vorab über eventuelle, für Sie absehbare Erschwernisse informiert werden.\n\n4.4. Mehraufwendungen bei Anlieferung: Kann die Ware bei Lieferung per Spedition aus von Ihnen zu vertretenen Gründen zu dem vereinbarten Termin nicht angeliefert werden, wird IKEA Ihnen die Kosten einer erneuten Anlieferung (siehe Ziffer 4.2.) sowie die Kosten der Lagerung in Höhe von 2,50 Euro pro Tag vom Tage der vergeblichen Anlieferung an in Rechnung stellen. Die erneute Anlieferung ist auch dann kostenpflichtig, wenn die Erstanlieferung für Sie kostenfrei erfolgt ist. Ist die Lieferung nur unter Mehrkosten möglich, teilen wir Ihnen diese Kosten mit. Mit Ihrem Einverständnis führen wir dann diese Lieferung aus. Es bleibt Ihnen offen nachzuweisen, dass IKEA kein oder ein geringer Aufwand entstanden ist. Kann die Ware bei Lieferung per Paketzustelldienst aus von Ihnen zu vertretenen Gründen nicht angeliefert werden, wird eine Nachricht mit der Information hinterlegt, bei welcher Paketstation die Ware in welchem Zeitraum abzuholen ist und dass sie bei Verstreichen der Frist an den Absender zurückgesendet wird.\n\n",
+      "capture_representation": "Read-only DOM text; extracted section 4 retained verbatim in a JSON source wrapper."
+    }
+  },
+  "published_service_facts": {
+    "parcel": {
+      "exact_excerpt": "Maximalmaß: 60 x 60 x 120 cm\tPaket < 16 kg\tPaket 16-30 kg\nNormalpreis\t4,99€\t19,99€\nIKEA Family & Business Network Mitglieder\t3,99€\t18,99€\nMindestbestellwert für alle Paketlieferungen: 15€\nDie Option Paketlieferung und der Preis erscheinen automatisch während des Bestellvorgangs, wenn Gewicht und Maße eingehalten werden.\nBitte beachte, dass einige Artikel nicht für den Paketversand geeignet  und nur im Rahmen einer Speditionslieferung möglich sind.",
+      "ordinary_price_cents_by_published_package_weight_label": {
+        "Paket < 16 kg": 499,
+        "Paket 16-30 kg": 1999
+      },
+      "family_or_business_member_price_cents_by_published_package_weight_label": {
+        "Paket < 16 kg": 399,
+        "Paket 16-30 kg": 1899
+      },
+      "maximum_dimensions_cm": [
+        60,
+        60,
+        120
+      ],
+      "minimum_order_value_cents": 1500,
+      "ordinary_lead_time_text": "ab 2 Werktage",
+      "item_eligibility_required": true,
+      "fee_basis_confirmed": "Weight and size of the package (online terms section 4.2). The page tables label package weight, not order weight.",
+      "actual_shipping_package_grouping_known": false,
+      "source_does_not_establish": "How product cartons are consolidated or split into shipping parcels, whether the published rate is charged once or repeatedly on this exact multi-item order, or whether parcel delivery is actually offered for the requested order. Do not treat 17.01 kg combined goods as a confirmed EUR19.99 quote or sum one EUR4.99 charge per SKU."
+    },
+    "standard_kerbside": {
+      "exact_excerpt": "Standard Bordsteinkanten Lieferung*\t​​Express Bordsteinkanten-Lieferung*\nNormalpreis\t59,00€\t89,00€\nIKEA Family & Business Network Mitglieder\t49,00€\t79,00€\n\tLieferzeit: ab 3 Werktage\tLieferzeit: 1-2 Werktage​\n\nBei Insellieferung** berechnen wir einen pauschalen Zuschlag von 220€ pro Bestellung.\n\n*Die Kosten der Bordsteinkanten–Lieferung ​berechnen nach folgenden Gewichtsbeschränkungen ​und Abmessungen: \n\nMaximales Gesamtgewicht pro Order: ​100 kg und max. 1,0 m³​​\n\nZusätzlich gilt pro Artikel/Paket: ​\n\nmax. 31,5 kg​\nmax. 0,3 m³​\nmax. 200 cm Länge​\n\nDie Limits gelten gleichzeitig und schließen​ sich nicht gegenseitig aus.\n\nDie Option Bordsteinkanten-Lieferung und der Preis erscheinen automatisch während des Bestellvorgangs, wenn die Gewichts- Längenmaße den Voraussetzungen entsprechen.\n\nBei reduzierter Ware und Artikeln aus dem ​Zweite-Chance-Markt wird der Lieferpreis nach dem ​Originalwarenwert berechnet, zzgl. einer ​Verpackungspauschale.​​",
+      "ordinary_headline_fee_cents": 5900,
+      "family_or_business_member_headline_fee_cents": 4900,
+      "limits": {
+        "max_order_weight_g": 100000,
+        "max_order_volume_cm3": 1000000,
+        "max_package_weight_g": 31500,
+        "max_package_volume_cm3": 300000,
+        "max_package_length_cm": 200
+      },
+      "limits_apply_simultaneously": true,
+      "maximum_boundaries_interpretation": "The page says maximal/max.; numeric comparisons treat those ceilings as inclusive, including a 200 cm package. This is a source-rule calculation, not checkout service confirmation.",
+      "ordinary_lead_time_text": "ab 3 Werktage",
+      "island_surcharge_cents_per_order": 22000,
+      "80331_in_published_island_postcode_list": false,
+      "discounted_or_second_chance_goods_note": "The source says original goods value plus a packaging surcharge; no amount supplied for the packaging surcharge. Candidate surcharge and reference-price fields remain unknown.",
+      "offered_service_and_price_confirmation": "Option and price appear during ordering when the weight and length requirements are met; no such order-specific confirmation was acquired.",
+      "service_extent": "Kerbside or nearest vehicle-accessible boundary; user moves goods to the final room. Vehicle access and receiving arrangements are not verified by this postcode research."
+    },
+    "standard_room_delivery": {
+      "exact_excerpt": "Speditionslieferung in einen Raum deiner Wahl\n\nLieferung bis in einen Raum deiner Wahl.\n\nLieferzeit: ab 3 Werktage\n\n\tbis 400€ Warenwert*\tbis 1000€ Warenwert*\tab 1000€ Warenwert*\nNormalpreis\t89,00€\t99,00€\t159,00€\nIKEA Family & Business Network Mitglieder\t79,00€\t99,00€\t159,00€\nBei Insellieferung** berechnen wir einen pauschalen Zuschlag von 220€ pro Bestellung. Die Lieferung erfolgt bis zur Bordsteinkante.\nDer vereinbarte Liefertermin ist bei Insellieferungen der Tag der Anlieferung beim Inselspediteur.\nDie Option Standardlieferung und der Preis erscheinen automatisch während des Bestellvorgangs, wenn du mehr bestellst, als in ein Paket passt.\nDu wählst ein Lieferdatum in frühestens drei Tagen.\n*Kosten der Speditionslieferung \n\nDie Kosten der Speditionslieferung berechnen sich nach dem Warenwert deines Einkaufs bei IKEA. Bei reduzierter Ware und Artikeln aus dem dem Zweite-Chance-Markt wird der Lieferpreis nach dem Originalwarenwert berechnet, zzgl. einer Verpackungspauschale.Ab einem Gesamtgewicht über 3000 Kg erfolgt der Preis nach Vereinbarung.\n\n**Betroffene PLZ bei Insellieferung\n 18565\n 25846-25849\n 25849\n 25859\n 25863\n 25869\n 25938\n 25946\n 26465\n 26474\n 26486\n 26548\n 26557-26571\n 26579\n 26757\n 27498\n 27499",
+      "ordinary_headline_fee_cents_by_published_goods_value_label": {
+        "bis 400€": 8900,
+        "bis 1000€": 9900,
+        "ab 1000€": 15900
+      },
+      "fee_basis": "Total order goods value; discounted and second-chance goods use original value plus a packaging surcharge; above 3000 kg price by agreement.",
+      "unresolved_boundary": "The published bis 1000 / ab 1000 labels overlap at exactly EUR1000; do not create disjoint price intervals without clarification.",
+      "island_surcharge_cents_per_order": 22000,
+      "80331_in_published_island_postcode_list": false,
+      "offered_service_and_price_confirmation": "Option and price appear during ordering when the order exceeds what fits in a parcel. No actual order-specific service or fee captured."
+    },
+    "public_ordering_caveats": [
+      "During online payment or in-store booking, available delivery options, estimated times and prices are given.",
+      "Delivery options are shown after entering the postcode in the cart.",
+      "An order can be split into multiple deliveries; details are given in its confirmation/profile.",
+      "Online terms 4.3: the retailer chooses package or freight delivery at its discretion."
+    ]
+  },
+  "calculated_selection_checks": [
+    {
+      "selection": "desk_and_chair",
+      "article_quantities": {
+        "90493955": 1,
+        "30576717": 1
+      },
+      "dated_subtotal_cents_excluding_delivery": 4999,
+      "total_packaged_weight_g": 17010,
+      "conservative_total_enclosing_box_volume_cm3": 57265,
+      "published_kerbside_limits_satisfied": true,
+      "actual_service_offered_confirmed": false,
+      "delivery_fee_cents": null,
+      "delivered_total_cents": null,
+      "whole_order_availability_confirmed": false
+    },
+    {
+      "selection": "researched_bed_assembly",
+      "article_quantities": {
+        "40395245": 1,
+        "90160211": 1,
+        "00480858": 1
+      },
+      "dated_subtotal_cents_excluding_delivery": 13500,
+      "total_packaged_weight_g": 23800,
+      "conservative_total_enclosing_box_volume_cm3": 140500,
+      "published_kerbside_limits_satisfied": true,
+      "actual_service_offered_confirmed": false,
+      "delivery_fee_cents": null,
+      "delivered_total_cents": null,
+      "whole_order_availability_confirmed": false
+    },
+    {
+      "selection": "all_five_articles",
+      "article_quantities": {
+        "90493955": 1,
+        "30576717": 1,
+        "40395245": 1,
+        "90160211": 1,
+        "00480858": 1
+      },
+      "dated_subtotal_cents_excluding_delivery": 18499,
+      "total_packaged_weight_g": 40810,
+      "conservative_total_enclosing_box_volume_cm3": 197765,
+      "published_kerbside_limits_satisfied": true,
+      "actual_service_offered_confirmed": false,
+      "delivery_fee_cents": null,
+      "delivered_total_cents": null,
+      "whole_order_availability_confirmed": false
+    }
+  ],
+  "reused_assembly_research": "data/catalogue/neiden-assembly-research-2026-11-28.json",
+  "conclusion": "Exact postcode stock evidence acquired for all five articles, with source timestamps retained. The researched package sets satisfy the published standard kerbside dimensional and weight ceilings. Actual delivery service, grouping, surcharge applicability and whole-order quote remain unconfirmed; all fees and delivered totals remain null. Subsequent stock-only enrichment was applied through the existing adapter to the three candidate and two separate component records; no product eligibility changed and no approval or tariff was added.",
+  "implementation_implications": [
+    "Current DeliveryLimits can represent the published simultaneous kerbside ceilings. Passing them is necessary source-domain evidence, not a service offer.",
+    "The parcel source confirms weight-dependent pricing for shipping packages. Current price-band code cannot represent it, and unknown shipping-package grouping means adding order-weight bands alone would not establish a valid quote. No tariff implementation proposed without grouping/applicability evidence.",
+    "The source provider timestamp controls stock age; TORALD retains a response from 22:50:08.843Z even though captured at 22:51:42Z. Later capture does not refresh that source observation.",
+    "Do not promote any product or assembly until the remaining construction/use/access/style, fulfilment applicability and content-bound review requirements are satisfied."
+  ],
+  "validation": {
+    "availability_adapter": "5/5 original candidates and response bodies validated in memory; exact ART / RU DE / 80331 identity, timestamp rules and explicit home-delivery state checked by the existing adapter.",
+    "preservation": "At acquisition all five source-record bytes matched the pre-acquisition hashes. The separate applied-revisions chain now preserves original bytes and before/after hashes; only availability changed semantically. All five original approvals were already null and remain null. No price date, image identity, delivery rule or non-availability field changed. Source response times and original capture times were retained.",
+    "stock_scope": "No reservation, quantity guarantee, whole-order availability, delivery fee or specific service quotation.",
+    "post_application_schema": "Five stored records accepted by CatalogueProduct; three remain research candidates and two remain separate components.",
+    "post_application_checks": {
+      "revision_chains": 5,
+      "byte_hash_receipt_checks": 30,
+      "schema_and_adapter_equality_checks": 5,
+      "availability_only_semantic_changes": 5,
+      "unapproved_candidates": 3,
+      "separate_unapproved_components": 2,
+      "source_and_capture_timestamps_retained": true,
+      "availability_regression_command": "uv run pytest api/tests/test_catalogue_availability.py",
+      "availability_regression_passed": 33,
+      "git_diff_check": "passed",
+      "changed_files_whitespace_check": "7 files passed"
+    }
+  },
+  "acquisition_coverage": {
+    "requested_articles": 5,
+    "positive_exact_postcode_observations": 5,
+    "in_memory_adapter_passes": 5,
+    "matching_displayed_product_prices": 5,
+    "confirmed_whole_order_service_quotes": 0,
+    "candidate_records_modified": 0,
+    "approvals_created": 0
+  },
+  "applied_revision_coverage": {
+    "candidate_records_updated": 3,
+    "separate_component_records_updated": 2,
+    "schema_validation_passes": 5,
+    "semantic_availability_only_changes": 5,
+    "approvals_created": 0,
+    "tariffs_assigned": 0
+  },
+  "acquisition_evidence_before_application": {
+    "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/evidence-before-stock-application.json",
+    "bytes": 40008,
+    "sha256": "sha256:47287981c734fdc3e30fe705578282e309ec21c7743be71d7caff6f7dcfed049"
+  },
+  "applied_revisions": [
+    {
+      "article_id": "90493955",
+      "record_kind": "candidate",
+      "path": "data/catalogue/candidates/ikea_90493955.json",
+      "operation": "enrich_ikea_availability, using existing capture and acquisition time",
+      "application_started_at": "2026-11-28T22:58:49.188817+00:00",
+      "application_completed_at": "2026-11-28T22:58:49.189238+00:00",
+      "before": {
+        "path": "data/catalogue/candidates/ikea_90493955.json",
+        "bytes": 7919,
+        "sha256": "sha256:91b4d92c0daf85e9421d0618099e4fcf1b5aafa8688ca5c9198c8c4e038d8b44"
+      },
+      "before_bytes_preserved_at": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90493955_before_stock_application.json",
+        "bytes": 7919,
+        "sha256": "sha256:91b4d92c0daf85e9421d0618099e4fcf1b5aafa8688ca5c9198c8c4e038d8b44"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/ikea_90493955.json",
+        "bytes": 8559,
+        "sha256": "sha256:6a317e1b8c52971f7903856f5ae01eb3978a2052bed0db751c0ceb61c1b81514"
+      },
+      "capture_receipt": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90493955_80331.json",
+        "bytes": 877,
+        "sha256": "sha256:1d41dfc3ed26052c3678ba1e7230cfbf7888c57cfe9605913e19027700d7a95c"
+      },
+      "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+      "capture_acquired_at": "2026-11-28T22:51:42+00:00",
+      "provider_response_timestamp": "2026-11-28T22:50:08.843Z",
+      "changed_top_level_fields": [
+        "availability"
+      ],
+      "semantic_no_other_changes": true,
+      "approval_after": null,
+      "delivery_rule_id_after": null,
+      "schema_validation": "passed",
+      "availability_after": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90493955&zip=80331",
+          "observed_at": "2026-11-28T22:50:08.843000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:1d41dfc3ed26052c3678ba1e7230cfbf7888c57cfe9605913e19027700d7a95c\",\"acquired_at\":\"2026-11-28T22:51:42+00:00\",\"response_timestamp\":\"2026-11-28T22:50:08.843000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90493955\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-10-10T05:37:43.783000Z\"},\"updateDateTime\":\"2026-10-30T12:44:15.488000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      }
+    },
+    {
+      "article_id": "30576717",
+      "record_kind": "candidate",
+      "path": "data/catalogue/candidates/ikea_30576717.json",
+      "operation": "enrich_ikea_availability, using existing capture and acquisition time",
+      "application_started_at": "2026-11-28T22:58:49.204308+00:00",
+      "application_completed_at": "2026-11-28T22:58:49.204563+00:00",
+      "before": {
+        "path": "data/catalogue/candidates/ikea_30576717.json",
+        "bytes": 9329,
+        "sha256": "sha256:7b511fbbd7f21ed9ce8a15372f251f486ea8f08a434669f5b63e83b6de668459"
+      },
+      "before_bytes_preserved_at": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_30576717_before_stock_application.json",
+        "bytes": 9329,
+        "sha256": "sha256:7b511fbbd7f21ed9ce8a15372f251f486ea8f08a434669f5b63e83b6de668459"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/ikea_30576717.json",
+        "bytes": 9329,
+        "sha256": "sha256:14e2834ff5510bb290d3b5f50fb79cf97312efe9ccc6c019f5fa0df463d17d87"
+      },
+      "capture_receipt": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_30576717_80331.json",
+        "bytes": 841,
+        "sha256": "sha256:faa10984bae633adfc695291fc9f8b9cf1830c8d5ec500e9a34189283066f647"
+      },
+      "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+      "capture_acquired_at": "2026-11-28T22:50:46+00:00",
+      "provider_response_timestamp": "2026-11-28T22:50:22.561Z",
+      "changed_top_level_fields": [
+        "availability"
+      ],
+      "semantic_no_other_changes": true,
+      "approval_after": null,
+      "delivery_rule_id_after": null,
+      "schema_validation": "passed",
+      "availability_after": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=30576717&zip=80331",
+          "observed_at": "2026-11-28T22:50:22.561000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:faa10984bae633adfc695291fc9f8b9cf1830c8d5ec500e9a34189283066f647\",\"acquired_at\":\"2026-11-28T22:50:46+00:00\",\"response_timestamp\":\"2026-11-28T22:50:22.561000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"30576717\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"},\"updateDateTime\":\"2026-11-26T04:10:51.577000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      }
+    },
+    {
+      "article_id": "40395245",
+      "record_kind": "candidate",
+      "path": "data/catalogue/candidates/ikea_40395245.json",
+      "operation": "enrich_ikea_availability, using existing capture and acquisition time",
+      "application_started_at": "2026-11-28T22:58:49.214916+00:00",
+      "application_completed_at": "2026-11-28T22:58:49.215216+00:00",
+      "before": {
+        "path": "data/catalogue/candidates/ikea_40395245.json",
+        "bytes": 5428,
+        "sha256": "sha256:f840ec5b9289f5cb7fd55cf6836080e932d4ce6b530b3bdb3e7a9377e577fb28"
+      },
+      "before_bytes_preserved_at": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_40395245_before_stock_application.json",
+        "bytes": 5428,
+        "sha256": "sha256:f840ec5b9289f5cb7fd55cf6836080e932d4ce6b530b3bdb3e7a9377e577fb28"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/ikea_40395245.json",
+        "bytes": 6069,
+        "sha256": "sha256:82f354a9434e8a4b96f8a344baf3cc73e7dd6f0a86cddf259dd06fb8514fc9e7"
+      },
+      "capture_receipt": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_40395245_80331.json",
+        "bytes": 879,
+        "sha256": "sha256:bf9be6c52a091f3d7aee0c00b36b2aff927ff08ed03d99c108b4dd5a981874e6"
+      },
+      "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=40395245&zip=80331",
+      "capture_acquired_at": "2026-11-28T22:51:04+00:00",
+      "provider_response_timestamp": "2026-11-28T22:50:51.721Z",
+      "changed_top_level_fields": [
+        "availability"
+      ],
+      "semantic_no_other_changes": true,
+      "approval_after": null,
+      "delivery_rule_id_after": null,
+      "schema_validation": "passed",
+      "availability_after": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=40395245&zip=80331",
+          "observed_at": "2026-11-28T22:50:51.721000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:bf9be6c52a091f3d7aee0c00b36b2aff927ff08ed03d99c108b4dd5a981874e6\",\"acquired_at\":\"2026-11-28T22:51:04+00:00\",\"response_timestamp\":\"2026-11-28T22:50:51.721000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"40395245\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":false,\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"},\"updateDateTime\":\"2026-06-05T16:38:20.236000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      }
+    },
+    {
+      "article_id": "90160211",
+      "record_kind": "component",
+      "path": "data/catalogue/components/ikea_90160211.json",
+      "operation": "enrich_ikea_availability, using existing capture and acquisition time",
+      "application_started_at": "2026-11-28T22:58:49.223444+00:00",
+      "application_completed_at": "2026-11-28T22:58:49.223736+00:00",
+      "before": {
+        "path": "data/catalogue/components/ikea_90160211.json",
+        "bytes": 5136,
+        "sha256": "sha256:39e2978f4e1be708412aeef6039366120254babfdbbc566490535ecdaeddf0fa"
+      },
+      "before_bytes_preserved_at": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90160211_before_stock_application.json",
+        "bytes": 5136,
+        "sha256": "sha256:39e2978f4e1be708412aeef6039366120254babfdbbc566490535ecdaeddf0fa"
+      },
+      "after": {
+        "path": "data/catalogue/components/ikea_90160211.json",
+        "bytes": 5779,
+        "sha256": "sha256:2b1327b5dfb291e4bc011586f57c8b18ec769e490ce8e96db35c5d6bb9ab8db4"
+      },
+      "capture_receipt": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_90160211_80331.json",
+        "bytes": 877,
+        "sha256": "sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2"
+      },
+      "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+      "capture_acquired_at": "2026-11-28T22:51:17+00:00",
+      "provider_response_timestamp": "2026-11-28T22:51:05.415Z",
+      "changed_top_level_fields": [
+        "availability"
+      ],
+      "semantic_no_other_changes": true,
+      "approval_after": null,
+      "delivery_rule_id_after": null,
+      "schema_validation": "passed",
+      "availability_after": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=90160211&zip=80331",
+          "observed_at": "2026-11-28T22:51:05.415000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:86ecb0e0af734ab926724a481835dc5f3c67ace2bb567b3461c08749979efcf2\",\"acquired_at\":\"2026-11-28T22:51:17+00:00\",\"response_timestamp\":\"2026-11-28T22:51:05.415000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"90160211\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-05-27T12:48:08.309000Z\"},\"updateDateTime\":\"2026-10-30T08:25:17.527000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      }
+    },
+    {
+      "article_id": "00480858",
+      "record_kind": "component",
+      "path": "data/catalogue/components/ikea_00480858.json",
+      "operation": "enrich_ikea_availability, using existing capture and acquisition time",
+      "application_started_at": "2026-11-28T22:58:49.229305+00:00",
+      "application_completed_at": "2026-11-28T22:58:49.229573+00:00",
+      "before": {
+        "path": "data/catalogue/components/ikea_00480858.json",
+        "bytes": 6277,
+        "sha256": "sha256:7f3937a581b3c9cd8c41c5a3c40d1fb0614c4ed0a237c5e840859938bc35da9f"
+      },
+      "before_bytes_preserved_at": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_00480858_before_stock_application.json",
+        "bytes": 6277,
+        "sha256": "sha256:7f3937a581b3c9cd8c41c5a3c40d1fb0614c4ed0a237c5e840859938bc35da9f"
+      },
+      "after": {
+        "path": "data/catalogue/components/ikea_00480858.json",
+        "bytes": 6906,
+        "sha256": "sha256:8c1aba1336335cbd7eeea3957d33a61b2afd9c0ce6e7c762bae7706ee444d7ac"
+      },
+      "capture_receipt": {
+        "path": ".roomcraft-cache/minimal-selection-fulfilment-2026-11-28/ikea_00480858_80331.json",
+        "bytes": 878,
+        "sha256": "sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8"
+      },
+      "source_url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+      "capture_acquired_at": "2026-11-28T22:51:29+00:00",
+      "provider_response_timestamp": "2026-11-28T22:51:18.612Z",
+      "changed_top_level_fields": [
+        "availability"
+      ],
+      "semantic_no_other_changes": true,
+      "approval_after": null,
+      "delivery_rule_id_after": null,
+      "schema_validation": "passed",
+      "availability_after": {
+        "state": "available",
+        "postal_codes": [
+          "80331"
+        ],
+        "evidence": {
+          "url": "https://api.salesitem.ingka.com/availabilities/ru/de?itemNos=00480858&zip=80331",
+          "observed_at": "2026-11-28T22:51:18.612000Z",
+          "locator": "Public product-page availability response: exact ART item, RU DE, zipCode",
+          "excerpt": "{\"response_sha256\":\"sha256:cb9f73de12044b7ac23e4297dd16374fb27f3d755c84b0c43021df39edd543d8\",\"acquired_at\":\"2026-11-28T22:51:29+00:00\",\"response_timestamp\":\"2026-11-28T22:51:18.612000+00:00\",\"record\":{\"itemKey\":{\"itemNo\":\"00480858\",\"itemType\":\"ART\"},\"classUnitKey\":{\"classUnitCode\":\"DE\",\"classUnitType\":\"RU\"},\"zipCode\":\"80331\",\"availableForHomeDelivery\":true,\"buyingOption\":{\"homeDelivery\":{\"range\":{\"inRange\":true},\"availability\":{\"limitedDeliveryMethods\":false,\"parcel\":true,\"updateDateTime\":\"2026-07-07T03:52:37.514000Z\"},\"updateDateTime\":\"2026-10-30T09:44:48.872000Z\"}}},\"scope\":\"Postcode home-delivery observation only; no quantity reservation, fee or specific service quotation.\"}"
+        }
+      }
+    }
+  ],
+  "source_records_applied_at": "2026-11-28T22:58:49.229573+00:00"
+}

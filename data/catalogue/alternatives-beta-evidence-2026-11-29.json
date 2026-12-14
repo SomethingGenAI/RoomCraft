@@ -1,0 +1,524 @@
+{
+  "reviewed_at": "2026-11-29T13:13:50.739528+00:00",
+  "reviewer": "Codex (automated source review under Nam Tran session delegation)",
+  "source_refresh_manifest_sha256": "sha256:99f58ae7a160c637dac12acdf844527961fcf78a6923656730f380768f1ab775",
+  "source_review_manifest_sha256": "sha256:69df4950e62e20d63f595e6b7129089a28e77542884ab0cb598cb1cb54d37b4c",
+  "original_beta_sha256": "sha256:af887fb4daf0ea68f0b1e87f3b4e16b4164b5d41c7b17f048e2a16e1f67f4f09",
+  "stock": [
+    {
+      "product_id": "ikea_10480848",
+      "source_sha256": "sha256:3920d9c0e6527688f2c0a0a8de8eb2cebb5e2f79e1a74a928c965d9fe4c74fab",
+      "receipt_sha256": "sha256:8a0a25696d8c776beac6beb4e844eaebfe4b44d8488f7d615eeb9945c9bd2049",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:53:54.382000+00:00",
+      "captured_at": "2026-11-29T12:53:55.547Z"
+    },
+    {
+      "product_id": "ikea_20480843",
+      "source_sha256": "sha256:7e9f131e588da4421c4717ab7c4271a746524cc79f148c8fa9072339acd57579",
+      "receipt_sha256": "sha256:4c320dcedd97b6058171770544782bf8681248f266814397d02bbca0958dd417",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:53:56.376000+00:00",
+      "captured_at": "2026-11-29T12:53:56.674Z"
+    },
+    {
+      "product_id": "ikea_50160208",
+      "source_sha256": "sha256:6b62f5463ee3a6589105a0e2bb4f190ddafff41a4b2370752ccec445a6709a2e",
+      "receipt_sha256": "sha256:c889ff53e86be30fdc5575c36684bea817dc0721963a31b517171b3c4e623136",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:53:57.724000+00:00",
+      "captured_at": "2026-11-29T12:53:58.757Z"
+    },
+    {
+      "product_id": "ikea_60481478",
+      "source_sha256": "sha256:f6180b44b55e977af2fd0d1b31f434ab3f066c7fc1ca66d6fbb95ac5e485df93",
+      "receipt_sha256": "sha256:885ee1dc738360af0f80b19508bc5cb2885ea3ddf6b3db26f1cf77c8a0275cd5",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:53:59.734000+00:00",
+      "captured_at": "2026-11-29T12:54:00.036Z"
+    },
+    {
+      "product_id": "ikea_00582442",
+      "source_sha256": "sha256:20b9843f9505ceb05a4938c1443057d507a86589950e3a0df1699fd9419d5e58",
+      "receipt_sha256": "sha256:abf0c957f4ce6bc145b633ddd637e360cb4f2e91d5def25e9c829ad96ec38b95",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:48:33.644000+00:00",
+      "captured_at": "2026-11-29T12:48:34.609Z"
+    },
+    {
+      "product_id": "ikea_10571532",
+      "source_sha256": "sha256:a35af6a1c48e173be652a8b8f28775341f5d210879220665bbebdbddfcb0c820",
+      "receipt_sha256": "sha256:5090df04ef014d9d4ddac909a38013a7bae2c5bc769de75720de4e2947cc16d9",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:48:35.721000+00:00",
+      "captured_at": "2026-11-29T12:48:36.548Z"
+    },
+    {
+      "product_id": "ikea_59417252",
+      "source_sha256": "sha256:c265d589c1808502c8dc9f88aabba8774b6a0e0e9013673a66e419e2c6700db3",
+      "receipt_sha256": "sha256:f03bf89d9c08d5a114967caf88d907c55ca0e9e68cf93da957274a610483fbc8",
+      "item_type": "SPR",
+      "provider_timestamp": "2026-11-29T12:48:37.549000+00:00",
+      "captured_at": "2026-11-29T12:48:38.523Z"
+    },
+    {
+      "product_id": "ikea_69416884",
+      "source_sha256": "sha256:11974b75bcc994ea0b6672354dc008abf9341ecd1c05f0e68ca45f5f29941187",
+      "receipt_sha256": "sha256:c8d956a214e47dd94c355ae13ae07e73bcb46d5c17ef220bb61bdee7e653df1a",
+      "item_type": "SPR",
+      "provider_timestamp": "2026-11-29T12:48:39.694000+00:00",
+      "captured_at": "2026-11-29T12:48:40.485Z"
+    },
+    {
+      "product_id": "ikea_80507627",
+      "source_sha256": "sha256:7fc0c14f62fdf629da62a456d2c6e08321d76c1b3e7e3ba09f2395739e22cadc",
+      "receipt_sha256": "sha256:6341ed09aae4820df786aa2068dd07269a4b456f2296ffcc097e08343648c113",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:48:41.396000+00:00",
+      "captured_at": "2026-11-29T12:48:42.239Z"
+    },
+    {
+      "product_id": "ikea_00457235",
+      "source_sha256": "sha256:e31387a480fe4a43348b0eff783da70f060eac7ca3935cc48796e8765a3c946e",
+      "receipt_sha256": "sha256:e5d8ed1e3011d2b65adbd92ad6d57b8f14bd531fe1dee578a7b655108168592c",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:46:53.774000+00:00",
+      "captured_at": "2026-11-29T12:46:54.002Z"
+    },
+    {
+      "product_id": "ikea_00590480",
+      "source_sha256": "sha256:cb961490c4b547ead7eba3758cfe8b04b6846ad6ac92425ed3a9eff0d6f330bf",
+      "receipt_sha256": "sha256:7dc5151864fffa69caaf488743cc7e038b3752601574350bdc750af325659555",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:46:55.003000+00:00",
+      "captured_at": "2026-11-29T12:46:55.922Z"
+    },
+    {
+      "product_id": "ikea_00635167",
+      "source_sha256": "sha256:88f45ff3a0058bae38ec509b17d5577956f96c30ba56a5603f7a9a97c4eb33e7",
+      "receipt_sha256": "sha256:9e016fe7d707c6a02a14cf8170175c339b0387ab5b66cfd3fcc04d623365730a",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:46:56.849000+00:00",
+      "captured_at": "2026-11-29T12:46:57.845Z"
+    },
+    {
+      "product_id": "ikea_10576718",
+      "source_sha256": "sha256:42af98fbcbeec8ea4597b86b7247b664c8550f10cb1e561e43b823a0e8b5b24c",
+      "receipt_sha256": "sha256:801c81b5b5c948c7d715d0cb073ba0f737509b1f0ef0e3e43dab9bd86764f77d",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T13:13:23.061000+00:00",
+      "captured_at": "2026-11-29T13:13:32.693Z"
+    },
+    {
+      "product_id": "ikea_10605424",
+      "source_sha256": "sha256:a4cb06b579adca03b4ac2050fea9a1d5964c9dbec9cab54935c98ed7cc678d9a",
+      "receipt_sha256": "sha256:4ee02055020b2395f0ad3628c1932ff0fbf1aca2a2bfb9c877f4d3695385934d",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:46:59.573000+00:00",
+      "captured_at": "2026-11-29T12:47:00.560Z"
+    },
+    {
+      "product_id": "ikea_30605423",
+      "source_sha256": "sha256:3c0b3a93e0b6a9d1321649cd46f1aeafa27f31957d27f6f027226f645ed53e50",
+      "receipt_sha256": "sha256:1ba19fd871983b77fa588f707a4ca9e7ecbf8bf453aca74c2d3597ad9490238d",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:47:01.835000+00:00",
+      "captured_at": "2026-11-29T12:47:02.643Z"
+    },
+    {
+      "product_id": "ikea_60446786",
+      "source_sha256": "sha256:ace2ccdc7402fddc0ff2308653274c1ead3c1295dc0459ed87a6b31aa7ea9328",
+      "receipt_sha256": "sha256:7b3061859d8a851c03a3f828f3835927dab7716addfac49b3f7b19c611ca5c03",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:47:03.536000+00:00",
+      "captured_at": "2026-11-29T12:47:04.489Z"
+    },
+    {
+      "product_id": "ikea_00571245",
+      "source_sha256": "sha256:340e19d5c07ae424144a77631d0c675a471f16d176d1c68c59ae7b98a897ba27",
+      "receipt_sha256": "sha256:943bcf5a1245e2950e62c23ebfaaa01da1b708e53f801933e401b6061ebdc45e",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:48:43.328000+00:00",
+      "captured_at": "2026-11-29T12:48:44.109Z"
+    },
+    {
+      "product_id": "ikea_19564339",
+      "source_sha256": "sha256:7a1d6977b6a585870f0baa7cc0871df0636114c4757da01cd0a7d2d60e93d60d",
+      "receipt_sha256": "sha256:5c0469ea9da11e8af2b0713ce4937a080fd519245dfbeb981be9e51c248bd264",
+      "item_type": "SPR",
+      "provider_timestamp": "2026-11-29T12:54:00.945000+00:00",
+      "captured_at": "2026-11-29T12:54:01.249Z"
+    },
+    {
+      "product_id": "ikea_19627247",
+      "source_sha256": "sha256:fa510bdfc6b437166599e4f577d365429ddb13bd12e1119935c5aae87f385074",
+      "receipt_sha256": "sha256:65446e494485efb22d7392adb4d46d1110d9e1db2297295d89292117479dad0e",
+      "item_type": "SPR",
+      "provider_timestamp": "2026-11-29T12:48:46.078000+00:00",
+      "captured_at": "2026-11-29T12:48:47.090Z"
+    },
+    {
+      "product_id": "ikea_20607154",
+      "source_sha256": "sha256:d004d64c902b18e3f7839186076b68ac07537cc0d237a51fc2b3aeec8c859464",
+      "receipt_sha256": "sha256:dcd3068ae5af71ac5ae57635a1c0e73eff3ff85c787276f59d9a9e6564c2b584",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:48:48.077000+00:00",
+      "captured_at": "2026-11-29T12:48:48.121Z"
+    },
+    {
+      "product_id": "ikea_80608122",
+      "source_sha256": "sha256:f32731e3a957463b715a468c892e09fea65b319fcd3dcfef181f72860308e192",
+      "receipt_sha256": "sha256:932fd4aea6eea544ca19f26820ebc5be5043d2160a8f2d217dd8990d6a4566d6",
+      "item_type": "ART",
+      "provider_timestamp": "2026-11-29T12:48:49.134000+00:00",
+      "captured_at": "2026-11-29T12:48:50.106Z"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "bed-00571245",
+      "selected": {
+        "bed": "ikea_00571245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_bed_00571245",
+      "goods_cents": 20899,
+      "fee_cents": 8900,
+      "total_cents": 29799,
+      "service_id": "SGR40000606",
+      "receipt": "bed-00571245-receipt.json",
+      "request_sha256": "sha256:a669c303de50d81202126261501ed82ebad8b1abcc641054ce5cd8b773521794",
+      "response_sha256": "sha256:a6086919885310ced33f542da3a8fd580aece4d43fe727497583f446979f5d5b",
+      "receipt_sha256": "sha256:45105aaa15e694f5130dd9472bf7a77865e356795148ccad3bc1c51ca6186234"
+    },
+    {
+      "id": "bed-19564339",
+      "selected": {
+        "bed": "ikea_19564339",
+        "desk": "ikea_90493955",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_bed_19564339",
+      "goods_cents": 35899,
+      "fee_cents": 8900,
+      "total_cents": 44799,
+      "service_id": "SGR40000606",
+      "receipt": "bed-19564339-receipt.json",
+      "request_sha256": "sha256:92b554f72dbbf80a74d056eeaac2f8cbcc63e178cd3238affb2857b77f857c3a",
+      "response_sha256": "sha256:ffc3627683b6d12469c4e2a6c05301774705e28605fc58d7df7556233190fc28",
+      "receipt_sha256": "sha256:86fe2f2fa1ab342c642311ef1cf4935151400334d9da17b2b5452a58c4402b7e"
+    },
+    {
+      "id": "bed-19627247",
+      "selected": {
+        "bed": "ikea_19627247",
+        "desk": "ikea_90493955",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_bed_19627247",
+      "goods_cents": 35899,
+      "fee_cents": 8900,
+      "total_cents": 44799,
+      "service_id": "SGR40000606",
+      "receipt": "bed-19627247-receipt.json",
+      "request_sha256": "sha256:2890c067bff7ba448dad6919e02fa5da82d9a7891b2987f672ba0c34479750db",
+      "response_sha256": "sha256:e882015eb20f4c2b61a4194565a10ee54bef68488c657108169266883e6e9ed6",
+      "receipt_sha256": "sha256:490fd360bac59bf12a7f87fe3f42ccfe89e39e47bee1c3579f74e1efea600643"
+    },
+    {
+      "id": "bed-20607154",
+      "selected": {
+        "bed": "ikea_20607154",
+        "desk": "ikea_90493955",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_bed_20607154",
+      "goods_cents": 30899,
+      "fee_cents": 8900,
+      "total_cents": 39799,
+      "service_id": "SGR40000606",
+      "receipt": "bed-20607154-receipt.json",
+      "request_sha256": "sha256:efcf6ec6837b5c47af30653faaaa99ab9f1bb651fbc30c4b6cb6233615c7dd3e",
+      "response_sha256": "sha256:b7d9db780ffa927dde04e78a4f9f887c0f86e0545603ccecab99017bb9a8ead1",
+      "receipt_sha256": "sha256:8f0615751353e3599e608c3e8ddc940da0d40c48d81e2e984c49206a7b45e1e7"
+    },
+    {
+      "id": "bed-80608122",
+      "selected": {
+        "bed": "ikea_80608122",
+        "desk": "ikea_90493955",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_bed_80608122",
+      "goods_cents": 69799,
+      "fee_cents": 9900,
+      "total_cents": 79699,
+      "service_id": "SGR40000606",
+      "receipt": "bed-80608122-receipt.json",
+      "request_sha256": "sha256:7beb6863c81709357df17231893930d841dded89cba7c492a2c6d44b3dc87c07",
+      "response_sha256": "sha256:8ab8c56da959aa6b44323baf282e9c1c029ba020ab08e48c8b68e8d75bde99b2",
+      "receipt_sha256": "sha256:218d23439a2237ad2ce69d813f7521dc31f5072a1e0be374d40671cc29a7d9c2"
+    },
+    {
+      "id": "chair-00457235",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_00457235"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_00457235",
+      "goods_cents": 19499,
+      "fee_cents": 5900,
+      "total_cents": 25399,
+      "service_id": "SGR10000896",
+      "receipt": "chair-00457235-receipt.json",
+      "request_sha256": "sha256:0e9fef0dd66ce36de26a31f5f5723e7ed950c7d295ce9cf037e3b54bf356ea10",
+      "response_sha256": "sha256:d91c81f64dfca7bf49365e176955355cb60f2ad41f08a53abb931d2d3a35fd34",
+      "receipt_sha256": "sha256:03b6cd93e977b2934eb2b0adadc1e4c9ed803a6e8429cdf5a6915ccc112ec936"
+    },
+    {
+      "id": "chair-00590480",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_00590480"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_00590480",
+      "goods_cents": 20499,
+      "fee_cents": 5900,
+      "total_cents": 26399,
+      "service_id": "SGR10000896",
+      "receipt": "chair-00590480-receipt.json",
+      "request_sha256": "sha256:d800876548a76175d7387444fa15f9cfacf88cae963bb7cdbfd0a5966fb119a3",
+      "response_sha256": "sha256:3337e125a4538dd97d12059c6b7e74292090b8ad729c79b2a715d932e9967825",
+      "receipt_sha256": "sha256:53d250d0835f6a571b9cffa1f3c791175d8c8b2a0701d2c8970ef5916e175a20"
+    },
+    {
+      "id": "chair-00635167",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_00635167"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_00635167",
+      "goods_cents": 18999,
+      "fee_cents": 5900,
+      "total_cents": 24899,
+      "service_id": "SGR10000896",
+      "receipt": "chair-00635167-receipt.json",
+      "request_sha256": "sha256:f7d891420b6bfeaa37954bbc7517c5bf45aa81650b0809ee541b806fb5aa30bc",
+      "response_sha256": "sha256:cc52c119144502d76e6bf3c6a0538cb7d37e79c990331d5cc3ab29113b110fac",
+      "receipt_sha256": "sha256:19873a81a8ab1719c23ea29c07e9b51cee41e70a7ea176cc96e56f7b120dfa31"
+    },
+    {
+      "id": "chair-10576718",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_10576718"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_10576718",
+      "goods_cents": 18499,
+      "fee_cents": 5900,
+      "total_cents": 24399,
+      "service_id": "SGR10000896",
+      "receipt": "chair-10576718-receipt.json",
+      "request_sha256": "sha256:5f74218481a0ef3c607dfef7284b5a6c449373a085dae5485debede389c324ee",
+      "response_sha256": "sha256:ca89f78eb201f4dd095e6aa896d6dcd1305e83933a9ff3a5feb26ce4083a2c20",
+      "receipt_sha256": "sha256:c8976074739db5b779eac5247c3484db14750fa94a88382dcef15f4ef86259ca"
+    },
+    {
+      "id": "chair-10605424",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_10605424"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_10605424",
+      "goods_cents": 16700,
+      "fee_cents": 5900,
+      "total_cents": 22600,
+      "service_id": "SGR10000896",
+      "receipt": "chair-10605424-receipt.json",
+      "request_sha256": "sha256:5052e92e39a75a1bd802b09b8446a2944a5324347742037583b62d046f1e59d5",
+      "response_sha256": "sha256:8f2444ff864432d34dbe3b93e38feb1d53976846f8811f7a3b8d7ca7cf3f2d2d",
+      "receipt_sha256": "sha256:32bc90e0b452ec46f548df7443d8f6f34d0eb4cf2feff26b318debd50a8a578b"
+    },
+    {
+      "id": "chair-30605423",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_30605423"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_30605423",
+      "goods_cents": 16700,
+      "fee_cents": 5900,
+      "total_cents": 22600,
+      "service_id": "SGR10000896",
+      "receipt": "chair-30605423-receipt.json",
+      "request_sha256": "sha256:4b248f5745bcb8027e3f72798a9ce3a2d411c735b468fb40d1554c5f0a76d2f6",
+      "response_sha256": "sha256:9c17b20a95221958916b08702eae39c5abd53e81920fb03086b253ff53478741",
+      "receipt_sha256": "sha256:453e6f07f4e49965eb8f9b4f03319c9ed6018af59b3cde7baaeada9ae023d044"
+    },
+    {
+      "id": "chair-60446786",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_90493955",
+        "chair": "ikea_60446786"
+      },
+      "rule_id": "ikea_80331_alt_20261129_chair_60446786",
+      "goods_cents": 19499,
+      "fee_cents": 5900,
+      "total_cents": 25399,
+      "service_id": "SGR10000896",
+      "receipt": "chair-60446786-receipt.json",
+      "request_sha256": "sha256:b52ae650271e209f4f1615e5940f91af224709da9c350b9f91712b8b1e3bc9e8",
+      "response_sha256": "sha256:b7ebc3d7ee9ced06abf75113a23f8d74398d2c439e6e00ca1bbe317e06587ad6",
+      "receipt_sha256": "sha256:430036efdd2fbcb31b99bc7b4689c0ce3e75f6240ae1c59cc1a162d84a6e9586"
+    },
+    {
+      "id": "desk-00582442",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_00582442",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_desk_00582442",
+      "goods_cents": 21498,
+      "fee_cents": 5900,
+      "total_cents": 27398,
+      "service_id": "SGR10000896",
+      "receipt": "desk-00582442-receipt.json",
+      "request_sha256": "sha256:2150165139fffdb7f2a75436575a7d27e15e15707df180e9db36ce74638410ac",
+      "response_sha256": "sha256:e2afe97b96d2916d1e976a3f3e6d2bf212281149fff2e75d596c8073ed47971d",
+      "receipt_sha256": "sha256:06ff4fff516d02b1b0ce07364f0fafda4746f8a359f0cc489d23059304d026ea"
+    },
+    {
+      "id": "desk-10571532",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_10571532",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_desk_10571532",
+      "goods_cents": 36399,
+      "fee_cents": 5900,
+      "total_cents": 42299,
+      "service_id": "SGR10000896",
+      "receipt": "desk-10571532-receipt.json",
+      "request_sha256": "sha256:4cff3349c1fbe3467550d84c74c4f40783e8790f7c81a4f14ff4baa711deed63",
+      "response_sha256": "sha256:ef45972552cdacab4fe7e8bfefcf1dcf7cfa4059cea4c1dd276f299c756c2c6a",
+      "receipt_sha256": "sha256:444c99d671b410780a770ebe6d8de5ebfefa36e5c587b0148db33debe111cd49"
+    },
+    {
+      "id": "desk-59417252",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_59417252",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_desk_59417252",
+      "goods_cents": 20998,
+      "fee_cents": 5900,
+      "total_cents": 26898,
+      "service_id": "SGR10000896",
+      "receipt": "desk-59417252-receipt.json",
+      "request_sha256": "sha256:7530921617b887a21119d4d4c7058298305a5fab518633332d179cd546008eb6",
+      "response_sha256": "sha256:59d259e74e79c744a69f0c70dfb7d208d63bf381d85ba657f546af97dc00dd46",
+      "receipt_sha256": "sha256:77ec6db467e93897ca1ded07bc8ad6dd99193e474f60b207cd248934612a1631"
+    },
+    {
+      "id": "desk-69416884",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_69416884",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_desk_69416884",
+      "goods_cents": 20498,
+      "fee_cents": 5900,
+      "total_cents": 26398,
+      "service_id": "SGR10000896",
+      "receipt": "desk-69416884-receipt.json",
+      "request_sha256": "sha256:0b7e4b4fd01ddbce547b90af294789c0a35b3173d58254740dc28b13032687fb",
+      "response_sha256": "sha256:be43f972f9ce1fa74ade3c8686a4497eb59e9f7e862fcbb2ba3fc53fc46766fe",
+      "receipt_sha256": "sha256:13a53fab9210c4fad84ec5a0e973568dc30c1208cdaa905bd982cd172960bed3"
+    },
+    {
+      "id": "desk-80507627",
+      "selected": {
+        "bed": "ikea_40395245",
+        "desk": "ikea_80507627",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_desk_80507627",
+      "goods_cents": 36399,
+      "fee_cents": 5900,
+      "total_cents": 42299,
+      "service_id": "SGR10000896",
+      "receipt": "desk-80507627-receipt.json",
+      "request_sha256": "sha256:013627a5c019c03b367b6fa09e441bdee481709c0e9b11a0011d0a2fac0081ff",
+      "response_sha256": "sha256:d0b0a220542d36e3c01f8873b5344c654aaaaa13d172bc47f8c3b7cf0e6db9fe",
+      "receipt_sha256": "sha256:896cfef484423a59ce88160acc423f737493423a9984730256f8bef6fa10c2e0"
+    },
+    {
+      "id": "residual-ikea-bed-chair",
+      "selected": {
+        "bed": "ikea_40395245",
+        "chair": "ikea_30576717"
+      },
+      "rule_id": "ikea_80331_alt_20261129_residual_ikea_bed_chair",
+      "goods_cents": 16499,
+      "fee_cents": 5900,
+      "total_cents": 22399,
+      "service_id": "SGR10000896",
+      "receipt": "residual-ikea-bed-chair-receipt.json",
+      "request_sha256": "sha256:63c9921865ae06a8a97fc2a29fab84fbbe70b3679d1bc57f469f525c091df800",
+      "response_sha256": "sha256:f4f5e9e7373fc56daa29bf14b524326d99d632c6b4bf19ab8b28bb2b805cb35f",
+      "receipt_sha256": "sha256:a48501f5928782056471b2e229ab18a45be679a906938ed8f16f9f2d5f6fca2c"
+    }
+  ],
+  "reviewed_products": 20,
+  "quote_records": 19,
+  "supported_three_item_selections": 18,
+  "residual_ikea_selections": 1,
+  "excluded_jysk_ids": [
+    "jysk_3650044",
+    "jysk_3650045",
+    "jysk_3670089"
+  ],
+  "human_review": "pending",
+  "physical_validation": "not performed",
+  "catalogue_sha256": "sha256:b4c048d6d71fc0aa852f500e941404ba79a108200b8bc4a0f818e6012ab1db21",
+  "snapshot_id": "sha256:0e7e0c9bb967c3da9139450c67c07d5f4ead0d80bc7762f17dec089e42722aaa",
+  "source_audit": {
+    "kind": "independent automated Codex source/binding audit",
+    "completed_at": "2026-11-29T13:18:41.058368Z",
+    "report_sha256": "sha256:97bd49712238057110c059a51c21537bcebef44b2d20c7df4d5f0675da4b4474",
+    "combinations_tested": 288,
+    "quoted_three_item_combinations_accepted": 18,
+    "unquoted_combinations_rejected": 270,
+    "human_review": "pending"
+  },
+  "engine_smoke": {
+    "sha256": "sha256:b27edf2708ce6928744bf6b6115d369f1f79aa18d842d389b093b43bcb821b71",
+    "room": "authored400x500cm; not measured",
+    "verified_three_item_cases": 18,
+    "verified_residual_basket_cases": 1,
+    "one_cent_lower_budget_blocked_for_each": true,
+    "wrong_postcode_and_stock_expiry_blocked": true
+  },
+  "database_smoke": {
+    "run_at": "2026-11-29T13:16:09.505762+00:00",
+    "kind": "actual_postgresql_real_alternatives_roundtrip",
+    "snapshot_id": "sha256:0e7e0c9bb967c3da9139450c67c07d5f4ead0d80bc7762f17dec089e42722aaa",
+    "product_count": 20,
+    "eligible_count": 20,
+    "current_quote_count": 19,
+    "isolated_test_schema_removed": true,
+    "production_database_used": false
+  }
+}

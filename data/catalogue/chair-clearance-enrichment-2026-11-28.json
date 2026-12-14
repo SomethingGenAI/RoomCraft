@@ -1,0 +1,109 @@
+{
+  "kind": "unapproved_fixed_chair_clearance_enrichment",
+  "recorded_at": "2026-11-28T21:19:28.822456+00:00",
+  "operator": "Nam Tran; Codex, exact model ID unknown",
+  "previous_manifest": "data/catalogue/fixed-chair-review-2026-11-28.json",
+  "previous_manifest_sha256": "sha256:d7788710d87ff317752d217e2374dd8ef88cbeba45d5ddb3a1c3b50e1bb278fd",
+  "heuristic_file": "data/catalogue/draft-fixed-chair-heuristic.json",
+  "heuristic_sha256": "sha256:ffd7c7ae019c185d553f6e5dd632b25c1ad277d474071974618743333283513c",
+  "scope": "Only eight source-reviewed fixed chairs; no freshness/stock/delivery/style/policy/product approval. Existing source timestamps and all other facts preserved.",
+  "assumption": "Rear max(ceil(assembled depth), 60 cm); not retailer measurement or physical validation.",
+  "records": [
+    {
+      "product_id": "ikea_00457235",
+      "candidate_file": "data/catalogue/candidates/ikea_00457235.json",
+      "before_sha256": "sha256:066fc0e0f37e6c694e6ee96d7e8a615918e4f62e114fe4df886743e879c713bf",
+      "after_sha256": "sha256:d2176c64bac9c2e89d243055c32d0a5b87e384ecda31ad9b69aea7d5d3b5023c",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_00590480",
+      "candidate_file": "data/catalogue/candidates/ikea_00590480.json",
+      "before_sha256": "sha256:d82f94847df4186ba90d1c34d8f40eeb64599431c8054fe3a4df35e495035855",
+      "after_sha256": "sha256:e25a39d00bb1c08a3b8773c6a4db068acce0200e2614bacba2b40033b51bb380",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_00635167",
+      "candidate_file": "data/catalogue/candidates/ikea_00635167.json",
+      "before_sha256": "sha256:0b49ab937c0df3d69a3b5d7dda2e5d33185817da56d7f1084230214fcaa71766",
+      "after_sha256": "sha256:50aae80886a68c26418c9e2675e41073edaede24d8a9fc0b9b0ccc905161bfe0",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_10576718",
+      "candidate_file": "data/catalogue/candidates/ikea_10576718.json",
+      "before_sha256": "sha256:bff0241ff2ddbbf7cc56537c09ac80bf4e6a5f0bf80b77f61da5d3bc316cd97d",
+      "after_sha256": "sha256:3af5a30a4e5fc20ff15a273b317e9bb5cc85a0f26bf14d4e44dd07b90389d9b5",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_10605424",
+      "candidate_file": "data/catalogue/candidates/ikea_10605424.json",
+      "before_sha256": "sha256:0515304864f86f171d6610e12eb6c28a4dc3ab67ffa25bc0d7700c4fa54452a2",
+      "after_sha256": "sha256:65e1692a1331b68869823cf69f063c0782e7527bfb039b2e6178320ab5092d47",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_30576717",
+      "candidate_file": "data/catalogue/candidates/ikea_30576717.json",
+      "before_sha256": "sha256:112a88cef17a28e389c33a22caddac4b23676402b14488dd24c9228ee7c84369",
+      "after_sha256": "sha256:1d0fa33956f9cad18f723c42fa5f49ef3f867bb6012bb0582c2d20a494903de1",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_30605423",
+      "candidate_file": "data/catalogue/candidates/ikea_30605423.json",
+      "before_sha256": "sha256:6d899fe71483aad3b3a9ea14acc3181b7c31e34d40a5c3353d7efb1c36fdd250",
+      "after_sha256": "sha256:29ba5bfe7b444e059709d2bf69d7714250cf59d342ddc5c4e646158c0cbc9f67",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    },
+    {
+      "product_id": "ikea_60446786",
+      "candidate_file": "data/catalogue/candidates/ikea_60446786.json",
+      "before_sha256": "sha256:a8d713cf5a806ca1066d8e35629e51cdf8431ece5f20a5c254894b1da8d67bb1",
+      "after_sha256": "sha256:4a8b56c35c753a83ad28b759f78bcc7d7e03c34b103bb51dd755e2b04a89a1dd",
+      "changed_fields": [
+        "clearance"
+      ],
+      "assumed_back_cm": 60,
+      "human_review": "pending",
+      "solver_approved": false
+    }
+  ]
+}

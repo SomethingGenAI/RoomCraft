@@ -1,0 +1,4032 @@
+{
+  "requests": [
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_a5da9fb9c7484edda6a8095724b0a49a",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_2f98c7129cc04e14af1744bf9e43fb65",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_a5da9fb9c7484edda6a8095724b0a49a",
+              "x_cm": 5,
+              "y_cm": 0,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_2f98c7129cc04e14af1744bf9e43fb65",
+              "x_cm": 70,
+              "y_cm": 0,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "selection_rejected",
+        "reason": "missing_must_have",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": "missing_must_have",
+        "rejection_ids": [],
+        "rejection_categories": [
+          "bed"
+        ]
+      },
+      "elapsed_ms": 676.3000000119209
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_a5da9fb9c7484edda6a8095724b0a49a",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_2f98c7129cc04e14af1744bf9e43fb65",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_a5da9fb9c7484edda6a8095724b0a49a",
+              "x_cm": 5,
+              "y_cm": 60,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_2f98c7129cc04e14af1744bf9e43fb65",
+              "x_cm": 70,
+              "y_cm": 0,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "selection_rejected",
+        "reason": "missing_must_have",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": "missing_must_have",
+        "rejection_ids": [],
+        "rejection_categories": [
+          "bed"
+        ]
+      },
+      "elapsed_ms": 11008.799999952316
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_a5da9fb9c7484edda6a8095724b0a49a",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_a5da9fb9c7484edda6a8095724b0a49a",
+              "x_cm": 5,
+              "y_cm": 60,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "selection_rejected",
+        "reason": "missing_must_have",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": "missing_must_have",
+        "rejection_ids": [],
+        "rejection_categories": [
+          "bed"
+        ]
+      },
+      "elapsed_ms": 204.70000004768372
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [],
+          "placements": []
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "selection_rejected",
+        "reason": "missing_must_have",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": "missing_must_have",
+        "rejection_ids": [],
+        "rejection_categories": [
+          "bed"
+        ]
+      },
+      "elapsed_ms": 157
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "selection_rejected",
+        "reason": "missing_must_have",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": "missing_must_have",
+        "rejection_ids": [],
+        "rejection_categories": [
+          "bed"
+        ]
+      },
+      "elapsed_ms": 158.4000000357628
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "selection_rejected",
+        "reason": "missing_must_have",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": null,
+        "rejection_reason": "missing_must_have",
+        "rejection_ids": [],
+        "rejection_categories": [
+          "bed"
+        ]
+      },
+      "elapsed_ms": 158.5999999642372
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___da8cc9c9ca4c4227881485c0cb2321bd",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___da8cc9c9ca4c4227881485c0cb2321bd",
+              "x_cm": 17,
+              "y_cm": 46,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "not_verified",
+        "reason": "CLEARANCE_BLOCKED",
+        "plan": null,
+        "verified_against": null,
+        "shopping_list": [],
+        "delivery_cents": null,
+        "total_cents": null,
+        "explanation": {
+          "state": "rejected",
+          "message": "This candidate failed verification.",
+          "facts": [
+            {
+              "text": "Operating clearance is blocked.",
+              "code": "CLEARANCE_BLOCKED",
+              "items": [
+                "catalogue_slattum_bettgestell___da8cc9c9ca4c4227881485c0cb2321bd"
+              ],
+              "value": null,
+              "unit": null
+            },
+            {
+              "text": "Operating clearance is blocked. Minimum axis-aligned separation for this conflict: 31 cm (rounded up).",
+              "code": "CLEARANCE_BLOCKED",
+              "items": [
+                "catalogue_slattum_bettgestell___da8cc9c9ca4c4227881485c0cb2321bd"
+              ],
+              "value": 31,
+              "unit": "cm"
+            },
+            {
+              "text": "The required access route is unavailable.",
+              "code": "NO_WALKWAY",
+              "items": [
+                "catalogue_slattum_bettgestell___da8cc9c9ca4c4227881485c0cb2321bd"
+              ],
+              "value": null,
+              "unit": null
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 242.69999998807907
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": []
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 60000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                ],
+                "subtotal_cents": 20899,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 20899,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "snapshot": {
+                "w_cm": 65,
+                "d_cm": 40,
+                "height_cm": 75,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 2000,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "snapshot": {
+                "w_cm": 40,
+                "d_cm": 49,
+                "height_cm": 87,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 2999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "snapshot": {
+                "w_cm": 144,
+                "d_cm": 206,
+                "height_cm": 95,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 15900,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_00571245",
+                    "quantity": 1,
+                    "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                    "unit_price_cents": 9900,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 9900,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 73,
+                          "d_cm": 155,
+                          "h_cm": 9,
+                          "weight_g": 33430,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_20480843",
+                    "quantity": 1,
+                    "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                    "unit_price_cents": 6000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 6000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 31,
+                          "d_cm": 148,
+                          "h_cm": 31,
+                          "weight_g": 8930,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T15:57:02.521313Z",
+            "input_hash": "sha256:0950e3f31b7de1f1e02e6acd2a17e48fcaa72afe367e46611f326d1f4ff35cac",
+            "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+            "total_cents": 29799,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+            "product_id": "ikea_90493955",
+            "title": "TORALD Schreibtisch - weiß 65x40 cm",
+            "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "quantity": 1,
+            "unit_price_cents": 2000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+            "product_id": "ikea_30576717",
+            "title": "HAUGA Stuhl - grau",
+            "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "quantity": 1,
+            "unit_price_cents": 2999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_00571245",
+            "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "quantity": 1,
+            "unit_price_cents": 9900,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_20480843",
+            "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "quantity": 1,
+            "unit_price_cents": 6000,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 29799,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: €297.99.",
+              "code": null,
+              "items": [],
+              "value": 29799,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 232.80000001192093
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": [],
+          "previous": {
+            "plan": {
+              "schema_version": "1.0",
+              "id": "plan",
+              "room_id": "my_room",
+              "room_revision": 8,
+              "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+              "budget_cents": 60000,
+              "delivery": {
+                "postal_code": "80331",
+                "orders": [
+                  {
+                    "rule_id": "ikea_standard_room_regular_de_20261130",
+                    "retailer_id": "ikea_de",
+                    "item_ids": [
+                      "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                      "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                      "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                    ],
+                    "subtotal_cents": 20899,
+                    "fee_cents": 8900,
+                    "tariff_subtotal_cents": 20899,
+                    "surcharge_cents": 0
+                  }
+                ]
+              },
+              "items": [
+                {
+                  "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "source": "catalogue",
+                  "product_id": "ikea_90493955",
+                  "snapshot": {
+                    "w_cm": 65,
+                    "d_cm": 40,
+                    "height_cm": 75,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2000,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 1,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "source": "catalogue",
+                  "product_id": "ikea_30576717",
+                  "snapshot": {
+                    "w_cm": 40,
+                    "d_cm": 49,
+                    "height_cm": 87,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 60,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2999,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 2,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "source": "catalogue",
+                  "product_id": "ikea_00571245",
+                  "snapshot": {
+                    "w_cm": 144,
+                    "d_cm": 206,
+                    "height_cm": 95,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 80,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 80,
+                    "price_cents": 15900,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": [
+                      {
+                        "product_id": "ikea_00571245",
+                        "quantity": 1,
+                        "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                        "unit_price_cents": 9900,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 9900,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 73,
+                              "d_cm": 155,
+                              "h_cm": 9,
+                              "weight_g": 33430,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "product_id": "ikea_20480843",
+                        "quantity": 1,
+                        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                        "unit_price_cents": 6000,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 6000,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 31,
+                              "d_cm": 148,
+                              "h_cm": 31,
+                              "weight_g": 8930,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "role": "must_have",
+                  "priority": 3,
+                  "pinned": false
+                }
+              ],
+              "preferences": [],
+              "placements": [
+                {
+                  "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "x_cm": 347,
+                  "y_cm": 39,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "x_cm": 339,
+                  "y_cm": 224,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "x_cm": 90,
+                  "y_cm": 150,
+                  "rotation": 0
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "checker_version": "independent-0.7.0",
+                "checked_at": "2026-12-04T15:57:02.521313Z",
+                "input_hash": "sha256:0950e3f31b7de1f1e02e6acd2a17e48fcaa72afe367e46611f326d1f4ff35cac",
+                "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+                "total_cents": 29799,
+                "violations": []
+              }
+            },
+            "pinned_item_ids": []
+          }
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 335,
+              "y_cm": 228,
+              "rotation": 90
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 60000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                ],
+                "subtotal_cents": 20899,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 20899,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "snapshot": {
+                "w_cm": 65,
+                "d_cm": 40,
+                "height_cm": 75,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 2000,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "snapshot": {
+                "w_cm": 40,
+                "d_cm": 49,
+                "height_cm": 87,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 2999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "snapshot": {
+                "w_cm": 144,
+                "d_cm": 206,
+                "height_cm": 95,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 15900,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_00571245",
+                    "quantity": 1,
+                    "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                    "unit_price_cents": 9900,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 9900,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 73,
+                          "d_cm": 155,
+                          "h_cm": 9,
+                          "weight_g": 33430,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_20480843",
+                    "quantity": 1,
+                    "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                    "unit_price_cents": 6000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 6000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 31,
+                          "d_cm": 148,
+                          "h_cm": 31,
+                          "weight_g": 8930,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 335,
+              "y_cm": 228,
+              "rotation": 90
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T15:57:26.913340Z",
+            "input_hash": "sha256:b18ffa53db3204a4bfb3913442e3ad4b868ab563425c530432cfedf84e9abd7d",
+            "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+            "total_cents": 29799,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+            "product_id": "ikea_90493955",
+            "title": "TORALD Schreibtisch - weiß 65x40 cm",
+            "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "quantity": 1,
+            "unit_price_cents": 2000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+            "product_id": "ikea_30576717",
+            "title": "HAUGA Stuhl - grau",
+            "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "quantity": 1,
+            "unit_price_cents": 2999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_00571245",
+            "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "quantity": 1,
+            "unit_price_cents": 9900,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_20480843",
+            "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "quantity": 1,
+            "unit_price_cents": 6000,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 29799,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: €297.99.",
+              "code": null,
+              "items": [],
+              "value": 29799,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 233.19999998807907
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": [],
+          "previous": {
+            "plan": {
+              "schema_version": "1.0",
+              "id": "plan",
+              "room_id": "my_room",
+              "room_revision": 8,
+              "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+              "budget_cents": 60000,
+              "delivery": {
+                "postal_code": "80331",
+                "orders": [
+                  {
+                    "rule_id": "ikea_standard_room_regular_de_20261130",
+                    "retailer_id": "ikea_de",
+                    "item_ids": [
+                      "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                      "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                      "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                    ],
+                    "subtotal_cents": 20899,
+                    "fee_cents": 8900,
+                    "tariff_subtotal_cents": 20899,
+                    "surcharge_cents": 0
+                  }
+                ]
+              },
+              "items": [
+                {
+                  "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "source": "catalogue",
+                  "product_id": "ikea_90493955",
+                  "snapshot": {
+                    "w_cm": 65,
+                    "d_cm": 40,
+                    "height_cm": 75,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2000,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 1,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "source": "catalogue",
+                  "product_id": "ikea_30576717",
+                  "snapshot": {
+                    "w_cm": 40,
+                    "d_cm": 49,
+                    "height_cm": 87,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 60,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2999,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 2,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "source": "catalogue",
+                  "product_id": "ikea_00571245",
+                  "snapshot": {
+                    "w_cm": 144,
+                    "d_cm": 206,
+                    "height_cm": 95,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 80,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 80,
+                    "price_cents": 15900,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": [
+                      {
+                        "product_id": "ikea_00571245",
+                        "quantity": 1,
+                        "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                        "unit_price_cents": 9900,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 9900,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 73,
+                              "d_cm": 155,
+                              "h_cm": 9,
+                              "weight_g": 33430,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "product_id": "ikea_20480843",
+                        "quantity": 1,
+                        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                        "unit_price_cents": 6000,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 6000,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 31,
+                              "d_cm": 148,
+                              "h_cm": 31,
+                              "weight_g": 8930,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "role": "must_have",
+                  "priority": 3,
+                  "pinned": false
+                }
+              ],
+              "preferences": [],
+              "placements": [
+                {
+                  "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "x_cm": 347,
+                  "y_cm": 39,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "x_cm": 335,
+                  "y_cm": 228,
+                  "rotation": 90
+                },
+                {
+                  "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "x_cm": 90,
+                  "y_cm": 150,
+                  "rotation": 0
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "checker_version": "independent-0.7.0",
+                "checked_at": "2026-12-04T15:57:26.913340Z",
+                "input_hash": "sha256:b18ffa53db3204a4bfb3913442e3ad4b868ab563425c530432cfedf84e9abd7d",
+                "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+                "total_cents": 29799,
+                "violations": []
+              }
+            },
+            "pinned_item_ids": []
+          }
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 180
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 60000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                ],
+                "subtotal_cents": 20899,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 20899,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "snapshot": {
+                "w_cm": 65,
+                "d_cm": 40,
+                "height_cm": 75,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 2000,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "snapshot": {
+                "w_cm": 40,
+                "d_cm": 49,
+                "height_cm": 87,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 2999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "snapshot": {
+                "w_cm": 144,
+                "d_cm": 206,
+                "height_cm": 95,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 15900,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_00571245",
+                    "quantity": 1,
+                    "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                    "unit_price_cents": 9900,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 9900,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 73,
+                          "d_cm": 155,
+                          "h_cm": 9,
+                          "weight_g": 33430,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_20480843",
+                    "quantity": 1,
+                    "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                    "unit_price_cents": 6000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 6000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 31,
+                          "d_cm": 148,
+                          "h_cm": 31,
+                          "weight_g": 8930,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 180
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T15:57:52.291219Z",
+            "input_hash": "sha256:2494bed9b2ce78841e78b3a88ed4939cb826fc2cf98620b61d6018d500e2e644",
+            "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+            "total_cents": 29799,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+            "product_id": "ikea_90493955",
+            "title": "TORALD Schreibtisch - weiß 65x40 cm",
+            "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "quantity": 1,
+            "unit_price_cents": 2000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+            "product_id": "ikea_30576717",
+            "title": "HAUGA Stuhl - grau",
+            "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "quantity": 1,
+            "unit_price_cents": 2999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_00571245",
+            "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "quantity": 1,
+            "unit_price_cents": 9900,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_20480843",
+            "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "quantity": 1,
+            "unit_price_cents": 6000,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 29799,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: €297.99.",
+              "code": null,
+              "items": [],
+              "value": 29799,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 262.69999998807907
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": [],
+          "previous": {
+            "plan": {
+              "schema_version": "1.0",
+              "id": "plan",
+              "room_id": "my_room",
+              "room_revision": 8,
+              "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+              "budget_cents": 60000,
+              "delivery": {
+                "postal_code": "80331",
+                "orders": [
+                  {
+                    "rule_id": "ikea_standard_room_regular_de_20261130",
+                    "retailer_id": "ikea_de",
+                    "item_ids": [
+                      "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                      "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                      "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                    ],
+                    "subtotal_cents": 20899,
+                    "fee_cents": 8900,
+                    "tariff_subtotal_cents": 20899,
+                    "surcharge_cents": 0
+                  }
+                ]
+              },
+              "items": [
+                {
+                  "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "source": "catalogue",
+                  "product_id": "ikea_90493955",
+                  "snapshot": {
+                    "w_cm": 65,
+                    "d_cm": 40,
+                    "height_cm": 75,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2000,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 1,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "source": "catalogue",
+                  "product_id": "ikea_30576717",
+                  "snapshot": {
+                    "w_cm": 40,
+                    "d_cm": 49,
+                    "height_cm": 87,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 60,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2999,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 2,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "source": "catalogue",
+                  "product_id": "ikea_00571245",
+                  "snapshot": {
+                    "w_cm": 144,
+                    "d_cm": 206,
+                    "height_cm": 95,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 80,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 80,
+                    "price_cents": 15900,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": [
+                      {
+                        "product_id": "ikea_00571245",
+                        "quantity": 1,
+                        "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                        "unit_price_cents": 9900,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 9900,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 73,
+                              "d_cm": 155,
+                              "h_cm": 9,
+                              "weight_g": 33430,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "product_id": "ikea_20480843",
+                        "quantity": 1,
+                        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                        "unit_price_cents": 6000,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 6000,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 31,
+                              "d_cm": 148,
+                              "h_cm": 31,
+                              "weight_g": 8930,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "role": "must_have",
+                  "priority": 3,
+                  "pinned": false
+                }
+              ],
+              "preferences": [],
+              "placements": [
+                {
+                  "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "x_cm": 347,
+                  "y_cm": 39,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "x_cm": 339,
+                  "y_cm": 224,
+                  "rotation": 180
+                },
+                {
+                  "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "x_cm": 90,
+                  "y_cm": 150,
+                  "rotation": 0
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "checker_version": "independent-0.7.0",
+                "checked_at": "2026-12-04T15:57:52.291219Z",
+                "input_hash": "sha256:2494bed9b2ce78841e78b3a88ed4939cb826fc2cf98620b61d6018d500e2e644",
+                "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+                "total_cents": 29799,
+                "violations": []
+              }
+            },
+            "pinned_item_ids": []
+          }
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 335,
+              "y_cm": 228,
+              "rotation": 270
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 60000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                ],
+                "subtotal_cents": 20899,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 20899,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "snapshot": {
+                "w_cm": 65,
+                "d_cm": 40,
+                "height_cm": 75,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 2000,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "snapshot": {
+                "w_cm": 40,
+                "d_cm": 49,
+                "height_cm": 87,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 2999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "snapshot": {
+                "w_cm": 144,
+                "d_cm": 206,
+                "height_cm": 95,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 15900,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_00571245",
+                    "quantity": 1,
+                    "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                    "unit_price_cents": 9900,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 9900,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 73,
+                          "d_cm": 155,
+                          "h_cm": 9,
+                          "weight_g": 33430,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_20480843",
+                    "quantity": 1,
+                    "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                    "unit_price_cents": 6000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 6000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 31,
+                          "d_cm": 148,
+                          "h_cm": 31,
+                          "weight_g": 8930,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 335,
+              "y_cm": 228,
+              "rotation": 270
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T15:57:58.325708Z",
+            "input_hash": "sha256:21ce20770e6b2e1c68b798618722e9637fe25be0f32c645f32c5f1504e623118",
+            "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+            "total_cents": 29799,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+            "product_id": "ikea_90493955",
+            "title": "TORALD Schreibtisch - weiß 65x40 cm",
+            "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "quantity": 1,
+            "unit_price_cents": 2000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+            "product_id": "ikea_30576717",
+            "title": "HAUGA Stuhl - grau",
+            "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "quantity": 1,
+            "unit_price_cents": 2999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_00571245",
+            "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "quantity": 1,
+            "unit_price_cents": 9900,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_20480843",
+            "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "quantity": 1,
+            "unit_price_cents": 6000,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 29799,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: €297.99.",
+              "code": null,
+              "items": [],
+              "value": 29799,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 292.2999999523163
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": [],
+          "previous": {
+            "plan": {
+              "schema_version": "1.0",
+              "id": "plan",
+              "room_id": "my_room",
+              "room_revision": 8,
+              "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+              "budget_cents": 60000,
+              "delivery": {
+                "postal_code": "80331",
+                "orders": [
+                  {
+                    "rule_id": "ikea_standard_room_regular_de_20261130",
+                    "retailer_id": "ikea_de",
+                    "item_ids": [
+                      "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                      "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                      "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                    ],
+                    "subtotal_cents": 20899,
+                    "fee_cents": 8900,
+                    "tariff_subtotal_cents": 20899,
+                    "surcharge_cents": 0
+                  }
+                ]
+              },
+              "items": [
+                {
+                  "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "source": "catalogue",
+                  "product_id": "ikea_90493955",
+                  "snapshot": {
+                    "w_cm": 65,
+                    "d_cm": 40,
+                    "height_cm": 75,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2000,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 1,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "source": "catalogue",
+                  "product_id": "ikea_30576717",
+                  "snapshot": {
+                    "w_cm": 40,
+                    "d_cm": 49,
+                    "height_cm": 87,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 60,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2999,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 2,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "source": "catalogue",
+                  "product_id": "ikea_00571245",
+                  "snapshot": {
+                    "w_cm": 144,
+                    "d_cm": 206,
+                    "height_cm": 95,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 80,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 80,
+                    "price_cents": 15900,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": [
+                      {
+                        "product_id": "ikea_00571245",
+                        "quantity": 1,
+                        "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                        "unit_price_cents": 9900,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 9900,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 73,
+                              "d_cm": 155,
+                              "h_cm": 9,
+                              "weight_g": 33430,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "product_id": "ikea_20480843",
+                        "quantity": 1,
+                        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                        "unit_price_cents": 6000,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 6000,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 31,
+                              "d_cm": 148,
+                              "h_cm": 31,
+                              "weight_g": 8930,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "role": "must_have",
+                  "priority": 3,
+                  "pinned": false
+                }
+              ],
+              "preferences": [],
+              "placements": [
+                {
+                  "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "x_cm": 347,
+                  "y_cm": 39,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "x_cm": 335,
+                  "y_cm": 228,
+                  "rotation": 270
+                },
+                {
+                  "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "x_cm": 90,
+                  "y_cm": 150,
+                  "rotation": 0
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "checker_version": "independent-0.7.0",
+                "checked_at": "2026-12-04T15:57:58.325708Z",
+                "input_hash": "sha256:21ce20770e6b2e1c68b798618722e9637fe25be0f32c645f32c5f1504e623118",
+                "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+                "total_cents": 29799,
+                "violations": []
+              }
+            },
+            "pinned_item_ids": []
+          }
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 60000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                ],
+                "subtotal_cents": 20899,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 20899,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "snapshot": {
+                "w_cm": 65,
+                "d_cm": 40,
+                "height_cm": 75,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 2000,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "snapshot": {
+                "w_cm": 40,
+                "d_cm": 49,
+                "height_cm": 87,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 2999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "snapshot": {
+                "w_cm": 144,
+                "d_cm": 206,
+                "height_cm": 95,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 15900,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_00571245",
+                    "quantity": 1,
+                    "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                    "unit_price_cents": 9900,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 9900,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 73,
+                          "d_cm": 155,
+                          "h_cm": 9,
+                          "weight_g": 33430,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_20480843",
+                    "quantity": 1,
+                    "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                    "unit_price_cents": 6000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 6000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 31,
+                          "d_cm": 148,
+                          "h_cm": 31,
+                          "weight_g": 8930,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 339,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T15:58:03.307634Z",
+            "input_hash": "sha256:0950e3f31b7de1f1e02e6acd2a17e48fcaa72afe367e46611f326d1f4ff35cac",
+            "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+            "total_cents": 29799,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+            "product_id": "ikea_90493955",
+            "title": "TORALD Schreibtisch - weiß 65x40 cm",
+            "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "quantity": 1,
+            "unit_price_cents": 2000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+            "product_id": "ikea_30576717",
+            "title": "HAUGA Stuhl - grau",
+            "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "quantity": 1,
+            "unit_price_cents": 2999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_00571245",
+            "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "quantity": 1,
+            "unit_price_cents": 9900,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_20480843",
+            "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "quantity": 1,
+            "unit_price_cents": 6000,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 29799,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: €297.99.",
+              "code": null,
+              "items": [],
+              "value": 29799,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 231.80000001192093
+    },
+    {
+      "url": "/api/plans/check",
+      "request": {
+        "request": {
+          "room": {
+            "schema_version": "1.0",
+            "id": "my_room",
+            "revision": 8,
+            "name": "My room",
+            "ceiling_height_cm": 250,
+            "outline": [
+              {
+                "x_cm": 0,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 0
+              },
+              {
+                "x_cm": 500,
+                "y_cm": 400
+              },
+              {
+                "x_cm": 0,
+                "y_cm": 400
+              }
+            ],
+            "openings": [
+              {
+                "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+                "kind": "door",
+                "wall": 0,
+                "offset_cm": 210,
+                "width_cm": 80,
+                "hinge": "start",
+                "swing": "inward"
+              }
+            ],
+            "obstacles": [],
+            "keep_free_zones": [],
+            "sloped_zones": [],
+            "wall_anchor_permissions": [],
+            "owned_items": []
+          },
+          "profile": {
+            "must_haves": [
+              "bed",
+              "desk",
+              "chair"
+            ]
+          },
+          "wishes": [
+            "Manual selection using my Ideas must-haves."
+          ],
+          "style": "no_preference",
+          "budget_cents": 60000,
+          "destination": {
+            "postal_code": "80331"
+          },
+          "owned_items": {},
+          "feedback": [],
+          "previous": {
+            "plan": {
+              "schema_version": "1.0",
+              "id": "plan",
+              "room_id": "my_room",
+              "room_revision": 8,
+              "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+              "budget_cents": 60000,
+              "delivery": {
+                "postal_code": "80331",
+                "orders": [
+                  {
+                    "rule_id": "ikea_standard_room_regular_de_20261130",
+                    "retailer_id": "ikea_de",
+                    "item_ids": [
+                      "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                      "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                      "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                    ],
+                    "subtotal_cents": 20899,
+                    "fee_cents": 8900,
+                    "tariff_subtotal_cents": 20899,
+                    "surcharge_cents": 0
+                  }
+                ]
+              },
+              "items": [
+                {
+                  "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "source": "catalogue",
+                  "product_id": "ikea_90493955",
+                  "snapshot": {
+                    "w_cm": 65,
+                    "d_cm": 40,
+                    "height_cm": 75,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2000,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 1,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "source": "catalogue",
+                  "product_id": "ikea_30576717",
+                  "snapshot": {
+                    "w_cm": 40,
+                    "d_cm": 49,
+                    "height_cm": 87,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 0,
+                    "back_clearance_cm": 60,
+                    "right_clearance_cm": 0,
+                    "price_cents": 2999,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": []
+                  },
+                  "role": "must_have",
+                  "priority": 2,
+                  "pinned": false
+                },
+                {
+                  "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "source": "catalogue",
+                  "product_id": "ikea_00571245",
+                  "snapshot": {
+                    "w_cm": 144,
+                    "d_cm": 206,
+                    "height_cm": 95,
+                    "wall_anchoring": null,
+                    "front_clearance_cm": 0,
+                    "left_clearance_cm": 80,
+                    "back_clearance_cm": 0,
+                    "right_clearance_cm": 80,
+                    "price_cents": 15900,
+                    "delivery_mode": "order",
+                    "delivery_fee_cents": 0,
+                    "price_checked_at": "2026-11-29",
+                    "purchase_lines": [
+                      {
+                        "product_id": "ikea_00571245",
+                        "quantity": 1,
+                        "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                        "unit_price_cents": 9900,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 9900,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 73,
+                              "d_cm": 155,
+                              "h_cm": 9,
+                              "weight_g": 33430,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "product_id": "ikea_20480843",
+                        "quantity": 1,
+                        "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                        "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                        "unit_price_cents": 6000,
+                        "price_checked_at": "2026-11-29",
+                        "delivery_terms": {
+                          "reference_price_cents": 6000,
+                          "surcharge_cents": null,
+                          "packages": [
+                            {
+                              "w_cm": 31,
+                              "d_cm": 148,
+                              "h_cm": 31,
+                              "weight_g": 8930,
+                              "quantity": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "role": "must_have",
+                  "priority": 3,
+                  "pinned": false
+                }
+              ],
+              "preferences": [],
+              "placements": [
+                {
+                  "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+                  "x_cm": 347,
+                  "y_cm": 39,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "x_cm": 339,
+                  "y_cm": 224,
+                  "rotation": 0
+                },
+                {
+                  "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "x_cm": 90,
+                  "y_cm": 150,
+                  "rotation": 0
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "checker_version": "independent-0.7.0",
+                "checked_at": "2026-12-04T15:58:03.307634Z",
+                "input_hash": "sha256:0950e3f31b7de1f1e02e6acd2a17e48fcaa72afe367e46611f326d1f4ff35cac",
+                "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+                "total_cents": 29799,
+                "violations": []
+              }
+            },
+            "pinned_item_ids": []
+          }
+        },
+        "candidate": {
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 359,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "status": "verified",
+        "reason": "Fit, access and budget checks passed.",
+        "plan": {
+          "schema_version": "1.0",
+          "id": "plan",
+          "room_id": "my_room",
+          "room_revision": 8,
+          "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+          "budget_cents": 60000,
+          "delivery": {
+            "postal_code": "80331",
+            "orders": [
+              {
+                "rule_id": "ikea_standard_room_regular_de_20261130",
+                "retailer_id": "ikea_de",
+                "item_ids": [
+                  "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+                  "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+                  "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935"
+                ],
+                "subtotal_cents": 20899,
+                "fee_cents": 8900,
+                "tariff_subtotal_cents": 20899,
+                "surcharge_cents": 0
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "source": "catalogue",
+              "product_id": "ikea_90493955",
+              "snapshot": {
+                "w_cm": 65,
+                "d_cm": 40,
+                "height_cm": 75,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 0,
+                "price_cents": 2000,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 1,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "source": "catalogue",
+              "product_id": "ikea_30576717",
+              "snapshot": {
+                "w_cm": 40,
+                "d_cm": 49,
+                "height_cm": 87,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 0,
+                "back_clearance_cm": 60,
+                "right_clearance_cm": 0,
+                "price_cents": 2999,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": []
+              },
+              "role": "must_have",
+              "priority": 2,
+              "pinned": false
+            },
+            {
+              "id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "source": "catalogue",
+              "product_id": "ikea_00571245",
+              "snapshot": {
+                "w_cm": 144,
+                "d_cm": 206,
+                "height_cm": 95,
+                "wall_anchoring": null,
+                "front_clearance_cm": 0,
+                "left_clearance_cm": 80,
+                "back_clearance_cm": 0,
+                "right_clearance_cm": 80,
+                "price_cents": 15900,
+                "delivery_mode": "order",
+                "delivery_fee_cents": 0,
+                "price_checked_at": "2026-11-29",
+                "purchase_lines": [
+                  {
+                    "product_id": "ikea_00571245",
+                    "quantity": 1,
+                    "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+                    "unit_price_cents": 9900,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 9900,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 73,
+                          "d_cm": 155,
+                          "h_cm": 9,
+                          "weight_g": 33430,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "product_id": "ikea_20480843",
+                    "quantity": 1,
+                    "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+                    "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+                    "unit_price_cents": 6000,
+                    "price_checked_at": "2026-11-29",
+                    "delivery_terms": {
+                      "reference_price_cents": 6000,
+                      "surcharge_cents": null,
+                      "packages": [
+                        {
+                          "w_cm": 31,
+                          "d_cm": 148,
+                          "h_cm": 31,
+                          "weight_g": 8930,
+                          "quantity": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "role": "must_have",
+              "priority": 3,
+              "pinned": false
+            }
+          ],
+          "preferences": [],
+          "placements": [
+            {
+              "item": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+              "x_cm": 347,
+              "y_cm": 39,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+              "x_cm": 359,
+              "y_cm": 224,
+              "rotation": 0
+            },
+            {
+              "item": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+              "x_cm": 90,
+              "y_cm": 150,
+              "rotation": 0
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "checker_version": "independent-0.7.0",
+            "checked_at": "2026-12-04T15:58:38.427579Z",
+            "input_hash": "sha256:afe47884b3beb35c90da60983b43d43b49ddbb93c3794ccb5edbb1e8a82e7c08",
+            "context_hash": "sha256:cab30407e215f380fd603309a9859747d7d7d6e09ffde3ba490f2daefd643d6a",
+            "total_cents": 29799,
+            "violations": []
+          }
+        },
+        "verified_against": {
+          "schema_version": "1.0",
+          "id": "my_room",
+          "revision": 8,
+          "name": "My room",
+          "ceiling_height_cm": 250,
+          "outline": [
+            {
+              "x_cm": 0,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 0
+            },
+            {
+              "x_cm": 500,
+              "y_cm": 400
+            },
+            {
+              "x_cm": 0,
+              "y_cm": 400
+            }
+          ],
+          "openings": [
+            {
+              "id": "door_c9c35bea76554a1db1e4b1bd15fbee9b",
+              "wall": 0,
+              "offset_cm": 210,
+              "width_cm": 80,
+              "kind": "door",
+              "hinge": "start",
+              "swing": "inward"
+            }
+          ],
+          "obstacles": [],
+          "sloped_zones": [],
+          "keep_free_zones": [],
+          "owned_items": [],
+          "wall_anchor_permissions": []
+        },
+        "shopping_list": [
+          {
+            "item_id": "catalogue_torald_schreibtisch_-_bbe8213d22e8450883df683e1d6ff935",
+            "product_id": "ikea_90493955",
+            "title": "TORALD Schreibtisch - weiß 65x40 cm",
+            "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+            "quantity": 1,
+            "unit_price_cents": 2000,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_hauga_stuhl_-_grau_b48f0bb1146f47ef8333de2a5f63b37c",
+            "product_id": "ikea_30576717",
+            "title": "HAUGA Stuhl - grau",
+            "product_url": "https://www.ikea.com/de/de/p/hauga-stuhl-grau-30576717/",
+            "quantity": 1,
+            "unit_price_cents": 2999,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_00571245",
+            "title": "SLATTUM Bettgestell, gepolstert - Vissle dunkelgrau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/slattum-bettgestell-gepolstert-vissle-dunkelgrau-00571245/",
+            "quantity": 1,
+            "unit_price_cents": 9900,
+            "price_checked_at": "2026-11-29"
+          },
+          {
+            "item_id": "catalogue_slattum_bettgestell___b04d551166a2480b98f3ee491f6777f7",
+            "product_id": "ikea_20480843",
+            "title": "ÅGOTNES Schaummatratze - fest/hellblau 140x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-20480843/",
+            "quantity": 1,
+            "unit_price_cents": 6000,
+            "price_checked_at": "2026-11-29"
+          }
+        ],
+        "delivery_cents": 8900,
+        "total_cents": 29799,
+        "explanation": {
+          "state": "verified",
+          "message": "Current verification checks passed.",
+          "facts": [
+            {
+              "text": "Verified total: €297.99.",
+              "code": null,
+              "items": [],
+              "value": 29799,
+              "unit": "cents"
+            }
+          ]
+        },
+        "rejection_reason": null,
+        "rejection_ids": [],
+        "rejection_categories": []
+      },
+      "elapsed_ms": 260.2999999523163
+    }
+  ],
+  "drag_preview": [
+    {
+      "label": "Floor plan: 500 by 400 cm, ceiling 250 cm, 0 owned items. 3 catalogue items. HAUGA Stuhl: 40 by 49 cm,  Shaded: access and use space (plan allowance). Fit requires verification. Drag or use arrow keys to move; Delete to remove.",
+      "status": [
+        "Verified for the current inputs · Fit, access and budget checks passed.",
+        "Verified for the current inputs"
+      ]
+    },
+    {
+      "label": "Floor plan: 500 by 400 cm, ceiling 250 cm, 0 owned items. 3 catalogue items. HAUGA Stuhl: 40 by 49 cm,  Shaded: access and use space (plan allowance). Fit requires verification. Drag or use arrow keys to move; Delete to remove.",
+      "status": [
+        "Unverified · Unverified draft. Check the changed placement before relying on it.",
+        "Unverified draft"
+      ]
+    },
+    {
+      "label": "Floor plan: 500 by 400 cm, ceiling 250 cm, 0 owned items. 3 catalogue items. HAUGA Stuhl: 40 by 49 cm,  Shaded: access and use space (plan allowance). Fit requires verification. Drag or use arrow keys to move; Delete to remove.",
+      "status": [
+        "Verified for the current inputs · Fit, access and budget checks passed.",
+        "Verified for the current inputs"
+      ]
+    },
+    {
+      "label": "Floor plan: 500 by 400 cm, ceiling 250 cm, 0 owned items. 3 catalogue items. HAUGA Stuhl: 40 by 49 cm,  Shaded: access and use space (plan allowance). Fit requires verification. Drag or use arrow keys to move; Delete to remove.",
+      "status": [
+        "Unverified · Unverified draft. Check the changed placement before relying on it.",
+        "Unverified draft"
+      ]
+    }
+  ],
+  "final_status": [
+    "Unverified · Unverified draft. Check the changed placement before relying on it.",
+    "Unverified draft"
+  ],
+  "viewport": [
+    500,
+    752
+  ],
+  "horizontal_overflow": false
+}

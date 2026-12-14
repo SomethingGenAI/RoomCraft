@@ -1,0 +1,21 @@
+{
+  "scope": "same_inputs_full_remaining_allowance_development_validation",
+  "current_code_and_input_hashes_matched": 61,
+  "same_case_hashes_as_previous": 60,
+  "same_input_file_hashes_as_previous": 22,
+  "saved_current_plans_rechecked": 58,
+  "unknown_candidate_exhaustions": 2,
+  "all_request_candidate_and_revision_limits_respected": true,
+  "original_artifact_hashes_preserved": 8,
+  "current_summary_recomputed": true,
+  "source_checker_code_hashes_unchanged": true,
+  "new_model_or_source_calls": 0,
+  "held_out_access": false,
+  "full_python_tests_passed": 2075,
+  "postgresql_tests_passed": 20,
+  "python_tests_skipped": 0,
+  "focused_tests_passed": 120,
+  "web_tests_passed": 108,
+  "web_build_lint_passed": true,
+  "ruff_format_settings_whitespace_passed": true
+}

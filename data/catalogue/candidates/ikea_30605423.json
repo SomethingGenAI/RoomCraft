@@ -1,0 +1,161 @@
+{
+  "id": "ikea_30605423",
+  "retailer_id": "ikea_de",
+  "variant_id": "30605423",
+  "product_url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+  "title": "SANDSBERG Stuhl - schwarz",
+  "category": "chair",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/sandsberg-stuhl-schwarz__1390732_pe965553_s5.jpg",
+  "image_sha256": "sha256:b7a10fe4b50fc1125089e91b0befdb1e3f3e69a804dc6931f3f6a394b866f5f1",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+    "observed_at": "2026-11-28T20:53:29.433848Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"306.054.23\",\"name\":\"SANDSBERG Stuhl - schwarz\",\"width\":\"39 cm\",\"depth\":\"47 cm\",\"height\":\"77 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "39",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "47",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "77",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+      "observed_at": "2026-11-28T20:53:29.433848Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"39 cm\",\"depth\":\"47 cm\",\"height\":\"77 cm\"},\"assembled_measurements\":{\"getestet für\":\"110 kg\",\"Breite\":\"39 cm\",\"Tiefe\":\"47 cm\",\"Höhe\":\"77 cm\",\"Sitzbreite\":\"39 cm\",\"Sitztiefe\":\"34 cm\",\"Sitzhöhe\":\"45 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "12",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+      "observed_at": "2026-11-28T20:53:29.433848Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"12\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+      "observed_at": "2026-11-28T20:53:29.433848Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "other_sides_cm": {
+      "left": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {
+      "back": "fixed_chair_straight_pullback_v1"
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-schwarz__AA-2549283-1-1.pdf",
+      "observed_at": "2026-11-28T20:53:50.649796Z",
+      "locator": "Official assembly manual AA-2549283-1; pages 1–12; AI visual source transcription, not a retailer quotation; fixed-mechanism interpretation and explicit draft policy reference",
+      "excerpt": "{\"source_diagram_observation\": \"Complete assembly sequence shows a fixed chair with a rear backrest and no forward or lateral moving mechanism; see original use_evidence for model-specific observations.\", \"interpretation\": \"Front/left/right mechanical extension is zero in the specified straight rear pull-back use model. This does not establish zero human-use space or desk compatibility.\", \"assumed_rear_use_rule\": \"fixed_chair_straight_pullback_v1\", \"rule_file\": \"data/catalogue/draft-fixed-chair-heuristic.json\", \"status\": \"Unapproved draft assumption; source manual does not prescribe this rear clearance. Physical validation pending.\"}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-schwarz__AA-2549283-1-1.pdf",
+    "observed_at": "2026-11-28T20:53:50.649796Z",
+    "locator": "Official assembly manual AA-2549283-1; pages 1–12; AI visual source transcription, not a retailer quotation",
+    "excerpt": "{\"source_diagram_observation\":\"The chair has a fixed rear backrest and an open seat edge opposite it. The source width is the side-to-side envelope; source depth runs from this front to the rear.\",\"interpretation\":\"Canonical front is the open edge opposite the backrest, selected as the required approach side for bare seating. This side classification is not a numerical pull-back clearance, desk-pairing assessment or ergonomic approval.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+      "observed_at": "2026-11-28T20:53:29.433848Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Nur für Innenräume geeignet. Kann mit dem separat und in verschiedenen passenden Farben erhältlichen MARIUS Hocker kombiniert werden. Um Kratzer zu vermeiden, selbstklebende TRIXIG Bodengleiter ergänzen, die separat erhältlich sind. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+      "observed_at": "2026-11-28T20:53:29.433848Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Diese Sitzmöbel sind geprüft und entsprechen den relevanten Normen für Festigkeit und Haltbarkeit. Die Tests simulieren den typischen Gebrauch des Produkts und basieren auf der Nutzung durch Personen mit einem Gewicht von bis zu 110 kg. Dieses Sitzmöbel ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12520 und EN 1022.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/sandsberg-stuhl-schwarz__AA-2549283-1-1.pdf",
+      "observed_at": "2026-11-28T20:53:50.649796Z",
+      "locator": "Official assembly manual AA-2549283-1; pages 1–12; AI visual source transcription, not a retailer quotation",
+      "excerpt": "{\"construction_diagram_observation\":\"Pages 1–10 show a four-leg frame joined with bolts/nuts, a screwed backrest and a seat snapped onto the frame after locating the front clips. Page 10 shows retightening loose joints. No folding, swivelling, reclining mechanism or wall attachment appears in the complete assembly sequence.\",\"configured_use\":\"Single assembled bare chair for indoor domestic seating; cushions, a table/desk, floor-protection pads and assembly tools are not included in this configuration.\",\"assembly_tools_observation\":\"Page 2 depicts separate cross-head screwdriver, hammer and adjustable wrench.\",\"interpretation\":\"The supplied seat, back and frame form a complete freestanding chair after assembly. Fixed joints do not establish a zero operating/use envelope: whole-chair pull-back, sitting/standing and human approach need a separately reviewed use policy. Clearance remains unknown, not zero.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+      "observed_at": "2026-11-28T20:53:29.433848+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30605423 / style-review-2026-11-28.json records[37] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30605423, field name\",\"value\":\"SANDSBERG Stuhl - schwarz\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30605423, field color\",\"value\":\"schwarz\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30605423, field material\",\"value\":\"Metall, Kunststoff\"}],\"attribute_mapping\":[{\"tag\":\"colour_black\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"schwarz\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "50",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "76",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+            "observed_at": "2026-11-28T20:53:29.433848Z",
+            "locator": "#SEC_measurements-packaging / 306.054.23 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"306.054.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"2.51 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "2.51",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-schwarz-30605423/",
+          "observed_at": "2026-11-28T20:53:29.433848Z",
+          "locator": "#SEC_measurements-packaging / 306.054.23 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"306.054.23\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"50 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"76 cm\",\"Gewicht\":\"2.51 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

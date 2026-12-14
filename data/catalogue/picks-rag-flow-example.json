@@ -1,0 +1,714 @@
+{
+  "scope": "Authored 600x500 cm development room. Retrieval used actual fixed Gemini text/image vectors; selection is an authored first-ranked-per-category proposal, not a live B agent or UI run. Independent software verification is not physical fit or human style acceptance.",
+  "recorded_at": "2026-12-01T17:39:11.553390+00:00",
+  "room": {
+    "schema_version": "1.0",
+    "id": "authored_rag_room",
+    "revision": 1,
+    "name": null,
+    "ceiling_height_cm": 250,
+    "outline": [
+      {
+        "x_cm": 0,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 600,
+        "y_cm": 0
+      },
+      {
+        "x_cm": 600,
+        "y_cm": 500
+      },
+      {
+        "x_cm": 0,
+        "y_cm": 500
+      }
+    ],
+    "openings": [
+      {
+        "id": "entry",
+        "wall": 3,
+        "offset_cm": 20,
+        "width_cm": 80,
+        "kind": "door",
+        "hinge": "start",
+        "swing": "inward"
+      }
+    ],
+    "obstacles": [],
+    "sloped_zones": [],
+    "keep_free_zones": [],
+    "owned_items": [],
+    "wall_anchor_permissions": []
+  },
+  "proposal": {
+    "schema_version": "1.0",
+    "id": "authored_rag_plan",
+    "room_id": "authored_rag_room",
+    "room_revision": 1,
+    "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+    "budget_cents": 100000,
+    "delivery": null,
+    "items": [
+      {
+        "id": "item_bed",
+        "source": "catalogue",
+        "product_id": "ikea_40395245",
+        "snapshot": {
+          "w_cm": 94,
+          "d_cm": 205,
+          "height_cm": 79,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 80,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 13500,
+          "delivery_mode": "order",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-29",
+          "purchase_lines": [
+            {
+              "product_id": "ikea_40395245",
+              "quantity": 1,
+              "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+              "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+              "unit_price_cents": 7000,
+              "price_checked_at": "2026-11-29",
+              "delivery_terms": null
+            },
+            {
+              "product_id": "ikea_90160211",
+              "quantity": 1,
+              "title": "LUR\u00d6Y Federholzrahmen 90x200 cm",
+              "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+              "unit_price_cents": 2500,
+              "price_checked_at": "2026-11-29",
+              "delivery_terms": null
+            },
+            {
+              "product_id": "ikea_00480858",
+              "quantity": 1,
+              "title": "\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm",
+              "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+              "unit_price_cents": 4000,
+              "price_checked_at": "2026-11-29",
+              "delivery_terms": null
+            }
+          ]
+        },
+        "role": "must_have",
+        "priority": 1,
+        "pinned": false
+      },
+      {
+        "id": "item_desk",
+        "source": "catalogue",
+        "product_id": "ikea_59417252",
+        "snapshot": {
+          "w_cm": 140,
+          "d_cm": 60,
+          "height_cm": 73,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 4499,
+          "delivery_mode": "order",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-29",
+          "purchase_lines": []
+        },
+        "role": "must_have",
+        "priority": 2,
+        "pinned": false
+      },
+      {
+        "id": "item_chair",
+        "source": "catalogue",
+        "product_id": "ikea_00457235",
+        "snapshot": {
+          "w_cm": 46,
+          "d_cm": 51,
+          "height_cm": 80,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 60,
+          "right_clearance_cm": 0,
+          "price_cents": 3999,
+          "delivery_mode": "order",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-29",
+          "purchase_lines": []
+        },
+        "role": "optional",
+        "priority": 3,
+        "pinned": false
+      },
+      {
+        "id": "item_side_table",
+        "source": "catalogue",
+        "product_id": "ikea_70319028",
+        "snapshot": {
+          "w_cm": 55,
+          "d_cm": 55,
+          "height_cm": 45,
+          "wall_anchoring": null,
+          "front_clearance_cm": 0,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 999,
+          "delivery_mode": "order",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-29",
+          "purchase_lines": []
+        },
+        "role": "optional",
+        "priority": 4,
+        "pinned": false
+      },
+      {
+        "id": "item_clothes_rail",
+        "source": "catalogue",
+        "product_id": "ikea_60179434",
+        "snapshot": {
+          "w_cm": 99,
+          "d_cm": 46,
+          "height_cm": 152,
+          "wall_anchoring": null,
+          "front_clearance_cm": 60,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 999,
+          "delivery_mode": "order",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-29",
+          "purchase_lines": []
+        },
+        "role": "optional",
+        "priority": 5,
+        "pinned": false
+      },
+      {
+        "id": "item_floor_lamp",
+        "source": "catalogue",
+        "product_id": "ikea_10559257",
+        "snapshot": {
+          "w_cm": 37,
+          "d_cm": 37,
+          "height_cm": 162,
+          "wall_anchoring": null,
+          "front_clearance_cm": 60,
+          "left_clearance_cm": 0,
+          "back_clearance_cm": 0,
+          "right_clearance_cm": 0,
+          "price_cents": 6498,
+          "delivery_mode": "order",
+          "delivery_fee_cents": 0,
+          "price_checked_at": "2026-11-30",
+          "purchase_lines": [
+            {
+              "product_id": "ikea_10559257",
+              "quantity": 1,
+              "title": "KINNAHULT Standleuchte - Esche/wei\u00df 150 cm",
+              "product_url": "https://www.ikea.com/de/de/p/kinnahult-standleuchte-esche-weiss-10559257/",
+              "unit_price_cents": 5999,
+              "price_checked_at": "2026-11-30",
+              "delivery_terms": null
+            },
+            {
+              "product_id": "ikea_70591546",
+              "quantity": 1,
+              "title": "SOLHETTA LED-Leuchtmittel E27 1521 lm - dimmbar/rund opalwei\u00df",
+              "product_url": "https://www.ikea.com/de/de/p/solhetta-led-leuchtmittel-e27-1521-lm-dimmbar-rund-opalweiss-70591546/",
+              "unit_price_cents": 499,
+              "price_checked_at": "2026-11-30",
+              "delivery_terms": null
+            }
+          ]
+        },
+        "role": "optional",
+        "priority": 6,
+        "pinned": false
+      }
+    ],
+    "preferences": [],
+    "placements": [],
+    "verification": null
+  },
+  "context": {
+    "policy": {
+      "id": "authored_rag_60cm",
+      "walkway_width_cm": 60,
+      "standing_headroom_cm": 200,
+      "grid_cm": 5,
+      "window_clearance_cm": 60,
+      "radiator_clearance_cm": 10,
+      "allowed_rotations": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "max_grid_nodes": 250000
+    },
+    "budget_cents": 100000,
+    "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+    "products": {
+      "ikea_40395245": {
+        "w_cm": 94,
+        "d_cm": 205,
+        "height_cm": 79,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 80,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 13500,
+        "delivery_mode": "order",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-29",
+        "purchase_lines": [
+          {
+            "product_id": "ikea_40395245",
+            "quantity": 1,
+            "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+            "unit_price_cents": 7000,
+            "price_checked_at": "2026-11-29",
+            "delivery_terms": null
+          },
+          {
+            "product_id": "ikea_90160211",
+            "quantity": 1,
+            "title": "LUR\u00d6Y Federholzrahmen 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+            "unit_price_cents": 2500,
+            "price_checked_at": "2026-11-29",
+            "delivery_terms": null
+          },
+          {
+            "product_id": "ikea_00480858",
+            "quantity": 1,
+            "title": "\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm",
+            "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+            "unit_price_cents": 4000,
+            "price_checked_at": "2026-11-29",
+            "delivery_terms": null
+          }
+        ]
+      },
+      "ikea_59417252": {
+        "w_cm": 140,
+        "d_cm": 60,
+        "height_cm": 73,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 4499,
+        "delivery_mode": "order",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-29",
+        "purchase_lines": []
+      },
+      "ikea_00457235": {
+        "w_cm": 46,
+        "d_cm": 51,
+        "height_cm": 80,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 60,
+        "right_clearance_cm": 0,
+        "price_cents": 3999,
+        "delivery_mode": "order",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-29",
+        "purchase_lines": []
+      },
+      "ikea_70319028": {
+        "w_cm": 55,
+        "d_cm": 55,
+        "height_cm": 45,
+        "wall_anchoring": null,
+        "front_clearance_cm": 0,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 999,
+        "delivery_mode": "order",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-29",
+        "purchase_lines": []
+      },
+      "ikea_60179434": {
+        "w_cm": 99,
+        "d_cm": 46,
+        "height_cm": 152,
+        "wall_anchoring": null,
+        "front_clearance_cm": 60,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 999,
+        "delivery_mode": "order",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-29",
+        "purchase_lines": []
+      },
+      "ikea_10559257": {
+        "w_cm": 37,
+        "d_cm": 37,
+        "height_cm": 162,
+        "wall_anchoring": null,
+        "front_clearance_cm": 60,
+        "left_clearance_cm": 0,
+        "back_clearance_cm": 0,
+        "right_clearance_cm": 0,
+        "price_cents": 6498,
+        "delivery_mode": "order",
+        "delivery_fee_cents": 0,
+        "price_checked_at": "2026-11-30",
+        "purchase_lines": [
+          {
+            "product_id": "ikea_10559257",
+            "quantity": 1,
+            "title": "KINNAHULT Standleuchte - Esche/wei\u00df 150 cm",
+            "product_url": "https://www.ikea.com/de/de/p/kinnahult-standleuchte-esche-weiss-10559257/",
+            "unit_price_cents": 5999,
+            "price_checked_at": "2026-11-30",
+            "delivery_terms": null
+          },
+          {
+            "product_id": "ikea_70591546",
+            "quantity": 1,
+            "title": "SOLHETTA LED-Leuchtmittel E27 1521 lm - dimmbar/rund opalwei\u00df",
+            "product_url": "https://www.ikea.com/de/de/p/solhetta-led-leuchtmittel-e27-1521-lm-dimmbar-rund-opalweiss-70591546/",
+            "unit_price_cents": 499,
+            "price_checked_at": "2026-11-30",
+            "delivery_terms": null
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "postal_code": "80331",
+      "rules": {},
+      "product_rule_ids": {},
+      "product_terms": {},
+      "fulfilment_mode": "self_transport",
+      "pickup_store_id": "ikea_de_066"
+    },
+    "required_item_ids": [
+      "item_bed",
+      "item_desk"
+    ],
+    "pinned_placements": [],
+    "pinned_product_ids": {},
+    "pinned_assemblies": {},
+    "access_sides": {
+      "item_bed": [
+        "left"
+      ],
+      "item_desk": [
+        "front"
+      ],
+      "item_chair": [
+        "front"
+      ],
+      "item_side_table": [
+        "front"
+      ],
+      "item_clothes_rail": [
+        "front"
+      ],
+      "item_floor_lamp": [
+        "front"
+      ]
+    },
+    "entrance_id": "entry"
+  },
+  "limits": {
+    "time_limit_s": 15.0,
+    "max_candidates": 20,
+    "random_seed": 0,
+    "num_workers": 1
+  },
+  "result": {
+    "status": "verified",
+    "plan": {
+      "schema_version": "1.0",
+      "id": "authored_rag_plan",
+      "room_id": "authored_rag_room",
+      "room_revision": 1,
+      "catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+      "budget_cents": 100000,
+      "delivery": {
+        "postal_code": "80331",
+        "orders": [],
+        "fulfilment_mode": "self_transport",
+        "product_subtotal_cents": 30494,
+        "pickup_store_id": "ikea_de_066"
+      },
+      "items": [
+        {
+          "id": "item_bed",
+          "source": "catalogue",
+          "product_id": "ikea_40395245",
+          "snapshot": {
+            "w_cm": 94,
+            "d_cm": 205,
+            "height_cm": 79,
+            "wall_anchoring": null,
+            "front_clearance_cm": 0,
+            "left_clearance_cm": 80,
+            "back_clearance_cm": 0,
+            "right_clearance_cm": 0,
+            "price_cents": 13500,
+            "delivery_mode": "order",
+            "delivery_fee_cents": 0,
+            "price_checked_at": "2026-11-29",
+            "purchase_lines": [
+              {
+                "product_id": "ikea_40395245",
+                "quantity": 1,
+                "title": "NEIDEN Bettgestell - Kiefer 90x200 cm",
+                "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                "unit_price_cents": 7000,
+                "price_checked_at": "2026-11-29",
+                "delivery_terms": null
+              },
+              {
+                "product_id": "ikea_90160211",
+                "quantity": 1,
+                "title": "LUR\u00d6Y Federholzrahmen 90x200 cm",
+                "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                "unit_price_cents": 2500,
+                "price_checked_at": "2026-11-29",
+                "delivery_terms": null
+              },
+              {
+                "product_id": "ikea_00480858",
+                "quantity": 1,
+                "title": "\u00c5GOTNES Schaummatratze - fest/hellblau 90x200 cm",
+                "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                "unit_price_cents": 4000,
+                "price_checked_at": "2026-11-29",
+                "delivery_terms": null
+              }
+            ]
+          },
+          "role": "must_have",
+          "priority": 1,
+          "pinned": false
+        },
+        {
+          "id": "item_desk",
+          "source": "catalogue",
+          "product_id": "ikea_59417252",
+          "snapshot": {
+            "w_cm": 140,
+            "d_cm": 60,
+            "height_cm": 73,
+            "wall_anchoring": null,
+            "front_clearance_cm": 0,
+            "left_clearance_cm": 0,
+            "back_clearance_cm": 0,
+            "right_clearance_cm": 0,
+            "price_cents": 4499,
+            "delivery_mode": "order",
+            "delivery_fee_cents": 0,
+            "price_checked_at": "2026-11-29",
+            "purchase_lines": []
+          },
+          "role": "must_have",
+          "priority": 2,
+          "pinned": false
+        },
+        {
+          "id": "item_chair",
+          "source": "catalogue",
+          "product_id": "ikea_00457235",
+          "snapshot": {
+            "w_cm": 46,
+            "d_cm": 51,
+            "height_cm": 80,
+            "wall_anchoring": null,
+            "front_clearance_cm": 0,
+            "left_clearance_cm": 0,
+            "back_clearance_cm": 60,
+            "right_clearance_cm": 0,
+            "price_cents": 3999,
+            "delivery_mode": "order",
+            "delivery_fee_cents": 0,
+            "price_checked_at": "2026-11-29",
+            "purchase_lines": []
+          },
+          "role": "optional",
+          "priority": 3,
+          "pinned": false
+        },
+        {
+          "id": "item_side_table",
+          "source": "catalogue",
+          "product_id": "ikea_70319028",
+          "snapshot": {
+            "w_cm": 55,
+            "d_cm": 55,
+            "height_cm": 45,
+            "wall_anchoring": null,
+            "front_clearance_cm": 0,
+            "left_clearance_cm": 0,
+            "back_clearance_cm": 0,
+            "right_clearance_cm": 0,
+            "price_cents": 999,
+            "delivery_mode": "order",
+            "delivery_fee_cents": 0,
+            "price_checked_at": "2026-11-29",
+            "purchase_lines": []
+          },
+          "role": "optional",
+          "priority": 4,
+          "pinned": false
+        },
+        {
+          "id": "item_clothes_rail",
+          "source": "catalogue",
+          "product_id": "ikea_60179434",
+          "snapshot": {
+            "w_cm": 99,
+            "d_cm": 46,
+            "height_cm": 152,
+            "wall_anchoring": null,
+            "front_clearance_cm": 60,
+            "left_clearance_cm": 0,
+            "back_clearance_cm": 0,
+            "right_clearance_cm": 0,
+            "price_cents": 999,
+            "delivery_mode": "order",
+            "delivery_fee_cents": 0,
+            "price_checked_at": "2026-11-29",
+            "purchase_lines": []
+          },
+          "role": "optional",
+          "priority": 5,
+          "pinned": false
+        },
+        {
+          "id": "item_floor_lamp",
+          "source": "catalogue",
+          "product_id": "ikea_10559257",
+          "snapshot": {
+            "w_cm": 37,
+            "d_cm": 37,
+            "height_cm": 162,
+            "wall_anchoring": null,
+            "front_clearance_cm": 60,
+            "left_clearance_cm": 0,
+            "back_clearance_cm": 0,
+            "right_clearance_cm": 0,
+            "price_cents": 6498,
+            "delivery_mode": "order",
+            "delivery_fee_cents": 0,
+            "price_checked_at": "2026-11-30",
+            "purchase_lines": [
+              {
+                "product_id": "ikea_10559257",
+                "quantity": 1,
+                "title": "KINNAHULT Standleuchte - Esche/wei\u00df 150 cm",
+                "product_url": "https://www.ikea.com/de/de/p/kinnahult-standleuchte-esche-weiss-10559257/",
+                "unit_price_cents": 5999,
+                "price_checked_at": "2026-11-30",
+                "delivery_terms": null
+              },
+              {
+                "product_id": "ikea_70591546",
+                "quantity": 1,
+                "title": "SOLHETTA LED-Leuchtmittel E27 1521 lm - dimmbar/rund opalwei\u00df",
+                "product_url": "https://www.ikea.com/de/de/p/solhetta-led-leuchtmittel-e27-1521-lm-dimmbar-rund-opalweiss-70591546/",
+                "unit_price_cents": 499,
+                "price_checked_at": "2026-11-30",
+                "delivery_terms": null
+              }
+            ]
+          },
+          "role": "optional",
+          "priority": 6,
+          "pinned": false
+        }
+      ],
+      "preferences": [],
+      "placements": [
+        {
+          "item": "item_bed",
+          "x_cm": 366,
+          "y_cm": 46,
+          "rotation": 180
+        },
+        {
+          "item": "item_desk",
+          "x_cm": 60,
+          "y_cm": 46,
+          "rotation": 0
+        },
+        {
+          "item": "item_chair",
+          "x_cm": 60,
+          "y_cm": 0,
+          "rotation": 90
+        },
+        {
+          "item": "item_side_table",
+          "x_cm": 540,
+          "y_cm": 346,
+          "rotation": 180
+        },
+        {
+          "item": "item_clothes_rail",
+          "x_cm": 260,
+          "y_cm": 302,
+          "rotation": 270
+        },
+        {
+          "item": "item_floor_lamp",
+          "x_cm": 200,
+          "y_cm": 401,
+          "rotation": 180
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checker_version": "independent-0.7.0",
+        "checked_at": "2026-12-01T17:39:11.552702Z",
+        "input_hash": "sha256:16e57ca969d486f8048121cbf957a46daa7a3b5195514aff6ba80f5b2fe65e68",
+        "total_cents": 30494,
+        "violations": []
+      }
+    },
+    "report": {
+      "checker_version": "independent-0.7.0",
+      "checked_at": "2026-12-01T17:39:11.552702Z",
+      "input_hash": "sha256:16e57ca969d486f8048121cbf957a46daa7a3b5195514aff6ba80f5b2fe65e68",
+      "context_hash": "sha256:ddc0e6c20ade619dd355b354501bc4d385223c2cf3f438fec7d0d2b304342a04",
+      "complete": true,
+      "passed": true,
+      "total_cents": 30494,
+      "input_issues": [],
+      "violations": []
+    },
+    "attempts": 1,
+    "elapsed_s": 0.09298783401027322,
+    "reason": "Placement passed every independent check.",
+    "grid_search_attempted": false,
+    "rejected_candidates": 0,
+    "first_candidate_rejection": null,
+    "candidate_rejection_codes": {}
+  }
+}

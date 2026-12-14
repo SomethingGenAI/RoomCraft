@@ -6,10 +6,26 @@ members = ["api", "solver", "schema"]
 dev = [
     "pytest>=8",
     "ruff>=0.8",
+    "numpy>=2.2,<3",
+    "pytest-xdist>=3.6",
+]
+
+evaluation = [
+    "pillow>=11,<14",
+    "torch>=2.6,<3",
+    "transformers>=4.57,<5",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["api/tests", "solver/tests", "schema/tests"]
+testpaths = ["api/tests", "solver/tests", "schema/tests", "evaluation/tests"]
+pythonpath = ["."]
+# Parallel by default (pytest-xdist). worksteal balances the few slow end-to-end tests;
+# the default `load` scheduler left workers idle (5 min vs 3 min on 4 cores).
+# Use `-n0` for a serial run, e.g. with --pdb.
+addopts = "-n auto --dist worksteal"
+markers = [
+    "slow: end-to-end planning flow with the real catalogue and solver; ~80 % of suite time. Quick loop: -m 'not slow'.",
+]
 
 # `uv run ruff check` lints, `uv run ruff format` formats. ANN enforces annotated public functions.
 [tool.ruff]

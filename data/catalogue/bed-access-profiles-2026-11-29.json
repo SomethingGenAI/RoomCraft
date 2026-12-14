@@ -1,0 +1,236 @@
+{
+  "reviewed_at": "2026-11-29T14:27:43.193738+00:00",
+  "operator": "Nam Tran",
+  "reviewer": "Codex automated configuration review under explicit delegation",
+  "model": "unknown",
+  "human_review": "pending; no physical validation",
+  "accepted_choice": "One-person single_left/single_right; default/two-person both sides; 80 cm unchanged",
+  "network_requests": 0,
+  "source_timestamps_changed": 0,
+  "new_products": 0,
+  "records": [
+    {
+      "file": "data/catalogue/beta-policy.json",
+      "before_sha256": "sha256:e359aaf8d1ab9cb3d2c423bfa9c6fb03ecc690ffc81eced9e573f19177b1baf3",
+      "after_sha256": "sha256:35b7c387b84e82052e355d1fb0fd57f7e84f0b944a236f32f0da8f2dfd51cf09",
+      "original_cache": ".roomcraft-cache/bed-access-profiles-2026-11-29/beta-policy.json",
+      "changes": [
+        {
+          "kind": "policy",
+          "old_review_hash": "sha256:45c5240e73bfc7b0e1584667babb630a5cdea4ad02b368415314e91d4f415afd",
+          "new_review_hash": "sha256:1165a8c84f5fd7622deac59449a02457e2bd8c3164c9df932415a24f85aba7b3",
+          "old_approval": {
+            "content_hash": "sha256:45c5240e73bfc7b0e1584667babb630a5cdea4ad02b368415314e91d4f415afd",
+            "reviewed_by": "Nam Tran (explicit session decision; recorded by Codex)",
+            "reviewed_at": "2026-11-29T11:51:01.865370Z",
+            "rationale": "Nam Tran explicitly accepted the proposed minimal beta policy in this session: maximum ages of 24 hours for prices, 6 hours for destination availability and 24 hours for delivery terms; the 24 literal source-backed attribute tokens; fixed-chair rear max(ceil(depth), 60 cm); and 80 cm on both configured long sides of complete fixed beds. Accepted as provisional engineering assumptions, not physically tested or an ergonomic/accessibility certification. This assertion approves this policy content only; it does not approve individual products, assembly facts, delivery charges, the room CheckPolicy, fixed-storage or stopped-drawer rules. Recorded by Codex under Nam’s explicit session delegation; see beta-policy-acceptance.md."
+          },
+          "new_approval": {
+            "content_hash": "sha256:1165a8c84f5fd7622deac59449a02457e2bd8c3164c9df932415a24f85aba7b3",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Nam explicitly accepted one-person use with either one long side against a wall and 80 cm at the other required accessible long side; two-person/default use retains both 80 cm sides. This review adds the two named human-use profile capabilities only. Existing freshness, literal style vocabulary and fixed-chair/bed allowance values are unchanged. No manufacturer geometry, mechanical safety, source observation, storage rule or physical validation is supplied by this decision."
+          }
+        }
+      ]
+    },
+    {
+      "file": "data/catalogue/minimal-beta-catalogue.json",
+      "before_sha256": "sha256:af887fb4daf0ea68f0b1e87f3b4e16b4164b5d41c7b17f048e2a16e1f67f4f09",
+      "after_sha256": "sha256:9752981f0820b1fecf65ee7180a160713670ef1b135e0aea9deb05892a3608ae",
+      "original_cache": ".roomcraft-cache/bed-access-profiles-2026-11-29/minimal-beta-catalogue.json",
+      "changes": [
+        {
+          "kind": "policy",
+          "old_review_hash": "sha256:45c5240e73bfc7b0e1584667babb630a5cdea4ad02b368415314e91d4f415afd",
+          "new_review_hash": "sha256:1165a8c84f5fd7622deac59449a02457e2bd8c3164c9df932415a24f85aba7b3"
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_40395245",
+          "old_review_hash": "sha256:d9bd277d06a8cbc185dbbdb3e38adf689ea9c477e0e2a71929e4562ee3bf6298",
+          "new_review_hash": "sha256:d1717f966099b6336c52ffd9920457e66bc845dfc34d2fda2a60d80bf0c4de0b",
+          "old_approval": {
+            "content_hash": "sha256:d9bd277d06a8cbc185dbbdb3e38adf689ea9c477e0e2a71929e4562ee3bf6298",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T12:05:11.618305Z",
+            "rationale": "Reviewed fresh page identity/dimensions/EUR price/packages, unchanged use notes/manual links, retained dated construction evidence, postcode stock and newly hashed image bytes. Rebuilt complete bed with fresh components, retained compatibility/topology and conservative envelope. Accepted provisional chair/bed rules apply; no physical/ergonomic/accessibility or desk-chair pairing certification. Automated source review, not human study evidence. Exact five-SKU delivery quote mandatory."
+          },
+          "new_approval": {
+            "content_hash": "sha256:d1717f966099b6336c52ffd9920457e66bc845dfc34d2fda2a60d80bf0c4de0b",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "catalogue",
+          "old_snapshot": "sha256:cd82cdbe21a9d14e05f20eb982ce0c1a09ec9412a4158fdd2c0c957d17a89501",
+          "new_snapshot": "sha256:07f19efa619052c79b7d4b42e76c471da3bbcec2444f6defe37112cd612b95c6",
+          "eligible_per_profile": 3,
+          "quote_record_count": 1,
+          "quote_records_unchanged": true,
+          "source_observations_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "data/catalogue/alternatives-beta-catalogue.json",
+      "before_sha256": "sha256:b4c048d6d71fc0aa852f500e941404ba79a108200b8bc4a0f818e6012ab1db21",
+      "after_sha256": "sha256:06dcac7c155bedd8d421c96c4a80ee06380d5d18c0bf1114dc48e456bfcd764f",
+      "original_cache": ".roomcraft-cache/bed-access-profiles-2026-11-29/alternatives-beta-catalogue.json",
+      "changes": [
+        {
+          "kind": "policy",
+          "old_review_hash": "sha256:45c5240e73bfc7b0e1584667babb630a5cdea4ad02b368415314e91d4f415afd",
+          "new_review_hash": "sha256:1165a8c84f5fd7622deac59449a02457e2bd8c3164c9df932415a24f85aba7b3"
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_40395245",
+          "old_review_hash": "sha256:44b530ae11c0260c647eb6c480c773ae7c9e0e98a4fb4be454c736c42e40e7a9",
+          "new_review_hash": "sha256:23919f97734a67f13bea965eb96f536a79fa8d335f8b7501042d247b33cb337e",
+          "old_approval": {
+            "content_hash": "sha256:44b530ae11c0260c647eb6c480c773ae7c9e0e98a4fb4be454c736c42e40e7a9",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T13:13:50.739528Z",
+            "rationale": "Automated review of fresh exact-variant page facts, preserved source-backed axes/construction/access, unchanged manual links and images, actual postcode stock and complete separately purchased components. Approved beta chair/bed assumptions apply. Explicit memberships bind only individually observed complete-basket quotes. No physical, ergonomic, accessibility, desk-chair-pairing or human review claimed."
+          },
+          "new_approval": {
+            "content_hash": "sha256:23919f97734a67f13bea965eb96f536a79fa8d335f8b7501042d247b33cb337e",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_00571245",
+          "old_review_hash": "sha256:179900dcff3983324ac22a973e554887b2e8677c8000c9fcf88afa72d6496936",
+          "new_review_hash": "sha256:4c822aababbd0f8bdabe7d39355b52d39e4b316c1096ef7ccffcf73985d4fe84",
+          "old_approval": {
+            "content_hash": "sha256:179900dcff3983324ac22a973e554887b2e8677c8000c9fcf88afa72d6496936",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T13:13:50.739528Z",
+            "rationale": "Automated review of fresh exact-variant page facts, preserved source-backed axes/construction/access, unchanged manual links and images, actual postcode stock and complete separately purchased components. Approved beta chair/bed assumptions apply. Explicit memberships bind only individually observed complete-basket quotes. No physical, ergonomic, accessibility, desk-chair-pairing or human review claimed."
+          },
+          "new_approval": {
+            "content_hash": "sha256:4c822aababbd0f8bdabe7d39355b52d39e4b316c1096ef7ccffcf73985d4fe84",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_19564339",
+          "old_review_hash": "sha256:e0f31f83b9b08e0ef887608326d0e46352b759f82de245d96d3c68b98312636f",
+          "new_review_hash": "sha256:1c3f3a051c53fadf346d61b09bddf3c33e8db4196300b0cc3d8806eb6114c168",
+          "old_approval": {
+            "content_hash": "sha256:e0f31f83b9b08e0ef887608326d0e46352b759f82de245d96d3c68b98312636f",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T13:13:50.739528Z",
+            "rationale": "Automated review of fresh exact-variant page facts, preserved source-backed axes/construction/access, unchanged manual links and images, actual postcode stock and complete separately purchased components. Approved beta chair/bed assumptions apply. Explicit memberships bind only individually observed complete-basket quotes. No physical, ergonomic, accessibility, desk-chair-pairing or human review claimed."
+          },
+          "new_approval": {
+            "content_hash": "sha256:1c3f3a051c53fadf346d61b09bddf3c33e8db4196300b0cc3d8806eb6114c168",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_19627247",
+          "old_review_hash": "sha256:8f83892c83468a85abb5380506b1ee4af4749c4e0cafdfe2380b2ea9c11ac45e",
+          "new_review_hash": "sha256:997eb6f1d4f1303fc5a80aa5ad44e336eefab8d512e607907eab654d6cfb2748",
+          "old_approval": {
+            "content_hash": "sha256:8f83892c83468a85abb5380506b1ee4af4749c4e0cafdfe2380b2ea9c11ac45e",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T13:13:50.739528Z",
+            "rationale": "Automated review of fresh exact-variant page facts, preserved source-backed axes/construction/access, unchanged manual links and images, actual postcode stock and complete separately purchased components. Approved beta chair/bed assumptions apply. Explicit memberships bind only individually observed complete-basket quotes. No physical, ergonomic, accessibility, desk-chair-pairing or human review claimed."
+          },
+          "new_approval": {
+            "content_hash": "sha256:997eb6f1d4f1303fc5a80aa5ad44e336eefab8d512e607907eab654d6cfb2748",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_20607154",
+          "old_review_hash": "sha256:9248de113bd5f52627254158e9eee320bfa8bedbc4f414237ddb7c446967e988",
+          "new_review_hash": "sha256:68c44807a14ef8d5ac36f841d605a6c45149c84af2a7fec17b6c68821af9d3d0",
+          "old_approval": {
+            "content_hash": "sha256:9248de113bd5f52627254158e9eee320bfa8bedbc4f414237ddb7c446967e988",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T13:13:50.739528Z",
+            "rationale": "Automated review of fresh exact-variant page facts, preserved source-backed axes/construction/access, unchanged manual links and images, actual postcode stock and complete separately purchased components. Approved beta chair/bed assumptions apply. Explicit memberships bind only individually observed complete-basket quotes. No physical, ergonomic, accessibility, desk-chair-pairing or human review claimed."
+          },
+          "new_approval": {
+            "content_hash": "sha256:68c44807a14ef8d5ac36f841d605a6c45149c84af2a7fec17b6c68821af9d3d0",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "product",
+          "product_id": "ikea_80608122",
+          "old_review_hash": "sha256:0f0d95f9091cd0908b162fcb53d981210e73902576c70d7c64c3df108a25aa10",
+          "new_review_hash": "sha256:3994706cc81e3a395ceb6a34e35d4c3dab24e61d19b587239a4462de3b20ee65",
+          "old_approval": {
+            "content_hash": "sha256:0f0d95f9091cd0908b162fcb53d981210e73902576c70d7c64c3df108a25aa10",
+            "reviewed_by": "Codex (automated source review under Nam Tran session delegation)",
+            "reviewed_at": "2026-11-29T13:13:50.739528Z",
+            "rationale": "Automated review of fresh exact-variant page facts, preserved source-backed axes/construction/access, unchanged manual links and images, actual postcode stock and complete separately purchased components. Approved beta chair/bed assumptions apply. Explicit memberships bind only individually observed complete-basket quotes. No physical, ergonomic, accessibility, desk-chair-pairing or human review claimed."
+          },
+          "new_approval": {
+            "content_hash": "sha256:3994706cc81e3a395ceb6a34e35d4c3dab24e61d19b587239a4462de3b20ee65",
+            "reviewed_by": "Codex automated configuration review under Nam Tran session delegation",
+            "reviewed_at": "2026-11-29T14:27:43.193738Z",
+            "rationale": "Automated review of the new named single_left/single_right one-person use capabilities under Nam’s explicit accepted choice. Reuses this exact already reviewed complete fixed frame/base/mattress recipe, source axes and no-motion construction: no drawers, lifts, casters, folding or optional boxes. Only the unused pure human-approach allowance may become zero; the other long side remains 80 cm and reachable. Both-side/default remains unchanged. All source observations, hardware/mechanical facts, dimensions, purchases, price/stock dates, images and delivery quote evidence are retained, not refreshed. No physical or human installation review is claimed."
+          },
+          "changed_fields": [
+            "allowed_bed_access_profiles",
+            "approval"
+          ]
+        },
+        {
+          "kind": "catalogue",
+          "old_snapshot": "sha256:0e7e0c9bb967c3da9139450c67c07d5f4ead0d80bc7762f17dec089e42722aaa",
+          "new_snapshot": "sha256:85a608423083b0d788e2a36be339a21917d7937dae9f751fac91f54227588628",
+          "eligible_per_profile": 20,
+          "quote_record_count": 19,
+          "quote_records_unchanged": true,
+          "source_observations_unchanged": true
+        }
+      ]
+    }
+  ]
+}

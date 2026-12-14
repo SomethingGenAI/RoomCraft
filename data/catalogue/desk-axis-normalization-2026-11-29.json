@@ -1,0 +1,1489 @@
+{
+  "kind": "unapproved_desk_axis_normalization",
+  "prepared_at": "2026-11-28T23:35:15.512073+00:00",
+  "prepared_by": "Codex; exact model ID unknown",
+  "human_review": "pending",
+  "approval": null,
+  "scope": "Four JYSK source candidates normalized from original retailer axes to documented seated-front axes. TRAPPEDAL retains a visible source height discrepancy and uses a conservative maximum source bound, not a physical measurement. No source freshness advancement, heuristic, mounting number, fee or approval.",
+  "historical_manifests_unchanged": [
+    {
+      "path": "data/catalogue/desk-use-review-2026-11-28.json",
+      "bytes": 189834,
+      "sha256": "sha256:f5c62981a41f305448fdeb8f0848820be9bd7fbfca939c6f14f6d5836da91f15"
+    },
+    {
+      "path": "data/catalogue/reviewed-metadata-integration-2026-11-29.json",
+      "bytes": 472388,
+      "sha256": "sha256:621087faaee94a4b396e9bb2f353d26c36f8e3e58705200109f8094187208bc0"
+    }
+  ],
+  "records": [
+    {
+      "product_id": "jysk_3601094",
+      "candidate_file": "data/catalogue/candidates/jysk_3601094.json",
+      "previous_integration": {
+        "manifest": {
+          "path": "data/catalogue/reviewed-metadata-integration-2026-11-29.json",
+          "bytes": 472388,
+          "sha256": "sha256:621087faaee94a4b396e9bb2f353d26c36f8e3e58705200109f8094187208bc0"
+        },
+        "product_id": "jysk_3601094",
+        "prior_after": {
+          "path": "data/catalogue/candidates/jysk_3601094.json",
+          "sha256": "sha256:641f4d3b05b8bf375d85a9664dc9ded5276ef0650ef8c8986c941539c4f339cc",
+          "bytes": 5595
+        }
+      },
+      "before": {
+        "path": "data/catalogue/candidates/jysk_3601094.json",
+        "bytes": 5595,
+        "sha256": "sha256:641f4d3b05b8bf375d85a9664dc9ded5276ef0650ef8c8986c941539c4f339cc"
+      },
+      "archived_original": {
+        "path": ".roomcraft-cache/desk-axis-normalization-2026-11-29/jysk_3601094.before.json",
+        "bytes": 5595,
+        "sha256": "sha256:641f4d3b05b8bf375d85a9664dc9ded5276ef0650ef8c8986c941539c4f339cc"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/jysk_3601094.json",
+        "bytes": 10384,
+        "sha256": "sha256:c28991281e7fdca01e9b1e7b63466d3a157db584b44718de5375b04ca5e6faf7"
+      },
+      "application_started_at": "2026-11-28T23:35:15.480040+00:00",
+      "application_completed_at": "2026-11-28T23:35:15.480183+00:00",
+      "source_receipts": [
+        {
+          "path": ".roomcraft-cache/catalogue-pages/3361b84cd66bfd2e11f37757acd722ee6ee6799264fd1fb59b64131dbb8788d4.html",
+          "bytes": 502008,
+          "sha256": "sha256:f26a7ce54c5f39882af093abdbd542372e03cbee6dff07836200c35df25bece8",
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+          "observed_at": "2026-11-28T17:41:01.144164+00:00",
+          "kind": "cached_product_page"
+        },
+        {
+          "path": ".roomcraft-cache/desk-use-review-2026-11-28/1af6e388740d571d.pdf",
+          "bytes": 7913016,
+          "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+          "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.205927+00:00",
+          "kind": "cached_official_manual"
+        }
+      ],
+      "manual_pages_reinspected": {
+        "pages": [
+          1,
+          2
+        ],
+        "cached_render_receipts": [
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68/page-01.png",
+            "bytes": 46715,
+            "sha256": "sha256:d5ee2d1b26ffc08d68b964b742562f060d4dd5bd1812f964fb078aca1e5c2e64"
+          },
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68/page-02.png",
+            "bytes": 26714,
+            "sha256": "sha256:7dd61301dfcd1cdbec0d95353d7353798b2ff83145dcd8cb05a4dd56c17ea2af"
+          }
+        ],
+        "method": "Read explicit labels and arrow endpoints from existing rendered original manual pages; no pixel-scale measurement."
+      },
+      "normalization_and_conflict": {
+        "interpretation_origin": "AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement",
+        "page": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+          "observed_at": "2026-11-28T17:41:01.144164+00:00",
+          "locator": "Größe montiert",
+          "exact_labelled_text": "Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm"
+        },
+        "manual": {
+          "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.205927+00:00",
+          "revision": "27.08.2025 Rev.5",
+          "pages_visually_reinspected": [
+            1,
+            2
+          ],
+          "explicit_labels": {
+            "front_width_mm": 950,
+            "depth_mm": 480,
+            "overall_height_mm": 763
+          }
+        },
+        "extent_comparison": "The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.",
+        "canonical_front": "Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.",
+        "axis_mapping": {
+          "canonical_width": "retailer Länge / manual drawer-and-knee front width",
+          "canonical_depth": "retailer Breite / manual front-to-back depth",
+          "normalization_changes_physical_footprint": false
+        },
+        "height": {
+          "page_cm": "76",
+          "manual_cm": "76.3",
+          "candidate_cm": "76.3",
+          "status": "Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review."
+        },
+        "limitations": "No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred."
+      },
+      "changed_fields": {
+        "access_evidence": {
+          "before": null,
+          "after": {
+            "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+            "observed_at": "2026-11-28T21:40:49.205927+00:00",
+            "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+            "excerpt": "{\"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"source_axes\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\", \"canonical_width_cm\": \"95\", \"canonical_depth_cm\": \"48\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+          }
+        },
+        "access_sides": {
+          "before": [],
+          "after": [
+            "front"
+          ]
+        },
+        "dimensions": {
+          "before": {
+            "width": {
+              "value": "48",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "95",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "76",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            }
+          },
+          "after": {
+            "width": {
+              "value": "95",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "48",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "76.3",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.205927+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz\", \"observed_at\": \"2026-11-28T17:41:01.144164+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn2.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.205927+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          }
+        },
+        "use_evidence": {
+          "before": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"18 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.205927+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.205927+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
+            }
+          ],
+          "after": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"18 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.205927+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.205927+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz",
+              "observed_at": "2026-11-28T17:41:01.144164Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.205927+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-eiche-schwarz\", \"observed_at\": \"2026-11-28T17:41:01.144164+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn2.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.205927+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          ]
+        }
+      },
+      "preserved_top_level_fields": [
+        "approval",
+        "availability",
+        "category",
+        "clearance",
+        "complete_for_use",
+        "delivery_rule_id",
+        "fulfilment",
+        "id",
+        "identity_evidence",
+        "image_sha256",
+        "image_url",
+        "installation",
+        "price",
+        "product_url",
+        "required_component_ids",
+        "retailer_id",
+        "style_tags",
+        "title",
+        "variant_id"
+      ],
+      "existing_use_evidence_preserved_as_prefix": true,
+      "normalized_grid_envelope_cm": [
+        95,
+        48,
+        77
+      ],
+      "grid_envelope_scope": "Arithmetic outward rounding for validation only; ineligible candidate did not release a solver snapshot.",
+      "eligibility": {
+        "product_id": "jysk_3601094",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      },
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3601264",
+      "candidate_file": "data/catalogue/candidates/jysk_3601264.json",
+      "previous_integration": {
+        "manifest": {
+          "path": "data/catalogue/reviewed-metadata-integration-2026-11-29.json",
+          "bytes": 472388,
+          "sha256": "sha256:621087faaee94a4b396e9bb2f353d26c36f8e3e58705200109f8094187208bc0"
+        },
+        "product_id": "jysk_3601264",
+        "prior_after": {
+          "path": "data/catalogue/candidates/jysk_3601264.json",
+          "sha256": "sha256:e637b6f0d23420f474710302eb1590ba6f9bf602697edc31c6110ceaf4b391c5",
+          "bytes": 5705
+        }
+      },
+      "before": {
+        "path": "data/catalogue/candidates/jysk_3601264.json",
+        "bytes": 5705,
+        "sha256": "sha256:e637b6f0d23420f474710302eb1590ba6f9bf602697edc31c6110ceaf4b391c5"
+      },
+      "archived_original": {
+        "path": ".roomcraft-cache/desk-axis-normalization-2026-11-29/jysk_3601264.before.json",
+        "bytes": 5705,
+        "sha256": "sha256:e637b6f0d23420f474710302eb1590ba6f9bf602697edc31c6110ceaf4b391c5"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/jysk_3601264.json",
+        "bytes": 10514,
+        "sha256": "sha256:2b1cb1cdec3bbf6ed871c49ed33608ffffe0a5398303fe2e6a1603383db73a40"
+      },
+      "application_started_at": "2026-11-28T23:35:15.485887+00:00",
+      "application_completed_at": "2026-11-28T23:35:15.486022+00:00",
+      "source_receipts": [
+        {
+          "path": ".roomcraft-cache/catalogue-pages/2ccb623289b3419f1909ab52b5c8a882ec5a5dd72072205c36e3d1d0905aec38.html",
+          "bytes": 505926,
+          "sha256": "sha256:ed2ae97d4ba83cd24b1b60d9b7c12976f918e3c5f4bb61636d7295532e8e1a1c",
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+          "observed_at": "2026-11-28T17:40:59.899800+00:00",
+          "kind": "cached_product_page"
+        },
+        {
+          "path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68.pdf",
+          "bytes": 7913016,
+          "sha256": "sha256:3cdcceba3ef490514b804984994fc62a54b1c405751fd003d2df29cea37a88c1",
+          "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.104839+00:00",
+          "kind": "cached_official_manual"
+        }
+      ],
+      "manual_pages_reinspected": {
+        "pages": [
+          1,
+          2
+        ],
+        "cached_render_receipts": [
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68/page-01.png",
+            "bytes": 46715,
+            "sha256": "sha256:d5ee2d1b26ffc08d68b964b742562f060d4dd5bd1812f964fb078aca1e5c2e64"
+          },
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/d4a295f7fc5bfc68/page-02.png",
+            "bytes": 26714,
+            "sha256": "sha256:7dd61301dfcd1cdbec0d95353d7353798b2ff83145dcd8cb05a4dd56c17ea2af"
+          }
+        ],
+        "method": "Read explicit labels and arrow endpoints from existing rendered original manual pages; no pixel-scale measurement."
+      },
+      "normalization_and_conflict": {
+        "interpretation_origin": "AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement",
+        "page": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+          "observed_at": "2026-11-28T17:40:59.899800+00:00",
+          "locator": "Größe montiert",
+          "exact_labelled_text": "Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm"
+        },
+        "manual": {
+          "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+          "observed_at": "2026-11-28T21:40:49.104839+00:00",
+          "revision": "27.08.2025 Rev.5",
+          "pages_visually_reinspected": [
+            1,
+            2
+          ],
+          "explicit_labels": {
+            "front_width_mm": 950,
+            "depth_mm": 480,
+            "overall_height_mm": 763
+          }
+        },
+        "extent_comparison": "The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.",
+        "canonical_front": "Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.",
+        "axis_mapping": {
+          "canonical_width": "retailer Länge / manual drawer-and-knee front width",
+          "canonical_depth": "retailer Breite / manual front-to-back depth",
+          "normalization_changes_physical_footprint": false
+        },
+        "height": {
+          "page_cm": "76",
+          "manual_cm": "76.3",
+          "candidate_cm": "76.3",
+          "status": "Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review."
+        },
+        "limitations": "No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred."
+      },
+      "changed_fields": {
+        "access_evidence": {
+          "before": null,
+          "after": {
+            "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+            "observed_at": "2026-11-28T21:40:49.104839+00:00",
+            "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+            "excerpt": "{\"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"source_axes\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\", \"canonical_width_cm\": \"95\", \"canonical_depth_cm\": \"48\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+          }
+        },
+        "access_sides": {
+          "before": [],
+          "after": [
+            "front"
+          ]
+        },
+        "dimensions": {
+          "before": {
+            "width": {
+              "value": "48",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "95",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "76",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            }
+          },
+          "after": {
+            "width": {
+              "value": "95",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "48",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "76.3",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.104839+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss\", \"observed_at\": \"2026-11-28T17:40:59.899800+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn1.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.104839+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          }
+        },
+        "use_evidence": {
+          "before": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"18 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.104839+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+            },
+            {
+              "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.104839+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
+            }
+          ],
+          "after": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 70 cm, Länge: 102 cm, Höhe: 6 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"18 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.104839+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 2: 950 x 480 x 763 mm overall, 613 mm under-top height, 904 mm leg opening. p. 7 requires permanent wall attachment with separately selected screws/plugs; p. 18 shows rear restraint. p. 9 K stops diameter 8 x 13 mm; p. 21 left/right drawer insertion and stop fitting. No quantified anchoring gap."
+            },
+            {
+              "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.104839+00:00",
+              "locator": "pp. 1-2, 7, 9, 18, 21-22; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed steel-frame desk with rear braces/top cubby housing and a simple wooden drawer retained by fitted stops; permanent wall attachment required.\", \"configuration\": \"Bare desk, drawer fitted left or right with both K stops installed/turned as directed; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer hardware supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization and source height conflict require review\", \"source_width_cm\": \"48\", \"source_depth_cm\": \"95\", \"source_height_cm\": \"76\", \"proposed_width_cm\": \"95\", \"proposed_depth_cm\": \"48\", \"manual_height_cm\": \"76.3\", \"front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"normalization_applied\": false, \"conflict\": \"Manual p. 2 explicitly gives 763 mm overall height; page/candidate gives 76 cm. Source conflict not resolved by this review. If accepted as conservative assembled envelope, 76.3 cm rounds outward to 77 cm on the integer grid.\"}, \"remaining_mechanism_limit\": \"drawer bound supported after axes normalization; anchoring and source height conflict still block use\"}"
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss",
+              "observed_at": "2026-11-28T17:40:59.899800Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            },
+            {
+              "url": "https://cdn1.jysk.com/ttr/ai/7071432.pdf",
+              "observed_at": "2026-11-28T21:40:49.104839+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-trappedal-48x95-1-schublade-eiche-weiss\", \"observed_at\": \"2026-11-28T17:40:59.899800+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 48 cm, Länge: 95 cm, Höhe: 76 cm\"}, \"manual\": {\"url\": \"https://cdn1.jysk.com/ttr/ai/7071432.pdf\", \"observed_at\": \"2026-11-28T21:40:49.104839+00:00\", \"revision\": \"27.08.2025 Rev.5\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 950, \"depth_mm\": 480, \"overall_height_mm\": 763}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 95 cm edge; retailer Breite/Laenge ordering is not seating width/depth.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"76\", \"manual_cm\": \"76.3\", \"candidate_cm\": \"76.3\", \"status\": \"Unresolved 3 mm source discrepancy; conservative maximum of two same-extent source values retained in unapproved candidate, pending physical review.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          ]
+        }
+      },
+      "preserved_top_level_fields": [
+        "approval",
+        "availability",
+        "category",
+        "clearance",
+        "complete_for_use",
+        "delivery_rule_id",
+        "fulfilment",
+        "id",
+        "identity_evidence",
+        "image_sha256",
+        "image_url",
+        "installation",
+        "price",
+        "product_url",
+        "required_component_ids",
+        "retailer_id",
+        "style_tags",
+        "title",
+        "variant_id"
+      ],
+      "existing_use_evidence_preserved_as_prefix": true,
+      "normalized_grid_envelope_cm": [
+        95,
+        48,
+        77
+      ],
+      "grid_envelope_scope": "Arithmetic outward rounding for validation only; ineligible candidate did not release a solver snapshot.",
+      "eligibility": {
+        "product_id": "jysk_3601264",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      },
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3630134",
+      "candidate_file": "data/catalogue/candidates/jysk_3630134.json",
+      "previous_integration": {
+        "manifest": {
+          "path": "data/catalogue/reviewed-metadata-integration-2026-11-29.json",
+          "bytes": 472388,
+          "sha256": "sha256:621087faaee94a4b396e9bb2f353d26c36f8e3e58705200109f8094187208bc0"
+        },
+        "product_id": "jysk_3630134",
+        "prior_after": {
+          "path": "data/catalogue/candidates/jysk_3630134.json",
+          "sha256": "sha256:f369c7b186c314b5b51ccf4f5fb4cd5d79e52ada3e72f5cae73de921765ba28f",
+          "bytes": 5243
+        }
+      },
+      "before": {
+        "path": "data/catalogue/candidates/jysk_3630134.json",
+        "bytes": 5243,
+        "sha256": "sha256:f369c7b186c314b5b51ccf4f5fb4cd5d79e52ada3e72f5cae73de921765ba28f"
+      },
+      "archived_original": {
+        "path": ".roomcraft-cache/desk-axis-normalization-2026-11-29/jysk_3630134.before.json",
+        "bytes": 5243,
+        "sha256": "sha256:f369c7b186c314b5b51ccf4f5fb4cd5d79e52ada3e72f5cae73de921765ba28f"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/jysk_3630134.json",
+        "bytes": 9810,
+        "sha256": "sha256:78ad08c192d418fa656deecfe79f3373281bdf5fd5d1ceed5bcda751ddf6527f"
+      },
+      "application_started_at": "2026-11-28T23:35:15.494199+00:00",
+      "application_completed_at": "2026-11-28T23:35:15.494363+00:00",
+      "source_receipts": [
+        {
+          "path": ".roomcraft-cache/catalogue-pages/8f97590356845c631ed3084642782a3d141bf64bcf3091986bf3327bb96e9cf6.html",
+          "bytes": 495485,
+          "sha256": "sha256:7ac69d6f8f33fa27da5d9662e06b3c64c3ee6b4f5248b6f88ed29f18695bce32",
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+          "observed_at": "2026-11-28T17:40:53.312346+00:00",
+          "kind": "cached_product_page"
+        },
+        {
+          "path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e.pdf",
+          "bytes": 26947919,
+          "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+          "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:42:38.007420+00:00",
+          "kind": "cached_official_manual"
+        }
+      ],
+      "manual_pages_reinspected": {
+        "pages": [
+          1,
+          2
+        ],
+        "cached_render_receipts": [
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e/page-01.png",
+            "bytes": 42532,
+            "sha256": "sha256:64129523269c9870f053cbf9a25048e925778f9f7b17792ccee06b4f51656d5e"
+          },
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e/page-02.png",
+            "bytes": 17161,
+            "sha256": "sha256:71237f9b07c4876e57529718b115d15260df473295acdc5f656961b4f2a97313"
+          }
+        ],
+        "method": "Read explicit labels and arrow endpoints from existing rendered original manual pages; no pixel-scale measurement."
+      },
+      "normalization_and_conflict": {
+        "interpretation_origin": "AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement",
+        "page": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+          "observed_at": "2026-11-28T17:40:53.312346+00:00",
+          "locator": "Größe montiert",
+          "exact_labelled_text": "Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm"
+        },
+        "manual": {
+          "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:42:38.007420+00:00",
+          "revision": "10.12.2025 Rev.1",
+          "pages_visually_reinspected": [
+            1,
+            2
+          ],
+          "explicit_labels": {
+            "front_width_mm": 1000,
+            "depth_mm": 400,
+            "overall_height_mm": 750
+          }
+        },
+        "extent_comparison": "The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.",
+        "canonical_front": "Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.",
+        "axis_mapping": {
+          "canonical_width": "retailer Länge / manual drawer-and-knee front width",
+          "canonical_depth": "retailer Breite / manual front-to-back depth",
+          "normalization_changes_physical_footprint": false
+        },
+        "height": {
+          "page_cm": "75",
+          "manual_cm": "75",
+          "candidate_cm": "75",
+          "status": "Page and manual agree on the assembled 75 cm height."
+        },
+        "limitations": "No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred."
+      },
+      "changed_fields": {
+        "access_evidence": {
+          "before": null,
+          "after": {
+            "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+            "observed_at": "2026-11-28T21:42:38.007420+00:00",
+            "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+            "excerpt": "{\"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"source_axes\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\", \"canonical_width_cm\": \"100\", \"canonical_depth_cm\": \"40\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+          }
+        },
+        "access_sides": {
+          "before": [],
+          "after": [
+            "front"
+          ]
+        },
+        "dimensions": {
+          "before": {
+            "width": {
+              "value": "40",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "100",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "75",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            }
+          },
+          "after": {
+            "width": {
+              "value": "100",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "40",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "75",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:42:38.007420+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche\", \"observed_at\": \"2026-11-28T17:40:53.312346+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\"}, \"manual\": {\"url\": \"https://cdn3.jysk.com/ttr/ai/7315254.pdf\", \"observed_at\": \"2026-11-28T21:42:38.007420+00:00\", \"revision\": \"10.12.2025 Rev.1\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 1000, \"depth_mm\": 400, \"overall_height_mm\": 750}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"75\", \"manual_cm\": \"75\", \"candidate_cm\": \"75\", \"status\": \"Page and manual agree on the assembled 75 cm height.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          }
+        },
+        "use_evidence": {
+          "before": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 42 cm, Länge: 107 cm, Höhe: 9 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"17 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:42:38.007420+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+            },
+            {
+              "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:42:38.007420+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.\", \"configuration\": \"Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization required\", \"source_width_cm\": \"40\", \"source_depth_cm\": \"100\", \"source_height_cm\": \"75\", \"proposed_width_cm\": \"100\", \"proposed_depth_cm\": \"40\", \"proposed_height_cm\": \"75\", \"front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer upper bound supported; actual wall installation and assumed use allowance still block use\"}"
+            }
+          ],
+          "after": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 42 cm, Länge: 107 cm, Höhe: 9 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"17 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:42:38.007420+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+            },
+            {
+              "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:42:38.007420+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.\", \"configuration\": \"Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization required\", \"source_width_cm\": \"40\", \"source_depth_cm\": \"100\", \"source_height_cm\": \"75\", \"proposed_width_cm\": \"100\", \"proposed_depth_cm\": \"40\", \"proposed_height_cm\": \"75\", \"front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer upper bound supported; actual wall installation and assumed use allowance still block use\"}"
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche",
+              "observed_at": "2026-11-28T17:40:53.312346Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            },
+            {
+              "url": "https://cdn3.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:42:38.007420+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-eiche\", \"observed_at\": \"2026-11-28T17:40:53.312346+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\"}, \"manual\": {\"url\": \"https://cdn3.jysk.com/ttr/ai/7315254.pdf\", \"observed_at\": \"2026-11-28T21:42:38.007420+00:00\", \"revision\": \"10.12.2025 Rev.1\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 1000, \"depth_mm\": 400, \"overall_height_mm\": 750}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"75\", \"manual_cm\": \"75\", \"candidate_cm\": \"75\", \"status\": \"Page and manual agree on the assembled 75 cm height.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          ]
+        }
+      },
+      "preserved_top_level_fields": [
+        "approval",
+        "availability",
+        "category",
+        "clearance",
+        "complete_for_use",
+        "delivery_rule_id",
+        "fulfilment",
+        "id",
+        "identity_evidence",
+        "image_sha256",
+        "image_url",
+        "installation",
+        "price",
+        "product_url",
+        "required_component_ids",
+        "retailer_id",
+        "style_tags",
+        "title",
+        "variant_id"
+      ],
+      "existing_use_evidence_preserved_as_prefix": true,
+      "normalized_grid_envelope_cm": [
+        100,
+        40,
+        75
+      ],
+      "grid_envelope_scope": "Arithmetic outward rounding for validation only; ineligible candidate did not release a solver snapshot.",
+      "eligibility": {
+        "product_id": "jysk_3630134",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      },
+      "approval": null
+    },
+    {
+      "product_id": "jysk_3630135",
+      "candidate_file": "data/catalogue/candidates/jysk_3630135.json",
+      "previous_integration": {
+        "manifest": {
+          "path": "data/catalogue/reviewed-metadata-integration-2026-11-29.json",
+          "bytes": 472388,
+          "sha256": "sha256:621087faaee94a4b396e9bb2f353d26c36f8e3e58705200109f8094187208bc0"
+        },
+        "product_id": "jysk_3630135",
+        "prior_after": {
+          "path": "data/catalogue/candidates/jysk_3630135.json",
+          "sha256": "sha256:f6b54bd894dfc5e65cef3c8f3f1933b026a1fe9cea6ff9168174bb4603793698",
+          "bytes": 5243
+        }
+      },
+      "before": {
+        "path": "data/catalogue/candidates/jysk_3630135.json",
+        "bytes": 5243,
+        "sha256": "sha256:f6b54bd894dfc5e65cef3c8f3f1933b026a1fe9cea6ff9168174bb4603793698"
+      },
+      "archived_original": {
+        "path": ".roomcraft-cache/desk-axis-normalization-2026-11-29/jysk_3630135.before.json",
+        "bytes": 5243,
+        "sha256": "sha256:f6b54bd894dfc5e65cef3c8f3f1933b026a1fe9cea6ff9168174bb4603793698"
+      },
+      "after": {
+        "path": "data/catalogue/candidates/jysk_3630135.json",
+        "bytes": 9810,
+        "sha256": "sha256:baa93023f112dda90305ce913c3d91d2c8d06f1fa0f603af9c4b13d9a8bbb9dd"
+      },
+      "application_started_at": "2026-11-28T23:35:15.504226+00:00",
+      "application_completed_at": "2026-11-28T23:35:15.504495+00:00",
+      "source_receipts": [
+        {
+          "path": ".roomcraft-cache/catalogue-pages/c9982251b12af09ee4ad361521149953edad8244b9135ed9fc8cf9f88c091a70.html",
+          "bytes": 499365,
+          "sha256": "sha256:ea4949b601fd3a54766fe4108431048c985505a519069c465f7fda389e18f7dd",
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+          "observed_at": "2026-11-28T17:40:54.693682+00:00",
+          "kind": "cached_product_page"
+        },
+        {
+          "path": ".roomcraft-cache/desk-use-review-2026-11-28/e99baf9d6b7894a2.pdf",
+          "bytes": 26947919,
+          "sha256": "sha256:9f1cc06d4479203b2f5e4b39d453c1228b143d954a52fe4ab0673a61b188fde1",
+          "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:43:42.601371+00:00",
+          "kind": "cached_official_manual"
+        }
+      ],
+      "manual_pages_reinspected": {
+        "pages": [
+          1,
+          2
+        ],
+        "cached_render_receipts": [
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e/page-01.png",
+            "bytes": 42532,
+            "sha256": "sha256:64129523269c9870f053cbf9a25048e925778f9f7b17792ccee06b4f51656d5e"
+          },
+          {
+            "path": ".roomcraft-cache/desk-use-review-2026-11-28/823799411eb6b84e/page-02.png",
+            "bytes": 17161,
+            "sha256": "sha256:71237f9b07c4876e57529718b115d15260df473295acdc5f656961b4f2a97313"
+          }
+        ],
+        "method": "Read explicit labels and arrow endpoints from existing rendered original manual pages; no pixel-scale measurement."
+      },
+      "normalization_and_conflict": {
+        "interpretation_origin": "AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement",
+        "page": {
+          "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+          "observed_at": "2026-11-28T17:40:54.693682+00:00",
+          "locator": "Größe montiert",
+          "exact_labelled_text": "Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm"
+        },
+        "manual": {
+          "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+          "observed_at": "2026-11-28T21:43:42.601371+00:00",
+          "revision": "10.12.2025 Rev.1",
+          "pages_visually_reinspected": [
+            1,
+            2
+          ],
+          "explicit_labels": {
+            "front_width_mm": 1000,
+            "depth_mm": 400,
+            "overall_height_mm": 750
+          }
+        },
+        "extent_comparison": "The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.",
+        "canonical_front": "Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.",
+        "axis_mapping": {
+          "canonical_width": "retailer Länge / manual drawer-and-knee front width",
+          "canonical_depth": "retailer Breite / manual front-to-back depth",
+          "normalization_changes_physical_footprint": false
+        },
+        "height": {
+          "page_cm": "75",
+          "manual_cm": "75",
+          "candidate_cm": "75",
+          "status": "Page and manual agree on the assembled 75 cm height."
+        },
+        "limitations": "No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred."
+      },
+      "changed_fields": {
+        "access_evidence": {
+          "before": null,
+          "after": {
+            "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+            "observed_at": "2026-11-28T21:43:42.601371+00:00",
+            "locator": "Official manual pp. 1-2: drawer/knee opening and explicit long-front/short-depth labels",
+            "excerpt": "{\"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"source_axes\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\", \"canonical_width_cm\": \"100\", \"canonical_depth_cm\": \"40\", \"interpretation\": \"Front is the drawer/seated approach edge across the long dimension. Earlier axis-pending notes are historical; this source normalization resolves axes only. No numeric access envelope or clearance heuristic activated.\"}"
+          }
+        },
+        "access_sides": {
+          "before": [],
+          "after": [
+            "front"
+          ]
+        },
+        "dimensions": {
+          "before": {
+            "width": {
+              "value": "40",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "100",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "75",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            }
+          },
+          "after": {
+            "width": {
+              "value": "100",
+              "unit": "cm"
+            },
+            "depth": {
+              "value": "40",
+              "unit": "cm"
+            },
+            "height": {
+              "value": "75",
+              "unit": "cm"
+            },
+            "kind": "assembled",
+            "evidence": {
+              "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:43:42.601371+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss\", \"observed_at\": \"2026-11-28T17:40:54.693682+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\"}, \"manual\": {\"url\": \"https://cdn2.jysk.com/ttr/ai/7315254.pdf\", \"observed_at\": \"2026-11-28T21:43:42.601371+00:00\", \"revision\": \"10.12.2025 Rev.1\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 1000, \"depth_mm\": 400, \"overall_height_mm\": 750}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"75\", \"manual_cm\": \"75\", \"candidate_cm\": \"75\", \"status\": \"Page and manual agree on the assembled 75 cm height.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          }
+        },
+        "use_evidence": {
+          "before": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 42 cm, Länge: 107 cm, Höhe: 9 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"17 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:43:42.601371+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:43:42.601371+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.\", \"configuration\": \"Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization required\", \"source_width_cm\": \"40\", \"source_depth_cm\": \"100\", \"source_height_cm\": \"75\", \"proposed_width_cm\": \"100\", \"proposed_depth_cm\": \"40\", \"proposed_height_cm\": \"75\", \"front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer upper bound supported; actual wall installation and assumed use allowance still block use\"}"
+            }
+          ],
+          "after": [
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Art",
+              "excerpt": "\"Schreibtisch\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Montagestatus",
+              "excerpt": "\"Selbstmontage\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Größe unmontiert",
+              "excerpt": "\"Breite: 42 cm, Länge: 107 cm, Höhe: 9 cm\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Gewicht",
+              "excerpt": "\"17 kg\""
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Technical table: Anzahl der Pakete",
+              "excerpt": "\"1\""
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:43:42.601371+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22",
+              "excerpt": "Cover lists both exact variants. p. 5 permanent wall fixing with separately selected screws/plugs; p. 9 CL/CR/DL/DR rail lengths 300 mm; p. 17 rear wall brackets; p. 21 stopped-roller tilt insertion. Overall dimensions 1000 x 400 x 750 mm."
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:43:42.601371+00:00",
+              "locator": "pp. 1-2, 5, 9, 12, 14, 17, 20-21; complete manual pp. 1-22; configuration and component scope",
+              "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed panel desk with a single drawer on 300 mm single-stage roller rails; permanent wall attachment required.\", \"configuration\": \"Bare desk with supplied drawer/rails/stops installed in the manual configuration; wall fixing mandatory.\", \"installation\": \"wall_anchored\", \"completeness_scope\": \"Desk/drawer components supplied; actual wall screws/plugs are not included and remain unresolved.\", \"front_and_axes_status\": {\"status\": \"axis normalization required\", \"source_width_cm\": \"40\", \"source_depth_cm\": \"100\", \"source_height_cm\": \"75\", \"proposed_width_cm\": \"100\", \"proposed_depth_cm\": \"40\", \"proposed_height_cm\": \"75\", \"front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"drawer upper bound supported; actual wall installation and assumed use allowance still block use\"}"
+            },
+            {
+              "url": "https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss",
+              "observed_at": "2026-11-28T17:40:54.693682Z",
+              "locator": "Größe montiert table; source axes retained; JSON-LD dimensions not used",
+              "excerpt": "{\"mounted\":\"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\",\"json_ld_not_used\":{\"width\":null,\"depth\":null,\"height\":null}}"
+            },
+            {
+              "url": "https://cdn2.jysk.com/ttr/ai/7315254.pdf",
+              "observed_at": "2026-11-28T21:43:42.601371+00:00",
+              "locator": "Official manual pp. 1-2: labelled assembled front width/depth/overall height; compared with exact-variant Größe montiert page table",
+              "excerpt": "{\"interpretation_origin\": \"AI transcription of explicit original labels and dimension-arrow endpoints; no scaled-pixel measurement or physical measurement\", \"page\": {\"url\": \"https://jysk.de/buro/schreibtische/schreibtisch-knabstrup-40x100-1-schublade-weiss\", \"observed_at\": \"2026-11-28T17:40:54.693682+00:00\", \"locator\": \"Größe montiert\", \"exact_labelled_text\": \"Breite: 40 cm, Länge: 100 cm, Höhe: 75 cm\"}, \"manual\": {\"url\": \"https://cdn2.jysk.com/ttr/ai/7315254.pdf\", \"observed_at\": \"2026-11-28T21:43:42.601371+00:00\", \"revision\": \"10.12.2025 Rev.1\", \"pages_visually_reinspected\": [1, 2], \"explicit_labels\": {\"front_width_mm\": 1000, \"depth_mm\": 400, \"overall_height_mm\": 750}}, \"extent_comparison\": \"The page explicitly labels assembled size. Manual pp. 1-2 show the complete assembled desk with an overall-height arrow from the floor/bottom of legs to the upper worktop plane. Its separate under-desk dimension is not used.\", \"canonical_front\": \"Drawer/knee face along 100 cm edge; manual overall diagram is 1000 x 400 x 750 mm.\", \"axis_mapping\": {\"canonical_width\": \"retailer Länge / manual drawer-and-knee front width\", \"canonical_depth\": \"retailer Breite / manual front-to-back depth\", \"normalization_changes_physical_footprint\": false}, \"height\": {\"page_cm\": \"75\", \"manual_cm\": \"75\", \"candidate_cm\": \"75\", \"status\": \"Page and manual agree on the assembled 75 cm height.\"}, \"limitations\": \"No verified maximum open drawer envelope, human-use clearance, mounting gap, structural suitability or delivery fee inferred.\"}"
+            }
+          ]
+        }
+      },
+      "preserved_top_level_fields": [
+        "approval",
+        "availability",
+        "category",
+        "clearance",
+        "complete_for_use",
+        "delivery_rule_id",
+        "fulfilment",
+        "id",
+        "identity_evidence",
+        "image_sha256",
+        "image_url",
+        "installation",
+        "price",
+        "product_url",
+        "required_component_ids",
+        "retailer_id",
+        "style_tags",
+        "title",
+        "variant_id"
+      ],
+      "existing_use_evidence_preserved_as_prefix": true,
+      "normalized_grid_envelope_cm": [
+        100,
+        40,
+        75
+      ],
+      "grid_envelope_scope": "Arithmetic outward rounding for validation only; ineligible candidate did not release a solver snapshot.",
+      "eligibility": {
+        "product_id": "jysk_3630135",
+        "eligible": false,
+        "issues": [
+          {
+            "field": "policy",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "product",
+            "code": "UNREVIEWED",
+            "detail": "No recorded approval for these facts."
+          },
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "clearance",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "style_tags",
+            "code": "UNSUPPORTED",
+            "detail": "Style tags must use the agreed vocabulary."
+          },
+          {
+            "field": "components",
+            "code": "INCOMPLETE_PRODUCT",
+            "detail": "Required components must be included and costed."
+          },
+          {
+            "field": "installation",
+            "code": "MISSING",
+            "detail": "Sourced wall gaps and overhead are required."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "clearance": null,
+        "snapshot": null,
+        "access_sides": [
+          "front"
+        ]
+      },
+      "approval": null
+    }
+  ],
+  "counts": {
+    "candidates": 4,
+    "source_page_hashes": 4,
+    "exact_manual_url_hashes": 4,
+    "distinct_manuals_visually_reinspected": 2,
+    "original_pages_visually_reinspected": 4,
+    "axes_normalized": 4,
+    "height_discrepancies_retained": 2,
+    "eligible_solver_snapshots": 0
+  },
+  "real_validator": {
+    "as_of": "2026-11-28T23:35:15.478319+00:00",
+    "postal_code": "80331",
+    "catalogue_snapshot_id": "sha256:585f8fda0e9fb859b445ab7a1418c6f82cf7f54dd2bb72f7b6e0e70234bf5a23",
+    "policy": {
+      "path": "data/catalogue/draft-beta-policy.json",
+      "bytes": 1973,
+      "sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017"
+    },
+    "policy_bytes_preserved_at": {
+      "path": ".roomcraft-cache/desk-axis-normalization-2026-11-29/policy-at-validation.json",
+      "bytes": 1973,
+      "sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017"
+    },
+    "eligible": 0
+  },
+  "checks": {
+    "shared_schema": "4/4 passed",
+    "axis_mapping_and_footprint_area": "4/4 passed",
+    "exact_fraction_height_max_and_outward_grid": "4/4 passed",
+    "real_validator": "4/4 blocked; canonical access issues resolved; mounting/clearance/completeness and approval gates retained",
+    "final_receipts_regressions_whitespace": {
+      "receipt_checks": 32,
+      "chained_semantic_changes": 4,
+      "historical_manifests_preserved": true,
+      "source_dates_preserved": true,
+      "real_validator_replay": "4 identical blocked assessments; zero snapshots",
+      "regression_command": "uv run pytest api/tests/test_catalogue_sources.py api/tests/test_catalogue.py",
+      "regressions_passed": 126,
+      "owned_files_whitespace_passed": 6,
+      "git_diff_check": "passed"
+    }
+  }
+}

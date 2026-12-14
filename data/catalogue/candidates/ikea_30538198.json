@@ -1,0 +1,184 @@
+{
+  "id": "ikea_30538198",
+  "retailer_id": "ikea_de",
+  "variant_id": "30538198",
+  "product_url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+  "title": "TONSTAD Schreibtisch - Eichenfurnier 140x75 cm",
+  "category": "desk",
+  "style_tags": [
+    "surface_oak_veneer"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/tonstad-schreibtisch-eichenfurnier__1243902_pe921029_s5.jpg",
+  "image_sha256": "sha256:de4a6ad9d101b9578e085f98743b3fbc9637f9768b1ede01d2fc483766f6e254",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+    "observed_at": "2026-11-28T17:41:17.777575Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"305.381.98\",\"name\":\"TONSTAD Schreibtisch - Eichenfurnier 140x75 cm\",\"width\":\"140 cm\",\"depth\":\"75 cm\",\"height\":\"75 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "140",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "75",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "observed_at": "2026-11-28T17:41:17.777575Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"140 cm\",\"depth\":\"75 cm\",\"height\":\"75 cm\"},\"assembled_measurements\":{\"Max Belastung\":\"50 kg\",\"max. Belastung/Schublade\":\"2 kg\",\"Breite\":\"140 cm\",\"Tiefe\":\"75 cm\",\"Höhe\":\"75 cm\",\"freie Höhe unter d. Möbel\":\"64 cm\",\"Schubladenbreite (innen)\":\"66 cm\",\"Schubladentiefe (innen)\":\"35 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "229",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "observed_at": "2026-11-28T17:41:17.777575Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"229\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "observed_at": "2026-11-28T17:41:17.777575Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+    "observed_at": "2026-11-28T21:40:55.870815+00:00",
+    "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24; canonical front from completed source review",
+    "excerpt": "{\"source_review_interpretation\": \"Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified.\", \"canonical_front\": \"Drawer face and knee opening on the 140 cm seating edge.\", \"scope\": \"Consistent with retained source axes. Required approach side, not numeric human-use clearance or mechanism travel.\"}"
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "freestanding",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "observed_at": "2026-11-28T17:41:17.777575Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "observed_at": "2026-11-28T17:41:17.777575Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Dieser Schreibtisch ist für den Hausgebrauch getestet und erfüllt die Anforderungen hinsichtlich Haltbarkeit und Sicherheit gem. der Normen: EN 12521 und EN 1730.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.870815+00:00",
+      "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24",
+      "excerpt": "Reviewer interpretation of diagrams: fixed top/frame; concealed runner pair; drawer clips/locks and height adjustment. No wall-restraint step or numeric runner stroke identified."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/tonstad-schreibtisch-eichenfurnier__AA-2388547-4-2.pdf",
+      "observed_at": "2026-11-28T21:40:55.870815+00:00",
+      "locator": "pp. 4, 6, 17-23; complete manual pp. 1-24; configuration and component scope",
+      "excerpt": "{\"interpretation_origin\": \"AI source review, not a manufacturer quotation or human approval\", \"construction\": \"Fixed four-legged desk frame/worktop with one shallow wide drawer on concealed soft-close runners.\", \"configuration\": \"Bare desk with its supplied drawer and runners installed; no extra storage or accessories.\", \"installation\": \"freestanding\", \"completeness_scope\": \"Source/manual supports a structurally complete bare desk; no extra required furniture component identified. This is not clearance or usability approval.\", \"front_and_axes_status\": {\"status\": \"source axes consistent with reviewed front\", \"width_cm\": \"140\", \"depth_cm\": \"75\", \"height_cm\": \"75\", \"front\": \"Drawer face and knee opening on the 140 cm seating edge.\", \"normalization_applied\": false}, \"remaining_mechanism_limit\": \"unknown; do not use either no_motion or a depth-ratio shortcut for the drawer\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+      "observed_at": "2026-11-28T17:41:17.777575+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 30538198 / style-review-2026-11-28.json records[32] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 30538198, field name\",\"value\":\"TONSTAD Schreibtisch - Eichenfurnier 140x75 cm\"}],\"attribute_mapping\":[{\"tag\":\"surface_oak_veneer\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eichenfurnier\",\"normalization\":\"Explicit oak veneer; no solid oak or whole-product composition claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\",\"structured_colour_missing_title_only\",\"no_explicit_normalized_colour\",\"structured_material_missing\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "38",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "147",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"15.81 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.81",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+          "observed_at": "2026-11-28T17:41:17.777575Z",
+          "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"38 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"147 cm\",\"Gewicht\":\"15.81 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "76",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "144",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "3",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+            "observed_at": "2026-11-28T17:41:17.777575Z",
+            "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"76 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"15.47 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "15.47",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/tonstad-schreibtisch-eichenfurnier-30538198/",
+          "observed_at": "2026-11-28T17:41:17.777575Z",
+          "locator": "#SEC_measurements-packaging / 305.381.98 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"305.381.98\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"76 cm\",\"Höhe\":\"3 cm\",\"Länge\":\"144 cm\",\"Gewicht\":\"15.47 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

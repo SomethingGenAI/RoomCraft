@@ -10,7 +10,6 @@ secrets/
 
 # Private participant records belong outside version control
 docs/private/
-
 # Local generated files
 .DS_Store
 __pycache__/
@@ -18,3 +17,5 @@ __pycache__/
 .venv/
 node_modules/
 .neon
+.roomcraft-cache/
+artifacts/

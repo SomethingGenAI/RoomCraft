@@ -1,0 +1,172 @@
+{
+  "id": "ikea_20569977",
+  "retailer_id": "ikea_de",
+  "variant_id": "20569977",
+  "product_url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+  "title": "KNARREVIK Ablagetisch - schwarz 42x34x52 cm",
+  "category": "side_table",
+  "style_tags": [
+    "colour_black"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/knarrevik-ablagetisch-schwarz__1255278_pe924478_s5.jpg",
+  "image_sha256": "sha256:ffb88bdd90cb6a507e74729152873736d27f636735f2329823d6a7f853a611e5",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+    "observed_at": "2026-11-29T23:47:11.422246Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"205.699.77\",\"name\":\"KNARREVIK Ablagetisch - schwarz 42x34x52 cm\",\"width\":\"42 cm\",\"depth\":\"33.5 cm\",\"height\":\"52 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "42",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "33.5",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "52",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"42 cm\",\"depth\":\"33.5 cm\",\"height\":\"52 cm\"},\"assembled_measurements\":{\"Breite\":\"42 cm\",\"Tiefe\":\"33.5 cm\",\"Höhe\":\"52 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "14",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"14\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/knarrevik-ablagetisch-schwarz__AA-2547698-1-2.pdf",
+      "observed_at": "2026-11-29T23:47:35.399990Z",
+      "locator": "Complete manual fixed-mechanism review; zero means no furniture extension only, human-use policy remains separate",
+      "excerpt": "Four fixed legs, fixed rectangular top and fixed lower shelf fastened by16 screws. Full12-page manual has no wall attachment, door, drawer, caster or moving top. Bare mechanical motion only. A provisional human-use approach allowance must be supplied by the accepted policy before beta release."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/knarrevik-ablagetisch-schwarz__AA-2547698-1-2.pdf",
+    "observed_at": "2026-11-29T23:47:35.399990Z",
+    "locator": "Source-reviewed open approach side; declared one-side planning configuration",
+    "excerpt": "Local front is one open42cm shelf edge. Complete33.5cm source depth is retained and compiler rounds outward to34cm. Contents stay inside the body; not seating."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Nur für Innenräume geeignet. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Der Tisch ist für den leichten Gebrauch in öffentlichen Räumen getestet und erfüllt die Anforderungen bezüglich Sicherheit, Haltbarkeit und Stabilität gem. EN 15372.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/knarrevik-ablagetisch-schwarz__AA-2547698-1-2.pdf",
+      "observed_at": "2026-11-29T23:47:35.399990Z",
+      "locator": "Complete official assembly instructions; automated visual source review of all pages; exact linked variant and retained PDF hash",
+      "excerpt": "Four fixed legs, fixed rectangular top and fixed lower shelf fastened by16 screws. Full12-page manual has no wall attachment, door, drawer, caster or moving top."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "RoomCraft declared fixed-use configuration; source reviewed, no physical-user validation",
+      "excerpt": "Local front is one open42cm shelf edge. Complete33.5cm source depth is retained and compiler rounds outward to34cm. Contents stay inside the body; not seating."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+      "observed_at": "2026-11-29T23:47:11.422246Z",
+      "locator": "Literal exact product-title finish/colour/material tokens; proposed vocabulary, no subjective style claim",
+      "excerpt": "{\"title\": \"KNARREVIK Ablagetisch - schwarz 42x34x52 cm\", \"tokens\": [\"colour_black\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "35",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "54",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "4",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+            "observed_at": "2026-11-29T23:47:11.422246Z",
+            "locator": "#SEC_measurements-packaging / 205.699.77 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"205.699.77\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"35 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"54 cm\",\"Gewicht\":\"3.85 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "3.85",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/knarrevik-ablagetisch-schwarz-20569977/",
+          "observed_at": "2026-11-29T23:47:11.422246Z",
+          "locator": "#SEC_measurements-packaging / 205.699.77 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"205.699.77\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"35 cm\",\"Höhe\":\"4 cm\",\"Länge\":\"54 cm\",\"Gewicht\":\"3.85 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

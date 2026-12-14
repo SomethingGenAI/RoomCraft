@@ -1,0 +1,189 @@
+{
+  "id": "ikea_79211702",
+  "retailer_id": "ikea_de",
+  "variant_id": "79211702",
+  "product_url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+  "title": "NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_anthracite"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/nordli-kommode-mit-8-schubladen-anthrazit__0555376_pe660454_s5.jpg",
+  "image_sha256": "sha256:cbc3bf52d19c5aaf60ba2d24683b76d1b1f781f6d6e8110ae5bc78a926da9d28",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+    "observed_at": "2026-11-28T17:42:55.786316Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"792.117.02\",\"name\":\"NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm\",\"width\":\"160 cm\",\"depth\":\"47 cm\",\"height\":\"99 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "160",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "47",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "99",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"160 cm\",\"depth\":\"47 cm\",\"height\":\"99 cm\"},\"assembled_measurements\":{\"Breite\":\"160 cm\",\"Tiefe\":\"47 cm\",\"Höhe\":\"99 cm\",\"Schubladentiefe (innen)\":\"37 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "399",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"399\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"NORDLI Schubladenelemente nicht höher als 145 cm stapeln. In die Schublade passen ca. 10 Paar gefaltete Hosen oder 20 T-Shirts. Die Befestigungsart ist abhängig vom Wandmaterial. Bitte Schrauben und Dübel entsprechend der Wandbeschaffenheit verwenden. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"WARNHINWEIS! KIPPGEFAHR! Nicht verankerte Möbel können umkippen. Dieses Möbelstück mit dem beigepackten Sicherheitsbeschlag an der Wand verankern, um ein Umkippen zu verhindern.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "locator": "Previously reviewed exact product-page construction/use excerpts",
+      "excerpt": "[{\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"Integrierte Stopper dämpfen den Schwung beim Zuschieben und sorgen für langsames, geräuschloses Schließen der Schubladen.\"}, {\"locator\": \"p.pipf-product-details-tab__paragraph\", \"text\": \"In den verdeckten Schienen gleiten die Schubladen sanft, auch wenn sie schwerer belastet sind.\"}]"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/nordli-deckplatte-und-sockel-anthrazit__AA-2026086-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:57.054886+00:00",
+      "locator": "ikea_79211702-1 / PDF pages 8, 9, 10, 11, 20, 23 / AI source interpretation, human review pending",
+      "excerpt": "The top/base manual supplies levelling and joining hardware (pp8-11), describes combining drawer modules, and shows adjustable base feet (p20) plus two rear anti-tip straps (p23). Page8 depicts a maximum of six drawer rows; the exact product page separately limits stacking to 145 cm. The selected bundle has eight drawers in two columns and four rows, not the twelve-drawer example on the generic cover. Do not infer module quantities from that cover or from the number of package cards."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/nordli-schubladenelement-2-schubl-anthrazit__AA-2015956-5-2.pdf",
+      "observed_at": "2026-11-29T06:51:57.849747+00:00",
+      "locator": "ikea_79211702-2 / PDF pages 3, 5, 15, 16, 17, 18 / AI source interpretation, human review pending",
+      "excerpt": "The module manual supplies extending under-drawer guides and drawer catches (p3), attaches guides to module sides (p5), and points to the top/base instructions for multi-module configurations (p15). Pages16-17 show extending guides and locking drawer catches; p18 shows front alignment adjustment. Integrated front finger recesses avoid a separate knob purchase. The saved exact bundle lists one top/base 203.660.03 plus four two-drawer modules 603.658.55. Neither inspected source specifies numeric guide stroke; 37 cm internal drawer depth and 47 cm complete cabinet depth do not establish the stroke of these extending guides."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "locator": "Exact selected bundle / saved product-data subProducts quantities, corroborated by #SEC_measurements-packaging",
+      "excerpt": "{\"bundle_article\": \"792.117.02\", \"included_components\": [{\"article_number\": \"203.660.03\", \"quantity\": 1, \"type\": \"Deckplatte und Sockel\"}, {\"article_number\": \"603.658.55\", \"quantity\": 4, \"type\": \"Schubladenelement/2 Schubl.\"}], \"scope\": \"Included in the selected combination; not additional purchases. Component quantity is not the number of displayed package cards.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+      "observed_at": "2026-11-28T17:42:55.786316+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 79211702 / style-review-2026-11-28.json records[75] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 79211702, field name\",\"value\":\"NORDLI Kommode mit 8 Schubladen - anthrazit 160x99 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 79211702, field color\",\"value\":\"grau\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 79211702, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_anthracite\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"anthrazit\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[{\"kind\":\"colour_granularity_or_component_scope_differs\",\"structured_tags_if_normalized\":[\"colour_grey\"],\"title_tags_used\":[\"colour_anthracite\"],\"action\":\"Retain both original values and title-specific proposals for human review; do not silently assert separate coloured components.\"}],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "48",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "170",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "7",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+            "observed_at": "2026-11-28T17:42:55.786316Z",
+            "locator": "#SEC_measurements-packaging / 203.660.03 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"203.660.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"170 cm\",\"Gewicht\":\"21.13 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "21.13",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+          "observed_at": "2026-11-28T17:42:55.786316Z",
+          "locator": "#SEC_measurements-packaging / 203.660.03 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"203.660.03\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"48 cm\",\"Höhe\":\"7 cm\",\"Länge\":\"170 cm\",\"Gewicht\":\"21.13 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "47",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "95",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "9",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+            "observed_at": "2026-11-28T17:42:55.786316Z",
+            "locator": "#SEC_measurements-packaging / 603.658.55 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"603.658.55\",\"component_quantity\":4,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"20.65 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "20.65",
+          "unit": "kg"
+        },
+        "quantity": 4,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/nordli-kommode-mit-8-schubladen-anthrazit-s79211702/",
+          "observed_at": "2026-11-28T17:42:55.786316Z",
+          "locator": "#SEC_measurements-packaging / 603.658.55 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"603.658.55\",\"component_quantity\":4,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":5,\"measurements\":{\"Breite\":\"47 cm\",\"Höhe\":\"9 cm\",\"Länge\":\"95 cm\",\"Gewicht\":\"20.65 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

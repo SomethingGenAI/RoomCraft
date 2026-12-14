@@ -1,0 +1,141 @@
+{
+  "kind": "fixed_bed_recipe_integration",
+  "applied_at": "2026-11-29T00:16:53.738671+00:00",
+  "status": "research_only_unapproved",
+  "human_review": "pending",
+  "source_recipe_manifest": {
+    "path": "data/catalogue/fixed-bed-recipes-2026-11-29.json",
+    "sha256": "sha256:4349a5647899e955ae63dd69e298e2695c9b371b0d0e596ad5cdc9ca30caa22f"
+  },
+  "policy": {
+    "path": "data/catalogue/draft-beta-policy.json",
+    "sha256": "sha256:69bfb523161ec9ad90d7459f5e43a313fc0653294a388e23d69b072788531017"
+  },
+  "changes": [
+    {
+      "product_id": "ikea_00571245",
+      "candidate_file": "data/catalogue/candidates/ikea_00571245.json",
+      "before_sha256": "sha256:627d33dd12ff505dbc414d465c01dd689f0adf498fd09ca88a205c089cd5bb58",
+      "after_sha256": "sha256:9ab84f9b5677c295c89e656f834b650b92f635a6398b680c29c881dd684525e3",
+      "before_cache": ".roomcraft-cache/fixed-bed-integration-2026-11-29/ikea_00571245-before.json",
+      "changed_fields": [
+        "assembly",
+        "complete_for_use",
+        "required_component_ids"
+      ],
+      "goods_subtotal_cents": 15900,
+      "envelope_cm": [
+        144,
+        206,
+        95
+      ]
+    },
+    {
+      "product_id": "ikea_19564339",
+      "candidate_file": "data/catalogue/candidates/ikea_19564339.json",
+      "before_sha256": "sha256:6aeff9c0385e4c10b209494456a332dd418986f359ffd5e086873bd1e932bcd5",
+      "after_sha256": "sha256:2dba3e606d5710d9904f455a1813c05e6db3b99abaa7c3009d0217a64fb11d71",
+      "before_cache": ".roomcraft-cache/fixed-bed-integration-2026-11-29/ikea_19564339-before.json",
+      "changed_fields": [
+        "assembly",
+        "complete_for_use",
+        "required_component_ids"
+      ],
+      "goods_subtotal_cents": 30900,
+      "envelope_cm": [
+        159,
+        210,
+        126
+      ]
+    },
+    {
+      "product_id": "ikea_19627247",
+      "candidate_file": "data/catalogue/candidates/ikea_19627247.json",
+      "before_sha256": "sha256:0cdf5cf75d4badbbf3443a0365f10110cfe80f79dc6b075135d48ce07555b09e",
+      "after_sha256": "sha256:6f4881d262f81a785407f2b7ba904657838e39f07dc609e5a59c26979651c413",
+      "before_cache": ".roomcraft-cache/fixed-bed-integration-2026-11-29/ikea_19627247-before.json",
+      "changed_fields": [
+        "assembly",
+        "complete_for_use",
+        "required_component_ids"
+      ],
+      "goods_subtotal_cents": 30900,
+      "envelope_cm": [
+        174,
+        210,
+        114
+      ]
+    },
+    {
+      "product_id": "ikea_20607154",
+      "candidate_file": "data/catalogue/candidates/ikea_20607154.json",
+      "before_sha256": "sha256:a5954d021dc5a8916e4109c52572c6b510b8b485e9946ee119d4546f3296b26e",
+      "after_sha256": "sha256:6394b10fd0b6ea5d9020c978c6fcab8ea8df2931334cf72972bd5eccbfff53cb",
+      "before_cache": ".roomcraft-cache/fixed-bed-integration-2026-11-29/ikea_20607154-before.json",
+      "changed_fields": [
+        "assembly",
+        "complete_for_use",
+        "required_component_ids"
+      ],
+      "goods_subtotal_cents": 25900,
+      "envelope_cm": [
+        152,
+        207,
+        115
+      ]
+    },
+    {
+      "product_id": "ikea_80608122",
+      "candidate_file": "data/catalogue/candidates/ikea_80608122.json",
+      "before_sha256": "sha256:56d7e423bbc9f8f13990ecfdc4edf544fdebf9da89069e766edf76d4162660ee",
+      "after_sha256": "sha256:c49213559fcd708838a0ee7f99e4fcab3be26c7a47fb9dfad3017d91bf777beb",
+      "before_cache": ".roomcraft-cache/fixed-bed-integration-2026-11-29/ikea_80608122-before.json",
+      "changed_fields": [
+        "assembly",
+        "complete_for_use",
+        "required_component_ids"
+      ],
+      "goods_subtotal_cents": 64800,
+      "envelope_cm": [
+        191,
+        208,
+        133
+      ]
+    }
+  ],
+  "independent_review": {
+    "source_and_receipt_hashes_checked": 20,
+    "new_component_extractor_replays": 5,
+    "embedded_component_field_comparisons": true,
+    "original_manual_contact_sheets_visually_inspected": [
+      "SLATTUM 1,2,11-16",
+      "TARNKULLEN 1,2,15-20",
+      "RAMNEFJALL 1,2,11-16",
+      "FAGELFJALLET 1,2,27-32",
+      "GULLABERG 1,2,27-32"
+    ],
+    "scope": "Topology only; source dimensions/arithmetic supply bounds. No pixel scaling or full-manual review claim."
+  },
+  "validation": {
+    "implementation": "roomcraft_api.catalogue.validate_catalogue",
+    "as_of": "2026-11-29T00:16:53.738671+00:00",
+    "postal_code": "80331",
+    "eligible": 0,
+    "solver_snapshots": 0,
+    "issue_counts": {
+      "UNREVIEWED": 10,
+      "MISSING": 37,
+      "UNSUPPORTED": 5,
+      "UNAVAILABLE": 11,
+      "DESTINATION": 11,
+      "STALE": 5
+    },
+    "result_cache": ".roomcraft-cache/fixed-bed-integration-2026-11-29/validation.json"
+  },
+  "limitations": [
+    "Conservative complete furniture bounds, not measured mattress/sleeping heights or human headroom.",
+    "Component observations are not additional standalone catalogue choices.",
+    "No delivery tariff, access side, use allowance, installation conclusion, source refresh or approval supplied.",
+    "Every historical source/review/recipe manifest is retained; use these before/after chains for current candidate identities."
+  ]
+}

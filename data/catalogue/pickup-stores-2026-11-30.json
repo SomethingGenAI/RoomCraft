@@ -1,0 +1,281 @@
+{
+  "source_url": "https://www.ikea.com/de/de/meta-data/informera/stores-detailed.json",
+  "observed_at": "2026-11-30T15:35:59.668Z",
+  "stores": [
+    {
+      "id": "066",
+      "label": "IKEA Augsburg",
+      "url": "https://www.ikea.com/de/de/stores/augsburg/"
+    },
+    {
+      "id": "324",
+      "label": "IKEA Berlin - Lichtenberg",
+      "url": "https://www.ikea.com/de/de/stores/berlin-lichtenberg/"
+    },
+    {
+      "id": "394",
+      "label": "IKEA Berlin - Spandau",
+      "url": "https://www.ikea.com/de/de/stores/berlin-spandau"
+    },
+    {
+      "id": "421",
+      "label": "IKEA Berlin - Tempelhof",
+      "url": "https://www.ikea.com/de/de/stores/berlin-tempelhof/"
+    },
+    {
+      "id": "129",
+      "label": "IKEA Berlin - Waltersdorf",
+      "url": "https://www.ikea.com/de/de/stores/berlin-waltersdorf/"
+    },
+    {
+      "id": "119",
+      "label": "IKEA Bielefeld - Brackwede",
+      "url": "https://www.ikea.com/de/de/stores/bielefeld/"
+    },
+    {
+      "id": "117",
+      "label": "IKEA Braunschweig",
+      "url": "https://www.ikea.com/de/de/stores/braunschweig/"
+    },
+    {
+      "id": "412",
+      "label": "IKEA Bremerhaven",
+      "url": "https://www.ikea.com/de/de/stores/bremerhaven/"
+    },
+    {
+      "id": "228",
+      "label": "IKEA Bremen - Brinkum",
+      "url": "https://www.ikea.com/de/de/stores/brinkum/"
+    },
+    {
+      "id": "118",
+      "label": "IKEA Chemnitz",
+      "url": "https://www.ikea.com/de/de/stores/chemnitz/"
+    },
+    {
+      "id": "223",
+      "label": "IKEA Dortmund - West Kley",
+      "url": "https://www.ikea.com/de/de/stores/dortmund/"
+    },
+    {
+      "id": "221",
+      "label": "IKEA Dresden",
+      "url": "https://www.ikea.com/de/de/stores/dresden/"
+    },
+    {
+      "id": "425",
+      "label": "IKEA Duisburg",
+      "url": "https://www.ikea.com/de/de/stores/duisburg/"
+    },
+    {
+      "id": "321",
+      "label": "IKEA Düsseldorf - Süd",
+      "url": "https://www.ikea.com/de/de/stores/duesseldorf/"
+    },
+    {
+      "id": "396",
+      "label": "IKEA Erfurt",
+      "url": "https://www.ikea.com/de/de/stores/erfurt/"
+    },
+    {
+      "id": "148",
+      "label": "IKEA Essen",
+      "url": "https://www.ikea.com/de/de/stores/essen/"
+    },
+    {
+      "id": "393",
+      "label": "IKEA Frankfurt - Niedereschbach",
+      "url": "https://www.ikea.com/de/de/stores/frankfurt/"
+    },
+    {
+      "id": "320",
+      "label": "IKEA Freiburg",
+      "url": "https://www.ikea.com/de/de/stores/freiburg/"
+    },
+    {
+      "id": "139",
+      "label": "IKEA Leipzig - Günthersdorf",
+      "url": "https://www.ikea.com/de/de/stores/halle-leipzig/"
+    },
+    {
+      "id": "245",
+      "label": "IKEA Hamburg - Altona",
+      "url": "https://www.ikea.com/de/de/stores/hamburg-altona/"
+    },
+    {
+      "id": "325",
+      "label": "IKEA Hamburg - Moorfleet",
+      "url": "https://www.ikea.com/de/de/stores/hamburg-moorfleet/"
+    },
+    {
+      "id": "146",
+      "label": "IKEA Hamburg - Schnelsen",
+      "url": "https://www.ikea.com/de/de/stores/hamburg-schnelsen/"
+    },
+    {
+      "id": "222",
+      "label": "IKEA Frankfurt - Hanau",
+      "url": "https://www.ikea.com/de/de/stores/hanau/"
+    },
+    {
+      "id": "187",
+      "label": "IKEA Hannover - Messe",
+      "url": "https://www.ikea.com/de/de/stores/hannover-expo-park/"
+    },
+    {
+      "id": "226",
+      "label": "IKEA Hannover - Grossburgwedel",
+      "url": "https://www.ikea.com/de/de/stores/grossburgwedel/"
+    },
+    {
+      "id": "1319",
+      "label": "IKEA Ingolstadt - Westpark",
+      "url": "https://www.ikea.com/de/de/stores/ingolstadt/"
+    },
+    {
+      "id": "494",
+      "label": "IKEA Düsseldorf - Kaarst",
+      "url": "https://www.ikea.com/de/de/stores/kaarst/"
+    },
+    {
+      "id": "430",
+      "label": "IKEA Kaiserslautern",
+      "url": "https://www.ikea.com/de/de/stores/kaiserslautern/"
+    },
+    {
+      "id": "323",
+      "label": "IKEA Dortmund - Unna",
+      "url": "https://www.ikea.com/de/de/stores/kamen/"
+    },
+    {
+      "id": "551",
+      "label": "IKEA Karlsruhe",
+      "url": "https://www.ikea.com/de/de/stores/karlsruhe/"
+    },
+    {
+      "id": "174",
+      "label": "IKEA Kassel",
+      "url": "https://www.ikea.com/de/de/stores/kassel/"
+    },
+    {
+      "id": "333",
+      "label": "IKEA Kiel",
+      "url": "https://www.ikea.com/de/de/stores/kiel/"
+    },
+    {
+      "id": "332",
+      "label": "IKEA Koblenz",
+      "url": "https://www.ikea.com/de/de/stores/koblenz/"
+    },
+    {
+      "id": "102",
+      "label": "IKEA Köln - Butzweilerhof",
+      "url": "https://www.ikea.com/de/de/stores/koeln-am-butzweilerhof/"
+    },
+    {
+      "id": "147",
+      "label": "IKEA Köln - Godorf",
+      "url": "https://www.ikea.com/de/de/stores/koeln-godorf/"
+    },
+    {
+      "id": "289",
+      "label": "IKEA Lübeck",
+      "url": "https://www.ikea.com/de/de/stores/luebeck/"
+    },
+    {
+      "id": "225",
+      "label": "IKEA Stuttgart - Ludwigsburg",
+      "url": "https://www.ikea.com/de/de/stores/ludwigsburg/"
+    },
+    {
+      "id": "520",
+      "label": "IKEA Magdeburg",
+      "url": "https://www.ikea.com/de/de/stores/magdeburg/"
+    },
+    {
+      "id": "397",
+      "label": "IKEA Mannheim",
+      "url": "https://www.ikea.com/de/de/stores/mannheim/"
+    },
+    {
+      "id": "343",
+      "label": "IKEA München - Taufkirchen",
+      "url": "https://www.ikea.com/de/de/stores/muenchen-brunnthal/"
+    },
+    {
+      "id": "063",
+      "label": "IKEA München - Eching",
+      "url": "https://www.ikea.com/de/de/stores/muenchen-eching/"
+    },
+    {
+      "id": "326",
+      "label": "IKEA Nürnberg - Fürth",
+      "url": "https://www.ikea.com/de/de/stores/nuernberg-fuerth/"
+    },
+    {
+      "id": "069",
+      "label": "IKEA Oldenburg",
+      "url": "https://www.ikea.com/de/de/stores/oldenburg/"
+    },
+    {
+      "id": "184",
+      "label": "IKEA Osnabrück",
+      "url": "https://www.ikea.com/de/de/stores/osnabrueck/"
+    },
+    {
+      "id": "229",
+      "label": "IKEA Regensburg",
+      "url": "https://www.ikea.com/de/de/stores/regensburg/"
+    },
+    {
+      "id": "092",
+      "label": "IKEA Rostock",
+      "url": "https://www.ikea.com/de/de/stores/rostock/"
+    },
+    {
+      "id": "227",
+      "label": "IKEA Saarbrücken - Saarlouis, Lisdorf",
+      "url": "https://www.ikea.com/de/de/stores/saarlouis/"
+    },
+    {
+      "id": "369",
+      "label": "IKEA Siegen",
+      "url": "https://www.ikea.com/de/de/stores/siegen/"
+    },
+    {
+      "id": "224",
+      "label": "IKEA Stuttgart - Sindelfingen",
+      "url": "https://www.ikea.com/de/de/stores/sindelfingen/"
+    },
+    {
+      "id": "328",
+      "label": "IKEA Ulm",
+      "url": "https://www.ikea.com/de/de/stores/ulm/"
+    },
+    {
+      "id": "322",
+      "label": "IKEA Wiesbaden - Wallau",
+      "url": "https://www.ikea.com/de/de/stores/wallau/"
+    },
+    {
+      "id": "075",
+      "label": "IKEA Heidelberg - Walldorf",
+      "url": "https://www.ikea.com/de/de/stores/walldorf/"
+    },
+    {
+      "id": "493",
+      "label": "IKEA Wetzlar",
+      "url": "https://www.ikea.com/de/de/stores/wetzlar/"
+    },
+    {
+      "id": "124",
+      "label": "IKEA Würzburg",
+      "url": "https://www.ikea.com/de/de/stores/wuerzburg/"
+    },
+    {
+      "id": "492",
+      "label": "IKEA Wuppertal",
+      "url": "https://www.ikea.com/de/de/stores/wuppertal/"
+    }
+  ]
+}

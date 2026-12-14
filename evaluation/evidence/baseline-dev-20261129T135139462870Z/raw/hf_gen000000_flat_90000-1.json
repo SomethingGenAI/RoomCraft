@@ -1,0 +1,39 @@
+{
+  "outcome": "ok",
+  "prompt_sha256": "sha256:23bf0c8e26a5c5b9556d1085fa6258731beee157b8e7ed9dae66e26f33abb85f",
+  "elapsed_s": 2.886916959017981,
+  "generation_attempted": true,
+  "raw_text": "{\"items\": [{\"id\": \"bed\", \"product_id\": \"test_bed\"}, {\"id\": \"desk\", \"product_id\": \"test_desk\"}, {\"id\": \"chair\", \"product_id\": \"test_chair\"}, {\"id\": \"wardrobe\", \"product_id\": \"test_wardrobe\"}], \"placements\": [{\"item\": \"bed\", \"rotation\": 90, \"x_cm\": 272, \"y_cm\": 0}, {\"item\": \"desk\", \"rotation\": 0, \"x_cm\": 350, \"y_cm\": 469}, {\"item\": \"chair\", \"rotation\": 180, \"x_cm\": 365, \"y_cm\": 415}, {\"item\": \"wardrobe\", \"rotation\": 270, \"x_cm\": 0, \"y_cm\": 100}], \"status\": \"plan\"}",
+  "raw_candidates": [
+    {
+      "finish_reason": "STOP",
+      "index": 0,
+      "parts": [
+        {
+          "text": "{\"items\": [{\"id\": \"bed\", \"product_id\": \"test_bed\"}, {\"id\": \"desk\", \"product_id\": \"test_desk\"}, {\"id\": \"chair\", \"product_id\": \"test_chair\"}, {\"id\": \"wardrobe\", \"product_id\": \"test_wardrobe\"}], \"placements\": [{\"item\": \"bed\", \"rotation\": 90, \"x_cm\": 272, \"y_cm\": 0}, {\"item\": \"desk\", \"rotation\": 0, \"x_cm\": 350, \"y_cm\": 469}, {\"item\": \"chair\", \"rotation\": 180, \"x_cm\": 365, \"y_cm\": 415}, {\"item\": \"wardrobe\", \"rotation\": 270, \"x_cm\": 0, \"y_cm\": 100}], \"status\": \"plan\"}"
+        }
+      ]
+    }
+  ],
+  "prompt_feedback": null,
+  "finish_reason": "STOP",
+  "response_model_version": "gemini-3.8-flash",
+  "counted_input_tokens": 3313,
+  "prompt_tokens": 3313,
+  "candidate_tokens": 210,
+  "thinking_tokens": 0,
+  "accounted_usd": "0.00327225",
+  "cost_basis": "reported_tokens",
+  "error_code": null,
+  "http_status": null,
+  "request_settings": {
+    "model": "gemini-3.8-flash",
+    "api_version": "v1",
+    "timeout_ms": 60000,
+    "sdk_attempts": 1,
+    "max_output_tokens": 4096,
+    "thinking_level": "low",
+    "seed": 0,
+    "response_mime_type": "application/json"
+  }
+}

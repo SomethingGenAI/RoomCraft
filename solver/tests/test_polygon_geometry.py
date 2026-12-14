@@ -7,6 +7,8 @@ from ortools.sat.python import cp_model
 
 from roomcraft_schema import (
     DoorOpening,
+    FengShuiBed,
+    FengShuiConfig,
     ItemPlacement,
     Plan,
     Point,
@@ -18,6 +20,7 @@ from roomcraft_schema import (
 )
 from roomcraft_solver.checker import _headroom_deficits, _inside, preview_placement, verify_plan
 from roomcraft_solver.checker_polygon import compare_root_product, opening_overlaps
+from roomcraft_solver.feng_shui import score_feng_shui
 from roomcraft_solver.placement import solve_layout
 from roomcraft_solver.placement_model import PlacementModel
 from roomcraft_solver.placement_polygon import PolygonPlacement
@@ -242,16 +245,29 @@ def test_diagonal_entry_projects_whole_walkway_square(
         assert [v.code for v in report.violations] == ["NO_WALKWAY"]
 
 
-def test_polygon_solve_drag_and_budget(
+def test_polygon_solve_drag_budget_and_advisory(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     _outline(room, [(0, 0), (300, 0), (0, 300)])
     before = plan.model_dump()
+    context.feng_shui = FengShuiConfig(
+        beds=[
+            FengShuiBed(
+                item_id="cabinet",
+                product_id="test_product",
+                catalogue_snapshot=context.catalogue_snapshot,
+                headboard_side="back",
+                semantics_confirmed=True,
+            )
+        ]
+    )
     result = solve_layout(room, plan, context, SolveLimits(time_limit_s=5, max_candidates=20))
     assert result.status == "verified", result
     assert plan.model_dump() == before
     report = verify_plan(room, result.plan, context)
     assert report.passed
+    advisory = score_feng_shui(room, result.plan, context, report)
+    assert all(rule.status == "not_assessed" for rule in advisory.rules)
     accepted = result.plan.model_dump()
     _, preview = preview_placement(
         room, result.plan, context, ItemPlacement(item="cabinet", x_cm=200, y_cm=200, rotation=0)

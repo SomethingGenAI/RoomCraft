@@ -1,0 +1,173 @@
+{
+  "id": "ikea_90570246",
+  "retailer_id": "ikea_de",
+  "variant_id": "90570246",
+  "product_url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+  "title": "EMMISLÖV Pouf - Skiftebo gelb",
+  "category": "pouf",
+  "style_tags": [
+    "colour_yellow",
+    "construction_upholstered"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/emmisloev-pouf-skiftebo-gelb__1331163_pe945910_s5.jpg",
+  "image_sha256": "sha256:6dfc74732decf4a1c111c1b9c3f4380f5b0e00ff1f59308ec242c53ea46bdd36",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+    "observed_at": "2026-11-30T15:13:05.978898Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"905.702.46\",\"name\":\"EMMISLÖV Pouf - Skiftebo gelb\",\"width\":null,\"depth\":null,\"height\":\"43 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "42",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "42",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "43",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "Assembled Maße / overall Durchmesser,Höhe; conservative square envelope",
+      "excerpt": "{\"measurements\": {\"Durchmesser\": \"42 cm\", \"Höhe\": \"43 cm\"}, \"derivation\": \"width=depth=published overall diameter; not image scaling\"}"
+    }
+  },
+  "price": {
+    "amount": "39.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"39.99\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "no_motion",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": null,
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "side_heuristic_ids": {},
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/emmisloev-pouf-skiftebo-gelb__AA-2412614-3-2.pdf",
+      "observed_at": "2026-11-30T15:13:22.827866Z",
+      "locator": "Complete-manual fixed-mechanism review; mechanical motion zero only",
+      "excerpt": "Stationary upholstered seat inserts into fixed metal ring/leg base; full four-page manual reviewed. No storage lid, swivel/recline/folding mechanism or wall fixing shown. Zero does not mean zero human approach, sitting or reach space. Root must apply reviewed category/use policy before eligibility."
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "allowed_bed_access_profiles": [],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/emmisloev-pouf-skiftebo-gelb__AA-2412614-3-2.pdf",
+    "observed_at": "2026-11-30T15:13:22.827866Z",
+    "locator": "One declared open approach side; human-use allowance is a separate team policy",
+    "excerpt": "One complete stationary pouf with seat fully inserted. Conservative42x42 square encloses the published overall diameter42; height43. Choose one approach sector; not a rolling desk chair or desk/table pairing."
+  },
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "assembly": null,
+  "installation": "freestanding",
+  "wall_anchoring": null,
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"Der Bezug hat einen Lichtechtheitswert (Widerstandskraft gegen Ausbleichen) von 5 auf einer Skala von 1 bis 8. Im Branchenstandard gelten Werte ab 4 und höher als angemessen für den Hausgebrauch. Die Abriebfestigkeit dieses Bezugs wurde in 35.000 Zyklen getestet. 15.000 Zyklen und mehr sind angemessen für Möbelstücke, die der täglichen Benutzung in Haushalten standhalten sollen. Werte über 30.000 bedeuten gute Abriebfestigkeit. Diese Sitzmöbel sind geprüft und entsprechen den relevanten Normen für Festigkeit und Haltbarkeit. Die Tests simulieren den typischen Gebrauch des Produkts und basieren auf der Nutzung durch Personen mit einem Gewicht von bis zu 110 kg.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/emmisloev-pouf-skiftebo-gelb__AA-2412614-3-2.pdf",
+      "observed_at": "2026-11-30T15:13:22.827866Z",
+      "locator": "Complete official assembly instructions; all pages visually reviewed or exact linked byte-identical reviewed PDF",
+      "excerpt": "Stationary upholstered seat inserts into fixed metal ring/leg base; full four-page manual reviewed. No storage lid, swivel/recline/folding mechanism or wall fixing shown."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "Declared fixed-use configuration; automated source review, physical/human review pending",
+      "excerpt": "One complete stationary pouf with seat fully inserted. Conservative42x42 square encloses the published overall diameter42; height43. Choose one approach sector; not a rolling desk chair or desk/table pairing."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+      "observed_at": "2026-11-30T15:13:05.978898Z",
+      "locator": "Literal exact title finish/colour/material tokens; no inferred subjective style",
+      "excerpt": "{\"title\": \"EMMISLÖV Pouf - Skiftebo gelb\", \"tokens\": [\"colour_yellow\", \"construction_upholstered\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "43",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "43",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+            "observed_at": "2026-11-30T15:13:05.978898Z",
+            "locator": "#SEC_measurements-packaging / 905.702.46 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"905.702.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"43 cm\",\"Höhe\":\"30 cm\",\"Länge\":\"43 cm\",\"Gewicht\":\"7.50 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "7.50",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/emmisloev-pouf-skiftebo-gelb-90570246/",
+          "observed_at": "2026-11-30T15:13:05.978898Z",
+          "locator": "#SEC_measurements-packaging / 905.702.46 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"905.702.46\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"43 cm\",\"Höhe\":\"30 cm\",\"Länge\":\"43 cm\",\"Gewicht\":\"7.50 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "delivery_rule_ids": [],
+  "approval": null
+}

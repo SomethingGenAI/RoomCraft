@@ -1,0 +1,177 @@
+{
+  "id": "ikea_80630477",
+  "retailer_id": "ikea_de",
+  "variant_id": "80630477",
+  "product_url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+  "title": "LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm",
+  "category": "storage",
+  "style_tags": [
+    "colour_white"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/lillberget-kommode-mit-3-schubladen-weiss__1590147_pe1038787_s5.jpg",
+  "image_sha256": "sha256:196f718b0a740f36cea0a716add4b102fb57b77a7321952773c011d569f9df7c",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+    "observed_at": "2026-11-28T17:42:54.111563Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"806.304.77\",\"name\":\"LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm\",\"width\":\"70 cm\",\"depth\":\"43 cm\",\"height\":\"68 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "70",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "43",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "68",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"70 cm\",\"depth\":\"43 cm\",\"height\":\"68 cm\"},\"assembled_measurements\":{\"Tiefe\":\"43 cm\",\"Schubladentiefe (innen)\":\"33 cm\",\"Höhe\":\"68 cm\",\"Breite\":\"70 cm\",\"Schubladenbreite (innen)\":\"61.4 cm\",\"Fassungsvermögen\":\"73 l\",\"Schubladenauszug\":\"20.0 cm\"}}"
+    }
+  },
+  "price": {
+    "amount": "59",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"59\",\"priceCurrency\":\"EUR\",\"validFrom\":null,\"validThrough\":null}"
+    },
+    "valid_from": null,
+    "valid_until": null
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": null,
+  "access_sides": [],
+  "access_evidence": null,
+  "complete_for_use": true,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Die Kommode bietet Platz für ca. 45 mittelgroße T-Shirts. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen. Dieses Produkt ist mit einer praktischen Lösung ausgestattet, die nicht genutzte Schubladen geschlossen hält. Das bedeutet, dass sich die erste Schublade automatisch schließt, wenn du eine zweite öffnest.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563Z",
+      "locator": "Assembled Maße / Schubladenauszug (separate from Schubladentiefe innen)",
+      "excerpt": "Schubladenauszug: 20.0 cm. Schubladentiefe (innen): 33 cm. These are separate retailer-labelled measurements. Drawer extension is not the full user/operating clearance; the datum, applicable drawer sizes, handles and standing/retrieval space require review before a clearance may be approved."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/lillberget-kommode-mit-3-schubladen-weiss__AA-2629174-4-2.pdf",
+      "observed_at": "2026-11-29T06:51:59.058253+00:00",
+      "locator": "ikea_80630477-1 / PDF pages 8, 10, 21, 26, 38, 40 / AI source interpretation, human review pending",
+      "excerpt": "Three sets of separate cabinet/drawer roller rails and a linked drawer-control assembly are supplied (p8). Cabinet rails attach in p10, the internal controller in p21, and drawer rails in p38. Page40 depicts the controller release. Page26 describes supplied screws/plugs and substrate-specific use. The supplied plain drawer fronts form the grip configuration; no separately purchased handles are specified. The source-page statement that opening a second drawer closes the first does not eliminate mandatory wall restraint or establish numeric operating clearance."
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+      "observed_at": "2026-11-28T17:42:54.111563+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 80630477 / style-review-2026-11-28.json records[88] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80630477, field name\",\"value\":\"LILLBERGET Kommode mit 3 Schubladen - weiß 70x43x68 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80630477, field color\",\"value\":\"weiß\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 80630477, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_white\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"weiss\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "45",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "75",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+            "observed_at": "2026-11-28T17:42:54.111563Z",
+            "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"45 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"19.58 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "19.58",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+          "observed_at": "2026-11-28T17:42:54.111563Z",
+          "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"45 cm\",\"Höhe\":\"12 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"19.58 kg\"}}"
+        }
+      },
+      {
+        "dimensions": {
+          "width": {
+            "value": "42",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "75",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+            "observed_at": "2026-11-28T17:42:54.111563Z",
+            "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 2",
+            "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"12.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "12.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/lillberget-kommode-mit-3-schubladen-weiss-80630477/",
+          "observed_at": "2026-11-28T17:42:54.111563Z",
+          "locator": "#SEC_measurements-packaging / 806.304.77 / Paket 2",
+          "excerpt": "{\"component_article_number\":\"806.304.77\",\"component_quantity\":1,\"package_index\":2,\"component_package_cards\":2,\"declared_total_packages\":2,\"measurements\":{\"Breite\":\"42 cm\",\"Höhe\":\"8 cm\",\"Länge\":\"75 cm\",\"Gewicht\":\"12.60 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

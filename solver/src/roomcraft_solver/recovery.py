@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from time import monotonic
 
 from pydantic import ValidationError
 
-from roomcraft_schema import CatalogueItem, OwnedRef, Plan, Room, SolveLimits, VerificationContext
+from roomcraft_schema import (
+    CatalogueItem,
+    ItemPlacement,
+    OwnedRef,
+    Plan,
+    Room,
+    SolveLimits,
+    VerificationContext,
+)
 from roomcraft_schema.commerce import DeliveryContext
 from roomcraft_schema.solving import (
     RecoveryFeedback,
@@ -18,6 +26,7 @@ from roomcraft_schema.solving import (
 
 Substitute = Callable[[Plan, RecoveryFeedback], Plan | None]
 DeliveryResolver = Callable[[Plan, float], DeliveryContext]
+MAX_REVISION_ROUNDS = 3  # Accepted product policy; initial attempt is round zero.
 
 
 def solve_with_recovery(
@@ -28,14 +37,19 @@ def solve_with_recovery(
     *,
     substitute: Substitute | None = None,
     delivery_resolver: DeliveryResolver | None = None,
+    previous_placements: Sequence[ItemPlacement] = (),
 ) -> RecoveryResult:
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
     A backend adapter may supply a proposed selection, never acceptance. Before each
     adapter call, code first tries one optional removal when possible. Unresolved searches may
     also try a simpler selection, without claiming infeasibility. Malformed inputs
-    and errors stop; each solve receives the full remaining request allowance.
-    Exhaustion stops recovery; the overall time and candidate budgets never reset.
+    and errors stop. The initial solve receives max_candidates; revisions share all
+    remaining candidates plus the explicit max_recovery_candidates allowance.
+    Exhaustion stops recovery; the overall time and total candidate budgets never reset.
+    An optional round schedule caps each revision and divides the remaining solve time
+    across the remaining rounds. Substitution then gets half the remaining time,
+    preserving work for a new solve; late adapter results are discarded.
     Without an adapter, code can remove up to three optional items after failures.
 
     The adapter must enforce its own network timeout/cancellation and API spend cap
@@ -65,6 +79,7 @@ def solve_with_recovery(
     }
     attempts: list[RevisionAttempt] = []
     used_candidates = 0
+    total_candidates = limits.max_candidates + limits.max_recovery_candidates
 
     def feedback(reason: str | None = None) -> RecoveryFeedback:
         result = attempts[-1].result
@@ -80,7 +95,7 @@ def solve_with_recovery(
             protected_item_ids=sorted(protected),
             removable_item_ids=[i.id for i in _optional(selection, protected)],
             remaining_time_s=max(0, limits.time_limit_s - (monotonic() - started)),
-            remaining_candidates=max(0, limits.max_candidates - used_candidates),
+            remaining_candidates=max(0, total_candidates - used_candidates),
         )
 
     def finish(status: str, reason: str | None = None) -> RecoveryResult:
@@ -94,9 +109,13 @@ def solve_with_recovery(
     rule_due = True
     source = "initial"
     removed = None
-    for revision in range(4):
+    for revision in range(MAX_REVISION_ROUNDS + 1):
         remaining = limits.time_limit_s - (monotonic() - started)
-        candidates = limits.max_candidates - used_candidates
+        candidates = (
+            limits.max_candidates if revision == 0 else total_candidates
+        ) - used_candidates
+        if revision and limits.recovery_round_candidates is not None:
+            candidates = min(candidates, limits.recovery_round_candidates[revision - 1])
         if remaining <= 0 or candidates <= 0:
             result = SolveResult(
                 status="timeout" if remaining <= 0 else "search_limit",
@@ -136,16 +155,41 @@ def solve_with_recovery(
                     elapsed_s=0,
                 )
             else:
-                # A fitting selection must get the same allowance as a standalone
-                # solve. Revisions use only resources the previous solve left over.
+                solve_time = remaining
+                if limits.recovery_round_candidates is not None:
+                    solve_time /= MAX_REVISION_ROUNDS - revision + 1
+                # Preserve the initial candidate allowance; scheduled rounds share
+                # time and revisions cannot consume candidates reserved for later rounds.
                 per_attempt = SolveLimits.model_validate(
                     {
                         **limits.model_dump(),
-                        "time_limit_s": remaining,
+                        "time_limit_s": solve_time,
                         "max_candidates": candidates,
+                        "max_recovery_candidates": 0,
+                        "recovery_round_candidates": None,
                     }
                 )
-                result = solve_layout(room, selection, attempt_context, per_attempt)
+                # Advisory poses belong only to the same retained selection identity.
+                originals = {item.id: item for item in original.items}
+                unchanged = {
+                    item.id
+                    for item in selection.items
+                    if item.id in originals
+                    and item.source == originals[item.id].source
+                    and (
+                        item.product_id == originals[item.id].product_id
+                        if isinstance(item, CatalogueItem)
+                        else item.owned_item_id == originals[item.id].owned_item_id
+                    )
+                }
+                advisory = [pose for pose in previous_placements if pose.item in unchanged]
+                result = (
+                    solve_layout(
+                        room, selection, attempt_context, per_attempt, previous_placements=advisory
+                    )
+                    if advisory
+                    else solve_layout(room, selection, attempt_context, per_attempt)
+                )
         used_candidates += result.attempts
         attempts.append(
             RevisionAttempt(
@@ -158,10 +202,10 @@ def solve_with_recovery(
             return finish("stopped")
         if feedback().remaining_time_s <= 0 or feedback().remaining_candidates <= 0:
             return finish("stopped", "Request resource budget exhausted before revision.")
-        if revision == 3:
+        if revision == MAX_REVISION_ROUNDS:
             return finish("revision_limit")
         choices = _optional(selection, protected)
-        if choices and (rule_due or result.status != "infeasible" or substitute is None):
+        if choices and (rule_due or substitute is None):
             removed = choices[0].id
             selection = _without(selection, removed)
             rule_due, source = False, "rule"
@@ -171,11 +215,17 @@ def solve_with_recovery(
             facts = feedback()
             if facts.remaining_time_s <= 0 or facts.remaining_candidates <= 0:
                 return finish("stopped", "Request resource budget exhausted before substitution.")
+            if limits.recovery_round_candidates is not None:
+                facts.remaining_time_s /= 2
+                facts.remaining_candidates = min(
+                    facts.remaining_candidates, limits.recovery_round_candidates[revision]
+                )
+            substitution_deadline = monotonic() + facts.remaining_time_s
             proposed = substitute(selection.model_copy(deep=True), facts.model_copy(deep=True))
-            if monotonic() - started >= limits.time_limit_s:
+            if monotonic() >= min(started + limits.time_limit_s, substitution_deadline):
                 late = SolveResult(
                     status="timeout",
-                    reason="Substitution exceeded the time budget.",
+                    reason="Substitution exceeded its time allowance.",
                     attempts=0,
                     elapsed_s=0,
                 )

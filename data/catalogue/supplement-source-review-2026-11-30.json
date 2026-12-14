@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-30T15:50:05.008939+00:00",
+  "scope": "One additional exact fixed freestanding single bench, source record only; no commerce or approval inferred",
+  "operator": "Nam Tran",
+  "reviewer": "Codex automated source review under session delegation",
+  "model": "unknown",
+  "proposed_tags": [
+    "material_pine"
+  ],
+  "products": [
+    {
+      "product_id": "ikea_20611127",
+      "category": "shoe_storage_bench",
+      "raw_candidate_path": ".roomcraft-cache/supplement-intake-2026-11-30/ikea_20611127.json",
+      "raw_candidate_sha256": "sha256:2decc4c8bf15058656bab979ca701f61975663e9cdd98533cfef7a5285dcf397",
+      "product_page": {
+        "url": "https://www.ikea.com/de/de/p/raggberg-bank-mit-schuhablage-kiefer-20611127/",
+        "sku": "20611127",
+        "category": "shoe_storage_bench",
+        "started_at": "2026-11-30T15:48:54.981795+00:00",
+        "observed_at": "2026-11-30T15:48:55.869337+00:00",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "complete": true,
+        "error": null,
+        "sha256": "sha256:547380f6e8d4ee4f886a0382d232ee6ead6324be078fcbc3d9c542c0a9a3e901",
+        "bytes": 1183813
+      },
+      "manuals": [
+        {
+          "sku": "20611127",
+          "url": "https://www.ikea.com/de/de/assembly_instructions/raggberg-bank-mit-schuhablage-kiefer__AA-2550268-2-2.pdf",
+          "started_at": "2026-11-30T15:49:08.333673+00:00",
+          "observed_at": "2026-11-30T15:49:08.632826+00:00",
+          "status": 200,
+          "http_date": "Mon, 30 Nov 2026 15:49:08 GMT",
+          "content_type": "application/pdf",
+          "bytes": 1629596,
+          "sha256": "sha256:a1ccdd7ba493f362e9a9f2611bce8e14229444192a30b106941c472b68381777",
+          "complete": true,
+          "pages": 12,
+          "file": ".roomcraft-cache/supplement-intake-2026-11-30/20611127-AA-2550268-2-2.pdf"
+        }
+      ],
+      "additional_documents": [
+        {
+          "product_id": "ikea_20611127",
+          "url": "https://www.ikea.com/de/de/manuals/raggberg-bank-mit-schuhablage-kiefer__AA-2181892-3-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:49:25.542291+00:00",
+          "started_at": "2026-11-30T15:49:25.365676+00:00",
+          "sha256": "sha256:6727c46f4f3750d3fa8dc160f67786b0ab003fafd99562bf210211eaf1a949ca",
+          "bytes": 673336,
+          "file": ".roomcraft-cache/supplement-intake-2026-11-30/ikea_20611127-care-AA-2181892-3-2.pdf",
+          "pages": 1
+        },
+        {
+          "product_id": "ikea_20611127",
+          "url": "https://www.ikea.com/de/de/manuals/raggberg-bank-mit-schuhablage-kiefer__AA-2626364-1-2.pdf",
+          "status": 200,
+          "observed_at": "2026-11-30T15:49:25.539284+00:00",
+          "started_at": "2026-11-30T15:49:25.366086+00:00",
+          "sha256": "sha256:b094a997d765e834f8a52833999d9fd2626908a3981477de42dc299401462888",
+          "bytes": 667468,
+          "file": ".roomcraft-cache/supplement-intake-2026-11-30/ikea_20611127-care-AA-2626364-1-2.pdf",
+          "pages": 2
+        }
+      ],
+      "configuration": "One complete standalone unstacked RAGGBERG bench,60x35x45cm. Local front is the60cm open seating/shoe-shelf edge. Fit claim covers furniture body only; optional shoes/objects projecting beyond it are outside claim. Never stack. No under-table translation, furniture pairing, storage-capacity or ergonomic guarantee.",
+      "candidate_path": "data/catalogue/candidates/ikea_20611127.json",
+      "candidate_sha256": "sha256:4cae3e9d53a5e8af1cf6d483d2533ec619e9dc22af99c787bf62442d46be5e27",
+      "image": {
+        "product_id": "ikea_20611127",
+        "url": "https://www.ikea.com/de/de/images/products/raggberg-bank-mit-schuhablage-kiefer__1457000_pe992547_s5.jpg",
+        "started_at": "2026-11-30T15:50:04.843507+00:00",
+        "observed_at": "2026-11-30T15:50:04.983668+00:00",
+        "status": 200,
+        "bytes": 150907,
+        "sha256": "sha256:cd636d9c1cf732adbf100d200bd6ad88bf5f77ba7c09b2f3b7c24548c0fa7867"
+      },
+      "human_review": "pending",
+      "approval": "none"
+    }
+  ],
+  "remaining": [
+    "Root exact-mode/postcode stock evidence and commerce",
+    "Accepted bench human-use/approach policy",
+    "Content-bound final product approval",
+    "Physical/human use review remains pending"
+  ]
+}

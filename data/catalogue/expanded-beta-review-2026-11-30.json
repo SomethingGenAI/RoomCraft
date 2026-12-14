@@ -1,0 +1,589 @@
+{
+  "reviewed_at": "2026-11-30T18:44:53.926427+00:00",
+  "reviewer": "Codex automated source review under Nam Tran session delegation; human review pending",
+  "total_products": 80,
+  "categories": {
+    "armchair": 6,
+    "bed": 6,
+    "bench": 3,
+    "chair": 8,
+    "clothes_rail": 2,
+    "coat_rack": 1,
+    "coffee_table": 10,
+    "desk": 6,
+    "floor_lamp": 10,
+    "footstool": 3,
+    "open_storage_table": 2,
+    "pouf": 2,
+    "shoe_rack": 3,
+    "shoe_storage_bench": 3,
+    "side_table": 7,
+    "sofa": 3,
+    "stool": 3,
+    "storage_trolley": 2
+  },
+  "source_manifests": [
+    {
+      "path": ".roomcraft-cache/expansion80-reviewed-lamps/lamp-complete-candidates-manifest.json",
+      "sha256": "sha256:60f84e47865927702fa995e103115998dc8b308a31ebc99911bfe330e933cdf5"
+    },
+    {
+      "path": ".roomcraft-cache/expansion80-reviewed-fixed/source-review-manifest.json",
+      "sha256": "sha256:f455c11df63b44da04b33fbc4c25bae42f74f19112961833bfb310c9a4e42f9c"
+    }
+  ],
+  "catalogue_path": "data/catalogue/expanded-beta-catalogue.json",
+  "catalogue_sha256": "sha256:a3ac2f663f39bbad832bb65bddc24748ea19532f1b465aea5947c25565c2544d",
+  "price_evidence_sha256": "sha256:6860d4d081e6edd54c090490400db290c88ea75d5af7ce997958eb9c2963ae84",
+  "purchase_checks": [
+    {
+      "sku": "90493955",
+      "price_eur": 20,
+      "regular_eur": 20
+    },
+    {
+      "sku": "30576717",
+      "price_eur": 29.99,
+      "regular_eur": 29.99
+    },
+    {
+      "sku": "40395245",
+      "price_eur": 70,
+      "regular_eur": 70
+    },
+    {
+      "sku": "90160211",
+      "price_eur": 25,
+      "regular_eur": 25
+    },
+    {
+      "sku": "00480858",
+      "price_eur": 40,
+      "regular_eur": 40
+    },
+    {
+      "sku": "00582442",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "10571532",
+      "price_eur": 199,
+      "regular_eur": 199
+    },
+    {
+      "sku": "59417252",
+      "price_eur": 44.99,
+      "regular_eur": 44.99
+    },
+    {
+      "sku": "69416884",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "80507627",
+      "price_eur": 199,
+      "regular_eur": 199
+    },
+    {
+      "sku": "00457235",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "00590480",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "00635167",
+      "price_eur": 34.99,
+      "regular_eur": 34.99
+    },
+    {
+      "sku": "10576718",
+      "price_eur": 29.99,
+      "regular_eur": 29.99
+    },
+    {
+      "sku": "10605424",
+      "price_eur": 12,
+      "regular_eur": 12
+    },
+    {
+      "sku": "30605423",
+      "price_eur": 12,
+      "regular_eur": 12
+    },
+    {
+      "sku": "60446786",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "00571245",
+      "price_eur": 99,
+      "regular_eur": 99
+    },
+    {
+      "sku": "20480843",
+      "price_eur": 60,
+      "regular_eur": 60
+    },
+    {
+      "sku": "19564339",
+      "price_eur": 249,
+      "regular_eur": 249
+    },
+    {
+      "sku": "20480843",
+      "price_eur": 60,
+      "regular_eur": 60
+    },
+    {
+      "sku": "19627247",
+      "price_eur": 229,
+      "regular_eur": 229
+    },
+    {
+      "sku": "10480848",
+      "price_eur": 80,
+      "regular_eur": 80
+    },
+    {
+      "sku": "20607154",
+      "price_eur": 149,
+      "regular_eur": 149
+    },
+    {
+      "sku": "50160208",
+      "price_eur": 25,
+      "regular_eur": 25
+    },
+    {
+      "sku": "20480843",
+      "price_eur": 60,
+      "regular_eur": 60
+    },
+    {
+      "sku": "80608122",
+      "price_eur": 299,
+      "regular_eur": 299
+    },
+    {
+      "sku": "90160211",
+      "price_eur": 25,
+      "regular_eur": 25
+    },
+    {
+      "sku": "60481478",
+      "price_eur": 299,
+      "regular_eur": 299
+    },
+    {
+      "sku": "90449905",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "50319029",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "40104294",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "60416925",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "80485338",
+      "price_eur": 29.99,
+      "regular_eur": 29.99
+    },
+    {
+      "sku": "79010614",
+      "price_eur": 229,
+      "regular_eur": 229
+    },
+    {
+      "sku": "10608130",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "79561663",
+      "price_eur": 229,
+      "regular_eur": 229
+    },
+    {
+      "sku": "89625202",
+      "price_eur": 249,
+      "regular_eur": 249
+    },
+    {
+      "sku": "30449908",
+      "price_eur": 9.99,
+      "regular_eur": 9.99
+    },
+    {
+      "sku": "70319028",
+      "price_eur": 9.99,
+      "regular_eur": 9.99
+    },
+    {
+      "sku": "80104268",
+      "price_eur": 9.99,
+      "regular_eur": 9.99
+    },
+    {
+      "sku": "30514791",
+      "price_eur": 6.99,
+      "regular_eur": 6.99
+    },
+    {
+      "sku": "20538721",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "40541421",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "20569977",
+      "price_eur": 14,
+      "regular_eur": 14
+    },
+    {
+      "sku": "80619880",
+      "price_eur": 79.99,
+      "regular_eur": 79.99
+    },
+    {
+      "sku": "40619882",
+      "price_eur": 79.99,
+      "regular_eur": 79.99
+    },
+    {
+      "sku": "30500355",
+      "price_eur": 129,
+      "regular_eur": 129
+    },
+    {
+      "sku": "30152638",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "50152703",
+      "price_eur": 79.99,
+      "regular_eur": 79.99
+    },
+    {
+      "sku": "70152702",
+      "price_eur": 79.99,
+      "regular_eur": 79.99
+    },
+    {
+      "sku": "40177233",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "10415594",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "20585883",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "60549416",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "20576162",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "50345957",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "90570246",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "90525961",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "20573286",
+      "price_eur": 50,
+      "regular_eur": 50
+    },
+    {
+      "sku": "10624413",
+      "price_eur": 80,
+      "regular_eur": 80
+    },
+    {
+      "sku": "90624428",
+      "price_eur": 80,
+      "regular_eur": 80
+    },
+    {
+      "sku": "20343224",
+      "price_eur": 179,
+      "regular_eur": 179
+    },
+    {
+      "sku": "00613165",
+      "price_eur": 229,
+      "regular_eur": 229
+    },
+    {
+      "sku": "20523611",
+      "price_eur": 299,
+      "regular_eur": 299
+    },
+    {
+      "sku": "50521682",
+      "price_eur": 299,
+      "regular_eur": 299
+    },
+    {
+      "sku": "10152639",
+      "price_eur": 49.99,
+      "regular_eur": 49.99
+    },
+    {
+      "sku": "60179434",
+      "price_eur": 9.99,
+      "regular_eur": 9.99
+    },
+    {
+      "sku": "20611127",
+      "price_eur": 25,
+      "regular_eur": 25
+    },
+    {
+      "sku": "00321317",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "70591546",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "00541526",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "30584034",
+      "price_eur": 2.99,
+      "regular_eur": 2.99
+    },
+    {
+      "sku": "10430368",
+      "price_eur": 7.99,
+      "regular_eur": 7.99
+    },
+    {
+      "sku": "50591482",
+      "price_eur": 1.8,
+      "regular_eur": 1.8
+    },
+    {
+      "sku": "10559257",
+      "price_eur": 59.99,
+      "regular_eur": 59.99
+    },
+    {
+      "sku": "70591546",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "20404095",
+      "price_eur": 9.99,
+      "regular_eur": 9.99
+    },
+    {
+      "sku": "60583924",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "30405042",
+      "price_eur": 59.99,
+      "regular_eur": 59.99
+    },
+    {
+      "sku": "70591546",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "40477726",
+      "price_eur": 19.99,
+      "regular_eur": 19.99
+    },
+    {
+      "sku": "60583924",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "60163862",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "70591546",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "80405073",
+      "price_eur": 59.99,
+      "regular_eur": 59.99
+    },
+    {
+      "sku": "70591546",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "90303106",
+      "price_eur": 79.99,
+      "regular_eur": 79.99
+    },
+    {
+      "sku": "70591546",
+      "price_eur": 4.99,
+      "regular_eur": 4.99
+    },
+    {
+      "sku": "00104291",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "00541418",
+      "price_eur": 59.99,
+      "regular_eur": 59.99
+    },
+    {
+      "sku": "00598532",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "10609752",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "40431535",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "70239710",
+      "price_eur": 299,
+      "regular_eur": 299
+    },
+    {
+      "sku": "80449901",
+      "price_eur": 39.99,
+      "regular_eur": 39.99
+    },
+    {
+      "sku": "90540706",
+      "price_eur": 59.99,
+      "regular_eur": 59.99
+    },
+    {
+      "sku": "60506898",
+      "price_eur": 229,
+      "regular_eur": 229
+    },
+    {
+      "sku": "40517906",
+      "price_eur": 229,
+      "regular_eur": 229
+    }
+  ],
+  "validation": {
+    "self_transport": {
+      "eligible": 80,
+      "snapshot_id": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+      "rejected": {}
+    },
+    "delivery": {
+      "eligible": 78,
+      "snapshot_id": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+      "rejected": {
+        "ikea_60506898": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_40517906": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ]
+      }
+    }
+  },
+  "human_review": "pending",
+  "physical_validation": "not performed",
+  "withheld": {
+    "ALEX narrow/wide": "No source-supported maximum drawer travel",
+    "BORGEBy70389356": "No exact assembly-manual binding",
+    "TRANERED10608998": "Unquantified lifting/hinged tabletop",
+    "KRAGSTA20286638": "Conservative unresolved leveling configuration; not needed for final80"
+  },
+  "scope": "80 merchandise/geometry planning selections for explicit self-transport;78 home-delivery selections for80331. Store stock unconfirmed. Not a checkout/service/physical-use guarantee.",
+  "vector_file": "data/catalogue/expanded-image-vectors-2026-11-30.json",
+  "vector_file_sha256": "sha256:89c87e357326b58a745ba5336d13d5cd9ea3faa2321db1296d5ebbb64e3155e8",
+  "vectors": {
+    "gemini": 80,
+    "independent_clip": 80,
+    "new_export_provider_calls": 0
+  },
+  "software_smoke": {
+    "self_transport": 80,
+    "delivery": 78,
+    "room_cm": [
+      800,
+      700
+    ],
+    "budget_cents": 200000,
+    "scope": "Authored spacious room; no physical/UAT/final KPI claim"
+  },
+  "source_review_correction": "ALEX preliminary 58 cm bound withdrawn; retained stops do not establish maximum travel. No ALEX promoted."
+}

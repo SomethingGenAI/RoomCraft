@@ -1,0 +1,163 @@
+{
+  "id": "ikea_10508932",
+  "retailer_id": "ikea_de",
+  "variant_id": "10508932",
+  "product_url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+  "title": "BILLY Bücherregal - Eichenachbildung 80x28x202 cm",
+  "category": "shelf",
+  "style_tags": [
+    "colour_brown",
+    "colour_beige",
+    "appearance_oak_effect"
+  ],
+  "image_url": "https://www.ikea.com/de/de/images/products/billy-buecherregal-eichenachbildung__1590287_pe1038926_s5.jpg",
+  "image_sha256": "sha256:45cea893929b1e9db038158a9e167d2144291771e4525e6c1620ea7200bd0421",
+  "identity_evidence": {
+    "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+    "observed_at": "2026-11-28T17:42:18.070053Z",
+    "locator": "Product JSON-LD exact variant and dimensions",
+    "excerpt": "{\"mpn\":\"105.089.32\",\"name\":\"BILLY Bücherregal - Eichenachbildung 80x28x202 cm\",\"width\":\"80 cm\",\"depth\":\"28 cm\",\"height\":\"202 cm\"}"
+  },
+  "dimensions": {
+    "width": {
+      "value": "80",
+      "unit": "cm"
+    },
+    "depth": {
+      "value": "28",
+      "unit": "cm"
+    },
+    "height": {
+      "value": "202",
+      "unit": "cm"
+    },
+    "kind": "assembled",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "observed_at": "2026-11-28T17:42:18.070053Z",
+      "locator": "Product JSON-LD plus assembled Maße; maximum overall height; source axes retained",
+      "excerpt": "{\"json_ld\":{\"width\":\"80 cm\",\"depth\":\"28 cm\",\"height\":\"202 cm\"},\"assembled_measurements\":{\"Breite\":\"80 cm\",\"Tiefe\":\"28 cm\",\"Höhe\":\"202 cm\",\"max. Belastung/Regalboden\":\"30 kg\"}}"
+    }
+  },
+  "price": {
+    "amount": "59.99",
+    "currency": "EUR",
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "observed_at": "2026-11-28T17:42:18.070053Z",
+      "locator": "Public Offer price/validity; member, quantity and strikethrough prices excluded",
+      "excerpt": "{\"price\":\"59.99\",\"priceCurrency\":\"EUR\",\"validFrom\":\"2026-10-01Z\",\"validThrough\":\"2027-08-31Z\"}"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_until": "2027-09-01T00:00:00Z"
+  },
+  "availability": {
+    "state": "unknown",
+    "postal_codes": [],
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "observed_at": "2026-11-28T17:42:18.070053Z",
+      "locator": "Product JSON-LD offers.availability",
+      "excerpt": "{\"availability\":\"https://schema.org/InStock\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"DE\"}}}"
+    }
+  },
+  "clearance": {
+    "method": "fixed_allowance",
+    "extent": null,
+    "leaf_count": null,
+    "equal_leaves_confirmed": false,
+    "heuristic_id": "fixed_storage_front_approach_v1",
+    "other_sides_cm": {
+      "left": 0,
+      "back": 0,
+      "right": 0
+    },
+    "evidence": {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf",
+      "observed_at": "2026-11-28T21:42:23.708437+00:00",
+      "locator": "Official manual AA-2289108-3-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [14], configuration pp. [15, 16]; normal-use body mechanisms only; proposed fixed front approach under unapproved policy",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"body_mechanisms\": \"Fixed open body with no doors, drawers or extending mechanical parts in the reviewed configuration.\", \"normal_use_mechanical_extension_cm\": {\"front\": 0, \"left\": 0, \"back\": 0, \"right\": 0}, \"zero_scope\": \"Body mechanisms only in the selected configuration; excludes human approach, loading, shelf reconfiguration, installation, levelling and moving the entire unit.\", \"exclusions\": \"Zero mechanical extension does not establish zero wall gap, mounting overhead, human retrieval space, setup space or physical usability.\", \"proposed_human_approach\": {\"prepared_at\": \"2026-11-29T10:37:09.827770+00:00\", \"policy_id\": \"beta_catalogue_policy_proposal_v2\", \"heuristic_id\": \"fixed_storage_front_approach_v1\", \"side\": \"front\", \"allowance_cm\": 60, \"status\": \"Unapproved engineering assumption; not an IKEA measurement or human test.\", \"scope\": \"Single-user retrieval strip in front of the fixed open configuration only. No extra mechanism bound, mounting clearance, body width, standing headroom, accessibility or physical usability is established.\"}}"
+    }
+  },
+  "access_sides": [
+    "front"
+  ],
+  "access_evidence": {
+    "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf",
+    "observed_at": "2026-11-28T21:42:23.708437+00:00",
+    "locator": "Official manual AA-2289108-3-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [14], configuration pp. [15, 16]; canonical retrieval front",
+    "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"axes\": \"Exact source width/depth retained\", \"scope\": \"Front retrieval side only; no numerical human approach allowance or room-specific reachability claim.\"}"
+  },
+  "complete_for_use": false,
+  "required_component_ids": [],
+  "installation": "wall_anchored",
+  "use_evidence": [
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "observed_at": "2026-11-28T17:42:18.070053Z",
+      "locator": "#SEC_product-details-good-to-know",
+      "excerpt": "\"Bitte beachten, dass zwischen der Oberseite des Möbelstücks und der Decke genügend Platz sein muss, damit das Produkt an der Wand verankert werden kann. Mit einem festen und 4 versetzbaren Böden. Lässt sich gut mit Fronten in verschiedenen Ausführungen ergänzen. Kann für mehr Aufbewahrungsplatz mit zusätzlichen Böden ergänzt werden. Kombiniert mit dem BILLY Aufsatzregal derselben Breite und Tiefe erweitert sich die Ablagefläche in der Höhe. IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "observed_at": "2026-11-28T17:42:18.070053Z",
+      "locator": "#SEC_product-details-safety-and-compliance",
+      "excerpt": "\"ACHTUNG! Umkippgefahr: Das Produkt muss sicher verankert werden. Dazu geeignete Schrauben und Dübel verwenden. Bei Unsicherheit fachlichen Rat einholen.\""
+    },
+    {
+      "url": "https://www.ikea.com/de/de/assembly_instructions/billy-buecherregal-eichenachbildung__AA-2289108-3-2.pdf",
+      "observed_at": "2026-11-28T21:42:23.708437+00:00",
+      "locator": "Official manual AA-2289108-3-2; completed review of all 16 pages; parts pp. [7], anchoring pp. [14], configuration pp. [15, 16]; construction and installation scope",
+      "excerpt": "{\"interpretation_origin\": \"AI interpretation of the cited manual, not a manufacturer quotation or human approval.\", \"configuration\": \"Supplied standalone open shelf body and shelves; optional fronts, doors, inserts, extensions and adjacent furniture excluded.\", \"mechanism\": \"fixed_open_retrieval\", \"canonical_front\": \"Open retrieval face opposite the closed rear panel.\", \"hardware_method\": \"Two slotted L-brackets fasten through the top panel to the rear wall; bare shelf configuration has no optional doors or extensions.\", \"fixing_selection\": \"Wall screws/plugs are excluded; choose suitable fixings for the actual wall and retain their identity/cost evidence.\", \"supplied_wall_screws_and_plugs\": false, \"completeness_scope\": \"Complete supplied shelf body, not verified complete installation for an actual wall. Missing or conditionally suitable fixings and numeric restraints remain unresolved.\", \"numeric_anchoring\": \"Rear gap interval and sufficient overhead unknown; no wall_anchoring record constructed.\"}"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+      "observed_at": "2026-11-28T17:42:18.070053+00:00",
+      "locator": "Exact Product JSON-LD source attributes / 10508932 / style-review-2026-11-28.json records[10] / proposed normalization",
+      "excerpt": "{\"status\":\"Proposed literal retailer attributes for research; human/product/policy review pending. No subjective style or visual assessment.\",\"retained_fields\":[{\"id\":\"jsonld_name\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10508932, field name\",\"value\":\"BILLY Bücherregal - Eichenachbildung 80x28x202 cm\"},{\"id\":\"jsonld_color\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10508932, field color\",\"value\":\"beige, braun\"},{\"id\":\"jsonld_material\",\"locator\":\"JSON-LD script 1, Product mpn/sku 10508932, field material\",\"value\":\"Holz (inkl. Verbundmaterial)\"}],\"attribute_mapping\":[{\"tag\":\"colour_brown\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"braun\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"colour_beige\",\"kind\":\"sourced_colour_label\",\"source_refs\":[\"jsonld_color\"],\"matched_text\":\"beige\",\"normalization\":\"Translate explicit variant colour; title tone precedes broader retailer filter colours. No measured colour coverage or separate coloured parts implied.\",\"review_status\":\"pending\"},{\"tag\":\"appearance_oak_effect\",\"kind\":\"sourced_variant_appearance\",\"source_refs\":[\"jsonld_name\"],\"matched_text\":\"eichenachbildung\",\"normalization\":\"Literal oak-imitation/effect wording; no solid oak claim.\",\"review_status\":\"pending\"}],\"source_differences\":[],\"unknowns\":[\"subjective_style_not_assessed\",\"physical_colour_and_visible_material_dominance_not_assessed\",\"human_attribute_and_policy_review_pending\"]}"
+    }
+  ],
+  "fulfilment": {
+    "reference_price": null,
+    "surcharge": null,
+    "packages": [
+      {
+        "dimensions": {
+          "width": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "206",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "13",
+            "unit": "cm"
+          },
+          "kind": "packaging",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+            "observed_at": "2026-11-28T17:42:18.070053Z",
+            "locator": "#SEC_measurements-packaging / 105.089.32 / Paket 1",
+            "excerpt": "{\"component_article_number\":\"105.089.32\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"206 cm\",\"Gewicht\":\"39.60 kg\"}}"
+          }
+        },
+        "weight": {
+          "value": "39.60",
+          "unit": "kg"
+        },
+        "quantity": 1,
+        "evidence": {
+          "url": "https://www.ikea.com/de/de/p/billy-buecherregal-eichenachbildung-10508932/",
+          "observed_at": "2026-11-28T17:42:18.070053Z",
+          "locator": "#SEC_measurements-packaging / 105.089.32 / Paket 1",
+          "excerpt": "{\"component_article_number\":\"105.089.32\",\"component_quantity\":1,\"package_index\":1,\"component_package_cards\":1,\"declared_total_packages\":null,\"measurements\":{\"Breite\":\"30 cm\",\"Höhe\":\"13 cm\",\"Länge\":\"206 cm\",\"Gewicht\":\"39.60 kg\"}}"
+        }
+      }
+    ],
+    "packages_complete": true
+  },
+  "delivery_rule_id": null,
+  "approval": null
+}

@@ -1,8 +1,20 @@
+import type { CatalogueProductView } from '../../../../schema/ts/roomcraft'
+
 export interface PickProduct {
   id: string
   name: string
-  image: string
-  variants: { id: string; name: string; color: string }[]
+  image: string | null
+  variants: { id: string; name: string; color?: string; image?: string | null; record?: CatalogueProductView }[]
+  record?: CatalogueProductView
+}
+
+/** Colour choices retain their exact SKU, price and photo; missing colours are not invented. */
+export function cataloguePickProduct(record: CatalogueProductView, variants: CatalogueProductView[]): PickProduct {
+  return {
+    id: record.facts.product_id, name: record.title, image: record.image_url, record,
+    variants: variants.map(option => ({ id: option.facts.product_id, name: option.colour_label ?? 'Original',
+      image: option.image_url, record: option })),
+  }
 }
 
 export interface Pick {

@@ -1,8 +1,9 @@
-import type { KeepFreeZone, Room } from '../../../../../schema/ts/roomcraft'
+import type { KeepFreeZone, OwnedItemInfo, Room } from '../../../../../schema/ts/roomcraft'
 
 export type PieceShape = 'rectangle' | 'rounded' | 'oval'
 // Illustration choices belong to the editor, not the shared geometry contract.
 export type RoomDraft = Required<Room> & {
+  owned_item_info?: Record<string, Partial<OwnedItemInfo>>
   piece_shapes?: Record<string, PieceShape>
   radiator_walls?: Record<string, number>
   origin_offset?: { x_cm: number; y_cm: number }
@@ -12,7 +13,8 @@ export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
 
 export function newElementId(kind: string): string {
-  return `${kind}_${crypto.randomUUID().replaceAll('-', '')}`
+  const prefix = kind.toLowerCase().replace(/[^a-z0-9_-]/g, '_').replace(/^[^a-z]+/, '').slice(0, 31) || 'element'
+  return `${prefix}_${crypto.randomUUID().replaceAll('-', '')}`
 }
 
 /** Editing keeps the original list order; new elements go at the end. */

@@ -1,0 +1,26 @@
+{
+  "scope": "original_source_development_comparison",
+  "rooms": 20,
+  "source_rule_passes": 20,
+  "source_errors": 0,
+  "source_findings": {},
+  "items": 122,
+  "windows": 30,
+  "quantized_checks": 9,
+  "quantized_passes": 5,
+  "quantized_errors": 0,
+  "quantized_unrepresentable": 11,
+  "quantized_violations": {
+    "NO_WALKWAY": 5
+  },
+  "quantized_input_issues": {},
+  "elevated_items_excluded_from_quantized_check": 20,
+  "limitations": [
+    "Development source boxes only, not held-out or physical K1 and not mesh validation.",
+    "Source access samples vertices/nearest entry with any-side targets and exemptions.",
+    "Source door audit samples 13 angles and 3 radii, without a continuous guarantee.",
+    "Product diagnostic rounds footprints outward and rooms inward; excludes elevations; requires front access for every included item.",
+    "Product diagnostic excludes operational clearances, purchases and commercial checks.",
+    "No source rules or tolerances are used by the production release checker."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "outcome": "ok",
+  "prompt_sha256": "sha256:2ef08e4a31f8a32080f870b0c13176d15cecbbc5bd0d8f981d13dca7851fdb3a",
+  "elapsed_s": 3.6235838750144467,
+  "generation_attempted": true,
+  "raw_text": "{\"items\": [{\"id\": \"bed\", \"product_id\": \"test_bed\"}, {\"id\": \"desk\", \"product_id\": \"test_desk\"}, {\"id\": \"chair\", \"product_id\": \"test_chair\"}, {\"id\": \"wardrobe\", \"product_id\": \"test_wardrobe\"}], \"placements\": [{\"item\": \"bed\", \"rotation\": 0, \"x_cm\": 0, \"y_cm\": 0}, {\"item\": \"desk\", \"rotation\": 0, \"x_cm\": 350, \"y_cm\": 440}, {\"item\": \"chair\", \"rotation\": 180, \"x_cm\": 365, \"y_cm\": 460}, {\"item\": \"wardrobe\", \"rotation\": 270, \"x_cm\": 0, \"y_cm\": 220}], \"status\": \"plan\"}",
+  "raw_candidates": [
+    {
+      "finish_reason": "STOP",
+      "index": 0,
+      "parts": [
+        {
+          "text": "{\"items\": [{\"id\": \"bed\", \"product_id\": \"test_bed\"}, {\"id\": \"desk\", \"product_id\": \"test_desk\"}, {\"id\": \"chair\", \"product_id\": \"test_chair\"}, {\"id\": \"wardrobe\", \"product_id\": \"test_wardrobe\"}], \"placements\": [{\"item\": \"bed\", \"rotation\": 0, \"x_cm\": 0, \"y_cm\": 0}, {\"item\": \"desk\", \"rotation\": 0, \"x_cm\": 350, \"y_cm\": 440}, {\"item\": \"chair\", \"rotation\": 180, \"x_cm\": 365, \"y_cm\": 460}, {\"item\": \"wardrobe\", \"rotation\": 270, \"x_cm\": 0, \"y_cm\": 220}], \"status\": \"plan\"}"
+        }
+      ]
+    }
+  ],
+  "prompt_feedback": null,
+  "finish_reason": "STOP",
+  "response_model_version": "gemini-3.8-flash",
+  "counted_input_tokens": 3313,
+  "prompt_tokens": 3313,
+  "candidate_tokens": 207,
+  "thinking_tokens": 0,
+  "accounted_usd": "0.003261",
+  "cost_basis": "reported_tokens",
+  "error_code": null,
+  "http_status": null,
+  "request_settings": {
+    "model": "gemini-3.8-flash",
+    "api_version": "v1",
+    "timeout_ms": 60000,
+    "sdk_attempts": 1,
+    "max_output_tokens": 4096,
+    "thinking_level": "low",
+    "seed": 0,
+    "response_mime_type": "application/json"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roomcraft/intake-request.schema.json",
+  "additionalProperties": false,
+  "description": "One intake turn: all wishes so far plus the current Ideas selections.",
+  "properties": {
+    "wishes": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
+    },
+    "style": {
+      "anyOf": [
+        {
+          "enum": [
+            "scandinavian",
+            "minimal",
+            "industrial",
+            "cosy",
+            "no_preference"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "must_have": {
+      "items": {
+        "anyOf": [
+          {
+            "enum": [
+              "bed",
+              "desk",
+              "chair",
+              "wardrobe",
+              "shelving",
+              "sofa",
+              "lighting"
+            ],
+            "type": "string"
+          },
+          {
+            "enum": [
+              "shelf",
+              "lamp"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "maxItems": 7,
+      "type": "array"
+    }
+  },
+  "required": [
+    "wishes"
+  ],
+  "title": "IntakeRequest",
+  "type": "object"
+}

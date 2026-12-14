@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { FloorPlan } from './components/FloorPlan'
 import { PieceForm } from './components/PieceForm'
 import { PlanLibrary } from './components/PlanLibrary'
@@ -18,18 +18,16 @@ import type { RoomDraft } from './model/room'
 import './plan.css'
 import { FurnishPanels } from '../furnish/FurnishPanels'
 import type { Pick } from '../picks/picks'
-import { furnishDraftIssue, furnishIssue, isMockFurniture } from '../furnish/mocks'
-import { studioProducts, type ProductChoice } from '../furnish/products'
+import { furnishDraftIssue, furnishIssue } from '../furnish/draftRules'
+import type { ProductChoice } from '../furnish/products'
+import type { CatalogueProductView, PlanResponse } from '../../../../schema/ts/roomcraft'
+import type { CataloguePiece } from '../furnish/cataloguePreview'
 import { StudioAssistant, type ChatAttachment } from '../furnish/StudioAssistant'
+import type { Reply } from '../../api/useFurnishing'
 
-type Props = {
-  room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void
-  /** Called after the room is replaced by the 17 m² example, so state kept outside the room (Furnish pieces) can be cleared. */
-  onReplaceRoom?: () => void
-  onValidityChange?: (valid: boolean) => void
-}
+type Props = { onReplaceRoom?: () => void; onValidityChange?: (valid: boolean) => void; room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void; products?: CatalogueProductView[]; pieces?: CataloguePiece[]; loading?: boolean; catalogueError?: string; pending?: boolean; status?: string; statusDetails?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<Reply | null>; onDraftPreview?: () => void; onColourChoice?: (fromId: string, toId: string) => void }
 
-export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, onReplaceRoom, onValidityChange }: Props) {
+export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, products = [], pieces = [], loading, catalogueError, pending, status, statusDetails, response, onGenerate, onDraftPreview, onColourChoice, onReplaceRoom, onValidityChange }: Props) {
   const furnishing = picks !== undefined
   const [rejection, setRejection] = useState({ message: '', version: 0, revision: room.revision })
   const rejectionMessage = rejection.revision === room.revision ? rejection.message : ''
@@ -38,7 +36,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   const [furnitureTab, setFurnitureTab] = useState<'suggestions' | 'plan'>('suggestions')
   const [preview, setPreview] = useState<RoomDraft | null>(null)
   const [measurements, setMeasurements] = useState(false)
-  const history = useRoomHistory(room, onChange, () => select(null), accept)
+  const history = useRoomHistory(room, onChange, () => select(null), accept, !furnishing)
   const [confirmation, setConfirmation] = useState<RoomElement | 'sample' | null>(null)
   const view = preview ?? room
   const error = furnishing ? furnishDraftIssue(view) : roomIssue(view)
@@ -48,7 +46,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
   function selectElement(id: string) {
     const element = elements.find(item => item.id === id || `${item.id}_clearance` === id)
     if (element) {
-      if (furnishing && isMockFurniture(element.id)) setFurnitureTab('plan')
+      if (furnishing && pieces.some(piece => piece.id === element.id)) setFurnitureTab('plan')
       if (element.id !== selection?.id) select(element)
     }
   }
@@ -110,7 +108,8 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
 
   /** Palette clicks and drops create the same editable piece. */
   function addFurniture(preset: FurniturePreset, point?: { x: number; y: number }) {
-    const added = createFurniture(room, preset, point, furnishing ? 'mock_' : '')
+    if (furnishing) return
+    const added = createFurniture(room, preset, point)
     if (save(added.room)) select({ kind: 'furniture', id: added.id })
   }
 
@@ -120,13 +119,14 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
     save(added.room)
   }
 
-  /** One code-checked history entry, whether chosen by click, drop or the demo button. */
+  /** One provisional history entry for the exact source product chosen by click or drop. */
   function addProducts(choices: ProductChoice[], point?: { x: number; y: number }) {
     let next = room, last = '', count = 0
     for (const choice of choices) {
-      const added = createFurniture(next, choice.product.preset, point, 'mock_')
+      const facts = choice.product.facts
+      const added = createFurniture(next, { name: choice.product.title, width: facts.width_cm, depth: facts.depth_cm, height: facts.height_cm }, point, 'catalogue_')
       added.room.owned_items = added.room.owned_items.map(item => item.id === added.id ? {
-        ...item, label: choice.product.name, product_id: choice.product.id, finish: choice.finish,
+        ...item, label: choice.product.title, product_id: choice.product.facts.product_id,
       } : item)
       if (furnishIssue(next, added.room, pins)) {
         if (choices.length === 1) save(added.room)
@@ -141,20 +141,20 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
     return count
   }
 
-  const floor = <FloorPlan furnitureOnly={furnishing} locked={pins} photos={photos} room={view} saved={room} selected={selection?.id} error={furnishing ? '' : error}
+  const floor = <FloorPlan verificationStatus={furnishing ? response?.status === 'verified' ? 'Verified for the current inputs' : pending ? 'Verification pending' : 'Unverified draft' : undefined} furnitureOnly={furnishing} locked={pins} photos={photos} room={view} saved={room} selected={selection?.id} error={furnishing ? '' : error}
     onDiscuss={furnishing ? id => {
       const item = room.owned_items.find(item => item.id === id)
       if (!item) return
-      const product = studioProducts.find(product => product.id === (item as { product_id?: string }).product_id)
+      const product = products.find(product => product.facts.product_id === (item as { product_id?: string }).product_id)
       select(null)
-      setDiscuss({ product: product ?? { name: item.label ?? 'Furniture' } })
-    } : undefined} onProductDrop={furnishing ? (choice, point) => { addProducts([choice], point) } : undefined}
+      setDiscuss({ product: { name: product?.title ?? item.label ?? 'Furniture', image: product?.image_url ?? undefined } })
+    } : undefined} products={products} catalogueItemIds={pieces.map(piece => piece.id)} onProductDrop={furnishing ? (choice, point) => { addProducts([choice], point) } : undefined}
     measurements={measurements} onMeasurements={() => setMeasurements(!measurements)}
-    onSelect={id => id ? selectElement(id) : select(null)} onPreview={setPreview} onCommit={save}
+    onSelect={id => id ? selectElement(id) : select(null)} onPreview={next => { setPreview(next); if (next) onDraftPreview?.() }} onCommit={save}
     onAdd={addFurniture} onAddElement={addElement} onRemove={requestRemove}
     onUndo={() => history.restore('undo')} onRedo={() => history.restore('redo')}
     canUndo={history.canUndo} canRedo={history.canRedo} />
-  const pieceForm = selection?.id && <PieceForm key={`${selection.id}-${rejection.version}`} compact={furnishing} mock={isMockFurniture(selection.id)} room={view} selection={selection} measurements={measurements} onSave={save}
+  const pieceForm = selection?.id && <PieceForm key={`${selection.id}-${rejection.version}`} compact={furnishing} room={view} selection={selection} measurements={measurements} onSave={save}
     onClose={() => select(null)} onRotate={rotateSelection} />
 
   return (
@@ -168,13 +168,13 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
       </div>}
       <section className="card planner" aria-labelledby={furnishing ? undefined : 'plan-title'} aria-label={furnishing ? 'Furnishing workspace' : undefined}>
         <div className="canvas-workspace">
-          {furnishing ? <StudioAssistant attachment={discuss} onAttach={setDiscuss} onChoose={() => addProducts(studioProducts.filter(product => ['micke', 'felia'].includes(product.id)).map(product => ({ product, finish: 'oak' })))} /> : <PlanLibrary room={room} onFurniture={addFurniture} onElement={addElement} />}
+          {furnishing ? <StudioAssistant attachment={discuss} onAttach={setDiscuss} products={products} pending={pending} status={status} statusDetails={statusDetails} response={response} onGenerate={onGenerate} /> : <PlanLibrary room={room} onFurniture={addFurniture} onElement={addElement} />}
           {furnishing ? <div className="studio-center">{floor}
             {(rejectionMessage || error) && <p role="alert" className="furnish-error">{rejectionMessage ? `${rejectionMessage} Your last edit was not applied.` : error}</p>}
           </div> : floor}
-          {furnishing ? <FurnishPanels selected={selection?.id} onSelect={selectElement} tab={furnitureTab} onTab={setFurnitureTab} items={room.owned_items} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={setDiscuss}
-            onFinish={(id, finish) => save({ ...room, owned_items: room.owned_items.map(item => item.id === id ? { ...item, finish } : item) })}
-            onRemove={id => { const element = elements.find(item => item.id === id); if (element && isMockFurniture(id)) setConfirmation(element) }} /> : <section className="plan-inspector" aria-label="Properties">
+          {furnishing ? <FurnishPanels selected={selection?.id} onSelect={selectElement} tab={furnitureTab} onTab={setFurnitureTab} products={products} pieces={pieces} selectedVariantIds={picks?.map(pick => pick.variantId)} onColourChoice={onColourChoice} loading={loading} error={catalogueError} pins={pins} onPin={onPin} onRotate={(id, direction) => save(rotateItem(room, id, direction))} onAdd={choice => addProducts([choice])} onAsk={choice => setDiscuss({ product: { name: choice.product.title, image: choice.product.image_url ?? undefined } })}
+            onFinish={(id, productId) => { const product = products.find(product => product.facts.product_id === productId); if (product) save({ ...room, owned_items: room.owned_items.map(item => item.id === id ? { ...item, label: product.title, product_id: productId, w_cm: product.facts.width_cm, d_cm: product.facts.depth_cm, height_cm: product.facts.height_cm } : item) }) }}
+            onRemove={id => { const element = elements.find(item => item.id === id); if (element && pieces.some(piece => piece.id === id)) setConfirmation(element) }} /> : <section className="plan-inspector" aria-label="Properties">
             <div className="panel-head"><h2>{furnishing ? 'Furniture in your room' : 'Properties'}</h2></div>
             <div className="panel-body">
               {pieceForm || <RoomMeasurements room={view} onSave={save} onValidityChange={onValidityChange} />}
