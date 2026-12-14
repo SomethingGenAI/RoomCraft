@@ -1,7 +1,7 @@
 type Props = { name: string; label: string; value: number; min?: number; max?: number }
 
 /** Shared centimetre field with native number steppers. */
-export function Measurement({ name, label, value, min = 0, max = 100_000 }: Props) {
+export function Measurement({ name, label, value, min = 0, max = 15_000_000_000_000 }: Props) {
   return (
     <label className="field">
       {label}

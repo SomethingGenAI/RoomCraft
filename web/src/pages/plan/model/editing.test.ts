@@ -117,14 +117,14 @@ test.each(['door', 'window', 'radiator', 'reserved'] as const)('measurements inc
   expect(distances.some(distance => distance.cm > 0)).toBe(true)
 })
 
-test.each(['width', 'depth', 'height'])('furniture %s accepts 1 km and rejects values above it', field => {
-  const room = { ...resizeRoom(createRoom(false), 100_000, 100_000), ceiling_height_cm: 100_000 }
+test.each(['width', 'depth', 'height'])('furniture %s accepts 150 million km and rejects values above it', field => {
+  const room = { ...resizeRoom(createRoom(false), 15_000_000_000_000, 15_000_000_000_000), ceiling_height_cm: 15_000_000_000_000 }
   const data = new FormData()
   for (const [name, value] of Object.entries({ label: 'Large furniture', width: 100, depth: 100, height: 100, x: 0, y: 0 })) data.set(name, String(value))
-  data.set(field, '100000')
+  data.set(field, '15000000000000')
   const next = readPiece(room, { kind: 'furniture', id: 'large' }, data)
   expect(typeof next).not.toBe('string')
   if (typeof next !== 'string') expect(roomIssue(next)).toBe('')
-  data.set(field, '100001')
-  expect(readPiece(room, { kind: 'furniture', id: 'large' }, data)).toBe('Use whole centimetres between 1 and 100000.')
+  data.set(field, '15000000000001')
+  expect(readPiece(room, { kind: 'furniture', id: 'large' }, data)).toBe('Use whole centimetres between 1 and 15000000000000.')
 })
