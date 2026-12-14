@@ -70,6 +70,45 @@ def test_unavailable_facing_still_allows_verified_plan(
     assert all(p.rotation == 0 for p in result.plan.placements)
 
 
+@pytest.mark.parametrize("expire_on", [2, 3])
+def test_scored_retry_timeout_preserves_fallback(
+    room: Room,
+    workstation: Plan,
+    context: VerificationContext,
+    monkeypatch: pytest.MonkeyPatch,
+    expire_on: int,
+) -> None:
+    elapsed = 0.0
+    calls = 0
+    solve = cp_model.CpSolver.solve
+
+    def run(solver, model):
+        nonlocal elapsed, calls
+        calls += 1
+        budget = solver.parameters.max_time_in_seconds
+        if calls == expire_on:
+            assert model.has_objective()
+            elapsed += budget
+            return cp_model.UNKNOWN
+        if calls > expire_on:
+            assert not model.has_objective()
+            assert LIMITS.time_limit_s / 2 <= budget <= LIMITS.time_limit_s - elapsed
+        return solve(solver, model)
+
+    def check(room, plan, context):
+        report = verify_plan(room, plan, context)
+        if 0 < calls < expire_on:
+            report.passed = False
+            report.violations.append(Violation(code="NO_WALKWAY", items=["seat"]))
+        return report
+
+    monkeypatch.setattr(cp_model.CpSolver, "solve", run)
+    monkeypatch.setattr("roomcraft_solver.placement.monotonic", lambda: elapsed)
+    monkeypatch.setattr("roomcraft_solver.placement.verify_plan", check)
+    result = solve_layout(room, workstation, context, LIMITS, product_categories=CATEGORIES)
+    assert calls > expire_on and result.status == "verified"
+
+
 @pytest.mark.parametrize(
     "rejections,blocked_aisle", [(1, False), (2, False), (2, True), (3, False)]
 )

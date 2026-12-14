@@ -194,7 +194,15 @@ def solve_layout(
         if remaining <= 0:
             return outcome("timeout", "Placement time budget exhausted.")
         solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = remaining
+        # Even with both optional trials, reserve over half the remaining search
+        # time for a feasible layout. Edits retain their movement objective.
+        scored_retry = (
+            grid_model is not None
+            and search_model is not model.model
+            and search_model.has_objective()
+            and not model.has_movement_preference
+        )
+        solver.parameters.max_time_in_seconds = remaining / 4 if scored_retry else remaining
         solver.parameters.num_search_workers = limits.num_workers
         solver.parameters.random_seed = limits.random_seed
         if search_model is not model.model:
@@ -209,6 +217,10 @@ def solve_layout(
                 "infeasible", "No layout satisfies the configured constraints and access checks."
             )
         if status == cp_model.UNKNOWN:
+            if scored_retry:
+                grid_model.clear_objective()
+                search_model = grid_model
+                continue
             return outcome("timeout", "CP-SAT did not resolve feasibility within the time budget.")
         if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
             return outcome("error", "CP-SAT could not evaluate the constraint model.")
