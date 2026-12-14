@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { priceCheckedLabel } from '../../api/priceDate'
 import type { CatalogueProductView } from '../../../../schema/ts/roomcraft'
 import { PlanIcon } from '../plan/components/PlanIcon'
+import { setFurnitureDragImage } from '../plan/interaction/furnitureDragImage'
 import type { CataloguePiece } from './cataloguePreview'
 import { classroomPhotoCredit, compatibleVariants, euro, productDragType, type ProductChoice } from './products'
 import './furnish.css'
@@ -96,6 +97,7 @@ function ProductCard({ product, products, selectedVariantId, onColourChoice, onA
   const choice = { product: exact }
   return <article className="studio-product" aria-label={exact.title} draggable onDragStart={event => {
     event.dataTransfer.setData(productDragType, JSON.stringify({ productId: exact.facts.product_id })); event.dataTransfer.effectAllowed = 'copy'
+    setFurnitureDragImage(event.dataTransfer, { name: exact.facts.category, width: exact.facts.width_cm, depth: exact.facts.depth_cm, height: exact.facts.height_cm }, event.currentTarget)
   }}><ProductImage product={exact} />
     <div className="studio-product-copy"><a href={exact.facts.product_url} target="_blank" rel="noreferrer">{exact.title} <span aria-hidden="true">↗</span></a>
       <p>{exact.facts.configuration_note ?? exact.colour_label}</p>{classroomPhotoCredit(exact) && <small className="photo-credit">{classroomPhotoCredit(exact)}</small>}<small>{exact.retailer_id} · {exact.facts.width_cm} × {exact.facts.depth_cm} cm · {euro(exact.facts.merchandise_cents)}</small>

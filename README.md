@@ -93,7 +93,9 @@ resets the database.
 
 | Command | Purpose |
 | --- | --- |
-| `uv run pytest` | Python tests (api, solver, schema) |
+| `uv run pytest` | Python tests (api, solver, schema, evaluation), in parallel on all cores (~3 min on 4 cores) |
+| `uv run pytest -m "not slow"` | Quick loop without the end-to-end planning tests (~45 s); CI still runs everything |
+| `uv run pytest -n0 …` | Serial run, e.g. with `--pdb` or when debugging one test |
 | `uv run ruff check` / `uv run ruff format` | Lint / format Python (config in `pyproject.toml`) |
 | `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
 | `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
