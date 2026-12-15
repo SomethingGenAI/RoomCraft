@@ -1307,3 +1307,7 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+### 2026-12-15: ROO-142 Picks mode toggle (v1 prototype, pending team decision)
+
+The Picks step has a three-way toggle at the top: Style pills, Room styles and Furniture likes. Furniture likes keeps the existing product cards and stays the default. Style pills reuse the room style options from Ideas and write the same `wishes.style` value. Room styles shows a placeholder until inspiration photos and the swipe interaction exist. Still open for the team: continuous swiping that keeps updating the preference vector, whole room style likes, and whether optional likes should stay on the Picks step. This is a prototype for the team to decide on, not a decision.

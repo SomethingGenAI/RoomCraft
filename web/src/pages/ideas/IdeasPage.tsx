@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, wishCategories, type WishCategory, type WishesDraft } from './wishes'
+import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, roomStyles, wishCategories, type WishCategory, type WishesDraft } from './wishes'
 import './ideas.css'
-
-const styles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference']
 
 // Small line icons from the supplied Ideas reference.
 const icons = {
@@ -100,7 +98,7 @@ export default function IdeasPage({ wishes, onChange }: {
         <fieldset>
           <legend>How should it feel? <small>Choose one</small></legend>
           <p>Pick the direction that feels most like you.</p>
-          <div className="ideas-options">{styles.map(style => (
+          <div className="ideas-options">{roomStyles.map(style => (
             <button type="button" key={style} aria-pressed={wishes.style === style}
               onClick={() => onChange({ ...wishes, style })}><IdeasIcon name="check" />{style}</button>
           ))}</div>

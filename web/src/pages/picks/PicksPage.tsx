@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { roomStyles } from '../ideas/wishes'
 import { priceCheckedLabel } from '../../api/priceDate'
 import { classroomPhotoCredit } from '../furnish/products'
 import { ratePick, type Pick } from './picks'
@@ -10,10 +11,30 @@ interface Props {
   loading?: boolean
   error?: string
   onRetry?: () => void
+  style?: string
+  onStyle?: (style: string) => void
 }
 
-export default function PicksPage({ picks, onChange, loading = false, error = '', onRetry }: Props) {
+const modes = [
+  { id: 'style', label: 'Style pills' },
+  { id: 'rooms', label: 'Room styles' },
+  { id: 'furniture', label: 'Furniture likes' },
+] as const
+
+type Mode = typeof modes[number]['id']
+
+export default function PicksPage({ picks, onChange, loading = false, error = '', onRetry, style = '', onStyle }: Props) {
+  // Furniture likes is the existing Picks view, so it stays the default.
+  const [mode, setMode] = useState<Mode>('furniture')
   return <section className="picks-page" aria-label="Furniture picks">
+    <div role="group" aria-label="Picks mode" className="picks-modes">
+      {modes.map(({ id, label }) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
+    </div>
+    {mode === 'style' && <div className="picks-styles" role="group" aria-label="Room style">
+      {roomStyles.map(option => <button key={option} type="button" aria-pressed={style === option} onClick={() => onStyle?.(option)}>{option}</button>)}
+    </div>}
+    {mode === 'rooms' && <p className="picks-empty">Room style inspiration photos are not available yet.</p>}
+    {mode === 'furniture' && <>
     <div className="picks-intro">
       <p>{loading ? 'Finding furniture for your ideas…' : error ? 'Furniture suggestions unavailable.'
         : picks.length ? 'Furniture selected for your ideas.' : 'No furniture suggestions for these preferences.'}</p>
@@ -27,6 +48,7 @@ export default function PicksPage({ picks, onChange, loading = false, error = ''
       }} />)}
     </div>
     {!picks.length && !loading && <p>No suggestions available. You can continue without choosing.</p>}
+    </>}
     <p className="picks-note">Likes save your colour preference for this room. Nothing is placed or purchased. No furnishing plan has been verified.</p>
   </section>
 }

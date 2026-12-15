@@ -136,7 +136,8 @@ export default function App() {
             ) : step === 2 ? (
               <IdeasPage wishes={wishes} onChange={setWishes} />
             ) : step === 3 ? (
-              <PicksPage picks={picks} onChange={catalogue.change} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry} />
+              <PicksPage picks={picks} onChange={catalogue.change} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry}
+                style={wishes.style} onStyle={style => setWishes({ ...wishes, style })} />
             ) : step === 4 && room ? (
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} catalogue={catalogue.catalogue} controller={furnishing} onColourChoice={catalogue.selectVariant} loading={catalogue.loading} error={catalogue.error} />
             ) : step === 5 && room ? (

@@ -88,3 +88,22 @@ test('keeps choices usable with a failed image and tries a different variant ima
   expect(screen.getByRole('img')).toHaveAttribute('src', '/different-source.jpg')
   expect(screen.getByRole('button', { name: 'Like · Lounge chair' })).toBeEnabled()
 })
+
+test('switches between style pills, room styles and furniture likes', () => {
+  const onStyle = vi.fn()
+  render(<PicksPage picks={createPicks()} onChange={vi.fn()} style="Minimal" onStyle={onStyle} />)
+  const modes = screen.getByRole('group', { name: 'Picks mode' })
+  expect(within(modes).getByRole('button', { name: 'Furniture likes' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('article', { name: 'Lounge chair' })).toBeInTheDocument()
+
+  fireEvent.click(within(modes).getByRole('button', { name: 'Style pills' }))
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+  const styles = screen.getByRole('group', { name: 'Room style' })
+  expect(within(styles).getByRole('button', { name: 'Minimal' })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(within(styles).getByRole('button', { name: 'Industrial' }))
+  expect(onStyle).toHaveBeenCalledWith('Industrial')
+
+  fireEvent.click(within(modes).getByRole('button', { name: 'Room styles' }))
+  expect(screen.getByText('Room style inspiration photos are not available yet.')).toBeInTheDocument()
+  expect(screen.queryByRole('group', { name: 'Room style' })).not.toBeInTheDocument()
+})
