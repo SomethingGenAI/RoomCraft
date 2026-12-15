@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
     plan_edit_time_limit_s: float = Field(default=60, gt=0, le=60, allow_inf_nan=False)
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
-    agent_prompt_version: int = Field(default=2, ge=1)
+    agent_prompt_version: int = Field(default=6, ge=1)
     plan_max_candidates: int = Field(default=200, ge=1, le=1000)
     # Extra candidates for all recovery revisions together; the first solve keeps its
     # full allowance and the complete planning request still shares one deadline.
