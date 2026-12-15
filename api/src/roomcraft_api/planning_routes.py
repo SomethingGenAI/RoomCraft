@@ -269,15 +269,13 @@ def create_plan(
 ) -> PlanResponse:
     """Plan a room. Only ``status == "verified"`` releases a plan; the budget is never changed."""
     data = request_data(request, check_policy())
-    # All approved fixed beds are symmetric. A half-turn lets the solver put the
-    # accessible edge on either room side. Pins cannot turn, so retain their
-    # previous side as a hint only. Catalogue facts are always rebuilt.
+    # Cheaper edits recheck the existing pose before solving, even for unpinned
+    # beds. Use its side only as a hint when either is allowed. Rebuild all facts.
     if request.previous and len(_bed_profiles(request)) == 2:
         beds = {p.id for p in runtime.catalogue.products if p.category == "bed"}
         if any(
             isinstance(i, CatalogueItem)
             and i.product_id in beds
-            and i.id in request.previous.pinned_item_ids
             and i.snapshot.right_clearance_cm
             and not i.snapshot.left_clearance_cm
             for i in request.previous.plan.items

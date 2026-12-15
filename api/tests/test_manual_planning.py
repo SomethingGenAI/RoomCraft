@@ -70,17 +70,27 @@ def check(http: TestClient, plan: Plan, **changes: object) -> PlanResponse:
 
 
 @pytest.mark.parametrize(
-    "choice,allowed",
-    [("left", False), ("right", True), ("either", True), ("both", False)],
+    "wishes,allowed",
+    [
+        (["Bed access: left."], False),
+        (["Bed access: right."], True),
+        (["Bed access: either."], True),
+        (["Bed access: both."], False),
+        (["Bed access: either.", "Actually, I need access on both sides of the bed."], False),
+        (["Bed access: right.", "Please leave both sides of the bed accessible."], False),
+        (["Bed access: either.", "Actually, I need access on both sides."], False),
+        (["Bed access: right.", "I'm not sure about bed access anymore."], False),
+        (["Bed access: right.", "Put the bed against the left wall."], True),
+    ],
 )
 def test_manual_bed_access_rechecks_exact_pose(
-    http: TestClient, choice: str, allowed: bool
+    http: TestClient, wishes: list[str], allowed: bool
 ) -> None:
     plan = candidate("item_bed")
     plan.placements[0].x_cm = 0  # At rotation zero only the right side is accessible.
     request = body(
         profile={"must_haves": ["bed"]},
-        wishes=[f"Bed access: {choice}."],
+        wishes=wishes,
         destination={"postal_code": "80331"},
     )
     reply = http.post(

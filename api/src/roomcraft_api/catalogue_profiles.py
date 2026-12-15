@@ -16,7 +16,7 @@ from roomcraft_schema.checking import AccessSide
 # Only explicit, affirmative user instructions can select a one-person profile.
 # Never infer occupancy from the bed width, a wall preference or model output.
 _BED_ACCESS = re.compile(
-    r"(?:please )?(?:i (?:only )?(?:need|want) )?"
+    r"(?:actually,? )?(?:please )?(?:i (?:only )?(?:need|want) )?"
     r"(?:bed access:?|(?:(?:a \w+ and )?a bed with )?access(?: to (?:my|the) bed)?) "
     r"(?:only )?(?:(?:on|from|to) )?(?:the )?(left|right|one|either|both)"
     r"(?:[- ]sides?)?(?: of (?:my|the) bed)?(?: only)?"
@@ -24,16 +24,22 @@ _BED_ACCESS = re.compile(
 
 
 def requested_bed_access(wishes: Sequence[str]) -> tuple[BedAccessProfile, ...]:
-    """Latest explicit choice wins. The sides rotate with the bed."""
+    """A newer bed-access request supersedes any earlier one-sided permission."""
     for wish in reversed(wishes):
         for clause in reversed(re.split(r"[.!;\n]", wish.casefold())):
             text = " ".join(clause.split())
             match = _BED_ACCESS.fullmatch(text)
-            if not match or "bed" not in text:
+            # A correction like "I need access on both sides" can omit "bed".
+            if match and match[1] == "both":
+                return ("catalogue_default",)
+            if not re.search(r"\bbed\b", text):
+                continue
+            if not match:
+                # An unclear access request cannot renew one-sided permission.
+                if re.search(r"\b(access|accessible|clearance|both sides)\b", text):
+                    return ("catalogue_default",)
                 continue
             side = match[1]
-            if side == "both":
-                return ("catalogue_default",)
             if side in ("either", "one"):
                 return ("single_left", "single_right")
             return ("single_left",) if side == "left" else ("single_right",)

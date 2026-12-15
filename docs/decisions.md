@@ -13,8 +13,13 @@ Beds keep catalogue clearances by default. An explicit user request such as
 `Bed access: left.`, `right`, `either` or `both` can select an approved profile.
 An explicit destination setting takes precedence. Sides rotate with the bed.
 For either side, current symmetric beds can turn 180° during placement.
-Pins retain their previous side where possible and manual checks can try
-both profiles at the exact pose. A wall request alone leaves access unchanged.
+Manual checks can try both profiles at the exact pose. A wall request alone
+leaves access unchanged.
+
+On 15 December we updated edits to prefer the previous side when either side
+is allowed, including for unpinned beds. A cheaper replacement checks the
+original placement first. The server rebuilds clearance facts from the catalogue.
+An unclear follow-up about bed access restores the two-sided default.
 
 V6 is the branch default unless overridden. With the v5 model settings below,
 v6 tied v5 on the planning dev set (7/8 normal, 2/2 expected statuses, 3/3

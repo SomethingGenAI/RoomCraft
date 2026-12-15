@@ -520,6 +520,40 @@ class CheaperDeskInterpreter:
         )
 
 
+def test_cheaper_desk_preserves_unpinned_bed_access_after_manual_check(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    request = body(wishes=["Bed access: either."], destination={"postal_code": "80331"})
+    _, source, _ = make_real_candidate()
+    draft = source.model_dump(include={"id", "room_id", "room_revision"})
+    draft["items"] = [
+        dict(id="bed", source="catalogue", product_id="ikea_40395245", priority=1),
+        dict(id="desk", source="catalogue", product_id="ikea_69416884", priority=2),
+    ]
+    draft["placements"] = [
+        dict(item="bed", x_cm=0, y_cm=135, rotation=0),
+        dict(item="desk", x_cm=280, y_cm=40, rotation=0),
+    ]
+    checked = http.post("/api/plans/check", json={"request": request, "candidate": draft})
+    before = PlanResponse.model_validate(checked.json()).plan
+    assert before
+    bed = next(i for i in before.items if i.id == "bed")
+    assert isinstance(bed, CatalogueItem) and not bed.pinned
+    assert (bed.snapshot.left_clearance_cm, bed.snapshot.right_clearance_cm) == (0, 80)
+
+    app.dependency_overrides[get_plan_client] = lambda: CheaperDeskInterpreter("desk")
+    request["previous"] = {
+        "plan": before.model_dump(mode="json"),
+        "change_request": "a cheaper desk",
+    }
+    result = PlanResponse.model_validate(http.post("/api/plans", json=request).json())
+    assert result.status == "verified" and result.plan, result.reason
+    after = {i.id: i for i in result.plan.items if isinstance(i, CatalogueItem)}
+    assert after["bed"] == bed
+    assert after["desk"].product_id == "ikea_90493955"
+
+
 @pytest.mark.parametrize("blocked", [None, "pinned", "passed", "forged_price", "wrong_item"])
 def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
     client: tuple[TestClient, LedgerModel],
