@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import PicksPage from '../picks/PicksPage'
+import InspirationBoard from './InspirationBoard'
 import type { Pick } from '../picks/picks'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, roomStyles, wishCategories, type WishCategory, type WishesDraft } from './wishes'
 import './ideas.css'
@@ -113,21 +114,30 @@ export default function IdeasPage({ wishes, onChange, picks = [], onPicksChange,
 
       <section className="ideas-preferences" aria-label="Planning preferences">
         <div className="ideas-panel-head"><strong>Room preferences</strong></div>
-        <div role="group" aria-label="Preferences view" className="picks-modes">
-          {modes.map(({ id, label }) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
+        <div role="tablist" aria-label="Preferences view" className="ideas-modes">
+          {modes.map(({ id, label }) => <button key={id} type="button" role="tab" aria-selected={mode === id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
         </div>
-        {mode === 'style' && <fieldset>
-          <legend>How should it feel? <small>Choose one</small></legend>
-          <p>Pick the direction that feels most like you.</p>
-          <div className="ideas-options">{roomStyles.map(style => (
-            <button type="button" key={style} aria-pressed={wishes.style === style}
-              onClick={() => onChange({ ...wishes, style })}><IdeasIcon name="check" />{style}</button>
-          ))}</div>
-        </fieldset>}
-        {mode === 'rooms' && <p className="picks-empty">Room style inspiration photos are not available yet.</p>}
-        {mode === 'furniture' && (budgetMissing
-          ? <p className="picks-empty">Enter a furniture budget to see suggestions.</p>
-          : <PicksPage picks={picks} onChange={onPicksChange ?? (() => {})} loading={loading} error={error} onRetry={onRetry} />)}
+        <div className="ideas-mode-panel">
+          {mode === 'style' && <fieldset>
+            <legend>How should it feel? <small>Choose one</small></legend>
+            <p>Pick the direction that feels most like you.</p>
+            <div className="ideas-options">{roomStyles.map(style => (
+              <button type="button" key={style} aria-pressed={wishes.style === style}
+                onClick={() => onChange({ ...wishes, style })}><IdeasIcon name="check" />{style}</button>
+            ))}</div>
+          </fieldset>}
+          {mode === 'rooms' && <InspirationBoard votes={wishes.styleVotes}
+            onVote={(id, vote, style) => {
+              const styleVotes = { ...wishes.styleVotes }
+              if (vote) styleVotes[id] = vote
+              else delete styleVotes[id]
+              // Liking a room also picks its style, so it feeds the furniture suggestions.
+              onChange(vote === 'like' ? { ...wishes, styleVotes, style } : { ...wishes, styleVotes })
+            }} />}
+          {mode === 'furniture' && (budgetMissing
+            ? <p className="ideas-mode-note">Enter a furniture budget below to see suggestions.</p>
+            : <PicksPage picks={picks} onChange={onPicksChange ?? (() => {})} loading={loading} error={error} onRetry={onRetry} />)}
+        </div>
         <div className="ideas-budget">
           <label htmlFor="furniture-budget">Furniture budget (€)</label>
           <div className="ideas-money"><span aria-hidden="true">€</span>
