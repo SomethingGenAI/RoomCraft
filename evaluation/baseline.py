@@ -21,6 +21,7 @@ from roomcraft_schema.common import StrictModel
 
 from .baseline_contract import PROMPT_PATH, BaselineCase, BaselineGrade, grade_raw, render_prompt
 from .baseline_provider import BaselineSettings, GeminiBaseline, GenerationCall, GenerationFailure
+from .baseline_provider_bedrock import BedrockBaseline, BedrockBaselineSettings
 from .benchmark import ROOT, CaseResult, SyntheticProfile, build_cases, evaluate_case
 from .dataset import SourceSplit, sha256
 from .prepare_data import validate_development, write_immutable
@@ -127,7 +128,16 @@ def _code_hashes() -> dict[str, str]:
     }
 
 
-def run_development(output: Path | None, max_cases: int, trials: int) -> Path:
+def _open_baseline(provider: str, config: BaselineSettings) -> GeminiBaseline | BedrockBaseline:
+    """The baseline provider; Gemini unless ``--provider bedrock`` was chosen."""
+    if provider == "bedrock":
+        return BedrockBaseline(get_settings(), BedrockBaselineSettings())
+    return GeminiBaseline(get_settings(), config)
+
+
+def run_development(
+    output: Path | None, max_cases: int, trials: int, provider_name: str = "gemini"
+) -> Path:
     """Run bounded paid dev attempts; save raw calls before grading or engine comparison."""
     split = SourceSplit.model_validate_json(
         (ROOT / "evaluation/data/source-split.json").read_text(encoding="utf-8")
@@ -154,18 +164,19 @@ def run_development(output: Path | None, max_cases: int, trials: int) -> Path:
         prepared.append((engine_case, case, render_prompt(case)))
     config = BaselineSettings()
     directory = _directory(output, "baseline-dev-")
-    application = get_settings()
-    with GeminiBaseline(application, config) as provider:
+    with _open_baseline(provider_name, config) as provider:
+        bedrock = provider_name == "bedrock"
         manifest = {
             "scope": "dev_fixture_llm_only_not_full_agent_comparison",
             "full_cases": len(engine_cases),
             "selected_cases": len(chosen),
             "trials_per_case": trials,
             "model": provider.model,
-            "model_revision": config.model_revision,
-            "settings": config.model_dump(mode="json"),
+            "model_revision": None if bedrock else config.model_revision,
+            "settings": provider.identity if bedrock else config.model_dump(mode="json"),
             "python": platform.python_version(),
             "google_genai": version("google-genai"),
+            **({"provider": "bedrock", "boto3": version("boto3")} if bedrock else {}),
             "prompt_version": PROMPT_PATH.name,
             "prompt_sha256": sha256(PROMPT_PATH.read_bytes()),
             "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT)
@@ -256,7 +267,7 @@ def replay(source: Path, output: Path | None) -> Path:
     return directory
 
 
-def run_registered(registry_path: Path, output: Path) -> dict:
+def run_registered(registry_path: Path, output: Path, provider_name: str = "gemini") -> dict:
     """Generate once per registered dev slot, retaining the same inputs used by pairing."""
     # Lazy import keeps the offline pairing path free of provider construction.
     from .alternatives import _encoded, _write
@@ -296,8 +307,13 @@ def run_registered(registry_path: Path, output: Path) -> dict:
     with ExitStack() as stack:
         if study.cases:
             try:
-                provider = stack.enter_context(GeminiBaseline(get_settings(), config))
-                provider_identity.update(model=provider.model, model_revision=config.model_revision)
+                provider = stack.enter_context(_open_baseline(provider_name, config))
+                if provider_name == "bedrock":
+                    provider_identity = {**provider.identity, "boto3": version("boto3")}
+                else:
+                    provider_identity.update(
+                        model=provider.model, model_revision=config.model_revision
+                    )
             except GenerationFailure as exc:
                 provider_identity["setup_error"] = str(exc)
         _write(
@@ -392,23 +408,25 @@ def main() -> int:
     run.add_argument("--max-cases", type=int, default=3)
     run.add_argument("--trials", type=int, default=1)
     run.add_argument("--output", type=Path)
+    run.add_argument("--provider", choices=["gemini", "bedrock"], default="gemini")
     registered = commands.add_parser("run-registered-dev")
     registered.add_argument("--registry", type=Path, required=True)
     registered.add_argument("--output", type=Path, required=True)
+    registered.add_argument("--provider", choices=["gemini", "bedrock"], default="gemini")
     offline = commands.add_parser("replay")
     offline.add_argument("results", type=Path)
     offline.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "run-registered-dev":
-            value = run_registered(args.registry, args.output)
+            value = run_registered(args.registry, args.output, args.provider)
             print(json.dumps(value, indent=2, allow_nan=False))
             summary = value["summary"]
             return int(_operational_failure(summary))
         if args.command == "run-dev":
             if not 1 <= args.max_cases <= 60 or not 1 <= args.trials <= 10:
                 parser.error("choose 1–60 development cases and 1–10 trials")
-            directory = run_development(args.output, args.max_cases, args.trials)
+            directory = run_development(args.output, args.max_cases, args.trials, args.provider)
             summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
             print(directory)
             return int(_operational_failure(summary))

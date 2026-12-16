@@ -10,7 +10,7 @@ import re
 import pytest
 from catalogue_fixtures import REPO_CATEGORIES
 
-from roomcraft_api.llm_client import LLMResult, Usage
+from roomcraft_api.llm_client import LLMResult, Usage, gemini_config
 from roomcraft_api.llm_tasks import (
     ConflictFacts,
     EditCommand,
@@ -87,21 +87,21 @@ def test_prompt_documents_every_output_field(prompt_name: str, model: type) -> N
 @pytest.mark.parametrize("model", [EditCommand, ExplanationDraft])
 def test_json_schema_sent_to_gemini_is_flat_and_closed(model: type) -> None:
     config = json_config(model)
-    schema_text = json.dumps(config.response_json_schema)
-    assert config.response_mime_type == "application/json"
+    schema_text = json.dumps(config.json_schema)
+    assert gemini_config(config).response_mime_type == "application/json"
     assert "$ref" not in schema_text and "$defs" not in schema_text
-    assert config.response_json_schema["additionalProperties"] is False
+    assert config.json_schema["additionalProperties"] is False
 
 
 def test_json_schema_sent_to_gemini_requires_every_field() -> None:
     # Live 2026-12-04: with only "action" required, Gemini dropped item_id from a swap.
-    schema = json_config(EditCommand).response_json_schema
+    schema = json_config(EditCommand).json_schema
     op = schema["properties"]["operations"]["items"]
     assert schema["required"] == ["operations", "clarification_question"]
     assert op["required"] == ["action", "item_id", "category", "change"]
     nullable = {"type": "null"}
     assert nullable in op["properties"]["item_id"]["anyOf"]  # null stays valid, e.g. for add
-    explanation = json_config(ExplanationDraft).response_json_schema
+    explanation = json_config(ExplanationDraft).json_schema
     assert explanation["required"] == ["text"]
 
 

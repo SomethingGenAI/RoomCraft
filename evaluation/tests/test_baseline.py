@@ -581,7 +581,9 @@ def _response(
 def provider_setup(monkeypatch: pytest.MonkeyPatch) -> tuple:
     client = FakeClient()
     monkeypatch.setattr(baseline_provider.genai, "Client", lambda **kwargs: client)
-    application = Settings(_env_file=None, gemini_api_key=SecretStr("synthetic-secret"))
+    application = Settings(
+        _env_file=None, llm_provider="gemini", gemini_api_key=SecretStr("synthetic-secret")
+    )
     config = BaselineSettings(_env_file=None, pricing_valid_until=date(2099, 1, 1))
     return application, config, client
 

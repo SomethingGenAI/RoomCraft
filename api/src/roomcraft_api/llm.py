@@ -1,21 +1,23 @@
-"""JSON-schema calls for the wish intake, on top of the shared GeminiClient (llm_client.py)."""
+"""JSON-schema calls for the wish intake, on top of the shared LLMClient (llm_client.py)."""
 
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Annotated, Any, Protocol
 
 from fastapi import Depends, HTTPException
-from google.genai import types
 
 from .api_cost import PlanCostLedger
 from .config import Settings, get_settings
 from .llm_client import (
-    GeminiClient,
+    LLMClient,
     LLMConfigError,
     LLMRequestError,
     LLMSpendLimitError,
     LLMUnavailableError,
+    llm_configured,
+    make_llm_client,
 )
+from .llm_types import GenerationConfig
 
 
 @dataclass(frozen=True)
@@ -67,22 +69,19 @@ class JsonLLM(Protocol):
     ) -> LLMResult: ...
 
 
-class GeminiJsonLLM:
-    """JSON calls through the shared GeminiClient, so intake gets its retries and fallback."""
+class ProviderJsonLLM:
+    """JSON calls through the shared LLMClient, so intake gets its retries and fallback."""
 
-    def __init__(self, settings: Settings, client: GeminiClient | None = None) -> None:
-        if settings.gemini_api_key is None:
-            raise ValueError("GEMINI_API_KEY is not set")
+    def __init__(self, settings: Settings, client: LLMClient | None = None) -> None:
         self._settings = settings
-        self._client = client or GeminiClient(settings)
+        self._client = client or make_llm_client(settings)
 
     def generate_json(
         self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
     ) -> LLMResult:
         s = self._settings
-        config = types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_json_schema=schema,
+        config = GenerationConfig(
+            json_schema=schema,
             temperature=s.llm_temperature,
             max_output_tokens=s.llm_max_output_tokens,
         )
@@ -104,7 +103,7 @@ class GeminiJsonLLM:
                 requests_sent=len(result.failed_attempts) + 1,
             )
         usage = result.usage
-        # GeminiClient reports 0 when Gemini sent no usage; that is unknown, not free.
+        # The client reports 0 when the provider sent no usage; that is unknown, not free.
         output = usage.output_tokens + usage.thinking_tokens
         return LLMResult(
             text=result.text or "",
@@ -118,19 +117,20 @@ class GeminiJsonLLM:
 
 def cost_eur(result: LLMResult, settings: Settings) -> float | None:
     """API cost from token counts and configured prices; None when anything is unknown."""
-    prices = (settings.llm_price_input_eur_per_mtok, settings.llm_price_output_eur_per_mtok)
-    if None in prices or result.prompt_tokens is None or result.output_tokens is None:
+    prices = settings.model_prices_eur(result.model)
+    if prices is None or result.prompt_tokens is None or result.output_tokens is None:
         return None
-    return (result.prompt_tokens * prices[0] + result.output_tokens * prices[1]) / 1_000_000
+    cost = result.prompt_tokens * prices[0] + result.output_tokens * prices[1]
+    return float(cost / 1_000_000)
 
 
 @lru_cache
-def _gemini() -> GeminiJsonLLM:
-    return GeminiJsonLLM(get_settings())
+def _default_llm() -> ProviderJsonLLM:
+    return ProviderJsonLLM(get_settings())
 
 
 def get_llm(settings: Annotated[Settings, Depends(get_settings)]) -> JsonLLM:
     """FastAPI dependency; tests override it with a fake."""
-    if settings.gemini_api_key is None:
+    if not llm_configured(settings):
         raise HTTPException(503, "The language model is not configured.")
-    return _gemini()
+    return _default_llm()

@@ -235,7 +235,12 @@ def test_automatic_function_calling_is_always_off(config: object) -> None:
 
 def test_configured_thinking_level_preserves_tools_and_output_bound() -> None:
     client, models = make({PRIMARY: [ok("complete")]})
-    client.settings = Settings(_env_file=None, gemini_api_key="test-key", llm_thinking_level="low")
+    client.settings = Settings(
+        _env_file=None,
+        llm_provider="gemini",
+        gemini_api_key="test-key",
+        llm_thinking_level="low",
+    )
     client.generate(
         "hello",
         purpose="agent",

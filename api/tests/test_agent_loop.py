@@ -9,7 +9,15 @@ from google.genai import types
 from roomcraft_api.agent_loop import run_agent_round
 from roomcraft_api.agent_tools import CatalogHit, SearchCatalogArgs, ToolDispatcher, TurnState
 from roomcraft_api.config import Settings
-from roomcraft_api.llm_client import Attempt, LLMDeadlineError, LLMResult, Usage
+from roomcraft_api.llm_client import (
+    Attempt,
+    LLMDeadlineError,
+    LLMResult,
+    Usage,
+    gemini_contents,
+    parse_gemini_response,
+)
+from roomcraft_api.llm_types import ToolCall
 
 
 def call(name: str, **args: object) -> types.FunctionCall:
@@ -25,7 +33,11 @@ PREFS = call(
 
 
 class ScriptedModel:
-    """Each turn returns the scripted function calls; records the history it was sent."""
+    """Each turn returns the scripted function calls; records the history it was sent.
+
+    Like GeminiClient, it sends the history as Gemini ``Content`` and parses the reply with
+    the real Gemini parser, so these tests cover the Gemini translation too.
+    """
 
     def __init__(self, turns: list[list[types.FunctionCall]], finish: str = "STOP") -> None:
         self.turns = turns
@@ -47,7 +59,7 @@ class ScriptedModel:
         assert purpose == "agent"
         self.prompt_ids.append(prompt_id)
         self.deadlines.append(deadline)
-        self.histories.append(list(contents))  # type: ignore[call-overload]
+        self.histories.append(list(gemini_contents(contents)))  # type: ignore[call-overload]
         calls = self.turns.pop(0) if self.turns else []
         content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
         self.contents.append(content)
@@ -55,16 +67,28 @@ class ScriptedModel:
             function_calls=calls,
             candidates=[SimpleNamespace(content=content)] if calls else [],
         )
-        return LLMResult(
-            text=None,
-            model="fake",
-            purpose=purpose,
-            usage=Usage(),
-            latency_s=0.0,
-            used_fallback=False,
-            finish_reason=self.finish,
-            response=response,
-        )
+        return gemini_result(response, self.finish, purpose)
+
+
+def gemini_result(response: object, finish: str, purpose: str = "agent") -> LLMResult:
+    parsed = parse_gemini_response(response)
+    return LLMResult(
+        text=None,
+        model="fake",
+        purpose=purpose,
+        usage=Usage(),
+        latency_s=0.0,
+        used_fallback=False,
+        finish_reason=finish,
+        response=response,
+        tool_calls=parsed.tool_calls,
+        assistant_message=parsed.assistant_message,
+        tool_call_issue=parsed.tool_call_issue,
+    )
+
+
+def neutral(call: types.FunctionCall) -> ToolCall:
+    return ToolCall(name=call.name or "", args=call.args, id=call.id)
 
 
 class CountingSearch:
@@ -165,8 +189,8 @@ def test_round_keeps_the_full_transcript_and_prompt_version() -> None:
     result, model, _, _ = run([[SEARCH], [SELECT], [PREFS]])
     # user turn + 3 x (model turn, tool results)
     assert len(result.history) == 7
-    assert [c.role for c in result.history] == ["user"] + ["model", "user"] * 3
-    assert result.history[1] is model.contents[0]
+    assert [c.role for c in result.history] == ["user"] + ["assistant", "user"] * 3
+    assert result.history[1].provider_raw is model.contents[0]
     assert result.prompt_id == "agent_system.v1"
     assert set(model.prompt_ids) == {"agent_system.v1"}
 

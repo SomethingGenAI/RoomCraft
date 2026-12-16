@@ -35,6 +35,7 @@ pytestmark = pytest.mark.slow
 
 SETTINGS = Settings(
     _env_file=None,
+    llm_provider="gemini",  # route tests drive the Gemini SDK fakes
     plan_time_limit_s=60,
     plan_max_candidates=20,
     llm_attempt_reserve_eur=Decimal("0.03"),
@@ -192,7 +193,7 @@ def test_changed_vote_sent_twice_is_invalid_input_not_a_500(
 
 def test_missing_cost_settings_are_503_before_any_model_call() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(
-        _env_file=None, gemini_api_key="k", llm_attempt_reserve_eur=None
+        _env_file=None, llm_provider="gemini", gemini_api_key="k", llm_attempt_reserve_eur=None
     )
     try:
         reply = TestClient(app).post("/api/plans", json=body())
@@ -229,7 +230,7 @@ class RecordingLedgerModel(LedgerModel):
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
         config = kwargs.get("config")
-        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)
 
 

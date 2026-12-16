@@ -1,4 +1,4 @@
-"""Run the planning agent on the dev set with the real model. Calls Gemini (costs a little).
+"""Run the planning agent on the dev set with the real model (LLM_PROVIDER; costs a little).
 
     uv run python eval/agent_planning_dev.py --case dev-p01     # one case: the first live run
     uv run python eval/agent_planning_dev.py                    # all dev cases
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from roomcraft_api.config import get_settings
-from roomcraft_api.llm_client import GeminiClient
+from roomcraft_api.llm_client import make_llm_client
 from roomcraft_api.llm_tasks import TextGenerator
 from roomcraft_api.planning_service import Destination, PlanRequestData, run_planning
 from roomcraft_schema import Room
@@ -174,7 +174,7 @@ def main() -> int:
         if not cases:
             print("no matching case", file=sys.stderr)
             return 2
-    client = GeminiClient(settings)
+    client = make_llm_client(settings)
     results: list[CaseResult] = []
     for case in cases:
         result = run_case(case, rooms[str(case["room"])], client)
@@ -192,6 +192,8 @@ def main() -> int:
             "prompt": f"agent_system.v{settings.agent_prompt_version}",
             "temperature": settings.llm_temperature,
             "plan_time_limit_s": settings.plan_time_limit_s,
+            "provider": settings.llm_provider,
+            "tier": settings.llm_tier,
             "model": settings.llm_model,
             "fallback_model": settings.llm_fallback_model,
             "summary": summary,

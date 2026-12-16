@@ -34,7 +34,7 @@ from .catalogue_profiles import requested_bed_access
 from .catalogue_recommendations import CatalogueRecommender
 from .catalogue_routes import CatalogueData, get_current_catalogue
 from .config import Settings, get_settings
-from .llm_client import GeminiClient
+from .llm_client import llm_configured, make_llm_client
 from .llm_tasks import TextGenerator
 from .manual_planning import check_manual_plan
 from .planning_service import (
@@ -66,14 +66,16 @@ def get_plan_client(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> TextGenerator:
     """Reuse this app's lazy transport/cooldown; run_planning binds the request ledger."""
-    if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
+    # Planning needs the text model and Gemini style embeddings (catalogue search).
+    gemini_key = settings.gemini_api_key
+    if not llm_configured(settings) or gemini_key is None or not gemini_key.get_secret_value():
         raise HTTPException(503, "The language model is not configured.")
     if settings.llm_attempt_reserve_eur is None or settings.api_usd_to_eur is None:
         raise HTTPException(503, "API cost limits are not configured.")
     with _plan_client_lock:
         client = getattr(request.app.state, "planning_client", None)
         if client is None:
-            client = GeminiClient(settings.model_copy(deep=True))
+            client = make_llm_client(settings.model_copy(deep=True))
             request.app.state.planning_client = client
         elif client.settings != settings:
             # Never mix an existing client's tariff/key with a different request config.

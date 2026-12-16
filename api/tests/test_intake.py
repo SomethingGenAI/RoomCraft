@@ -26,10 +26,10 @@ from roomcraft_api.intake.catalogue_terms import (
 from roomcraft_api.intake.models import Category, IntakeRequest, Style, StyleTag, WishProfile
 from roomcraft_api.intake.service import FALLBACK_REPLY, response_schema, run_intake
 from roomcraft_api.llm import (
-    GeminiJsonLLM,
     LLMError,
     LLMResult,
     ModelNotConfigured,
+    ProviderJsonLLM,
     SpendLimitReached,
     get_llm,
 )
@@ -412,10 +412,10 @@ class FakeGeminiClient:
         return self.outcome
 
 
-def gemini_json(outcome: object) -> tuple[GeminiJsonLLM, FakeGeminiClient]:
+def gemini_json(outcome: object) -> tuple[ProviderJsonLLM, FakeGeminiClient]:
     fake = FakeGeminiClient(outcome)
     settings = Settings(_env_file=None, gemini_api_key="test-key")
-    return GeminiJsonLLM(settings, client=fake), fake  # type: ignore[arg-type]
+    return ProviderJsonLLM(settings, client=fake), fake  # type: ignore[arg-type]
 
 
 def test_intake_runs_through_the_shared_client_and_reports_the_fallback() -> None:
@@ -480,7 +480,7 @@ def test_missing_cost_configuration_returns_503(use: Use) -> None:
 
 
 def test_malformed_retry_cannot_bypass_the_allowance(caplog: pytest.LogCaptureFixture) -> None:
-    """Real GeminiJsonLLM and GeminiClient over a fake SDK: the retry is refused unsent."""
+    """Real ProviderJsonLLM and GeminiClient over a fake SDK: the retry is refused unsent."""
     usage = SimpleNamespace(
         prompt_token_count=None,
         cached_content_token_count=None,
@@ -500,7 +500,7 @@ def test_malformed_retry_cannot_bypass_the_allowance(caplog: pytest.LogCaptureFi
         _env_file=None, gemini_api_key="test-key", llm_attempt_reserve_eur=Decimal("0.01")
     )
     sdk = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
-    llm = GeminiJsonLLM(settings, client=GeminiClient(settings, client=sdk))  # type: ignore[arg-type]
+    llm = ProviderJsonLLM(settings, client=GeminiClient(settings, client=sdk))  # type: ignore[arg-type]
     spend = PlanCostLedger(Decimal("0.015"))  # one attempt fits, the retry does not
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(SpendLimitReached):
@@ -534,8 +534,8 @@ def _sdk_answer(text: str, prompt_tokens: int, output_tokens: int) -> object:
     return SimpleNamespace(usage_metadata=usage, candidates=[candidate])
 
 
-def _real_client(outcomes: list[object]) -> tuple[GeminiJsonLLM, Settings, list[str]]:
-    """Real GeminiJsonLLM and GeminiClient over a fake SDK that plays ``outcomes`` in order."""
+def _real_client(outcomes: list[object]) -> tuple[ProviderJsonLLM, Settings, list[str]]:
+    """Real ProviderJsonLLM and GeminiClient over a fake SDK that plays ``outcomes`` in order."""
     settings = Settings(
         _env_file=None,
         gemini_api_key="test-key",
@@ -554,7 +554,7 @@ def _real_client(outcomes: list[object]) -> tuple[GeminiJsonLLM, Settings, list[
 
     sdk = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
     client = GeminiClient(settings, client=sdk, retry_delay_s=0, sleep=lambda _: None)  # type: ignore[arg-type]
-    return GeminiJsonLLM(settings, client=client), settings, sent
+    return ProviderJsonLLM(settings, client=client), settings, sent
 
 
 def _busy() -> Exception:

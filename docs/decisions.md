@@ -385,7 +385,7 @@ reserved zones remain clear. These are frontend draft rules awaiting backend rec
 | --- | --- |
 | First running flow — architects | Package/test/deployment tools; reproducible DB migrations/seed and isolated test data. An API importing a solver package is a candidate; no separate solver service is required. |
 | Catalogue/verification — A+B | Clearance assumptions, freshness/availability, delivery aggregation, embedding invalidation, geometry tolerances and failure statuses. Timeout must remain distinct from infeasibility. |
-| LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers are not approved replacements. |
+| LLM integration — B with A; architects/Akshat for access | Exact model IDs, embedding compatibility/pricing, what three revision rounds count, separate malformed-output retries, timeouts/cancellation and session spend cap. Other providers were not approved replacements; Bedrock is proposed on 12 December (see that entry). |
 | Persistence/UAT — B and report owners | Consent/deletion lifecycle and participant-data handling; confirm UAT owner and official dates. |
 | Solver outcome — A, before the orchestrator | ROO-16 review item 5: how "no layout found" is represented. Today only `UNPLACED_ITEM` can express it. Proposal: `solver_status: solved \| infeasible \| timeout` next to the verification, and a structured hint for the agent on `infeasible` (e.g. the area/budget pre-check, or items that fail when solved one at a time). |
 | Wish/intake schema — B with a reviewer from A | ROO-16 review item 6: a `Wish` model (budget, must-have categories, style text and presets). Code copies the budget into the plan and checks that the selection covers the wished must-haves, so the LLM no longer decides alone what is a must-have. Also the structured output for the wish-extraction accuracy target. |
@@ -1505,3 +1505,43 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+## 12 December: provider-neutral LLM layer with Amazon Bedrock (Akshat, proposed)
+
+**Status: proposed by Akshat (lead architect), implemented on `emdash/llm-migration-5wys9`
+(draft PR). Needs team approval and a dev-set comparison against Gemini before merge; an
+owner from each subgroup reviews the orchestrator/LLM boundary.**
+
+The team has AWS credits that cover Bedrock models. The course does not require Gemini.
+Gemini is not offered on Bedrock, so this adds a second provider rather than moving Gemini.
+
+| Topic | Decision |
+| --- | --- |
+| Architecture | `LLMClient` base class keeps retries, fallback, cooldown, deadline, size and ledger rules; `GeminiClient` and `BedrockClient` only translate requests and replies. Callers use neutral messages, tool calls and configs (`llm_types.py`). |
+| Default | `LLM_PROVIDER=bedrock`. `LLM_PROVIDER=gemini` restores the previous behaviour; an existing `LLM_MODEL=gemini-*` without `LLM_PROVIDER` also selects Gemini. |
+| Region | eu-central-1 with `eu.*` inference profiles only; no global routing. |
+| Models | Claude only. Tiers: budget Haiku 5.5 (fallback Haiku 4.5), balanced Sonnet 5.5 (Haiku 5.5), quality Opus 5.5 (Sonnet 5.5). OpenAI direct EU residency needs sales approval; it can be another subclass later. |
+| Prices | `llm_prices` reads the AWS Pricing API (regional on-demand, eu-central-1) and writes `llm_tiers.json`; no pricing call at runtime. Explicit `LLM_PRICE_*` still override every model. |
+| Auth and spend | Bedrock API key (`AWS_BEARER_TOKEN_BEDROCK`), else the default AWS credential chain. Akshat sets a USD 200 AWS Budget; `SESSION_SPEND_CAP_EUR` and the attempt reserve still apply. |
+| Embeddings | Unchanged: style search stays on Gemini embeddings, so `GEMINI_API_KEY` stays required. `eval/embedding_compare_dev.py` compares Cohere Embed v4 and Titan Multimodal offline; a swap needs a schema change (`EmbeddingSpace.provider` is Google only). |
+| Baseline | `evaluation/baseline.py --provider bedrock` adds a Bedrock LLM-only baseline; default stays `gemini` because registered studies pin Gemini. Existing evidence and `baseline_provider.py` are unchanged. |
+
+Observed limits (measured 12 December): Sonnet 5.5 and Opus 5.5 reject forced tool choice
+(`any`), so those tiers send `auto` and rely on the agent loop's existing no-tool handling;
+Haiku 5.5 and 4.5 accept it. Bedrock has no token counting for Haiku 5.5, so the Bedrock
+baseline records reported usage only. Adding boto3 moved `python-dateutil` from 4.0.0 to
+2.9.0.post0 (botocore's pin). Production sets Gemini `LLM_PRICE_*`; remove them when
+switching production to Bedrock, or costs are logged at Gemini prices.
+
+Measured 16 December (dev sets, [results](../eval/results/provider-compare-2026-12-16/README.md)):
+planning on the budget tier matched Gemini case for case (7/8 verified, 3/3 adversarial safe)
+at 4.7 s and EUR 0.0014 median per plan, against 6.8 s and EUR 0.0055 for Gemini. Intake on
+the budget tier scored 80 % of fields against Gemini's 95 %, so budget alone does **not** pass
+the dev gate for intake; Sonnet 5.5 (balanced) scored 100 %. The same runs found that Claude
+5.5 models reject `temperature` (now left out for them, per model in the tier file), that
+Claude's structured output needs closed objects and no length limits (the Bedrock adapter
+rewrites the sent schema; Pydantic still validates the answer), and that Haiku 4.5, the budget
+fallback, needs Anthropic use-case details submitted for the account before it can be called.
+
+Open: which tier serves intake (and whether planning should use balanced too), the Haiku 4.5
+use-case form, and the embedding comparison run, all before the PR leaves draft.

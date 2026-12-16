@@ -104,7 +104,7 @@ def install_fake_generation(
         return PlanningResult(outcome, None, ledger.accounted_eur, 0)
 
     monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", sdk)
-    monkeypatch.setattr(planning_routes, "GeminiClient", make_client)
+    monkeypatch.setattr(planning_routes, "make_llm_client", make_client)
     monkeypatch.setattr(planning_routes, "run_planning", plan)
     return transports, clients, ledgers
 
@@ -182,7 +182,7 @@ def test_manual_verification_needs_no_client_or_model_config(
 def test_missing_config_blocks_before_client_construction(
     monkeypatch: pytest.MonkeyPatch, changes: dict[str, object]
 ) -> None:
-    monkeypatch.setattr(planning_routes, "GeminiClient", no_producer)
+    monkeypatch.setattr(planning_routes, "make_llm_client", no_producer)
     with (
         planning_app(configured_settings().model_copy(update=changes)) as application,
         TestClient(application) as http,
@@ -234,7 +234,7 @@ def test_concurrent_first_access_builds_one_app_client_and_one_sdk(
         return client
 
     monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", sdk)
-    monkeypatch.setattr(planning_routes, "GeminiClient", make_client)
+    monkeypatch.setattr(planning_routes, "make_llm_client", make_client)
     settings = configured_settings()
     with planning_app(settings) as application, TestClient(application):
 
