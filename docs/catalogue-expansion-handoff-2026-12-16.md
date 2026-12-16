@@ -1,69 +1,133 @@
-# Catalogue expansion: result and handoff
+# Catalogue expansion: what changed and what happens next
 
-**Ready: 300 source-reviewed products are in shared Neon.** The original 80 were renewed in English, and 220 were added across existing and additional categories. There are 277 IKEA and 23 JYSK products, 20 categories, 112 families and 55 exact variant groups. [Product list, counts and sources](../data/catalogue/student-room-2026-12-16/README.md).
+**300 products are published in shared Neon, the app's database: the original 80 plus
+220 additions.** The running app already reads the compatible data. The implementation
+PRs [#91](https://github.com/SomethingGenAI/RoomCraft/pull/91),
+[#92](https://github.com/SomethingGenAI/RoomCraft/pull/92) and
+[#93](https://github.com/SomethingGenAI/RoomCraft/pull/93) are still open.
 
-“Source-reviewed” means AI-assisted checks of exact articles, measurements, parts and manuals. It does not mean a human approved the source or tested physical furniture. Nam approved expanding beyond the proposal's 80–120 range for development testing; no KPI claim is added.
+**Not live yet:** image-plus-text retrieval, the simpler wall-fixing policy and 90 further
+products. Those are described below; they are not completed features of this PR.
 
-| Result | Current state |
-| --- | --- |
-| Prepared and source-reviewed final selections | 300; incomplete research candidates do not count |
-| Eligible for self-transport | 300 at the recorded date; selected-store stock unconfirmed |
-| Eligible for delivery to 80331 | 249; unknown delivery or unavailable stock excludes the rest |
-| Published catalogue, media and image vectors | 300 each, atomically imported and read back from Neon |
-| Image-plus-text vectors | 300 generated and staged; compatible reader deployment and Thanh review pending |
-| Storage | 16 chests and one shelf, requiring a confirmed suitable fixing wall |
-| Wardrobes | 0; installation/movement/purchase evidence remains incomplete |
+## Before and now
 
-Both HAUGA wardrobes stay excluded at Nam's request: their pages and manuals disagree about supplied screws/plugs. KLEPPSTAD lacks bounded installed/operating geometry. ALEX and other moving furniture remain research-only where travel is unknown. Core alternatives filled the total; the original storage distribution was not achieved. [Support and limits](furniture-support.md).
+| Area | Before | Delivered now and why it helps |
+| --- | --- | --- |
+| Furniture | 80 products, 18 categories | 300 products, 20 categories: 277 IKEA and 23 JYSK. More sizes/prices give the planner more alternatives when furniture does not fit. |
+| English | Mostly German names and colours | English display text for all 300, including the original 80. Exact IKEA Germany English articles are used where available; German-market prices and original evidence are preserved. |
+| Photos/variants | Existing photo flow for the smaller catalogue | Exact product/photo references for all 300 and 55 variant groups. A colour choice stays linked to its own photo, price and measurements. No UI redesign. |
+| Maintenance | Collection and import scripts already existed | Extended exact-article/English parsing and repeatable imports. Future updates reuse those scripts; this is not a scheduled automatic refresh. |
+| Storage | No eligible shelves or chests | 16 chests and one shelf, but no usable wardrobe. Current backend confirmation requirements still prevent normal UI use of those 17 storage products. |
 
-## One flow
+[Product list and sources](../data/catalogue/student-room-2026-12-16/README.md).
+There are 112 families; product counts include exact colour/size/configuration variants.
+Source review was AI-assisted, not physical or human approval.
 
-A user describes a light Scandinavian room. The existing Gemini query embedding retrieves real catalogue products; Like/Pass feedback changes the next suggestions. Every colour choice has its own product ID, source photo, price and geometry. Furnish sends the selection through the existing agent/solver flow. Code checks current source eligibility, placement, access and the complete budget before releasing a plan. A failed check returns no verified plan.
+At the recorded date, **249 products were eligible for delivery to postcode 80331**.
+All 300 were eligible for self-transport planning, with selected-store stock unconfirmed.
+The other delivery exclusions concern stock or delivery evidence. Each proposed room plan
+still needs its own fit, access and budget checks.
 
-The deployed app reads the expanded image-only bundle. English names and exact photos are available through the existing classroom mode; photo rights remain unconfirmed. This pass changes no frontend source or design.
+## Embeddings: before, live now and prepared
 
-The enriched recipe embeds each image with sourced name, category, colour, configuration, attributes and available material/description text. Existing cosine search supports both recipes; they must not be mixed. The registered 18 provisional development queries favour image+text: precision@5 **64.71% → 68.24%**, category recall **92.86% → 100%**. The wardrobe query cannot be scored without products. These AI labels are not human style ratings. Suggested next step: Thanh reviews the evidence, then activate the enriched bundle after its reader deploys. He retains technical lead and may change or replace it.
+An embedding is a numeric representation used to compare a user's request with products.
+The query can be text even when the product representation comes only from its photo.
 
-## What B needs for anchored furniture
+- **Before:** live search used image-only embeddings for 80 products. Earlier image-plus-text
+  code and an 80-product experiment existed, but were not active in the app.
+- **Live now:** image-only search covers all **300 products**. The deployed improvement is
+  broader catalogue coverage; the retrieval method has not switched yet.
+- **Prepared:** another **300 embeddings combine image plus sourced English text**: name,
+  category, colour, configuration, attributes and available material/description information.
 
-Suggested review/takeover: Ishani (ani-ib), Dennis (Dennis8644) and Zishan (zishanchen), according to your existing roles. This is a handoff suggestion, not a new assignment. Nam owns the backend/data change; B owns the confirmation control in the existing UI.
+Why add text? The photo shows appearance; text makes product type, material and configuration
+more explicit. Both can help with a request such as “a light wooden desk.” Code still checks
+actual dimensions and price; similarity does not decide whether furniture fits.
 
-For an anchored chest or shelf, ask which wall can safely hold it and whether the user may fix it there. Send permission for that exact SKU in the existing room contract:
+On 18 registered development queries, relevant products among the top five results increased
+from **64.71% to 68.24%** on average. Coverage of requested categories within those relevant
+results increased from **92.86% to 100%**. The wardrobe query was unscorable because no usable
+wardrobe exists. The labels were provisional and AI-authored: this suggests an improvement,
+but is not a human style rating or final KPI. [Results](../data/catalogue/student-room-2026-12-16/dev-summary.json).
 
-~~~json
-{
-  "wall_anchor_permissions": [{
-    "id": "shelf_wall",
-    "wall": 0,
-    "offset_cm": 0,
-    "width_cm": 300,
-    "product_id": "ikea_40503546",
-    "permission_confirmed": true,
-    "suitability_confirmed": true
-  }]
-}
-~~~
+**Next:** deploy #92's compatible reader, then Thanh reviews whether to activate image-plus-text.
+Existing similarity search supports either recipe, with compatible product/query representations.
+Thanh keeps retrieval lead and may change or replace the approach.
 
-This example belongs to the authored 300 × 300 cm smoke room. Wall 0 runs from the first outline point to the second; offset and width describe the usable wall span. Values must come from the actual room and user confirmation. Do not set the booleans automatically. The product's existing planning_snapshot.wall_anchoring identifies its fixing requirement.
+## One user flow
 
-Without permission, the checker rejects the plan with ANCHOR_WALL_UNAVAILABLE. Where MISSING_ANCHOR_PERMISSION is reported, code explains: “Confirm a suitable fixing wall and permission for this item.” Changing a wall or permission requires a new check.
+A user enters room measurements, budget and “a light Scandinavian room.” Retrieval suggests
+real products; Like/Pass changes subsequent suggestions. Furnish passes product IDs through
+the existing agent/solver flow. Code checks source eligibility, placement, opening/access
+space and budget before releasing a verified plan. English names and exact photos come from
+the expanded database. This pass did not replace that flow or change frontend source/design.
 
-Suggested checks for B:
+## Next goal: 90 more products, reaching 390
 
-1. Browse an English product and switch a compatible colour. Confirm ID, photo and price change together; retain the existing unavailable-photo fallback.
-2. Select the shelf in the authored smoke room without permission: no verified plan. Add the confirmed suitable wall: placement can verify.
-3. Change/remove permission and recheck. Earlier verification must not remain current.
+The 300 total was achieved, but storage coverage fell short. Keep the existing products and
+fill the original category targets:
 
-No eligible wardrobe is provided yet, so the control initially enables the 17 storage products. Humans judge wall suitability and supply physical measurements, source-policy agreement, image rights and user testing.
+| Category | Now | Target | Add |
+| --- | ---: | ---: | ---: |
+| Wardrobes | 0 | 20 | 20 |
+| Shelves/bookcases | 1 | 32 | 31 |
+| Chests/cabinets | 16 | 32 | 16 |
+| Complete floor lamps | 15 | 20 | 5 |
+| Clothes rails, coat/shoe storage and stationary trolleys | 13 | 31 | 18 |
 
-## Evidence and practical limits
+Other category targets are met. These are **planned additions**, not published products.
+[Sol's paused goal](catalogue-coverage-follow-up-2026-12-16.md) covers source review, English,
+photos, embeddings, tests and Neon publication. HAUGA can be reconsidered under the new
+fixing-cost rule; KLEPPSTAD/ALEX still have geometry gaps. Missing opening distances or
+installed dimensions need evidence or an alternative product. Wardrobe requests remain
+unfulfillable from the current usable catalogue.
 
-- [Neon publication](../data/catalogue/student-room-2026-12-16/publication.json): both expected heads checked; 300 records/media/vectors read back. [Local PostgreSQL rehearsal](../data/catalogue/student-room-2026-12-16/local-postgres-rehearsal.json): both recipes, rollback and wrong-head rejection. Shared Neon was not used for rollback experiments.
-- [Deployed catalogue/Like-Pass](../data/catalogue/student-room-2026-12-16/deployed-catalogue-smoke.json): 249 delivery / 300 self-transport options/photos; eight sampled photos loaded and the passed item was replaced.
-- [Exact solver/checker smoke](../data/catalogue/student-room-2026-12-16/functional-smoke.json): bed/desk/chair plans in authored 500 × 400 and 300 × 330 cm rooms, verified cheaper substitutions and denied missing wall permission. Products were selected deterministically.
-- [Live agent smoke](../data/catalogue/student-room-2026-12-16/deployed-planning-smoke.json): compact request verified in about 17 seconds. An earlier unconstrained normal request returned “Selection conflicts with trusted requirements” and no plan. Retained for B/agent investigation; one success is not reliability evidence.
-- [Development comparison](../data/catalogue/student-room-2026-12-16/dev-summary.json): recipe-specific vectors, raw runs and provisional labels. No held-out evaluation or final K1–K6 result.
+## B handoff: the wall control is no longer requested
 
-Observations expire under the existing 30-day policy or earlier explicit deadlines. Renew through the [collector/operator](catalogue-operator.md), review changed facts and publish against actual database heads. Successful downloads do not guarantee future access or permission. Credentials and raw cached images/PDFs remain outside Git.
+**Why the earlier request changed:** the backend currently expects confirmation that drilling
+is permitted and the wall suits the exact item. The UI has no control for supplying it.
+Nam now assumes suitable fixing is possible on ordinary supported wall sections and excludes
+small separately purchased wall screws/plugs from the budget. **B therefore no longer needs
+to collect that confirmation, build a replacement prompt or auto-confirm fields.**
 
-Review requested from Thanh (SaiThanhma) and Luis (LuisL02). Nam (namtran3103) requested a read-through role too; GitHub cannot request author self-review. Human/team approval remains pending.
+**The backend change is still planned.** Until it ships, the existing confirmation requirement
+remains. Nam/A will update planning and verification together. Furniture must still stand
+against a valid wall section, avoid doors/windows/obstacles and reserve its installed and
+opening space. Furniture, other required components and delivery remain in the budget.
+No new UI wording or controls are requested.
+
+Suggested help according to existing roles, not new assignments:
+
+- **Nam / A:** implement the backend simplification, add/publish the furniture and keep
+  documentation and Linear current.
+- **Thanh (SaiThanhma):** lead retrieval and review image-plus-text activation.
+- **Ishani (ani-ib), Dennis (Dennis8644), Zishan (zishanchen) / B:** after backend deployment,
+  help check storage in the existing Picks → Furnish flow and that names/photos/colours match
+  the product IDs. No wall-control implementation is requested.
+- **Luis (LuisL02) and Thanh:** review the stack; **Nam (namtran3103)** is included for read-through.
+  GitHub cannot request an author's review of their own PR.
+
+Merge #91 into main, then retarget/recheck #92 against main; after #92 merges, do the same
+for #93. This does not claim that any of these PRs or the follow-up has already merged.
+
+## Checks and limits
+
+- [Database checks](../data/catalogue/student-room-2026-12-16/local-postgres-rehearsal.json):
+  local imports, rollback and rejection of outdated expected versions.
+  [Neon receipt](../data/catalogue/student-room-2026-12-16/publication.json): all 300 products,
+  photo records and compatible vectors were published and read back together.
+- [Browser/API checks](../data/catalogue/student-room-2026-12-16/deployed-catalogue-smoke.json):
+  expected catalogue counts, eight sampled photos loaded and Pass replaced a suggestion.
+- [Authored room checks](../data/catalogue/student-room-2026-12-16/functional-smoke.json):
+  compact/normal bed–desk–chair plans and cheaper replacements verified. Missing wall permission
+  was rejected under the current policy; that result does not test the planned simplification.
+- [Live agent checks](../data/catalogue/student-room-2026-12-16/deployed-planning-smoke.json):
+  a compact request verified in about 17 seconds. A normal-room request was rejected with
+  “Selection conflicts with trusted requirements”; that agent-flow investigation remains open.
+- Recorded full checks: **4,309 Python tests passed, 50 environment-dependent skips; 338 web
+  tests passed**, plus build/lint/schema checks. These documentation edits are not a new software run.
+
+Facts expire after 30 days or an earlier recorded deadline. Use the [operator workflow](catalogue-operator.md)
+to refresh, review and republish; downloading alone does not update Neon. Photos use the existing
+password-protected classroom mode; rights and source-policy agreement remain open. Human/physical
+validation is pending. No final KPI result is claimed.

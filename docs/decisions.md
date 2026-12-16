@@ -1531,3 +1531,23 @@ The cumulative paid API allowance for this pass is €10, including embedding co
 smoke calls and retries. Thanh retains retrieval leadership. Compatible vector recipes must
 stay separate; an enriched recipe needs recorded development evidence and a compatible
 deployed reader before promotion. No provider migration or held-out evaluation is included.
+
+## 16 December 2026 — catalogue coverage follow-up policy
+
+**Approved by Nam for the next pass; not implemented yet.** The published 300 meet the
+total target but miss five category targets. Preserve them and aim to add 90: 20 wardrobes,
+31 shelves/bookcases, 16 chests/cabinets, five floor lamps and 18 clothes/coat/shoe storage
+or stationary trolleys, reaching 390. See the [follow-up plan](catalogue-coverage-follow-up-2026-12-16.md).
+
+Nam puts wall suitability and drilling permission outside the planning scope: assume
+suitable fixing on ordinary supported wall sections. This supersedes the previous demand
+for B's wall-confirmation control. Implement it as a planning assumption, not a claim that
+the user confirmed a wall. Preserve required wall placement, door/window/obstacle checks,
+documented permanent installed space and opening/access clearances. Unknown required
+geometry is not zero, and temporary assembly space remains outside permanent clearance.
+
+Separately purchased small wall screws/plugs are excluded from the budget; furniture,
+other required components and delivery remain included. Fixing-inclusion conflicts alone
+no longer exclude a candidate, allowing HAUGA to be reassessed. Retain original source
+facts and manufacturer requirements. Nam requests no new UI messaging, labels or controls;
+record this scope in technical documentation. Catalogue expansion is not final KPI evidence.

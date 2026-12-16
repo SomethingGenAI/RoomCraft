@@ -25,7 +25,7 @@ The [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) c
 | Chests / floor-standing shelf | 16 / 1 |
 | Wardrobes | 0 — source/installation gaps |
 
-The 17 anchored storage products require exact room wall permission and suitability. B must expose that confirmation before these are usable in the normal workflow. Both HAUGA wardrobes remain excluded at Nam's request; KLEPPSTAD and ALEX retain mechanical/source gaps. English names and photos refer to exact variants. Classroom photos load through the existing shared-password mode; rights remain unconfirmed. Historical 80-product input files are retained unchanged.
+The current backend still requires wall permission/suitability for the 17 anchored storage products. Nam has approved replacing that requirement with an assumption of suitable fixing, so B is no longer asked to build a confirmation control. This backend change is [planned, not implemented](catalogue-coverage-follow-up-2026-12-16.md). Both HAUGA wardrobes remain outside the published catalogue and will be reassessed; KLEPPSTAD and ALEX retain mechanical/source gaps. English names and photos refer to exact variants. Classroom photos load through the existing shared-password mode; rights remain unconfirmed. Historical 80-product input files are retained unchanged.
 
 Required separately purchased bed components are included. A source-checked use configuration
 can restrict a product to fixed, unstacked or otherwise explicitly bounded use; its
