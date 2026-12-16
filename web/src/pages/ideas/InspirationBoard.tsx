@@ -1,6 +1,21 @@
+import { useState } from 'react'
 import { inspirations, type Inspiration, type InspirationPalette } from './inspirations'
 
 export type StyleVotes = Record<string, 'like' | 'pass'>
+
+/**
+ * Shows a real room photo from /public/inspirations/<id>.jpg when present, and
+ * falls back to the generated scene otherwise. Add royalty-free photos (e.g.
+ * Unsplash/Pexels) under web/public/inspirations/ to replace the generated art;
+ * no code change is needed. See web/public/inspirations/README.md.
+ */
+function InspirationScene({ item }: { item: Inspiration }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <InspirationArt palette={item.palette} layout={item.layout} />
+  return <img className="inspo-photo" src={`/inspirations/${item.id}.jpg`}
+    alt={`A ${item.style.toLowerCase()} room: ${item.title.toLowerCase()}`} loading="lazy"
+    onError={() => setFailed(true)} />
+}
 
 /** Original, generated room scenes (not stock photos) so each style reads at a glance. */
 function InspirationArt({ palette, layout }: { palette: InspirationPalette; layout: number }) {
@@ -73,7 +88,7 @@ function InspirationCard({ item, vote, onVote }: {
   return (
     <article className={`inspo-card${vote ? ` inspo-${vote}` : ''}`} aria-label={`${item.title}, ${item.style}`}>
       <div className="inspo-art-frame">
-        <InspirationArt palette={item.palette} layout={item.layout} />
+        <InspirationScene item={item} />
         <span className="inspo-tag">{item.style}</span>
       </div>
       <div className="inspo-body">

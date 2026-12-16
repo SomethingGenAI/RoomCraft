@@ -1319,3 +1319,7 @@ The three-way toggle (Style pills, Room styles, Furniture likes) now sits at the
 ### 2026-12-16: ROO-142 Room-style inspiration board and toggle redesign (pending team decision)
 
 The Room preferences toggle is now a segmented control (Style pills / Room styles / Furniture likes). Room styles shows ~20 hardcoded inspiration tiles across five styles (Scandinavian, Minimal, Industrial, Cosy, Bohemian), each likeable or dislikeable like the furniture cards. The tile art is original SVG generated from each style palette, not stock or retailer photography, so it carries no image rights; licensed photos can replace it later without changing the data shape. Liking a tile also selects its style (`wishes.style`), so likes feed the existing furniture suggestions. Votes are stored locally in `wishes.styleVotes` (intake only, not yet a separate solver input). Furniture likes keep the existing catalogue cards and their like/pass wiring. Still a prototype for the team to decide on.
+
+### 2026-12-16: ROO-142 inspiration photos wiring and step-bar spacing
+
+The Room styles tiles now use a real photo from `web/public/inspirations/<id>.jpg` when present and fall back to the generated SVG scene otherwise, so licensed royalty-free room photos can be dropped in without code changes (see that folder README). Real photos are not committed from the build environment; the team supplies them. The planning step bar now distributes evenly across the full width for any number of steps (fixes the trailing gap left after the Picks step was removed).
