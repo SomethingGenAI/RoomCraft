@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { useState } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import IdeasPage from './IdeasPage'
+import { createPicks } from '../picks/picks'
 import { emptyWishes, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from './wishes'
 
 afterEach(cleanup)
@@ -107,4 +108,29 @@ test('ignores whitespace-only wishes and keeps text literal, including markup an
   const log = screen.getByRole('log')
   expect(log.querySelector('img')).toBeNull()
   expect(log.querySelector('p')?.textContent).toBe('<img src=x onerror=alert(1)>\nWarm wood')
+})
+
+test('switches the Room preferences view between style pills, room styles and furniture likes', () => {
+  const onChange = vi.fn()
+  render(<IdeasPage wishes={{ ...emptyWishes(), budget: '700', style: 'Minimal' }} onChange={onChange} picks={createPicks()} onPicksChange={vi.fn()} />)
+  const modes = screen.getByRole('group', { name: 'Preferences view' })
+  expect(within(modes).getByRole('button', { name: 'Style pills' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Industrial' }))
+  expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ style: 'Industrial' }))
+
+  fireEvent.click(within(modes).getByRole('button', { name: 'Furniture likes' }))
+  expect(screen.getByRole('article', { name: 'Lounge chair' })).toBeInTheDocument()
+  expect(screen.getByLabelText('Furniture budget (€)')).toHaveValue(700)
+
+  fireEvent.click(within(modes).getByRole('button', { name: 'Room styles' }))
+  expect(screen.getByText('Room style inspiration photos are not available yet.')).toBeInTheDocument()
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+})
+
+test('asks for a budget before showing furniture likes', () => {
+  render(<IdeasPage wishes={emptyWishes()} onChange={vi.fn()} picks={createPicks()} />)
+  fireEvent.click(screen.getByRole('button', { name: 'Furniture likes' }))
+  expect(screen.getByText('Enter a furniture budget to see suggestions.')).toBeInTheDocument()
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
 })

@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import PicksPage from '../picks/PicksPage'
+import type { Pick } from '../picks/picks'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, roomStyles, wishCategories, type WishCategory, type WishesDraft } from './wishes'
 import './ideas.css'
 
@@ -14,10 +16,25 @@ function IdeasIcon({ name }: { name: keyof typeof icons }) {
   return <svg className="ideas-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]} /></svg>
 }
 
-export default function IdeasPage({ wishes, onChange }: {
+const modes = [
+  { id: 'style', label: 'Style pills' },
+  { id: 'rooms', label: 'Room styles' },
+  { id: 'furniture', label: 'Furniture likes' },
+] as const
+
+type Mode = typeof modes[number]['id']
+
+export default function IdeasPage({ wishes, onChange, picks = [], onPicksChange, loading = false, error = '', onRetry }: {
   wishes: WishesDraft
   onChange: (wishes: WishesDraft) => void
+  picks?: Pick[]
+  onPicksChange?: (picks: Pick[]) => void
+  loading?: boolean
+  error?: string
+  onRetry?: () => void
 }) {
+  // Style pills stay the default view; furniture likes are one tap away.
+  const [mode, setMode] = useState<Mode>('style')
   const wishList = useRef<HTMLDivElement>(null)
   const composer = useRef<HTMLTextAreaElement>(null)
   const previousWishCount = useRef(wishes.messages.length)
@@ -26,6 +43,7 @@ export default function IdeasPage({ wishes, onChange }: {
   const wishLimit = wishes.messages.length >= MAX_WISHES
   const wishTooLong = text.length > MAX_WISH_LENGTH
   const canAddWish = !!text && !wishLimit && !wishTooLong
+  const budgetMissing = budgetCents(wishes.budget) === null
 
   let wishHelp = 'Describe it in your own words.'
   if (wishLimit) wishHelp = `Limit of ${MAX_WISHES} wishes reached. Remove one to add another.`
@@ -95,14 +113,21 @@ export default function IdeasPage({ wishes, onChange }: {
 
       <section className="ideas-preferences" aria-label="Planning preferences">
         <div className="ideas-panel-head"><strong>Room preferences</strong></div>
-        <fieldset>
+        <div role="group" aria-label="Preferences view" className="picks-modes">
+          {modes.map(({ id, label }) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
+        </div>
+        {mode === 'style' && <fieldset>
           <legend>How should it feel? <small>Choose one</small></legend>
           <p>Pick the direction that feels most like you.</p>
           <div className="ideas-options">{roomStyles.map(style => (
             <button type="button" key={style} aria-pressed={wishes.style === style}
               onClick={() => onChange({ ...wishes, style })}><IdeasIcon name="check" />{style}</button>
           ))}</div>
-        </fieldset>
+        </fieldset>}
+        {mode === 'rooms' && <p className="picks-empty">Room style inspiration photos are not available yet.</p>}
+        {mode === 'furniture' && (budgetMissing
+          ? <p className="picks-empty">Enter a furniture budget to see suggestions.</p>
+          : <PicksPage picks={picks} onChange={onPicksChange ?? (() => {})} loading={loading} error={error} onRetry={onRetry} />)}
         <div className="ideas-budget">
           <label htmlFor="furniture-budget">Furniture budget (€)</label>
           <div className="ideas-money"><span aria-hidden="true">€</span>

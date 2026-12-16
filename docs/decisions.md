@@ -1311,3 +1311,7 @@ Dennis approved restoring the Furnish verification status beside the left-aligne
 ### 2026-12-15: ROO-142 Picks mode toggle (v1 prototype, pending team decision)
 
 The Picks step has a three-way toggle at the top: Style pills, Room styles and Furniture likes. Furniture likes keeps the existing product cards and stays the default. Style pills reuse the room style options from Ideas and write the same `wishes.style` value. Room styles shows a placeholder until inspiration photos and the swipe interaction exist. Still open for the team: continuous swiping that keeps updating the preference vector, whole room style likes, and whether optional likes should stay on the Picks step. This is a prototype for the team to decide on, not a decision.
+
+### 2026-12-16: ROO-142 Picks moved into Room preferences (pending team decision)
+
+The three-way toggle (Style pills, Room styles, Furniture likes) now sits at the top of Room preferences on the Ideas step. Furniture likes shows the product cards there, so the separate Picks step is removed. Catalogue picks load from the Ideas step once the budget is valid, and Start furnishing moves to Furnish. Picks still feed the Furnish step and its colour choices. Budget and must-haves stay visible below the toggle. This is a prototype for the team to decide on; the Picks step removal is not yet a team decision.

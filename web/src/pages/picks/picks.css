@@ -37,7 +37,4 @@
 .picks-modes { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-self: start; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
 .picks-modes button { padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; cursor: pointer; }
 .picks-modes button[aria-pressed=true] { background: var(--accent); color: white; }
-.picks-styles { display: flex; flex-wrap: wrap; gap: 8px; }
-.picks-styles button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: white; font-size: 14px; cursor: pointer; }
-.picks-styles button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
 .picks-empty { color: var(--muted); font-size: 14px; }
