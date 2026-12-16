@@ -354,6 +354,34 @@
       ],
       "role": "Existing main image/text development vectors, descriptors, receipts and reports.",
       "validation": "File/envelope inventory here; source/model/hash and development scoring contracts remain in feature tests. No human review, production promotion or final KPI claim."
+    },
+    {
+      "id": "student-room-300",
+      "activate_when": "student-room-2026-12-16/catalogue.json",
+      "files": [
+        "student-room-2026-12-16/README.md",
+        "student-room-2026-12-16/catalogue.json",
+        "student-room-2026-12-16/delivery-source.json",
+        "student-room-2026-12-16/deployed-catalogue-smoke.json",
+        "student-room-2026-12-16/deployed-planning-smoke.json",
+        "student-room-2026-12-16/dev-queries.json",
+        "student-room-2026-12-16/dev-registration.json",
+        "student-room-2026-12-16/dev-summary.json",
+        "student-room-2026-12-16/functional-smoke.json",
+        "student-room-2026-12-16/image-report.json",
+        "student-room-2026-12-16/image-run.json",
+        "student-room-2026-12-16/image-vectors.json",
+        "student-room-2026-12-16/local-postgres-rehearsal.json",
+        "student-room-2026-12-16/media.json",
+        "student-room-2026-12-16/native-price-receipts.json",
+        "student-room-2026-12-16/profile-report.json",
+        "student-room-2026-12-16/profile-run.json",
+        "student-room-2026-12-16/profile-vectors.json",
+        "student-room-2026-12-16/publication.json",
+        "student-room-2026-12-16/review.json"
+      ],
+      "role": "Source-reviewed 300-product expansion, exact English media/variants, both real embedding recipes and registered provisional development evidence. Historical80 inputs remain unchanged.",
+      "validation": "File/envelope inventory; exact Pydantic catalogue/media/vector joins, dated eligibility and freshness in test_student_room_catalogue.py. No human/physical/KPI or image-rights approval."
     }
   ]
 }

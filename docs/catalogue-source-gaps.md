@@ -1,4 +1,10 @@
-# Storage and photo follow-up — 2 December 2026
+# Storage and photo follow-up
+
+**16 December 2026:** [300 reviewed products](../data/catalogue/student-room-2026-12-16/README.md) are published in shared Neon: the original 80 renewed in English plus 220 additions. There are 277 IKEA / 23 JYSK products, 20 categories, 112 families and 55 exact variant groups. All 300 are eligible for self-transport at the recorded date; 249 are eligible for delivery to 80331. Source review is automated, not human or physical approval. No wardrobe is eligible yet. The 17 anchored storage products require a suitable confirmed wall; B's confirmation control remains pending.
+
+The deployed app reads the expanded image-only bundle and its photos. All 300 image-plus-English-text vectors are also prepared; recipe v2 remains staged until its compatible reader deploys and Thanh reviews it. Photo rights remain unconfirmed under the existing password-protected classroom mode. [Evidence and suggested handoff](catalogue-expansion-handoff-2026-12-16.md) distinguish implemented data from remaining B/human work.
+
+## Historical review — 2 December 2026
 
 Nam’s current feedback goal covers backend/catalogue work; B retains frontend wiring.
 This review preserves the working 80 selections. No new storage product or photo permission

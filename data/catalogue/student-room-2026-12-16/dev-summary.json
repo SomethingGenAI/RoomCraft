@@ -1,0 +1,1 @@
+{"accounted_total_eur": "0.0897035145", "image_category_recall_at_k": 0.9285714285714286, "image_precision_at_k": 0.6470588235294118, "products": 300, "profile_bundle_id": "sha256:941323aa2eff1f5344e750537336a4219d75b94aad5c727dbad4b3d0a1660590", "profile_category_recall_at_k": 1.0, "profile_precision_at_k": 0.6823529411764706, "status": "provisional_dev_comparison_not_promoted"}

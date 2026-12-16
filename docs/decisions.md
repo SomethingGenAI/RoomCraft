@@ -1505,3 +1505,29 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+## 16 December 2026 — catalogue expansion
+
+Nam approved a target of 300 reviewed products, adding 220 across existing room-furniture
+categories and storage, with around 25 suitable second-retailer products. This expands the
+proposal’s 80–120 catalogue range to support testing; it adds no product feature or KPI claim.
+Existing and new display text uses the exact article’s official IKEA Germany English source
+where available. German-market commercial facts and original evidence are retained.
+
+For reviewed fixed open shelves, use the existing provisional 60 cm front approach. For
+reviewed chests, add that same human allowance to the exact sourced drawer opening distance,
+rounding outward to whole centimetres. Neither rule supplies missing mechanical measurements.
+A narrow, source-supported wall-contact configuration may use a fixed gap; it must retain
+the supplied fixing requirements and exact room permission/suitability checks. Temporary
+assembly space is excluded. Unknown permanent projections and incomplete fixing purchases
+remain exclusions. This is an engineering assumption awaiting physical/human review.
+
+B owns the wall-confirmation control; this pass changes backend/data and generated contracts,
+without frontend source/design edits. Self-transport may use checked product cost and fit
+while clearly reporting unconfirmed store stock. Unknown delivery prices are not treated
+as free. Prepared, reviewed, eligible, published and embedded counts are reported separately.
+
+The cumulative paid API allowance for this pass is €10, including embedding comparisons,
+smoke calls and retries. Thanh retains retrieval leadership. Compatible vector recipes must
+stay separate; an enriched recipe needs recorded development evidence and a compatible
+deployed reader before promotion. No provider migration or held-out evaluation is included.

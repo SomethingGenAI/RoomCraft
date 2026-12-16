@@ -7,18 +7,7 @@ or whole apartments, acoustics.
 
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
-Current state: the shared schema, solver/checker/recovery and database → Picks → Furnish
-flow are implemented, including planning/manual-check endpoints and selected-item clearance
-preview (see `docs/live-catalogue.md`). The catalogue contains 80 products and 21 variant groups;
-the current 80331 delivery observation finds 78 eligible. Source assertions are automated:
-human source/use and physical review remain at 0, and all 80 unconfirmed photo grants withhold
-display URLs. Image+text vectors/dev comparison are implemented but unpromoted; live retrieval
-remains image-only. A bounded real Gemini/Neon generation passed fit/access/budget in a synthetic
-room; a later pinned cheaper edit kept the pin but failed cheaper intent. Human review, edit-intent
-follow-up and final KPI evaluation remain open. Development/freeze/benchmark tooling, the isolated
-LLM-only baseline and gated final/reporting tools are included; the required measured-room
-held-out set is not prepared or frozen. Optional Feng Shui spatial preferences are implemented in
-the solver but stay outside the active app.
+Current state: the shared schema, solver/checker/recovery and database → Picks → Furnish flow are implemented. Shared Neon contains 300 source-reviewed products across 20 categories and 55 variant groups (16 December: 300 self-transport /249 delivery at 80331). All original 80 products were renewed in English. Exact photos are visible in the password-protected classroom mode; rights remain unconfirmed. Source review is automated, with human/physical validation pending. No wardrobe is eligible; 17 anchored storage products require B's suitable-wall confirmation. Both 300-vector recipes exist; live retrieval remains image-only until the compatible v2 reader deploys and Thanh reviews promotion. Development evidence is not final KPI evidence. See docs/catalogue-expansion-handoff-2026-12-16.md. No new frontend controls are included in the expansion.
 Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources

@@ -20,12 +20,29 @@ historical successful fetch. There is no configured official IKEA partner integr
 | Permitted saved page | Existing IKEA/JYSK parsers accept exact HTML/DOM with URL, bytes/hash and actual capture time. A saved page supplies no scraping/photo-use grant. |
 | Existing direct HTTPS acquisition | Bounded operator batches retain receipts and stop on denials. Keep existing limits; source-method decision remains open. See [the command](../data/catalogue/refresh.md#existing-bounded-acquisition-command). |
 | Website stock response | Existing IKEA parser validates SKU/item type/postcode and keeps the provider timestamp. Current stock coverage is 80331; country delivery tariffs do not establish wider stock. |
-| Second retailer | JYSK parser exists but no current product uses it; XXXLutz/mömax have no configured adapter/feed. Thanh/ROO-106 selects a permitted source and validates its fields. |
+| Second retailer | JYSK parser supplies 23 published self-transport products; delivery evidence remains incomplete; XXXLutz/mömax have no configured adapter/feed. Thanh/ROO-106 selects a permitted source and validates its fields. |
 
 Luis owns ROO-35 operation/cadence/source-policy coordination; Nam maintains this operator
 integration. Thanh leads embedding inputs/models/storage/retrieval and may replace the
 recipe. The [source-method disagreement](decisions.md#retailer-access-review-2-december-2026)
-remains open. This pass operates existing/authored evidence and makes no live source call.
+remains open. The 16 December expansion used bounded live HTTP acquisition and saved exact-source review; no unattended scheduler or guaranteed access is claimed.
+
+## Collect exact articles before review
+
+The expansion adds a small helper to the existing acquisition workflow. A manifest lists exact articles. It retains German product/stock facts, obtains official same-article IKEA Germany English text where available, captures exact image bytes and relevant manuals, and prepares unapproved records. JYSK translations retain original evidence and a translation label.
+
+~~~json
+{"postal_code":"80331","items":[{"retailer":"ikea_de","variant":"90493955","category":"desk","url":"https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/","item_type":"ART"}]}
+~~~
+
+~~~sh
+uv run python -m roomcraft_api.catalogue_collect exact-articles.json .roomcraft-cache/collection/run-001
+uv run python -m roomcraft_api.catalogue_collect exact-articles.json .roomcraft-cache/collection/run-001 --resume
+~~~
+
+A batch has at most 20 articles, fetched sequentially with existing pacing/limits. The optional private --stock-client-file supplies the website's normal public stock-client identifier; no credential belongs in a manifest. Saved successes are reused on resume. Denials, Retry-After, changed article redirects and incomplete captures stop acquisition for inspection. Chrome remains a fallback. Repeated batches worked during this expansion; this does not guarantee future access or establish source-use permission.
+
+Complete source/manual/parts/use review before eligibility. The collector cannot approve or import. Changed structure requires matching media and vectors; price renewal cannot invent geometry. Continue through operator review/export/publication below. [300-product evidence and limits](catalogue-expansion-handoff-2026-12-16.md).
 
 ## One update, beginning to end
 

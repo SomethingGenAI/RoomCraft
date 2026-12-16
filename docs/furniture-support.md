@@ -1,6 +1,6 @@
 # Furniture support and future category coverage
 
-Current as of **4 December 2026**. This guide covers furniture for bedrooms, study areas
+Current as of **16 December 2026**. This guide covers furniture for bedrooms, study areas
 and living/dining spaces within the existing **one-room** scope. The category ideas apply
 to IKEA and other retailers; they are not approvals of particular products.
 
@@ -11,33 +11,27 @@ eligibility. See the [detailed solver rules](../solver/README.md).
 
 ## What is available now
 
-The imported catalogue for the database → Picks → Furnish flow contains **80 selections
-across 18 categories and 21 variant groups**. The current delivery observation finds **78 eligible
-at 80331**. Source extraction and recorded review assertions are automated; completed human
-source/use and physical review remain **0**. All 80 photo grants remain unconfirmed, so display
-URLs are withheld. See the [complete product list and rules](../data/catalogue/expanded-beta.md).
-These extend the [earlier 20-selection beta](https://github.com/SomethingGenAI/RoomCraft/blob/4f4fa68/data/catalogue/alternatives-beta.md); that
-dated catalogue and its exact-basket quotes remain separate evidence. Counts describe
-the imported snapshot and a dated eligibility assessment, not every research candidate in
-`data/catalogue/candidates/` or continuous stock availability. Self-transport exists in the
-backend/separate demo with unconfirmed store stock; the active UI uses 80331, delivery and
-`catalogue_default` bed access.
+The [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) contains **300 source-reviewed products**, 20 categories and 55 exact variant groups. Source review is automated; human source/use and physical validation remain pending. Self-transport has 300 eligible options with unconfirmed store stock; delivery to 80331 has 249. Counts are dated observations. The active app still uses delivery to 80331; backend support does not imply a new UI control.
 
-| Current category | Selections |
+| Current category | Products |
 | --- | ---: |
-| Complete beds / desks / chairs | 6 / 6 / 8 |
-| Coffee tables / side tables / open-storage tables | 10 / 7 / 2 |
-| Sofas / armchairs / benches | 3 / 6 / 3 |
-| Stools / poufs / footstools | 3 / 2 / 3 |
-| Shoe racks / shoe-storage benches | 3 / 3 |
+| Complete beds / desks / chairs | 24 / 27 / 70 |
+| Coffee / side / open-storage tables | 29 / 32 / 2 |
+| Sofas / armchairs / benches | 21 / 27 / 3 |
+| Stools / poufs / footstools | 6 / 2 / 12 |
+| Shoe racks / shoe-storage benches | 3 / 5 |
 | Clothes rails / coat racks | 2 / 1 |
-| Complete floor lamps / stationary storage trolleys | 10 / 2 |
+| Complete floor lamps / stationary trolleys | 15 / 2 |
+| Chests / floor-standing shelf | 16 / 1 |
+| Wardrobes | 0 — source/installation gaps |
+
+The 17 anchored storage products require exact room wall permission and suitability. B must expose that confirmation before these are usable in the normal workflow. Both HAUGA wardrobes remain excluded at Nam's request; KLEPPSTAD and ALEX retain mechanical/source gaps. English names and photos refer to exact variants. Classroom photos load through the existing shared-password mode; rights remain unconfirmed. Historical 80-product input files are retained unchanged.
 
 Required separately purchased bed components are included. A source-checked use configuration
 can restrict a product to fixed, unstacked or otherwise explicitly bounded use; its
 `configuration_note` records a material restriction or difference from the retailer image.
 These recorded assertions are not human or physical validation, or a claim that every
-variant in a category is supported. The accepted 80-product target is integrated. Lamps include
+variant in a category is supported. The 300-product expansion is published. Lamps include
 full bulb packs and conservative complete envelopes; sockets, cable routes and light output remain outside
 the model. Storage carts are stationary with brakes engaged. ALEX travel remains unresolved.
 
@@ -112,7 +106,7 @@ becomes zero. Human allowance remains labelled assumed and requires its own poli
 All other product, directional, installation, source, price and fulfilment gates still
 apply. Four-facing wall/obstacle boundaries, operating and standing roof limits, a 60/59 cm
 corridor boundary and changed-input rejection are exercised by synthetic regression tests.
-Those tests do not activate a real storage product or validate its physical use.
+The new catalogue includes 17 anchored storage products. Authored tests enforce their wall permissions; physical use remains unvalidated.
 
 ## Floor-standing category candidates
 
@@ -165,8 +159,7 @@ Any future geometry, state or budget decision stays in code and its independent 
 
 ## Suggested order for A
 
-The earlier independent 20-selection goal remains completed. The 80-selection catalogue
-and database → Picks → Furnish flow are implemented. Human source/use and physical review,
+The earlier independent 20-selection goal remains completed. The 300-product catalogue is published; the existing database → Picks → Furnish flow consumes its compatible image-only bundle. Human source/use and physical review,
 edit-intent corrections and final evaluation remain open. Expanded room shapes, additional
 fulfilment choices and optional spatial scoring exist in the engine/separate demo; they do
 not imply corresponding controls in the active UI.
