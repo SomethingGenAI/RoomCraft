@@ -1533,5 +1533,15 @@ baseline records reported usage only. Adding boto3 moved `python-dateutil` from 
 2.9.0.post0 (botocore's pin). Production sets Gemini `LLM_PRICE_*`; remove them when
 switching production to Bedrock, or costs are logged at Gemini prices.
 
-Open: dev-set runs per tier against Gemini (pass rate, K6 time and cost) and the embedding
-comparison run, both before the PR leaves draft.
+Measured 16 December (dev sets, [results](../eval/results/provider-compare-2026-12-16/README.md)):
+planning on the budget tier matched Gemini case for case (7/8 verified, 3/3 adversarial safe)
+at 4.7 s and EUR 0.0014 median per plan, against 6.8 s and EUR 0.0055 for Gemini. Intake on
+the budget tier scored 80 % of fields against Gemini's 95 %, so budget alone does **not** pass
+the dev gate for intake; Sonnet 5.5 (balanced) scored 100 %. The same runs found that Claude
+5.5 models reject `temperature` (now left out for them, per model in the tier file), that
+Claude's structured output needs closed objects and no length limits (the Bedrock adapter
+rewrites the sent schema; Pydantic still validates the answer), and that Haiku 4.5, the budget
+fallback, needs Anthropic use-case details submitted for the account before it can be called.
+
+Open: which tier serves intake (and whether planning should use balanced too), the Haiku 4.5
+use-case form, and the embedding comparison run, all before the PR leaves draft.

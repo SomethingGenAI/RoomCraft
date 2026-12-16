@@ -6,6 +6,7 @@
       "pricing_name": "Claude Haiku 5.5",
       "route": "eu",
       "forced_tool_choice": true,
+      "accepts_temperature": false,
       "usd_per_mtok_input": "0.1100000000",
       "usd_per_mtok_output": "0.5500000000",
       "price_fetched": "2026-12-12"
@@ -24,6 +25,7 @@
       "pricing_name": "Claude Sonnet 5.5",
       "route": "eu",
       "forced_tool_choice": false,
+      "accepts_temperature": false,
       "usd_per_mtok_input": "2.2000000000",
       "usd_per_mtok_output": "11.0000000000",
       "price_fetched": "2026-12-12"
@@ -33,6 +35,7 @@
       "pricing_name": "Claude Opus 5.5",
       "route": "eu",
       "forced_tool_choice": false,
+      "accepts_temperature": false,
       "usd_per_mtok_input": "4.4000000000",
       "usd_per_mtok_output": "22.0000000000",
       "price_fetched": "2026-12-12"

@@ -193,7 +193,7 @@ def test_changed_vote_sent_twice_is_invalid_input_not_a_500(
 
 def test_missing_cost_settings_are_503_before_any_model_call() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(
-        _env_file=None, gemini_api_key="k", llm_attempt_reserve_eur=None
+        _env_file=None, llm_provider="gemini", gemini_api_key="k", llm_attempt_reserve_eur=None
     )
     try:
         reply = TestClient(app).post("/api/plans", json=body())

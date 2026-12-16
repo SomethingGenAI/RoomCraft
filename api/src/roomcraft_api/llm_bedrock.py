@@ -105,6 +105,43 @@ def bedrock_messages(contents: object) -> list[dict[str, Any]]:
     return out
 
 
+# Length and range keywords Claude's structured output rejects (minItems 0 and 1 are allowed).
+_UNSUPPORTED_SCHEMA_KEYS = frozenset(
+    {
+        "maxItems",
+        "minLength",
+        "maxLength",
+        "minimum",
+        "maximum",
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "multipleOf",
+    }
+)
+
+
+def closed_schema(schema: object) -> object:
+    """Copy of ``schema`` in the form Claude's structured output on Bedrock accepts.
+
+    Every object gets ``additionalProperties: false``; length and range limits are dropped.
+    The caller still validates the answer with its Pydantic model, which enforces those
+    limits, so this only changes the request format, not what is accepted.
+    """
+    if isinstance(schema, list):
+        return [closed_schema(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    closed = {
+        key: closed_schema(value)
+        for key, value in schema.items()
+        if key not in _UNSUPPORTED_SCHEMA_KEYS
+        and not (key == "minItems" and isinstance(value, int) and value > 1)
+    }
+    if closed.get("type") == "object" or "properties" in closed:
+        closed["additionalProperties"] = False
+    return closed
+
+
 def converse_request(
     contents: object, config: GenerationConfig | None, settings: Settings
 ) -> dict[str, Any]:
@@ -145,7 +182,10 @@ def converse_request(
         output["textFormat"] = {
             "type": "json_schema",
             "structure": {
-                "jsonSchema": {"schema": json.dumps(config.json_schema), "name": "answer"}
+                "jsonSchema": {
+                    "schema": json.dumps(closed_schema(config.json_schema)),
+                    "name": "answer",
+                }
             },
         }
     if settings.llm_thinking_level is not None:
@@ -250,6 +290,15 @@ class BedrockClient(LLMClient):
             if info is not None and info.forced_tool_choice:
                 choice = {"any": {}}
             params["toolConfig"] = {**params["toolConfig"], "toolChoice": choice}
+        info = model_info(model)
+        inference = params.get("inferenceConfig")
+        if (
+            info is not None
+            and not info.accepts_temperature
+            and inference
+            and "temperature" in inference
+        ):
+            params["inferenceConfig"] = {k: v for k, v in inference.items() if k != "temperature"}
         return self._sdk(timeout_s).converse(**params)
 
     def _parse(self, response: object) -> Parsed:

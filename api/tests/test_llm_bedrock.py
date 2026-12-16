@@ -97,7 +97,8 @@ def test_plain_prompt_is_one_user_turn_and_output_is_capped(
     )
     sent = runtime.sent[0]
     assert sent["messages"] == [{"role": "user", "content": [{"text": "hi"}]}]
-    assert sent["inferenceConfig"] == {"maxTokens": 2048, "temperature": 0.2}
+    # Claude 5.5 rejects temperature (measured 16 Dec), so it is left out for these models.
+    assert sent["inferenceConfig"] == {"maxTokens": 2048}
     assert (result.text, result.finish_reason, result.model) == ("OK", "STOP", HAIKU)
     assert (result.usage.prompt_tokens, result.usage.output_tokens) == (100, 20)
 
@@ -112,7 +113,8 @@ def test_json_schema_and_thinking_level_map_to_output_config(
     output = runtime.sent[0]["outputConfig"]
     assert output["effort"] == "low"
     assert output["textFormat"]["type"] == "json_schema"
-    assert output["textFormat"]["structure"]["jsonSchema"]["schema"] == '{"type": "object"}'
+    sent_schema = output["textFormat"]["structure"]["jsonSchema"]["schema"]
+    assert sent_schema == '{"type": "object", "additionalProperties": false}'
 
 
 @pytest.mark.parametrize(
@@ -292,3 +294,33 @@ def test_planning_route_builds_a_bedrock_client_by_default() -> None:
     client = planning_routes.get_plan_client(request, settings)
     assert isinstance(client, BedrockClient) and client.settings.llm_model == HAIKU
     client.close()
+
+
+def test_json_schema_is_sent_in_the_form_claude_accepts() -> None:
+    """Measured 16 Dec: Bedrock rejects open objects and maxItems in structured output."""
+    import json
+
+    from roomcraft_api.intake.service import response_schema
+
+    request = llm_bedrock.converse_request(
+        "x", GenerationConfig(json_schema=response_schema()), Settings(_env_file=None)
+    )
+    sent = json.loads(request["outputConfig"]["textFormat"]["structure"]["jsonSchema"]["schema"])
+
+    def nodes(node: object) -> list[dict]:
+        if isinstance(node, list):
+            return [n for item in node for n in nodes(item)]
+        if not isinstance(node, dict):
+            return []
+        return [node, *[n for value in node.values() for n in nodes(value)]]
+
+    objects = [n for n in nodes(sent) if n.get("type") == "object" or "properties" in n]
+    assert objects and all(n["additionalProperties"] is False for n in objects)
+    assert not any(llm_bedrock._UNSUPPORTED_SCHEMA_KEYS & n.keys() for n in nodes(sent))
+    assert "maxItems" in json.dumps(response_schema())  # the caller's schema is unchanged
+
+
+def test_temperature_is_kept_for_models_that_accept_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, runtime = make(monkeypatch, {HAIKU_45: [answer({"text": "OK"})]}, llm_model=HAIKU_45)
+    client.generate("hi", purpose="smoke", config=GenerationConfig(temperature=0.2))
+    assert runtime.sent[0]["inferenceConfig"]["temperature"] == 0.2

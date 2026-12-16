@@ -31,6 +31,9 @@ class ModelInfo(_Strict):
     route: Literal["eu", "google"]
     # False: the model rejects a forced tool choice, so tools are offered with "auto".
     forced_tool_choice: bool
+    # False: the model rejects a temperature ("deprecated for this model"), so none is sent and
+    # the provider default applies. Measured on Bedrock, 16 December 2026.
+    accepts_temperature: bool = True
     usd_per_mtok_input: Decimal | None
     usd_per_mtok_output: Decimal | None
     price_fetched: str | None

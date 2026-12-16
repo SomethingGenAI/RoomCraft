@@ -33,6 +33,7 @@ from roomcraft_api.config import REPO_ROOT, get_settings
 from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction
 from roomcraft_api.intake.service import IntakeFailed, run_intake
 from roomcraft_api.llm import JsonLLM, LLMError, LLMResult, ProviderJsonLLM
+from roomcraft_api.llm_tiers import model_info
 from roomcraft_schema import CatalogueFile
 
 DEV_SET = Path(__file__).parent / "dev" / "wish_intake.jsonl"
@@ -253,10 +254,12 @@ def main() -> int:
     cases = [json.loads(line) for line in DEV_SET.read_text(encoding="utf-8").splitlines()]
     result = score(run_case(case, intake, recorder) for case in cases)
     print(report(result))
+    info = model_info(settings.llm_model)
+    sent = info is None or info.accepts_temperature
     print(
         f"prompt {settings.wish_intake_prompt_version}, provider {settings.llm_provider}, "
         f"model {settings.llm_model}, "
-        f"temperature {settings.llm_temperature}"
+        f"temperature {settings.llm_temperature if sent else 'not sent (model default)'}"
     )
     if not result.usable:
         print("unusable run: every request failed", file=sys.stderr)
