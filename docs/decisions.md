@@ -1534,7 +1534,7 @@ deployed reader before promotion. No provider migration or held-out evaluation i
 
 ## 16 December 2026 — catalogue coverage follow-up policy
 
-**Approved by Nam for the next pass; not implemented yet.** The published 300 meet the
+**Approved by Nam; implementation is in progress on the follow-up branch and is not deployed.** The published 300 meet the
 total target but miss five category targets. Preserve them and aim to add 90: 20 wardrobes,
 31 shelves/bookcases, 16 chests/cabinets, five floor lamps and 18 clothes/coat/shoe storage
 or stationary trolleys, reaching 390. See the [follow-up plan](catalogue-coverage-follow-up-2026-12-16.md).
@@ -1551,3 +1551,12 @@ other required components and delivery remain included. Fixing-inclusion conflic
 no longer exclude a candidate, allowing HAUGA to be reassessed. Retain original source
 facts and manufacturer requirements. Nam requests no new UI messaging, labels or controls;
 record this scope in technical documentation. Catalogue expansion is not final KPI evidence.
+
+The follow-up uses independent checker version `independent-0.8.0` and server policy
+`check_policy_v2`. Solver and checker choose ordinary horizontal/vertical wall sections
+directly, preserving full attachment-side gaps, installed headroom and opening exclusions.
+Legacy room permission fields remain accepted but are not an eligibility prerequisite;
+the backend does not manufacture user confirmations. Earlier checker reports are rejected
+by the version check and the API policy identifier changes verification context.
+Boundary owners: Nam (A/backend/checker), Zishan/Ishani (B/application integration review).
+No frontend source, agent tool or geometry authority is changed.

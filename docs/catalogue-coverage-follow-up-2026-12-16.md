@@ -1,6 +1,6 @@
 # Catalogue coverage follow-up
 
-**Planned; implementation waits for Nam to resume with Sol.** Keep the 300 published products
+**Implementation in progress; Nam resumed with Sol on 16 December.** Keep the 300 published products
 and add 90 usable products to meet the original category targets: **390 total**. Counts below
 come from the [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) and
 the [original coverage table](catalogue-expansion-plan-2026-12-16.md).
