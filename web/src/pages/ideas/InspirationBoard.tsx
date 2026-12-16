@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { inspirations, type Inspiration, type InspirationPalette } from './inspirations'
 
 export type StyleVotes = Record<string, 'like' | 'pass'>
+
+/** How long the like/dislike confirmation stays before the next room appears. */
+const FEEDBACK_MS = 1500
 
 /**
  * Shows a real room photo from /public/inspirations/<id>.jpg when present, and
@@ -22,7 +25,6 @@ function InspirationArt({ palette, layout }: { palette: InspirationPalette; layo
   const { wall, floor, wood, accent, soft } = palette
   const shade = '#00000022'
   const scenes = [
-    // Sofa, rug, plant and framed art.
     <g key="0">
       <rect x="104" y="20" width="34" height="26" fill={soft} stroke={shade} />
       <ellipse cx="40" cy="104" rx="50" ry="9" fill={soft} />
@@ -34,7 +36,6 @@ function InspirationArt({ palette, layout }: { palette: InspirationPalette; layo
       <rect x="120" y="70" width="10" height="26" fill={wood} />
       <ellipse cx="125" cy="62" rx="18" ry="16" fill={accent} opacity="0.85" />
     </g>,
-    // Bed, headboard, rug and a lamp.
     <g key="1">
       <rect x="112" y="16" width="30" height="40" fill={soft} stroke={shade} />
       <rect x="18" y="98" width="96" height="14" rx="3" fill={soft} />
@@ -44,7 +45,6 @@ function InspirationArt({ palette, layout }: { palette: InspirationPalette; layo
       <rect x="120" y="60" width="6" height="36" fill={wood} />
       <ellipse cx="123" cy="52" rx="13" ry="10" fill={accent} opacity="0.85" />
     </g>,
-    // Shelving, desk and chair.
     <g key="2">
       <rect x="16" y="40" width="44" height="56" fill={wood} />
       <rect x="20" y="46" width="36" height="2" fill={shade} />
@@ -57,7 +57,6 @@ function InspirationArt({ palette, layout }: { palette: InspirationPalette; layo
       <rect x="131" y="79" width="5" height="18" fill={wood} />
       <rect x="96" y="74" width="26" height="22" rx="4" fill={accent} />
     </g>,
-    // Round table, two chairs and a pendant lamp.
     <g key="3">
       <rect x="77" y="14" width="4" height="22" fill={shade} />
       <path d="M68 36h22l-4 8H72z" fill={accent} />
@@ -79,53 +78,68 @@ function InspirationArt({ palette, layout }: { palette: InspirationPalette; layo
   )
 }
 
-function InspirationCard({ item, vote, onVote }: {
-  item: Inspiration
-  vote: 'like' | 'pass' | undefined
-  onVote: (next: 'like' | 'pass' | null) => void
-}) {
-  const disliked = vote === 'pass'
-  return (
-    <article className={`inspo-card${vote ? ` inspo-${vote}` : ''}`} aria-label={`${item.title}, ${item.style}`}>
-      <div className="inspo-art-frame">
-        <InspirationScene item={item} />
-        <span className="inspo-tag">{item.style}</span>
-      </div>
-      <div className="inspo-body">
-        <p className="inspo-title">{item.title}</p>
-        <div className="inspo-actions">
-          <button type="button" className="secondary" aria-pressed={disliked}
-            aria-label={`Dislike ${item.title}`} onClick={() => onVote(disliked ? null : 'pass')}>
-            {disliked ? 'Hidden' : 'Dislike'}
-          </button>
-          <button type="button" className="primary" aria-pressed={vote === 'like'}
-            aria-label={`Like ${item.title}`} onClick={() => onVote(vote === 'like' ? null : 'like')}>
-            {vote === 'like' ? 'Liked' : 'Like'}
-          </button>
-        </div>
-      </div>
-    </article>
-  )
-}
-
 export default function InspirationBoard({ votes, onVote }: {
   votes: StyleVotes
   /** Reports the vote and the inspiration's style, so the parent updates wishes once. */
   onVote: (id: string, vote: 'like' | 'pass' | null, style: string) => void
 }) {
-  const liked = inspirations.filter(item => votes[item.id] === 'like')
+  const [feedback, setFeedback] = useState<{ id: string; vote: 'like' | 'pass' } | null>(null)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
+
+  const likedCount = inspirations.filter(item => votes[item.id] === 'like').length
+  const votedCount = inspirations.filter(item => votes[item.id]).length
+  const item = feedback ? inspirations.find(entry => entry.id === feedback.id) : inspirations.find(entry => !votes[entry.id])
+
+  /** Record the vote now, hold the confirmation, then let the next room appear. */
+  function vote(entry: Inspiration, value: 'like' | 'pass') {
+    if (feedback) return
+    onVote(entry.id, value, entry.style)
+    setFeedback({ id: entry.id, vote: value })
+    timer.current = setTimeout(() => setFeedback(null), FEEDBACK_MS)
+  }
+
   return (
     <div className="inspo-board">
       <div className="inspo-head">
-        <p>Like the rooms that feel like you. We use your likes to steer the furniture suggestions.</p>
-        <p role="status" className="inspo-count">{liked.length} liked</p>
+        <p>Like the rooms that feel like you — one at a time. We use your likes to steer the furniture suggestions.</p>
+        <p role="status" className="inspo-count">{likedCount} liked</p>
       </div>
-      <div className="inspo-grid">
-        {inspirations.map(item => (
-          <InspirationCard key={item.id} item={item} vote={votes[item.id]}
-            onVote={next => onVote(item.id, next, item.style)} />
-        ))}
-      </div>
+      {item ? (
+        <>
+          <article className={`inspo-card${feedback ? ` inspo-${feedback.vote}` : ''}`} aria-label={`${item.title}, ${item.style}`}>
+            <div className="inspo-art-frame">
+              <InspirationScene item={item} />
+              <span className="inspo-tag">{item.style}</span>
+              {feedback && <div className={`pick-feedback ${feedback.vote}`} aria-hidden="true">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={feedback.vote === 'like' ? 'Liked' : 'Disliked'}>
+                    <path d={feedback.vote === 'like' ? 'M5 12l5 5L19 7' : 'M6 6l12 12M18 6L6 18'} />
+                  </svg>
+                </span>
+              </div>}
+            </div>
+            <div className="inspo-body">
+              <p className="inspo-title">{item.title}</p>
+              <div className="inspo-actions">
+                <button type="button" className="secondary" aria-label={`Dislike ${item.title}`}
+                  disabled={!!feedback} onClick={() => vote(item, 'pass')}>Dislike</button>
+                <button type="button" className="primary" aria-label={`Like ${item.title}`}
+                  disabled={!!feedback} onClick={() => vote(item, 'like')}>Like</button>
+              </div>
+            </div>
+          </article>
+          <p className="inspo-progress" role="status">Room {Math.min(votedCount + 1, inspirations.length)} of {inspirations.length}</p>
+        </>
+      ) : (
+        <div className="inspo-done">
+          <span className="picks-done-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L19 7" /></svg>
+          </span>
+          <p>You’ve been through all the rooms.</p>
+          <p role="status">{likedCount} {likedCount === 1 ? 'room' : 'rooms'} liked.</p>
+        </div>
+      )}
     </div>
   )
 }

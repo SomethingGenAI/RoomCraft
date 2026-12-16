@@ -1327,3 +1327,7 @@ The Room styles tiles now use a real photo from `web/public/inspirations/<id>.jp
 ### 2026-12-16: ROO-142 Furniture likes fixes
 
 The Furniture budget field moved to the top of Room preferences (above the toggle), so a budget is set before exploring and the Furniture likes cards render straight away instead of showing an "enter a budget" prompt with the field far below. Fixed the furniture pick cards collapsing their colour-variant row to zero width in the narrower Room preferences column, which clipped the variant chips. Cards still load from the catalogue API, so a budget and a running backend are needed to see them.
+
+### 2026-12-16: ROO-142 one-at-a-time swipe decks
+
+Room styles and Furniture likes now present one item at a time instead of a grid. Liking or disliking shows a confirmation mark over the card for ~1.5s, then the next item appears; both tabs behave the same way. Each ends on a short done summary with the liked count. The Furniture budget moved back below the toggle. Room-style votes still record to wishes.styleVotes and a liked room still selects its style; furniture likes keep the existing catalogue like/pass and replacement behaviour, now shown one card at a time.

@@ -190,23 +190,25 @@ test('retains liked Picks and variants across navigation and clears them on room
   fireEvent.click(screen.getByRole('button', { name: /Skip photos for now/ }))
   fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
   fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
-  let card = within(await screen.findByRole('article', { name: 'Lounge chair' }))
+  const card = within(await screen.findByRole('article', { name: 'Lounge chair' }))
   fireEvent.click(card.getByRole('radio', { name: 'Charcoal' }))
   fireEvent.click(card.getByRole('button', { name: 'Like · Lounge chair' }))
+  // After the confirmation the deck advances past the liked suggestion and the like is saved.
+  expect(await screen.findByText('1 liked', {}, { timeout: 2500 })).toBeInTheDocument()
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+  // The like persists across navigation.
   fireEvent.click(screen.getByRole('button', { name: 'Start furnishing' }))
   fireEvent.click(screen.getByRole('button', { name: '3 Ideas' }))
   fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
-  card = within(screen.getByRole('article', { name: 'Lounge chair' }))
-  expect(card.getByRole('radio', { name: 'Charcoal' })).toBeChecked()
-  expect(card.getByRole('status')).toHaveTextContent('Added to your picks · Charcoal')
-  expect(card.getByLabelText('Liked')).toBeInTheDocument()
+  expect(screen.getByText('1 liked')).toBeInTheDocument()
+  // Resetting the room clears the likes and starts the deck over.
   fireEvent.click(screen.getByRole('button', { name: '1 Plan' }))
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
   fireEvent.click(screen.getByRole('button', { name: 'Reset room' }))
   fireEvent.click(screen.getByRole('button', { name: '3 Ideas' }))
   fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
-  expect(await screen.findByText('0 of 2 liked')).toBeInTheDocument()
-  expect(within(screen.getByRole('article', { name: 'Lounge chair' })).getByRole('radio', { name: 'Off-white' })).toBeChecked()
+  expect(await screen.findByText('0 liked')).toBeInTheDocument()
+  expect(await screen.findByRole('article', { name: 'Lounge chair' })).toBeInTheDocument()
 })
 
 test('previews local photos, retains them across Skip and removes them', () => {
@@ -372,7 +374,7 @@ test('keeps the example choice through every step and revisits steps from naviga
       expect(screen.getByRole('heading', { name: 'What would you like to change?' })).toBeInTheDocument()
       fireEvent.change(screen.getByLabelText('Furniture budget (€)'), { target: { value: '700' } })
       fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
-      expect(await screen.findAllByRole('article')).toHaveLength(2)
+      expect(await screen.findAllByRole('article')).toHaveLength(1)
     }
     else if (next === 'Start furnishing') expect(screen.getByRole('complementary', { name: 'AI Assistant' })).toBeInTheDocument()
     else if (next === 'Review my room') {

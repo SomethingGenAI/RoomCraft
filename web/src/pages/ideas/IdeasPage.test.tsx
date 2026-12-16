@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import IdeasPage from './IdeasPage'
@@ -121,47 +121,47 @@ test('switches the Room preferences view between style pills, room styles and fu
 
   fireEvent.click(within(modes).getByRole('tab', { name: 'Furniture likes' }))
   expect(screen.getByRole('article', { name: 'Lounge chair' })).toBeInTheDocument()
-  expect(screen.getByLabelText('Furniture budget (€)')).toHaveValue(700)
+  expect(screen.getByLabelText('Furniture budget (\u20ac)')).toHaveValue(700)
 
   fireEvent.click(within(modes).getByRole('tab', { name: 'Room styles' }))
-  expect(screen.getAllByRole('button', { name: /^Like / }).length).toBeGreaterThan(10)
+  expect(screen.getAllByRole('button', { name: /^Like / })).toHaveLength(1)
   expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
 })
 
-test('likes a room-style inspiration, records the vote and sets the style', () => {
+test('likes a room-style inspiration one at a time, records it and sets the style', () => {
   function Host() {
     const [wishes, setWishes] = useState(emptyWishes())
     return <IdeasPage wishes={wishes} onChange={setWishes} />
   }
   render(<Host />)
   fireEvent.click(screen.getByRole('tab', { name: 'Room styles' }))
-  const first = screen.getAllByRole('article')[0]
-  fireEvent.click(within(first).getByRole('button', { name: /^Like / }))
-  expect(within(first).getByRole('button', { name: /^Like / })).toHaveTextContent('Liked')
+  const article = screen.getByRole('article')
+  fireEvent.click(within(article).getByRole('button', { name: /^Like / }))
+  expect(within(article).getByLabelText('Liked')).toBeInTheDocument()
   expect(screen.getByText('1 liked')).toBeInTheDocument()
-  // Liking a Scandinavian inspiration selects that style for the furniture pipeline.
   fireEvent.click(screen.getByRole('tab', { name: 'Style pills' }))
   expect(screen.getByRole('button', { name: 'Scandinavian' })).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('dislikes an inspiration and can undo it', () => {
+test('dislikes a room-style inspiration and advances to the next one', () => {
+  vi.useFakeTimers()
   function Host() {
     const [wishes, setWishes] = useState(emptyWishes())
     return <IdeasPage wishes={wishes} onChange={setWishes} />
   }
   render(<Host />)
   fireEvent.click(screen.getByRole('tab', { name: 'Room styles' }))
-  const first = screen.getAllByRole('article')[0]
-  const dislike = within(first).getByRole('button', { name: /^Dislike / })
-  fireEvent.click(dislike)
-  expect(within(first).getByRole('button', { name: /^Dislike / })).toHaveTextContent('Hidden')
-  fireEvent.click(within(first).getByRole('button', { name: /^Dislike / }))
-  expect(within(first).getByRole('button', { name: /^Dislike / })).toHaveTextContent('Dislike')
+  const firstLabel = screen.getByRole('article').getAttribute('aria-label')
+  fireEvent.click(screen.getByRole('button', { name: /^Dislike / }))
+  expect(screen.getByLabelText('Disliked')).toBeInTheDocument()
+  act(() => vi.advanceTimersByTime(1500))
+  expect(screen.getByRole('article').getAttribute('aria-label')).not.toBe(firstLabel)
+  vi.useRealTimers()
 })
 
 test('asks for a budget before showing furniture likes', () => {
   render(<IdeasPage wishes={emptyWishes()} onChange={vi.fn()} picks={createPicks()} />)
   fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
-  expect(screen.getByText('Enter a furniture budget above to see suggestions.')).toBeInTheDocument()
+  expect(screen.getByText('Enter a furniture budget below to see suggestions.')).toBeInTheDocument()
   expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
 })
