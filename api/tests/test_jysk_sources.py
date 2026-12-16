@@ -77,3 +77,28 @@ def test_unassembled_size_and_unspecified_weight_remain_review_notes() -> None:
     assert "18 kg" in " ".join(e.excerpt for e in result.use_evidence)
     assert result.fulfilment is None and result.approval is None
     assert result.dimensions.height.value == "75"
+
+
+@pytest.mark.parametrize("category", ["side_table", "coffee_table"])
+def test_explicit_assembled_diameter_bounds_a_table_footprint(category: str) -> None:
+    page = _page().replace(
+        "Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm", "Durchmesser: 47,5 cm, Höhe: 51 cm"
+    )
+    result = extract_jysk_candidate(
+        page, url=URL, variant_id="3650044", observed_at=WHEN, category=category
+    )
+    assert result.dimensions.width.value == result.dimensions.depth.value == "47.5"
+    assert result.dimensions.height.value == "51"
+    assert "square" in result.dimensions.evidence.excerpt
+    assert result.approval is None
+
+
+@pytest.mark.parametrize("category", [None, "chair", "desk"])
+def test_diameter_does_not_define_an_unrelated_furniture_category(category: str | None) -> None:
+    page = _page().replace(
+        "Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm", "Durchmesser: 47 cm, Höhe: 51 cm"
+    )
+    result = extract_jysk_candidate(
+        page, url=URL, variant_id="3650044", observed_at=WHEN, category=category
+    )
+    assert result.dimensions is None
