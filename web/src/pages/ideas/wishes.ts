@@ -18,11 +18,15 @@ export interface WishesDraft {
   budget: string
   budgetTouched: boolean
   mustHave: WishCategory[]
+  styleVotes: Record<string, 'like' | 'pass'>
 }
 
 export function emptyWishes(): WishesDraft {
-  return { messages: [], message: '', style: '', budget: '', budgetTouched: false, mustHave: [] }
+  return { messages: [], message: '', style: '', budget: '', budgetTouched: false, mustHave: [], styleVotes: {} }
 }
+
+/** Room style options offered in Ideas and as style pills in Picks. */
+export const roomStyles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference'] as const
 
 export const MAX_WISHES = 20
 export const MAX_WISH_LENGTH = 2000
