@@ -110,22 +110,52 @@ PlanItem = Annotated[CatalogueItem | OwnedRef, Field(discriminator="source")]
 
 
 class Preference(StrictModel):
-    type: Literal["near", "far_from", "facing", "against_wall"]
+    type: Literal[
+        "near",
+        "far_from",
+        "facing",
+        "against_wall",
+        "in_corner",
+        "beside_left",
+        "beside_right",
+        "long_side_against_wall",
+        "side_light",
+    ] = Field(
+        description=(
+            "Soft spatial relation. beside_left and beside_right place the item alongside "
+            "the target from the perspective of someone facing in the target's front direction."
+        )
+    )
     item: Id = Field(description="Plan item the preference is about.")
     target: Id | None = Field(
         default=None,
         description=(
-            "Plan item, opening or obstacle id. "
-            "Required for near/far_from/facing; empty for against_wall."
+            "Another plan item for beside_left or beside_right. A plan item, opening or "
+            "obstacle for near, far_from or facing. A window for side_light. "
+            "Empty for against_wall, long_side_against_wall and in_corner."
         ),
+    )
+    wall_side: Literal["left", "right", "top", "bottom"] | None = Field(
+        default=None,
+        description="Requested room side on the floor plan, only for wall preferences.",
     )
     weight: Annotated[StrictInt, Field(ge=1, le=5)]
 
+    @property
+    def requires_item_target(self) -> bool:
+        return self.type in ("beside_left", "beside_right")
+
     @model_validator(mode="after")
     def _target_matches_type(self) -> Preference:
-        if self.type == "against_wall" and self.target is not None:
-            raise ValueError("against_wall takes no target")
-        if self.type != "against_wall" and self.target is None:
+        if self.wall_side is not None and self.type not in (
+            "against_wall",
+            "long_side_against_wall",
+        ):
+            raise ValueError("wall_side requires a wall preference")
+        if self.type in ("against_wall", "long_side_against_wall", "in_corner"):
+            if self.target is not None:
+                raise ValueError(f"{self.type} takes no target")
+        elif self.target is None:
             raise ValueError(f"{self.type} needs a target")
         return self
 
@@ -293,6 +323,8 @@ class Plan(StrictModel):
         for pref in self.preferences:
             if pref.item not in known:
                 raise ValueError(f"preference for unknown item '{pref.item}'")
+            if pref.requires_item_target and (pref.target not in known or pref.target == pref.item):
+                raise ValueError(f"{pref.type} requires another plan item as target")
 
         for v in self.verification.violations if self.verification else []:
             for item in v.items:
@@ -358,7 +390,11 @@ def check_plan_against_room(plan: Plan, room: Room) -> list[str]:
         {i.id for i in plan.items} | {o.id for o in room.openings} | {o.id for o in room.obstacles}
     )
     for pref in plan.preferences:
-        if pref.target is not None and pref.target not in targets:
+        if pref.type == "side_light" and not any(
+            o.kind == "window" and o.id == pref.target for o in room.openings
+        ):
+            problems.append("side_light requires a window target")
+        elif pref.target is not None and pref.target not in targets:
             problems.append(
                 f"preference target '{pref.target}' is not an item, opening or obstacle"
             )

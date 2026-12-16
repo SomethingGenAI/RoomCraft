@@ -68,7 +68,11 @@ available for browsing, without inventing a recommendation. Furnish carries curr
 and feedback into planning; drags, rotations, colour changes and pins use the manual-check path.
 Selected/dragging furniture shows four local use/operating clearance strips, with catalogue-policy
 fallback labelled and missing data unavailable. The shade is a drawing aid; only backend
-verification establishes fit. The active UI uses 80331, delivery and `catalogue_default` bed access.
+verification establishes fit. The UI defaults to delivery in 80331. Beds keep both sides
+accessible unless the user explicitly requests an approved alternative. For example,
+“Put the bed against the right wall. Bed access: either.” lets the solver choose which
+long side stays accessible. `left` and `right` rotate with the bed. `both` restores the
+default. An explicit API destination profile takes precedence over chat.
 Optional Feng Shui remains outside the active app.
 
 ## Current observation and bounded live evidence — 4 December
