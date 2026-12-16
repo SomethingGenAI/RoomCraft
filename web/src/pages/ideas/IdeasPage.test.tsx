@@ -162,6 +162,6 @@ test('dislikes an inspiration and can undo it', () => {
 test('asks for a budget before showing furniture likes', () => {
   render(<IdeasPage wishes={emptyWishes()} onChange={vi.fn()} picks={createPicks()} />)
   fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
-  expect(screen.getByText('Enter a furniture budget below to see suggestions.')).toBeInTheDocument()
+  expect(screen.getByText('Enter a furniture budget above to see suggestions.')).toBeInTheDocument()
   expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
 })

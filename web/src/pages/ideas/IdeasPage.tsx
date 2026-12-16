@@ -114,6 +114,20 @@ export default function IdeasPage({ wishes, onChange, picks = [], onPicksChange,
 
       <section className="ideas-preferences" aria-label="Planning preferences">
         <div className="ideas-panel-head"><strong>Room preferences</strong></div>
+        <div className="ideas-budget">
+          <label htmlFor="furniture-budget">Furniture budget (€)</label>
+          <div className="ideas-money"><span aria-hidden="true">€</span>
+            <input id="furniture-budget" type="number" inputMode="numeric" min="0" max="100000" step="1" required
+              value={wishes.budget} placeholder="e.g. 700" aria-describedby="budget-help"
+              aria-invalid={showBudgetError}
+              onBlur={() => onChange({ ...wishes, budgetTouched: true })}
+              onChange={event => onChange({ ...wishes, budgetTouched: true, budget: event.target.value })} />
+          </div>
+          <p id="budget-help">
+            <span role="alert" aria-atomic="true">{showBudgetError ? 'Enter €0–€100,000 in whole euros.' : ''}</span>
+            {!showBudgetError && 'Your total limit.'}
+          </p>
+        </div>
         <div role="tablist" aria-label="Preferences view" className="ideas-modes">
           {modes.map(({ id, label }) => <button key={id} type="button" role="tab" aria-selected={mode === id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
         </div>
@@ -135,22 +149,8 @@ export default function IdeasPage({ wishes, onChange, picks = [], onPicksChange,
               onChange(vote === 'like' ? { ...wishes, styleVotes, style } : { ...wishes, styleVotes })
             }} />}
           {mode === 'furniture' && (budgetMissing
-            ? <p className="ideas-mode-note">Enter a furniture budget below to see suggestions.</p>
+            ? <p className="ideas-mode-note">Enter a furniture budget above to see suggestions.</p>
             : <PicksPage picks={picks} onChange={onPicksChange ?? (() => {})} loading={loading} error={error} onRetry={onRetry} />)}
-        </div>
-        <div className="ideas-budget">
-          <label htmlFor="furniture-budget">Furniture budget (€)</label>
-          <div className="ideas-money"><span aria-hidden="true">€</span>
-            <input id="furniture-budget" type="number" inputMode="numeric" min="0" max="100000" step="1" required
-              value={wishes.budget} placeholder="e.g. 700" aria-describedby="budget-help"
-              aria-invalid={showBudgetError}
-              onBlur={() => onChange({ ...wishes, budgetTouched: true })}
-              onChange={event => onChange({ ...wishes, budgetTouched: true, budget: event.target.value })} />
-          </div>
-          <p id="budget-help">
-            <span role="alert" aria-atomic="true">{showBudgetError ? 'Enter €0–€100,000 in whole euros.' : ''}</span>
-            {!showBudgetError && 'Your total limit.'}
-          </p>
         </div>
         <fieldset>
           <legend>What do you need? <small>{wishes.mustHave.length} selected</small></legend>

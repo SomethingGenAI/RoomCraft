@@ -1323,3 +1323,7 @@ The Room preferences toggle is now a segmented control (Style pills / Room style
 ### 2026-12-16: ROO-142 inspiration photos wiring and step-bar spacing
 
 The Room styles tiles now use a real photo from `web/public/inspirations/<id>.jpg` when present and fall back to the generated SVG scene otherwise, so licensed royalty-free room photos can be dropped in without code changes (see that folder README). Real photos are not committed from the build environment; the team supplies them. The planning step bar now distributes evenly across the full width for any number of steps (fixes the trailing gap left after the Picks step was removed).
+
+### 2026-12-16: ROO-142 Furniture likes fixes
+
+The Furniture budget field moved to the top of Room preferences (above the toggle), so a budget is set before exploring and the Furniture likes cards render straight away instead of showing an "enter a budget" prompt with the field far below. Fixed the furniture pick cards collapsing their colour-variant row to zero width in the narrower Room preferences column, which clipped the variant chips. Cards still load from the catalogue API, so a budget and a running backend are needed to see them.
