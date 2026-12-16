@@ -201,6 +201,12 @@ function furniture(room: RoomDraft): Solid[] {
   })
 }
 
+/** Fade near walls across an angle band. Facing is the dot product of unit vectors. */
+export function cutawayOpacity(facing: number): number {
+  const progress = Math.max(0, Math.min(1, facing / .2))
+  return 1 - progress * progress * (3 - 2 * progress)
+}
+
 /** Kinds a click passes through (translucent ceiling slopes, a closed door's swing area on the floor). */
 const CLICK_THROUGH = new Set(['slope', 'swing'])
 const PICKABLE = new Set<string>(['door', 'glass', 'sill', 'obstacle', 'reserved', 'furniture'])

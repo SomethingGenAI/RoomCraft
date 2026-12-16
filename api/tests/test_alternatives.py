@@ -234,10 +234,12 @@ def test_isolated_candidate_failure_keeps_verified_options(
 ) -> None:
     scenario.vectors["cheap"].values = [1.0, 0.0]
 
-    def failed_candidate(room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits):
+    def failed_candidate(
+        room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits, **kwargs: object
+    ):
         if plan.items[0].product_id == "huge":
             return SolveResult(status=status, reason="Candidate failed", attempts=0, elapsed_s=0)
-        return solve_layout(room, plan, context, limits)
+        return solve_layout(room, plan, context, limits, **kwargs)
 
     monkeypatch.setattr(alternatives, "solve_layout", failed_candidate)
     result = scenario.search()
@@ -254,7 +256,9 @@ def test_shared_context_failure_blocks_even_earlier_options(
 ) -> None:
     scenario.vectors["cheap"].values = [1.0, 0.0]
 
-    def failed_context(room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits):
+    def failed_context(
+        room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits, **kwargs: object
+    ):
         if plan.items[0].product_id == "huge":
             bad = context.model_copy(update={"catalogue_snapshot": "changed"})
             report = verify_plan(room, plan, bad)
@@ -272,7 +276,7 @@ def test_shared_context_failure_blocks_even_earlier_options(
                 elapsed_s=0,
                 report=report,
             )
-        return solve_layout(room, plan, context, limits)
+        return solve_layout(room, plan, context, limits, **kwargs)
 
     monkeypatch.setattr(alternatives, "solve_layout", failed_context)
     result = scenario.search()

@@ -2,14 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { priceCheckedLabel } from '../../api/priceDate'
 import { PlanIcon } from '../plan/components/PlanIcon'
 import { euro, productDragType, readProductDrop } from './products'
+import type { Reply } from '../../api/useFurnishing'
 import type { CatalogueProductView, PlanResponse } from '../../../../schema/ts/roomcraft'
 
 export type ChatAttachment = { product: { name: string; image?: string }; finish?: string }
-type Props = { attachment: ChatAttachment | null; onAttach: (choice: ChatAttachment | null) => void; products: CatalogueProductView[]; pending?: boolean; status?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<string> }
-type Message = { role: 'user' | 'assistant'; text: string }
+type Props = { attachment: ChatAttachment | null; onAttach: (choice: ChatAttachment | null) => void; products: CatalogueProductView[]; pending?: boolean; status?: string; statusDetails?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<Reply | null> }
+/** `system`: a failure or app notice, shown outside the assistant's bubbles. */
+type Message = { role: 'user' | 'assistant' | 'system'; text: string; details?: string }
+
+function TechnicalDetails({ details }: { details?: string }) {
+  return details ? <details className="studio-details"><summary>Technical details</summary><code>{details}</code></details> : null
+}
 
 /** The existing backend owns planning and every displayed verification fact. */
-export function StudioAssistant({ attachment, onAttach, products, pending, status, response, onGenerate }: Props) {
+export function StudioAssistant({ attachment, onAttach, products, pending, status, statusDetails, response, onGenerate }: Props) {
   const [text, setText] = useState('')
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', text: 'Let’s make this room feel like you. Compare a piece, explore a different look, or tell me what you have in mind.' }])
   const input = useRef<HTMLTextAreaElement>(null)
@@ -21,7 +27,7 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
     if (!onGenerate || pending) return
     setMessages(previous => [...previous, { role: 'user', text: message ?? 'Let AI choose' }])
     const reply = await onGenerate(message)
-    if (reply) setMessages(previous => [...previous, { role: 'assistant', text: reply }])
+    if (reply) setMessages(previous => [...previous, reply.kind === 'assistant' ? { role: 'assistant', text: reply.text } : { role: 'system', text: reply.text, details: reply.details }])
   }
   function send() {
     if (!text.trim() || pending) return
@@ -37,16 +43,18 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
       {['What would make this room feel more like me?', 'Which pieces would work well together?'].map(prompt => <button key={prompt} type="button" onClick={() => { setText(prompt); input.current?.focus() }}>{prompt}</button>)}
     </div><button type="button" className="studio-choose" disabled={pending || !onGenerate} onClick={() => { void submit() }}><PlanIcon name="spark" />Let AI choose</button></div>
     <div ref={conversation} className="studio-messages" role="log" aria-label="Conversation">
-      <div className="studio-message assistant"><small>Verification</small><p role="status">{response?.status === 'verified' ? 'Verified for the current inputs' : 'Unverified'} · {status}</p></div>
+      <div className="studio-message assistant"><small>Verification</small><p role="status">{response?.status === 'verified' ? 'Verified for the current inputs' : 'Unverified'} · {status}</p><TechnicalDetails details={statusDetails} /></div>
       {response?.status === 'verified' && <div className="studio-message assistant">
         <p>Verified total: {euro(response.total_cents!)} · Delivery to 80331: {response.delivery_cents == null ? 'unavailable' : euro(response.delivery_cents)}</p>
         <p>Verified against {response.verified_against?.name ?? response.verified_against?.id}, revision {response.verified_against?.revision}. {response.verified_against?.id === 'sample_room' ? 'Example inputs; these are not measured room evidence.' : 'Check these inputs against your measured room.'}</p>
         {response.explanation?.facts?.map((fact, index) => <p key={index}>{fact.text}</p>)}
         <ul aria-label="Verified shopping list">{response.shopping_list?.map((line, index) => <li key={index}><a href={line.product_url} target="_blank" rel="noreferrer">{line.title}</a> · {line.quantity} × {euro(line.unit_price_cents)} · {priceCheckedLabel(line.price_checked_at)}</li>)}</ul>
       </div>}
-      {messages.map((message, index) => <div key={index} className={`studio-message ${message.role}`}>
-        <small>{message.role === 'assistant' ? 'RoomCraft' : 'You'}</small><p>{message.text}</p>
-      </div>)}
+      {messages.map((message, index) => message.role === 'system'
+        ? <div key={index} className="studio-notice"><small>System</small><p>{message.text}</p><TechnicalDetails details={message.details} /></div>
+        : <div key={index} className={`studio-message ${message.role}`}>
+          <small>{message.role === 'assistant' ? 'RoomCraft' : 'You'}</small><p>{message.text}</p>
+        </div>)}
     </div>
     <form className="studio-composer" onSubmit={event => { event.preventDefault(); send() }}>
       {attachment && <div className="studio-attachment">{attachment.product.image && <img src={attachment.product.image} alt="" />}<span>{attachment.product.name}</span><button type="button" aria-label="Remove product attachment" onClick={() => onAttach(null)}>×</button></div>}

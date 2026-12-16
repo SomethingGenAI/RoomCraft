@@ -28,9 +28,9 @@ import copy
 import logging
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
-from typing import Literal, Self
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
@@ -136,16 +136,10 @@ class ProposeSelectionArgs(_Args):
     )
 
 
-class LayoutPreference(_Args):
-    """Argument form of ``roomcraft_schema.plan.Preference``; accepted ones are converted to it.
+class LayoutPreference(Preference):
+    """One soft relationship between an item and the room or another item."""
 
-    Not the schema class itself: Gemini sends numbers as floats (3.0), which the schema's strict
-    integers would reject.
-    """
-
-    type: Literal["near", "far_from", "facing", "against_wall"] = Field(
-        description="Soft spatial relation. against_wall takes no target."
-    )
+    model_config = ConfigDict(str_strip_whitespace=True)
     item: str = _product_id("A product_id from the current selection, or an owned item id.")
     target: str | None = Field(
         default=None,
@@ -153,17 +147,13 @@ class LayoutPreference(_Args):
         max_length=64,
         pattern=_ID_PATTERN,
         description=(
-            "Id of a selected product, an owned item, or a door, window or obstacle from the "
-            "room. Required for near, far_from and facing; null for against_wall."
+            "Selected product or owned item ID for beside_left and beside_right. "
+            "For near, far_from and facing a door, window or obstacle ID is also valid. "
+            "Window ID for side_light. Null for against_wall, long_side_against_wall and in_corner."
         ),
     )
+    # Gemini may send integer weights as 3.0. Convert before building the strict plan.
     weight: int = Field(ge=1, le=5, description="Importance from 1 (nice to have) to 5.")
-
-    @model_validator(mode="after")
-    def _target_matches_type(self) -> Self:
-        if (self.type == "against_wall") != (self.target is None):
-            raise ValueError("against_wall takes no target; the other types need one")
-        return self
 
 
 class SetLayoutPreferencesArgs(_Args):
@@ -270,6 +260,7 @@ class TurnState:
     owned_categories: frozenset[str] = frozenset()
     owned_item_ids: frozenset[str] = frozenset()
     room_feature_ids: frozenset[str] = frozenset()  # door, window and obstacle ids
+    window_ids: frozenset[str] = frozenset()
     disliked_attribute_tags: frozenset[str] = frozenset()  # from intake, filtered by search
     excluded_product_ids: frozenset[str] = frozenset()  # e.g. Picks the user passed on
     seen_product_ids: set[str] = field(default_factory=set)
@@ -368,6 +359,7 @@ def turn_state_for(
         owned_categories=owned,
         owned_item_ids=owned_ids,
         room_feature_ids=frozenset([o.id for o in room.openings] + [o.id for o in room.obstacles]),
+        window_ids=frozenset(o.id for o in room.openings if o.kind == "window"),
         disliked_attribute_tags=frozenset(terms.disliked_attribute_tags),
         excluded_product_ids=excluded_product_ids,
     )
@@ -574,9 +566,15 @@ class ToolDispatcher:
         if unknown:
             return _rejected("set_layout_preferences", "item_not_in_plan", ids=unknown)
         targets = items | self.state.room_feature_ids
-        bad = sorted({p.target for p in args.preferences if p.target is not None} - targets)
+        bad = set()
+        for pref in args.preferences:
+            allowed = items if pref.requires_item_target else targets
+            if pref.type == "side_light":
+                allowed = self.state.window_ids
+            if pref.target is not None and pref.target not in allowed:
+                bad.add(pref.target)
         if bad:
-            return _rejected("set_layout_preferences", "unknown_target", ids=bad)
+            return _rejected("set_layout_preferences", "unknown_target", ids=sorted(bad))
         if any(p.item == p.target for p in args.preferences):
             return _rejected("set_layout_preferences", "item_is_its_own_target")
         self.state.preferences = [

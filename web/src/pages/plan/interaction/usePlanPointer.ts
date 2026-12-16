@@ -101,7 +101,7 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
     } else if (handle?.id) {
       previewPiece(source, handle.id, handle.corner, dx, dy)
     } else if (item) {
-      const snapped = snapToWalls(source, item, item.x_cm + dx, item.y_cm + dy, 8 / current.layout.scale)
+      const snapped = snapToWalls(source, item, item.x_cm + dx, item.y_cm + dy, 5)
       preview(moveItem(source, item.id, snapped.x, snapped.y))
     }
   }

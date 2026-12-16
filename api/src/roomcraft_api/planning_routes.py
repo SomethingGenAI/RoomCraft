@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -25,9 +26,11 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 
 from roomcraft_schema import CatalogueItem, ManualPlanRequest, Plan, PlanRequest, PlanResponse
+from roomcraft_schema.catalogue import BedAccessProfile
 from roomcraft_schema.checking import CheckPolicy
 from roomcraft_schema.planning import ExplanationFactOut, PlanExplanation, ShoppingLine
 
+from .catalogue_profiles import requested_bed_access
 from .catalogue_recommendations import CatalogueRecommender
 from .catalogue_routes import CatalogueData, get_current_catalogue
 from .config import Settings, get_settings
@@ -112,9 +115,19 @@ def get_clock() -> Callable[[], datetime]:
     return lambda: datetime.now(UTC)
 
 
+def _bed_profiles(request: PlanRequest) -> tuple[BedAccessProfile, ...]:
+    if "bed_access_profile" in request.destination.model_fields_set:
+        return (request.destination.bed_access_profile,)
+    wishes = list(request.wishes)
+    if request.previous and request.previous.change_request:
+        wishes.append(request.previous.change_request)
+    return requested_bed_access(wishes)
+
+
 def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
     """Trusted planning input. The model later sees only the wishes, inside delimiters."""
     previous = request.previous
+    profiles = _bed_profiles(request)
     wish = "\n".join(request.wishes)
     if previous is not None and previous.change_request:
         wish += "\nChange to the current plan: " + previous.change_request
@@ -133,7 +146,7 @@ def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
             request.destination.postal_code,
             request.destination.fulfilment_mode,
             request.destination.pickup_store_id,
-            request.destination.bed_access_profile,
+            profiles[0],
         ),
         feedback=list(request.feedback),
         owned_item_categories={k: v.category for k, v in request.owned_items.items()},
@@ -233,9 +246,17 @@ def check_manual_candidate(
     clock: Annotated[Callable[[], datetime], Depends(get_clock)],
 ) -> PlanResponse:
     """Check exact manual positions against fresh source facts, with no model dependency."""
-    result = check_manual_plan(
-        request_data(body.request, check_policy()), body.candidate, runtime, now=clock
-    )
+    data = request_data(body.request, check_policy())
+    result = check_manual_plan(data, body.candidate, runtime, now=clock)
+    # A manual pose cannot rotate. Rebuild and independently check the other
+    # approved side only when the user explicitly allowed either.
+    if result.outcome.status == "not_verified":
+        for profile in _bed_profiles(body.request):
+            if profile != data.destination.bed_access_profile:
+                destination = replace(data.destination, bed_access_profile=profile)
+                result = check_manual_plan(
+                    replace(data, destination=destination), body.candidate, runtime, now=clock
+                )
     return response(body.request, result, runtime)
 
 
@@ -249,8 +270,21 @@ def create_plan(
     clock: Annotated[Callable[[], datetime], Depends(get_clock)],
 ) -> PlanResponse:
     """Plan a room. Only ``status == "verified"`` releases a plan; the budget is never changed."""
+    data = request_data(request, check_policy())
+    # Cheaper edits recheck the existing pose before solving, even for unpinned
+    # beds. Use its side only as a hint when either is allowed. Rebuild all facts.
+    if request.previous and len(_bed_profiles(request)) == 2:
+        beds = {p.id for p in runtime.catalogue.products if p.category == "bed"}
+        if any(
+            isinstance(i, CatalogueItem)
+            and i.product_id in beds
+            and i.snapshot.right_clearance_cm
+            and not i.snapshot.left_clearance_cm
+            for i in request.previous.plan.items
+        ):
+            data.destination = replace(data.destination, bed_access_profile="single_right")
     result = run_planning(
-        request_data(request, check_policy()),
+        data,
         client,
         runtime=runtime,
         settings=settings,

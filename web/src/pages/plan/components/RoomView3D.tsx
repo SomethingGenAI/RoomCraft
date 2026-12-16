@@ -4,8 +4,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { editableRects, moveItem, roomSize } from '../model/room'
 import type { Rect, RoomDraft } from '../model/room'
 import { snapToWalls } from '../interaction/snapToWalls'
-import { clickTogglesDoor, conflictIds, doorSwings, pickHit, roomSlopes, roomSolids } from '../model/scene3d'
+import { clickTogglesDoor, conflictIds, cutawayOpacity, doorSwings, pickHit, roomSlopes, roomSolids } from '../model/scene3d'
 import type { DoorSwing, Slope, Solid } from '../model/scene3d'
+import { accessMarkers3d } from '../drawing/accessMarkers3d'
 
 type Props = {
   room: RoomDraft; saved: RoomDraft; selected?: string
@@ -18,11 +19,12 @@ type Props = {
   /** Which pieces a click may select (Furnish: furniture only) and which may be dragged (not locked ones). */
   canSelect?: (id: string) => boolean
   canMove?: (id: string) => boolean
+  showAccessSides?: boolean
 }
 type Drag = { pointer: number; id: string; source: RoomDraft; item: Rect; start: { x: number; y: number }; next?: RoomDraft; moved: boolean }
 /** Pointer travel (px) before a press becomes a drag, and the wall-snap distance (cm), as in 2D. */
 const DRAG_PX = 4
-const SNAP_CM = 8
+const SNAP_CM = 5
 const FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
 
 /** Plan cm (x right, y down, z up) to three.js metres (x right, y up, z towards the viewer). */
@@ -54,9 +56,11 @@ function boxMesh(solid: Solid, state: 'normal' | 'selected' | 'conflict'): THREE
     mesh.add(edges)
   }
   mesh.position.set((solid.x0 + solid.x1) / 2 * M, (solid.z0 + solid.z1) / 2 * M, (solid.y0 + solid.y1) / 2 * M)
-  mesh.castShadow = solid.kind !== 'reserved' && solid.kind !== 'glass' && solid.kind !== 'floor'
+  const cutawayWall = solid.wall !== undefined && solid.kind !== 'door'
+  // A fading wall would still cast a solid shadow and make it pop at zero opacity.
+  mesh.castShadow = !cutawayWall && solid.kind !== 'reserved' && solid.kind !== 'glass' && solid.kind !== 'floor'
   mesh.receiveShadow = true
-  mesh.userData = { id: solid.id, kind: solid.kind, wall: solid.wall }
+  mesh.userData = { id: solid.id, kind: solid.kind, wall: solid.wall, baseOpacity: solid.opacity }
   return mesh
 }
 
@@ -126,7 +130,7 @@ type View = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.P
  * dragging it moves it across the floor with the same model functions as the 2D plan
  * (moveItem, snapToWalls), so walls, doors and windows snap exactly as they do in 2D.
  */
-export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit, onKeyDown, canDrop, onDropAt, canSelect = () => true, canMove = () => true }: Props) {
+export default function RoomView3D({ room, saved, selected, onSelect, onPreview, onCommit, onKeyDown, canDrop, onDropAt, canSelect = () => true, canMove = () => true, showAccessSides = false }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<View | null>(null)
   const select = useRef(onSelect)
@@ -188,12 +192,23 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     controls.maxDistance = 25
 
     const render = () => {
-      // Dollhouse cutaway: hide every wall piece whose outside faces the camera.
-      const toCamera = camera.position.clone().sub(controls.target)
-      content.traverse(object => {
-        const wall = object.userData.wall as number | undefined
-        if (wall !== undefined && object.userData.kind !== 'door') object.visible = WALL_NORMALS[wall].dot(toCamera) <= 0
-      })
+      const toCamera = camera.position.clone().sub(controls.target).normalize()
+      const walls = WALL_NORMALS.map(normal => cutawayOpacity(normal.dot(toCamera)))
+      for (const object of content.children) {
+        const { wall, kind, baseOpacity } = object.userData
+        if (!(object instanceof THREE.Mesh) || wall === undefined || kind === 'door') continue
+        const opacity = walls[wall]
+        object.visible = opacity > 0
+        object.userData.cutaway = opacity < 1
+        const material = object.material as THREE.MeshStandardMaterial
+        material.opacity = opacity * (baseOpacity ?? 1)
+        const transparent = opacity < 1 || baseOpacity !== undefined
+        if (material.transparent !== transparent) {
+          material.transparent = transparent
+          material.needsUpdate = true
+        }
+        material.depthWrite = !transparent
+      }
       renderer.render(scene, camera)
     }
     const resize = () => {
@@ -212,7 +227,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
     let press: { x: number; y: number; pointer: number; door?: string } | null = null
     let drag: Drag | null = null
     /** The piece a click hits, or undefined for floor and walls (see pickHit). */
-    const pick = () => pickHit(ray.intersectObjects(content.children).map(hit => ({ hit, visible: hit.object.visible, kind: hit.object.userData.kind as string | undefined })))?.hit
+    const pick = () => pickHit(ray.intersectObjects(content.children).map(hit => ({ hit, visible: hit.object.visible && !hit.object.userData.cutaway, kind: hit.object.userData.kind as string | undefined })))?.hit
     const aim = (event: PointerEvent) => {
       const bounds = renderer.domElement.getBoundingClientRect()
       ray.setFromCamera(new THREE.Vector2((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1), camera)
@@ -343,6 +358,8 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
         const state = conflicts.has(id) ? 'conflict' : id === selected ? 'selected' : 'normal'
         current.content.add(boxMesh(solid, state))
       }
+      const access = showAccessSides ? accessMarkers3d(room, selected) : undefined
+      if (access) current.content.add(access)
       for (const slope of roomSlopes(room)) current.content.add(slopeMesh(slope, w, d))
       const sun = current.scene.children.find(child => child instanceof THREE.DirectionalLight) as THREE.DirectionalLight
       sun.position.set(w * M * .2, 6, -2)
@@ -350,7 +367,7 @@ export default function RoomView3D({ room, saved, selected, onSelect, onPreview,
       current.render()
     })
     return () => cancelAnimationFrame(frame)
-  }, [room, selected, w, d, failed, closed])
+  }, [room, selected, w, d, failed, closed, showAccessSides])
 
   const doors = room.openings.filter(opening => opening.kind === 'door').map(opening => opening.id)
   const allClosed = doors.length > 0 && doors.every(id => closed.has(id))

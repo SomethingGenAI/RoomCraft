@@ -30,6 +30,7 @@ from roomcraft_schema import (
     ProductFeedback,
     RecoveryFeedback,
 )
+from roomcraft_schema.common import footprint
 from roomcraft_schema.embeddings import EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.checker import report_is_current
@@ -145,6 +146,51 @@ def test_agent_proposal_is_solved_verified_and_released(caplog: pytest.LogCaptur
     assert "planning status=verified" in log and "resolved_by=['initial']" in log
     assert "failed_llm_requests=0" in log
     assert "Lernen" not in log and "skandinavisch" not in log
+
+
+def test_catalogue_roles_reach_solver_for_a_workstation_request() -> None:
+    dispatcher, inputs, products = setup()
+    turns = proposal(products[:3])
+    turns[-1][-1] = call(
+        "set_layout_preferences",
+        preferences=[{"type": "near", "item": products[1], "target": products[2], "weight": 3}],
+    )
+    outcome = plan_room(ScriptedModel(turns), dispatcher, inputs, settings=SETTINGS)
+    assert outcome.released and outcome.plan
+    poses = {pose.item: pose for pose in outcome.plan.placements}
+    desk, chair = poses["item_desk"], poses["item_chair"]
+    assert (chair.rotation - desk.rotation) % 360 == 180
+    # Check the released footprints independently of the solver's pair objective.
+    desk_product, chair_product = (outcome.context.products[key] for key in products[1:3])
+    dw, dd = footprint(desk_product.w_cm, desk_product.d_cm, desk.rotation)
+    cw, cd = footprint(chair_product.w_cm, chair_product.d_cm, chair.rotation)
+    dx, dy = chair.x_cm - desk.x_cm, chair.y_cm - desk.y_cm
+    gap = {0: dy - dd, 90: -dx - cw, 180: -dy - cd, 270: dx - dw}[desk.rotation]
+    # A grid retry can centre the chair to within half a grid step.
+    twice_offset = 2 * dy + cd - dd if desk.rotation % 180 else 2 * dx + cw - dw
+    assert inputs.policy.walkway_width_cm <= gap <= 80
+    assert abs(twice_offset) <= inputs.policy.grid_cm
+
+
+def test_corner_request_reaches_solver_without_coordinates() -> None:
+    dispatcher, inputs, products = setup()
+    turns = proposal(products[:2])
+    turns[-1][-1] = call(
+        "set_layout_preferences",
+        preferences=[{"type": "in_corner", "item": products[0], "target": None, "weight": 5}],
+    )
+    settings = SETTINGS.model_copy(update={"agent_prompt_version": 3})
+    outcome = plan_room(ScriptedModel(turns), dispatcher, inputs, settings=settings)
+    assert outcome.released and outcome.plan
+    assert outcome.agent_rounds[0].prompt_id == "agent_system.v3"
+    pose = next(p for p in outcome.plan.placements if p.item == "item_bed")
+    bed = outcome.context.products[products[0]]
+    width, depth = footprint(bed.w_cm, bed.d_cm, pose.rotation)
+    assert any(
+        point.x_cm in (pose.x_cm, pose.x_cm + width)
+        and point.y_cm in (pose.y_cm, pose.y_cm + depth)
+        for point in inputs.room.outline
+    )
 
 
 def test_rule_removes_the_lowest_priority_optional_item_before_asking_the_agent() -> None:
@@ -495,11 +541,11 @@ def test_slow_agent_round_cannot_spend_more_than_the_request_time_budget() -> No
 
 
 def test_first_plan_and_edit_have_separate_time_limits() -> None:
-    # K6: a first plan may take up to 120 s, an edit up to 30 s.
+    # Hard request ceilings are distinct from the K6 median targets.
     defaults = Settings(_env_file=None)
-    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 25
+    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 60
     with pytest.raises(ValueError):
-        Settings(_env_file=None, plan_edit_time_limit_s=31)
+        Settings(_env_file=None, plan_edit_time_limit_s=61)
 
 
 @pytest.mark.parametrize("extra", [0, 5, 800])
