@@ -1,5 +1,11 @@
 # Sourced product embedding profiles
 
+**16 December update:** all [300 expanded products](../data/catalogue/student-room-2026-12-16/README.md) have both image-only and image-plus-text vectors. Recipe v2 uses the exact article's official IKEA Germany English material/description evidence when available; JYSK retains explicitly labelled English translation evidence. Names, categories, colours and configuration/source attributes are also included. Prices, dimensions, stock and fit remain structured code checks. The original 80 image vectors were reused unchanged.
+
+The registered 18 provisional development queries favour image+text: precision@5 64.71%→68.24%, category recall92.86%→100%. The wardrobe query is unscorable because no wardrobe is eligible. These AI labels need human review; no K4/final KPI conclusion is made. Suggest promotion after a compatible reader deploys and Thanh reviews it. **Neon currently uses image-only 300**; the v2 bundle is staged. Existing cosine search and Like/Pass support either matching recipe; no database migration or second RAG service is needed.
+
+The following v1 protocol/results are historical and retained for reproducibility.
+
 Implemented and generated for the 80-product development catalogue; **not promoted at this record**. Shared contract
 owners: Nam (A), Zishan/Ishani (B); their human review remains pending. The current immutable
 80-image bundle and all historical vectors/receipts retain their original identities.
@@ -139,7 +145,7 @@ development receipts are retained as evidence, not a goal-resume checkpoint.
 
 On 3 December all 80 profile vectors and both 20-query runs completed. Aggregate labelled
 precision@5 was equal at 45.56%; category recall was 86.57% image-only and 88.43% profile.
-Accounted total EUR0.0155208245 is a conservative estimate, not an invoice. Labels remain
+Accounted total EUR 0.0155208245 is a conservative estimate, not an invoice. Labels remain
 provisional; this is not human style/K4 evidence. [Raw outputs, exact settings and limits](../data/catalogue/product-profile-dev-2026-12-03/README.md).
 
 API query producers now use the selected bundle recipe and reject configured model/dimension

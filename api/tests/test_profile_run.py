@@ -20,7 +20,11 @@ from roomcraft_api import profile_run
 from roomcraft_api.catalogue import catalogue_snapshot_id
 from roomcraft_api.catalogue_bundle import read_bundle
 from roomcraft_api.config import Settings
-from roomcraft_api.embedding_profiles import IMAGE_RECIPE_ID
+from roomcraft_api.embedding_profiles import (
+    ENGLISH_PROFILE_RECIPE_ID,
+    IMAGE_RECIPE_ID,
+    PROFILE_RECIPE_ID,
+)
 from roomcraft_api.embeddings import content_hash
 from roomcraft_api.profile_dev_comparison import DevQuery, ProfileDevSet
 from roomcraft_schema import CatalogueFile, EmbeddingSpace, EmbeddingVector
@@ -109,16 +113,20 @@ def inputs(
     return args, catalogue
 
 
+@pytest.mark.parametrize("recipe", [PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID])
 def test_precomputation_comparison_and_resume_share_one_allowance(
-    inputs: tuple[argparse.Namespace, CatalogueFile], sdk: FakeClient
+    inputs: tuple[argparse.Namespace, CatalogueFile], sdk: FakeClient, recipe: str
 ) -> None:
     args, catalogue = inputs
+    args.recipe = recipe
     summary = profile_run.execute(args)
     assert summary["status"] == "provisional_dev_comparison_not_promoted"
     assert summary["products"] == 1 and len(sdk.requests) == 3
     assert summary["profile_precision_at_k"] == summary["image_precision_at_k"] == 1
     bundle = read_bundle(catalogue, args.media, args.output / "profile-vectors.json")
     assert next(iter(bundle.vectors.values())).input_kind == "image_text"
+    assert bundle.space.recipe_id == recipe
+    assert json.loads((args.output / "registration.json").read_text())["recipe"] == recipe
     first_cost = Decimal(summary["accounted_total_eur"])
     resumed = profile_run.execute(args)
     assert len(sdk.requests) == 5  # Product cache reused; two new query calls accounted.
@@ -150,3 +158,18 @@ def test_invalid_registered_labels_stop_before_any_paid_call(
     with pytest.raises(ValueError, match="unknown catalogue IDs"):
         profile_run.execute(args)
     assert sdk.requests == [] and not args.ledger.exists()
+
+
+def test_fulfilment_scope_is_registered_and_cannot_change_on_resume(
+    inputs: tuple[argparse.Namespace, CatalogueFile], sdk: FakeClient
+) -> None:
+    args, _ = inputs
+    args.fulfilment_mode = "self_transport"
+    profile_run.execute(args)
+    registration = json.loads((args.output / "registration.json").read_text())
+    assert registration["fulfilment_mode"] == "self_transport"
+    attempts = len(sdk.requests)
+    args.fulfilment_mode = "delivery"
+    with pytest.raises(ValueError, match="registered run inputs/configuration"):
+        profile_run.execute(args)
+    assert len(sdk.requests) == attempts

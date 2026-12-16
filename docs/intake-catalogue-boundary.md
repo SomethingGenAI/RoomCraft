@@ -1,5 +1,7 @@
 # Intake/catalogue boundary follow-up
 
+**16 December:** the shared category vocabulary now additionally accepts chest_of_drawers, cabinet, side_table, coffee_table, armchair and clothes_rail, using existing exact category mappings. This does not add UI choices or make an empty category usable. Current data supplies no wardrobe/cabinet; required unavailable furniture remains a user-action result. Owners: Nam (A), Zishan/Ishani (B); no B sign-off is claimed.
+
 This backend/schema slice builds on Zishan’s PR #32. Nam implemented the boundary fixes
 with AI assistance; Zishan’s agent/intake work and authors remain in the ancestry. B owns
 frontend wiring. No existing page, prompt or styling was edited.

@@ -8,9 +8,11 @@ from test_intake import FakeLLM, extraction, post
 
 from roomcraft_api.catalogue_routes import get_current_catalogue
 from roomcraft_api.config import Settings, get_settings
+from roomcraft_api.intake.catalogue_terms import catalogue_terms
 from roomcraft_api.llm import get_llm
 from roomcraft_api.main import app
 from roomcraft_schema import CatalogueFile
+from roomcraft_schema.intake import WishProfile
 
 
 def client(llm: FakeLLM, current: object) -> TestClient:
@@ -50,3 +52,11 @@ def test_unavailable_catalogue_blocks_before_model() -> None:
         assert llm.prompts == []
     finally:
         app.dependency_overrides.clear()
+
+
+def test_new_storage_and_seating_categories_map_without_wardrobe_substitution() -> None:
+    wishes = WishProfile(must_haves=["wardrobe", "chest_of_drawers", "armchair"])
+    terms = catalogue_terms(wishes, {"chest_of_drawers", "armchair", "clothes_rail"})
+    assert terms.categories == ["chest_of_drawers", "armchair"]
+    assert terms.unsupported_categories == ["wardrobe"]
+    assert terms.alternative_categories == {"wardrobe": ["clothes_rail"]}
