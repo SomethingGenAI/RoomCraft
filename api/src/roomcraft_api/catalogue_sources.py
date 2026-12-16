@@ -544,16 +544,20 @@ def extract_jysk_candidate(
     dimensions = None
     mounted = next(iter(values), None)
     if mounted:
-        match = re.fullmatch(
-            r"Breite: ([0-9]+(?:[.,][0-9]+)?) cm, "
-            r"(Länge|Tiefe): ([0-9]+(?:[.,][0-9]+)?) cm, Höhe: ([0-9]+(?:[.,][0-9]+)?) cm",
-            mounted,
-        )
-        if match:
+        fields = [
+            re.fullmatch(r"(Breite|Länge|Tiefe|Höhe): ([0-9]+(?:[.,][0-9]+)?) cm", field)
+            for field in mounted.split(", ")
+        ]
+        lengths = {field[1]: field[2] for field in fields if field is not None}
+        if (
+            len(fields) == len(lengths) == 3
+            and all(field is not None for field in fields)
+            and set(lengths) in ({"Breite", "Tiefe", "Höhe"}, {"Breite", "Länge", "Höhe"})
+        ):
             dimensions = DimensionsEvidence(
-                width=_length(match[1] + " cm"),
-                depth=_length(match[3] + " cm"),
-                height=_length(match[4] + " cm"),
+                width=_length(lengths["Breite"] + " cm"),
+                depth=_length(lengths["Tiefe" if "Tiefe" in lengths else "Länge"] + " cm"),
+                height=_length(lengths["Höhe"] + " cm"),
                 kind="assembled",
                 evidence=evidence(
                     "Größe montiert table; source axes retained; JSON-LD dimensions not used",

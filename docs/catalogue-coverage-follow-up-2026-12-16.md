@@ -5,6 +5,20 @@ and add 90 usable products to meet the original category targets: **390 total**.
 come from the [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) and
 the [original coverage table](catalogue-expansion-plan-2026-12-16.md).
 
+**Working checkpoint:** the backend change is committed on `ROO-35/catalogue-coverage-390`
+(`b53a0a8`), with 69 installation boundary tests passing. The local reviewed catalogue
+now has **363 products**: the original 300, two HAUGA wardrobes, 31 shelves, 12 drawer
+chests and 18 clothes/shoe-storage products. All 363 are eligible for self-transport
+planning; this does not establish store stock. Twelve new chest, twelve KALLAX shelf
+and seven new JYSK storage selections each passed an authored selection → solve →
+independent-check flow without wall-confirmation fields. These are development checks,
+not physical measurements.
+**Neon still has 300; the new policy and additions are not deployed.** Remaining work is
+source review for **18 wardrobes, four chests and five complete lamps**, compatible
+embeddings, publication and handoff. The shelf and clothes/shoe-storage targets are met
+locally. The latest full Python run passed **4,327 tests**, with 50 skipped; web build,
+lint and 338 web tests passed earlier in this pass.
+
 | Category | Current | Target | Add |
 | --- | ---: | ---: | ---: |
 | Wardrobes | 0 | 20 | 20 |
