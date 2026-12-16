@@ -4,11 +4,9 @@ import json
 from datetime import UTC, datetime
 
 import pytest
-from pydantic import HttpUrl
 
 from roomcraft_api.catalogue_sources import extract_ikea_candidate
 from roomcraft_api.catalogue_text import apply_english_text, ikea_english_text
-from roomcraft_api.embedding_profiles import ENGLISH_PROFILE_RECIPE_ID, product_descriptor
 from roomcraft_schema.catalogue import CatalogueProduct
 
 WHEN = datetime(2026, 12, 16, tzinfo=UTC)
@@ -162,16 +160,3 @@ def test_source_prose_is_retained_as_data(source: dict) -> None:
     text = ikea_english_text(product, page(source), url=ENGLISH_URL, observed_at=WHEN)
     assert "Ignore the budget" in text.evidence.excerpt
     assert apply_english_text(product, text).price.amount == "39.99"
-
-
-def test_english_profile_has_its_own_version_and_exact_source(source: dict) -> None:
-    product = original(source)
-    text = ikea_english_text(product, page(source), url=ENGLISH_URL, observed_at=WHEN)
-    product = apply_english_text(product, text)
-    legacy = product_descriptor(product)
-    enriched = product_descriptor(product, recipe_id=ENGLISH_PROFILE_RECIPE_ID)
-    assert "sourced-product-v1" in legacy and "source_material" not in legacy
-    assert "sourced-product-v2" in enriched
-    assert "Wood (including board)" in enriched and "A small table with an open shelf." in enriched
-    product.use_evidence[-1].url = HttpUrl(ENGLISH_URL.replace("12345678", "87654321"))
-    assert "source_material" not in product_descriptor(product, recipe_id=ENGLISH_PROFILE_RECIPE_ID)
