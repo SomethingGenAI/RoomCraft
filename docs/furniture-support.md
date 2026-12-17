@@ -1,6 +1,6 @@
 # Furniture support and future category coverage
 
-Current as of **16 December 2026**. This guide covers furniture for bedrooms, study areas
+Current as of **17 December 2026**. This guide covers furniture for bedrooms, study areas
 and living/dining spaces within the existing **one-room** scope. The category ideas apply
 to IKEA and other retailers; they are not approvals of particular products.
 
@@ -11,7 +11,12 @@ eligibility. See the [detailed solver rules](../solver/README.md).
 
 ## What is available now
 
-The [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) contains **300 source-reviewed products**, 20 categories and 55 exact variant groups. Source review is automated; human source/use and physical validation remain pending. Self-transport has 300 eligible options with unconfirmed store stock; delivery to 80331 has 249. Counts are dated observations. The active app still uses delivery to 80331; backend support does not imply a new UI control.
+The [published catalogue](../data/catalogue/student-room-2026-12-17/README.md) contains
+**390 source-reviewed products**, 21 categories and 139 named families. The 55 existing
+variant groups are preserved. Source review is automated; human source/use and physical
+validation remain pending. Self-transport has 390 eligible options with unconfirmed store
+stock; delivery to 80331 has 300. These are dated catalogue counts, not proof of fit in a room.
+The active UI defaults to delivery in 80331; this pass adds no frontend controls.
 
 | Current category | Products |
 | --- | ---: |
@@ -19,25 +24,35 @@ The [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) c
 | Coffee / side / open-storage tables | 29 / 32 / 2 |
 | Sofas / armchairs / benches | 21 / 27 / 3 |
 | Stools / poufs / footstools | 6 / 2 / 12 |
-| Shoe racks / shoe-storage benches | 3 / 5 |
-| Clothes rails / coat racks | 2 / 1 |
-| Complete floor lamps / stationary trolleys | 15 / 2 |
-| Chests / floor-standing shelf | 16 / 1 |
-| Wardrobes | 0 — source/installation gaps |
+| Shoe racks / shoe-storage benches | 10 / 6 |
+| Clothes rails / coat racks | 9 / 4 |
+| Complete floor lamps / stationary trolleys | 20 / 2 |
+| Chests / floor-standing shelves | 32 / 32 |
+| Wardrobes | 20 |
 
-The current backend still requires wall permission/suitability for the 17 anchored storage products. Nam has approved replacing that requirement with an assumption of suitable fixing, so B is no longer asked to build a confirmation control. This backend change is [planned, not implemented](catalogue-coverage-follow-up-2026-12-16.md). Both HAUGA wardrobes remain outside the published catalogue and will be reassessed; KLEPPSTAD and ALEX retain mechanical/source gaps. English names and photos refer to exact variants. Classroom photos load through the existing shared-password mode; rights remain unconfirmed. Historical 80-product input files are retained unchanged.
+The ordinary-wall backend policy is **implemented on this branch, not deployed yet**.
+Nam assumes suitable fixing on supported walls and excludes small separately bought
+screws/plugs from the budget. B no longer needs a permission/suitability confirmation
+control; the older deployed planner may still ask until this policy merges/deploys.
+Wall-relative placement, openings/obstacles, installed space, access/headroom and complete
+product/required-part/delivery costs remain checked. [Implementation/handoff](catalogue-coverage-follow-up-2026-12-16.md).
+The 20 wardrobes include 16 open PAX frame-and-rail configurations and four HAUGA/NORDKISA
+units: three families/seven checked sizes. KLEPPSTAD and ALEX still have source/mechanical
+gaps. Exact English names/photos, classroom photo policy and historical 80/300 snapshots
+are preserved. No physical or human approval is claimed.
 
 Required separately purchased bed components are included. A source-checked use configuration
 can restrict a product to fixed, unstacked or otherwise explicitly bounded use; its
 `configuration_note` records a material restriction or difference from the retailer image.
 These recorded assertions are not human or physical validation, or a claim that every
-variant in a category is supported. The 300-product expansion is published. Lamps include
+variant in a category is supported. The 390-product expansion is published. Lamps include
 full bulb packs and conservative complete envelopes; sockets, cable routes and light output remain outside
 the model. Storage carts are stationary with brakes engaged. ALEX travel remains unresolved.
 
-The [2 December source review](catalogue-source-gaps.md) lists exact installed-gap, door-sweep
-and fixing evidence still needed for wardrobes/bookcases. Temporary assembly space is excluded
-from permanent clearance; those source gaps remain. No new category was approved in that review.
+The [2 December source review](catalogue-source-gaps.md) records historical installed-gap,
+door-sweep and fixing gaps. The later 390 snapshot resolves the reviewed configurations
+listed here; other variants still need evidence. Temporary assembly space remains excluded
+from permanent clearance. That historical review itself approved no new category.
 
 Delivery mode uses a sourced tariff applicable to the selected basket and destination.
 The expanded German tariff supports ordinary full-price products with reviewed reference
@@ -106,7 +121,10 @@ becomes zero. Human allowance remains labelled assumed and requires its own poli
 All other product, directional, installation, source, price and fulfilment gates still
 apply. Four-facing wall/obstacle boundaries, operating and standing roof limits, a 60/59 cm
 corridor boundary and changed-input rejection are exercised by synthetic regression tests.
-The new catalogue includes 17 anchored storage products. Authored tests enforce their wall permissions; physical use remains unvalidated.
+Authored tests check anchored storage against valid ordinary wall sections, quantified
+gaps and opening/obstacle exclusions without requiring permission fields. Physical use
+remains unvalidated. The [five-piece API check](../data/catalogue/student-room-2026-12-17/mixed-room-smoke.json)
+used the actual Neon bundle and no model calls; one cent less was rejected.
 
 ## Floor-standing category candidates
 
@@ -119,7 +137,7 @@ establish clearance or installation rules.
 | Category | What existing geometry can represent | What A must establish before offering a product |
 | --- | --- | --- |
 | Bedside, side and coffee tables | Complete floor envelope, height and approach space | Access sides; drawer/door travel if present. Objects on top and nesting tables are separate unsupported relationships. |
-| Bookcases, cube shelving and shelving units (**Regale**) | Floor-standing envelope; sourced wall attachment side/gaps and confirmed wall spans where required | Exact upright/horizontal configuration, mandatory anchoring, shelf access and any doors, drawers or inserts. An open shelf is not automatically freestanding. |
+| Bookcases, cube shelving and shelving units (**Regale**) | Floor-standing envelope; sourced wall attachment side/gaps and valid ordinary wall spans where required | Exact upright/horizontal configuration, mandatory anchoring, shelf access and any doors, drawers or inserts. An open shelf is not automatically freestanding. |
 | Wardrobes (**Schränke**), dressers and cabinets | Body, directional opening space and supported floor-standing anchoring; reviewed motion bounds plus a distinct human allowance | Bound the actual mechanism for the exact configuration; retain access, installed gaps/headroom and mounting requirements. ALEX travel remains unresolved; retained stops alone do not establish a hinge sweep or drawer limit. |
 | Clothes rails, coat stands and shoe racks | Reviewed complete floor envelope and required access | Space for intended hanging/stored contents, access and any fixing requirement; the bare frame may not describe the occupied envelope. |
 | Fixed sofas, armchairs and benches | A conservative rectangular envelope, height and approach space | Source dimensions and reviewed sitting/access allowances. Reclining, unfolding and chair/table pairing are not implied. |
@@ -138,7 +156,7 @@ heuristics must not be copied to unrelated categories.
 
 ## Missing rules: future A handoff
 
-The current goal permits necessary category extensions, but the following flows have
+The following possible future flows are **outside the 390-product goal** and have
 **not** been implemented. They need a concrete intended use, evidence and additional
 modelling or a narrower explicit claim. Adding a catalogue category string does not enable them.
 
@@ -159,7 +177,9 @@ Any future geometry, state or budget decision stays in code and its independent 
 
 ## Suggested order for A
 
-The earlier independent 20-selection goal remains completed. The 300-product catalogue is published; the existing database → Picks → Furnish flow consumes its compatible image-only bundle. Human source/use and physical review,
+The earlier independent 20-selection goal remains completed. The 390-product catalogue is
+published; the existing database → Picks → Furnish flow consumes its compatible image-only
+bundle. Ordinary-wall backend deployment remains pending. Human source/use and physical review,
 edit-intent corrections and final evaluation remain open. Expanded room shapes, additional
 fulfilment choices and optional spatial scoring exist in the engine/separate demo; they do
 not imply corresponding controls in the active UI.
@@ -176,7 +196,7 @@ not imply corresponding controls in the active UI.
 | Owner | Follow-up |
 | --- | --- |
 | A with coding agents | Maintain catalogue integration, exact calculations, historical-hash compatibility, schema exports, solver/checker tests and the separate local demo. Keep incomplete products withheld and document missing representations. This work proceeds independently of B. |
-| A with humans | Supply measured real rooms and source/installation confirmations that require observation; review provisional access/use assumptions, physically validate representative arrangements and run real-user evaluation. Agents cannot manufacture this evidence. |
+| A with humans | Supply measured real rooms and human source/use review; review provisional access assumptions, physically validate representative arrangements and run real-user evaluation. Wall-suitability confirmation is outside the agreed planning scope. Agents cannot manufacture human evidence. |
 | B application, with A boundary review | Maintain the connected application intake/agent/UI and mandatory re-solve/recheck after edits; correct the failed cheaper-edit intention despite pin preservation. The active UI fixes delivery at 80331 with catalogue-default bed access; other mode/store and role/relationship controls need a separate decision. Nam/Luis (A) and Ishani (B) review the shared boundary; no B sign-off is claimed. |
 
 Related existing work: [ROO-18 catalogue/clearance policy](https://linear.app/roomcraft/issue/ROO-18)

@@ -80,7 +80,9 @@ the bounding minimum, x right and y down. Furniture remains rectangular and axis
 - Four directional operation/use rectangles, room ceiling, sloped roofs and optional standing
   headroom across required use and walking envelopes. Positive side clearances rotate with
   the item; an absent retailer fact cannot be treated as a validated zero by intake.
-- Quantified permanent wall-anchor gaps and user-confirmed permission for the exact item.
+- Quantified permanent wall-anchor gaps and a valid ordinary supported wall section.
+  The follow-up assumes suitable fixing; legacy permission fields are accepted without
+  being required. This backend policy still needs merge/deployment (PR94).
   Extra installed height is applied when recorded; temporary assembly/tilting space, wall
   strength and choice of physical fixings are outside final-layout verification.
 - Continuous access from the selected entrance to every declared access side. The policy
