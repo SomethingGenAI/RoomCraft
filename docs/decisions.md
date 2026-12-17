@@ -1506,6 +1506,87 @@ backend API or prompt changes are included. Human review pending.
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
 
+## 16 December 2026 — catalogue expansion
+
+Nam approved a target of 300 reviewed products, adding 220 across existing room-furniture
+categories and storage, with around 25 suitable second-retailer products. This expands the
+proposal’s 80–120 catalogue range to support testing; it adds no product feature or KPI claim.
+Existing and new display text uses the exact article’s official IKEA Germany English source
+where available. German-market commercial facts and original evidence are retained.
+
+For reviewed fixed open shelves, use the existing provisional 60 cm front approach. For
+reviewed chests, add that same human allowance to the exact sourced drawer opening distance,
+rounding outward to whole centimetres. Neither rule supplies missing mechanical measurements.
+A narrow, source-supported wall-contact configuration may use a fixed gap; it must retain
+the supplied fixing requirements and exact room permission/suitability checks. Temporary
+assembly space is excluded. Unknown permanent projections and incomplete fixing purchases
+remain exclusions. This is an engineering assumption awaiting physical/human review.
+
+B owns the wall-confirmation control; this pass changes backend/data and generated contracts,
+without frontend source/design edits. Self-transport may use checked product cost and fit
+while clearly reporting unconfirmed store stock. Unknown delivery prices are not treated
+as free. Prepared, reviewed, eligible, published and embedded counts are reported separately.
+
+The cumulative paid API allowance for this pass is €10, including embedding comparisons,
+smoke calls and retries. Thanh retains retrieval leadership. Compatible vector recipes must
+stay separate; an enriched recipe needs recorded development evidence and a compatible
+deployed reader before promotion. No provider migration or held-out evaluation is included.
+
+## 16 December 2026 — catalogue coverage follow-up policy
+
+**Approved by Nam; implementation is in progress on the follow-up branch and is not deployed.** The published 300 meet the
+total target but miss five category targets. Preserve them and aim to add 90: 20 wardrobes,
+31 shelves/bookcases, 16 chests/cabinets, five floor lamps and 18 clothes/coat/shoe storage
+or stationary trolleys, reaching 390. See the [follow-up plan](catalogue-coverage-follow-up-2026-12-16.md).
+
+Nam puts wall suitability and drilling permission outside the planning scope: assume
+suitable fixing on ordinary supported wall sections. This supersedes the previous demand
+for B's wall-confirmation control. Implement it as a planning assumption, not a claim that
+the user confirmed a wall. Preserve required wall placement, door/window/obstacle checks,
+documented permanent installed space and opening/access clearances. Unknown required
+geometry is not zero, and temporary assembly space remains outside permanent clearance.
+
+Separately purchased small wall screws/plugs are excluded from the budget; furniture,
+other required components and delivery remain included. Fixing-inclusion conflicts alone
+no longer exclude a candidate, allowing HAUGA to be reassessed. Retain original source
+facts and manufacturer requirements. Nam requests no new UI messaging, labels or controls;
+record this scope in technical documentation. Catalogue expansion is not final KPI evidence.
+
+The follow-up uses independent checker version `independent-0.8.0` and server policy
+`check_policy_v2`. Solver and checker choose ordinary horizontal/vertical wall sections
+directly, preserving full attachment-side gaps, installed headroom and opening exclusions.
+Legacy room permission fields remain accepted but are not an eligibility prerequisite;
+the backend does not manufacture user confirmations. Earlier checker reports are rejected
+by the version check and the API policy identifier changes verification context.
+Boundary owners: Nam (A/backend/checker), Zishan/Ishani (B/application integration review).
+No frontend source, agent tool or geometry authority is changed.
+
+## 17 December 2026 — coverage publication and source bounds
+
+The 390-product follow-up is published in Neon: all 300 original products preserved plus
+90 additions, with English media, 390 active image-only vectors and 390 inactive enriched
+vectors. All category targets are met. Self-transport eligibility is 390; delivery to 80331
+is 300 at the recorded date. The ordinary-wall policy is implemented on the follow-up
+branch and still needs merge/deployment. It supersedes the previous confirmation-control
+request to B; no new frontend controls or messages are requested.
+
+Exact complete purchases include PAX rails and full bulb packs. In a nominal source-supported
+fixed assembly, a component contained inside an exact compatible frame may use the frame's
+conservative envelope, explicitly identified as a containment bound rather than measured
+component dimensions. Preserve source body dimensions. Some rigid lamp components use
+conservative geometric bounds from complete source packaging and reviewed fixed topology;
+this does not equate packaging dimensions with assembled furniture. Full bulb envelopes are
+reserved. These bounds may exclude physically possible layouts and are not physical evidence.
+Three glass-top chest candidates were replaced because mounting projection remained unclear.
+The white KULLEN chest uses an explicit retained non-telescoping guide upper bound, not a
+borrowed sibling stroke or interior drawer depth. Human source review remains pending.
+
+Both vector recipes were stored within one database transaction, with image-only active at
+commit. Previous catalogue/bundles are retained for rollback. Thanh retains retrieval lead;
+the enriched set is not promoted, and old 300-product comparison scores are not 390-product
+quality results. No provider migration, agent tool, placement model or held-out evaluation
+was added. The cumulative operator ledger is EUR 2.119690628 of the approved EUR 10 cap.
+
 ## 17 December 2026 — catalogue backend review consolidation
 
 Nam requested two review PRs for the completed catalogue work: backend support first,

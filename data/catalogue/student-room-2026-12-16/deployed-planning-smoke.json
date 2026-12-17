@@ -1,0 +1,434 @@
+{
+  "checked_at": "2026-12-16T13:52:58.793Z",
+  "scope": "Deployed real agent/API in authored rooms; no human/physical/KPI claim",
+  "normal": {
+    "request": {
+      "room": {
+        "schema_version": "1.0",
+        "id": "catalogue_dev_normal",
+        "revision": 1,
+        "ceiling_height_cm": 250,
+        "outline": [
+          {
+            "x_cm": 0,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 500,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 500,
+            "y_cm": 400
+          },
+          {
+            "x_cm": 0,
+            "y_cm": 400
+          }
+        ],
+        "openings": [
+          {
+            "id": "entry",
+            "kind": "door",
+            "wall": 3,
+            "offset_cm": 20,
+            "width_cm": 80,
+            "hinge": "start",
+            "swing": "inward"
+          }
+        ]
+      },
+      "profile": {
+        "must_haves": [
+          "bed",
+          "desk",
+          "chair"
+        ]
+      },
+      "wishes": [
+        "A complete simple student room with a bed, desk and chair. Use compact affordable furniture."
+      ],
+      "style": "minimal",
+      "budget_cents": 100000,
+      "destination": {
+        "postal_code": "80331",
+        "fulfilment_mode": "self_transport",
+        "pickup_store_id": "ikea_de_066",
+        "bed_access_profile": "single_left"
+      },
+      "entrance_id": "entry"
+    },
+    "http": 200,
+    "elapsed_s": 23.939799999952317,
+    "response": {
+      "status": "not_verified",
+      "reason": "Selection conflicts with trusted requirements.",
+      "plan": null,
+      "verified_against": null,
+      "shopping_list": [],
+      "delivery_cents": null,
+      "total_cents": null,
+      "explanation": {
+        "state": "invalid_input",
+        "message": "The inputs must be corrected before a layout can be checked.",
+        "facts": []
+      },
+      "rejection_reason": null,
+      "rejection_ids": [],
+      "rejection_categories": []
+    }
+  },
+  "compact": {
+    "request": {
+      "room": {
+        "schema_version": "1.0",
+        "id": "catalogue_dev_compact",
+        "revision": 1,
+        "ceiling_height_cm": 250,
+        "outline": [
+          {
+            "x_cm": 0,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 300,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 300,
+            "y_cm": 330
+          },
+          {
+            "x_cm": 0,
+            "y_cm": 330
+          }
+        ],
+        "openings": [
+          {
+            "id": "entry",
+            "kind": "door",
+            "wall": 3,
+            "offset_cm": 20,
+            "width_cm": 80,
+            "hinge": "start",
+            "swing": "inward"
+          }
+        ]
+      },
+      "profile": {
+        "must_haves": [
+          "bed",
+          "desk",
+          "chair"
+        ]
+      },
+      "wishes": [
+        "Only a compact bed, desk and chair. Use my three liked products and no extra furniture."
+      ],
+      "style": "minimal",
+      "budget_cents": 100000,
+      "destination": {
+        "postal_code": "80331",
+        "fulfilment_mode": "self_transport",
+        "pickup_store_id": "ikea_de_066",
+        "bed_access_profile": "single_left"
+      },
+      "entrance_id": "entry",
+      "feedback": [
+        {
+          "product_id": "ikea_40395245",
+          "variant_id": "40395245",
+          "vote": "like"
+        },
+        {
+          "product_id": "jysk_3640436",
+          "variant_id": "3640436",
+          "vote": "like"
+        },
+        {
+          "product_id": "ikea_10605424",
+          "variant_id": "10605424",
+          "vote": "like"
+        }
+      ]
+    },
+    "http": 200,
+    "elapsed_s": 17.148699999928475,
+    "response": {
+      "status": "verified",
+      "reason": "all checks passed",
+      "plan": {
+        "schema_version": "1.0",
+        "id": "plan",
+        "room_id": "catalogue_dev_compact",
+        "room_revision": 1,
+        "catalogue_snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+        "budget_cents": 100000,
+        "delivery": {
+          "postal_code": "80331",
+          "orders": [],
+          "fulfilment_mode": "self_transport",
+          "product_subtotal_cents": 18499,
+          "pickup_store_id": "ikea_de_066"
+        },
+        "items": [
+          {
+            "id": "ikea_40395245",
+            "source": "catalogue",
+            "product_id": "ikea_40395245",
+            "snapshot": {
+              "w_cm": 94,
+              "d_cm": 205,
+              "height_cm": 79,
+              "wall_anchoring": null,
+              "front_clearance_cm": 0,
+              "left_clearance_cm": 80,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 0,
+              "price_cents": 13500,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-15",
+              "purchase_lines": [
+                {
+                  "product_id": "ikea_40395245",
+                  "quantity": 1,
+                  "title": "NEIDEN Bed frame - pine 90x200 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                  "unit_price_cents": 7000,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                },
+                {
+                  "product_id": "ikea_90160211",
+                  "quantity": 1,
+                  "title": "LURÖY Slatted bed base 90x200 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                  "unit_price_cents": 2500,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                },
+                {
+                  "product_id": "ikea_00480858",
+                  "quantity": 1,
+                  "title": "ÅGOTNES Foam mattress - firm/light blue 90x200 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                  "unit_price_cents": 4000,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                }
+              ]
+            },
+            "role": "must_have",
+            "priority": 1,
+            "pinned": false
+          },
+          {
+            "id": "ikea_49416088",
+            "source": "catalogue",
+            "product_id": "ikea_49416088",
+            "snapshot": {
+              "w_cm": 100,
+              "d_cm": 60,
+              "height_cm": 74,
+              "wall_anchoring": null,
+              "front_clearance_cm": 0,
+              "left_clearance_cm": 0,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 0,
+              "price_cents": 3499,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-16",
+              "purchase_lines": []
+            },
+            "role": "must_have",
+            "priority": 2,
+            "pinned": false
+          },
+          {
+            "id": "ikea_90651756",
+            "source": "catalogue",
+            "product_id": "ikea_90651756",
+            "snapshot": {
+              "w_cm": 45,
+              "d_cm": 45,
+              "height_cm": 76,
+              "wall_anchoring": null,
+              "front_clearance_cm": 0,
+              "left_clearance_cm": 0,
+              "back_clearance_cm": 60,
+              "right_clearance_cm": 0,
+              "price_cents": 1500,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-16",
+              "purchase_lines": []
+            },
+            "role": "must_have",
+            "priority": 3,
+            "pinned": false
+          }
+        ],
+        "preferences": [
+          {
+            "type": "against_wall",
+            "item": "ikea_40395245",
+            "target": null,
+            "wall_side": null,
+            "weight": 4
+          },
+          {
+            "type": "against_wall",
+            "item": "ikea_49416088",
+            "target": null,
+            "wall_side": null,
+            "weight": 4
+          },
+          {
+            "type": "near",
+            "item": "ikea_90651756",
+            "target": "ikea_49416088",
+            "wall_side": null,
+            "weight": 5
+          }
+        ],
+        "placements": [
+          {
+            "item": "ikea_40395245",
+            "x_cm": 125,
+            "y_cm": 125,
+            "rotation": 180
+          },
+          {
+            "item": "ikea_49416088",
+            "x_cm": 52,
+            "y_cm": 0,
+            "rotation": 0
+          },
+          {
+            "item": "ikea_90651756",
+            "x_cm": 80,
+            "y_cm": 126,
+            "rotation": 180
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "checker_version": "independent-0.7.0",
+          "checked_at": "2026-12-16T13:52:29.399909Z",
+          "input_hash": "sha256:fe8fa9c8269ed63844d7964d539f45dcca1e89dfd7d9c3e094590ad39f130d42",
+          "context_hash": "sha256:f3568c0decb12bca394ed9fad480eb9127d8dbdc42129583502efeaa0c046046",
+          "total_cents": 18499,
+          "violations": []
+        }
+      },
+      "verified_against": {
+        "schema_version": "1.0",
+        "id": "catalogue_dev_compact",
+        "revision": 1,
+        "name": null,
+        "ceiling_height_cm": 250,
+        "outline": [
+          {
+            "x_cm": 0,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 300,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 300,
+            "y_cm": 330
+          },
+          {
+            "x_cm": 0,
+            "y_cm": 330
+          }
+        ],
+        "openings": [
+          {
+            "id": "entry",
+            "wall": 3,
+            "offset_cm": 20,
+            "width_cm": 80,
+            "kind": "door",
+            "hinge": "start",
+            "swing": "inward"
+          }
+        ],
+        "obstacles": [],
+        "sloped_zones": [],
+        "keep_free_zones": [],
+        "owned_items": [],
+        "wall_anchor_permissions": []
+      },
+      "shopping_list": [
+        {
+          "item_id": "ikea_40395245",
+          "product_id": "ikea_40395245",
+          "title": "NEIDEN Bed frame - pine 90x200 cm",
+          "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "quantity": 1,
+          "unit_price_cents": 7000,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "ikea_40395245",
+          "product_id": "ikea_90160211",
+          "title": "LURÖY Slatted bed base 90x200 cm",
+          "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+          "quantity": 1,
+          "unit_price_cents": 2500,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "ikea_40395245",
+          "product_id": "ikea_00480858",
+          "title": "ÅGOTNES Foam mattress - firm/light blue 90x200 cm",
+          "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+          "quantity": 1,
+          "unit_price_cents": 4000,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "ikea_49416088",
+          "product_id": "ikea_49416088",
+          "title": "LINNMON / ADILS Desk - dark grey/white 100x60 cm",
+          "product_url": "https://www.ikea.com/de/de/p/linnmon-adils-schreibtisch-dunkelgrau-weiss-s49416088/",
+          "quantity": 1,
+          "unit_price_cents": 3499,
+          "price_checked_at": "2026-12-16"
+        },
+        {
+          "item_id": "ikea_90651756",
+          "product_id": "ikea_90651756",
+          "title": "SANDSBERG Chair - brown-beige/Remmarn grey/beige",
+          "product_url": "https://www.ikea.com/de/de/p/sandsberg-stuhl-braunbeige-remmarn-grau-beige-90651756/",
+          "quantity": 1,
+          "unit_price_cents": 1500,
+          "price_checked_at": "2026-12-16"
+        }
+      ],
+      "delivery_cents": 0,
+      "total_cents": 18499,
+      "explanation": {
+        "state": "verified",
+        "message": "Current verification checks passed.",
+        "facts": [
+          {
+            "text": "Verified total: €184.99.",
+            "code": null,
+            "items": [],
+            "value": 18499,
+            "unit": "cents"
+          }
+        ]
+      },
+      "rejection_reason": null,
+      "rejection_ids": [],
+      "rejection_categories": []
+    }
+  }
+}
