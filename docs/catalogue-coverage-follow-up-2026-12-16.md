@@ -21,8 +21,8 @@ catalogue and loaded eight exact new photos. The local HTTP manual-check endpoin
 verified the five-piece plan using the actual Neon bundle with no model calls, and rejected
 one cent less. Final local checks passed: 4,393 Python/PostgreSQL tests without skips,
 338 web tests, build/lint and Ruff/format. [Backend PR #96](https://github.com/SomethingGenAI/RoomCraft/pull/96)
-contains the consolidated backend/schema support; its companion PR contains both catalogue
-snapshots and the evidence. The original #91–#95 stack is superseded by those two PRs. Existing Linear owners/history are preserved and updated;
+contains the consolidated backend/schema support; [PR #97](https://github.com/SomethingGenAI/RoomCraft/pull/97)
+contains both catalogue snapshots and the evidence. The original #91–#95 stack is superseded by those two PRs. Existing Linear owners/history are preserved and updated;
 the simple GitHub handoff is posted. Human review, sequential merges/backend deployment
 and Thanh's enriched-recipe decision remain team follow-ups. CI is linked on both PRs.
 

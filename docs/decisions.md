@@ -1606,3 +1606,16 @@ confirmation control. Backend deployment and human boundary review remain pendin
 The English image-plus-text reader preserves recipe/input identity and does not activate
 the stored enriched vectors. Thanh retains retrieval lead. No frontend code, provider,
 agent tool, catalogue publication or held-out evaluation changes.
+
+## 17 December 2026 — two-PR catalogue review handoff
+
+[PR #96](https://github.com/SomethingGenAI/RoomCraft/pull/96) combines backend/schema support
+from #91/#92/#94. [PR #97](https://github.com/SomethingGenAI/RoomCraft/pull/97) combines
+catalogue/data/evidence from #93/#95. Original branches and discussions remain available.
+The two tickets retain their scopes: ROO-34 is catalogue coverage/data; ROO-35 is ongoing
+price/availability maintenance. Existing ownership and contribution records are preserved.
+
+Merge #96 into main first; then retarget/update/recheck #97 against main before its merge.
+Neither merge is performed by this consolidation. The live 390-product publication, active
+image-only vectors and inactive enriched vectors are unchanged. No database or paid call
+is required. Thanh retains retrieval lead; suggested B checks remain optional.

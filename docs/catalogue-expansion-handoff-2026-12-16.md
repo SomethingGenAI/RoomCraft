@@ -105,12 +105,26 @@ Optional suggested help, according to existing roles:
 
 - [Backend/schema PR #96](https://github.com/SomethingGenAI/RoomCraft/pull/96): collection,
   English category/retrieval support and the ordinary-wall policy. Replaces #91, #92 and #94.
-- The companion catalogue/evidence PR: both dated snapshots, saved vectors, product checks
-  and this handoff. Replaces #93 and #95.
+- [Catalogue/evidence PR #97](https://github.com/SomethingGenAI/RoomCraft/pull/97): both dated
+  snapshots, saved vectors, product checks and this handoff. Replaces #93 and #95.
 
 Merge #96 into main first. Then retarget the catalogue PR to main, update it with main and
-rerun checks before merging it. The original five PRs/branches retain their history and
-will be marked superseded after both replacements pass checks. No PR is merged by this task.
+rerun checks before merging it. Original #91–#95 and their branches retain their history;
+#96/#97 are the current review path. No PR is merged by this task.
+
+## Consolidation checks — 17 December
+
+The backend PR passed independently: **4,354 Python/PostgreSQL tests**, no skips.
+The combined catalogue branch passed **4,393 tests**, no skips. Both passed all **338 web
+tests**, build/lint, Ruff/format, settings/whitespace and schema regeneration checks.
+Final CI is linked on [#96](https://github.com/SomethingGenAI/RoomCraft/pull/96) and
+[#97](https://github.com/SomethingGenAI/RoomCraft/pull/97).
+
+A Git blob comparison against completed head 53511a82 confirmed that **499 code/test files
+and 255 data artifacts are byte-identical**. Intentional changes are documentation, PR
+organisation and placing data-dependent tests in the second PR. Original decisions, AI
+usage rows and both catalogue snapshots are retained. There was no new scraping, paid call,
+Neon publication, frontend change or recipe activation.
 
 ## Evidence and limits
 
