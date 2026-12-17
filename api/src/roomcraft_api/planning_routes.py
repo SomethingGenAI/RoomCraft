@@ -49,7 +49,7 @@ from .planning_service import (
 )
 
 router = APIRouter(prefix="/plans", tags=["planning"])
-POLICY_FILE = Path(__file__).resolve().parent / "policies" / "check_policy.v1.json"
+POLICY_FILE = Path(__file__).resolve().parent / "policies" / "check_policy.v2.json"
 # Protect first access and shutdown, not generation: each request retains its own ledger.
 _plan_client_lock = Lock()
 

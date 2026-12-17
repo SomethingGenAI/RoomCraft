@@ -5,7 +5,21 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 # Canonical profile vocabulary; the Ideas page uses two different request IDs.
-Category = Literal["bed", "desk", "chair", "wardrobe", "shelving", "sofa", "lighting"]
+type Category = Literal[
+    "bed",
+    "desk",
+    "chair",
+    "wardrobe",
+    "shelving",
+    "sofa",
+    "lighting",
+    "chest_of_drawers",
+    "cabinet",
+    "side_table",
+    "coffee_table",
+    "armchair",
+    "clothes_rail",
+]
 IdeasCategory = Category | Literal["shelf", "lamp"]
 _IDEAS_CATEGORY_ALIASES = {"shelf": "shelving", "lamp": "lighting"}
 Style = Literal["scandinavian", "minimal", "industrial", "cosy", "no_preference"]

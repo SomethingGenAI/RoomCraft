@@ -69,6 +69,45 @@ def test_missing_dimension_is_not_inferred_from_title(product: dict[str, object]
     assert '"depth":"28 cm"' in result.identity_evidence.excerpt
 
 
+@pytest.mark.parametrize("category", ["side_table", "coffee_table"])
+def test_assembled_table_diameter_supplies_a_conservative_square(
+    product: dict, category: str
+) -> None:
+    product.pop("width")
+    product.pop("depth")
+    measurements = (
+        '<ul class="pipf-measurements-tab__measurement-list"><li>'
+        '<span class="pipf-measurements-tab__measurement-name">Durchmesser</span>'
+        '<span class="pipf-measurements-tab__measurement-value">46 cm</span></li></ul>'
+    )
+    result = extract_ikea_candidate(
+        _html(product) + measurements,
+        url=URL,
+        variant_id="12345678",
+        observed_at=WHEN,
+        category=category,
+    )
+    assert result.dimensions.width.value == result.dimensions.depth.value == "46"
+    assert "conservative square" in result.dimensions.evidence.excerpt
+    assert result.approval is None
+
+
+def test_assembled_diameter_cannot_replace_conflicting_footprint(product: dict) -> None:
+    measurements = (
+        '<ul class="pipf-measurements-tab__measurement-list"><li>'
+        '<span class="pipf-measurements-tab__measurement-name">Durchmesser</span>'
+        '<span class="pipf-measurements-tab__measurement-value">46 cm</span></li></ul>'
+    )
+    with pytest.raises(ValueError, match="diameter disagree"):
+        extract_ikea_candidate(
+            _html(product) + measurements,
+            url=URL,
+            variant_id="12345678",
+            observed_at=WHEN,
+            category="side_table",
+        )
+
+
 @pytest.mark.parametrize("change", ["variant", "offer_url", "duplicate"])
 def test_variant_ambiguity_is_rejected(product: dict[str, object], change: str) -> None:
     if change == "variant":

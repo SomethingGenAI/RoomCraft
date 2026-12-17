@@ -1,5 +1,13 @@
 # Intake/catalogue boundary follow-up
 
+**17 December — category support:** the shared vocabulary additionally accepts
+chest_of_drawers, cabinet, side_table, coffee_table, armchair and clothes_rail. Each maps to
+its exact catalogue category. A category is usable only when current eligible products
+exist; a required unavailable category still needs a user decision. The companion data PR
+records the expanded catalogue. Owners: Nam (A), Zishan/Ishani (B); review remains pending.
+
+The examples below describe the earlier 80-product catalogue and boundary work.
+
 This backend/schema slice builds on Zishan’s PR #32. Nam implemented the boundary fixes
 with AI assistance; Zishan’s agent/intake work and authors remain in the ancestry. B owns
 frontend wiring. No existing page, prompt or styling was edited.

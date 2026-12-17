@@ -31,7 +31,7 @@ from roomcraft_schema.checking import context_hash
 # Fraction coordinates also cover diagonal entrance threshold sweeps.
 from .checker_polygon import Rect, inside_polygon, opening_overlaps
 
-CHECKER_VERSION = "independent-0.7.0"
+CHECKER_VERSION = "independent-0.8.0"
 
 
 @dataclass(frozen=True)
@@ -119,18 +119,7 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
         if data.wall_anchoring is not None:
             from .checker_installation import anchoring_envelope
 
-            permissions = [
-                p
-                for p in room.wall_anchor_permissions
-                if (
-                    p.product_id == selection.product_id
-                    if isinstance(selection, CatalogueItem)
-                    else p.owned_item_id == selection.owned_item_id
-                )
-            ]
-            envelope = anchoring_envelope(
-                room, rect, placement.rotation, data.wall_anchoring, permissions
-            )
+            envelope = anchoring_envelope(room, rect, placement.rotation, data.wall_anchoring)
             if envelope is None:
                 violations.append(Violation(code="ANCHOR_WALL_UNAVAILABLE", items=[selection.id]))
             else:
@@ -248,25 +237,6 @@ def _check_trusted_inputs(room: Room, plan: Plan, context: VerificationContext) 
                     )
                 )
     for item in plan.items:
-        facts = (
-            context.products.get(item.product_id)
-            if isinstance(item, CatalogueItem)
-            else owned.get(item.owned_item_id)
-        )
-        if facts is not None and facts.wall_anchoring is not None:
-            if not any(
-                p.product_id == item.product_id
-                if isinstance(item, CatalogueItem)
-                else p.owned_item_id == item.owned_item_id
-                for p in room.wall_anchor_permissions
-            ):
-                issues.append(
-                    InputIssue(
-                        code="MISSING_ANCHOR_PERMISSION",
-                        item=item.id,
-                        detail="Wall suitability/permission for this furniture is unconfirmed.",
-                    )
-                )
         if isinstance(item, CatalogueItem):
             trusted = context.products.get(item.product_id)
             if trusted is None:

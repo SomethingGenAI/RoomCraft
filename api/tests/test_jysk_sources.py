@@ -2,6 +2,7 @@
 
 import json
 from datetime import UTC, datetime
+from itertools import permutations
 
 import pytest
 
@@ -52,6 +53,40 @@ def test_unmounted_dimensions_cannot_establish_fit() -> None:
     assert result.dimensions is None
 
 
+@pytest.mark.parametrize("order", list(permutations(["Breite", "Höhe", "Tiefe"])))
+@pytest.mark.parametrize("depth_label", ["Tiefe", "Länge"])
+def test_mounted_axes_follow_their_labels_in_any_order(
+    order: tuple[str, str, str], depth_label: str
+) -> None:
+    lengths = {"Breite": "56", "Höhe": "23", "Tiefe": "30,5"}
+    mounted = ", ".join(
+        f"{depth_label if label == 'Tiefe' else label}: {lengths[label]} cm" for label in order
+    )
+    page = _page().replace("Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm", mounted)
+    result = extract_jysk_candidate(page, url=URL, variant_id="3650044", observed_at=WHEN)
+    assert result.dimensions.width.value == "56"
+    assert result.dimensions.depth.value == "30.5"
+    assert result.dimensions.height.value == "23"
+    assert json.loads(result.dimensions.evidence.excerpt)["mounted"] == mounted
+    assert result.approval is None
+
+
+@pytest.mark.parametrize(
+    "mounted",
+    [
+        "Breite: 56 cm, Höhe: 23 cm",
+        "Breite: 56 cm, Höhe: 23 cm, Höhe: 30 cm",
+        "Breite: 56 cm, Länge: 30 cm, Tiefe: 30 cm",
+        "Breite: 56 cm, Höhe: 23 cm, Tiefe: unknown",
+        "Breite: 56 cm, Höhe: 23 cm, Tiefe: 30 inches",
+    ],
+)
+def test_incomplete_or_ambiguous_mounted_axes_remain_missing(mounted: str) -> None:
+    page = _page().replace("Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm", mounted)
+    result = extract_jysk_candidate(page, url=URL, variant_id="3650044", observed_at=WHEN)
+    assert result.dimensions is None
+
+
 @pytest.mark.parametrize("change", ["sku", "sibling", "duplicate"])
 def test_exact_variant_and_offer_are_required(change: str) -> None:
     with pytest.raises(ValueError):
@@ -77,3 +112,28 @@ def test_unassembled_size_and_unspecified_weight_remain_review_notes() -> None:
     assert "18 kg" in " ".join(e.excerpt for e in result.use_evidence)
     assert result.fulfilment is None and result.approval is None
     assert result.dimensions.height.value == "75"
+
+
+@pytest.mark.parametrize("category", ["side_table", "coffee_table"])
+def test_explicit_assembled_diameter_bounds_a_table_footprint(category: str) -> None:
+    page = _page().replace(
+        "Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm", "Durchmesser: 47,5 cm, Höhe: 51 cm"
+    )
+    result = extract_jysk_candidate(
+        page, url=URL, variant_id="3650044", observed_at=WHEN, category=category
+    )
+    assert result.dimensions.width.value == result.dimensions.depth.value == "47.5"
+    assert result.dimensions.height.value == "51"
+    assert "square" in result.dimensions.evidence.excerpt
+    assert result.approval is None
+
+
+@pytest.mark.parametrize("category", [None, "chair", "desk"])
+def test_diameter_does_not_define_an_unrelated_furniture_category(category: str | None) -> None:
+    page = _page().replace(
+        "Breite: 60 cm, Länge: 120 cm, Höhe: 75 cm", "Durchmesser: 47 cm, Höhe: 51 cm"
+    )
+    result = extract_jysk_candidate(
+        page, url=URL, variant_id="3650044", observed_at=WHEN, category=category
+    )
+    assert result.dimensions is None

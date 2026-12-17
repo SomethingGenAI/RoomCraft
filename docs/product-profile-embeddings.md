@@ -1,5 +1,18 @@
 # Sourced product embedding profiles
 
+**17 December — backend support:** recipe v2 combines each exact product photo with sourced
+English name, category, colour, configuration and available material/description. The existing
+producer, cache and cosine search accept this recipe while keeping image-only and older
+profiles separate. Code still checks dimensions, placement, availability and budget.
+
+Shared Neon already contains 390 products and both 390-vector sets. Image-only is active;
+image-plus-text is stored but inactive. This backend PR supplies the compatible reader,
+not a recipe promotion. Thanh retains retrieval lead and decides activation. The companion
+catalogue PR preserves the publication and comparison evidence. No 390-product retrieval
+quality improvement or human style rating is claimed.
+
+The following v1 protocol/results are historical and retained for reproducibility.
+
 Implemented and generated for the 80-product development catalogue; **not promoted at this record**. Shared contract
 owners: Nam (A), Zishan/Ishani (B); their human review remains pending. The current immutable
 80-image bundle and all historical vectors/receipts retain their original identities.
@@ -139,7 +152,7 @@ development receipts are retained as evidence, not a goal-resume checkpoint.
 
 On 3 December all 80 profile vectors and both 20-query runs completed. Aggregate labelled
 precision@5 was equal at 45.56%; category recall was 86.57% image-only and 88.43% profile.
-Accounted total EUR0.0155208245 is a conservative estimate, not an invoice. Labels remain
+Accounted total EUR 0.0155208245 is a conservative estimate, not an invoice. Labels remain
 provisional; this is not human style/K4 evidence. [Raw outputs, exact settings and limits](../data/catalogue/product-profile-dev-2026-12-03/README.md).
 
 API query producers now use the selected bundle recipe and reject configured model/dimension
