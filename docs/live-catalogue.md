@@ -1,6 +1,20 @@
 # Database catalogue integration
 
-Current as of **4 December 2026**: immutable catalogue/media/vector import, browsing/style
+**17 December 2026:** [390 products](../data/catalogue/student-room-2026-12-17/README.md)
+are published in Neon: the previous 300 preserved plus 90 additions. All 390 are eligible
+for self-transport planning; 300 for delivery to 80331 at the recorded date. Storage now
+includes 20 wardrobes, 32 shelves and 32 chests. The deployed catalogue returns English
+text/photo URLs; eight new photos loaded in Chrome. Source review is automated, with
+human/physical review pending.
+
+Image-only retrieval is active for 390 products. The 390 image-plus-English-text vectors
+are stored but inactive; Thanh decides promotion after compatible reader deployment/review.
+The simplified ordinary-wall policy is implemented on our branch, not deployed. B no
+longer needs to build a wall-confirmation control under Nam's assumptions. The older
+planner may still request confirmation until deployment. No frontend source/design changed.
+[Current handoff](catalogue-expansion-handoff-2026-12-16.md) distinguishes those states.
+
+Historical integration record, **4 December 2026**: immutable catalogue/media/vector import, browsing/style
 HTTP contracts and the database → Picks → Furnish application flow are implemented. Picks
 uses exact colour IDs and Like/Pass replacement; Furnish connects intake, agent selection,
 solving, independent verification, manual checks and the shopping list.
@@ -75,7 +89,7 @@ long side stays accessible. `left` and `right` rotate with the bed. `both` resto
 default. An explicit API destination profile takes precedence over chat.
 Optional Feng Shui remains outside the active app.
 
-## Current observation and bounded live evidence — 4 December
+## Historical observation and bounded live evidence — 4 December
 
 The imported catalogue contains **80 products and 21 variant groups**. The current 80331
 delivery assessment finds **78 eligible**; this is a dated observation, not ongoing availability.
