@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from time import monotonic
 
 from ortools.sat.python import cp_model
@@ -37,6 +37,7 @@ def solve_layout(
     limits: SolveLimits,
     *,
     previous_placements: Sequence[ItemPlacement] = (),
+    product_categories: Mapping[str, str | None] | None = None,
 ) -> SolveResult:
     """Place a trusted selection; proposal positions/verification have no authority.
 
@@ -46,6 +47,8 @@ def solve_layout(
     call is synchronous and additionally bounded by its grid-node policy.
     ``previous_placements`` are advisory poses for caller-matched retained identities,
     never pins or acceptance evidence. Explicit preferences outrank avoiding movement.
+    ``product_categories`` comes from the validated catalogue, keyed by product ID.
+    It only informs soft preferences, including after a selection changes.
     """
     started = monotonic()
     attempts = 0
@@ -175,7 +178,13 @@ def solve_layout(
     if selection.items and any(o.kind == "radiator" for o in room.obstacles):
         if context.policy.radiator_clearance_cm > max(width, depth):
             return outcome("infeasible", "Radiator clearance covers the entire room.")
-    model = PlacementModel(room, selection, context, previous_placements=previous_placements)
+    model = PlacementModel(
+        room,
+        selection,
+        context,
+        previous_placements=previous_placements,
+        product_categories=product_categories,
+    )
     if model.model.validate():
         return outcome("error", "CP-SAT rejected the constructed constraint model.")
     search_model = model.model
@@ -185,21 +194,33 @@ def solve_layout(
         if remaining <= 0:
             return outcome("timeout", "Placement time budget exhausted.")
         solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = remaining
+        # Even with both optional trials, reserve over half the remaining search
+        # time for a feasible layout. Edits retain their movement objective.
+        scored_retry = (
+            grid_model is not None
+            and search_model is not model.model
+            and search_model.has_objective()
+            and not model.has_movement_preference
+        )
+        solver.parameters.max_time_in_seconds = remaining / 4 if scored_retry else remaining
         solver.parameters.num_search_workers = limits.num_workers
         solver.parameters.random_seed = limits.random_seed
-        if search_model is grid_model:
+        if search_model is not model.model:
             grid_search_attempted = True
         status = solver.solve(search_model)
         if status == cp_model.INFEASIBLE:
-            if search_model is grid_model:
-                # The grid trial is stricter. Only the unrestricted model can prove infeasibility.
-                search_model = model.model
+            if search_model is not model.model:
+                # Relax the aisle, then the grid. Neither restriction can prove infeasibility.
+                search_model = model.model if search_model is grid_model else grid_model
                 continue
             return outcome(
                 "infeasible", "No layout satisfies the configured constraints and access checks."
             )
         if status == cp_model.UNKNOWN:
+            if scored_retry:
+                grid_model.clear_objective()
+                search_model = grid_model
+                continue
             return outcome("timeout", "CP-SAT did not resolve feasibility within the time budget.")
         if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
             return outcome("error", "CP-SAT could not evaluate the constraint model.")
@@ -241,7 +262,7 @@ def solve_layout(
                 report,
                 objective_mode=(
                     "grid_feasibility_without_soft_objective"
-                    if search_model is grid_model and not model.has_movement_preference
+                    if search_model is grid_model and not search_model.has_objective()
                     else "spatial_soft_objective"
                 ),
             )
@@ -260,4 +281,12 @@ def solve_layout(
             search_model = grid_model
         elif search_model is grid_model:
             grid_model.add_forbidden_assignments(variables, rejected)
+            if grid_model.has_objective() and not model.has_movement_preference:
+                # Try a different route once before falling back to grid feasibility.
+                search_model = model.entrance_aisle_trial(grid_model, room, context)
+                grid_model.clear_objective()
+        elif search_model is not model.model:
+            # Keep the aisle trial's cuts out of the ordinary grid search. Reordering
+            # that fallback can exhaust its candidate budget in tight rooms.
+            search_model = grid_model
     return outcome("search_limit", "Candidate limit reached while checking reachable access.")

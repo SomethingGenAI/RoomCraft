@@ -1,5 +1,203 @@
 # Decisions
 
+## 14 December 2026 — wall targeting and bed access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On this branch, `against_wall` and `long_side_against_wall` accept an optional
+`wall_side` naming the left, right, top or bottom edge of the room. Code scores
+distance to that wall. Contact does not guarantee headboard orientation.
+Optional scored walkway retries each get at most a quarter of the remaining
+search time to preserve time for a feasible fallback. Movement edits keep
+their objective. Proposed schema owners are Nam (A) and Ishani (B).
+
+Beds keep catalogue clearances by default. An explicit user request such as
+`Bed access: left.`, `right`, `either` or `both` can select an approved profile.
+An explicit destination setting takes precedence. Sides rotate with the bed.
+For either side, current symmetric beds can turn 180° during placement.
+Manual checks can try both profiles at the exact pose. A wall request alone
+leaves access unchanged.
+
+On 15 December we updated edits to prefer the previous side when either side
+is allowed, including for unpinned beds. A cheaper replacement checks the
+original placement first. The server rebuilds clearance facts from the catalogue.
+An unclear follow-up about bed access restores the two-sided default.
+
+V6 is the branch default unless overridden. With the v5 model settings below,
+v6 tied v5 on the planning dev set (7/8 normal, 2/2 expected statuses, 3/3
+adversarial, dev-p07 over budget). Median/max times were 8.12/23.04 s.
+All 38 live development trials verified under the supplied pickup and
+single-side profiles. Wish checks tied v5 at 21/22 original and 55/60 fresh.
+Replaying the 11 bed selections with 80331 delivery and default two-sided
+access verified 8/11 without reselection. Both delivery and access changed.
+
+Eight of nine targeted live trials passed initially. After correcting the
+parser for “access to one side of my bed”, the failed trial passed on rerun.
+All nine final layouts passed a fixed-position recheck. Visual inspection
+found the blocked wall respected and recurring misses in the conversation
+and exercise layouts. These are development results and AI review only.
+
+## 13 December 2026 — final live development review ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+All 38 live v5 trials verified with the supplied intake profiles and the model
+settings below. Original wish checks fell from 22/22 in v4 to 21/22. Fresh
+checks rose from 52/60 to 55/60. Of the 24 fresh trials, 21 passed every
+check and 10 of 12 wishes passed both times. Initial product sets differed
+in 25 trials. This comparison includes model and solver changes.
+
+GPT-6.3 Astra reviewed the wishes and drawings without the scores. It judged
+24 workable, 11 mixed and three clear misses. In O09-1 the nearest wall was
+60 cm from the bed. In F07-1 the seats faced at right angles. Both accepted
+candidates came from grid retries without preference scoring. In F09-2 the
+chair and bed entered the requested exercise space. The reviewer also flagged
+chairs pulled back from desks and sofas facing a nearby wall. Human review
+is still open. Replaying all 38 selections after cleanup reproduced the same
+constraints, verification contexts and placements.
+
+## 13 December 2026 — orientation preferences ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+The existing layout tool accepts two new soft preferences. For
+`long_side_against_wall`, code picks a parallel wall and scores the gap and
+overhang of the longer footprint edge. For `side_light`, the agent names a
+seat and a window. Code prefers the seat near the window facing along its
+wall. This is a geometric proxy for light direction. Pins, fit, access and
+budget still take precedence. Proposed schema owners are Nam (A) and
+Ishani (B), pending team review.
+
+V5 was the branch default before v6. Explicit environment settings still win. With
+Gemini 3.8 Flash, 3.1 Flash Lite fallback, temperature 0.2, low thinking and
+a 110 s limit, v5 matched v4 on the planning dev set in one run per version.
+Both verified 7/8 normal cases, matched 2/2 expected statuses and passed
+3/3 adversarial checks. Both rejected dev-p07 for budget. V5 median/max
+times were 6.53/29.53 s. Four targeted live v5 trials used the new relations
+and passed all ten wish checks.
+
+Separately, all 38 saved selections verified in a solver replay. Only the four
+affected trials received the new preferences. Original checks stayed at
+22/22. Fresh checks rose from 53/60 to 55/60 and complete trials from
+19/24 to 21/24. The gains were both side-lighting trials. Across 24 synthetic
+bedroom variations under the same 15 s and 200-candidate limits, long-edge
+contact within 10 cm improved from 1/20 to 20/20 verified layouts. The same
+four selections remained infeasible. This checks wall contact only.
+
+## 13 December 2026 — walkway retries and desk access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+A linked floor lamp or side table now prefers a side of the desk so that the
+chair can approach the front. After two walkway rejections, a scored grid
+search can try keeping one walkway width free of furniture along the entrance
+wall. The trial uses the existing time and candidate limits. Its restrictions
+stay out of the fallback grid. A failed trial may cost one candidate, and the
+ordinary grid may revisit its pose. Pins and independent verification still
+apply. Movement-scored edits and diagonal entrances skip this extra trial.
+
+Replaying 38 saved v4 proposals with the same products and weights verified
+all 38. Three layouts changed. The original checks stayed at 22/22. They miss
+the optional chair in case 08, which now faces the desk with the lamp clear
+of the work area. The fresh set rose from 52/60 to 53/60 checks and 18/24
+to 19/24 complete trials. The narrow bedroom verified on candidate 3 instead
+of 110. No new model calls were needed.
+
+In 48 synthetic variations of the two selections across three room sizes,
+four entrance walls and two door positions, chair alignment improved from
+19/24 to 24/24. Both solvers verified 42/48 under a six-second limit, with
+four infeasible and two timed out during concurrent testing. None of the 18
+verified bedroom variations met the long-edge request. Both timeouts verified
+with a separate 30-second limit, one meeting that request in both versions.
+At that point the wall preference did not specify an edge. These are
+development diagnostics, separate from human layout ratings.
+
+## 13 December 2026 — directional preferences ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+`beside_left` and `beside_right` express adjacency from the perspective of someone
+facing the same way as the target's front. Both require another selected or owned
+item as the target. They reuse the existing soft spacing and alignment costs.
+Code chooses the orientation and coordinates. A pin or access constraint can
+prevent the requested side. The verifier still checks feasibility independently.
+Proposed schema owners are Nam (A) and Ishani (B), pending team review.
+
+V4 was the default before the orientation update. The new
+relations are available through the existing tool across prompt versions.
+On the same 13 planning dev cases and catalogue snapshot as v3, v4 matched
+7/8 normal, 2/2 expected and 3/3 adversarial cases. Each version ran once with
+Gemini 3.8 Flash, 3.1 Flash Lite fallback, temperature 0.2, low thinking and a
+110 s limit. V4 median/max times were 6.58/46.94 s versus 5.99/29.88 s for v3.
+Both rejected the over-budget basket in dev-p07, the slowest case.
+
+Six saved proposals asked for a specific side or two items flanking a sofa.
+V3 passed all wish checks in two of six trials. With the original selections
+and explicit sides, the solver passed all six. For the two flanking requests
+this replaced both proximity links and the inferred separation between the
+two accessories. Both tables stayed in the plan. This diagnostic bypassed
+the model and did not change the recovery policy.
+
+In live runs on 12 fresh dev wishes twice each, v3 and v4 both verified 24/24.
+Trials passing every wish check rose from 15 to 18, individual checks from
+47/60 to 52/60 and complete directional trials from 2/6 to 6/6. The initial
+product sets changed in 15 trials. One new miss placed the short bed edge
+by a wall. Side lighting and conversation spacing still failed both times.
+Both versions also verified all 14 original layouts and scored 22/22. That
+score misses the misplaced optional chair in v4 case 08. Both this case and
+the narrow bedroom miss ended on a grid retry without preference scoring.
+
+## 13 December 2026 — planning prompt v3 and room corners ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On this branch the existing `set_layout_preferences` tool and plan schema share the
+same relation types and target validation. The new `in_corner` preference takes an item
+and weight without a target. Code selects a convex vertex of the room outline and
+scores the distance to the footprint. All hard checks still apply. The prompt also
+explains how to link furniture and prioritise explicit requests. Proposed schema
+owners are Nam (A) and Ishani (B), pending team review.
+
+V3 was the default before directional preferences. Explicit `AGENT_PROMPT_VERSION` settings take
+precedence. One live run per version on the 13 planning dev cases used the same
+catalogue snapshot, Gemini 3.8 Flash with 3.1 Flash Lite fallback, temperature 0.2,
+low thinking and a 110 s request limit. Both versions verified 7/8 normal cases,
+matched 2/2 expected statuses and passed 3/3 adversarial checks. Both stopped on
+the over-budget selection in dev-p07. Median/max times were 6.31/19.00 s for v2 and
+5.99/29.88 s for v3. The longer v3 maximum was on dev-p07.
+
+In a separate controlled replay of 14 saved dev proposals, changing only the three
+requested bed corners from `against_wall` to `in_corner` raised wish checks from
+19/22 to 21/22. The remaining case met the corner request when the inferred
+`far_from` door preference was removed. Weights express trade-offs, so a higher
+weight does not guarantee that an explicit request wins.
+
+A fresh Gemini v3 run on the same 12 authored requests (14 trials) verified all
+14 plans and passed 22/22 wish checks. It used `in_corner` in all three requested
+bed-corner trials. Product selections changed in 10 trials, so this run cannot
+isolate the effect of the prompt. In case 10 the optional lamp and side table
+touched. The checks miss that design issue.
+
+## 13 December 2026 — furniture proximity ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On the feature branch, an explicit furniture-to-furniture `near` preference now scores
+the edge gap and how much the edges line up. Lamps and side tables prefer either side
+of a sofa, armchair or bed. The provisional 10–30 cm band is a design choice for review.
+The workstation preference takes precedence. Linked pairs retain their objective for
+the first grid retry. Window and obstacle targets, the optional Feng Shui mode and the
+independent verifier keep their existing behaviour.
+
+Applying a default gap to every pair lost two verified layouts in a 60-case synthetic
+development run. We left that change out. The narrower change kept all 60 verified.
+In a separate stress test adding desk-near-bed to the same requests, 38/60 met the
+new gap and alignment target versus 2/60 with centre distance. Each version retained
+38 wardrobes. One room gained and another lost the wardrobe at two budgets each.
+This measures a geometric preference, with human review still open.
+
+## 13 December 2026 — desk and chair placement ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+Implemented on the feature branch for review. Proposed interface owners are Nam (A)
+and Ishani (B), pending confirmation. Planning and alternative searches pass catalogue
+categories by product ID to the solver. On each selection the solver can interpret
+an existing `near` or chair-to-desk `facing` preference as one workstation preference.
+No model tool, schema, hard check or release condition changes.
+
+Before the entrance-aisle trial, the first grid retry kept the objective for
+these pairs and a second walkway rejection returned ordinary searches to
+feasibility. Edits with advisory poses retained their objective.
+In a development replay of 20 synthetic rooms at three budgets,
+clearing the objective immediately aligned 26/60 pairs. Keeping it for one grid candidate
+aligned 47/60. Both runs verified 60/60. These are development observations with the
+synthetic categories supplied locally. Physical usability and team review remain open.
+
 ## 12 December 2026: access-side markers in Furnish (Dennis request)
 
 PR #63's selected-item front arrow and access-side markers also appear in step 5,

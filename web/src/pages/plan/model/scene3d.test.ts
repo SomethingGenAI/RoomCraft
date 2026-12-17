@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRoom } from './sample'
 import { ownedRects, roomSize } from './room'
 import type { RoomDraft } from './room'
-import { clickTogglesDoor, conflictIds, DOOR_HEIGHT_CM, doorSwings, pickHit, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
+import { clickTogglesDoor, conflictIds, cutawayOpacity, DOOR_HEIGHT_CM, doorSwings, pickHit, roomSlopes, roomSolids, WALL_CM, wallHeight, windowHead } from './scene3d'
 import type { Solid } from './scene3d'
 
 const room = createRoom(true)
@@ -176,4 +176,14 @@ it.each(['rectangle', 'rounded', 'oval'] as const)('uses the %s custom shape aft
   const [solid, ...rest] = roomSolids(draft).filter(piece => piece.id === item.id)
   expect(rest).toHaveLength(0)
   expect(solid).toMatchObject({ shape, x0: 10, x1: 10 + item.d_cm, y0: 20, y1: 20 + item.w_cm, z0: 0, z1: item.height_cm })
+})
+
+it('fades a wall progressively from edge-on to facing the camera', () => {
+  expect(cutawayOpacity(-1)).toBe(1)
+  expect(cutawayOpacity(0)).toBe(1)
+  expect(cutawayOpacity(.05)).toBeGreaterThan(cutawayOpacity(.1))
+  expect(cutawayOpacity(.1)).toBeCloseTo(.5)
+  expect(cutawayOpacity(.15)).toBeLessThan(cutawayOpacity(.1))
+  expect(cutawayOpacity(.2)).toBe(0)
+  expect(cutawayOpacity(1)).toBe(0)
 })
