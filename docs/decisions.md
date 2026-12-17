@@ -1560,3 +1560,29 @@ the backend does not manufacture user confirmations. Earlier checker reports are
 by the version check and the API policy identifier changes verification context.
 Boundary owners: Nam (A/backend/checker), Zishan/Ishani (B/application integration review).
 No frontend source, agent tool or geometry authority is changed.
+
+## 17 December 2026 — coverage publication and source bounds
+
+The 390-product follow-up is published in Neon: all 300 original products preserved plus
+90 additions, with English media, 390 active image-only vectors and 390 inactive enriched
+vectors. All category targets are met. Self-transport eligibility is 390; delivery to 80331
+is 300 at the recorded date. The ordinary-wall policy is implemented on the follow-up
+branch and still needs merge/deployment. It supersedes the previous confirmation-control
+request to B; no new frontend controls or messages are requested.
+
+Exact complete purchases include PAX rails and full bulb packs. In a nominal source-supported
+fixed assembly, a component contained inside an exact compatible frame may use the frame's
+conservative envelope, explicitly identified as a containment bound rather than measured
+component dimensions. Preserve source body dimensions. Some rigid lamp components use
+conservative geometric bounds from complete source packaging and reviewed fixed topology;
+this does not equate packaging dimensions with assembled furniture. Full bulb envelopes are
+reserved. These bounds may exclude physically possible layouts and are not physical evidence.
+Three glass-top chest candidates were replaced because mounting projection remained unclear.
+The white KULLEN chest uses an explicit retained non-telescoping guide upper bound, not a
+borrowed sibling stroke or interior drawer depth. Human source review remains pending.
+
+Both vector recipes were stored within one database transaction, with image-only active at
+commit. Previous catalogue/bundles are retained for rollback. Thanh retains retrieval lead;
+the enriched set is not promoted, and old 300-product comparison scores are not 390-product
+quality results. No provider migration, agent tool, placement model or held-out evaluation
+was added. The cumulative operator ledger is EUR 2.119690628 of the approved EUR 10 cap.

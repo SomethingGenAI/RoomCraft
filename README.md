@@ -25,7 +25,14 @@ one unsuccessful optional removal, recovery can reach the existing agent substit
 The implementation includes generation/embedding deadline wiring; B review and native
 acceptance remain pending. These defaults are not a claim about the deployed application.
 
-The [300-product catalogue](data/catalogue/student-room-2026-12-16/README.md) is published in shared Neon: original 80 renewed in English plus 220 additions, including 23 JYSK products. It has 20 categories and 55 exact variant groups; 300 options support self-transport and 249 support delivery to 80331 at the recorded date. All have exact photo references; sampled photos load in the password-protected classroom deployment. Source review is automated. Human/physical approval and photo rights remain pending. Wardrobes remain excluded; the current backend requires wall confirmation for 17 anchored storage products. Nam's [planned follow-up](docs/catalogue-coverage-follow-up-2026-12-16.md) assumes suitable fixing and adds 90 products; B no longer needs to build the previously requested control. That backend change is not yet implemented.
+The [390-product catalogue](data/catalogue/student-room-2026-12-17/README.md) is published in
+shared Neon: the previous 300 preserved, plus 90 additions. It now includes 20 wardrobes,
+32 shelves, 32 chests, 20 complete floor lamps and 31 clothes/coat/shoe/trolley items. All 390
+support self-transport planning; 300 support delivery to 80331 at the recorded date.
+English details and eight sampled new photos were checked in the deployed classroom app.
+Human/physical review and photo rights remain pending. The ordinary-wall backend policy
+is implemented on this branch but not deployed. B no longer needs a confirmation control
+under Nam's agreed scope; the older planner may still require it until deployment.
 The [catalogue operator](docs/catalogue-operator.md) connects bounded acquisition, review, renewal and atomic publication. [Expansion evidence and handoff](docs/catalogue-expansion-handoff-2026-12-16.md) explain current data, testing and integration gaps.
 
 A bounded real Gemini/Neon generation passed exact fit/access/budget checks in an authored
@@ -35,7 +42,11 @@ fix now pass offline; post-fix native acceptance and broader edit semantics rema
 A verified result means exact fit, access and budget
 checks passed for the supplied inputs; it does not prove edit intent, physical fit, UAT or any KPI target.
 
-Live retrieval uses all 300 image-only vectors. The matching 300 image-plus-sourced-English-text vectors are staged: provisional development precision@5 is 64.71% → 68.24%, with category recall 92.86% → 100%. This supports a suggested promotion after the compatible reader deploys and Thanh reviews it; it is not human style/KPI evidence. The existing cosine ranking supports both recipes without mixing them.
+Live retrieval uses 390 image-only vectors. The 390 image-plus-sourced-English-text vectors
+are stored in Neon but inactive; Thanh retains retrieval lead and decides promotion after
+compatible reader deployment/review. All 300 unchanged vectors were reused in each recipe.
+The earlier 300-product development comparison is historical evidence, not a measured
+quality result for 390 products or a human style/KPI rating. Recipes remain separate.
 The [optional Feng Shui profiles](docs/feng-shui.md) add
 soft spatial preferences in the solver but are outside the active app; human usability/cultural
 review remains pending. The unused theme prototype remains archival. Engine/source tests need no credentials or retailer access;

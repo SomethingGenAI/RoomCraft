@@ -1,0 +1,18 @@
+{
+  "published_at": "2026-12-17T00:06:38.239603+00:00",
+  "products": 390,
+  "media": 390,
+  "image_vectors": 390,
+  "profile_vectors_retained_inactive": 390,
+  "catalogue_snapshot": "sha256:2dd6cf0e4bcfd4c8a4c748ff941eb8d32fcad3c9deca1d63ca31fd1a72068f77",
+  "active_bundle_id": "sha256:f751b8169599da2c0bda56cf69a9794fa04e92f86a28d7e78dcf7a209f6586d3",
+  "inactive_profile_bundle_id": "sha256:3cab0a3a8bbf3b1d26f73480a0afadc929f0bd4ad9bc5ca5b02c31b85d6980e5",
+  "active_recipe": "image-raw-text-retrieval-v1",
+  "previous_catalogue_snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+  "previous_bundle_id": "sha256:1ca4d2207baee4d42d10b73227bfcc9a9fc8cbf1621cc3b1dc2cb55dfe26299f",
+  "atomic_commit": true,
+  "readback_matches_files": true,
+  "old_bundle_retained": true,
+  "backend_policy_deployed": false,
+  "frontend_changes": false
+}

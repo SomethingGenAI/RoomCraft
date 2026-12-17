@@ -1,0 +1,409 @@
+{
+  "reviewed_products": 390,
+  "original_products_preserved": 300,
+  "native_articles": 87,
+  "matched_parent_part_occurrences": 101,
+  "unmatched_reference_articles": [],
+  "categories": {
+    "armchair": 27,
+    "bed": 24,
+    "bench": 3,
+    "chair": 70,
+    "chest_of_drawers": 32,
+    "clothes_rail": 9,
+    "coat_rack": 4,
+    "coffee_table": 29,
+    "desk": 27,
+    "floor_lamp": 20,
+    "footstool": 12,
+    "open_storage_table": 2,
+    "pouf": 2,
+    "shelf": 32,
+    "shoe_rack": 10,
+    "shoe_storage_bench": 6,
+    "side_table": 32,
+    "sofa": 21,
+    "stool": 6,
+    "storage_trolley": 2,
+    "wardrobe": 20
+  },
+  "modes": {
+    "self_transport": {
+      "eligible": 390,
+      "excluded": {}
+    },
+    "delivery": {
+      "eligible": 300,
+      "excluded": {
+        "ikea_40477726": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_60506898": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_40517906": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_20557875": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_70554577": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_70519763": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_30620579": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_90566744": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_60566745": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_09640391": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_80587718": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_70605162": [
+          "UNAVAILABLE:availability"
+        ],
+        "jysk_3690468": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3640179": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "ikea_80533481": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_00249487": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_20656743": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_20627147": [
+          "UNAVAILABLE:availability"
+        ],
+        "jysk_3640386": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3640387": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3640385": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3630038": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3670168": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3610129": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3640251": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3680088": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3670120": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3620223": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3610138": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3610136": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3610135": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3620176": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3630037": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3620315": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3650188": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3650187": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3650044": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3650045": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3640436": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "ikea_29019594": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_09020032": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_99552752": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_70656745": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_39651726": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_29651722": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_20554382": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_20575068": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_30488546": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_40369109": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_00211088": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_90339233": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_80627149": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_00309235": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_10585888": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_90585894": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_40554381": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_00570222": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_50530988": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_50586145": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_50586150": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_50231630": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_50530993": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_30483073": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_80624645": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_20653320": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_80653322": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_90653326": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_00324518": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_00508471": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_10324513": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_40324516": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_00392847": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_20275885": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_20409936": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_00275848": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_30275861": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "jysk_3650047": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3600983": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3600984": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3650226": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3680113": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3690140": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "jysk_3630055": [
+          "MISSING:availability",
+          "MISSING:delivery_rule_id",
+          "MISSING:delivery"
+        ],
+        "ikea_40628221": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_40627537": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_90309245": [
+          "UNAVAILABLE:availability"
+        ],
+        "ikea_50585914": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_30566737": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_40595131": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ],
+        "ikea_00309198": [
+          "UNAVAILABLE:availability",
+          "DESTINATION:availability"
+        ]
+      }
+    }
+  },
+  "human_review": "pending",
+  "physical_test": "not performed",
+  "database_publication": true,
+  "recorded_at": "2026-12-17T00:02:55.457407+00:00",
+  "catalogue_snapshot": "sha256:2dd6cf0e4bcfd4c8a4c748ff941eb8d32fcad3c9deca1d63ca31fd1a72068f77",
+  "embedded_image_only": 390,
+  "embedded_image_text": 390,
+  "unchanged_vectors_reused_each_recipe": 300,
+  "accounted_eur": "2.1196906280"
+}

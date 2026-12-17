@@ -1,5 +1,7 @@
 # Catalogue expansion plan
 
+**Follow-up, 17 December:** [390 products are now published](catalogue-expansion-handoff-2026-12-16.md). The earlier wall-confirmation task below is superseded by Nam's ordinary-wall assumption. Its backend implementation is on the follow-up branch, awaiting deployment. Original planning observations below remain historical.
+
 Implementation result, 16 December: **300 products published in shared Neon; 300 self-transport / 249 delivery eligible at 80331.** Original 80 renewed in English, plus 220 additions: 277 IKEA / 23 JYSK, 20 categories, 112 families, 55 variant groups. Both 300-vector recipes are generated; image-only is live and enriched v2 is staged until reader deployment/Thanh review. Recorded generation estimate EUR 0.0897035145; an additional EUR 2 is conservatively reserved for live smoke requests under the EUR 10 cap. Local PostgreSQL publication/rollback/wrong-head/readback and deployed catalogue/photos/Like-Pass checks passed. A constrained compact live plan verified; one unconstrained normal live plan was rejected. Both authored deterministic room plans and cheaper alternatives verified. [Final evidence and handoff](catalogue-expansion-handoff-2026-12-16.md).
 
 **Coverage deviation:** wardrobes remain 0; shelves 1 / chests 16. Source gaps and Nam's initial HAUGA exclusion prevented the intended storage mix, so reviewed core alternatives filled the total. Neither 300 nor a passing source validator means the complete wardrobe flow is implemented. Human/physical/source-policy/rights review remains open.

@@ -42,7 +42,7 @@ uv run python -m roomcraft_api.catalogue_collect exact-articles.json .roomcraft-
 
 A batch has at most 20 articles, fetched sequentially with existing pacing/limits. The optional private --stock-client-file supplies the website's normal public stock-client identifier; no credential belongs in a manifest. Saved successes are reused on resume. Denials, Retry-After, changed article redirects and incomplete captures stop acquisition for inspection. Chrome remains a fallback. Repeated batches worked during this expansion; this does not guarantee future access or establish source-use permission.
 
-Complete source/manual/parts/use review before eligibility. The collector cannot approve or import. Changed structure requires matching media and vectors; price renewal cannot invent geometry. Continue through operator review/export/publication below. [300-product evidence and limits](catalogue-expansion-handoff-2026-12-16.md).
+Complete source/manual/parts/use review before eligibility. The collector cannot approve or import. Changed structure requires matching media and vectors; price renewal cannot invent geometry. Continue through operator review/export/publication below. [390-product evidence and limits](catalogue-expansion-handoff-2026-12-16.md).
 
 ## One update, beginning to end
 

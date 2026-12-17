@@ -382,6 +382,28 @@
       ],
       "role": "Source-reviewed 300-product expansion, exact English media/variants, both real embedding recipes and registered provisional development evidence. Historical80 inputs remain unchanged.",
       "validation": "File/envelope inventory; exact Pydantic catalogue/media/vector joins, dated eligibility and freshness in test_student_room_catalogue.py. No human/physical/KPI or image-rights approval."
+    },
+    {
+      "id": "student-room-390",
+      "activate_when": "student-room-2026-12-17/catalogue.json",
+      "files": [
+        "student-room-2026-12-17/README.md",
+        "student-room-2026-12-17/catalogue.json",
+        "student-room-2026-12-17/deployed-catalogue-smoke.json",
+        "student-room-2026-12-17/functional-smoke.json",
+        "student-room-2026-12-17/image-vectors.json",
+        "student-room-2026-12-17/local-postgres-rehearsal.json",
+        "student-room-2026-12-17/media.json",
+        "student-room-2026-12-17/mixed-room-smoke.json",
+        "student-room-2026-12-17/native-price-receipts.json",
+        "student-room-2026-12-17/profile-vectors.json",
+        "student-room-2026-12-17/publication.json",
+        "student-room-2026-12-17/review.json",
+        "student-room-2026-12-17/source-review.json",
+        "student-room-2026-12-17/vector-generation-receipts.json"
+      ],
+      "role": "Published90-product coverage follow-up preserving300; exact English/photo records, separate embedding recipes and source/development/publication receipts.",
+      "validation": "Inventory/envelopes here; count/identity/preservation, dated eligibility, full bulb-pack cost and both exact media/vector joins in test_catalogue_coverage_390.py. Authored software evidence, not physical/human/KPI approval."
     }
   ]
 }

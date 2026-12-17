@@ -1,8 +1,18 @@
 # Database catalogue integration
 
-**16 December 2026:** [300 reviewed products](../data/catalogue/student-room-2026-12-16/README.md) are published in shared Neon: the original 80 renewed in English plus 220 additions. There are 277 IKEA / 23 JYSK products, 20 categories, 112 families and 55 exact variant groups. All 300 are eligible for self-transport at the recorded date; 249 are eligible for delivery to 80331. Source review is automated, not human or physical approval. No wardrobe is eligible yet. The 17 anchored storage products require a suitable confirmed wall; B's confirmation control remains pending.
+**17 December 2026:** [390 products](../data/catalogue/student-room-2026-12-17/README.md)
+are published in Neon: the previous 300 preserved plus 90 additions. All 390 are eligible
+for self-transport planning; 300 for delivery to 80331 at the recorded date. Storage now
+includes 20 wardrobes, 32 shelves and 32 chests. The deployed catalogue returns English
+text/photo URLs; eight new photos loaded in Chrome. Source review is automated, with
+human/physical review pending.
 
-The deployed app reads the expanded image-only bundle and its photos. All 300 image-plus-English-text vectors are also prepared; recipe v2 remains staged until its compatible reader deploys and Thanh reviews it. Photo rights remain unconfirmed under the existing password-protected classroom mode. [Evidence and suggested handoff](catalogue-expansion-handoff-2026-12-16.md) distinguish implemented data from remaining B/human work.
+Image-only retrieval is active for 390 products. The 390 image-plus-English-text vectors
+are stored but inactive; Thanh decides promotion after compatible reader deployment/review.
+The simplified ordinary-wall policy is implemented on our branch, not deployed. B no
+longer needs to build a wall-confirmation control under Nam's assumptions. The older
+planner may still request confirmation until deployment. No frontend source/design changed.
+[Current handoff](catalogue-expansion-handoff-2026-12-16.md) distinguishes those states.
 
 Historical integration record, **4 December 2026**: immutable catalogue/media/vector import, browsing/style
 HTTP contracts and the database → Picks → Furnish application flow are implemented. Picks
@@ -79,7 +89,7 @@ long side stays accessible. `left` and `right` rotate with the bed. `both` resto
 default. An explicit API destination profile takes precedence over chat.
 Optional Feng Shui remains outside the active app.
 
-## Current observation and bounded live evidence — 4 December
+## Historical observation and bounded live evidence — 4 December
 
 The imported catalogue contains **80 products and 21 variant groups**. The current 80331
 delivery assessment finds **78 eligible**; this is a dated observation, not ongoing availability.

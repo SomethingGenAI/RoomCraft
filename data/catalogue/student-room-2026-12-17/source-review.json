@@ -1,0 +1,1598 @@
+{
+  "replacement-chest-review.json": {
+    "excluded": [
+      "ikea_09654788",
+      "ikea_29654805",
+      "ikea_29654810"
+    ],
+    "replacements": [
+      {
+        "product_id": "ikea_40628221",
+        "facts": {
+          "source_result": ".roomcraft-cache/coverage-390/replacement-chest-sources/000-result.json",
+          "manuals": [
+            {
+              "url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-kommode-mit-4-schubladen-dunkelgrau__AA-2620319-4-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/replacement-chest-manuals/9139734eebe0f0afd496.json",
+              "sha256": "sha256:9e6a0ab6a619a0ddedb12efb53e0d4543378725f83c2f3804e57fbbac31db01d",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ]
+            },
+            {
+              "url": "https://www.ikea.com/de/de/manuals/storklinta-kommode-mit-4-schubladen-dunkelgrau__AA-2180177-2-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/replacement-chest-manuals/c1819800256fc0124dbd.json",
+              "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://www.ikea.com/de/de/manuals/storklinta-kommode-mit-4-schubladen-dunkelgrau__AA-2570461-3-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/replacement-chest-manuals/b44d7ed4778c3a6bd16d.json",
+              "sha256": "sha256:71d444dbc856c1b32528ce5984338fb9d6a387ad068806cb02d99425d7e12961",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "motion_source": {
+            "de": "27.5 cm",
+            "en": "27.5 cm"
+          },
+          "travel_bound_cm": "27.5",
+          "derivation": "Exact DE/EN assembled measurement states27.5cm drawer pull-out. Add existing60cm standing approach. No glass top or clips included.",
+          "mechanics": "Complete AA-2620319-4 manual: internal restraint below top, flat rear contact and retained front drawers. Exact colour manuals bind to the previously reviewed four-drawer content; source dimensions include closed fronts. Complete source body70x50x98cm preserved.",
+          "selected_wall_profile": "Nominal upright, flat unskirted rear contact; suitable fixing assumed; separately bought small wall screws/plugs excluded. Source body dimensions preserved.",
+          "human_front_approach_cm": 60,
+          "review": "Automated source/manual interpretation; human and physical review pending."
+        }
+      },
+      {
+        "product_id": "ikea_40627537",
+        "facts": {
+          "source_result": ".roomcraft-cache/coverage-390/replacement-chest-sources/001-result.json",
+          "manuals": [
+            {
+              "url": "https://www.ikea.com/de/de/assembly_instructions/storklinta-kommode-mit-4-schubladen-weiss__AA-2620319-4-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/replacement-chest-manuals/846b8b622dded069c696.json",
+              "sha256": "sha256:9e6a0ab6a619a0ddedb12efb53e0d4543378725f83c2f3804e57fbbac31db01d",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ]
+            },
+            {
+              "url": "https://www.ikea.com/de/de/manuals/storklinta-kommode-mit-4-schubladen-weiss__AA-2180177-2-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/replacement-chest-manuals/c5a9250a0cd481bdbc64.json",
+              "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://www.ikea.com/de/de/manuals/storklinta-kommode-mit-4-schubladen-weiss__AA-2570461-3-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/replacement-chest-manuals/754f570e6f9068c60a67.json",
+              "sha256": "sha256:71d444dbc856c1b32528ce5984338fb9d6a387ad068806cb02d99425d7e12961",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "motion_source": {
+            "de": "27.5 cm",
+            "en": "27.5 cm"
+          },
+          "travel_bound_cm": "27.5",
+          "derivation": "Exact DE/EN assembled measurement states27.5cm drawer pull-out. Add existing60cm standing approach. No glass top or clips included.",
+          "mechanics": "Complete AA-2620319-4 manual: internal restraint below top, flat rear contact and retained front drawers. Exact colour manuals bind to the previously reviewed four-drawer content; source dimensions include closed fronts. Complete source body70x50x98cm preserved.",
+          "selected_wall_profile": "Nominal upright, flat unskirted rear contact; suitable fixing assumed; separately bought small wall screws/plugs excluded. Source body dimensions preserved.",
+          "human_front_approach_cm": 60,
+          "review": "Automated source/manual interpretation; human and physical review pending."
+        }
+      },
+      {
+        "product_id": "ikea_90309245",
+        "facts": {
+          "source_result": ".roomcraft-cache/expansion/new-items/batch-04/017-result.json",
+          "manuals": [
+            {
+              "url": "https://www.ikea.com/de/de/assembly_instructions/kullen-kommode-mit-6-schubladen-weiss__AA-2239075-3-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/kullen-six-manuals/0d087c6941c4adb2f30f.json",
+              "sha256": "sha256:3b892974c0db0d56d2902ef11735adf425a7b50b17ce30d6b50e4727bfd3dcc4",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+              ]
+            },
+            {
+              "url": "https://www.ikea.com/de/de/manuals/kullen-kommode-mit-6-schubladen-weiss__AA-2180177-2-2.pdf",
+              "receipt": ".roomcraft-cache/coverage-390/kullen-six-manuals/e5c5cf662d39066b11ac.json",
+              "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "motion_source": {
+            "de": null,
+            "en": null
+          },
+          "travel_bound_cm": "40",
+          "derivation": "Conservative retained-guide bound, not measured stroke: exact AA-2239075-3 pp8/12/27/31/35-37 show a single fixed runner and a single drawer runner, no telescopic intermediate member. Normal horizontal use retains overlap; tilt/remove is excluded. Both guides fit inside the closed source depth40cm. Their relative retained translation is therefore at most40cm. Reserve40cm plus60cm approach. Never use interior drawer depth34cm as stroke or borrow the black article stroke.",
+          "mechanics": "Exact manual hash matches the previously fully reviewed black manual. p17 restraint below top, pp24-27 flat rear contact, pp35-37 retained guide; supplied closed fronts have no protruding knobs. Exact white warning sheet also reviewed.",
+          "selected_wall_profile": "Nominal upright, flat unskirted rear contact; suitable fixing assumed; separately bought small wall screws/plugs excluded. Source body dimensions preserved.",
+          "human_front_approach_cm": 60,
+          "review": "Automated source/manual interpretation; human and physical review pending."
+        }
+      }
+    ]
+  },
+  "final-lamp-review.json": [
+    {
+      "product_id": "ikea_50585914",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/fixed-replacement-sources/002-result.json",
+        "source_assembled": {
+          "Kabellänge": "2.0 m",
+          "Schirmdurchmesser": "50 cm",
+          "Gesamthöhe": "159 cm",
+          "Max. Leistung/Leuchtmittel": "16.0 W"
+        },
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/stockholm-2025-standleuchte-weiss-textil-vermessingt__AA-2425074-7-2.pdf",
+            "sha256": "sha256:bea92980a1c699211a4d7756a32417ca211f6afd08036f119720dae67d535775",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/stockholm-2025-standleuchte-weiss-textil-vermessingt__AA-2328816-3-2.pdf",
+            "sha256": "sha256:9193b0bd955388d0f27514fba574a706a0f7b1124cec97655733525d187ec3db",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/stockholm-2025-standleuchte-weiss-textil-vermessingt__AA-2603094-2-2.pdf",
+            "sha256": "sha256:75fc583b0ba74ab483494389c5fa0e8592c71ebb535eef4ce8270b10975aef9d",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "fixture_bound_cm": [
+          82,
+          82,
+          159
+        ],
+        "fixture_derivation": "Rigid one-piece marble base (exact manual) fits within complete54x56x23cm carton. Any two points are at most its3D diagonal81.124cm apart; ceil82 bounds either assembled base axis. Fixed central pole and shade50cm share the assembly axis. This is a conservative source-derived bound, not actual base width.",
+        "bulb_article": "70591546",
+        "required_bulbs": 3,
+        "bulbs_per_retail_pack": 1,
+        "full_packs_purchased": 3,
+        "complete_cost_eur": "114.96",
+        "complete_bound_cm": [
+          82,
+          82,
+          171
+        ],
+        "bulb_bound": "Sockets lie inside the source shade envelope. Allow a full sourced bulb maximum dimension on either lateral side and above fixture height; thread insertion only reduces extension. Conservative enclosure, not exact measured height or internal shade spacing.",
+        "use": "Stationary assembled fixture, switch approach uses existing60cm policy. Cord/socket routing, physical fit and human review remain unverified."
+      }
+    },
+    {
+      "product_id": "ikea_30566737",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/fixed-replacement-sources/003-result.json",
+        "source_assembled": {
+          "max.": "16 W",
+          "Schirmdurchmesser": "21 cm",
+          "Gesamthöhe": "112 cm"
+        },
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/strandad-standleuchte-weiss-schwarz__AA-2489671-5-2.pdf",
+            "sha256": "sha256:192f463eff1e2292495256dbe23833a786294563de0788baca7451edbf298a15",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/strandad-standleuchte-weiss-schwarz__AA-2328816-3-2.pdf",
+            "sha256": "sha256:9193b0bd955388d0f27514fba574a706a0f7b1124cec97655733525d187ec3db",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "fixture_bound_cm": [
+          23,
+          23,
+          112
+        ],
+        "fixture_derivation": "Exact manual shows rigid one-piece circular foot, fixed central mast and two vertically aligned sockets. A diameter perpendicular to the longest carton axis is at most the short-axis diagonal sqrt(22^2+6^2)=22.804cm; ceil23cm. Shade21cm, source total112cm. Rigid diameter argument, not carton-as-assembled dimensions.",
+        "bulb_article": "70591546",
+        "required_bulbs": 2,
+        "bulbs_per_retail_pack": 1,
+        "full_packs_purchased": 2,
+        "complete_cost_eur": "19.97",
+        "complete_bound_cm": [
+          45,
+          45,
+          124
+        ],
+        "bulb_bound": "Sockets lie inside the source shade envelope. Allow a full sourced bulb maximum dimension on either lateral side and above fixture height; thread insertion only reduces extension. Conservative enclosure, not exact measured height or internal shade spacing.",
+        "use": "Stationary assembled fixture, switch approach uses existing60cm policy. Cord/socket routing, physical fit and human review remain unverified."
+      }
+    },
+    {
+      "product_id": "ikea_40595131",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/fixed-replacement-sources/004-result.json",
+        "source_assembled": {
+          "Fußdurchmesser": "15 cm",
+          "Kabellänge": "2.3 m",
+          "Höhe": "118 cm",
+          "Leistung": "7.5 W",
+          "Schirmdurchmesser": "20 cm"
+        },
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/varptross-standleuchte-bambus__AA-2572330-4-2.pdf",
+            "sha256": "sha256:57ef9d9da5f95810749fdcb1484bbe6c50b0c18755176399ad0d522ec632a34d",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/varptross-standleuchte-bambus__AA-2328816-3-2.pdf",
+            "sha256": "sha256:9193b0bd955388d0f27514fba574a706a0f7b1124cec97655733525d187ec3db",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "fixture_bound_cm": [
+          20,
+          20,
+          118
+        ],
+        "fixture_derivation": "Source base15cm/shade20cm/height118cm. Exact manual shows fixed coaxial fixture. GU10 LED only;4.3W part is below source7.5W maximum; halogen excluded.",
+        "bulb_article": "20548409",
+        "required_bulbs": 1,
+        "bulbs_per_retail_pack": 1,
+        "full_packs_purchased": 1,
+        "complete_cost_eur": "84.98",
+        "complete_bound_cm": [
+          32,
+          32,
+          124
+        ],
+        "bulb_bound": "Sockets lie inside the source shade envelope. Allow a full sourced bulb maximum dimension on either lateral side and above fixture height; thread insertion only reduces extension. Conservative enclosure, not exact measured height or internal shade spacing.",
+        "use": "Stationary assembled fixture, switch approach uses existing60cm policy. Cord/socket routing, physical fit and human review remain unverified."
+      }
+    },
+    {
+      "product_id": "ikea_00309198",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/fixed-replacement-sources/005-result.json",
+        "source_assembled": {
+          "max.": "7 W",
+          "Höhe": "138 cm",
+          "Schirmdurchmesser": "19 cm",
+          "Kabellänge": "198 cm"
+        },
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/vidja-standleuchte-weiss__AA-531760-7-2.pdf",
+            "sha256": "sha256:3fea088770aa3c798c8fb4761b2022c13ce34e3b6c2ecf95b36ea1142d43671d",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/vidja-standleuchte-weiss__AA-2328816-3-2.pdf",
+            "sha256": "sha256:9193b0bd955388d0f27514fba574a706a0f7b1124cec97655733525d187ec3db",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "fixture_bound_cm": [
+          30,
+          30,
+          138
+        ],
+        "fixture_derivation": "Exact manual shows rigid one-piece circular foot and fixed vertical six-socket support within shade19cm. Complete carton short axes28 and10cm bound rigid diameter by sqrt(28^2+10^2)=29.733cm; ceil30cm. Source total height138cm. This is a conservative bound, not an actual base measurement.",
+        "bulb_article": "70583966",
+        "required_bulbs": 6,
+        "bulbs_per_retail_pack": 2,
+        "full_packs_purchased": 3,
+        "complete_cost_eur": "38.96",
+        "complete_bound_cm": [
+          36,
+          36,
+          147
+        ],
+        "bulb_bound": "Sockets lie inside the source shade envelope. Allow a full sourced bulb maximum dimension on either lateral side and above fixture height; thread insertion only reduces extension. Conservative enclosure, not exact measured height or internal shade spacing.",
+        "use": "Stationary assembled fixture, switch approach uses existing60cm policy. Cord/socket routing, physical fit and human review remain unverified."
+      }
+    },
+    {
+      "product_id": "ikea_39319686",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/complete-lamp-alternatives-sources/001-result.json",
+        "source_assembled": {
+          "Schirmbreite": "44 cm",
+          "Fußdurchmesser": "29 cm",
+          "Gesamthöhe": "163 cm"
+        },
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/nymoe-leuchtenschirm-schwarz-messingfarben__AA-1000224-1-1.pdf",
+            "sha256": "sha256:a2b7b0dcc5bdc0db557863718e298eaa907c7706bea78c0d3911026e2ba302c2",
+            "pages": [
+              1
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/nymoe-leuchtenschirm-schwarz-messingfarben__AA-840692-1-2.pdf",
+            "sha256": "sha256:053dc57bf8a08bfb23d4dfe9731d764894d733581673a77d65dae3771653a490",
+            "pages": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/skaftet-standleuchtenfuss-messingfarben__AA-2118856-4-2.pdf",
+            "sha256": "sha256:b10eadd4a3f94f4879bc29e483b8bdb13ab36f7044ed54f03502f11fb75d5c0b",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/skaftet-standleuchtenfuss-messingfarben__AA-2328816-3-2.pdf",
+            "sha256": "sha256:9193b0bd955388d0f27514fba574a706a0f7b1124cec97655733525d187ec3db",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "fixture_bound_cm": [
+          44,
+          44,
+          163
+        ],
+        "fixture_derivation": "Exact complete SPR includes one NYMO shade00377210 and one SKAFTET base30405396 in two packages. Source shade44cm/base29cm/complete height163cm. Exact shade ring and threaded mast show centred fixed topology. Parent price charged once; do not charge shade/base again. Selected opal bulb is electrically compatible; photographed clear-bulb pattern is not promised.",
+        "bulb_article": "70591546",
+        "required_bulbs": 1,
+        "bulbs_per_retail_pack": 1,
+        "full_packs_purchased": 1,
+        "complete_cost_eur": "74.98",
+        "complete_bound_cm": [
+          68,
+          68,
+          175
+        ],
+        "bulb_bound": "Sockets lie inside the source shade envelope. Allow a full sourced bulb maximum dimension on either lateral side and above fixture height; thread insertion only reduces extension. Conservative enclosure, not exact measured height or internal shade spacing.",
+        "use": "Stationary assembled fixture, switch approach uses existing60cm policy. Cord/socket routing, physical fit and human review remain unverified."
+      }
+    }
+  ],
+  "pax-open-wardrobe-review.json": [
+    {
+      "product_id": "ikea_70458203",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/open-frame-sources/000-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white 100x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-weiss-70458203/",
+            "observed_at": "2026-12-16T22:11:48.528505Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-weiss__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-weiss__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_80458207",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/open-frame-sources/001-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white 100x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-weiss-80458207/",
+            "observed_at": "2026-12-16T22:11:59.316993Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-weiss__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-weiss__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_10458201",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/open-frame-sources/002-result.json",
+        "original_frame_title": "PAX Wardrobe frame - dark grey 100x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-dunkelgrau-10458201/",
+            "observed_at": "2026-12-16T22:12:10.264611Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-dunkelgrau__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_00458206",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/open-frame-sources/003-result.json",
+        "original_frame_title": "PAX Wardrobe frame - grey-beige 100x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-graubeige-00458206/",
+            "observed_at": "2026-12-16T22:12:21.198202Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-graubeige__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-graubeige__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_70458217",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/open-frame-sources/004-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white 50x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-weiss-70458217/",
+            "observed_at": "2026-12-16T22:12:33.718790Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-weiss__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-weiss__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_90458221",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/open-frame-sources/005-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white 50x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-weiss-90458221/",
+            "observed_at": "2026-12-16T22:12:44.403209Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-weiss__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/a8b95a3c98cd90a27460.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-weiss__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/2ec1995526db77ddecfd.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_20458205",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/frame-rast-sources/000-result.json",
+        "original_frame_title": "PAX Wardrobe frame - dark grey 100x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-dunkelgrau-20458205/",
+            "observed_at": "2026-12-16T22:19:14.129611Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-dunkelgrau__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_90458202",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/frame-rast-sources/001-result.json",
+        "original_frame_title": "PAX Wardrobe frame - grey-beige 100x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-graubeige-90458202/",
+            "observed_at": "2026-12-16T22:19:25.311745Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-graubeige__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-graubeige__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_10458215",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-extra-frame-sources/000-result.json",
+        "original_frame_title": "PAX Wardrobe frame - dark grey 50x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-dunkelgrau-10458215/",
+            "observed_at": "2026-12-16T23:06:11.148857Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-dunkelgrau__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_30458219",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-extra-frame-sources/001-result.json",
+        "original_frame_title": "PAX Wardrobe frame - dark grey 50x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-dunkelgrau-30458219/",
+            "observed_at": "2026-12-16T23:06:22.078626Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-dunkelgrau__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/da61c39dca55c1c9189b.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-dunkelgrau__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/e3c178d506daa4adf0a1.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_90458216",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-extra-frame-sources/002-result.json",
+        "original_frame_title": "PAX Wardrobe frame - grey-beige 50x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-graubeige-90458216/",
+            "observed_at": "2026-12-16T23:06:33.082095Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-graubeige__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-graubeige__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_10458220",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-extra-frame-sources/003-result.json",
+        "original_frame_title": "PAX Wardrobe frame - grey-beige 50x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-graubeige-10458220/",
+            "observed_at": "2026-12-16T23:06:43.782940Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-graubeige__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1643a35b65fe299805ae.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-graubeige__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/f67827011d5bf2e81d86.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_50458204",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-extra-frame-sources/004-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white stained oak effect 100x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-eicheneff-wlas-50458204/",
+            "observed_at": "2026-12-16T23:06:54.725428Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_50458218",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-final-frame-sources/000-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white stained oak effect 50x58x201 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "201.2",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-eicheneff-wlas-50458218/",
+            "observed_at": "2026-12-16T23:13:42.418293Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"201.2 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"201.2 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"201 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_70458222",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-final-frame-sources/001-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white stained oak effect 50x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/007-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "49.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-eicheneff-wlas-70458222/",
+            "observed_at": "2026-12-16T23:13:53.578622Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"49.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"49.8 cm\",\"Korpus, Breite\":\"50 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "45.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_60458208",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/pax-final-frame-sources/002-result.json",
+        "original_frame_title": "PAX Wardrobe frame - white stained oak effect 100x58x236 cm",
+        "rail_source_result": ".roomcraft-cache/coverage-390/open-frame-sources/006-result.json",
+        "configuration": "One complete nominal upright open PAX frame with one correctly sized fixed KOMPLEMENT clothes rail at the internal upper holes. No doors, drawers, extra shelves or altered levelling setting.",
+        "frame_dimensions": {
+          "width": {
+            "value": "99.8",
+            "unit": "cm"
+          },
+          "depth": {
+            "value": "58.0",
+            "unit": "cm"
+          },
+          "height": {
+            "value": "236.4",
+            "unit": "cm"
+          },
+          "kind": "assembled",
+          "evidence": {
+            "url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-eicheneff-wlas-60458208/",
+            "observed_at": "2026-12-16T23:14:04.539210Z",
+            "locator": "Product JSON-LD plus assembled Maße; largest supplied overall height; adjustment range requires review; source axes retained",
+            "excerpt": "{\"json_ld\":{\"width\":\"99.8 cm\",\"depth\":\"58.0 cm\",\"height\":\"236.4 cm\"},\"assembled_measurements\":{\"Breite\":\"99.8 cm\",\"Korpus, Breite\":\"100 cm\",\"Tiefe\":\"58.0 cm\",\"Höhe\":\"236.4 cm\",\"Korpus, Tiefe\":\"58 cm\",\"Korpus, Höhe\":\"236 cm\"}}"
+          }
+        },
+        "rail_declared_width_cm": "95.0 cm",
+        "containment": "Rail manual pp3-4 fixes both brackets inside the exact compatible PAX frame; all rail components lie inside that assembled frame. Missing physical rail height/depth are bounded by the containing frame, not filled with zero or quoted as measured rail dimensions.",
+        "installed_profile": "PAX manual pp14-24 puts wall devices below the top and closes their covers; p20 allows up to22mm rear wall gap. Select flat unskirted rear contact, gap0, with the source nominal frame height unchanged.",
+        "temporary_assembly": "Source202/237cm upright-assembly and205/240cm sliding-door installation heights retained in original notes; no sliding doors selected, temporary assembly workspace excluded.",
+        "human_front_approach_cm": 60,
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/komplement-kleiderstange-weiss__AA-938836-3-2.pdf",
+            "sha256": "sha256:26b86af4967d3aa9121091bdfa354b010a894387d0323f082bd2cc6ea643a385",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/1bff14d19ad819d06257.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2174072-9-2.pdf",
+            "sha256": "sha256:43ca193003b06183718059ee1120df87f4d5858d7263512c48773729e1329af6",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/97b935ce0d2bfab5a370.pdf"
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/pax-korpus-kleiderschrank-eicheneff-wlas__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/4756c80f027192a844a3.pdf"
+          }
+        ],
+        "purchase": "Charge one full source frame and one source rail. Source wall hardware supplied; separately purchased small wall screws/plugs excluded by Nam policy.",
+        "source_review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    }
+  ],
+  "nordkisa-review.json": [
+    {
+      "product_id": "ikea_00439468",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/wardrobe-sources-01/001-result.json",
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/nordkisa-kleiderschrank-offen-schiebetuer-bambus__AA-2162593-6-2.pdf",
+            "sha256": "sha256:8df1b9db737c8582178f26755a8c6d0d615e49030558bb1b4377fc8905773495",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/b71c7a0e157f6e1f5e5c.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/b71c7a0e157f6e1f5e5c.pdf",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/nordkisa-kleiderschrank-offen-schiebetuer-bambus__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/10e4c064764ae99eea0b.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/10e4c064764ae99eea0b.pdf",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "selected_configuration": "One complete source unit at nominal height, with supplied shelves, fixed hanging rail and retained sliding door; no optional accessories or altered levelling.",
+        "mechanical_profile": "High manual pp19-24 installs the fixed hanging rail inside the body; pp24-27 retain the sliding leaf in the source top/bottom tracks. Low manual pp12-20 installs the fixed rail and retained sliding leaf. No external swing or drawer travel; width120cm includes the open hanging area.",
+        "installed_profile": "High manual pp25-28 fixes the strap under the top cap and permits the back long side without the door against the wall. Select flat unskirted wall contact at the source outer cap envelope; strap stays below and inside that cap profile.",
+        "human_front_approach_cm": 60,
+        "mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    },
+    {
+      "product_id": "ikea_30439476",
+      "facts": {
+        "source_result": ".roomcraft-cache/coverage-390/wardrobe-sources-01/002-result.json",
+        "manuals": [
+          {
+            "url": "https://www.ikea.com/de/de/assembly_instructions/nordkisa-kleiderschrank-offen-schiebetuer-bambus__AA-2161978-4-2.pdf",
+            "sha256": "sha256:12e34fa440b51fbfa9cc1ce6f382e1259f649e08afb3d6cb4944180a2ba9d4ca",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/cbb1c53cb70e499efb99.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/cbb1c53cb70e499efb99.pdf",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          {
+            "url": "https://www.ikea.com/de/de/manuals/nordkisa-kleiderschrank-offen-schiebetuer-bambus__AA-2180177-2-2.pdf",
+            "sha256": "sha256:c6d79ef4946613de301c63c9d0122ce2930cd66269c8656975ba685b8987e60d",
+            "receipt": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/10e4c064764ae99eea0b.json",
+            "pdf": ".roomcraft-cache/coverage-390/simple-wardrobe-manuals/10e4c064764ae99eea0b.pdf",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "selected_configuration": "One complete source unit at nominal height, with supplied shelves, fixed hanging rail and retained sliding door; no optional accessories or altered levelling.",
+        "mechanical_profile": "High manual pp19-24 installs the fixed hanging rail inside the body; pp24-27 retain the sliding leaf in the source top/bottom tracks. Low manual pp12-20 installs the fixed rail and retained sliding leaf. No external swing or drawer travel; width120cm includes the open hanging area.",
+        "installed_profile": "Low manual has no wall restraint branch; exact English product page permits wall, bed-end and room-divider use. Freestanding nominal configuration selected.",
+        "human_front_approach_cm": 60,
+        "mechanical_extension_cm": {
+          "front": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0
+        },
+        "review": "Automated exact-source/manual interpretation; human/physical review pending."
+      }
+    }
+  ]
+}

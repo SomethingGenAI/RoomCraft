@@ -5,19 +5,20 @@ and add 90 usable products to meet the original category targets: **390 total**.
 come from the [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) and
 the [original coverage table](catalogue-expansion-plan-2026-12-16.md).
 
-**Working checkpoint:** the backend change is committed on `ROO-35/catalogue-coverage-390`
-(`b53a0a8`), with 69 installation boundary tests passing. The local reviewed catalogue
-now has **363 products**: the original 300, two HAUGA wardrobes, 31 shelves, 12 drawer
-chests and 18 clothes/shoe-storage products. All 363 are eligible for self-transport
-planning; this does not establish store stock. Twelve new chest, twelve KALLAX shelf
-and seven new JYSK storage selections each passed an authored selection → solve →
-independent-check flow without wall-confirmation fields. These are development checks,
-not physical measurements.
-**Neon still has 300; the new policy and additions are not deployed.** Remaining work is
-source review for **18 wardrobes, four chests and five complete lamps**, compatible
-embeddings, publication and handoff. The shelf and clothes/shoe-storage targets are met
-locally. The latest full Python run passed **4,327 tests**, with 50 skipped; web build,
-lint and 338 web tests passed earlier in this pass.
+**17 December checkpoint:** all 90 additions are source-reviewed, published in Neon and
+read back: **390 products**, with English media and both 390-vector recipes. Image-only
+remains active; image-plus-text is stored but inactive. All category targets below are met.
+The original 300 products and both sets of 300 unchanged vectors were preserved.
+Delivery to 80331 has 300 eligible products; self-transport has 390.
+
+The ordinary-wall policy is implemented on this branch and **not deployed**. B no longer
+needs a wall-confirmation control under Nam's scope. All 90 individual product flows and
+one five-piece 500 × 500 cm room passed software fit/access/budget checks without confirmation
+fields; a one-cent budget reduction was rejected. This is development evidence, not
+physical or human validation. Local PostgreSQL import/rollback, stale-head rejection and
+current-main reader compatibility passed. Chrome read the 390-product self-transport
+catalogue and loaded eight exact new photos. Remaining completion work is final regression,
+reviewable PRs and the simple GitHub/Linear handoff.
 
 | Category | Current | Target | Add |
 | --- | ---: | ---: | ---: |
@@ -82,9 +83,8 @@ Do not claim the enriched recipe is live until it is actually activated.
 
 Explain to B why their previous task is withdrawn: Nam assumes walls allow suitable fixing
 and excludes small fixing costs, so a permission/suitability control is no longer requested.
-The backend currently still requires the confirmation fields until this goal implements
-the simplified policy. B must not silently fabricate confirmations. After deployment,
-update this wording to the actual implemented state. No new UI messaging is requested.
+The backend simplification is implemented on this branch. The older deployed planner may
+still require confirmation until the change merges/deploys. B must not fabricate confirmations. No new UI messaging is requested.
 
 Report prepared, reviewed, eligible, published and embedded counts separately, including
 delivery versus self-transport and family/size diversity. Renew ageing facts; do not pad
