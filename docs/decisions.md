@@ -1505,3 +1505,23 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+## 17 December 2026 — catalogue backend review consolidation
+
+Nam requested two review PRs for the completed catalogue work: backend support first,
+catalogue/data/evidence second. The backend combines collection and English-source tools,
+category/schema/retrieval support and ordinary-wall planning from PRs #91, #92 and #94.
+The second combines #93 and #95; historical 300-product artifacts remain available.
+The original branches and discussions are retained. No PR merge is part of this pass.
+
+The backend assumes suitable fixing/drilling on ordinary supported wall sections and
+excludes separately purchased small wall screws/plugs from budget, as Nam agreed. It
+retains wall-relative placement, openings/obstacles, permanent installed envelopes,
+access/headroom and complete furniture/required-component/delivery costs. Legacy wall
+confirmation fields are accepted without requiring or fabricating confirmation. Policy
+v2 and independent checker 0.8.0 invalidate older verification. B does not need a new
+confirmation control. Backend deployment and human boundary review remain pending.
+
+The English image-plus-text reader preserves recipe/input identity and does not activate
+the stored enriched vectors. Thanh retains retrieval lead. No frontend code, provider,
+agent tool, catalogue publication or held-out evaluation changes.

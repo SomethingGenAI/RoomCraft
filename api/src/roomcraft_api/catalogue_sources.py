@@ -302,6 +302,12 @@ def _ikea_dimensions(
     category: str | None = None,
 ) -> DimensionsEvidence | None:
     lengths = {field: _length(raw[field]) for field in ("width", "depth", "height")}
+    diameter = _length(measurements.get("Durchmesser"))
+    if diameter is not None and category in {"side_table", "coffee_table"}:
+        for field in ("width", "depth"):
+            if lengths[field] is not None and _cm(lengths[field]) != _cm(diameter):
+                raise ValueError("JSON-LD footprint and assembled diameter disagree")
+            lengths[field] = diameter
     for field, labels in (("width", ("Breite",)), ("depth", ("Tiefe", "Länge"))):
         value = next((measurements[label] for label in labels if label in measurements), None)
         measured = _length(value)
@@ -348,6 +354,11 @@ def _ikea_dimensions(
         "adjustment range requires review; source axes retained"
     )
     facts = {"json_ld": raw, "assembled_measurements": measurements}
+    if diameter is not None and category in {"side_table", "coffee_table"}:
+        facts["footprint_mapping"] = (
+            "Exact assembled diameter bounds both floor axes "
+            "as a conservative square; no curved furniture geometry is introduced."
+        )
     if thickness is not None:
         locator = "Product JSON-LD plus assembled Maße; bed_mattress Stärke maps to overall height"
         facts["height_mapping"] = {"category": category, "source_label": "Stärke"}
@@ -533,16 +544,20 @@ def extract_jysk_candidate(
     dimensions = None
     mounted = next(iter(values), None)
     if mounted:
-        match = re.fullmatch(
-            r"Breite: ([0-9]+(?:[.,][0-9]+)?) cm, "
-            r"(Länge|Tiefe): ([0-9]+(?:[.,][0-9]+)?) cm, Höhe: ([0-9]+(?:[.,][0-9]+)?) cm",
-            mounted,
-        )
-        if match:
+        fields = [
+            re.fullmatch(r"(Breite|Länge|Tiefe|Höhe): ([0-9]+(?:[.,][0-9]+)?) cm", field)
+            for field in mounted.split(", ")
+        ]
+        lengths = {field[1]: field[2] for field in fields if field is not None}
+        if (
+            len(fields) == len(lengths) == 3
+            and all(field is not None for field in fields)
+            and set(lengths) in ({"Breite", "Tiefe", "Höhe"}, {"Breite", "Länge", "Höhe"})
+        ):
             dimensions = DimensionsEvidence(
-                width=_length(match[1] + " cm"),
-                depth=_length(match[3] + " cm"),
-                height=_length(match[4] + " cm"),
+                width=_length(lengths["Breite"] + " cm"),
+                depth=_length(lengths["Tiefe" if "Tiefe" in lengths else "Länge"] + " cm"),
+                height=_length(lengths["Höhe"] + " cm"),
                 kind="assembled",
                 evidence=evidence(
                     "Größe montiert table; source axes retained; JSON-LD dimensions not used",
@@ -554,6 +569,28 @@ def extract_jysk_candidate(
                     },
                 ),
             )
+        else:
+            circular = re.fullmatch(
+                r"Durchmesser: ([0-9]+(?:[.,][0-9]+)?) cm, "
+                r"Höhe: ([0-9]+(?:[.,][0-9]+)?) cm",
+                mounted,
+            )
+            if circular and category in {"side_table", "coffee_table"}:
+                diameter = _length(circular[1] + " cm")
+                dimensions = DimensionsEvidence(
+                    width=diameter,
+                    depth=diameter,
+                    height=_length(circular[2] + " cm"),
+                    kind="assembled",
+                    evidence=evidence(
+                        "Größe montiert diameter and height; conservative square floor envelope",
+                        {
+                            "mounted": mounted,
+                            "mapping": "Exact assembled diameter bounds both floor axes. "
+                            "This is a square envelope, not curved furniture geometry.",
+                        },
+                    ),
+                )
     images = raw.get("image")
     image = images[0] if isinstance(images, list) and images else images
     stock = offer.get("availability")

@@ -93,6 +93,7 @@ _QUALITATIVE: dict[ViolationCode, str] = {
     "WINDOW_BLOCKED": "Furniture blocks window clearance.",
     "CEILING_TOO_LOW": "Furniture exceeds the available ceiling height.",
     "ANCHOR_WALL_UNAVAILABLE": "The required wall anchoring is unavailable.",
+    "MISSING_ANCHOR_PERMISSION": "Confirm a suitable fixing wall and permission for this item.",
     "INSTALLATION_CLEARANCE_BLOCKED": "Installation clearance exceeds the available height.",
     "NO_WALKWAY": "The required access route is unavailable.",
     "OVER_BUDGET": "The candidate exceeds the budget.",
