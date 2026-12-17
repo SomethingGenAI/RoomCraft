@@ -1,9 +1,9 @@
 # Catalogue coverage follow-up
 
-**Implementation in progress; Nam resumed with Sol on 16 December.** Keep the 300 published products
-and add 90 usable products to meet the original category targets: **390 total**. Counts below
-come from the [published catalogue](../data/catalogue/student-room-2026-12-16/README.md) and
-the [original coverage table](catalogue-expansion-plan-2026-12-16.md).
+**Implementation complete; review/merge and backend deployment remain pending.** Nam added
+90 products while preserving the previous 300: **390 are now published in Neon**. Counts
+compare the [previous snapshot](../data/catalogue/student-room-2026-12-16/README.md) with the
+[current catalogue](../data/catalogue/student-room-2026-12-17/README.md) and the original targets.
 
 **17 December checkpoint:** all 90 additions are source-reviewed, published in Neon and
 read back: **390 products**, with English media and both 390-vector recipes. Image-only
@@ -17,10 +17,16 @@ one five-piece 500 × 500 cm room passed software fit/access/budget checks witho
 fields; a one-cent budget reduction was rejected. This is development evidence, not
 physical or human validation. Local PostgreSQL import/rollback, stale-head rejection and
 current-main reader compatibility passed. Chrome read the 390-product self-transport
-catalogue and loaded eight exact new photos. Remaining completion work is final regression,
-reviewable PRs and the simple GitHub/Linear handoff.
+catalogue and loaded eight exact new photos. The local HTTP manual-check endpoint also
+verified the five-piece plan using the actual Neon bundle with no model calls, and rejected
+one cent less. Final local checks passed: 4,393 Python/PostgreSQL tests without skips,
+338 web tests, build/lint and Ruff/format. [PR94](https://github.com/SomethingGenAI/RoomCraft/pull/94)
+contains backend policy; [PR95](https://github.com/SomethingGenAI/RoomCraft/pull/95) contains
+the catalogue and evidence. Existing Linear owners/history are preserved and updated;
+the simple GitHub handoff is posted. Human review, sequential merges/backend deployment
+and Thanh's enriched-recipe decision remain team follow-ups. CI is linked on both PRs.
 
-| Category | Current | Target | Add |
+| Category | Before (300) | Now / target | Added |
 | --- | ---: | ---: | ---: |
 | Wardrobes | 0 | 20 | 20 |
 | Shelves and bookcases | 1 | 32 | 31 |
@@ -51,6 +57,8 @@ The number is a target, not a claim that all 90 already have sufficient source e
   Record assumptions here and in decisions; this is not a new installation feature.
 
 ## Work for Sol
+
+The checklist below records the original implementation plan; the results are above.
 
 1. Fetch current main and inspect PRs #91–93 and relevant teammate changes. Preserve all
    worktrees and dirty files. Start a focused feature branch from the appropriate current

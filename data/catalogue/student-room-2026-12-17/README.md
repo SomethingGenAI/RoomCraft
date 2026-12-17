@@ -14,6 +14,10 @@ There are 360 IKEA and 30 JYSK products.
 
 The wardrobes include 16 open PAX frame-and-rail configurations, two HAUGA sliding-door
 wardrobes and two NORDKISA units. Sizes, colours and complete purchase prices differ.
+Across the catalogue there are **139 named product families** and **198 different complete
+sizes within categories**, as used by the checks with conservative outward rounding.
+Colour-only variants are separate products but do not count as new sizes. The wardrobes
+come from three families and cover seven checked sizes. [Breakdown](review.json).
 The previous beds, desks, chairs and other products remain available. No blocked research
 candidate is counted. Three provisional glass-top chests were replaced with standalone
 chests because their mounting clips left the installed envelope uncertain.
@@ -56,7 +60,9 @@ The two recipes remain separate; all 300 unchanged vectors were reused in each.
 and [prepared image-plus-text vectors](profile-vectors.json) are the reproducible inputs.
 
 Ninety authored development cases tested each new real product through selection → solve
-→ independent verification. These are software checks in a supplied room, not physical
+→ independent verification. The [five-piece room](mixed-room-smoke.json) also passed the
+local HTTP manual-check endpoint using the actual Neon bundle, without model calls; one
+cent less was rejected. These are software checks in a supplied room, not physical
 measurements or final KPI results. Source/manual review is automated; human review remains
 pending. Some lamp dimensions use explicitly documented conservative envelopes rather than
 measured assembled dimensions. This may reject a layout that would fit physically.

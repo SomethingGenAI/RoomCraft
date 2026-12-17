@@ -560,5 +560,494 @@
         "amount_cents": 1
       }
     ]
+  },
+  "http_manual_check": {
+    "endpoint": "POST /api/plans/check",
+    "scope": "Local branch HTTP application using actual Neon390 bundle; provider construction forbidden",
+    "response": {
+      "status": "verified",
+      "reason": "all manual checks passed",
+      "plan": {
+        "schema_version": "1.0",
+        "id": "coverage_mixed_dev",
+        "room_id": "coverage_mixed_dev",
+        "room_revision": 1,
+        "catalogue_snapshot": "sha256:2dd6cf0e4bcfd4c8a4c748ff941eb8d32fcad3c9deca1d63ca31fd1a72068f77",
+        "budget_cents": 38397,
+        "delivery": {
+          "postal_code": "80331",
+          "orders": [],
+          "fulfilment_mode": "self_transport",
+          "product_subtotal_cents": 38397,
+          "pickup_store_id": "ikea_de_066"
+        },
+        "items": [
+          {
+            "id": "item_0",
+            "source": "catalogue",
+            "product_id": "ikea_40395245",
+            "snapshot": {
+              "w_cm": 94,
+              "d_cm": 205,
+              "height_cm": 79,
+              "wall_anchoring": null,
+              "front_clearance_cm": 0,
+              "left_clearance_cm": 80,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 80,
+              "price_cents": 13500,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-15",
+              "purchase_lines": [
+                {
+                  "product_id": "ikea_40395245",
+                  "quantity": 1,
+                  "title": "NEIDEN Bed frame - pine 90x200 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+                  "unit_price_cents": 7000,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                },
+                {
+                  "product_id": "ikea_90160211",
+                  "quantity": 1,
+                  "title": "LUR\u00d6Y Slatted bed base 90x200 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+                  "unit_price_cents": 2500,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                },
+                {
+                  "product_id": "ikea_00480858",
+                  "quantity": 1,
+                  "title": "\u00c5GOTNES Foam mattress - firm/light blue 90x200 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+                  "unit_price_cents": 4000,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                }
+              ]
+            },
+            "role": "must_have",
+            "priority": 1,
+            "pinned": false
+          },
+          {
+            "id": "item_1",
+            "source": "catalogue",
+            "product_id": "ikea_90493955",
+            "snapshot": {
+              "w_cm": 65,
+              "d_cm": 40,
+              "height_cm": 75,
+              "wall_anchoring": null,
+              "front_clearance_cm": 0,
+              "left_clearance_cm": 0,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 0,
+              "price_cents": 2000,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-15",
+              "purchase_lines": []
+            },
+            "role": "must_have",
+            "priority": 2,
+            "pinned": false
+          },
+          {
+            "id": "item_2",
+            "source": "catalogue",
+            "product_id": "ikea_70458203",
+            "snapshot": {
+              "w_cm": 100,
+              "d_cm": 58,
+              "height_cm": 202,
+              "wall_anchoring": {
+                "side": "back",
+                "min_gap_cm": 0,
+                "max_gap_cm": 0,
+                "clearance_above_cm": null
+              },
+              "front_clearance_cm": 60,
+              "left_clearance_cm": 0,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 0,
+              "price_cents": 9000,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-16",
+              "purchase_lines": [
+                {
+                  "product_id": "ikea_70458203",
+                  "quantity": 1,
+                  "title": "PAX Wardrobe frame - white 100x58x201 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-weiss-70458203/",
+                  "unit_price_cents": 8000,
+                  "price_checked_at": "2026-12-16",
+                  "delivery_terms": null
+                },
+                {
+                  "product_id": "ikea_30256891",
+                  "quantity": 1,
+                  "title": "KOMPLEMENT Clothes rail - white 100 cm",
+                  "product_url": "https://www.ikea.com/de/de/p/komplement-kleiderstange-weiss-30256891/",
+                  "unit_price_cents": 1000,
+                  "price_checked_at": "2026-12-16",
+                  "delivery_terms": null
+                }
+              ]
+            },
+            "role": "must_have",
+            "priority": 3,
+            "pinned": false
+          },
+          {
+            "id": "item_3",
+            "source": "catalogue",
+            "product_id": "ikea_40627537",
+            "snapshot": {
+              "w_cm": 70,
+              "d_cm": 50,
+              "height_cm": 98,
+              "wall_anchoring": {
+                "side": "back",
+                "min_gap_cm": 0,
+                "max_gap_cm": 0,
+                "clearance_above_cm": null
+              },
+              "front_clearance_cm": 88,
+              "left_clearance_cm": 0,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 0,
+              "price_cents": 11900,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-16",
+              "purchase_lines": []
+            },
+            "role": "must_have",
+            "priority": 4,
+            "pinned": false
+          },
+          {
+            "id": "item_4",
+            "source": "catalogue",
+            "product_id": "ikea_30566737",
+            "snapshot": {
+              "w_cm": 45,
+              "d_cm": 45,
+              "height_cm": 124,
+              "wall_anchoring": null,
+              "front_clearance_cm": 60,
+              "left_clearance_cm": 0,
+              "back_clearance_cm": 0,
+              "right_clearance_cm": 0,
+              "price_cents": 1997,
+              "delivery_mode": "order",
+              "delivery_fee_cents": 0,
+              "price_checked_at": "2026-12-15",
+              "purchase_lines": [
+                {
+                  "product_id": "ikea_30566737",
+                  "quantity": 1,
+                  "title": "STRANDAD Floor lamp - white/black",
+                  "product_url": "https://www.ikea.com/de/de/p/strandad-standleuchte-weiss-schwarz-30566737/",
+                  "unit_price_cents": 999,
+                  "price_checked_at": "2026-12-16",
+                  "delivery_terms": null
+                },
+                {
+                  "product_id": "ikea_70591546",
+                  "quantity": 2,
+                  "title": "SOLHETTA LED bulb E27 1521 lumen - dimmable/globe opal white",
+                  "product_url": "https://www.ikea.com/de/de/p/solhetta-led-leuchtmittel-e27-1521-lm-dimmbar-rund-opalweiss-70591546/",
+                  "unit_price_cents": 499,
+                  "price_checked_at": "2026-12-15",
+                  "delivery_terms": null
+                }
+              ]
+            },
+            "role": "must_have",
+            "priority": 5,
+            "pinned": false
+          }
+        ],
+        "preferences": [],
+        "placements": [
+          {
+            "item": "item_0",
+            "x_cm": 110,
+            "y_cm": 80,
+            "rotation": 90
+          },
+          {
+            "item": "item_1",
+            "x_cm": 0,
+            "y_cm": 0,
+            "rotation": 0
+          },
+          {
+            "item": "item_2",
+            "x_cm": 442,
+            "y_cm": 301,
+            "rotation": 90
+          },
+          {
+            "item": "item_3",
+            "x_cm": 450,
+            "y_cm": 401,
+            "rotation": 90
+          },
+          {
+            "item": "item_4",
+            "x_cm": 80,
+            "y_cm": 401,
+            "rotation": 180
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "checker_version": "independent-0.8.0",
+          "checked_at": "2026-12-17T00:33:23.000116Z",
+          "input_hash": "sha256:50513b96d9a300df18a0f29109d9b693d7a862f44a1685c95d1afea64d48382d",
+          "context_hash": "sha256:50fd8ed6b9f74639659fd162560b0d7538e98b4ec3b9da71ddc995a13ddce68d",
+          "total_cents": 38397,
+          "violations": []
+        }
+      },
+      "verified_against": {
+        "schema_version": "1.0",
+        "id": "coverage_mixed_dev",
+        "revision": 1,
+        "name": null,
+        "ceiling_height_cm": 250,
+        "outline": [
+          {
+            "x_cm": 0,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 500,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 500,
+            "y_cm": 500
+          },
+          {
+            "x_cm": 0,
+            "y_cm": 500
+          }
+        ],
+        "openings": [
+          {
+            "id": "entry",
+            "wall": 3,
+            "offset_cm": 20,
+            "width_cm": 80,
+            "kind": "door",
+            "hinge": "start",
+            "swing": "inward"
+          }
+        ],
+        "obstacles": [],
+        "sloped_zones": [],
+        "keep_free_zones": [],
+        "owned_items": [],
+        "wall_anchor_permissions": []
+      },
+      "shopping_list": [
+        {
+          "item_id": "item_0",
+          "product_id": "ikea_40395245",
+          "title": "NEIDEN Bed frame - pine 90x200 cm",
+          "product_url": "https://www.ikea.com/de/de/p/neiden-bettgestell-kiefer-40395245/",
+          "quantity": 1,
+          "unit_price_cents": 7000,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "item_0",
+          "product_id": "ikea_90160211",
+          "title": "LUR\u00d6Y Slatted bed base 90x200 cm",
+          "product_url": "https://www.ikea.com/de/de/p/luroey-federholzrahmen-90160211/",
+          "quantity": 1,
+          "unit_price_cents": 2500,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "item_0",
+          "product_id": "ikea_00480858",
+          "title": "\u00c5GOTNES Foam mattress - firm/light blue 90x200 cm",
+          "product_url": "https://www.ikea.com/de/de/p/agotnes-schaummatratze-fest-hellblau-00480858/",
+          "quantity": 1,
+          "unit_price_cents": 4000,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "item_1",
+          "product_id": "ikea_90493955",
+          "title": "TORALD Desk - white 65x40 cm",
+          "product_url": "https://www.ikea.com/de/de/p/torald-schreibtisch-weiss-90493955/",
+          "quantity": 1,
+          "unit_price_cents": 2000,
+          "price_checked_at": "2026-12-15"
+        },
+        {
+          "item_id": "item_2",
+          "product_id": "ikea_70458203",
+          "title": "PAX Wardrobe frame - white 100x58x201 cm",
+          "product_url": "https://www.ikea.com/de/de/p/pax-korpus-kleiderschrank-weiss-70458203/",
+          "quantity": 1,
+          "unit_price_cents": 8000,
+          "price_checked_at": "2026-12-16"
+        },
+        {
+          "item_id": "item_2",
+          "product_id": "ikea_30256891",
+          "title": "KOMPLEMENT Clothes rail - white 100 cm",
+          "product_url": "https://www.ikea.com/de/de/p/komplement-kleiderstange-weiss-30256891/",
+          "quantity": 1,
+          "unit_price_cents": 1000,
+          "price_checked_at": "2026-12-16"
+        },
+        {
+          "item_id": "item_3",
+          "product_id": "ikea_40627537",
+          "title": "STORKLINTA Chest of 4 drawers - white 70x50x98 cm",
+          "product_url": "https://www.ikea.com/de/de/p/storklinta-kommode-mit-4-schubladen-weiss-40627537/",
+          "quantity": 1,
+          "unit_price_cents": 11900,
+          "price_checked_at": "2026-12-16"
+        },
+        {
+          "item_id": "item_4",
+          "product_id": "ikea_30566737",
+          "title": "STRANDAD Floor lamp - white/black",
+          "product_url": "https://www.ikea.com/de/de/p/strandad-standleuchte-weiss-schwarz-30566737/",
+          "quantity": 1,
+          "unit_price_cents": 999,
+          "price_checked_at": "2026-12-16"
+        },
+        {
+          "item_id": "item_4",
+          "product_id": "ikea_70591546",
+          "title": "SOLHETTA LED bulb E27 1521 lumen - dimmable/globe opal white",
+          "product_url": "https://www.ikea.com/de/de/p/solhetta-led-leuchtmittel-e27-1521-lm-dimmbar-rund-opalweiss-70591546/",
+          "quantity": 2,
+          "unit_price_cents": 499,
+          "price_checked_at": "2026-12-15"
+        }
+      ],
+      "delivery_cents": 0,
+      "total_cents": 38397,
+      "explanation": {
+        "state": "verified",
+        "message": "Current verification checks passed.",
+        "facts": [
+          {
+            "text": "Verified total: \u20ac383.97.",
+            "code": null,
+            "items": [],
+            "value": 38397,
+            "unit": "cents"
+          }
+        ]
+      },
+      "rejection_reason": null,
+      "rejection_ids": [],
+      "rejection_categories": []
+    },
+    "one_cent_less_response": {
+      "status": "not_verified",
+      "reason": "OVER_BUDGET",
+      "plan": null,
+      "verified_against": null,
+      "shopping_list": [],
+      "delivery_cents": null,
+      "total_cents": null,
+      "explanation": {
+        "state": "rejected",
+        "message": "This candidate failed verification.",
+        "facts": [
+          {
+            "text": "Over budget by \u20ac0.01.",
+            "code": "OVER_BUDGET",
+            "items": [],
+            "value": 1,
+            "unit": "cents"
+          }
+        ]
+      },
+      "rejection_reason": null,
+      "rejection_ids": [],
+      "rejection_categories": []
+    },
+    "wall_confirmations_supplied": false,
+    "provider_calls": 0,
+    "request": {
+      "room": {
+        "schema_version": "1.0",
+        "id": "coverage_mixed_dev",
+        "revision": 1,
+        "name": null,
+        "ceiling_height_cm": 250,
+        "outline": [
+          {
+            "x_cm": 0,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 500,
+            "y_cm": 0
+          },
+          {
+            "x_cm": 500,
+            "y_cm": 500
+          },
+          {
+            "x_cm": 0,
+            "y_cm": 500
+          }
+        ],
+        "openings": [
+          {
+            "id": "entry",
+            "wall": 3,
+            "offset_cm": 20,
+            "width_cm": 80,
+            "kind": "door",
+            "hinge": "start",
+            "swing": "inward"
+          }
+        ],
+        "obstacles": [],
+        "sloped_zones": [],
+        "keep_free_zones": [],
+        "owned_items": [],
+        "wall_anchor_permissions": []
+      },
+      "profile": {
+        "must_haves": [
+          "bed",
+          "desk",
+          "wardrobe",
+          "chest_of_drawers",
+          "lighting"
+        ]
+      },
+      "wishes": [
+        "Keep the five selected pieces and check this layout."
+      ],
+      "budget_cents": 38397,
+      "destination": {
+        "postal_code": "80331",
+        "fulfilment_mode": "self_transport",
+        "pickup_store_id": "ikea_de_066"
+      },
+      "entrance_id": "entry"
+    }
   }
 }

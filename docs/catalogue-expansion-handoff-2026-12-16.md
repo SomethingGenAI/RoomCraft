@@ -22,6 +22,9 @@ The wardrobes include 16 open PAX frame-and-rail configurations, two HAUGA slidi
 wardrobes and two NORDKISA units. These are distinct products/configurations, not 20 families.
 Three glass-top chest candidates were replaced because the clips' installed projection was
 uncertain. Unknown required geometry was not set to zero.
+The catalogue has 139 named families and 198 different complete sizes within categories,
+as used by the checks with outward rounding. Colour-only variants count as products,
+not new sizes. Wardrobes cover three families/seven checked sizes.
 
 **Self-transport:** 390 eligible products; chosen-store stock is unconfirmed.
 **Delivery to 80331:** 300 eligible; the other 90 have stock/delivery evidence gaps.
@@ -64,8 +67,10 @@ come from Neon. This pass did not change B's design or agent tools.
 
 An authored software example selected a bed, desk, PAX wardrobe with its rail, chest and
 complete lamp in a 500 × 500 cm room. It verified at an exact product budget of €383.97;
-reducing that budget by one cent was rejected. This tested selection/solver/checker code,
-not a live model conversation or physical room.
+reducing that budget by one cent was rejected. The local HTTP manual-check endpoint also
+verified this plan using the actual Neon bundle, with model construction forbidden, and
+rejected one cent less. This is software/API evidence, not a live model conversation or
+physical room.
 [Exact inputs/result](../data/catalogue/student-room-2026-12-17/mixed-room-smoke.json).
 All 90 additions also passed individual selection → solve → independent-check cases.
 
@@ -96,9 +101,9 @@ Optional suggested help, according to existing roles:
 - **Luis (LuisL02) and Thanh:** requested reviewers. **Nam (namtran3103)** is included for
   read-through; GitHub cannot request an author's review of their own PR.
 
-The existing #91 → #92 → #93 stack remains open. Merge each prerequisite into main, then
-retarget/recheck the next. The follow-up preserves that work and does not merge or push to
-teammate branches.
+The review stack is **#91 → #92 → #93 → #94 → #95**. #94 contains the backend policy;
+#95 contains the catalogue/evidence follow-up. Merge each prerequisite into main, then
+retarget/recheck the next. No PR was merged or teammate branch changed.
 
 ## Evidence and limits
 
