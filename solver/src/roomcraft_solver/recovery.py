@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from time import monotonic
 
 from pydantic import ValidationError
@@ -38,6 +38,7 @@ def solve_with_recovery(
     substitute: Substitute | None = None,
     delivery_resolver: DeliveryResolver | None = None,
     previous_placements: Sequence[ItemPlacement] = (),
+    product_categories: Mapping[str, str | None] | None = None,
 ) -> RecoveryResult:
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
@@ -185,9 +186,14 @@ def solve_with_recovery(
                 advisory = [pose for pose in previous_placements if pose.item in unchanged]
                 result = (
                     solve_layout(
-                        room, selection, attempt_context, per_attempt, previous_placements=advisory
+                        room,
+                        selection,
+                        attempt_context,
+                        per_attempt,
+                        previous_placements=advisory,
+                        product_categories=product_categories,
                     )
-                    if advisory
+                    if advisory or product_categories
                     else solve_layout(room, selection, attempt_context, per_attempt)
                 )
         used_candidates += result.attempts

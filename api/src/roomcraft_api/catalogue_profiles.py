@@ -1,6 +1,10 @@
-"""Derive reviewed human-use bed profiles after normal catalogue eligibility checks."""
+"""Select and derive reviewed human-use bed profiles."""
+
+import re
+from collections.abc import Sequence
 
 from roomcraft_schema.catalogue import (
+    BedAccessProfile,
     CataloguePolicy,
     CatalogueProduct,
     DerivedClearance,
@@ -8,6 +12,38 @@ from roomcraft_schema.catalogue import (
     SingleBedAccessProfile,
 )
 from roomcraft_schema.checking import AccessSide
+
+# Only explicit, affirmative user instructions can select a one-person profile.
+# Never infer occupancy from the bed width, a wall preference or model output.
+_BED_ACCESS = re.compile(
+    r"(?:actually,? )?(?:please )?(?:i (?:only )?(?:need|want) )?"
+    r"(?:bed access:?|(?:(?:a \w+ and )?a bed with )?access(?: to (?:my|the) bed)?) "
+    r"(?:only )?(?:(?:on|from|to) )?(?:the )?(left|right|one|either|both)"
+    r"(?:[- ]sides?)?(?: of (?:my|the) bed)?(?: only)?"
+)
+
+
+def requested_bed_access(wishes: Sequence[str]) -> tuple[BedAccessProfile, ...]:
+    """A newer bed-access request supersedes any earlier one-sided permission."""
+    for wish in reversed(wishes):
+        for clause in reversed(re.split(r"[.!;\n]", wish.casefold())):
+            text = " ".join(clause.split())
+            match = _BED_ACCESS.fullmatch(text)
+            # A correction like "I need access on both sides" can omit "bed".
+            if match and match[1] == "both":
+                return ("catalogue_default",)
+            if not re.search(r"\bbed\b", text):
+                continue
+            if not match:
+                # An unclear access request cannot renew one-sided permission.
+                if re.search(r"\b(access|accessible|clearance|both sides)\b", text):
+                    return ("catalogue_default",)
+                continue
+            side = match[1]
+            if side in ("either", "one"):
+                return ("single_left", "single_right")
+            return ("single_left",) if side == "left" else ("single_right",)
+    return ("catalogue_default",)
 
 
 def apply_bed_access_profile(

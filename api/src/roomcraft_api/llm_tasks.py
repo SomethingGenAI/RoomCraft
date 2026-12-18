@@ -32,7 +32,6 @@ from roomcraft_schema.plan import Violation, ViolationCode
 
 from .agent_tools import _inline_refs
 from .api_cost import PlanCostLedger
-from .intake.catalogue_terms import read_catalogue_categories
 from .llm_client import LLMConfigError, LLMResult
 from .prompts import PromptValue, load_prompt
 
@@ -210,8 +209,8 @@ class PlanContext:
     plan_items: Mapping[str, str]  # item ID -> category
     owned_items: Mapping[str, str]  # owned item ID -> category
     pinned_item_ids: frozenset[str] = frozenset()
-    # Catalogue categories with products (live snapshot's available_categories once on main).
-    addable_categories: frozenset[str] = field(default_factory=read_catalogue_categories)
+    # Source categories of the current database catalogue; no file fallback (ROO-133).
+    addable_categories: frozenset[str] = field(kw_only=True)
 
 
 @dataclass(frozen=True)

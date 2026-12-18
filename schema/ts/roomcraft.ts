@@ -416,15 +416,31 @@ export interface OwnedRef {
  * via the `definition` "Preference".
  */
 export interface Preference {
-  type: "near" | "far_from" | "facing" | "against_wall";
+  /**
+   * Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.
+   */
+  type:
+    | "near"
+    | "far_from"
+    | "facing"
+    | "against_wall"
+    | "in_corner"
+    | "beside_left"
+    | "beside_right"
+    | "long_side_against_wall"
+    | "side_light";
   /**
    * Plan item the preference is about.
    */
   item: string;
   /**
-   * Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.
+   * Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner.
    */
   target?: string | null;
+  /**
+   * Requested room side on the floor plan, only for wall preferences.
+   */
+  wall_side?: ("left" | "right" | "top" | "bottom") | null;
   weight: number;
 }
 /**

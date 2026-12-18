@@ -490,6 +490,7 @@ def plan_room(
         substitute=planner.substitute,
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
         previous_placements=previous_placements(inputs, candidate),
+        product_categories={p.id: p.category for p in inputs.catalogue.products},
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:

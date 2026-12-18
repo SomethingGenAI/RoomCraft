@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+from catalogue_fixtures import REPO_CATEGORIES
 from google.genai import types
 from pydantic import TypeAdapter
 
@@ -198,7 +199,10 @@ def prefs(d: ToolDispatcher, *items: dict[str, object]) -> dict[str, object]:
     return d.dispatch("set_layout_preferences", {"preferences": list(items)})
 
 
-ROOM = {"room_feature_ids": frozenset({"window-1", "door-1"})}
+ROOM = {
+    "room_feature_ids": frozenset({"window-1", "door-1"}),
+    "window_ids": frozenset({"window-1"}),
+}
 
 
 def test_preferences_need_a_selection_and_selected_products() -> None:
@@ -233,7 +237,6 @@ def test_first_selection_does_not_mention_preferences() -> None:
 
 
 def test_preference_shape_matches_the_shared_schema() -> None:
-    # Proposed ROO-16 schema: type near/far_from/facing/against_wall, item, target id, weight.
     d = searched(**ROOM, owned_item_ids=frozenset({"owned-bed"}))
     select(d, ("desk-1", 1))
     accepted = prefs(
@@ -242,6 +245,10 @@ def test_preference_shape_matches_the_shared_schema() -> None:
         {"type": "against_wall", "item": "owned-bed", "target": None, "weight": 5},
         {"type": "far_from", "item": "desk-1", "target": "door-1", "weight": 2},
         {"type": "facing", "item": "owned-bed", "target": "desk-1", "weight": 1},
+        {"type": "in_corner", "item": "desk-1", "target": None, "weight": 4.0},
+        {"type": "beside_left", "item": "desk-1", "target": "owned-bed", "weight": 5},
+        {"type": "long_side_against_wall", "item": "owned-bed", "target": None, "weight": 5},
+        {"type": "side_light", "item": "desk-1", "target": "window-1", "weight": 5},
     )
     assert accepted["status"] == "received"
 
@@ -250,7 +257,14 @@ def test_preference_shape_matches_the_shared_schema() -> None:
     "pref",
     [
         {"type": "against_wall", "item": "desk-1", "target": "window-1", "weight": 3},
+        {"type": "against_wall", "item": "desk-1", "wall_side": "northwest", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "wall_side": "right", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "target": "window-1", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "x_cm": 0, "weight": 3},
         {"type": "near", "item": "desk-1", "target": None, "weight": 3},
+        {"type": "beside_right", "item": "desk-1", "target": None, "weight": 3},
+        {"type": "side_light", "item": "desk-1", "target": None, "weight": 3},
+        {"type": "long_side_against_wall", "item": "desk-1", "target": "window-1", "weight": 3},
         {"type": "away_from", "item": "desk-1", "target": "door-1", "weight": 3},
         {"type": "near", "item": "desk-1", "target": "window-1", "weight": 9},
     ],
@@ -266,6 +280,14 @@ def test_preference_rules_are_enforced(pref: dict[str, object]) -> None:
     [
         ({"type": "near", "item": "desk-1", "target": "balcony-9", "weight": 3}, "unknown_target"),
         ({"type": "near", "item": "desk-1", "target": "desk-1", "weight": 3}, "own_target"),
+        (
+            {"type": "side_light", "item": "desk-1", "target": "door-1", "weight": 3},
+            "unknown_target",
+        ),
+        (
+            {"type": "beside_left", "item": "desk-1", "target": "window-1", "weight": 3},
+            "unknown_target",
+        ),
     ],
 )
 def test_preference_targets_must_exist(pref: dict[str, object], reason: str) -> None:
@@ -388,7 +410,12 @@ def test_turn_state_from_intake_and_schema_room() -> None:
     profile = WishProfile(
         must_haves=["desk", "shelving"], owned_items=["bed"], dislikes=["dark_colours"]
     )
-    state = turn_state_for(profile, catalogue_terms(profile), room)
+    state = turn_state_for(
+        profile,
+        catalogue_terms(profile, available=REPO_CATEGORIES),
+        room,
+        catalogue_categories=REPO_CATEGORIES,
+    )
     assert state.must_have_categories == {"desk", "shelving"}
     assert state.unsupported_must_have_categories == {"shelving"}
     assert state.owned_categories == frozenset()  # model prose is not measured ownership

@@ -37,6 +37,9 @@ from roomcraft_solver.checker import report_is_current, verify_plan
 from roomcraft_solver.placement import solve_layout
 from roomcraft_solver.recovery import solve_with_recovery
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 def flow() -> tuple[Room, Plan, VerificationContext, TurnState, CatalogueFile, CatalogueValidation]:
     catalogue, media, recommender, queries, as_of = load_real_inputs()
@@ -209,11 +212,13 @@ def test_user_unpins_optional_item_then_passes_it_and_reverifies_remaining_plan(
     unpinned = original.model_copy(deep=True)
     unpinned.items[-1].pinned = False
     profile = WishProfile(must_haves=["bed", "desk"])
+    available = {p.category for p in catalogue.products}
     fresh = turn_state_for(
         profile,
-        catalogue_terms(profile, available={p.category for p in catalogue.products}),
+        catalogue_terms(profile, available=available),
         room,
         excluded_product_ids=frozenset({item.product_id}),
+        catalogue_categories=available,
     )
     fresh.seen_product_ids = state.seen_product_ids - {item.product_id}
     fresh.product_categories = state.product_categories.copy()
