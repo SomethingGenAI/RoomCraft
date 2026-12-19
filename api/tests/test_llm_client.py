@@ -11,7 +11,6 @@ from google.genai import _extra_utils, errors, types
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.llm_client import (
-    GeminiClient,
     LLMConfigError,
     LLMDeadlineError,
     LLMRequestError,
@@ -19,6 +18,7 @@ from roomcraft_api.llm_client import (
     LLMUnavailableError,
     plan_cost_ledger,
 )
+from roomcraft_api.llm_gemini import GeminiClient
 
 PRIMARY = "gemini-3.8-flash"
 FALLBACK = "gemini-3.1-flash-lite"

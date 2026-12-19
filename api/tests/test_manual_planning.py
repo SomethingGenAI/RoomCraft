@@ -49,7 +49,7 @@ def http(monkeypatch: pytest.MonkeyPatch) -> TestClient:
     def forbidden(*args: object, **kwargs: object) -> object:
         raise AssertionError("manual check must not construct/call model or embedding providers")
 
-    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", forbidden)
+    monkeypatch.setattr("roomcraft_api.llm_gemini.genai.Client", forbidden)
     app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
     app.dependency_overrides[get_plan_client] = forbidden
     app.dependency_overrides[get_producer_factory] = forbidden

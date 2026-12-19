@@ -111,7 +111,7 @@ def test_default_http_dependency_constructs_cold_client_and_closes_it(
         models = SimpleNamespace(generate_content=generate)
         return SimpleNamespace(models=models, close=lambda: closed.append(True))
 
-    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", sdk_client)
+    monkeypatch.setattr("roomcraft_api.llm_gemini.genai.Client", sdk_client)
     settings = SETTINGS.model_copy(
         update={
             "gemini_api_key": SecretStr("offline-key"),
