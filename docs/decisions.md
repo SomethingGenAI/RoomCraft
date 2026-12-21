@@ -1524,3 +1524,27 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+### 2026-12-15: ROO-142 Picks mode toggle (v1 prototype, pending team decision)
+
+The Picks step has a three-way toggle at the top: Style pills, Room styles and Furniture likes. Furniture likes keeps the existing product cards and stays the default. Style pills reuse the room style options from Ideas and write the same `wishes.style` value. Room styles shows a placeholder until inspiration photos and the swipe interaction exist. Still open for the team: continuous swiping that keeps updating the preference vector, whole room style likes, and whether optional likes should stay on the Picks step. This is a prototype for the team to decide on, not a decision.
+
+### 2026-12-16: ROO-142 Picks moved into Room preferences (pending team decision)
+
+The three-way toggle (Style pills, Room styles, Furniture likes) now sits at the top of Room preferences on the Ideas step. Furniture likes shows the product cards there, so the separate Picks step is removed. Catalogue picks load from the Ideas step once the budget is valid, and Start furnishing moves to Furnish. Picks still feed the Furnish step and its colour choices. Budget and must-haves stay visible below the toggle. This is a prototype for the team to decide on; the Picks step removal is not yet a team decision.
+
+### 2026-12-16: ROO-142 Room-style inspiration board and toggle redesign (pending team decision)
+
+The Room preferences toggle is now a segmented control (Style pills / Room styles / Furniture likes). Room styles shows ~20 hardcoded inspiration tiles across five styles (Scandinavian, Minimal, Industrial, Cosy, Bohemian), each likeable or dislikeable like the furniture cards. The tile art is original SVG generated from each style palette, not stock or retailer photography, so it carries no image rights; licensed photos can replace it later without changing the data shape. Liking a tile also selects its style (`wishes.style`), so likes feed the existing furniture suggestions. Votes are stored locally in `wishes.styleVotes` (intake only, not yet a separate solver input). Furniture likes keep the existing catalogue cards and their like/pass wiring. Still a prototype for the team to decide on.
+
+### 2026-12-16: ROO-142 inspiration photos wiring and step-bar spacing
+
+The Room styles tiles now use a real photo from `web/public/inspirations/<id>.jpg` when present and fall back to the generated SVG scene otherwise, so licensed royalty-free room photos can be dropped in without code changes (see that folder README). Real photos are not committed from the build environment; the team supplies them. The planning step bar now distributes evenly across the full width for any number of steps (fixes the trailing gap left after the Picks step was removed).
+
+### 2026-12-16: ROO-142 Furniture likes fixes
+
+The Furniture budget field moved to the top of Room preferences (above the toggle), so a budget is set before exploring and the Furniture likes cards render straight away instead of showing an "enter a budget" prompt with the field far below. Fixed the furniture pick cards collapsing their colour-variant row to zero width in the narrower Room preferences column, which clipped the variant chips. Cards still load from the catalogue API, so a budget and a running backend are needed to see them.
+
+### 2026-12-16: ROO-142 one-at-a-time swipe decks
+
+Room styles and Furniture likes now present one item at a time instead of a grid. Liking or disliking shows a confirmation mark over the card for ~1.5s, then the next item appears; both tabs behave the same way. Each ends on a short done summary with the liked count. The Furniture budget moved back below the toggle. Room-style votes still record to wishes.styleVotes and a liked room still selects its style; furniture likes keep the existing catalogue like/pass and replacement behaviour, now shown one card at a time.

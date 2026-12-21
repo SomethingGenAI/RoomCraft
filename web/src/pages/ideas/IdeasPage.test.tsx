@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import IdeasPage from './IdeasPage'
+import { createPicks } from '../picks/picks'
 import { emptyWishes, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from './wishes'
 
 afterEach(cleanup)
@@ -107,4 +108,60 @@ test('ignores whitespace-only wishes and keeps text literal, including markup an
   const log = screen.getByRole('log')
   expect(log.querySelector('img')).toBeNull()
   expect(log.querySelector('p')?.textContent).toBe('<img src=x onerror=alert(1)>\nWarm wood')
+})
+
+test('switches the Room preferences view between style pills, room styles and furniture likes', () => {
+  const onChange = vi.fn()
+  render(<IdeasPage wishes={{ ...emptyWishes(), budget: '700', style: 'Minimal' }} onChange={onChange} picks={createPicks()} onPicksChange={vi.fn()} />)
+  const modes = screen.getByRole('tablist', { name: 'Preferences view' })
+  expect(within(modes).getByRole('tab', { name: 'Style pills' })).toHaveAttribute('aria-selected', 'true')
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Industrial' }))
+  expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ style: 'Industrial' }))
+
+  fireEvent.click(within(modes).getByRole('tab', { name: 'Furniture likes' }))
+  expect(screen.getByRole('article', { name: 'Lounge chair' })).toBeInTheDocument()
+  expect(screen.getByLabelText('Furniture budget (\u20ac)')).toHaveValue(700)
+
+  fireEvent.click(within(modes).getByRole('tab', { name: 'Room styles' }))
+  expect(screen.getAllByRole('button', { name: /^Like / })).toHaveLength(1)
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+})
+
+test('likes a room-style inspiration one at a time, records it and sets the style', () => {
+  function Host() {
+    const [wishes, setWishes] = useState(emptyWishes())
+    return <IdeasPage wishes={wishes} onChange={setWishes} />
+  }
+  render(<Host />)
+  fireEvent.click(screen.getByRole('tab', { name: 'Room styles' }))
+  const article = screen.getByRole('article')
+  fireEvent.click(within(article).getByRole('button', { name: /^Like / }))
+  expect(within(article).getByLabelText('Liked')).toBeInTheDocument()
+  expect(screen.getByText('1 liked')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('tab', { name: 'Style pills' }))
+  expect(screen.getByRole('button', { name: 'Scandinavian' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('dislikes a room-style inspiration and advances to the next one', () => {
+  vi.useFakeTimers()
+  function Host() {
+    const [wishes, setWishes] = useState(emptyWishes())
+    return <IdeasPage wishes={wishes} onChange={setWishes} />
+  }
+  render(<Host />)
+  fireEvent.click(screen.getByRole('tab', { name: 'Room styles' }))
+  const firstLabel = screen.getByRole('article').getAttribute('aria-label')
+  fireEvent.click(screen.getByRole('button', { name: /^Dislike / }))
+  expect(screen.getByLabelText('Disliked')).toBeInTheDocument()
+  act(() => vi.advanceTimersByTime(1500))
+  expect(screen.getByRole('article').getAttribute('aria-label')).not.toBe(firstLabel)
+  vi.useRealTimers()
+})
+
+test('asks for a budget before showing furniture likes', () => {
+  render(<IdeasPage wishes={emptyWishes()} onChange={vi.fn()} picks={createPicks()} />)
+  fireEvent.click(screen.getByRole('tab', { name: 'Furniture likes' }))
+  expect(screen.getByText('Enter a furniture budget below to see suggestions.')).toBeInTheDocument()
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
 })

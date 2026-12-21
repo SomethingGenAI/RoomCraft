@@ -12,50 +12,50 @@ function Demo({ initial = createPicks() }: { initial?: Pick[] }) {
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
-test('offers every supplied colour, records the chosen variant and likes only once', () => {
-  const picks = createPicks()
-  picks[0].product = { ...picks[0].product, variants: [
-    ...picks[0].product.variants, { id: 'blue', name: 'Blue', color: '#335577' },
-  ] }
-  render(<Demo initial={picks} />)
+test('shows one suggestion at a time, records a colour, and advances after a like', () => {
+  render(<Demo />)
   const card = within(screen.getByRole('article', { name: 'Lounge chair' }))
-  expect(card.getAllByRole('radio')).toHaveLength(4)
-  fireEvent.click(card.getByRole('radio', { name: 'Blue' }))
+  expect(screen.queryByRole('article', { name: 'Open shelf' })).not.toBeInTheDocument()
+  fireEvent.click(card.getByRole('radio', { name: 'Charcoal' }))
+  expect(card.getByRole('radio', { name: 'Charcoal' })).toBeChecked()
   fireEvent.click(card.getByRole('button', { name: 'Like · Lounge chair' }))
+  // The confirmation shows and blocks a second vote.
   fireEvent.click(card.getByRole('button', { name: 'Like · Lounge chair' }))
-  expect(card.getByRole('status')).toHaveTextContent('Lounge chair liked.')
-  expect(screen.getByText('1 of 2 liked')).toBeInTheDocument()
-  act(() => vi.advanceTimersByTime(800))
-  expect(card.getByRole('status')).toHaveTextContent('Added to your picks · Blue')
   expect(card.getByLabelText('Liked')).toBeInTheDocument()
-  expect(card.getByRole('radio', { name: 'Blue' })).toBeChecked()
+  expect(card.getByRole('button', { name: 'Like · Lounge chair' })).toBeDisabled()
+  act(() => vi.advanceTimersByTime(1500))
+  expect(screen.getByRole('article', { name: 'Open shelf' })).toBeInTheDocument()
+  expect(screen.queryByRole('article', { name: 'Lounge chair' })).not.toBeInTheDocument()
+  expect(screen.getByText('1 liked')).toBeInTheDocument()
 })
 
-test('keeps Pass feedback for 1.5 seconds, resists rapid votes and replaces only once', () => {
+test('a dislike shows the replacement in place, then advances when none remain', () => {
   render(<Demo />)
   let card = within(screen.getByRole('article', { name: 'Lounge chair' }))
-  const pass = card.getByRole('button', { name: 'Pass · Lounge chair' })
-  fireEvent.click(pass)
-  fireEvent.click(pass)
-  expect(pass).toBeDisabled()
-  expect(card.getByRole('button', { name: 'Like · Lounge chair' })).toBeDisabled()
+  fireEvent.click(card.getByRole('button', { name: 'Pass · Lounge chair' }))
+  expect(card.getByLabelText('Passed')).toBeInTheDocument()
   act(() => vi.advanceTimersByTime(1499))
   expect(screen.queryByRole('article', { name: 'Dining chair' })).not.toBeInTheDocument()
   act(() => vi.advanceTimersByTime(1))
   card = within(screen.getByRole('article', { name: 'Dining chair' }))
-  expect(card.queryByLabelText('Passed')).not.toBeInTheDocument()
-  expect(card.getByRole('radio', { name: 'Oak' })).toBeChecked()
-  expect(card.getAllByRole('radio')).toHaveLength(2)
+  expect(screen.queryByRole('article', { name: 'Open shelf' })).not.toBeInTheDocument()
   fireEvent.click(card.getByRole('button', { name: 'Pass · Dining chair' }))
   act(() => vi.advanceTimersByTime(1500))
-  expect(card.getByRole('status')).toHaveTextContent('No more suggestions')
-  expect(card.getByLabelText('Passed')).toBeInTheDocument()
-  expect(card.getByRole('button', { name: 'Like · Dining chair' })).toBeDisabled()
   expect(screen.getByRole('article', { name: 'Open shelf' })).toBeInTheDocument()
-  expect(screen.getByText('0 of 2 liked')).toBeInTheDocument()
+  expect(screen.getByText('0 liked')).toBeInTheDocument()
 })
 
-test('handles unavailable replacements, no variants and an empty source', () => {
+test('shows a done summary after voting on every suggestion', () => {
+  render(<Demo />)
+  fireEvent.click(screen.getByRole('button', { name: 'Like · Lounge chair' }))
+  act(() => vi.advanceTimersByTime(1500))
+  fireEvent.click(screen.getByRole('button', { name: 'Like · Open shelf' }))
+  act(() => vi.advanceTimersByTime(1500))
+  expect(screen.getByText(/been through your furniture suggestions/i)).toBeInTheDocument()
+  expect(screen.getByText('2 likes saved for this room.')).toBeInTheDocument()
+})
+
+test('handles no variants, no replacement and an empty source', () => {
   const pick = createPicks()[0]
   pick.replacement = undefined
   pick.product = { ...pick.product, variants: [] }
@@ -63,13 +63,13 @@ test('handles unavailable replacements, no variants and an empty source', () => 
   expect(screen.getByText('No colour variants supplied.')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Pass · Lounge chair' }))
   act(() => vi.advanceTimersByTime(1500))
-  expect(screen.getByText('Passed. No more suggestions for this pick.')).toBeInTheDocument()
+  expect(screen.getByText(/been through your furniture suggestions/i)).toBeInTheDocument()
   unmount()
   render(<Demo initial={[]} />)
   expect(screen.getByText('No suggestions available. You can continue without choosing.')).toBeInTheDocument()
 })
 
-test('cleans up feedback timers when leaving during a vote', () => {
+test('cleans up the feedback timer when leaving during a vote', () => {
   const { unmount } = render(<Demo />)
   fireEvent.click(screen.getByRole('button', { name: 'Pass · Lounge chair' }))
   unmount()
