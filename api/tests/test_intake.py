@@ -13,6 +13,7 @@ import httpx
 import pytest
 from catalogue_fixtures import REPO_CATEGORIES, repo_catalogue
 from fastapi.testclient import TestClient
+from google.genai import errors
 
 from roomcraft_api import llm_client as client_module
 from roomcraft_api.api_cost import PlanCostLedger
@@ -33,7 +34,7 @@ from roomcraft_api.llm import (
     SpendLimitReached,
     get_llm,
 )
-from roomcraft_api.llm_client import GeminiClient
+from roomcraft_api.llm_gemini import GeminiClient
 from roomcraft_api.main import app
 
 
@@ -397,7 +398,7 @@ def test_unknown_labels_are_rejected(use: Use, body: dict[str, Any]) -> None:
 
 
 class FakeGeminiClient:
-    """Stands in for llm_client.GeminiClient: one scripted outcome per call."""
+    """Stands in for llm_gemini.GeminiClient: one scripted outcome per call."""
 
     def __init__(self, outcome: object) -> None:
         self.outcome = outcome
@@ -558,7 +559,7 @@ def _real_client(outcomes: list[object]) -> tuple[GeminiJsonLLM, Settings, list[
 
 
 def _busy() -> Exception:
-    return client_module.errors.ServerError(503, {"error": {"status": "UNAVAILABLE"}})
+    return errors.ServerError(503, {"error": {"status": "UNAVAILABLE"}})
 
 
 def test_busy_retry_inside_the_client_is_counted_and_its_cost_unknown(

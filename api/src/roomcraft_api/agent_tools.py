@@ -30,7 +30,6 @@ from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
 from typing import Literal
 
-from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from roomcraft_schema.common import Id
@@ -44,6 +43,7 @@ from .intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
 )
 from .intake.models import CatalogueTerms, WishProfile
+from .llm_messages import GenerationConfig, ToolCall, ToolResult, ToolSpec
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
 # needs the plain pattern in the function declarations.
@@ -290,28 +290,23 @@ def _inline_refs(schema: dict[str, object]) -> dict[str, object]:
     return result
 
 
-def tool_declarations() -> list[types.FunctionDeclaration]:
+def tool_declarations() -> list[ToolSpec]:
     return [
-        types.FunctionDeclaration(
+        ToolSpec(
             name=name,
             description=TOOL_DESCRIPTIONS[name],
-            parameters_json_schema=_inline_refs(model.model_json_schema()),
+            parameters=_inline_refs(model.model_json_schema()),
         )
         for name, model in TOOL_ARGS.items()
     ]
 
 
-def agent_generate_config(system_instruction: str) -> types.GenerateContentConfig:
-    """Config for agent calls: the four tools, and the model must answer with a tool call."""
-    return types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        tools=[types.Tool(function_declarations=tool_declarations())],
-        tool_config=types.ToolConfig(
-            function_calling_config=types.FunctionCallingConfig(
-                mode=types.FunctionCallingConfigMode.ANY,
-                allowed_function_names=sorted(ALLOWED_AGENT_TOOLS),
-            )
-        ),
+def agent_generate_config(system_instruction: str) -> GenerationConfig:
+    """Require a call to one of the four agent tools."""
+    return GenerationConfig(
+        system=system_instruction,
+        tools=tuple(tool_declarations()),
+        force_tools=tuple(sorted(ALLOWED_AGENT_TOOLS)),
     )
 
 
@@ -403,7 +398,7 @@ class ToolDispatcher:
             )
         return None
 
-    def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
+    def dispatch(self, name: str | None, args: object) -> dict[str, object]:
         tool = str(name or "")
         if tool not in TOOL_ARGS:
             return _rejected(tool, "tool_not_authorized")
@@ -421,13 +416,9 @@ class ToolDispatcher:
         handler = getattr(self, f"_{tool}")
         return handler(parsed)
 
-    def function_response_part(self, call: types.FunctionCall) -> types.Part:
-        """Dispatch one SDK function call and wrap the JSON result for the next model turn."""
-        result = self.dispatch(call.name, call.args)
-        part = types.Part.from_function_response(name=call.name or "", response=result)
-        if call.id and part.function_response is not None:
-            part.function_response.id = call.id
-        return part
+    def tool_result(self, call: ToolCall) -> ToolResult:
+        """Dispatch one proposed call and wrap the JSON result for the next model turn."""
+        return ToolResult(name=call.name, response=self.dispatch(call.name, call.args), id=call.id)
 
     def _search_catalog(self, args: SearchCatalogArgs) -> dict[str, object]:
         query = CatalogQuery(

@@ -25,6 +25,8 @@ from roomcraft_api.agent_tools import (
 )
 from roomcraft_api.intake.catalogue_terms import catalogue_terms
 from roomcraft_api.intake.models import WishProfile
+from roomcraft_api.llm_gemini import gemini_config, gemini_contents
+from roomcraft_api.llm_messages import Message, ToolCall
 from roomcraft_api.prompts import load_prompt
 from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
@@ -75,14 +77,16 @@ def test_prompt_and_code_name_the_same_tools() -> None:
 
 def test_schemas_are_flat_and_forbid_extra_fields() -> None:
     for decl in tool_declarations():
-        text = json.dumps(decl.parameters_json_schema)
+        text = json.dumps(decl.parameters)
         assert "$ref" not in text and "$defs" not in text, decl.name
-        assert decl.parameters_json_schema["additionalProperties"] is False
+        assert decl.parameters["additionalProperties"] is False
 
 
 def test_config_forces_a_call_to_an_allowed_tool() -> None:
     config = agent_generate_config("system prompt")
-    fcc = config.tool_config.function_calling_config
+    assert set(config.force_tools) == ALLOWED_AGENT_TOOLS
+    # Gemini translation: function calling mode ANY, limited to the four tools.
+    fcc = gemini_config(config).tool_config.function_calling_config
     assert fcc.mode == types.FunctionCallingConfigMode.ANY
     assert set(fcc.allowed_function_names) == ALLOWED_AGENT_TOOLS
 
@@ -307,12 +311,14 @@ def test_conflict_code_must_come_from_solver_feedback() -> None:
 # --- SDK round trip -----------------------------------------------------------------------
 
 
-def test_function_response_part_keeps_call_id_and_json_result() -> None:
-    call = types.FunctionCall(id="call-1", name="run_solver", args={})
-    part = dispatcher().function_response_part(call)
-    assert part.function_response.id == "call-1"
-    assert part.function_response.name == "run_solver"
-    assert part.function_response.response["reason"] == "tool_not_authorized"
+def test_tool_result_keeps_call_id_and_json_result() -> None:
+    result = dispatcher().tool_result(ToolCall(id="call-1", name="run_solver", args={}))
+    assert result.id == "call-1"
+    assert result.name == "run_solver"
+    assert result.response["reason"] == "tool_not_authorized"
+    # Gemini translation keeps the id for the next model turn.
+    (content,) = gemini_contents([Message(role="user", tool_results=(result,))])
+    assert content.parts[0].function_response.id == "call-1"
 
 
 # --- must-haves (AGENTS.md: never remove must-have, owned or pinned items) -----------------

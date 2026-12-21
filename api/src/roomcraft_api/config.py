@@ -15,7 +15,9 @@ MIN_ATTEMPT_S = 10.0  # Minimum usable Gemini generation window, not a startup d
 class Settings(BaseSettings):
     # Env files are read from the repo root, so commands work from any directory.
     model_config = SettingsConfigDict(
-        env_file=(REPO_ROOT / ".env", REPO_ROOT / ".env.local"), extra="ignore"
+        env_file=(REPO_ROOT / ".env", REPO_ROOT / ".env.local"),
+        extra="ignore",
+        hide_input_in_errors=True,
     )
 
     # Later env files win: .env.local (written by `neon env pull`) overrides .env.
