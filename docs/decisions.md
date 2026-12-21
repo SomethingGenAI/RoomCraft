@@ -1,5 +1,24 @@
 # Decisions
 
+## 19 December 2026 — provider-neutral text generation ([ROO-157](https://linear.app/roomcraft/issue/ROO-157))
+
+Implemented on the feature branch. Proposed interface owners are Akshat Tandon (A)
+and Ishani Budhwar (B), pending review.
+
+The agent, intake and JSON tasks use the messages, tool calls and generation settings
+in `llm_messages.py`. In `llm_client.py`, `LLMClient` enforces deadlines, retries,
+fallback, cooldown and per-attempt accounting without importing a provider SDK.
+Application code uses `make_llm_client` from `llm_factory.py`. The factory builds
+`GeminiClient`, the only text provider in this change. Code that needs the concrete
+client now imports it from `llm_gemini.py`. That module translates SDK requests and
+responses, preserves signed turns and disables automatic tool execution.
+The dispatcher still validates all four tools.
+The orchestrator retains responsibility for solving and verifying each proposal.
+
+This refactor leaves prompts, model defaults, prices, embeddings and evaluation
+evidence unchanged. Any provider switch needs a separate dev-set comparison and
+team decision.
+
 ## 14 December 2026 — wall targeting and bed access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
 
 On this branch, `against_wall` and `long_side_against_wall` accept an optional

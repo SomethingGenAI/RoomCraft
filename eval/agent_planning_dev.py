@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from roomcraft_api.config import get_settings
-from roomcraft_api.llm_client import GeminiClient
+from roomcraft_api.llm_factory import make_llm_client
 from roomcraft_api.llm_tasks import TextGenerator
 from roomcraft_api.planning_service import Destination, PlanRequestData, run_planning
 from roomcraft_schema import Room
@@ -174,7 +174,7 @@ def main() -> int:
         if not cases:
             print("no matching case", file=sys.stderr)
             return 2
-    client = GeminiClient(settings)
+    client = make_llm_client(settings)
     results: list[CaseResult] = []
     for case in cases:
         result = run_case(case, rooms[str(case["room"])], client)
