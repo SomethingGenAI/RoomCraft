@@ -1,7 +1,7 @@
 import { blockedAreas, intersects, overlapsBlockedArea, ownedRects, roomSize, wallNames } from './room'
 import type { RoomDraft } from './room'
 
-export type RoomIssue = { message: string; ids: string[] }
+export type RoomIssue = { message: string; ids: string[]; code?: string }
 
 /** Keep warning text and affected objects together; colours never decide validity. */
 export function roomIssues(room: RoomDraft): RoomIssue[] {
@@ -32,10 +32,16 @@ export function roomIssues(room: RoomDraft): RoomIssue[] {
     for (const zone of blockedAreas(room)) {
       // User-reserved space blocks future additions, not furniture already owned.
       if (room.keep_free_zones.some(reserved => reserved.id === zone.id && !reserved.id.endsWith('_clearance'))) continue
-      if (overlapsBlockedArea(room, item, zone)) add(`${item.label} overlaps ${zone.label ?? 'a blocked area'}.`, item.id, zone.id)
+      if (overlapsBlockedArea(room, item, zone)) issues.push({ code: 'blocked-area', message: `${item.label} overlaps ${zone.label ?? 'a blocked area'}.`, ids: [item.id, zone.id] })
     }
-    const other = furniture.find(other => other.id !== item.id && intersects(item, other))
-    if (other) add(`${item.label} overlaps another piece of furniture.`, item.id, other.id)
+    for (const other of furniture.filter(other => other.id !== item.id && intersects(item, other))) {
+      issues.push({ code: 'furniture-overlap', message: `${item.label} overlaps another piece of furniture.`, ids: [item.id, other.id] })
+    }
+  }
+  for (const obstacle of room.obstacles) {
+    for (const area of blockedAreas(room).filter(area => area.id !== obstacle.id && (room.obstacles.some(item => item.id === area.id) || room.openings.some(item => item.id === area.id)))) {
+      if (overlapsBlockedArea(room, obstacle, area)) issues.push({ code: 'obstacle-overlap', message: `${obstacle.label ?? 'Obstacle'} overlaps ${area.label ?? 'a blocked area'}.`, ids: [obstacle.id, area.id] })
+    }
   }
   return issues
 }
