@@ -2,6 +2,15 @@ import { expect, it } from 'vitest'
 import { accessMarkers3d } from './accessMarkers3d'
 import { createRoom } from '../model/sample'
 
+it('omits the direction arrow for a plant while retaining explicit access sides', () => {
+  const room = createRoom(true)
+  const item = room.owned_items[0]
+  item.id = 'floor_plant'; item.label = 'Floor plant'
+  expect(accessMarkers3d(room, item.id)?.children).toHaveLength(0)
+  room.owned_item_info = { [item.id]: { access_sides: ['front'] } }
+  expect(accessMarkers3d(room, item.id)?.children).toHaveLength(1)
+})
+
 it('places the front and selected sides relative to a rotated furniture piece', () => {
   const room = createRoom(true)
   const item = room.owned_items[0]

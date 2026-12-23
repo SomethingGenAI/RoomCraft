@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "001",
+    "name": "Birke am Fenster",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Massivholz-Plattformbett.",
+    "room": "agent-a/001/room.svg",
+    "furniture": "agent-a/001/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "002",
+    "name": "Weiche Ecke",
+    "description": "Breit gerundete Tischplatte mit gerundetem Polsterbett.",
+    "room": "agent-a/002/room.svg",
+    "furniture": "agent-a/002/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "003",
+    "name": "Werkstatt zuhause",
+    "description": "Schraeg geschnittene Werkbank mit Metallkanten mit Stauraumbett.",
+    "room": "agent-a/003/room.svg",
+    "furniture": "agent-a/003/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "004",
+    "name": "Wiener Geflecht",
+    "description": "Achteckige Tischplatte mit Geflecht-Kopfteil.",
+    "room": "agent-a/004/room.svg",
+    "furniture": "agent-a/004/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "005",
+    "name": "Polster und Eiche",
+    "description": "Ovaler Arbeitsplatz mit geknoepftem Polsterkopfteil.",
+    "room": "agent-a/005/room.svg",
+    "furniture": "agent-a/005/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "006",
+    "name": "Kleine Schreibstube",
+    "description": "Sekretaer mit hinterer Ablage mit Latten-Kopfteil.",
+    "room": "agent-a/006/room.svg",
+    "furniture": "agent-a/006/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "007",
+    "name": "Runde Kanten",
+    "description": "Organische Vorderkante mit flacher Mulde mit rundem Holzrahmen.",
+    "room": "agent-a/007/room.svg",
+    "furniture": "agent-a/007/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "008",
+    "name": "Fensternische",
+    "description": "Rechtwinkliger Tisch mit Seitenfluegel mit seitlich gerahmtem Tagesbett.",
+    "room": "agent-a/008/room.svg",
+    "furniture": "agent-a/008/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "009",
+    "name": "Stahl und Leinen",
+    "description": "Gerade Platte zwischen Metallwangen mit Metallbett.",
+    "room": "agent-a/009/room.svg",
+    "furniture": "agent-a/009/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "010",
+    "name": "Schmale Dielen",
+    "description": "Schmaler Tisch mit Frontschublade mit Holzrahmen mit Polstereinlage.",
+    "room": "agent-a/010/room.svg",
+    "furniture": "agent-a/010/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "011",
+    "name": "Nierenform",
+    "description": "Freie Nierenform als Schreibtisch mit geknoepftem Polsterkopfteil.",
+    "room": "agent-a/011/room.svg",
+    "furniture": "agent-a/011/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "012",
+    "name": "Schwalbenschwanz",
+    "description": "Nach innen gezogene Vorderkante mit Massivholz-Plattformbett.",
+    "room": "agent-a/012/room.svg",
+    "furniture": "agent-a/012/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "013",
+    "name": "Abgerundetes L",
+    "description": "Gerundeter L-Schreibtisch mit rundem Holzrahmen.",
+    "room": "agent-a/013/room.svg",
+    "furniture": "agent-a/013/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "014",
+    "name": "Bogen am Arbeitsplatz",
+    "description": "Tisch mit bogenfoermiger Sitzmulde mit gerundetem Polsterbett.",
+    "room": "agent-a/014/room.svg",
+    "furniture": "agent-a/014/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "015",
+    "name": "Schreibtisch mit Fluegel",
+    "description": "Asymmetrischer Tisch mit seitlicher Ablage mit Metallbett.",
+    "room": "agent-a/015/room.svg",
+    "furniture": "agent-a/015/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "016",
+    "name": "Atelier im Alltag",
+    "description": "Trapezplatte auf Metallrahmen mit Stauraumbett.",
+    "room": "agent-a/016/room.svg",
+    "furniture": "agent-a/016/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "017",
+    "name": "Kork und Buche",
+    "description": "Abgeschraegte Tischseite mit weicher Schreibauflage mit Latten-Kopfteil.",
+    "room": "agent-a/017/room.svg",
+    "furniture": "agent-a/017/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "018",
+    "name": "Geteilte Platte",
+    "description": "Zweiteilige Tischplatte mit Mittelfuge mit seitlich gerahmtem Tagesbett.",
+    "room": "agent-a/018/room.svg",
+    "furniture": "agent-a/018/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "019",
+    "name": "Schlanker Sekretaer",
+    "description": "Kompakter Sekretaer mit Ablageriegel mit Geflecht-Kopfteil.",
+    "room": "agent-a/019/room.svg",
+    "furniture": "agent-a/019/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "020",
+    "name": "Kleiner Erker",
+    "description": "Fuenfeckige Platte mit flachem Erker mit Holzrahmen mit Polstereinlage.",
+    "room": "agent-a/020/room.svg",
+    "furniture": "agent-a/020/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "021",
+    "name": "Pillenform",
+    "description": "Lange Kapselkontur mit rundem Holzrahmen.",
+    "room": "agent-a/021/room.svg",
+    "furniture": "agent-a/021/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "022",
+    "name": "Freie Vorderkante",
+    "description": "Freie wellenfoermige Vorderkante mit geknoepftem Polsterkopfteil.",
+    "room": "agent-a/022/room.svg",
+    "furniture": "agent-a/022/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "023",
+    "name": "Schiebetuerzimmer",
+    "description": "Versetzte Tischkante mit kurzer Zunge mit Metallbett.",
+    "room": "agent-a/023/room.svg",
+    "furniture": "agent-a/023/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "024",
+    "name": "Bank am Bett",
+    "description": "Gerader flacher Tisch mit Schublade mit Massivholz-Plattformbett.",
+    "room": "agent-a/024/room.svg",
+    "furniture": "agent-a/024/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "025",
+    "name": "Lamellen und Rundrohr",
+    "description": "Schmal zulaufende Platte mit Metallkanten mit Geflecht-Kopfteil.",
+    "room": "agent-a/025/room.svg",
+    "furniture": "agent-a/025/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "026",
+    "name": "Gedrehter Arbeitsplatz",
+    "description": "Schraeg gestelltes Parallelogramm mit seitlich gerahmtem Tagesbett.",
+    "room": "agent-a/026/room.svg",
+    "furniture": "agent-a/026/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "027",
+    "name": "Ablage am Rand",
+    "description": "Tisch mit schmalem Seitenfach mit gerundetem Polsterbett.",
+    "room": "agent-a/027/room.svg",
+    "furniture": "agent-a/027/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "028",
+    "name": "Esche mit Struktur",
+    "description": "Beidseitig sanft gewoelbte Tischplatte mit Latten-Kopfteil.",
+    "room": "agent-a/028/room.svg",
+    "furniture": "agent-a/028/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "029",
+    "name": "Kompakter Winkel",
+    "description": "Kompakter L-Winkel mit Holzrahmen mit Polstereinlage.",
+    "room": "agent-a/029/room.svg",
+    "furniture": "agent-a/029/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "030",
+    "name": "Weicher Halbkreis",
+    "description": "Halbkreisfoermiger Arbeitsplatz mit Stauraumbett.",
+    "room": "agent-a/030/room.svg",
+    "furniture": "agent-a/030/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "031",
+    "name": "Klammergestell",
+    "description": "Gerade Tischplatte mit seitlichen Metallklammern mit Metallbett.",
+    "room": "agent-a/031/room.svg",
+    "furniture": "agent-a/031/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "032",
+    "name": "Papier und Holz",
+    "description": "Einseitig gefaste Platte mit Schublade mit Latten-Kopfteil.",
+    "room": "agent-a/032/room.svg",
+    "furniture": "agent-a/032/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "033",
+    "name": "Zwei Ebenen",
+    "description": "Schreibtisch mit erhoehter hinterer Ablage mit seitlich gerahmtem Tagesbett.",
+    "room": "agent-a/033/room.svg",
+    "furniture": "agent-a/033/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "034",
+    "name": "Sperrholzkante",
+    "description": "Facettierte Platte mit Metallkanten mit Stauraumbett.",
+    "room": "agent-a/034/room.svg",
+    "furniture": "agent-a/034/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "035",
+    "name": "Kleiner Freischwinger",
+    "description": "Gerade linke Kante und runder rechter Abschluss mit Holzrahmen mit Polstereinlage.",
+    "room": "agent-a/035/room.svg",
+    "furniture": "agent-a/035/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "036",
+    "name": "Insel am Fenster",
+    "description": "Bauchige Linse als Tischplatte mit gerundetem Polsterbett.",
+    "room": "agent-a/036/room.svg",
+    "furniture": "agent-a/036/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "037",
+    "name": "Lesenische",
+    "description": "Tisch mit kleiner V-foermiger Sitzmulde mit geknoepftem Polsterkopfteil.",
+    "room": "agent-a/037/room.svg",
+    "furniture": "agent-a/037/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "038",
+    "name": "Faltkante",
+    "description": "Nach vorn verjuengte Platte mit rundem Holzrahmen.",
+    "room": "agent-a/038/room.svg",
+    "furniture": "agent-a/038/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "039",
+    "name": "Alte Kommode neu",
+    "description": "Gerader Schreibtisch mit breiter Schublade mit Massivholz-Plattformbett.",
+    "room": "agent-a/039/room.svg",
+    "furniture": "agent-a/039/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "040",
+    "name": "Schlichte Kassette",
+    "description": "Gefaste Ecken mit hinterem Ablageriegel mit Geflecht-Kopfteil.",
+    "room": "agent-a/040/room.svg",
+    "furniture": "agent-a/040/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "041",
+    "name": "Sanfte Welle",
+    "description": "Wellenkontur mit eingelassener Schreibauflage mit Latten-Kopfteil.",
+    "room": "agent-a/041/room.svg",
+    "furniture": "agent-a/041/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "042",
+    "name": "Raum fuer zwei Pflanzen",
+    "description": "Tisch mit mittiger vorspringender Zunge mit Holzrahmen mit Polstereinlage.",
+    "room": "agent-a/042/room.svg",
+    "furniture": "agent-a/042/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "043",
+    "name": "Kleine Schreibinsel",
+    "description": "Kompakte Kapselplatte mit Geflecht-Kopfteil.",
+    "room": "agent-a/043/room.svg",
+    "furniture": "agent-a/043/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "044",
+    "name": "Seitenfluegel",
+    "description": "Tisch mit zwei kurzen Seitenfluegeln mit seitlich gerahmtem Tagesbett.",
+    "room": "agent-a/044/room.svg",
+    "furniture": "agent-a/044/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "045",
+    "name": "Abgerundetes Trapez",
+    "description": "Weich gerundetes Trapez mit Stauraumbett.",
+    "room": "agent-a/045/room.svg",
+    "furniture": "agent-a/045/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "046",
+    "name": "Einfacher Alltag",
+    "description": "Schlichte duenne Platte mit Schublade mit rundem Holzrahmen.",
+    "room": "agent-a/046/room.svg",
+    "furniture": "agent-a/046/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "047",
+    "name": "Offene Holzrahmen",
+    "description": "Holzplatte zwischen schlanken Metallkanten mit Massivholz-Plattformbett.",
+    "room": "agent-a/047/room.svg",
+    "furniture": "agent-a/047/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "048",
+    "name": "Kompakter Bogen",
+    "description": "Tiefe Bogenmulde am Arbeitsplatz mit geknoepftem Polsterkopfteil.",
+    "room": "agent-a/048/room.svg",
+    "furniture": "agent-a/048/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "049",
+    "name": "Kanalpolster",
+    "description": "Gerade Platte mit breitem Ablageriegel mit gerundetem Polsterbett.",
+    "room": "agent-a/049/room.svg",
+    "furniture": "agent-a/049/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "050",
+    "name": "Ecke mit Charakter",
+    "description": "Langer Seitenfluegel mit hinterer Ablage mit Metallbett.",
+    "room": "agent-a/050/room.svg",
+    "furniture": "agent-a/050/furniture.svg",
+    "family": "agent-a"
+  },
+  {
+    "id": "051",
+    "name": "Eschenrahmen",
+    "description": "Polsterbett mit breitem Rand; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/051/room.svg",
+    "furniture": "agent-b/051/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "052",
+    "name": "Fensterbankstudio",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/052/room.svg",
+    "furniture": "agent-b/052/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "053",
+    "name": "Gebogene Birke",
+    "description": "Tagesbett mit Seitenlehne; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/053/room.svg",
+    "furniture": "agent-b/053/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "054",
+    "name": "Werkstatt am Hof",
+    "description": "Bett mit zwei Stauraumauszuegen; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/054/room.svg",
+    "furniture": "agent-b/054/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "055",
+    "name": "Leinen und Stahl",
+    "description": "Bodennahe Plattform mit Ablage; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/055/room.svg",
+    "furniture": "agent-b/055/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "056",
+    "name": "Kleine Bibliothek",
+    "description": "Rohrrahmen mit Textilkopfteil; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/056/room.svg",
+    "furniture": "agent-b/056/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "057",
+    "name": "Weiche Kante",
+    "description": "Geteiltes gepolstertes Kopfteil; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/057/room.svg",
+    "furniture": "agent-b/057/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "058",
+    "name": "Ahornatelier",
+    "description": "Kassettenkopfteil auf Holzsockel; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/058/room.svg",
+    "furniture": "agent-b/058/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "059",
+    "name": "Kassettenzimmer",
+    "description": "Bett mit umlaufender weicher Schale; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/059/room.svg",
+    "furniture": "agent-b/059/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "060",
+    "name": "Kompakter Klassiker",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/060/room.svg",
+    "furniture": "agent-b/060/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "061",
+    "name": "Eckbankbett",
+    "description": "Polsterbett mit breitem Rand; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/061/room.svg",
+    "furniture": "agent-b/061/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "062",
+    "name": "Lesenische",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/062/room.svg",
+    "furniture": "agent-b/062/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "063",
+    "name": "Bogenholz",
+    "description": "Tagesbett mit Seitenlehne; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/063/room.svg",
+    "furniture": "agent-b/063/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "064",
+    "name": "Schreibtischinsel",
+    "description": "Bett mit zwei Stauraumauszuegen; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/064/room.svg",
+    "furniture": "agent-b/064/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "065",
+    "name": "Schmale Fuge",
+    "description": "Bodennahe Plattform mit Ablage; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/065/room.svg",
+    "furniture": "agent-b/065/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "066",
+    "name": "Pfosten und Polster",
+    "description": "Rohrrahmen mit Textilkopfteil; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/066/room.svg",
+    "furniture": "agent-b/066/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "067",
+    "name": "Rundes Arbeitszimmer",
+    "description": "Geteiltes gepolstertes Kopfteil; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/067/room.svg",
+    "furniture": "agent-b/067/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "068",
+    "name": "Wiener Geflecht",
+    "description": "Kassettenkopfteil auf Holzsockel; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/068/room.svg",
+    "furniture": "agent-b/068/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "069",
+    "name": "Kufen im Alltag",
+    "description": "Bett mit umlaufender weicher Schale; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/069/room.svg",
+    "furniture": "agent-b/069/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "070",
+    "name": "Schubladenstudio",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/070/room.svg",
+    "furniture": "agent-b/070/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "071",
+    "name": "Offenes Gestell",
+    "description": "Polsterbett mit breitem Rand; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/071/room.svg",
+    "furniture": "agent-b/071/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "072",
+    "name": "Wohnliches Raster",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/072/room.svg",
+    "furniture": "agent-b/072/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "073",
+    "name": "Tisch am Fenster",
+    "description": "Tagesbett mit Seitenlehne; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/073/room.svg",
+    "furniture": "agent-b/073/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "074",
+    "name": "Schalenstuhl",
+    "description": "Bett mit zwei Stauraumauszuegen; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/074/room.svg",
+    "furniture": "agent-b/074/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "075",
+    "name": "Birkenbox",
+    "description": "Bodennahe Plattform mit Ablage; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/075/room.svg",
+    "furniture": "agent-b/075/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "076",
+    "name": "Faltkante",
+    "description": "Rohrrahmen mit Textilkopfteil; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/076/room.svg",
+    "furniture": "agent-b/076/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "077",
+    "name": "Breites Kopfteil",
+    "description": "Geteiltes gepolstertes Kopfteil; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/077/room.svg",
+    "furniture": "agent-b/077/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "078",
+    "name": "Kleines Archiv",
+    "description": "Kassettenkopfteil auf Holzsockel; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/078/room.svg",
+    "furniture": "agent-b/078/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "079",
+    "name": "Leichte Rohre",
+    "description": "Bett mit umlaufender weicher Schale; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/079/room.svg",
+    "furniture": "agent-b/079/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "080",
+    "name": "Verdeckter Sockel",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/080/room.svg",
+    "furniture": "agent-b/080/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "081",
+    "name": "Doppelte Ablage",
+    "description": "Polsterbett mit breitem Rand; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/081/room.svg",
+    "furniture": "agent-b/081/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "082",
+    "name": "Taschenfeder",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/082/room.svg",
+    "furniture": "agent-b/082/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "083",
+    "name": "Ruhiger Winkel",
+    "description": "Tagesbett mit Seitenlehne; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/083/room.svg",
+    "furniture": "agent-b/083/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "084",
+    "name": "Dunkle Zarge",
+    "description": "Bett mit zwei Stauraumauszuegen; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/084/room.svg",
+    "furniture": "agent-b/084/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "085",
+    "name": "Neue Furnierlinie",
+    "description": "Bodennahe Plattform mit Ablage; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/085/room.svg",
+    "furniture": "agent-b/085/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "086",
+    "name": "Bandstahl",
+    "description": "Rohrrahmen mit Textilkopfteil; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/086/room.svg",
+    "furniture": "agent-b/086/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "087",
+    "name": "Sanfte Nische",
+    "description": "Geteiltes gepolstertes Kopfteil; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/087/room.svg",
+    "furniture": "agent-b/087/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "088",
+    "name": "Buch und Bett",
+    "description": "Kassettenkopfteil auf Holzsockel; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/088/room.svg",
+    "furniture": "agent-b/088/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "089",
+    "name": "Handwerklicher Rahmen",
+    "description": "Bett mit umlaufender weicher Schale; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/089/room.svg",
+    "furniture": "agent-b/089/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "090",
+    "name": "Kleine Wohnecke",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/090/room.svg",
+    "furniture": "agent-b/090/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "091",
+    "name": "Freie Rundung",
+    "description": "Polsterbett mit breitem Rand; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/091/room.svg",
+    "furniture": "agent-b/091/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "092",
+    "name": "Schlanker Sekretaer",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/092/room.svg",
+    "furniture": "agent-b/092/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "093",
+    "name": "Massiver Rand",
+    "description": "Tagesbett mit Seitenlehne; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/093/room.svg",
+    "furniture": "agent-b/093/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "094",
+    "name": "Latten und Leinwand",
+    "description": "Bett mit zwei Stauraumauszuegen; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/094/room.svg",
+    "furniture": "agent-b/094/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "095",
+    "name": "Gerundete Module",
+    "description": "Bodennahe Plattform mit Ablage; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/095/room.svg",
+    "furniture": "agent-b/095/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "096",
+    "name": "Schlichtes Tagesbett",
+    "description": "Rohrrahmen mit Textilkopfteil; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/096/room.svg",
+    "furniture": "agent-b/096/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "097",
+    "name": "Seitliche Ablage",
+    "description": "Geteiltes gepolstertes Kopfteil; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/097/room.svg",
+    "furniture": "agent-b/097/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "098",
+    "name": "Kork und Eiche",
+    "description": "Kassettenkopfteil auf Holzsockel; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/098/room.svg",
+    "furniture": "agent-b/098/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "099",
+    "name": "Gefaltetes Metall",
+    "description": "Bett mit umlaufender weicher Schale; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/099/room.svg",
+    "furniture": "agent-b/099/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "100",
+    "name": "Alltagsatelier",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "agent-b/100/room.svg",
+    "furniture": "agent-b/100/furniture.svg",
+    "family": "agent-b"
+  },
+  {
+    "id": "101",
+    "name": "Eschenrahmen",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: kantige Holzplatte auf gespreizten Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/101/room.svg",
+    "furniture": "agent-c/101/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "102",
+    "name": "Schreibtisch am Erker",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: stark gerundete Kapselplatte. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/102/room.svg",
+    "furniture": "agent-c/102/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "103",
+    "name": "Birke auf Kufen",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: Winkelplatte mit rechtem Rücklauf. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/103/room.svg",
+    "furniture": "agent-c/103/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "104",
+    "name": "Altbau mit Sekretär",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: Sekretärplatte mit rückwärtigen Ablagekästen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/104/room.svg",
+    "furniture": "agent-c/104/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "105",
+    "name": "Weiche Ecke",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/105/room.svg",
+    "furniture": "agent-c/105/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "106",
+    "name": "Werkbank und Leinen",
+    "description": "Zimmer mit diagonal gefügtem Holzbrett am Kopfende; Arbeitsplatz: breite Werkbankplatte auf sichtbaren A-Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/106/room.svg",
+    "furniture": "agent-c/106/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "107",
+    "name": "Wiener Geflecht",
+    "description": "Zimmer mit gerahmtem Geflechtkopfteil; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/107/room.svg",
+    "furniture": "agent-c/107/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "108",
+    "name": "Studentische Nische",
+    "description": "Zimmer mit Stauraumbett mit seitlich sichtbaren Schubladengriffen; Arbeitsplatz: eingelassenes Linoleum und ausgesparte Vorderkante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/108/room.svg",
+    "furniture": "agent-c/108/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "109",
+    "name": "Runde Kanten",
+    "description": "Zimmer mit flach geschwungenem Holzrücken; Arbeitsplatz: achteckige Holzfassung mit heller Einlage. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/109/room.svg",
+    "furniture": "agent-c/109/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "110",
+    "name": "Stahl und Baumwolle",
+    "description": "Zimmer mit dünnem Metallrohrbett mit senkrechten Stäben; Arbeitsplatz: abgerundete dünne Platte auf Stahlkufen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/110/room.svg",
+    "furniture": "agent-c/110/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "111",
+    "name": "Schubladenpodest",
+    "description": "Zimmer mit flachem Podestbett mit breitem Rand und Schubladen; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/111/room.svg",
+    "furniture": "agent-c/111/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "112",
+    "name": "Fensterbankstudio",
+    "description": "Zimmer mit zwei getrennten Polstersegmenten vor einem Holzrücken; Arbeitsplatz: lange schmale Fensterbankplatte mit Ablagebord. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/112/room.svg",
+    "furniture": "agent-c/112/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "113",
+    "name": "Spindel und Linoleum",
+    "description": "Zimmer mit Sprossenkopfteil und schlankem dunklem Bettrahmen; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/113/room.svg",
+    "furniture": "agent-c/113/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "114",
+    "name": "Helles Klappmöbel",
+    "description": "Zimmer mit Tagesbett mit seitlicher Lehne und gepolstertem Fußende; Arbeitsplatz: fünfeckiger seitlicher Klappflügel mit sichtbaren Scharnieren. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/114/room.svg",
+    "furniture": "agent-c/114/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "115",
+    "name": "Polsterbucht",
+    "description": "Zimmer mit umschließendem Polsterkopfteil mit kurzen Seitenflügeln; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/115/room.svg",
+    "furniture": "agent-c/115/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "116",
+    "name": "Offene Garderobe",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/116/room.svg",
+    "furniture": "agent-c/116/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "117",
+    "name": "Schwebender Arbeitsplatz",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/117/room.svg",
+    "furniture": "agent-c/117/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "118",
+    "name": "Sprossen im Sonnenlicht",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/118/room.svg",
+    "furniture": "agent-c/118/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "119",
+    "name": "Kassetten und Stahlrohr",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: abgerundete dünne Platte auf Stahlkufen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/119/room.svg",
+    "furniture": "agent-c/119/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "120",
+    "name": "Bouclé und Zarge",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: kantige Holzplatte auf gespreizten Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/120/room.svg",
+    "furniture": "agent-c/120/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "121",
+    "name": "Diagonal furniert",
+    "description": "Zimmer mit diagonal gefügtem Holzbrett am Kopfende; Arbeitsplatz: achteckige Holzfassung mit heller Einlage. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/121/room.svg",
+    "furniture": "agent-c/121/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "122",
+    "name": "Tisch mit Rückbord",
+    "description": "Zimmer mit gerahmtem Geflechtkopfteil; Arbeitsplatz: Sekretärplatte mit rückwärtigen Ablagekästen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/122/room.svg",
+    "furniture": "agent-c/122/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "123",
+    "name": "Stauraumbett im Alltag",
+    "description": "Zimmer mit Stauraumbett mit seitlich sichtbaren Schubladengriffen; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/123/room.svg",
+    "furniture": "agent-c/123/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "124",
+    "name": "Nussbaum mit Rundstützen",
+    "description": "Zimmer mit flach geschwungenem Holzrücken; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/124/room.svg",
+    "furniture": "agent-c/124/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "125",
+    "name": "Metallbett am Bogen",
+    "description": "Zimmer mit dünnem Metallrohrbett mit senkrechten Stäben; Arbeitsplatz: stark gerundete Kapselplatte. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/125/room.svg",
+    "furniture": "agent-c/125/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "126",
+    "name": "Flacher Tatami-Rahmen",
+    "description": "Zimmer mit flachem Podestbett mit breitem Rand und Schubladen; Arbeitsplatz: eingelassenes Linoleum und ausgesparte Vorderkante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/126/room.svg",
+    "furniture": "agent-c/126/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "127",
+    "name": "Geteiltes Kopfteil",
+    "description": "Zimmer mit zwei getrennten Polstersegmenten vor einem Holzrücken; Arbeitsplatz: Winkelplatte mit rechtem Rücklauf. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/127/room.svg",
+    "furniture": "agent-c/127/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "128",
+    "name": "Sprossenbett und Freiform",
+    "description": "Zimmer mit Sprossenkopfteil und schlankem dunklem Bettrahmen; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/128/room.svg",
+    "furniture": "agent-c/128/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "129",
+    "name": "Lesebank mit Klapptisch",
+    "description": "Zimmer mit Tagesbett mit seitlicher Lehne und gepolstertem Fußende; Arbeitsplatz: fünfeckiger seitlicher Klappflügel mit sichtbaren Scharnieren. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/129/room.svg",
+    "furniture": "agent-c/129/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "130",
+    "name": "Textile Wand",
+    "description": "Zimmer mit umschließendem Polsterkopfteil mit kurzen Seitenflügeln; Arbeitsplatz: breite Werkbankplatte auf sichtbaren A-Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/130/room.svg",
+    "furniture": "agent-c/130/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "131",
+    "name": "Einfacher Kiefernbau",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: lange schmale Fensterbankplatte mit Ablagebord. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/131/room.svg",
+    "furniture": "agent-c/131/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "132",
+    "name": "Kork und Rohrgestell",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: abgerundete dünne Platte auf Stahlkufen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/132/room.svg",
+    "furniture": "agent-c/132/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "133",
+    "name": "Bett mit Seitenablagen",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/133/room.svg",
+    "furniture": "agent-c/133/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "134",
+    "name": "Archivzimmer",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/134/room.svg",
+    "furniture": "agent-c/134/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "135",
+    "name": "Weicher Rücken, harte Kante",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: eingelassenes Linoleum und ausgesparte Vorderkante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/135/room.svg",
+    "furniture": "agent-c/135/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "136",
+    "name": "Gerundete Werkbank",
+    "description": "Zimmer mit diagonal gefügtem Holzbrett am Kopfende; Arbeitsplatz: stark gerundete Kapselplatte. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/136/room.svg",
+    "furniture": "agent-c/136/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "137",
+    "name": "Geflecht mit Ausleger",
+    "description": "Zimmer mit gerahmtem Geflechtkopfteil; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/137/room.svg",
+    "furniture": "agent-c/137/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "138",
+    "name": "Kommodenbett und Böcke",
+    "description": "Zimmer mit Stauraumbett mit seitlich sichtbaren Schubladengriffen; Arbeitsplatz: breite Werkbankplatte auf sichtbaren A-Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/138/room.svg",
+    "furniture": "agent-c/138/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "139",
+    "name": "Geschwungene Holzschale",
+    "description": "Zimmer mit flach geschwungenem Holzrücken; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/139/room.svg",
+    "furniture": "agent-c/139/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "140",
+    "name": "Ruhiges Rohrbett",
+    "description": "Zimmer mit dünnem Metallrohrbett mit senkrechten Stäben; Arbeitsplatz: achteckige Holzfassung mit heller Einlage. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/140/room.svg",
+    "furniture": "agent-c/140/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "141",
+    "name": "Podest mit Ablagebrücke",
+    "description": "Zimmer mit flachem Podestbett mit breitem Rand und Schubladen; Arbeitsplatz: Sekretärplatte mit rückwärtigen Ablagekästen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/141/room.svg",
+    "furniture": "agent-c/141/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "142",
+    "name": "Zwei schmale Polster",
+    "description": "Zimmer mit zwei getrennten Polstersegmenten vor einem Holzrücken; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/142/room.svg",
+    "furniture": "agent-c/142/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "143",
+    "name": "Stäbe und Schubladen",
+    "description": "Zimmer mit Sprossenkopfteil und schlankem dunklem Bettrahmen; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/143/room.svg",
+    "furniture": "agent-c/143/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "144",
+    "name": "Tagesbett am Fenster",
+    "description": "Zimmer mit Tagesbett mit seitlicher Lehne und gepolstertem Fußende; Arbeitsplatz: lange schmale Fensterbankplatte mit Ablagebord. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/144/room.svg",
+    "furniture": "agent-c/144/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "145",
+    "name": "Kokon mit Winkeltisch",
+    "description": "Zimmer mit umschließendem Polsterkopfteil mit kurzen Seitenflügeln; Arbeitsplatz: Winkelplatte mit rechtem Rücklauf. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/145/room.svg",
+    "furniture": "agent-c/145/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "146",
+    "name": "Wohnliches Stecksystem",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: fünfeckiger seitlicher Klappflügel mit sichtbaren Scharnieren. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/146/room.svg",
+    "furniture": "agent-c/146/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "147",
+    "name": "Lamellen und Halbrund",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/147/room.svg",
+    "furniture": "agent-c/147/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "148",
+    "name": "Kreuzrahmenatelier",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: kantige Holzplatte auf gespreizten Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/148/room.svg",
+    "furniture": "agent-c/148/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "149",
+    "name": "Kassetten im kleinen Zimmer",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/149/room.svg",
+    "furniture": "agent-c/149/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "150",
+    "name": "Gepolsterter Alltag",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "agent-c/150/room.svg",
+    "furniture": "agent-c/150/furniture.svg",
+    "family": "agent-c"
+  },
+  {
+    "id": "151",
+    "name": "Birkenrahmen",
+    "description": "Lattenkopfteil; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/151/room.svg",
+    "furniture": "agent-d/151/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "152",
+    "name": "Leinenkoje",
+    "description": "gerundetes Polsterkopfteil; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/152/room.svg",
+    "furniture": "agent-d/152/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "153",
+    "name": "Stahl und Esche",
+    "description": "Metallrohrrahmen; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/153/room.svg",
+    "furniture": "agent-d/153/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "154",
+    "name": "Weiches Podest",
+    "description": "breites Plattformbett; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/154/room.svg",
+    "furniture": "agent-d/154/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "155",
+    "name": "Studentenatelier",
+    "description": "Bett mit Schubkasten; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/155/room.svg",
+    "furniture": "agent-d/155/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "156",
+    "name": "Kleine Werkstatt",
+    "description": "Tagesbett mit Seitenlehne; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/156/room.svg",
+    "furniture": "agent-d/156/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "157",
+    "name": "Fensterbankzimmer",
+    "description": "geflochtenes Kopfteil; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/157/room.svg",
+    "furniture": "agent-d/157/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "158",
+    "name": "Ruhiger Sonntag",
+    "description": "geteiltes Polsterkopfteil; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/158/room.svg",
+    "furniture": "agent-d/158/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "159",
+    "name": "Eichenrundung",
+    "description": "Kufenbett; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/159/room.svg",
+    "furniture": "agent-d/159/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "160",
+    "name": "Stadtzimmer",
+    "description": "Koje mit Ablage; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/160/room.svg",
+    "furniture": "agent-d/160/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "161",
+    "name": "Rattan und Papier",
+    "description": "Lattenkopfteil; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/161/room.svg",
+    "furniture": "agent-d/161/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "162",
+    "name": "Schmale Fuge",
+    "description": "gerundetes Polsterkopfteil; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/162/room.svg",
+    "furniture": "agent-d/162/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "163",
+    "name": "Blaue Tagesdecke",
+    "description": "Metallrohrrahmen; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/163/room.svg",
+    "furniture": "agent-d/163/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "164",
+    "name": "Lesestunde",
+    "description": "breites Plattformbett; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/164/room.svg",
+    "furniture": "agent-d/164/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "165",
+    "name": "Kiefer mit Kante",
+    "description": "Bett mit Schubkasten; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/165/room.svg",
+    "furniture": "agent-d/165/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "166",
+    "name": "Walnussnest",
+    "description": "Tagesbett mit Seitenlehne; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/166/room.svg",
+    "furniture": "agent-d/166/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "167",
+    "name": "Kleiner Schreibtisch",
+    "description": "geflochtenes Kopfteil; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/167/room.svg",
+    "furniture": "agent-d/167/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "168",
+    "name": "Geflochtene Lehne",
+    "description": "geteiltes Polsterkopfteil; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/168/room.svg",
+    "furniture": "agent-d/168/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "169",
+    "name": "Kork und Baumwolle",
+    "description": "Kufenbett; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/169/room.svg",
+    "furniture": "agent-d/169/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "170",
+    "name": "Abendlicht",
+    "description": "Koje mit Ablage; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/170/room.svg",
+    "furniture": "agent-d/170/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "171",
+    "name": "Helles Mietzimmer",
+    "description": "Lattenkopfteil; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/171/room.svg",
+    "furniture": "agent-d/171/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "172",
+    "name": "Schiebefront",
+    "description": "gerundetes Polsterkopfteil; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/172/room.svg",
+    "furniture": "agent-d/172/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "173",
+    "name": "Kufen und Kissen",
+    "description": "Metallrohrrahmen; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/173/room.svg",
+    "furniture": "agent-d/173/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "174",
+    "name": "Flache Plattform",
+    "description": "breites Plattformbett; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/174/room.svg",
+    "furniture": "agent-d/174/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "175",
+    "name": "Ordnung im Alltag",
+    "description": "Bett mit Schubkasten; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/175/room.svg",
+    "furniture": "agent-d/175/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "176",
+    "name": "Schmaler Sekretär",
+    "description": "Tagesbett mit Seitenlehne; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/176/room.svg",
+    "furniture": "agent-d/176/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "177",
+    "name": "Bücher am Fenster",
+    "description": "geflochtenes Kopfteil; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/177/room.svg",
+    "furniture": "agent-d/177/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "178",
+    "name": "Ahorn und Cord",
+    "description": "geteiltes Polsterkopfteil; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/178/room.svg",
+    "furniture": "agent-d/178/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "179",
+    "name": "Tisch mit Nische",
+    "description": "Kufenbett; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/179/room.svg",
+    "furniture": "agent-d/179/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "180",
+    "name": "Leises Grün",
+    "description": "Koje mit Ablage; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/180/room.svg",
+    "furniture": "agent-d/180/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "181",
+    "name": "Kompakte Koje",
+    "description": "Lattenkopfteil; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/181/room.svg",
+    "furniture": "agent-d/181/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "182",
+    "name": "Offenes Garderobenfach",
+    "description": "gerundetes Polsterkopfteil; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/182/room.svg",
+    "furniture": "agent-d/182/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "183",
+    "name": "Runde Arbeitsecke",
+    "description": "Metallrohrrahmen; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/183/room.svg",
+    "furniture": "agent-d/183/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "184",
+    "name": "Gesteppte Ruhe",
+    "description": "breites Plattformbett; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/184/room.svg",
+    "furniture": "agent-d/184/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "185",
+    "name": "Praktischer Altbau",
+    "description": "Bett mit Schubkasten; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/185/room.svg",
+    "furniture": "agent-d/185/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "186",
+    "name": "Papierlampe",
+    "description": "Tagesbett mit Seitenlehne; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/186/room.svg",
+    "furniture": "agent-d/186/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "187",
+    "name": "Schreibplatz am Rand",
+    "description": "geflochtenes Kopfteil; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/187/room.svg",
+    "furniture": "agent-d/187/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "188",
+    "name": "Wiener Geflecht",
+    "description": "geteiltes Polsterkopfteil; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/188/room.svg",
+    "furniture": "agent-d/188/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "189",
+    "name": "Kasten und Kurve",
+    "description": "Kufenbett; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/189/room.svg",
+    "furniture": "agent-d/189/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "190",
+    "name": "Sand und Graphit",
+    "description": "Koje mit Ablage; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/190/room.svg",
+    "furniture": "agent-d/190/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "191",
+    "name": "Latten und Leinen",
+    "description": "Lattenkopfteil; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/191/room.svg",
+    "furniture": "agent-d/191/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "192",
+    "name": "Gepolsterte Insel",
+    "description": "gerundetes Polsterkopfteil; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/192/room.svg",
+    "furniture": "agent-d/192/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "193",
+    "name": "Metallbett im Alltag",
+    "description": "Metallrohrrahmen; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/193/room.svg",
+    "furniture": "agent-d/193/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "194",
+    "name": "Über Eck",
+    "description": "breites Plattformbett; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/194/room.svg",
+    "furniture": "agent-d/194/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "195",
+    "name": "Bücherzimmer",
+    "description": "Bett mit Schubkasten; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/195/room.svg",
+    "furniture": "agent-d/195/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "196",
+    "name": "Kiefer am Morgen",
+    "description": "Tagesbett mit Seitenlehne; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/196/room.svg",
+    "furniture": "agent-d/196/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "197",
+    "name": "Teppichinsel",
+    "description": "geflochtenes Kopfteil; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/197/room.svg",
+    "furniture": "agent-d/197/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "198",
+    "name": "Polster und Stahl",
+    "description": "geteiltes Polsterkopfteil; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/198/room.svg",
+    "furniture": "agent-d/198/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "199",
+    "name": "Organische Platte",
+    "description": "Kufenbett; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/199/room.svg",
+    "furniture": "agent-d/199/furniture.svg",
+    "family": "agent-d"
+  },
+  {
+    "id": "200",
+    "name": "Wohnlicher Feierabend",
+    "description": "Koje mit Ablage; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "agent-d/200/room.svg",
+    "furniture": "agent-d/200/furniture.svg",
+    "family": "agent-d"
+  }
+]

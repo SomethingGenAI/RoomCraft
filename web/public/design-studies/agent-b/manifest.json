@@ -1,0 +1,352 @@
+[
+  {
+    "id": "051",
+    "name": "Eschenrahmen",
+    "description": "Polsterbett mit breitem Rand; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "051/room.svg",
+    "furniture": "051/furniture.svg"
+  },
+  {
+    "id": "052",
+    "name": "Fensterbankstudio",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "052/room.svg",
+    "furniture": "052/furniture.svg"
+  },
+  {
+    "id": "053",
+    "name": "Gebogene Birke",
+    "description": "Tagesbett mit Seitenlehne; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "053/room.svg",
+    "furniture": "053/furniture.svg"
+  },
+  {
+    "id": "054",
+    "name": "Werkstatt am Hof",
+    "description": "Bett mit zwei Stauraumauszuegen; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "054/room.svg",
+    "furniture": "054/furniture.svg"
+  },
+  {
+    "id": "055",
+    "name": "Leinen und Stahl",
+    "description": "Bodennahe Plattform mit Ablage; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "055/room.svg",
+    "furniture": "055/furniture.svg"
+  },
+  {
+    "id": "056",
+    "name": "Kleine Bibliothek",
+    "description": "Rohrrahmen mit Textilkopfteil; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "056/room.svg",
+    "furniture": "056/furniture.svg"
+  },
+  {
+    "id": "057",
+    "name": "Weiche Kante",
+    "description": "Geteiltes gepolstertes Kopfteil; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "057/room.svg",
+    "furniture": "057/furniture.svg"
+  },
+  {
+    "id": "058",
+    "name": "Ahornatelier",
+    "description": "Kassettenkopfteil auf Holzsockel; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "058/room.svg",
+    "furniture": "058/furniture.svg"
+  },
+  {
+    "id": "059",
+    "name": "Kassettenzimmer",
+    "description": "Bett mit umlaufender weicher Schale; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "059/room.svg",
+    "furniture": "059/furniture.svg"
+  },
+  {
+    "id": "060",
+    "name": "Kompakter Klassiker",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "060/room.svg",
+    "furniture": "060/furniture.svg"
+  },
+  {
+    "id": "061",
+    "name": "Eckbankbett",
+    "description": "Polsterbett mit breitem Rand; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "061/room.svg",
+    "furniture": "061/furniture.svg"
+  },
+  {
+    "id": "062",
+    "name": "Lesenische",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "062/room.svg",
+    "furniture": "062/furniture.svg"
+  },
+  {
+    "id": "063",
+    "name": "Bogenholz",
+    "description": "Tagesbett mit Seitenlehne; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "063/room.svg",
+    "furniture": "063/furniture.svg"
+  },
+  {
+    "id": "064",
+    "name": "Schreibtischinsel",
+    "description": "Bett mit zwei Stauraumauszuegen; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "064/room.svg",
+    "furniture": "064/furniture.svg"
+  },
+  {
+    "id": "065",
+    "name": "Schmale Fuge",
+    "description": "Bodennahe Plattform mit Ablage; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "065/room.svg",
+    "furniture": "065/furniture.svg"
+  },
+  {
+    "id": "066",
+    "name": "Pfosten und Polster",
+    "description": "Rohrrahmen mit Textilkopfteil; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "066/room.svg",
+    "furniture": "066/furniture.svg"
+  },
+  {
+    "id": "067",
+    "name": "Rundes Arbeitszimmer",
+    "description": "Geteiltes gepolstertes Kopfteil; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "067/room.svg",
+    "furniture": "067/furniture.svg"
+  },
+  {
+    "id": "068",
+    "name": "Wiener Geflecht",
+    "description": "Kassettenkopfteil auf Holzsockel; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "068/room.svg",
+    "furniture": "068/furniture.svg"
+  },
+  {
+    "id": "069",
+    "name": "Kufen im Alltag",
+    "description": "Bett mit umlaufender weicher Schale; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "069/room.svg",
+    "furniture": "069/furniture.svg"
+  },
+  {
+    "id": "070",
+    "name": "Schubladenstudio",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "070/room.svg",
+    "furniture": "070/furniture.svg"
+  },
+  {
+    "id": "071",
+    "name": "Offenes Gestell",
+    "description": "Polsterbett mit breitem Rand; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "071/room.svg",
+    "furniture": "071/furniture.svg"
+  },
+  {
+    "id": "072",
+    "name": "Wohnliches Raster",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "072/room.svg",
+    "furniture": "072/furniture.svg"
+  },
+  {
+    "id": "073",
+    "name": "Tisch am Fenster",
+    "description": "Tagesbett mit Seitenlehne; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "073/room.svg",
+    "furniture": "073/furniture.svg"
+  },
+  {
+    "id": "074",
+    "name": "Schalenstuhl",
+    "description": "Bett mit zwei Stauraumauszuegen; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "074/room.svg",
+    "furniture": "074/furniture.svg"
+  },
+  {
+    "id": "075",
+    "name": "Birkenbox",
+    "description": "Bodennahe Plattform mit Ablage; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "075/room.svg",
+    "furniture": "075/furniture.svg"
+  },
+  {
+    "id": "076",
+    "name": "Faltkante",
+    "description": "Rohrrahmen mit Textilkopfteil; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "076/room.svg",
+    "furniture": "076/furniture.svg"
+  },
+  {
+    "id": "077",
+    "name": "Breites Kopfteil",
+    "description": "Geteiltes gepolstertes Kopfteil; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "077/room.svg",
+    "furniture": "077/furniture.svg"
+  },
+  {
+    "id": "078",
+    "name": "Kleines Archiv",
+    "description": "Kassettenkopfteil auf Holzsockel; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "078/room.svg",
+    "furniture": "078/furniture.svg"
+  },
+  {
+    "id": "079",
+    "name": "Leichte Rohre",
+    "description": "Bett mit umlaufender weicher Schale; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "079/room.svg",
+    "furniture": "079/furniture.svg"
+  },
+  {
+    "id": "080",
+    "name": "Verdeckter Sockel",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "080/room.svg",
+    "furniture": "080/furniture.svg"
+  },
+  {
+    "id": "081",
+    "name": "Doppelte Ablage",
+    "description": "Polsterbett mit breitem Rand; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "081/room.svg",
+    "furniture": "081/furniture.svg"
+  },
+  {
+    "id": "082",
+    "name": "Taschenfeder",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "082/room.svg",
+    "furniture": "082/furniture.svg"
+  },
+  {
+    "id": "083",
+    "name": "Ruhiger Winkel",
+    "description": "Tagesbett mit Seitenlehne; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "083/room.svg",
+    "furniture": "083/furniture.svg"
+  },
+  {
+    "id": "084",
+    "name": "Dunkle Zarge",
+    "description": "Bett mit zwei Stauraumauszuegen; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "084/room.svg",
+    "furniture": "084/furniture.svg"
+  },
+  {
+    "id": "085",
+    "name": "Neue Furnierlinie",
+    "description": "Bodennahe Plattform mit Ablage; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "085/room.svg",
+    "furniture": "085/furniture.svg"
+  },
+  {
+    "id": "086",
+    "name": "Bandstahl",
+    "description": "Rohrrahmen mit Textilkopfteil; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "086/room.svg",
+    "furniture": "086/furniture.svg"
+  },
+  {
+    "id": "087",
+    "name": "Sanfte Nische",
+    "description": "Geteiltes gepolstertes Kopfteil; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "087/room.svg",
+    "furniture": "087/furniture.svg"
+  },
+  {
+    "id": "088",
+    "name": "Buch und Bett",
+    "description": "Kassettenkopfteil auf Holzsockel; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "088/room.svg",
+    "furniture": "088/furniture.svg"
+  },
+  {
+    "id": "089",
+    "name": "Handwerklicher Rahmen",
+    "description": "Bett mit umlaufender weicher Schale; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "089/room.svg",
+    "furniture": "089/furniture.svg"
+  },
+  {
+    "id": "090",
+    "name": "Kleine Wohnecke",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "090/room.svg",
+    "furniture": "090/furniture.svg"
+  },
+  {
+    "id": "091",
+    "name": "Freie Rundung",
+    "description": "Polsterbett mit breitem Rand; abgeschraegte Werkplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "091/room.svg",
+    "furniture": "091/furniture.svg"
+  },
+  {
+    "id": "092",
+    "name": "Schlanker Sekretaer",
+    "description": "Lattenkopfteil und schmaler Holzrahmen; ovale Platte auf Doppelgestell. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "092/room.svg",
+    "furniture": "092/furniture.svg"
+  },
+  {
+    "id": "093",
+    "name": "Massiver Rand",
+    "description": "Tagesbett mit Seitenlehne; linsenfoermige Platte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "093/room.svg",
+    "furniture": "093/furniture.svg"
+  },
+  {
+    "id": "094",
+    "name": "Latten und Leinwand",
+    "description": "Bett mit zwei Stauraumauszuegen; schlanke Rechteckplatte mit Kabelkanal. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "094/room.svg",
+    "furniture": "094/furniture.svg"
+  },
+  {
+    "id": "095",
+    "name": "Gerundete Module",
+    "description": "Bodennahe Plattform mit Ablage; Sekretaer mit erhoehter Ablage. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "095/room.svg",
+    "furniture": "095/furniture.svg"
+  },
+  {
+    "id": "096",
+    "name": "Schlichtes Tagesbett",
+    "description": "Rohrrahmen mit Textilkopfteil; zweiteilige Arbeitsplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "096/room.svg",
+    "furniture": "096/furniture.svg"
+  },
+  {
+    "id": "097",
+    "name": "Seitliche Ablage",
+    "description": "Geteiltes gepolstertes Kopfteil; Schreibtisch mit seitlicher Ruecklaufplatte. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "097/room.svg",
+    "furniture": "097/furniture.svg"
+  },
+  {
+    "id": "098",
+    "name": "Kork und Eiche",
+    "description": "Kassettenkopfteil auf Holzsockel; Tisch mit abgerundeter Benutzerbucht. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "098/room.svg",
+    "furniture": "098/furniture.svg"
+  },
+  {
+    "id": "099",
+    "name": "Gefaltetes Metall",
+    "description": "Bett mit umlaufender weicher Schale; Platte mit seitlichem Stauraumfluegel. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "099/room.svg",
+    "furniture": "099/furniture.svg"
+  },
+  {
+    "id": "100",
+    "name": "Alltagsatelier",
+    "description": "Asymmetrisches Kopfteil mit Buchablage; gerundeter Nierentisch. Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails.",
+    "room": "100/room.svg",
+    "furniture": "100/furniture.svg"
+  }
+]

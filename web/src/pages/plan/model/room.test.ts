@@ -1,11 +1,25 @@
 import { expect, test } from 'vitest'
-import { blockedAreas, moveItem, resizeItem, resizeRoom, wallRect } from './room'
+import { blockedAreas, moveItem, ownedRects, resizeItem, resizeRoom, wallRect } from './room'
 import { createRoom } from './sample'
 import { roomIssue } from './validation'
 
 test('the prototype sample is a structurally valid draft', () => {
   expect(roomIssue(createRoom(true))).toBe('')
   expect(blockedAreas(createRoom(true))).toHaveLength(3)
+})
+
+test('example storage faces into the room and the desk and chair face each other without moving footprints', () => {
+  const room = createRoom(true)
+  for (const [id, rotation, x, y, width, depth] of [
+    ['sample_nightstand', 180, 154, 453, 40, 44],
+    ['sample_wardrobe', 270, 0, 420, 60, 80],
+    ['sample_dresser', 270, 0, 316, 45, 99],
+    ['sample_desk', 90, 281, 38, 59, 115],
+    ['sample_chair', 270, 224, 76, 54, 55],
+  ] as const) {
+    expect(room.owned_items.find(item => item.id === id)?.placement?.rotation).toBe(rotation)
+    expect(ownedRects(room).find(item => item.id === id)).toMatchObject({ x_cm: x, y_cm: y, w_cm: width, d_cm: depth })
+  }
 })
 
 test('rejects fractional and invalid heights; accepts whole centimetres at the limit', () => {

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "101",
+    "name": "Eschenrahmen",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: kantige Holzplatte auf gespreizten Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "101/room.svg",
+    "furniture": "101/furniture.svg"
+  },
+  {
+    "id": "102",
+    "name": "Schreibtisch am Erker",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: stark gerundete Kapselplatte. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "102/room.svg",
+    "furniture": "102/furniture.svg"
+  },
+  {
+    "id": "103",
+    "name": "Birke auf Kufen",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: Winkelplatte mit rechtem Rücklauf. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "103/room.svg",
+    "furniture": "103/furniture.svg"
+  },
+  {
+    "id": "104",
+    "name": "Altbau mit Sekretär",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: Sekretärplatte mit rückwärtigen Ablagekästen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "104/room.svg",
+    "furniture": "104/furniture.svg"
+  },
+  {
+    "id": "105",
+    "name": "Weiche Ecke",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "105/room.svg",
+    "furniture": "105/furniture.svg"
+  },
+  {
+    "id": "106",
+    "name": "Werkbank und Leinen",
+    "description": "Zimmer mit diagonal gefügtem Holzbrett am Kopfende; Arbeitsplatz: breite Werkbankplatte auf sichtbaren A-Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "106/room.svg",
+    "furniture": "106/furniture.svg"
+  },
+  {
+    "id": "107",
+    "name": "Wiener Geflecht",
+    "description": "Zimmer mit gerahmtem Geflechtkopfteil; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "107/room.svg",
+    "furniture": "107/furniture.svg"
+  },
+  {
+    "id": "108",
+    "name": "Studentische Nische",
+    "description": "Zimmer mit Stauraumbett mit seitlich sichtbaren Schubladengriffen; Arbeitsplatz: eingelassenes Linoleum und ausgesparte Vorderkante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "108/room.svg",
+    "furniture": "108/furniture.svg"
+  },
+  {
+    "id": "109",
+    "name": "Runde Kanten",
+    "description": "Zimmer mit flach geschwungenem Holzrücken; Arbeitsplatz: achteckige Holzfassung mit heller Einlage. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "109/room.svg",
+    "furniture": "109/furniture.svg"
+  },
+  {
+    "id": "110",
+    "name": "Stahl und Baumwolle",
+    "description": "Zimmer mit dünnem Metallrohrbett mit senkrechten Stäben; Arbeitsplatz: abgerundete dünne Platte auf Stahlkufen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "110/room.svg",
+    "furniture": "110/furniture.svg"
+  },
+  {
+    "id": "111",
+    "name": "Schubladenpodest",
+    "description": "Zimmer mit flachem Podestbett mit breitem Rand und Schubladen; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "111/room.svg",
+    "furniture": "111/furniture.svg"
+  },
+  {
+    "id": "112",
+    "name": "Fensterbankstudio",
+    "description": "Zimmer mit zwei getrennten Polstersegmenten vor einem Holzrücken; Arbeitsplatz: lange schmale Fensterbankplatte mit Ablagebord. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "112/room.svg",
+    "furniture": "112/furniture.svg"
+  },
+  {
+    "id": "113",
+    "name": "Spindel und Linoleum",
+    "description": "Zimmer mit Sprossenkopfteil und schlankem dunklem Bettrahmen; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "113/room.svg",
+    "furniture": "113/furniture.svg"
+  },
+  {
+    "id": "114",
+    "name": "Helles Klappmöbel",
+    "description": "Zimmer mit Tagesbett mit seitlicher Lehne und gepolstertem Fußende; Arbeitsplatz: fünfeckiger seitlicher Klappflügel mit sichtbaren Scharnieren. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "114/room.svg",
+    "furniture": "114/furniture.svg"
+  },
+  {
+    "id": "115",
+    "name": "Polsterbucht",
+    "description": "Zimmer mit umschließendem Polsterkopfteil mit kurzen Seitenflügeln; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "115/room.svg",
+    "furniture": "115/furniture.svg"
+  },
+  {
+    "id": "116",
+    "name": "Offene Garderobe",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "116/room.svg",
+    "furniture": "116/furniture.svg"
+  },
+  {
+    "id": "117",
+    "name": "Schwebender Arbeitsplatz",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "117/room.svg",
+    "furniture": "117/furniture.svg"
+  },
+  {
+    "id": "118",
+    "name": "Sprossen im Sonnenlicht",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "118/room.svg",
+    "furniture": "118/furniture.svg"
+  },
+  {
+    "id": "119",
+    "name": "Kassetten und Stahlrohr",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: abgerundete dünne Platte auf Stahlkufen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "119/room.svg",
+    "furniture": "119/furniture.svg"
+  },
+  {
+    "id": "120",
+    "name": "Bouclé und Zarge",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: kantige Holzplatte auf gespreizten Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "120/room.svg",
+    "furniture": "120/furniture.svg"
+  },
+  {
+    "id": "121",
+    "name": "Diagonal furniert",
+    "description": "Zimmer mit diagonal gefügtem Holzbrett am Kopfende; Arbeitsplatz: achteckige Holzfassung mit heller Einlage. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "121/room.svg",
+    "furniture": "121/furniture.svg"
+  },
+  {
+    "id": "122",
+    "name": "Tisch mit Rückbord",
+    "description": "Zimmer mit gerahmtem Geflechtkopfteil; Arbeitsplatz: Sekretärplatte mit rückwärtigen Ablagekästen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "122/room.svg",
+    "furniture": "122/furniture.svg"
+  },
+  {
+    "id": "123",
+    "name": "Stauraumbett im Alltag",
+    "description": "Zimmer mit Stauraumbett mit seitlich sichtbaren Schubladengriffen; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "123/room.svg",
+    "furniture": "123/furniture.svg"
+  },
+  {
+    "id": "124",
+    "name": "Nussbaum mit Rundstützen",
+    "description": "Zimmer mit flach geschwungenem Holzrücken; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "124/room.svg",
+    "furniture": "124/furniture.svg"
+  },
+  {
+    "id": "125",
+    "name": "Metallbett am Bogen",
+    "description": "Zimmer mit dünnem Metallrohrbett mit senkrechten Stäben; Arbeitsplatz: stark gerundete Kapselplatte. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "125/room.svg",
+    "furniture": "125/furniture.svg"
+  },
+  {
+    "id": "126",
+    "name": "Flacher Tatami-Rahmen",
+    "description": "Zimmer mit flachem Podestbett mit breitem Rand und Schubladen; Arbeitsplatz: eingelassenes Linoleum und ausgesparte Vorderkante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "126/room.svg",
+    "furniture": "126/furniture.svg"
+  },
+  {
+    "id": "127",
+    "name": "Geteiltes Kopfteil",
+    "description": "Zimmer mit zwei getrennten Polstersegmenten vor einem Holzrücken; Arbeitsplatz: Winkelplatte mit rechtem Rücklauf. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "127/room.svg",
+    "furniture": "127/furniture.svg"
+  },
+  {
+    "id": "128",
+    "name": "Sprossenbett und Freiform",
+    "description": "Zimmer mit Sprossenkopfteil und schlankem dunklem Bettrahmen; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "128/room.svg",
+    "furniture": "128/furniture.svg"
+  },
+  {
+    "id": "129",
+    "name": "Lesebank mit Klapptisch",
+    "description": "Zimmer mit Tagesbett mit seitlicher Lehne und gepolstertem Fußende; Arbeitsplatz: fünfeckiger seitlicher Klappflügel mit sichtbaren Scharnieren. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "129/room.svg",
+    "furniture": "129/furniture.svg"
+  },
+  {
+    "id": "130",
+    "name": "Textile Wand",
+    "description": "Zimmer mit umschließendem Polsterkopfteil mit kurzen Seitenflügeln; Arbeitsplatz: breite Werkbankplatte auf sichtbaren A-Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "130/room.svg",
+    "furniture": "130/furniture.svg"
+  },
+  {
+    "id": "131",
+    "name": "Einfacher Kiefernbau",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: lange schmale Fensterbankplatte mit Ablagebord. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "131/room.svg",
+    "furniture": "131/furniture.svg"
+  },
+  {
+    "id": "132",
+    "name": "Kork und Rohrgestell",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: abgerundete dünne Platte auf Stahlkufen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "132/room.svg",
+    "furniture": "132/furniture.svg"
+  },
+  {
+    "id": "133",
+    "name": "Bett mit Seitenablagen",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "133/room.svg",
+    "furniture": "133/furniture.svg"
+  },
+  {
+    "id": "134",
+    "name": "Archivzimmer",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "134/room.svg",
+    "furniture": "134/furniture.svg"
+  },
+  {
+    "id": "135",
+    "name": "Weicher Rücken, harte Kante",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: eingelassenes Linoleum und ausgesparte Vorderkante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "135/room.svg",
+    "furniture": "135/furniture.svg"
+  },
+  {
+    "id": "136",
+    "name": "Gerundete Werkbank",
+    "description": "Zimmer mit diagonal gefügtem Holzbrett am Kopfende; Arbeitsplatz: stark gerundete Kapselplatte. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "136/room.svg",
+    "furniture": "136/furniture.svg"
+  },
+  {
+    "id": "137",
+    "name": "Geflecht mit Ausleger",
+    "description": "Zimmer mit gerahmtem Geflechtkopfteil; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "137/room.svg",
+    "furniture": "137/furniture.svg"
+  },
+  {
+    "id": "138",
+    "name": "Kommodenbett und Böcke",
+    "description": "Zimmer mit Stauraumbett mit seitlich sichtbaren Schubladengriffen; Arbeitsplatz: breite Werkbankplatte auf sichtbaren A-Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "138/room.svg",
+    "furniture": "138/furniture.svg"
+  },
+  {
+    "id": "139",
+    "name": "Geschwungene Holzschale",
+    "description": "Zimmer mit flach geschwungenem Holzrücken; Arbeitsplatz: organische Platte mit flacher konkaver Arbeitskante. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "139/room.svg",
+    "furniture": "139/furniture.svg"
+  },
+  {
+    "id": "140",
+    "name": "Ruhiges Rohrbett",
+    "description": "Zimmer mit dünnem Metallrohrbett mit senkrechten Stäben; Arbeitsplatz: achteckige Holzfassung mit heller Einlage. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "140/room.svg",
+    "furniture": "140/furniture.svg"
+  },
+  {
+    "id": "141",
+    "name": "Podest mit Ablagebrücke",
+    "description": "Zimmer mit flachem Podestbett mit breitem Rand und Schubladen; Arbeitsplatz: Sekretärplatte mit rückwärtigen Ablagekästen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "141/room.svg",
+    "furniture": "141/furniture.svg"
+  },
+  {
+    "id": "142",
+    "name": "Zwei schmale Polster",
+    "description": "Zimmer mit zwei getrennten Polstersegmenten vor einem Holzrücken; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "142/room.svg",
+    "furniture": "142/furniture.svg"
+  },
+  {
+    "id": "143",
+    "name": "Stäbe und Schubladen",
+    "description": "Zimmer mit Sprossenkopfteil und schlankem dunklem Bettrahmen; Arbeitsplatz: rechteckige Platte auf zwei Schubladencontainern. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "143/room.svg",
+    "furniture": "143/furniture.svg"
+  },
+  {
+    "id": "144",
+    "name": "Tagesbett am Fenster",
+    "description": "Zimmer mit Tagesbett mit seitlicher Lehne und gepolstertem Fußende; Arbeitsplatz: lange schmale Fensterbankplatte mit Ablagebord. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "144/room.svg",
+    "furniture": "144/furniture.svg"
+  },
+  {
+    "id": "145",
+    "name": "Kokon mit Winkeltisch",
+    "description": "Zimmer mit umschließendem Polsterkopfteil mit kurzen Seitenflügeln; Arbeitsplatz: Winkelplatte mit rechtem Rücklauf. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "145/room.svg",
+    "furniture": "145/furniture.svg"
+  },
+  {
+    "id": "146",
+    "name": "Wohnliches Stecksystem",
+    "description": "Zimmer mit Massivholzrahmen mit durchgehendem Kopfbrett; Arbeitsplatz: fünfeckiger seitlicher Klappflügel mit sichtbaren Scharnieren. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "146/room.svg",
+    "furniture": "146/furniture.svg"
+  },
+  {
+    "id": "147",
+    "name": "Lamellen und Halbrund",
+    "description": "Zimmer mit Lamellenkopfteil mit schmalen senkrechten Fugen; Arbeitsplatz: asymmetrische Platte mit halbrundem rechten Ende. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "147/room.svg",
+    "furniture": "147/furniture.svg"
+  },
+  {
+    "id": "148",
+    "name": "Kreuzrahmenatelier",
+    "description": "Zimmer mit breiter Bettplattform mit integrierten Seitenablagen; Arbeitsplatz: kantige Holzplatte auf gespreizten Böcken. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "148/room.svg",
+    "furniture": "148/furniture.svg"
+  },
+  {
+    "id": "149",
+    "name": "Kassetten im kleinen Zimmer",
+    "description": "Zimmer mit zweifeldigem Kassettenkopfteil; Arbeitsplatz: weich gerundete Platte über zwei runden Stützen. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "149/room.svg",
+    "furniture": "149/furniture.svg"
+  },
+  {
+    "id": "150",
+    "name": "Gepolsterter Alltag",
+    "description": "Zimmer mit weich gerundetem und vertikal abgestepptem Polsterkopfteil; Arbeitsplatz: Linoleumplatte mit offenem Stahlbügel-Unterbau. Dazu individuell abgestimmte Stauraum- und Sitzmöbel.",
+    "room": "150/room.svg",
+    "furniture": "150/furniture.svg"
+  }
+]

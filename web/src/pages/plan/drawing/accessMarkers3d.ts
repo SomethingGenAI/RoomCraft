@@ -1,6 +1,7 @@
 import { Group, Mesh, MeshBasicMaterial, PlaneGeometry, Shape, ShapeGeometry } from 'three'
 import { ownedRects } from '../model/room'
 import type { RoomDraft } from '../model/room'
+import { furnitureKind } from './furniture'
 
 /** Visual markers in furniture-local coordinates. They do not participate in fit or picking. */
 export function accessMarkers3d(room: RoomDraft, selected: string | undefined) {
@@ -26,6 +27,7 @@ export function accessMarkers3d(room: RoomDraft, selected: string | undefined) {
     marks.add(strip)
   }
 
+  if (furnitureKind(`${item.id} ${item.label}`) === 'plant') return marks
   const size = Math.min(.09, width / 5, depth / 5)
   const arrow = new Shape()
   arrow.moveTo(0, -size)

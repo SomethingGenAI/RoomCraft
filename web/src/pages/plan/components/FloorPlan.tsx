@@ -65,7 +65,7 @@ export function FloorPlan({ products = [], catalogueItemIds = [], verificationSt
   const [zoomTarget, setZoomTarget] = useState<'plan' | 'photo'>('plan')
   const controllingPhoto = photoOnly || (viewMode === 'split' && zoomTarget === 'photo')
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [grid, setGrid] = useState(true)
+  const [grid, setGrid] = useState(false)
   const [layout, setLayout] = useState<ReturnType<typeof floorLayout> | null>(null)
   const [width, depth] = roomSize(room)
   const active = editableRects(room).find(item => item.id === selected)

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "001",
+    "name": "Birke am Fenster",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Massivholz-Plattformbett.",
+    "room": "001/room.svg",
+    "furniture": "001/furniture.svg"
+  },
+  {
+    "id": "002",
+    "name": "Weiche Ecke",
+    "description": "Breit gerundete Tischplatte mit gerundetem Polsterbett.",
+    "room": "002/room.svg",
+    "furniture": "002/furniture.svg"
+  },
+  {
+    "id": "003",
+    "name": "Werkstatt zuhause",
+    "description": "Schraeg geschnittene Werkbank mit Metallkanten mit Stauraumbett.",
+    "room": "003/room.svg",
+    "furniture": "003/furniture.svg"
+  },
+  {
+    "id": "004",
+    "name": "Wiener Geflecht",
+    "description": "Achteckige Tischplatte mit Geflecht-Kopfteil.",
+    "room": "004/room.svg",
+    "furniture": "004/furniture.svg"
+  },
+  {
+    "id": "005",
+    "name": "Polster und Eiche",
+    "description": "Ovaler Arbeitsplatz mit geknoepftem Polsterkopfteil.",
+    "room": "005/room.svg",
+    "furniture": "005/furniture.svg"
+  },
+  {
+    "id": "006",
+    "name": "Kleine Schreibstube",
+    "description": "Sekretaer mit hinterer Ablage mit Latten-Kopfteil.",
+    "room": "006/room.svg",
+    "furniture": "006/furniture.svg"
+  },
+  {
+    "id": "007",
+    "name": "Runde Kanten",
+    "description": "Organische Vorderkante mit flacher Mulde mit rundem Holzrahmen.",
+    "room": "007/room.svg",
+    "furniture": "007/furniture.svg"
+  },
+  {
+    "id": "008",
+    "name": "Fensternische",
+    "description": "Rechtwinkliger Tisch mit Seitenfluegel mit seitlich gerahmtem Tagesbett.",
+    "room": "008/room.svg",
+    "furniture": "008/furniture.svg"
+  },
+  {
+    "id": "009",
+    "name": "Stahl und Leinen",
+    "description": "Gerade Platte zwischen Metallwangen mit Metallbett.",
+    "room": "009/room.svg",
+    "furniture": "009/furniture.svg"
+  },
+  {
+    "id": "010",
+    "name": "Schmale Dielen",
+    "description": "Schmaler Tisch mit Frontschublade mit Holzrahmen mit Polstereinlage.",
+    "room": "010/room.svg",
+    "furniture": "010/furniture.svg"
+  },
+  {
+    "id": "011",
+    "name": "Nierenform",
+    "description": "Freie Nierenform als Schreibtisch mit geknoepftem Polsterkopfteil.",
+    "room": "011/room.svg",
+    "furniture": "011/furniture.svg"
+  },
+  {
+    "id": "012",
+    "name": "Schwalbenschwanz",
+    "description": "Nach innen gezogene Vorderkante mit Massivholz-Plattformbett.",
+    "room": "012/room.svg",
+    "furniture": "012/furniture.svg"
+  },
+  {
+    "id": "013",
+    "name": "Abgerundetes L",
+    "description": "Gerundeter L-Schreibtisch mit rundem Holzrahmen.",
+    "room": "013/room.svg",
+    "furniture": "013/furniture.svg"
+  },
+  {
+    "id": "014",
+    "name": "Bogen am Arbeitsplatz",
+    "description": "Tisch mit bogenfoermiger Sitzmulde mit gerundetem Polsterbett.",
+    "room": "014/room.svg",
+    "furniture": "014/furniture.svg"
+  },
+  {
+    "id": "015",
+    "name": "Schreibtisch mit Fluegel",
+    "description": "Asymmetrischer Tisch mit seitlicher Ablage mit Metallbett.",
+    "room": "015/room.svg",
+    "furniture": "015/furniture.svg"
+  },
+  {
+    "id": "016",
+    "name": "Atelier im Alltag",
+    "description": "Trapezplatte auf Metallrahmen mit Stauraumbett.",
+    "room": "016/room.svg",
+    "furniture": "016/furniture.svg"
+  },
+  {
+    "id": "017",
+    "name": "Kork und Buche",
+    "description": "Abgeschraegte Tischseite mit weicher Schreibauflage mit Latten-Kopfteil.",
+    "room": "017/room.svg",
+    "furniture": "017/furniture.svg"
+  },
+  {
+    "id": "018",
+    "name": "Geteilte Platte",
+    "description": "Zweiteilige Tischplatte mit Mittelfuge mit seitlich gerahmtem Tagesbett.",
+    "room": "018/room.svg",
+    "furniture": "018/furniture.svg"
+  },
+  {
+    "id": "019",
+    "name": "Schlanker Sekretaer",
+    "description": "Kompakter Sekretaer mit Ablageriegel mit Geflecht-Kopfteil.",
+    "room": "019/room.svg",
+    "furniture": "019/furniture.svg"
+  },
+  {
+    "id": "020",
+    "name": "Kleiner Erker",
+    "description": "Fuenfeckige Platte mit flachem Erker mit Holzrahmen mit Polstereinlage.",
+    "room": "020/room.svg",
+    "furniture": "020/furniture.svg"
+  },
+  {
+    "id": "021",
+    "name": "Pillenform",
+    "description": "Lange Kapselkontur mit rundem Holzrahmen.",
+    "room": "021/room.svg",
+    "furniture": "021/furniture.svg"
+  },
+  {
+    "id": "022",
+    "name": "Freie Vorderkante",
+    "description": "Freie wellenfoermige Vorderkante mit geknoepftem Polsterkopfteil.",
+    "room": "022/room.svg",
+    "furniture": "022/furniture.svg"
+  },
+  {
+    "id": "023",
+    "name": "Schiebetuerzimmer",
+    "description": "Versetzte Tischkante mit kurzer Zunge mit Metallbett.",
+    "room": "023/room.svg",
+    "furniture": "023/furniture.svg"
+  },
+  {
+    "id": "024",
+    "name": "Bank am Bett",
+    "description": "Gerader flacher Tisch mit Schublade mit Massivholz-Plattformbett.",
+    "room": "024/room.svg",
+    "furniture": "024/furniture.svg"
+  },
+  {
+    "id": "025",
+    "name": "Lamellen und Rundrohr",
+    "description": "Schmal zulaufende Platte mit Metallkanten mit Geflecht-Kopfteil.",
+    "room": "025/room.svg",
+    "furniture": "025/furniture.svg"
+  },
+  {
+    "id": "026",
+    "name": "Gedrehter Arbeitsplatz",
+    "description": "Schraeg gestelltes Parallelogramm mit seitlich gerahmtem Tagesbett.",
+    "room": "026/room.svg",
+    "furniture": "026/furniture.svg"
+  },
+  {
+    "id": "027",
+    "name": "Ablage am Rand",
+    "description": "Tisch mit schmalem Seitenfach mit gerundetem Polsterbett.",
+    "room": "027/room.svg",
+    "furniture": "027/furniture.svg"
+  },
+  {
+    "id": "028",
+    "name": "Esche mit Struktur",
+    "description": "Beidseitig sanft gewoelbte Tischplatte mit Latten-Kopfteil.",
+    "room": "028/room.svg",
+    "furniture": "028/furniture.svg"
+  },
+  {
+    "id": "029",
+    "name": "Kompakter Winkel",
+    "description": "Kompakter L-Winkel mit Holzrahmen mit Polstereinlage.",
+    "room": "029/room.svg",
+    "furniture": "029/furniture.svg"
+  },
+  {
+    "id": "030",
+    "name": "Weicher Halbkreis",
+    "description": "Halbkreisfoermiger Arbeitsplatz mit Stauraumbett.",
+    "room": "030/room.svg",
+    "furniture": "030/furniture.svg"
+  },
+  {
+    "id": "031",
+    "name": "Klammergestell",
+    "description": "Gerade Tischplatte mit seitlichen Metallklammern mit Metallbett.",
+    "room": "031/room.svg",
+    "furniture": "031/furniture.svg"
+  },
+  {
+    "id": "032",
+    "name": "Papier und Holz",
+    "description": "Einseitig gefaste Platte mit Schublade mit Latten-Kopfteil.",
+    "room": "032/room.svg",
+    "furniture": "032/furniture.svg"
+  },
+  {
+    "id": "033",
+    "name": "Zwei Ebenen",
+    "description": "Schreibtisch mit erhoehter hinterer Ablage mit seitlich gerahmtem Tagesbett.",
+    "room": "033/room.svg",
+    "furniture": "033/furniture.svg"
+  },
+  {
+    "id": "034",
+    "name": "Sperrholzkante",
+    "description": "Facettierte Platte mit Metallkanten mit Stauraumbett.",
+    "room": "034/room.svg",
+    "furniture": "034/furniture.svg"
+  },
+  {
+    "id": "035",
+    "name": "Kleiner Freischwinger",
+    "description": "Gerade linke Kante und runder rechter Abschluss mit Holzrahmen mit Polstereinlage.",
+    "room": "035/room.svg",
+    "furniture": "035/furniture.svg"
+  },
+  {
+    "id": "036",
+    "name": "Insel am Fenster",
+    "description": "Bauchige Linse als Tischplatte mit gerundetem Polsterbett.",
+    "room": "036/room.svg",
+    "furniture": "036/furniture.svg"
+  },
+  {
+    "id": "037",
+    "name": "Lesenische",
+    "description": "Tisch mit kleiner V-foermiger Sitzmulde mit geknoepftem Polsterkopfteil.",
+    "room": "037/room.svg",
+    "furniture": "037/furniture.svg"
+  },
+  {
+    "id": "038",
+    "name": "Faltkante",
+    "description": "Nach vorn verjuengte Platte mit rundem Holzrahmen.",
+    "room": "038/room.svg",
+    "furniture": "038/furniture.svg"
+  },
+  {
+    "id": "039",
+    "name": "Alte Kommode neu",
+    "description": "Gerader Schreibtisch mit breiter Schublade mit Massivholz-Plattformbett.",
+    "room": "039/room.svg",
+    "furniture": "039/furniture.svg"
+  },
+  {
+    "id": "040",
+    "name": "Schlichte Kassette",
+    "description": "Gefaste Ecken mit hinterem Ablageriegel mit Geflecht-Kopfteil.",
+    "room": "040/room.svg",
+    "furniture": "040/furniture.svg"
+  },
+  {
+    "id": "041",
+    "name": "Sanfte Welle",
+    "description": "Wellenkontur mit eingelassener Schreibauflage mit Latten-Kopfteil.",
+    "room": "041/room.svg",
+    "furniture": "041/furniture.svg"
+  },
+  {
+    "id": "042",
+    "name": "Raum fuer zwei Pflanzen",
+    "description": "Tisch mit mittiger vorspringender Zunge mit Holzrahmen mit Polstereinlage.",
+    "room": "042/room.svg",
+    "furniture": "042/furniture.svg"
+  },
+  {
+    "id": "043",
+    "name": "Kleine Schreibinsel",
+    "description": "Kompakte Kapselplatte mit Geflecht-Kopfteil.",
+    "room": "043/room.svg",
+    "furniture": "043/furniture.svg"
+  },
+  {
+    "id": "044",
+    "name": "Seitenfluegel",
+    "description": "Tisch mit zwei kurzen Seitenfluegeln mit seitlich gerahmtem Tagesbett.",
+    "room": "044/room.svg",
+    "furniture": "044/furniture.svg"
+  },
+  {
+    "id": "045",
+    "name": "Abgerundetes Trapez",
+    "description": "Weich gerundetes Trapez mit Stauraumbett.",
+    "room": "045/room.svg",
+    "furniture": "045/furniture.svg"
+  },
+  {
+    "id": "046",
+    "name": "Einfacher Alltag",
+    "description": "Schlichte duenne Platte mit Schublade mit rundem Holzrahmen.",
+    "room": "046/room.svg",
+    "furniture": "046/furniture.svg"
+  },
+  {
+    "id": "047",
+    "name": "Offene Holzrahmen",
+    "description": "Holzplatte zwischen schlanken Metallkanten mit Massivholz-Plattformbett.",
+    "room": "047/room.svg",
+    "furniture": "047/furniture.svg"
+  },
+  {
+    "id": "048",
+    "name": "Kompakter Bogen",
+    "description": "Tiefe Bogenmulde am Arbeitsplatz mit geknoepftem Polsterkopfteil.",
+    "room": "048/room.svg",
+    "furniture": "048/furniture.svg"
+  },
+  {
+    "id": "049",
+    "name": "Kanalpolster",
+    "description": "Gerade Platte mit breitem Ablageriegel mit gerundetem Polsterbett.",
+    "room": "049/room.svg",
+    "furniture": "049/furniture.svg"
+  },
+  {
+    "id": "050",
+    "name": "Ecke mit Charakter",
+    "description": "Langer Seitenfluegel mit hinterer Ablage mit Metallbett.",
+    "room": "050/room.svg",
+    "furniture": "050/furniture.svg"
+  }
+]

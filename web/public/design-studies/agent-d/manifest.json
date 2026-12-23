@@ -1,0 +1,352 @@
+[
+  {
+    "id": "151",
+    "name": "Birkenrahmen",
+    "description": "Lattenkopfteil; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "151/room.svg",
+    "furniture": "151/furniture.svg"
+  },
+  {
+    "id": "152",
+    "name": "Leinenkoje",
+    "description": "gerundetes Polsterkopfteil; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "152/room.svg",
+    "furniture": "152/furniture.svg"
+  },
+  {
+    "id": "153",
+    "name": "Stahl und Esche",
+    "description": "Metallrohrrahmen; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "153/room.svg",
+    "furniture": "153/furniture.svg"
+  },
+  {
+    "id": "154",
+    "name": "Weiches Podest",
+    "description": "breites Plattformbett; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "154/room.svg",
+    "furniture": "154/furniture.svg"
+  },
+  {
+    "id": "155",
+    "name": "Studentenatelier",
+    "description": "Bett mit Schubkasten; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "155/room.svg",
+    "furniture": "155/furniture.svg"
+  },
+  {
+    "id": "156",
+    "name": "Kleine Werkstatt",
+    "description": "Tagesbett mit Seitenlehne; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "156/room.svg",
+    "furniture": "156/furniture.svg"
+  },
+  {
+    "id": "157",
+    "name": "Fensterbankzimmer",
+    "description": "geflochtenes Kopfteil; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "157/room.svg",
+    "furniture": "157/furniture.svg"
+  },
+  {
+    "id": "158",
+    "name": "Ruhiger Sonntag",
+    "description": "geteiltes Polsterkopfteil; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "158/room.svg",
+    "furniture": "158/furniture.svg"
+  },
+  {
+    "id": "159",
+    "name": "Eichenrundung",
+    "description": "Kufenbett; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "159/room.svg",
+    "furniture": "159/furniture.svg"
+  },
+  {
+    "id": "160",
+    "name": "Stadtzimmer",
+    "description": "Koje mit Ablage; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "160/room.svg",
+    "furniture": "160/furniture.svg"
+  },
+  {
+    "id": "161",
+    "name": "Rattan und Papier",
+    "description": "Lattenkopfteil; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "161/room.svg",
+    "furniture": "161/furniture.svg"
+  },
+  {
+    "id": "162",
+    "name": "Schmale Fuge",
+    "description": "gerundetes Polsterkopfteil; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "162/room.svg",
+    "furniture": "162/furniture.svg"
+  },
+  {
+    "id": "163",
+    "name": "Blaue Tagesdecke",
+    "description": "Metallrohrrahmen; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "163/room.svg",
+    "furniture": "163/furniture.svg"
+  },
+  {
+    "id": "164",
+    "name": "Lesestunde",
+    "description": "breites Plattformbett; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "164/room.svg",
+    "furniture": "164/furniture.svg"
+  },
+  {
+    "id": "165",
+    "name": "Kiefer mit Kante",
+    "description": "Bett mit Schubkasten; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "165/room.svg",
+    "furniture": "165/furniture.svg"
+  },
+  {
+    "id": "166",
+    "name": "Walnussnest",
+    "description": "Tagesbett mit Seitenlehne; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "166/room.svg",
+    "furniture": "166/furniture.svg"
+  },
+  {
+    "id": "167",
+    "name": "Kleiner Schreibtisch",
+    "description": "geflochtenes Kopfteil; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "167/room.svg",
+    "furniture": "167/furniture.svg"
+  },
+  {
+    "id": "168",
+    "name": "Geflochtene Lehne",
+    "description": "geteiltes Polsterkopfteil; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "168/room.svg",
+    "furniture": "168/furniture.svg"
+  },
+  {
+    "id": "169",
+    "name": "Kork und Baumwolle",
+    "description": "Kufenbett; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "169/room.svg",
+    "furniture": "169/furniture.svg"
+  },
+  {
+    "id": "170",
+    "name": "Abendlicht",
+    "description": "Koje mit Ablage; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "170/room.svg",
+    "furniture": "170/furniture.svg"
+  },
+  {
+    "id": "171",
+    "name": "Helles Mietzimmer",
+    "description": "Lattenkopfteil; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "171/room.svg",
+    "furniture": "171/furniture.svg"
+  },
+  {
+    "id": "172",
+    "name": "Schiebefront",
+    "description": "gerundetes Polsterkopfteil; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "172/room.svg",
+    "furniture": "172/furniture.svg"
+  },
+  {
+    "id": "173",
+    "name": "Kufen und Kissen",
+    "description": "Metallrohrrahmen; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "173/room.svg",
+    "furniture": "173/furniture.svg"
+  },
+  {
+    "id": "174",
+    "name": "Flache Plattform",
+    "description": "breites Plattformbett; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "174/room.svg",
+    "furniture": "174/furniture.svg"
+  },
+  {
+    "id": "175",
+    "name": "Ordnung im Alltag",
+    "description": "Bett mit Schubkasten; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "175/room.svg",
+    "furniture": "175/furniture.svg"
+  },
+  {
+    "id": "176",
+    "name": "Schmaler Sekretär",
+    "description": "Tagesbett mit Seitenlehne; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "176/room.svg",
+    "furniture": "176/furniture.svg"
+  },
+  {
+    "id": "177",
+    "name": "Bücher am Fenster",
+    "description": "geflochtenes Kopfteil; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "177/room.svg",
+    "furniture": "177/furniture.svg"
+  },
+  {
+    "id": "178",
+    "name": "Ahorn und Cord",
+    "description": "geteiltes Polsterkopfteil; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "178/room.svg",
+    "furniture": "178/furniture.svg"
+  },
+  {
+    "id": "179",
+    "name": "Tisch mit Nische",
+    "description": "Kufenbett; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "179/room.svg",
+    "furniture": "179/furniture.svg"
+  },
+  {
+    "id": "180",
+    "name": "Leises Grün",
+    "description": "Koje mit Ablage; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "180/room.svg",
+    "furniture": "180/furniture.svg"
+  },
+  {
+    "id": "181",
+    "name": "Kompakte Koje",
+    "description": "Lattenkopfteil; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "181/room.svg",
+    "furniture": "181/furniture.svg"
+  },
+  {
+    "id": "182",
+    "name": "Offenes Garderobenfach",
+    "description": "gerundetes Polsterkopfteil; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "182/room.svg",
+    "furniture": "182/furniture.svg"
+  },
+  {
+    "id": "183",
+    "name": "Runde Arbeitsecke",
+    "description": "Metallrohrrahmen; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "183/room.svg",
+    "furniture": "183/furniture.svg"
+  },
+  {
+    "id": "184",
+    "name": "Gesteppte Ruhe",
+    "description": "breites Plattformbett; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "184/room.svg",
+    "furniture": "184/furniture.svg"
+  },
+  {
+    "id": "185",
+    "name": "Praktischer Altbau",
+    "description": "Bett mit Schubkasten; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "185/room.svg",
+    "furniture": "185/furniture.svg"
+  },
+  {
+    "id": "186",
+    "name": "Papierlampe",
+    "description": "Tagesbett mit Seitenlehne; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "186/room.svg",
+    "furniture": "186/furniture.svg"
+  },
+  {
+    "id": "187",
+    "name": "Schreibplatz am Rand",
+    "description": "geflochtenes Kopfteil; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "187/room.svg",
+    "furniture": "187/furniture.svg"
+  },
+  {
+    "id": "188",
+    "name": "Wiener Geflecht",
+    "description": "geteiltes Polsterkopfteil; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "188/room.svg",
+    "furniture": "188/furniture.svg"
+  },
+  {
+    "id": "189",
+    "name": "Kasten und Kurve",
+    "description": "Kufenbett; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "189/room.svg",
+    "furniture": "189/furniture.svg"
+  },
+  {
+    "id": "190",
+    "name": "Sand und Graphit",
+    "description": "Koje mit Ablage; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "190/room.svg",
+    "furniture": "190/furniture.svg"
+  },
+  {
+    "id": "191",
+    "name": "Latten und Leinen",
+    "description": "Lattenkopfteil; Tisch mit Seitenanbau; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "191/room.svg",
+    "furniture": "191/furniture.svg"
+  },
+  {
+    "id": "192",
+    "name": "Gepolsterte Insel",
+    "description": "gerundetes Polsterkopfteil; Tisch mit rundem Ende; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "192/room.svg",
+    "furniture": "192/furniture.svg"
+  },
+  {
+    "id": "193",
+    "name": "Metallbett im Alltag",
+    "description": "Metallrohrrahmen; Tisch mit abgeschrägten Ecken; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "193/room.svg",
+    "furniture": "193/furniture.svg"
+  },
+  {
+    "id": "194",
+    "name": "Über Eck",
+    "description": "breites Plattformbett; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "194/room.svg",
+    "furniture": "194/furniture.svg"
+  },
+  {
+    "id": "195",
+    "name": "Bücherzimmer",
+    "description": "Bett mit Schubkasten; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "195/room.svg",
+    "furniture": "195/furniture.svg"
+  },
+  {
+    "id": "196",
+    "name": "Kiefer am Morgen",
+    "description": "Tagesbett mit Seitenlehne; Bocktisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "196/room.svg",
+    "furniture": "196/furniture.svg"
+  },
+  {
+    "id": "197",
+    "name": "Teppichinsel",
+    "description": "geflochtenes Kopfteil; zweiteilige Tischplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "197/room.svg",
+    "furniture": "197/furniture.svg"
+  },
+  {
+    "id": "198",
+    "name": "Polster und Stahl",
+    "description": "geteiltes Polsterkopfteil; Tisch mit weich gewellter Kante; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "198/room.svg",
+    "furniture": "198/furniture.svg"
+  },
+  {
+    "id": "199",
+    "name": "Organische Platte",
+    "description": "Kufenbett; Schreibtisch mit Arbeitsnische; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "199/room.svg",
+    "furniture": "199/furniture.svg"
+  },
+  {
+    "id": "200",
+    "name": "Wohnlicher Feierabend",
+    "description": "Koje mit Ablage; Sekretär mit Aufsatz; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "room": "200/room.svg",
+    "furniture": "200/furniture.svg"
+  }
+]

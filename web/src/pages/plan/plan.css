@@ -43,7 +43,7 @@
   .canvas-tools .zoom-input:hover { border-color: var(--line); background: white; }
   .view-switch button { border: 1px solid var(--line); font-size: 11px; color: var(--muted); cursor: pointer; }
   .view-switch button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); border-color: #cbbbaa; }
-  .surface { position: relative; flex: 1; min-height: 0; overflow: hidden; background-color: #f2f0ec; background-image: radial-gradient(circle at 8.5px 8.5px,#73695d .7px,transparent 1px); background-size: 16px 16px; }
+  .surface { position: relative; flex: 1; min-height: 0; overflow: hidden; background-color: #fcfbf8; background-image: radial-gradient(circle at 10px 10px,#d9d1c440 .65px,transparent .9px); background-size: 20px 20px; }
   .surface canvas { position: absolute; inset: 0; width: 100%; display: block; touch-action: none; outline: none; outline-offset: -3px; }
   .surface canvas:focus-visible { outline: 2px solid #6f787b; }
   .surface canvas[hidden] { display: none; }
@@ -53,7 +53,7 @@
   .view-3d-actions { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
   .view-3d-actions button { font-size: 11px; padding: 4px 9px; background: #fffffff0; }
   .view-3d-fallback { position: absolute; inset: auto 12px 12px 12px; padding: 8px 11px; color: var(--muted); background: white; border: 1px solid var(--line); border-radius: 5px; font-size: 12px; }
-  .dimension-label, .dimension-editor { position: absolute; z-index: 1; border: 0; border-radius: 3px; background: #f9f9fa; color: #55575c; font: 500 11px/20px system-ui; padding: 0 6px; white-space: nowrap; }
+  .dimension-label, .dimension-editor { position: absolute; z-index: 1; border: 0; border-radius: 3px; background: #fcfbf8; color: #625e57; font: 500 11px/20px system-ui; padding: 0 6px; white-space: nowrap; }
   .dimension-label:hover { background: #eee8df; }
   .dimension-label { max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; }
   .dimension-label.piece-label { color: #765037; background: #fdfcf9; }

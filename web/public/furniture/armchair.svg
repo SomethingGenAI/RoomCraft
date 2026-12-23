@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 78"><style>.shape{stroke:#8b8780;stroke-width:.8;vector-effect:non-scaling-stroke}</style><rect class="shape" x="0" y="0" width="70" height="78" rx="2" fill="#e4dfd6"/><rect class="shape" x="8" y="10" width="54" height="61" rx="3" fill="#d7d4ce"/><rect class="shape" x="5" y="3" width="60" height="15" rx="2" fill="#bebbb4"/><rect class="shape" x="2" y="17" width="7" height="58" rx="2" fill="#c9c6bf"/><rect class="shape" x="61" y="17" width="7" height="58" rx="2" fill="#c9c6bf"/><path d="M10 70H60" fill="none" stroke="#b0aaa0" stroke-width=".8" vector-effect="non-scaling-stroke" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="78" viewBox="0 0 70 78" preserveAspectRatio="none">
+  <title>Armchair - illustrative top view, front at bottom</title>
+  <defs>
+    <linearGradient id="linen" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#d9d4c9"/>
+      <stop offset="0.3333333333333333" stop-color="#fffef9"/>
+      <stop offset="0.6666666666666666" stop-color="#f8f6ef"/>
+      <stop offset="1.0" stop-color="#dcd5c7"/>
+    </linearGradient>
+    <linearGradient id="sage" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#788b72"/>
+      <stop offset="0.3333333333333333" stop-color="#b2c1a5"/>
+      <stop offset="0.6666666666666666" stop-color="#9aaf90"/>
+      <stop offset="1.0" stop-color="#7c9277"/>
+    </linearGradient>
+    <linearGradient id="oak" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#bc9163"/>
+      <stop offset="0.3333333333333333" stop-color="#eed2a9"/>
+      <stop offset="0.6666666666666666" stop-color="#dfbb8e"/>
+      <stop offset="1.0" stop-color="#be9163"/>
+    </linearGradient>
+    <linearGradient id="clay" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#ba7455"/>
+      <stop offset="0.3333333333333333" stop-color="#e7a885"/>
+      <stop offset="0.6666666666666666" stop-color="#db936f"/>
+      <stop offset="1.0" stop-color="#bc7758"/>
+    </linearGradient>
+    <linearGradient id="wool" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#c49d69"/>
+      <stop offset="0.3333333333333333" stop-color="#efd7ae"/>
+      <stop offset="0.6666666666666666" stop-color="#e4c08b"/>
+      <stop offset="1.0" stop-color="#bc9567"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#493522" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect x="3" y="1" width="64" height="76" rx="10" fill="#986347"/>
+  <rect x="6" y="10" width="58" height="65" rx="9" fill="url(#clay)" stroke="#9d795e" stroke-width=".6"/>
+  <rect x="1" y="7" width="9" height="68" rx="4" fill="url(#clay)" stroke="#a77b5d" stroke-width=".7"/>
+  <rect x="60" y="7" width="9" height="68" rx="4" fill="url(#clay)" stroke="#a77b5d" stroke-width=".7"/>
+  <rect x="2" y="1" width="66" height="19.5" rx="8" fill="url(#clay)" filter="url(#soft)"/>
+  <g transform="rotate(-10 35.0 32.76)" filter="url(#soft)">
+    <rect x="19.6" y="21.840000000000003" width="30.8" height="21.060000000000002" rx="4" fill="url(#linen)"/>
+  </g>
+</svg>
