@@ -1,11 +1,11 @@
 import type { PieceShape } from '../model/room'
 
 export type FurnitureKind = 'bed' | 'desk' | 'wardrobe' | 'shelf' | 'chair' | 'armchair' | 'plant' | 'side table' | 'cabinet'
-const artwork = new Map<FurnitureKind, HTMLImageElement>()
+const artwork = new Map<FurnitureKind | 'desk-plant', HTMLImageElement>()
 
 /** Load the reference SVGs once; the palette and canvas share the exact same art. */
 export function loadFurniture(): Promise<void[]> {
-  return Promise.all((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table'] as const).map(kind => {
+  return Promise.all((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table', 'cabinet', 'desk-plant'] as const).map(kind => {
     let image = artwork.get(kind)
     if (!image) {
       image = new Image()
@@ -18,12 +18,25 @@ export function loadFurniture(): Promise<void[]> {
 
 /** A name chooses an illustration, never a footprint. */
 export function furnitureKind(label: string): FurnitureKind {
-  return (['bed', 'wardrobe', 'shelf', 'armchair', 'chair', 'desk', 'plant', 'side table'] as const).find(kind => label.toLowerCase().replaceAll('_', ' ').includes(kind)) ?? 'cabinet'
+  const name = label.toLowerCase().replaceAll('_', ' ')
+  if (/nightstand|bedside|side table/.test(name)) return 'side table'
+  if (/bookcase|bookshelf|shelving/.test(name)) return 'shelf'
+  // A desk chair is seating, and a bedside table is not a bed.
+  return (['armchair', 'chair', 'bed', 'wardrobe', 'shelf', 'desk', 'plant'] as const).find(kind => name.includes(kind)) ?? 'cabinet'
 }
 
 export function drawFurniture(ctx: CanvasRenderingContext2D, kind: FurnitureKind, w: number, d: number, shape?: PieceShape) {
   const image = artwork.get(kind)
-  if (!shape && image?.complete && image.naturalWidth) { ctx.drawImage(image, 0, 0, w, d); return }
+  if (!shape && image?.complete && image.naturalWidth) {
+    ctx.drawImage(image, 0, 0, w, d)
+    const plant = artwork.get('desk-plant')
+    if (kind === 'desk' && plant?.complete && plant.naturalWidth) {
+      // Accessories retain their proportions even on a narrow or deep desktop.
+      const size = Math.min(w, d) * .32
+      ctx.drawImage(plant, Math.max(w * .02, w * .14 - size / 2), d * .26 - size / 2, size, size)
+    }
+    return
+  }
   ctx.fillStyle = '#e6dfd3'; ctx.strokeStyle = '#a29480'
   ctx.beginPath()
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2, d / 2, 0, 0, Math.PI * 2)

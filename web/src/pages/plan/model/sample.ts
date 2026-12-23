@@ -17,11 +17,11 @@ export function createRoom(example: boolean): RoomDraft {
     wall_anchor_permissions: [],
     owned_items: example ? [
       { id: 'sample_bed', label: 'Existing bed', w_cm: 144, d_cm: 209, height_cm: 88, mode: 'fixed', placement: { x_cm: 196, y_cm: 291, rotation: 0 } },
-      { id: 'sample_nightstand', label: 'Existing nightstand', w_cm: 40, d_cm: 44, height_cm: 52, mode: 'fixed', placement: { x_cm: 154, y_cm: 453, rotation: 0 } },
-      { id: 'sample_wardrobe', label: 'Existing wardrobe', w_cm: 60, d_cm: 80, height_cm: 190, mode: 'fixed', placement: { x_cm: 0, y_cm: 420, rotation: 0 } },
-      { id: 'sample_dresser', label: 'Existing dresser', w_cm: 45, d_cm: 99, height_cm: 75, mode: 'fixed', placement: { x_cm: 0, y_cm: 316, rotation: 0 } },
-      { id: 'sample_desk', label: 'Existing desk', w_cm: 59, d_cm: 115, height_cm: 75, mode: 'fixed', placement: { x_cm: 281, y_cm: 38, rotation: 0 } },
-      { id: 'sample_chair', label: 'Existing desk chair', w_cm: 54, d_cm: 55, height_cm: 94, mode: 'fixed', placement: { x_cm: 224, y_cm: 76, rotation: 0 } },
+      { id: 'sample_nightstand', label: 'Existing nightstand', w_cm: 40, d_cm: 44, height_cm: 52, mode: 'fixed', placement: { x_cm: 154, y_cm: 453, rotation: 180 } },
+      { id: 'sample_wardrobe', label: 'Existing wardrobe', w_cm: 80, d_cm: 60, height_cm: 190, mode: 'fixed', placement: { x_cm: 0, y_cm: 420, rotation: 270 } },
+      { id: 'sample_dresser', label: 'Existing dresser', w_cm: 99, d_cm: 45, height_cm: 75, mode: 'fixed', placement: { x_cm: 0, y_cm: 316, rotation: 270 } },
+      { id: 'sample_desk', label: 'Existing desk', w_cm: 115, d_cm: 59, height_cm: 75, mode: 'fixed', placement: { x_cm: 281, y_cm: 38, rotation: 90 } },
+      { id: 'sample_chair', label: 'Existing desk chair', w_cm: 55, d_cm: 54, height_cm: 94, mode: 'fixed', placement: { x_cm: 224, y_cm: 76, rotation: 270 } },
     ] : [],
   }
 }
