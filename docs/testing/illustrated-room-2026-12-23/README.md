@@ -30,3 +30,7 @@ After the final nightstand change, all 79 targeted App, room geometry, furniture
 [RoomSketcher window-symbol guidance](https://www.roomsketcher.com/blog/floor-plan-symbols/) describes a thin rectangle with a central line. The final window drawing follows this convention with dark outlines, white fill and matching wall thickness. [Current browser evidence at 100%](window-reference-revision.png). This supersedes the decorative window framing in earlier screenshots. Build, lint and whitespace passed. Visual user approval remains pending.
 
 The user subsequently rejected the thin researched symbol as unreadable. The current rendering uses a 24-pixel illustrative white frame with blue panes and reflection marks; its display thickness projects outward and does not change domain opening dimensions or clearances. Earlier window screenshots are historical, not the current visual state.
+
+## Accepted direction, refined proportions
+
+[Latest window screenshot](windows-refined.png): centred 10-pixel frame, two blue panes, finer outline and restrained reflections. This supersedes the outward-projecting 24-pixel version above. Dennis accepted the design direction and requested these finishing adjustments.
