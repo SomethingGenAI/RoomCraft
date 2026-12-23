@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoomCraft — Material & form studies</title>
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="topbar"><a href="index.html">RoomCraft <span>Material & form studies</span></a><a href="/">Back to planner</a></header>
+  <main>
+    <section id="overview">
+      <div class="intro"><p>200 new directions</p><h1>A different room, by design.</h1><p>Explore furniture, materials and silhouettes. Open any direction to see its complete room and every piece separately.</p></div>
+      <nav class="filters" aria-label="Design series">
+        <button data-family="all" aria-pressed="true">All 200</button>
+        <button data-family="agent-a" aria-pressed="false">Series A / 001–050</button>
+        <button data-family="agent-b" aria-pressed="false">Series B / 051–100</button>
+        <button data-family="agent-c" aria-pressed="false">Series C / 101–150</button>
+        <button data-family="agent-d" aria-pressed="false">Series D / 151–200</button>
+      </nav>
+      <label class="search-label" for="search">Find a design</label>
+      <input id="search" type="search" placeholder="Name or number, e.g. 005" autocomplete="off">
+      <p id="result-count" aria-live="polite"></p>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section id="detail" hidden>
+      <div class="detail-heading"><div><p id="family"></p><h1 id="name"></h1></div><a class="all-link" href="index.html">All 200 directions</a></div>
+      <nav class="view-controls" aria-label="Study view"><a id="room-tab">Complete room</a><a id="furniture-tab">Every piece</a><a id="svg-link" download>Download SVG</a></nav>
+      <div class="scene"><img id="art" alt=""></div>
+      <p id="description"></p>
+      <nav class="pagination" aria-label="Other designs"><a id="previous">Previous</a><span id="position"></span><a id="next">Next</a></nav>
+    </section>
+    <p id="status" role="status">Loading studies…</p>
+  </main>
+  <footer>Design exploration · illustrative room compositions · not verified furnishing plans</footer>
+  <script src="gallery.js"></script>
+</body>
+</html>
