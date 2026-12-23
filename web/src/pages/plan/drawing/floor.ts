@@ -59,18 +59,21 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       const warning = invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`)
       ctx.save(); ctx.translate(X(start.x_cm), Y(start.y_cm)); ctx.rotate(opening.wall * Math.PI / 2)
       const length = opening.width_cm * s
-      // White casing and one uninterrupted glass inset keep the opening quiet.
-      ctx.shadowColor = '#273b4938'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1
-      ctx.fillStyle = '#fffefa'; ctx.strokeStyle = warning ? '#b43f3f' : '#9daeb4'; ctx.lineWidth = 1
-      ctx.beginPath(); ctx.roundRect(0, -8, length, 16, 2); ctx.fill(); ctx.stroke()
-      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0
-      const glass = ctx.createLinearGradient(0, -4, 0, 4)
-      glass.addColorStop(0, '#9cc9dc'); glass.addColorStop(1, '#d6edf5')
-      ctx.fillStyle = glass; ctx.fillRect(3, -4, Math.max(0, length - 6), 8)
-      ctx.strokeStyle = '#85afc0'; ctx.lineWidth = .6
-      ctx.strokeRect(3, -4, Math.max(0, length - 6), 8)
-      ctx.strokeStyle = '#ffffffa0'
-      ctx.beginPath(); ctx.moveTo(4, 2); ctx.lineTo(length - 4, 2); ctx.stroke()
+      // Timber casing and a recessed, neutral glass pane match the room materials.
+      ctx.fillStyle = '#d7b88c'; ctx.strokeStyle = warning ? '#b43f3f' : '#826d53'; ctx.lineWidth = 1
+      ctx.fillRect(0, -6, length, 12); ctx.strokeRect(0, -6, length, 12)
+      ctx.fillStyle = '#f1e0c3'; ctx.fillRect(1, 5, Math.max(0, length - 2), 3)
+      const glass = ctx.createLinearGradient(0, -3, 0, 3)
+      glass.addColorStop(0, '#aebfbd'); glass.addColorStop(1, '#e8efea')
+      ctx.fillStyle = glass; ctx.fillRect(3, -3, Math.max(0, length - 6), 6)
+      ctx.strokeStyle = '#788d88'; ctx.lineWidth = .6
+      ctx.strokeRect(3, -3, Math.max(0, length - 6), 6)
+      ctx.strokeStyle = '#ffffffb0'
+      ctx.beginPath(); ctx.moveTo(4, 1.5); ctx.lineTo(length - 4, 1.5); ctx.stroke()
+      if (opening.width_cm > 140) {
+        ctx.fillStyle = '#d7b88c'; ctx.fillRect(length / 2 - 2, -5, 4, 10)
+        ctx.fillStyle = '#f1e0c3'; ctx.fillRect(length / 2 - 1, -5, 1, 10)
+      }
       ctx.restore()
     } else {
       // Local x follows the wall clockwise; local y points into the room.

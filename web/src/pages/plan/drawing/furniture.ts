@@ -43,20 +43,28 @@ export function drawFurniture(ctx: CanvasRenderingContext2D, kind: FurnitureKind
     const plant = artwork.get('desk-plant')
     if (kind === 'desk' && plant?.complete && plant.naturalWidth) {
       // Accessories retain their proportions even on a narrow or deep desktop.
-      const size = Math.min(w, d) * .32
+      const size = Math.min(w, d) * .42
       ctx.drawImage(plant, Math.max(w * .02, w * .14 - size / 2), d * .26 - size / 2, size, size)
     }
     return
   }
   const surface = ctx.createLinearGradient(0, 0, w * .4, d)
-  surface.addColorStop(0, '#e0e5e4'); surface.addColorStop(.45, '#bdcac9'); surface.addColorStop(1, '#8eaaa9')
-  ctx.fillStyle = surface; ctx.strokeStyle = '#607c7b'
+  surface.addColorStop(0, '#ecd4ae'); surface.addColorStop(.45, '#d9b786'); surface.addColorStop(1, '#bf9462')
+  ctx.fillStyle = surface; ctx.strokeStyle = '#96734d'
   ctx.beginPath()
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2, d / 2, 0, 0, Math.PI * 2)
   else ctx.roundRect(0, 0, w, d, shape === 'rounded' ? Math.min(w, d) * .15 : 1)
   ctx.fill(); ctx.stroke()
+  ctx.save(); ctx.clip(); ctx.lineWidth = .35
+  for (let grain = 3; grain < w; grain += 3.2) {
+    ctx.strokeStyle = Math.round(grain) % 2 ? '#fff1d239' : '#8d5f3230'
+    ctx.beginPath(); ctx.moveTo(grain, 0)
+    ctx.bezierCurveTo(grain + 1.2, d * .3, grain - .8, d * .7, grain + .4, d)
+    ctx.stroke()
+  }
+  ctx.restore()
   const inset = Math.min(2.4, w * .08, d * .08)
-  ctx.strokeStyle = '#f2f5efb8'; ctx.beginPath()
+  ctx.strokeStyle = '#fff1d2b8'; ctx.beginPath()
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2 - inset, d / 2 - inset, 0, 0, Math.PI * 2)
   else ctx.roundRect(inset, inset, w - inset * 2, d - inset * 2, shape === 'rounded' ? Math.min(w, d) * .12 : 0)
   ctx.stroke()
