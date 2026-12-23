@@ -172,3 +172,12 @@ test('international catalogue titles still produce unique shared-schema item IDs
     expect(newElementId(kind)).not.toBe(first)
   }
 })
+
+test('room sides accept 30 metres and reject larger or fractional lengths', () => {
+  const room = createRoom(false)
+  expect(roomIssue(resizeRoom(room, 3000, 3000))).toBe('')
+  for (const value of [0, -1, 3001, 3000.1, NaN, Infinity]) {
+    expect(roomIssue(resizeRoom(room, value, 400))).not.toBe('')
+    expect(roomIssue(resizeRoom(room, 400, value))).not.toBe('')
+  }
+})

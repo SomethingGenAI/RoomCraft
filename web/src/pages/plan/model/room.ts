@@ -11,6 +11,7 @@ export type RoomDraft = Required<Room> & {
 }
 export type Rect = Pick<KeepFreeZone, 'id' | 'label' | 'x_cm' | 'y_cm' | 'w_cm' | 'd_cm'>
 export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture'
+export const MAX_ROOM_SIDE_CM = 3000
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
 
 export function newElementId(kind: string): string {

@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { resizeRoom, roomSize } from '../model/room'
+import { MAX_ROOM_SIDE_CM, resizeRoom, roomSize } from '../model/room'
 import type { RoomDraft } from '../model/room'
 import { roomElementList } from '../model/elements'
 import { pieceDetails, readPiece } from '../model/pieces'
 import type { floorLayout } from '../drawing/floor'
 import { dimensionTargets } from '../drawing/labelLayout'
+import { capMeasurement } from './measurementInput'
 
 type Props = { room: RoomDraft; selected?: string; layout: ReturnType<typeof floorLayout>; onSave: (room: RoomDraft) => void; furnitureOnly?: boolean }
 
@@ -43,8 +44,8 @@ export function DimensionLabels({ room, selected, layout, onSave, furnitureOnly 
       onSubmit={event => { event.preventDefault(); setEditing('') }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEditing('') }}
       onKeyDown={event => { if (event.key === 'Escape') setEditing('') }}>
-      <input autoFocus aria-label={`${target.name} ${piece ? 'width' : 'length'} (cm)`} name="width" type="number" min="1" max="850" step="1" required defaultValue={target.value} />
-      {second !== undefined && <><span>×</span><input aria-label={`${target.name} depth (cm)`} name="depth" type="number" min="1" max="850" step="1" required defaultValue={second} /></>}
+      <input onChange={event => capMeasurement(event.currentTarget)} autoFocus aria-label={`${target.name} ${piece ? 'width' : 'length'} (cm)`} name="width" type="number" min="1" max={piece ? 850 : MAX_ROOM_SIDE_CM} step="1" required defaultValue={target.value} />
+      {second !== undefined && <><span>×</span><input onChange={event => capMeasurement(event.currentTarget)} aria-label={`${target.name} depth (cm)`} name="depth" type="number" min="1" max="850" step="1" required defaultValue={second} /></>}
       <span>cm</span><button type="submit" aria-label="Done editing dimensions">✓</button>
     </form> : <button key={target.id} type="button" className={`dimension-label${piece ? ' piece-label' : ''}`} style={style}
       aria-label={`Edit ${target.name} ${piece ? 'dimensions' : 'length'}`} title="Click to edit in centimetres" onClick={() => setEditing(target.id)}>{target.text}</button>
