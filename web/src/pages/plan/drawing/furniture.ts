@@ -16,7 +16,7 @@ export function loadFurniture(): Promise<void[]> {
   }))
 }
 
-/** Orient the ivory radiator along its longest side without changing its footprint. */
+/** Orient the framed ivory radiator along its longest side without changing its footprint. */
 export function drawRadiator(ctx: CanvasRenderingContext2D, width: number, depth: number) {
   const image = artwork.get('radiator')
   ctx.save()

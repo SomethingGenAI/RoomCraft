@@ -55,25 +55,19 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     const span = wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
     line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#f8f9fc', 11)
     if (opening.kind === 'window') {
-      line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`) ? '#d96868' : '#b8deef', 7)
-      line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#6dacca', 1.5)
       const start = wallRect(room, opening.wall, opening.offset_cm, 0, 0)
+      const warning = invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`)
       ctx.save(); ctx.translate(X(start.x_cm), Y(start.y_cm)); ctx.rotate(opening.wall * Math.PI / 2)
       const length = opening.width_cm * s
-      ctx.fillStyle = '#e9e9e1'; ctx.strokeStyle = '#79898e'; ctx.lineWidth = 1
-      ctx.beginPath(); ctx.roundRect(0, -5, length, 10, 1); ctx.fill(); ctx.stroke()
-      const glass = ctx.createLinearGradient(0, -3, 0, 3)
-      glass.addColorStop(0, '#9cc5d5'); glass.addColorStop(.5, '#e5f5f8'); glass.addColorStop(1, '#bbdce5')
-      ctx.fillStyle = glass; ctx.fillRect(2, -3, Math.max(0, length - 4), 6)
-      ctx.strokeStyle = '#ffffffb0'; ctx.lineWidth = .8
-      ctx.beginPath(); ctx.moveTo(3, -1.5); ctx.lineTo(length - 3, -1.5); ctx.stroke()
-      const panes = Math.max(1, Math.ceil(opening.width_cm / 110))
-      for (let pane = 1; pane < panes; pane++) {
-        const x = length * pane / panes
-        ctx.fillStyle = '#f6f5ee'; ctx.fillRect(x - 1.5, -4, 3, 8)
-        ctx.strokeStyle = '#89999d'; ctx.lineWidth = .6; ctx.strokeRect(x - 1.5, -4, 3, 8)
+      // Crisp double glazing reads as a window at the room's normal zoom.
+      ctx.fillStyle = '#d6eaf2'; ctx.strokeStyle = warning ? '#b43f3f' : '#526b7b'; ctx.lineWidth = 1.5
+      ctx.fillRect(0, -6, length, 12); ctx.strokeRect(0, -6, length, 12)
+      ctx.fillStyle = '#f7fbfd'; ctx.fillRect(1, -5, Math.max(0, length - 2), 2)
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(length, 0); ctx.stroke()
+      if (opening.width_cm >= 100) {
+        ctx.fillStyle = '#edf3f5'; ctx.fillRect(length / 2 - 1.5, -5, 3, 10)
+        ctx.strokeRect(length / 2 - 1.5, -5, 3, 10)
       }
-      ctx.fillStyle = '#f6f3eb'; ctx.fillRect(0, 5, length, 2)
       ctx.restore()
     } else {
       // Local x follows the wall clockwise; local y points into the room.
