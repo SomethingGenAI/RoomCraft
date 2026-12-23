@@ -8,7 +8,7 @@ const icons = {
   door: <><path d="M5 21V3h14v18M5 3l10 3v15H5m7-8h.1"/></>,
   window: <><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></>,
   radiator: <><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14m5-14v14m5-14v14M5 19v2m14-2v2"/></>,
-  reserved: <><path strokeDasharray="3 3" d="M4 4h16v16H4z"/></>,
+  reserved: <><path fill="#f3c6bd" stroke="#a34f45" strokeDasharray="3 3" d="M4 4h16v16H4z"/><path stroke="#a34f45" strokeWidth="1" d="m4 12 8-8M4 18 14 8m-4 12L20 10m-4 10 4-4"/></>,
   trash: <><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 10v7m4-7v7"/></>,
   back: <><path d="m14 6-6 6 6 6"/></>,
   right: <><path d="m9 6 6 6-6 6"/></>,

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 40" preserveAspectRatio="none">
+  <title>Ivory metal radiator</title>
+  <defs>
+    <linearGradient id="body" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".45" stop-color="#f4f1e7"/><stop offset="1" stop-color="#d7d6ca"/></linearGradient>
+    <linearGradient id="rib"><stop stop-color="#d2d0c5"/><stop offset=".3" stop-color="#fafbf5"/><stop offset=".65" stop-color="#fffef9"/><stop offset="1" stop-color="#dedcd1"/></linearGradient>
+    <pattern id="fins" width="14" height="30" patternUnits="userSpaceOnUse"><rect x="1" y="7" width="11" height="24" rx="3.5" fill="url(#rib)"/><path d="M3 9v19" stroke="#fff" stroke-opacity=".7"/></pattern>
+  </defs>
+  <rect x="2" y="3" width="276" height="36" rx="5" fill="#3e5144" opacity=".15"/>
+  <rect x="1" y="1" width="278" height="36" rx="5" fill="url(#body)" stroke="#a9aaa0"/>
+  <rect x="12" y="5" width="256" height="27" rx="2" fill="#d5d3c8"/>
+  <rect x="12" y="5" width="256" height="27" rx="2" fill="url(#fins)"/>
+  <path d="M13 4h253M13 33h253" stroke="#fffef8" stroke-width="2"/>
+  <rect x="3" y="5" width="7" height="27" rx="3" fill="#f5f5ee" stroke="#c6cdc4"/>
+  <rect x="270" y="5" width="7" height="27" rx="3" fill="#f5f5ee" stroke="#c6cdc4"/>
+  <path d="M6 11v14m267-14v14" stroke="#d7dcd3"/>
+</svg>

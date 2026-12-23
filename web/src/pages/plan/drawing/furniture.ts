@@ -1,11 +1,11 @@
 import type { PieceShape } from '../model/room'
 
 export type FurnitureKind = 'bed' | 'desk' | 'wardrobe' | 'shelf' | 'chair' | 'armchair' | 'plant' | 'side table' | 'cabinet'
-const artwork = new Map<FurnitureKind | 'desk-plant', HTMLImageElement>()
+const artwork = new Map<FurnitureKind | 'desk-plant' | 'radiator', HTMLImageElement>()
 
 /** Load the reference SVGs once; the palette and canvas share the exact same art. */
 export function loadFurniture(): Promise<void[]> {
-  return Promise.all((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table', 'cabinet', 'desk-plant'] as const).map(kind => {
+  return Promise.all((['bed', 'desk', 'wardrobe', 'shelf', 'armchair', 'chair', 'plant', 'side table', 'cabinet', 'desk-plant', 'radiator'] as const).map(kind => {
     let image = artwork.get(kind)
     if (!image) {
       image = new Image()
@@ -14,6 +14,17 @@ export function loadFurniture(): Promise<void[]> {
     }
     return image.decode?.().catch(() => {}) ?? Promise.resolve()
   }))
+}
+
+/** Orient the ivory radiator along its longest side without changing its footprint. */
+export function drawRadiator(ctx: CanvasRenderingContext2D, width: number, depth: number) {
+  const image = artwork.get('radiator')
+  ctx.save()
+  if (depth > width) { ctx.translate(width, 0); ctx.rotate(Math.PI / 2) }
+  const length = Math.max(width, depth), thickness = Math.min(width, depth)
+  if (image?.complete && image.naturalWidth) ctx.drawImage(image, 0, 0, length, thickness)
+  else { ctx.fillStyle = '#eceeea'; ctx.fillRect(0, 0, length, thickness) }
+  ctx.restore()
 }
 
 /** A name chooses an illustration, never a footprint. */

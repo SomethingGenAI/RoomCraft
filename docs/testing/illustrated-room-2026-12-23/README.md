@@ -20,3 +20,7 @@ Production build, frontend lint, Ruff check/format (383 files), settings JSON, S
 The full Python suite was attempted with two workers and stopped at 1,749 passed, one skipped and two failures: catalogue acquisition intentionally requires a POSIX platform, and the explanation CLI fixture hit a Windows text-encoding error. Backend, solver, schema and evaluation sources are unchanged. An earlier Python attempt used a stale installed schema; correcting PYTHONPATH to this checkout resolved those import-related failures. No full Python pass is claimed.
 
 After the final nightstand change, all 79 targeted App, room geometry, furniture rendering and 3D marker tests passed; production build and lint passed again.
+
+## Architecture follow-up
+
+[Browser screenshot](radiator-reserved-windows.png) shows the live edited room with ivory radiator channels, window frames and red reserved-area hatching. User-edited furniture positions were preserved. Build, lint and 35 targeted furniture/model tests passed; this is development evidence, not UAT.

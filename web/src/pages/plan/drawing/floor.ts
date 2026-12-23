@@ -1,6 +1,6 @@
 import { editableRects, ownedRects, resizeHandles, roomSize, wallRect } from '../model/room'
 import type { RoomDraft } from '../model/room'
-import { drawFurniture, furnitureKind } from './furniture'
+import { drawFurniture, drawRadiator, furnitureKind } from './furniture'
 import { drawOakFloor } from './materials'
 import { roomIssues } from '../model/validation'
 import { clearanceFields, hasClearances } from '../../furnish/cataloguePreview'
@@ -31,13 +31,16 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   }
   ctx.setLineDash([4, 4])
   for (const zone of room.keep_free_zones) {
-    ctx.fillStyle = invalid.has(zone.id) ? '#d85b5b50' : '#f7eddda6'; ctx.strokeStyle = '#bca074'; ctx.lineWidth = .8
+    const clearance = zone.id.endsWith('_clearance')
+    ctx.fillStyle = invalid.has(zone.id) ? '#d85b5b50' : clearance ? '#f7eddda6' : '#f3c6bdb0'
+    ctx.strokeStyle = invalid.has(zone.id) ? '#b43f3f' : clearance ? '#bca074' : '#a34f45'
+    ctx.lineWidth = clearance ? .8 : 1.8
     ctx.fillRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
     ctx.strokeRect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s)
-    if (!zone.id.endsWith('_clearance')) {
+    if (!clearance) {
       ctx.save(); ctx.beginPath(); ctx.rect(X(zone.x_cm), Y(zone.y_cm), zone.w_cm * s, zone.d_cm * s); ctx.clip()
-      ctx.setLineDash([]); ctx.strokeStyle = '#c6a57588'; ctx.lineWidth = .7
-      for (let offset = -zone.d_cm * s; offset < zone.w_cm * s; offset += 7) {
+      ctx.setLineDash([]); ctx.strokeStyle = invalid.has(zone.id) ? '#b43f3f70' : '#a34f4570'; ctx.lineWidth = 1
+      for (let offset = -zone.d_cm * s; offset < zone.w_cm * s; offset += 9) {
         const x = X(zone.x_cm) + offset, y = Y(zone.y_cm), height = zone.d_cm * s
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + height, y + height); ctx.stroke()
       }
@@ -56,9 +59,22 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#6dacca', 1.5)
       const start = wallRect(room, opening.wall, opening.offset_cm, 0, 0)
       ctx.save(); ctx.translate(X(start.x_cm), Y(start.y_cm)); ctx.rotate(opening.wall * Math.PI / 2)
-      ctx.strokeStyle = '#596975'; ctx.lineWidth = 1.2
-      ctx.strokeRect(0, -4.5, opening.width_cm * s, 9)
-      ctx.beginPath(); ctx.moveTo(opening.width_cm * s / 2, -4.5); ctx.lineTo(opening.width_cm * s / 2, 4.5); ctx.stroke(); ctx.restore()
+      const length = opening.width_cm * s
+      ctx.fillStyle = '#e9e9e1'; ctx.strokeStyle = '#79898e'; ctx.lineWidth = 1
+      ctx.beginPath(); ctx.roundRect(0, -5, length, 10, 1); ctx.fill(); ctx.stroke()
+      const glass = ctx.createLinearGradient(0, -3, 0, 3)
+      glass.addColorStop(0, '#9cc5d5'); glass.addColorStop(.5, '#e5f5f8'); glass.addColorStop(1, '#bbdce5')
+      ctx.fillStyle = glass; ctx.fillRect(2, -3, Math.max(0, length - 4), 6)
+      ctx.strokeStyle = '#ffffffb0'; ctx.lineWidth = .8
+      ctx.beginPath(); ctx.moveTo(3, -1.5); ctx.lineTo(length - 3, -1.5); ctx.stroke()
+      const panes = Math.max(1, Math.ceil(opening.width_cm / 110))
+      for (let pane = 1; pane < panes; pane++) {
+        const x = length * pane / panes
+        ctx.fillStyle = '#f6f5ee'; ctx.fillRect(x - 1.5, -4, 3, 8)
+        ctx.strokeStyle = '#89999d'; ctx.lineWidth = .6; ctx.strokeRect(x - 1.5, -4, 3, 8)
+      }
+      ctx.fillStyle = '#f6f3eb'; ctx.fillRect(0, 5, length, 2)
+      ctx.restore()
     } else {
       // Local x follows the wall clockwise; local y points into the room.
       const start = wallRect(room, opening.wall, opening.offset_cm, 0, 0), r = opening.width_cm * s
@@ -73,14 +89,8 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     }
   }
   for (const radiator of room.obstacles) {
-    ctx.fillStyle = '#f5dcc8'; ctx.strokeStyle = '#cca588'; ctx.lineWidth = 1
-    ctx.beginPath(); ctx.roundRect(X(radiator.x_cm), Y(radiator.y_cm), radiator.w_cm * s, radiator.d_cm * s, 2); ctx.fill(); ctx.stroke()
-    const horizontal = radiator.w_cm >= radiator.d_cm
-    for (let rib = 5; rib < (horizontal ? radiator.w_cm : radiator.d_cm) - 2; rib += 7) {
-      const x = radiator.x_cm, y = radiator.y_cm
-      if (horizontal) line(x + rib, y + 2, x + rib, y + radiator.d_cm - 2, '#cda78b', .8)
-      else line(x + 2, y + rib, x + radiator.w_cm - 2, y + rib, '#cda78b', .8)
-    }
+    ctx.save(); ctx.translate(X(radiator.x_cm), Y(radiator.y_cm))
+    drawRadiator(ctx, radiator.w_cm * s, radiator.d_cm * s); ctx.restore()
   }
   for (const item of ownedRects(room)) {
     if (item.id !== selected) continue
