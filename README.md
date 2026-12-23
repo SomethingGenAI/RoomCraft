@@ -100,7 +100,7 @@ resets the database.
 | `cd api && uv run alembic revision -m "..."` | New migration in `api/migrations/versions/`, written by hand |
 | `npm run build` / `npm run lint` | Type-check, build and lint `web/` |
 | `npm test` | Frontend tests (Vitest + Testing Library, jsdom) |
-| `uv run python -m roomcraft_api.check_llm` | Confirms the Gemini key and configured model IDs |
+| `uv run python -m roomcraft_api.check_llm` | Lists the configured text and embedding models without generating anything. Check every row, including fallbacks. |
 
 | Folder | Contents |
 | --- | --- |
@@ -112,8 +112,24 @@ resets the database.
 | `catalog/`, `eval/` | Legacy catalogue placeholder and separate development/evaluation scripts; final evaluation remains pending |
 
 **Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
-`.env.example` to `.env` and edit it. LLM and embedding work needs `GEMINI_API_KEY` (Google AI
-Studio); model IDs, timeouts, retries and the spend cap are settings, not code. Never commit `.env`.
+`.env.example` to `.env` and edit it. Never commit `.env`. Gemini remains the default
+for generation and always handles embeddings, which require `GEMINI_API_KEY`.
+
+**Optional Bedrock text generation (ROO-158).** Set `AWS_BEARER_TOKEN_BEDROCK` privately.
+With the existing spend limits and `API_USD_TO_EUR` configured, try read-only discovery first.
+
+```sh
+LLM_FAMILY=claude LLM_PLANNING_TIER=budget LLM_INTAKE_TIER=balanced uv run python -m roomcraft_api.check_llm
+```
+
+Use the same settings when launching the API. `LLM_TIER` defaults to `budget` and applies
+unless overridden for a task. Claude also supports `balanced` and `quality`. Explicit
+model IDs take precedence within their family. Existing Gemini prices stay with Gemini.
+Review the per-attempt reserve for both selected models before sending paid requests.
+The [registry](api/src/roomcraft_api/llm_tiers.json) records routes and prices for
+`eu-central-1`. Preview a refresh with `uv run python -m roomcraft_api.llm_prices`
+using AWS Pricing credentials. Add `--write` to update the file. Discovery alone
+does not confirm that an account can invoke a model.
 
 **Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
 `snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its

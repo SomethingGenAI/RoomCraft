@@ -1,4 +1,4 @@
-"""Run the planning agent on the dev set with the real model. Calls Gemini (costs a little).
+"""Run the planning agent on the dev set with the real model. Uses paid model calls.
 
     uv run python eval/agent_planning_dev.py --case dev-p01     # one case: the first live run
     uv run python eval/agent_planning_dev.py                    # all dev cases
@@ -62,6 +62,7 @@ class CaseResult:
     agent_rounds: int
     model_calls: int
     first_proposal_rejected: bool | None
+    answering_models: list[str] = field(default_factory=list)
     resolved_by: list[str] = field(default_factory=list)
     tool_rejections: list[str] = field(default_factory=list)
     total_cents: int | None = None
@@ -127,6 +128,7 @@ def run_case(
         cost_eur=str(result.ledger_eur),
         agent_rounds=len(outcome.agent_rounds),
         model_calls=sum(len(r.llm_results) for r in outcome.agent_rounds),
+        answering_models=[call.model for r in outcome.agent_rounds for call in r.llm_results],
         first_proposal_rejected=(attempts[0].result.status != "verified") if attempts else None,
         resolved_by=[a.resolved_by for a in attempts[1:]],
         tool_rejections=[x for r in outcome.agent_rounds for x in r.rejections],
@@ -174,30 +176,37 @@ def main() -> int:
         if not cases:
             print("no matching case", file=sys.stderr)
             return 2
+    if args.out and args.out.exists():
+        parser.error("Choose a new output file to preserve previous results")
     client = make_llm_client(settings)
     results: list[CaseResult] = []
-    for case in cases:
-        result = run_case(case, rooms[str(case["room"])], client)
-        results.append(result)
-        print(
-            f"{result.id:8} {result.status:22} rounds={result.agent_rounds} "
-            f"calls={result.model_calls} {result.elapsed_s:6.1f}s {result.cost_eur:>8} EUR "
-            f"resolved_by={result.resolved_by} reason={result.reason[:60]}"
-        )
+    try:
+        for case in cases:
+            result = run_case(case, rooms[str(case["room"])], client)
+            results.append(result)
+            print(
+                f"{result.id:8} {result.status:22} rounds={result.agent_rounds} "
+                f"calls={result.model_calls} {result.elapsed_s:6.1f}s {result.cost_eur:>8} EUR "
+                f"resolved_by={result.resolved_by} reason={result.reason[:60]}"
+            )
+    finally:
+        client.close()
     summary = summarise(results)
     print(json.dumps(summary, indent=2))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "prompt": f"agent_system.v{settings.agent_prompt_version}",
-            "temperature": settings.llm_temperature,
+            "family": settings.llm_family,
+            "tier": settings.llm_planning_tier or settings.llm_tier,
             "plan_time_limit_s": settings.plan_time_limit_s,
-            "model": settings.llm_model,
-            "fallback_model": settings.llm_fallback_model,
+            "model": client.models.primary,
+            "fallback_model": client.models.fallback,
             "summary": summary,
             "cases": [asdict(r) for r in results],
         }
-        args.out.write_text(json.dumps(payload, indent=2) + "\n")
+        with args.out.open("x", encoding="utf-8") as output:
+            output.write(json.dumps(payload, indent=2) + "\n")
     errors = sum(r.status == "agent_unavailable" for r in results)
     return 1 if results and errors == len(results) else 0
 

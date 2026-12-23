@@ -1,0 +1,110 @@
+{
+  "models": {
+    "eu.anthropic.claude-haiku-5-5": {
+      "family": "claude",
+      "pricing_name": "Claude Haiku 5.5",
+      "route": "eu",
+      "forced_tool_choice": true,
+      "accepts_temperature": false,
+      "usd_per_mtok_input": "0.1100000000",
+      "usd_per_mtok_output": "0.5500000000",
+      "price_fetched": "2026-12-22"
+    },
+    "eu.anthropic.claude-sonnet-5-5": {
+      "family": "claude",
+      "pricing_name": "Claude Sonnet 5.5",
+      "route": "eu",
+      "forced_tool_choice": false,
+      "accepts_temperature": false,
+      "usd_per_mtok_input": "2.2000000000",
+      "usd_per_mtok_output": "11.0000000000",
+      "price_fetched": "2026-12-22"
+    },
+    "eu.anthropic.claude-opus-5-5": {
+      "family": "claude",
+      "pricing_name": "Claude Opus 5.5",
+      "route": "eu",
+      "forced_tool_choice": false,
+      "accepts_temperature": false,
+      "usd_per_mtok_input": "4.4000000000",
+      "usd_per_mtok_output": "22.0000000000",
+      "price_fetched": "2026-12-22"
+    },
+    "gemini-3.8-flash": {
+      "family": "gemini",
+      "route": "google",
+      "forced_tool_choice": true
+    },
+    "gemini-3.1-flash-lite": {
+      "family": "gemini",
+      "route": "google",
+      "forced_tool_choice": true
+    },
+    "global.openai.gpt-5.6-luna": {
+      "family": "gpt",
+      "pricing_name": "OpenAI GPT-5.6 Luna",
+      "route": "global",
+      "forced_tool_choice": true,
+      "accepts_temperature": false,
+      "usd_per_mtok_input": "0.2000000000",
+      "usd_per_mtok_output": "1.2000000000",
+      "price_fetched": "2026-12-22"
+    },
+    "global.openai.gpt-5.6-terra": {
+      "family": "gpt",
+      "pricing_name": "OpenAI GPT-5.6 Terra",
+      "route": "global",
+      "forced_tool_choice": true,
+      "accepts_temperature": false,
+      "usd_per_mtok_input": "2.0000000000",
+      "usd_per_mtok_output": "12.0000000000",
+      "price_fetched": "2026-12-22"
+    },
+    "global.openai.gpt-5.6-sol": {
+      "family": "gpt",
+      "pricing_name": "OpenAI GPT-5.6 Sol",
+      "route": "global",
+      "forced_tool_choice": true,
+      "accepts_temperature": false,
+      "usd_per_mtok_input": "5.0000000000",
+      "usd_per_mtok_output": "30.0000000000",
+      "price_fetched": "2026-12-22"
+    }
+  },
+  "tiers": {
+    "gemini": {
+      "budget": {
+        "primary": "gemini-3.8-flash",
+        "fallback": null
+      }
+    },
+    "claude": {
+      "budget": {
+        "primary": "eu.anthropic.claude-haiku-5-5",
+        "fallback": "eu.anthropic.claude-sonnet-5-5"
+      },
+      "balanced": {
+        "primary": "eu.anthropic.claude-sonnet-5-5",
+        "fallback": "eu.anthropic.claude-haiku-5-5"
+      },
+      "quality": {
+        "primary": "eu.anthropic.claude-opus-5-5",
+        "fallback": "eu.anthropic.claude-sonnet-5-5"
+      }
+    },
+    "gpt": {
+      "budget": {
+        "primary": "global.openai.gpt-5.6-luna",
+        "fallback": "global.openai.gpt-5.6-terra"
+      },
+      "balanced": {
+        "primary": "global.openai.gpt-5.6-terra",
+        "fallback": "global.openai.gpt-5.6-luna"
+      },
+      "quality": {
+        "primary": "global.openai.gpt-5.6-sol",
+        "fallback": "global.openai.gpt-5.6-terra"
+      }
+    }
+  }
+}

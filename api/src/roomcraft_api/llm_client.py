@@ -22,6 +22,7 @@ from typing import Any, Literal
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import MIN_ATTEMPT_S, Settings, get_settings
 from .llm_messages import Contents, GenerationConfig, Message, Usage
+from .llm_tiers import Task
 
 logger = logging.getLogger(__name__)
 
@@ -96,17 +97,17 @@ def plan_cost_ledger(settings: Settings) -> PlanCostLedger:
     )
 
 
-def attempt_cost_eur(usage: Usage, settings: Settings) -> Decimal | None:
+def attempt_cost_eur(usage: Usage, settings: Settings, model: str) -> Decimal | None:
     """Cost of one answered attempt from reported usage, or None when it is unknown.
 
     The provider sent no usage when every count is 0: that is unknown, not free. Thinking tokens are
     billed as output; tool-use prompt tokens as input. Cached tokens are charged at the full
     input price, which can only overestimate.
     """
-    prices = (settings.llm_price_input_eur_per_mtok, settings.llm_price_output_eur_per_mtok)
-    if None in prices or usage.prompt_tokens == 0:
+    prices = settings.model_prices_eur(model)
+    if prices is None or usage.prompt_tokens == 0:
         return None
-    input_price, output_price = (Decimal(str(price)) for price in prices)
+    input_price, output_price = prices
     input_tokens = usage.prompt_tokens + usage.tool_use_prompt_tokens
     output_tokens = usage.output_tokens + usage.thinking_tokens
     return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
@@ -167,12 +168,14 @@ class LLMClient[Payload](ABC):
         self,
         settings: Settings | None = None,
         *,
+        task: Task = "planning",
         retry_delay_s: float = 1.0,
         cooldown_s: float | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.settings = settings or get_settings()
+        self.models = self.settings.models_for(task)
         self._retry_delay_s = retry_delay_s
         if cooldown_s is None:
             cooldown_s = self.settings.llm_primary_cooldown_s
@@ -224,8 +227,8 @@ class LLMClient[Payload](ABC):
 
         While the primary cools down after a failure, the fallback goes first.
         """
-        primary = model or self.settings.llm_model
-        fallback = self.settings.llm_fallback_model
+        primary = model or self.models.primary
+        fallback = self.models.fallback
         if not fallback or fallback == primary:
             return [primary]
         return [fallback, primary] if self.is_cooling_down(primary) else [primary, fallback]
@@ -258,7 +261,7 @@ class LLMClient[Payload](ABC):
         self._ensure_ready()  # missing credentials are a local LLMConfigError, not a rejection
         bound = self._attempt_bound() if ledger is not None else None
         failed: list[Attempt] = []
-        primary = model or self.settings.llm_model
+        primary = model or self.models.primary
         models = self.models_in_order(model)
         if models[0] != primary:
             logger.info("llm_primary_cooling_down purpose=%s model=%s", purpose, primary)
@@ -312,7 +315,7 @@ class LLMClient[Payload](ABC):
                 message, finish_reason, usage = self._parse(response)
                 if ledger is not None and ticket is not None:
                     try:
-                        ledger.settle(ticket, attempt_cost_eur(usage, self.settings))
+                        ledger.settle(ticket, attempt_cost_eur(usage, self.settings, model_id))
                     except ApiCostLimit:
                         # The overrun stays charged, so the next reservation is refused and no
                         # further call is sent. This answer is already paid for: keep it.
@@ -348,7 +351,7 @@ class LLMClient[Payload](ABC):
                     result.usage.thinking_tokens,
                 )
                 return result
-            if model_id != self.settings.llm_fallback_model and self._cooldown_s > 0:
+            if model_id != self.models.fallback and self._cooldown_s > 0:
                 self._cooling_until[model_id] = self._clock() + self._cooldown_s
         raise LLMUnavailableError(failed)
 

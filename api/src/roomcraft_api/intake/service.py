@@ -219,7 +219,7 @@ def _log(
     record = {
         "event": "wish_intake",
         "prompt_version": version,
-        "model": calls[-1].model if calls else settings.llm_model,
+        "model": calls[-1].model if calls else settings.models_for("intake").primary,
         "model_calls": requests,
         "latency_ms": elapsed_ms,
         "model_latency_ms": sum(call.latency_ms for call in calls),

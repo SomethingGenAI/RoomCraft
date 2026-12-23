@@ -1,5 +1,24 @@
 # Decisions
 
+## 22 December 2026 — optional Bedrock text generation ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Implemented on the feature branch. Team review and a default decision are pending.
+Proposed interface owners remain Akshat Tandon (A) and Ishani Budhwar (B).
+
+Gemini remains the default. Selecting the Claude family routes text generation through
+Bedrock Converse using an explicit API key. The draft's `LLM_PROVIDER` variable does
+not activate Bedrock. Intake and planning can use different tiers. The shared client
+still owns retries, deadlines, cooldown and spend reservations. The answering model's
+price settles each successful attempt. Unknown usage keeps the reservation.
+Embeddings, agent tools, prompts and the solver and verification flow are unchanged.
+
+The four Claude profiles were listed in Frankfurt on 22 December. This confirms
+discovery only. The AWS account check returned `NOT_AVAILABLE` for the Haiku 4.5
+agreement, so the budget fallback still needs a separate invocation check. GPT and Nova remain
+outside the active registry pending validation of their request options and access.
+Changing the default requires a fresh comparison against Gemini on both development
+sets and team approval. The [test plan](roo-158-plan.md) describes the checks.
+
 ## 19 December 2026 — provider-neutral text generation ([ROO-157](https://linear.app/roomcraft/issue/ROO-157))
 
 Implemented on the feature branch. Proposed interface owners are Akshat Tandon (A)

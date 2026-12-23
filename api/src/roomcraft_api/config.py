@@ -8,6 +8,8 @@ from typing import Annotated, Literal
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from .llm_tiers import Task, Tier, TierModels, load_tiers
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MIN_ATTEMPT_S = 10.0  # Minimum usable Gemini generation window, not a startup delay.
 
@@ -25,7 +27,13 @@ class Settings(BaseSettings):
     # Neon direct (non-pooler) URL; use for migrations. Falls back to database_url locally.
     database_url_unpooled: str | None = None
     gemini_api_key: SecretStr | None = None
-    llm_model: str = "gemini-3.8-flash"
+    aws_bearer_token_bedrock: SecretStr | None = None
+    aws_region: str = "eu-central-1"
+    llm_family: str = "gemini"
+    llm_tier: Tier = "budget"
+    llm_intake_tier: Tier | None = None
+    llm_planning_tier: Tier | None = None
+    llm_model: str = Field(default_factory=lambda: load_tiers().tiers["gemini"]["budget"].primary)
     llm_fallback_model: str | None = None
     embedding_model: str = "gemini-embedding-2"
     # This adapter requires the confirmed multimodal model revision, not an alias alone.
@@ -81,7 +89,7 @@ class Settings(BaseSettings):
     llm_thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
     # Bound the complete serialized generation input, including tools/history/system text.
     llm_max_input_bytes: int = Field(default=32768, gt=0, le=131072)
-    # Prices for cost logging (K6); cost is logged as unknown while these are unset.
+    # Legacy Gemini prices. Bedrock prices are per model in llm_tiers.json.
     llm_price_input_eur_per_mtok: float | None = None
     llm_price_output_eur_per_mtok: float | None = None
     wish_intake_prompt_version: str = "v2"
@@ -101,6 +109,36 @@ class Settings(BaseSettings):
     # labelled as such (team decision, docs/decisions.md). It never marks a photo licensed
     # and is refused unless the app is password-protected.
     photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
+
+    def models_for(self, task: Task) -> TierModels:
+        tier = self.llm_intake_tier if task == "intake" else self.llm_planning_tier
+        return load_tiers().select(
+            self.llm_family, tier or self.llm_tier, self.llm_model, self.llm_fallback_model
+        )
+
+    @model_validator(mode="after")
+    def _validate_model_choices(self) -> "Settings":
+        self.models_for("planning")
+        self.models_for("intake")
+        return self
+
+    def model_prices_eur(self, model: str) -> tuple[Decimal, Decimal] | None:
+        """EUR per million tokens for the answering model. Never assume currency parity."""
+        info = load_tiers().models.get(model)
+        if info is not None and info.family != self.llm_family:
+            return None
+        if self.llm_family == "gemini":
+            incoming = self.llm_price_input_eur_per_mtok
+            outgoing = self.llm_price_output_eur_per_mtok
+            if incoming is None or outgoing is None:
+                return None
+            return Decimal(str(incoming)), Decimal(str(outgoing))
+        rate = self.api_usd_to_eur
+        if info is None or rate is None:
+            return None
+        if info.usd_per_mtok_input is None or info.usd_per_mtok_output is None:
+            return None
+        return info.usd_per_mtok_input * rate, info.usd_per_mtok_output * rate
 
     @field_validator("embedding_dimensions")
     @classmethod
@@ -122,7 +160,9 @@ class Settings(BaseSettings):
             raise ValueError("PHOTO_DISPLAY_MODE=classroom_demo requires APP_ACCESS_PASSWORD")
         return self
 
-    @field_validator("gemini_api_key", "app_access_password", mode="before")
+    @field_validator(
+        "gemini_api_key", "aws_bearer_token_bedrock", "app_access_password", mode="before"
+    )
     @classmethod
     def _empty_key_is_unset(cls, value: object) -> object:
         """`GEMINI_API_KEY=` copied from .env.example means no key, not an empty one."""

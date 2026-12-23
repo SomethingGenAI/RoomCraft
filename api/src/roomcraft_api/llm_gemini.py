@@ -24,6 +24,7 @@ from .llm_messages import (
     ToolSpec,
     Usage,
 )
+from .llm_tiers import Task
 
 # HTTP codes that mean "service unavailable right now", so retrying or falling back can help.
 # Slow codes cost a full timeout each, so they go straight to the fallback model.
@@ -276,6 +277,7 @@ class GeminiClient(LLMClient[GeminiRequest]):
         self,
         settings: Settings | None = None,
         *,
+        task: Task = "planning",
         client: genai.Client | None = None,
         retry_delay_s: float = 1.0,
         cooldown_s: float | None = None,
@@ -283,7 +285,12 @@ class GeminiClient(LLMClient[GeminiRequest]):
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         super().__init__(
-            settings, retry_delay_s=retry_delay_s, cooldown_s=cooldown_s, sleep=sleep, clock=clock
+            settings,
+            task=task,
+            retry_delay_s=retry_delay_s,
+            cooldown_s=cooldown_s,
+            sleep=sleep,
+            clock=clock,
         )
         self._client_lock = Lock()
         self._client = client

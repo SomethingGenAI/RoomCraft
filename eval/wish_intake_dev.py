@@ -1,4 +1,4 @@
-"""Score a wish-intake prompt version on the dev set. Calls Gemini (costs a little).
+"""Score a wish-intake prompt version on the dev set. Uses paid model calls.
 
     uv run python eval/wish_intake_dev.py            # prompt version from settings
     uv run python eval/wish_intake_dev.py --version v2
@@ -202,6 +202,7 @@ class RecordingLLM:
     def __init__(self, llm: JsonLLM) -> None:
         self._llm = llm
         self.last_text: str | None = None
+        self.answering_models: list[str] = []
 
     def generate_json(
         self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
@@ -209,6 +210,7 @@ class RecordingLLM:
         self.last_text = None
         result = self._llm.generate_json(prompt, schema, ledger=ledger)
         self.last_text = result.text
+        self.answering_models.append(result.model)
         return result
 
 
@@ -254,8 +256,11 @@ def main() -> int:
     result = score(run_case(case, intake, recorder) for case in cases)
     print(report(result))
     print(
-        f"prompt {settings.wish_intake_prompt_version}, model {settings.llm_model}, "
-        f"temperature {settings.llm_temperature}"
+        f"prompt {settings.wish_intake_prompt_version}, family {settings.llm_family}, "
+        f"tier {settings.llm_intake_tier or settings.llm_tier}, "
+        f"model {settings.models_for('intake').primary}, "
+        f"configured temperature {settings.llm_temperature}, "
+        f"answering models {recorder.answering_models}"
     )
     if not result.usable:
         print("unusable run: every request failed", file=sys.stderr)
