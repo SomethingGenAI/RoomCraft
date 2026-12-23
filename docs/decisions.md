@@ -1,5 +1,101 @@
 # Decisions
 
+## 23 December 2026: import InCallDesigns for PR #85 (Dennis request)
+
+Imported Dennis's supplied frontend changes and screenshots into the existing
+draft color studio: Trace, Stack, Dock, Float, Shelf, Vista and Focus join the ten
+original designs. Each has a palette, welcome artwork and planner arrangement;
+the originals remain available in a collapsed section. Vista retains the
+`incall-studio` ID for saved designs and CSV compatibility. Existing local
+persistence, Undo/Redo, CSV loading and per-design downloads remain in use.
+
+The seven supplied WebP assets are used only as welcome/picker artwork. The 22
+supplied screenshots are preserved in `docs/screenshots/color-studio/incall/`
+as visual references, not newly captured validation or verified furnishing plans.
+Earlier validation claims supplied with the files remain attributed to those
+earlier log rows. Current import checks are recorded separately. This remains a
+draft design experiment; team visual review is pending.
+
+## 13 December 2026: personal design library and revised timber collection (Dennis request)
+
+Your designs stores named snapshots in browser localStorage through the validated
+CSV contract. The sample-sized plus tile captures colors, component overrides,
+base and layout; saved tiles restore them through existing undo history. Multiple
+snapshots can be exported or deleted. Storage failure is reported without a
+success claim. Clearing browser storage removes this local library.
+
+The last five timber samples were revised after Dennis rejected the first visual
+direction: bright backgrounds, RoomCraft blue/tan or restrained sage accents,
+consistent sans-serif type and unframed room photography. Thick faux-wood frames,
+decorative grain, dark headers and novelty image shapes were removed. The first
+five sample definitions and layouts are unchanged. Existing IDs remain loadable.
+
+## 13 December 2026: portable design samples and clipboard prompt (Dennis request)
+
+Each of the ten design cards can download a named CSV without changing the
+current design. The existing validated loader restores its layout and colors.
+A clipboard button supplies an external design-agent prompt with the supported
+CSV contract, known layout IDs and theme tokens. Copy confirmation follows a
+successful clipboard write; denied access exposes selectable text instead.
+This is a user-operated design handoff, with no product agent or backend changes.
+
+## 13 December 2026: five additional timber designs (Dennis request)
+
+The draft studio now has ten samples. The five additional original RoomCraft
+variations are Oaklight (light oak and linen), Walnut (dark walnut and brass),
+Japandi (pale wood and olive), Cabin (pine and forest green) and Midcentury
+(honey teak and mustard). They reuse the existing photograph; wood-like grain
+is limited to narrow CSS decorative edges. They use the existing persistence,
+history, CSV and reset behavior. Desktop/mobile screenshots checked; visual
+team review remains open. PR #85 stays draft and unmerged with its existing
+review requests, assignee and labels.
+
+## 13 December 2026: five selectable design samples (Dennis request)
+
+The draft color studio now offers five complete RoomCraft design interpretations
+above its color controls: Air ([Apple](https://www.apple.com/mac/)), Gallery
+([Samsung](https://www.samsung.com/uk/lifestyle-tvs/)), Habitat
+([Muuto](https://www.muuto.com/)), Grid
+([Vitsœ](https://www.vitsoe.com/us/about/good-design)) and Atelier
+([Aesop](https://www.aesop.com/)). These are original local CSS variations using
+RoomCraft's existing photograph, not copied brand assets or fonts. They change
+palette, typography, welcome composition and control shapes. The room editor's
+geometry and verification behavior remain unchanged.
+
+Selecting a sample saves its ID and colors locally and clears component overrides;
+Undo restores the previous state. Palette changes retain the selected layout;
+Main/PR80 reset removes it. CSV export/import preserves the sample ID. No new
+dependencies, services or backend process. Proposed for visual review only;
+PR #85 stays a draft stacked on PR #80.
+
+## 13 December 2026: local color studio experiment on PR #80 (Dennis request)
+
+Implemented for review in a separate draft stacked on PR #80; do not merge without
+the team's visual decision. Edit Colors enables click/tap selection with a green
+outline; right-click also selects a component. Component CSS selectors preserve
+colors when matching controls appear again. Background, text, border, outline and
+SVG colors can be edited independently, alongside the global theme tokens.
+The floating studio supports dragging, resizing, Undo/Redo, five persistent recent
+colors and CSV export/import. Colors are stored only in this browser, separately
+from room/plan state. CSV loading accepts only supported selectors/properties and
+validated colors. Arbitrary palettes are experiments, not accessibility approval.
+
+PR80 reset restores that draft's defaults and removes component overrides. Main
+reset uses the actual eight changed Main stylesheets from commit
+`2527c57ea052dc43e5f21c4edb23f16d59923407`, captured with paths and commit in
+`web/src/components/main-color-snapshot.json`; only color-related declarations are
+applied. New PR80-only colored surfaces are neutralized for the Main palette.
+PR80's layout and font remain in place. Refresh this snapshot intentionally if
+the comparison baseline moves.
+
+The supplied Pinterest collage contains 26 visible palette groups / 129 swatches.
+Fifteen readable HEX labels are transcribed; the remaining entries are measured
+screenshot pixels with recorded coordinates, clearly labelled as samples rather
+than asserted original HEX codes. Higher-resolution originals are still needed
+to confirm unreadable printed codes. Original palette swatches remain immutable.
+This changes visual preview only; planning, verification, catalogue and budget
+decisions are unaffected. Only the Vite UI was started, without a backend.
+
 ## 12 December 2026: access-side markers in Furnish (Dennis request)
 
 PR #63's selected-item front arrow and access-side markers also appear in step 5,
