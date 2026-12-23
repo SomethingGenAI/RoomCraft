@@ -25,8 +25,9 @@ from roomcraft_api.planning_routes import (
     get_clock,
     get_plan_client,
     get_producer_factory,
+    request_data,
 )
-from roomcraft_schema import CatalogueItem, PlanResponse, SolveLimits
+from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse, SolveLimits
 from roomcraft_solver.placement import solve_layout
 
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
@@ -60,6 +61,40 @@ def body(**changes: object) -> dict[str, object]:
     }
     data.update(changes)
     return data
+
+
+@pytest.mark.parametrize(
+    "wish,profile",
+    [
+        ("I want a desk and a bed with access only on the left side.", "single_left"),
+        ("I need access to the bed from the right.", "single_right"),
+        ("I only need access to one side of my bed.", "single_left"),
+        ("Put the bed on the right wall.", "catalogue_default"),
+        ("Don't change bed access to left.", "catalogue_default"),
+        ("Is bed access: left possible?", "catalogue_default"),
+    ],
+)
+def test_only_explicit_bed_access_selects_a_profile(wish: str, profile: str) -> None:
+    request = PlanRequest.model_validate(body(wishes=[wish], destination={"postal_code": "80331"}))
+    assert request_data(request, check_policy()).destination.bed_access_profile == profile
+
+
+def test_bed_access_edit_and_explicit_destination_precedence() -> None:
+    _, plan, _ = make_real_candidate()
+    request = PlanRequest.model_validate(
+        body(
+            wishes=["Bed access: left."],
+            destination={"postal_code": "80331"},
+            previous={"plan": plan, "change_request": "Bed access: right."},
+        )
+    )
+    assert request_data(request, check_policy()).destination.bed_access_profile == "single_right"
+    request.previous.change_request = "Bed access: both."
+    assert (
+        request_data(request, check_policy()).destination.bed_access_profile == "catalogue_default"
+    )
+    request.destination.bed_access_profile = "single_right"
+    assert request_data(request, check_policy()).destination.bed_access_profile == "single_right"
 
 
 @pytest.fixture
@@ -194,7 +229,7 @@ class RecordingLedgerModel(LedgerModel):
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
         config = kwargs.get("config")
-        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)
 
 
@@ -220,6 +255,37 @@ def test_edit_keeps_the_pinned_position_and_reoffers_earlier_products(
     assert next(i for i in result.plan.items if i.id == pin).pinned  # type: ignore[union-attr]
     prompt = model.system_prompts[0]
     assert "Change to the current plan: a calmer look" in prompt and '"earlier": true' in prompt
+
+
+def test_either_side_keeps_a_pinned_right_access_bed(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    destination = {
+        "postal_code": "80331",
+        "fulfilment_mode": "self_transport",
+        "pickup_store_id": "ikea_de_066",
+    }
+    request = body(destination=destination, wishes=["Bed access: right."])
+    plan = PlanResponse.model_validate(http.post("/api/plans", json=request).json()).plan
+    assert plan
+    items = [i for i in plan.items if isinstance(i, CatalogueItem)]
+    bed = next(
+        i for i in items if i.snapshot.right_clearance_cm == 80 and not i.snapshot.left_clearance_cm
+    )
+    rescript([i.product_id for i in items], search=False)
+    result = PlanResponse.model_validate(
+        edit(
+            http,
+            plan.model_dump(mode="json"),
+            [bed.id],
+            destination=destination,
+            wishes=["Bed access: either."],
+        )
+    )
+    assert result.plan
+    pinned = next(i for i in result.plan.items if i.id == bed.id)
+    assert isinstance(pinned, CatalogueItem) and pinned.pinned and pinned.snapshot == bed.snapshot
 
 
 def test_edit_takes_prices_from_the_catalogue_not_from_the_browser(
@@ -406,7 +472,7 @@ def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.Monke
     from pydantic import SecretStr
 
     from roomcraft_api import planning_routes
-    from roomcraft_api.llm_client import GeminiClient
+    from roomcraft_api.llm_gemini import GeminiClient
 
     settings = SETTINGS.model_copy(update={"gemini_api_key": SecretStr("test-key")})
     application = FastAPI()
@@ -452,6 +518,40 @@ class CheaperDeskInterpreter:
             used_fallback=False,
             finish_reason="STOP",
         )
+
+
+def test_cheaper_desk_preserves_unpinned_bed_access_after_manual_check(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    request = body(wishes=["Bed access: either."], destination={"postal_code": "80331"})
+    _, source, _ = make_real_candidate()
+    draft = source.model_dump(include={"id", "room_id", "room_revision"})
+    draft["items"] = [
+        dict(id="bed", source="catalogue", product_id="ikea_40395245", priority=1),
+        dict(id="desk", source="catalogue", product_id="ikea_69416884", priority=2),
+    ]
+    draft["placements"] = [
+        dict(item="bed", x_cm=0, y_cm=135, rotation=0),
+        dict(item="desk", x_cm=280, y_cm=40, rotation=0),
+    ]
+    checked = http.post("/api/plans/check", json={"request": request, "candidate": draft})
+    before = PlanResponse.model_validate(checked.json()).plan
+    assert before
+    bed = next(i for i in before.items if i.id == "bed")
+    assert isinstance(bed, CatalogueItem) and not bed.pinned
+    assert (bed.snapshot.left_clearance_cm, bed.snapshot.right_clearance_cm) == (0, 80)
+
+    app.dependency_overrides[get_plan_client] = lambda: CheaperDeskInterpreter("desk")
+    request["previous"] = {
+        "plan": before.model_dump(mode="json"),
+        "change_request": "a cheaper desk",
+    }
+    result = PlanResponse.model_validate(http.post("/api/plans", json=request).json())
+    assert result.status == "verified" and result.plan, result.reason
+    after = {i.id: i for i in result.plan.items if isinstance(i, CatalogueItem)}
+    assert after["bed"] == bed
+    assert after["desk"].product_id == "ikea_90493955"
 
 
 @pytest.mark.parametrize("blocked", [None, "pinned", "passed", "forged_price", "wrong_item"])

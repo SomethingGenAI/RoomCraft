@@ -15,7 +15,9 @@ MIN_ATTEMPT_S = 10.0  # Minimum usable Gemini generation window, not a startup d
 class Settings(BaseSettings):
     # Env files are read from the repo root, so commands work from any directory.
     model_config = SettingsConfigDict(
-        env_file=(REPO_ROOT / ".env", REPO_ROOT / ".env.local"), extra="ignore"
+        env_file=(REPO_ROOT / ".env", REPO_ROOT / ".env.local"),
+        extra="ignore",
+        hide_input_in_errors=True,
     )
 
     # Later env files win: .env.local (written by `neon env pull`) overrides .env.
@@ -62,7 +64,7 @@ class Settings(BaseSettings):
     plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
     plan_edit_time_limit_s: float = Field(default=60, gt=0, le=60, allow_inf_nan=False)
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
-    agent_prompt_version: int = Field(default=2, ge=1)
+    agent_prompt_version: int = Field(default=6, ge=1)
     plan_max_candidates: int = Field(default=200, ge=1, le=1000)
     # Extra candidates for all recovery revisions together; the first solve keeps its
     # full allowance and the complete planning request still shares one deadline.

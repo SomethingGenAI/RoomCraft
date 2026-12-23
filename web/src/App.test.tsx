@@ -845,8 +845,8 @@ test('3D view toggles with the 2D plan and keeps the room unchanged', async () =
   expect(screen.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('button', { name: 'Zoom in' })).toBeDisabled()
   expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument()
-  // jsdom has no WebGL, so the view explains that instead of failing.
-  expect(await screen.findByText(/The 3D view needs WebGL/)).toBeInTheDocument()
+  // jsdom has no WebGL. Allow the lazy 3D import to load on slower test machines.
+  expect(await screen.findByText(/The 3D view needs WebGL/, {}, { timeout: 15000 })).toBeInTheDocument()
   expect(screen.getByText(/Drag a piece to move it, or drop one from the library/)).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: '2D' }))
   expect(screen.getByRole('img', { name: /Floor plan:/ })).toHaveAttribute('aria-label', geometry)

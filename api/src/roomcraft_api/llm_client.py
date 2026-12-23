@@ -1,72 +1,33 @@
-"""Gemini text client with a connection fallback (ROO-95, ROO-97).
+"""Text generation with per-attempt cost accounting and a connection fallback.
 
-Models come from settings (see .env.example):
+``LLMClient.generate`` enforces request limits across all attempts. Each provider
+translates a single attempt and classifies failures.
+Only the application dispatcher may run tools.
 
-- ``LLM_MODEL`` (gemini-3.8-flash) answers every chat task first (proposal section 7).
-- ``LLM_FALLBACK_MODEL`` (gemini-3.1-flash-lite) is used only when the primary model cannot be
-  reached (team choice, ROO-97). A slow failure (timeout, HTTP 408/504) switches to it at
-  once to avoid another full ``LLM_TIMEOUT_S`` wait on the same model. A fast
-  "busy" failure (network error, HTTP 429/500/502/503) is first retried up to
-  ``LLM_MAX_RETRIES`` times with a short backoff. It is never used because an answer was wrong
-  or malformed; callers validate output with Pydantic and handle that separately.
-- The section 7 Pro model (after two failed revision rounds) is chosen by the orchestrator, not
-  here: it passes ``model=...`` for that call. It has no setting until its ID is confirmed.
-
-Each call returns which model answered, token usage and latency, for the cost split (ROO-98)
-and the K6 request log. Prompts, answers and the API key are never logged.
-
-Embeddings are not done here: the catalogue retrieval (PR #19/#29) has its own embedding
-provider. Both reserve from the same ``PlanCostLedger`` (ROO-109, api_cost.py) when the caller
-passes one: before **every** attempt here, including busy retries and the fallback model, the
-client reserves ``LLM_ATTEMPT_RESERVE_EUR``. A known cost (usage and prices) settles the
-reservation; a failed call or missing usage keeps it, because the provider may still bill.
-When the ledger refuses, no request is sent (``LLMSpendLimitError``).
-
-Every attempt is bounded by the configured timeout, any smaller caller timeout and, when given,
-the time left until ``deadline`` (``time.monotonic()``). If that leaves less than
-``MIN_ATTEMPT_S`` for generation, the client refuses before reserving spend or starting a retry
-backoff (``LLMDeadlineError``). A timeout caused by shortening an attempt to the request's
-deadline says nothing about the model, so it neither tries the fallback nor starts a cooldown.
-
-After the primary model fails (it timed out or stayed busy), it cools down for
-``LLM_PRIMARY_COOLDOWN_S`` seconds (default 60): calls go to the fallback first, so an outage
-does not cost one timeout per agent turn (K6). The primary is still tried if the fallback fails.
-
-Automatic function calling is always off (Tutorial 07: the model only proposes tool calls).
-The SDK would otherwise run Python callables passed as tools by itself, bypassing the
-orchestrator's whitelist dispatcher, argument checks, revision limit and cost log.
+Retry busy connections with backoff. A full timeout goes straight to the fallback.
+If the request deadline shortened the timeout, stop without penalising the model.
+Never retry malformed output here. Callers validate it separately.
 """
 
 from __future__ import annotations
 
-import importlib
-import json
 import logging
 import time
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from threading import Lock
-from typing import Any
-
-from google import genai
-from google.genai import errors, types
-from pydantic_core import to_jsonable_python
+from typing import Any, Literal
 
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import MIN_ATTEMPT_S, Settings, get_settings
+from .llm_messages import Contents, GenerationConfig, Message, Usage
 
 logger = logging.getLogger(__name__)
 
-# HTTP codes that mean "service unavailable right now", so retrying or falling back can help.
-# Slow codes cost a full timeout each, so they go straight to the fallback model.
-SLOW_HTTP_CODES = frozenset({408, 504})
-BUSY_HTTP_CODES = frozenset({429, 500, 502, 503})
-RETRYABLE_HTTP_CODES = SLOW_HTTP_CODES | BUSY_HTTP_CODES
-
 
 class LLMConfigError(RuntimeError):
-    """The client cannot be built, e.g. GEMINI_API_KEY is missing."""
+    """The provider configuration is missing or invalid."""
 
 
 class LLMRequestError(RuntimeError):
@@ -87,7 +48,7 @@ class LLMUnavailableError(RuntimeError):
     def __init__(self, attempts: list[Attempt]) -> None:
         self.attempts = attempts
         summary = ", ".join(f"{a.model}: {a.error}" for a in attempts)
-        super().__init__(f"No Gemini model reachable after {len(attempts)} attempts ({summary})")
+        super().__init__(f"No model reachable after {len(attempts)} attempts ({summary})")
 
     @property
     def requests_sent(self) -> int:
@@ -138,7 +99,7 @@ def plan_cost_ledger(settings: Settings) -> PlanCostLedger:
 def attempt_cost_eur(usage: Usage, settings: Settings) -> Decimal | None:
     """Cost of one answered attempt from reported usage, or None when it is unknown.
 
-    Gemini sent no usage when every count is 0: that is unknown, not free. Thinking tokens are
+    The provider sent no usage when every count is 0: that is unknown, not free. Thinking tokens are
     billed as output; tool-use prompt tokens as input. Cached tokens are charged at the full
     input price, which can only overestimate.
     """
@@ -160,22 +121,14 @@ class Attempt:
 
 
 @dataclass(frozen=True)
-class Usage:
-    """Token counts as reported by Gemini. Thinking tokens are billed as output."""
-
-    prompt_tokens: int = 0
-    cached_tokens: int = 0
-    output_tokens: int = 0
-    thinking_tokens: int = 0
-    tool_use_prompt_tokens: int = 0
-
-
-@dataclass(frozen=True)
 class LLMResult:
-    """A call that reached a model. ``response`` keeps the raw SDK object for function calls.
+    """A call that reached a model. ``response`` keeps the raw SDK object for evidence.
 
-    ``finish_reason`` is e.g. "STOP", "MAX_TOKENS" (cut off) or "SAFETY" (blocked). Only "STOP"
-    means a complete answer; callers still validate the content with Pydantic.
+    ``finish_reason`` is normalised across providers: "STOP" (complete), "MAX_TOKENS" (cut
+    off), "SAFETY" (blocked) or the provider's own value. Only "STOP" means a complete
+    answer; callers still validate the content with Pydantic.
+
+    ``assistant_message`` holds the proposed calls and any state needed for the next turn.
     """
 
     text: str | None
@@ -187,128 +140,39 @@ class LLMResult:
     finish_reason: str | None = None
     prompt_id: str | None = None  # e.g. "agent_system.v1": evidence of which version ran
     failed_attempts: list[Attempt] = field(default_factory=list)
-    response: Any = None
+    response: Any = field(default=None, repr=False)
+    assistant_message: Message | None = None
 
 
-def _exception_classes(name: str) -> tuple[type[BaseException], ...]:
-    """``name`` from httpx2 and httpx, whichever is installed.
+@dataclass(frozen=True)
+class PreparedRequest[Payload]:
+    """A request translated for one provider.
 
-    google-genai sends requests with httpx2, a fork whose exceptions are not httpx subclasses;
-    httpx is only a dev dependency here. Both are checked, as the SDK itself does, and neither
-    is imported unconditionally, so a deployment without dev packages still starts.
+    ``size_bytes`` is checked against LLM_MAX_INPUT_BYTES. ``timeout_s`` is the caller's
+    shorter per-call timeout, or None for the client default (LLM_TIMEOUT_S).
     """
-    classes: list[type[BaseException]] = []
-    for module_name in ("httpx2", "httpx"):
-        try:
-            module = importlib.import_module(module_name)
-        except ImportError:
-            continue
-        cls = getattr(module, name, None)
-        if isinstance(cls, type) and issubclass(cls, BaseException):
-            classes.append(cls)
-    return tuple(classes)
+
+    payload: Payload
+    size_bytes: int
+    timeout_s: float | None = None
 
 
-_TRANSPORT_ERRORS = (*_exception_classes("TransportError"), TimeoutError, ConnectionError)
-_TIMEOUT_ERRORS = (*_exception_classes("TimeoutException"), TimeoutError)
+class LLMClient[Payload](ABC):
+    """Retries, fallback, cooldown, deadlines and spend accounting for every provider.
 
-
-def _is_retryable(exc: Exception) -> bool:
-    if isinstance(exc, errors.APIError):
-        return exc.code in RETRYABLE_HTTP_CODES
-    return isinstance(exc, _TRANSPORT_ERRORS)
-
-
-def _is_slow(exc: Exception) -> bool:
-    """A failure that already used up the timeout; retrying the same model wastes K6 time."""
-    if isinstance(exc, errors.APIError):
-        return exc.code in SLOW_HTTP_CODES
-    return isinstance(exc, _TIMEOUT_ERRORS)
-
-
-def _describe(exc: Exception) -> str:
-    if isinstance(exc, errors.APIError):
-        return f"HTTP {exc.code} {exc.status or ''}".strip()
-    return type(exc).__name__
-
-
-def _usage_from(response: object) -> Usage:
-    meta = getattr(response, "usage_metadata", None)
-    if meta is None:
-        return Usage()
-
-    def count(name: str) -> int:
-        return int(getattr(meta, name, None) or 0)
-
-    return Usage(
-        prompt_tokens=count("prompt_token_count"),
-        cached_tokens=count("cached_content_token_count"),
-        output_tokens=count("candidates_token_count"),
-        thinking_tokens=count("thoughts_token_count"),
-        tool_use_prompt_tokens=count("tool_use_prompt_token_count"),
-    )
-
-
-def _text_from(response: object) -> str | None:
-    """Answer text from the first candidate's text parts, skipping thoughts and tool calls.
-
-    Reading ``response.text`` instead makes the SDK warn on every function-call turn.
+    Build once and reuse. Subclasses implement the hooks below for one SDK.
     """
-    candidates = getattr(response, "candidates", None) or []
-    content = getattr(candidates[0], "content", None) if candidates else None
-    parts = getattr(content, "parts", None) or []
-    texts = [p.text for p in parts if getattr(p, "text", None) and not getattr(p, "thought", None)]
-    return "".join(texts) if texts else None
-
-
-def _finish_reason_from(response: object) -> str | None:
-    candidates = getattr(response, "candidates", None) or []
-    reason = getattr(candidates[0], "finish_reason", None) if candidates else None
-    if reason is None:
-        return None
-    return str(getattr(reason, "value", reason))
-
-
-_NO_AFC = types.AutomaticFunctionCallingConfig(disable=True, maximum_remote_calls=None)
-
-
-def without_automatic_function_calling(
-    config: types.GenerateContentConfig | dict[str, Any] | None,
-) -> types.GenerateContentConfig:
-    """Copy of ``config`` with automatic function calling forced off, whatever the caller set."""
-    if isinstance(config, types.GenerateContentConfig):
-        base = config
-    else:
-        base = types.GenerateContentConfig.model_validate(config or {})
-    return base.model_copy(update={"automatic_function_calling": _NO_AFC})
-
-
-def _with_timeout(
-    config: types.GenerateContentConfig, timeout_s: float
-) -> types.GenerateContentConfig:
-    """``config`` with this request's HTTP timeout; the SDK applies it over the client default."""
-    options = (config.http_options or types.HttpOptions()).model_copy(
-        update={"timeout": int(timeout_s * 1000)}
-    )
-    return config.model_copy(update={"http_options": options})
-
-
-class GeminiClient:
-    """Calls Gemini with retries and the connection fallback. Build once and reuse."""
 
     def __init__(
         self,
         settings: Settings | None = None,
         *,
-        client: genai.Client | None = None,
         retry_delay_s: float = 1.0,
         cooldown_s: float | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.settings = settings or get_settings()
-        self._client = client
-        self._client_lock = Lock()
         self._retry_delay_s = retry_delay_s
         if cooldown_s is None:
             cooldown_s = self.settings.llm_primary_cooldown_s
@@ -317,34 +181,43 @@ class GeminiClient:
         self._clock = clock
         self._cooling_until: dict[str, float] = {}
 
-    @property
-    def client(self) -> genai.Client:
-        # Sync planning requests may reach an unused shared client concurrently.
-        with self._client_lock:
-            if self._client is None:
-                key = self.settings.gemini_api_key
-                if key is None or not key.get_secret_value():
-                    raise LLMConfigError("GEMINI_API_KEY is not set (see .env.example).")
-                # SDK retries stay off; the generation loop owns retries and accounting.
-                self._client = genai.Client(
-                    api_key=key.get_secret_value(),
-                    http_options=types.HttpOptions(
-                        timeout=int(self.settings.llm_timeout_s * 1000),
-                        retry_options=types.HttpRetryOptions(attempts=1),
-                    ),
-                )
-            return self._client
+    @staticmethod
+    @abstractmethod
+    def configuration_error(settings: Settings) -> str | None:
+        """Return a missing credential message without opening a transport."""
+
+    @abstractmethod
+    def _prepare(
+        self, contents: Contents, config: GenerationConfig | None
+    ) -> PreparedRequest[Payload]:
+        """Translate the request. Must not send anything or need credentials."""
+
+    @abstractmethod
+    def _ensure_ready(self) -> None:
+        """Build the SDK client; raise LLMConfigError when credentials are missing."""
+
+    @abstractmethod
+    def _send(self, prepared: PreparedRequest[Payload], model: str, timeout_s: float) -> object:
+        """Send one request within the shared attempt timeout."""
+
+    @abstractmethod
+    def _parse(self, response: object) -> tuple[Message | None, str | None, Usage]:
+        """Return the assistant turn, finish reason and token usage."""
+
+    @abstractmethod
+    def _classify_error(self, exc: Exception) -> tuple[Literal["slow", "busy", "rejected"], str]:
+        """Return the failure kind and a safe log label without request content."""
+
+    @abstractmethod
+    def available_models(self) -> set[str]:
+        """List model IDs without sending a generation request."""
+
+    @abstractmethod
+    def close(self) -> None:
+        """Close an initialized SDK transport; an unused client needs no construction."""
 
     def is_cooling_down(self, model: str) -> bool:
         return self._clock() < self._cooling_until.get(model, float("-inf"))
-
-    def close(self) -> None:
-        """Close an initialized SDK transport; an unused client needs no construction."""
-        with self._client_lock:
-            client = self._client
-            self._client = None
-            if client is not None:
-                client.close()
 
     def models_in_order(self, model: str | None = None) -> list[str]:
         """Primary model (or the override), then the connection fallback if it differs.
@@ -359,10 +232,10 @@ class GeminiClient:
 
     def generate(
         self,
-        contents: types.ContentListUnionDict,
+        contents: Contents,
         *,
         purpose: str,
-        config: types.GenerateContentConfig | dict[str, Any] | None = None,
+        config: GenerationConfig | None = None,
         model: str | None = None,
         prompt_id: str | None = None,
         ledger: PlanCostLedger | None = None,
@@ -376,60 +249,13 @@ class GeminiClient:
         LLMDeadlineError means the effective attempt window was too short or the request's
         ``deadline`` (``time.monotonic()``) cut an attempt short.
         """
-        safe_config = without_automatic_function_calling(config)
-        if self.settings.llm_thinking_level is not None:
-            safe_config = safe_config.model_copy(
-                update={
-                    "thinking_config": types.ThinkingConfig(
-                        thinking_level=types.ThinkingLevel(self.settings.llm_thinking_level.upper())
-                    )
-                }
-            )
-        # Preserve caller tools/thought signatures, but callers cannot expand output/spend.
-        safe_config = safe_config.model_copy(
-            update={
-                "max_output_tokens": min(
-                    safe_config.max_output_tokens or self.settings.llm_max_output_tokens,
-                    self.settings.llm_max_output_tokens,
-                ),
-                "candidate_count": 1,
-                "http_options": (safe_config.http_options or types.HttpOptions()).model_copy(
-                    update={"retry_options": types.HttpRetryOptions(attempts=1)}
-                ),
-            }
-        )
-        # The SDK converts Python tool declarations to schemas before sending. Count that
-        # schema too, without executing the callable or enabling automatic function calls.
-        size_config = safe_config.model_copy(
-            update={
-                "tools": [
-                    types.Tool(
-                        function_declarations=[
-                            types.FunctionDeclaration.from_callable_with_api_option(
-                                api_option="GEMINI_API", callable=tool
-                            )
-                        ]
-                    )
-                    if callable(tool)
-                    else tool
-                    for tool in safe_config.tools or []
-                ]
-            }
-        )
-        raw = json.dumps(
-            to_jsonable_python(
-                {"contents": contents, "config": size_config},
-                exclude_none=True,
-                bytes_mode="base64",
-            ),
-            ensure_ascii=False,
-        ).encode("utf-8")
-        if len(raw) > self.settings.llm_max_input_bytes:
+        prepared = self._prepare(contents, config)
+        if prepared.size_bytes > self.settings.llm_max_input_bytes:
             raise LLMRequestError("Generation input exceeds LLM_MAX_INPUT_BYTES", requests_sent=0)
         cap_s = self.settings.llm_timeout_s
-        if safe_config.http_options.timeout is not None:
-            cap_s = min(cap_s, safe_config.http_options.timeout / 1000)
-        sdk = self.client  # a missing key is a local LLMConfigError, not a rejected request
+        if prepared.timeout_s is not None:
+            cap_s = min(cap_s, prepared.timeout_s)
+        self._ensure_ready()  # missing credentials are a local LLMConfigError, not a rejection
         bound = self._attempt_bound() if ledger is not None else None
         failed: list[Attempt] = []
         primary = model or self.settings.llm_model
@@ -443,36 +269,34 @@ class GeminiClient:
                     self._attempt_timeout(cap_s, deadline, delay, purpose, failed)
                     self._sleep(delay)
                 timeout_s = self._attempt_timeout(cap_s, deadline, 0.0, purpose, failed)
-                call_config = _with_timeout(safe_config, timeout_s)
                 ticket = self._reserve(ledger, bound, purpose, failed)
                 started = time.monotonic()
                 try:
-                    response = sdk.models.generate_content(
-                        model=model_id, contents=contents, config=call_config
-                    )
+                    response = self._send(prepared, model_id, timeout_s)
                 except Exception as exc:
                     if ledger is not None and ticket is not None:
                         ledger.settle(ticket, None)  # the provider may still bill: keep it
-                    if not _is_retryable(exc):
+                    kind, error = self._classify_error(exc)
+                    if kind == "rejected":
                         logger.warning(
                             "llm_rejected purpose=%s model=%s error=%s",
                             purpose,
                             model_id,
-                            _describe(exc),
+                            error,
                         )
                         raise LLMRequestError(
                             f"{model_id} rejected the request: {exc}",
                             requests_sent=len(failed) + 1,
                         ) from exc
-                    failed.append(Attempt(model=model_id, error=_describe(exc)))
+                    failed.append(Attempt(model=model_id, error=error))
                     logger.warning(
                         "llm_retryable purpose=%s model=%s attempt=%d error=%s",
                         purpose,
                         model_id,
                         attempt + 1,
-                        _describe(exc),
+                        error,
                     )
-                    if _is_slow(exc):
+                    if kind == "slow":
                         if timeout_s < cap_s:
                             # Our own shortened limit ran out: the budget is gone, and the
                             # model is not known to be slow, so no fallback and no cooldown.
@@ -485,7 +309,7 @@ class GeminiClient:
                         break  # next model now; no second timeout on this one
                     continue
                 self._cooling_until.pop(model_id, None)
-                usage = _usage_from(response)
+                message, finish_reason, usage = self._parse(response)
                 if ledger is not None and ticket is not None:
                     try:
                         ledger.settle(ticket, attempt_cost_eur(usage, self.settings))
@@ -498,16 +322,17 @@ class GeminiClient:
                             model_id,
                         )
                 result = LLMResult(
-                    text=_text_from(response),
+                    text=message.text if message else None,
                     model=model_id,
                     purpose=purpose,
                     usage=usage,
                     latency_s=time.monotonic() - started,
                     used_fallback=model_id != primary,
-                    finish_reason=_finish_reason_from(response),
+                    finish_reason=finish_reason,
                     prompt_id=prompt_id,
                     failed_attempts=list(failed),
                     response=response,
+                    assistant_message=message,
                 )
                 logger.info(
                     "llm_call purpose=%s prompt=%s model=%s fallback=%s finish=%s latency_s=%.2f "
@@ -578,18 +403,18 @@ class GeminiClient:
 
 
 class LedgerBoundClient:
-    """A GeminiClient view that charges every call to one ledger; shares cooldown state."""
+    """An LLMClient view that charges every call to one ledger; shares cooldown state."""
 
-    def __init__(self, client: GeminiClient, ledger: PlanCostLedger) -> None:
+    def __init__(self, client: LLMClient, ledger: PlanCostLedger) -> None:
         self.client = client
         self.ledger = ledger
 
     def generate(
         self,
-        contents: types.ContentListUnionDict,
+        contents: Contents,
         *,
         purpose: str,
-        config: types.GenerateContentConfig | dict[str, Any] | None = None,
+        config: GenerationConfig | None = None,
         model: str | None = None,
         prompt_id: str | None = None,
         deadline: float | None = None,
