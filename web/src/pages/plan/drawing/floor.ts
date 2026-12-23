@@ -59,12 +59,27 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       const warning = invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`)
       ctx.save(); ctx.translate(X(start.x_cm), Y(start.y_cm)); ctx.rotate(opening.wall * Math.PI / 2)
       const length = opening.width_cm * s
-      // RoomSketcher's plan convention: an enclosed rectangle with a central rail.
-      // Match the wall thickness so the window is part of the wall, not a floating bar.
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, -4.5, length, 9)
-      ctx.strokeStyle = warning ? '#b43f3f' : '#3b3d40'; ctx.lineWidth = 1.4
-      ctx.strokeRect(0, -4.5, length, 9)
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(length, 0); ctx.stroke()
+      // Illustrative frame projects outward so the glass stays visible beside radiators.
+      // Its display thickness does not change the measured opening or clearance.
+      const frameTop = -19, frameDepth = 24, inset = Math.min(4, length / 8)
+      ctx.shadowColor = '#263d5040'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1
+      ctx.fillStyle = '#f9faf7'; ctx.strokeStyle = warning ? '#b43f3f' : '#596d7b'; ctx.lineWidth = 1.8
+      ctx.beginPath(); ctx.roundRect(0, frameTop, length, frameDepth, 1.5); ctx.fill(); ctx.stroke()
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0
+      const paneCount = length >= 35 ? 2 : 1
+      const paneWidth = Math.max(0, (length - inset * (paneCount + 1)) / paneCount)
+      const glass = ctx.createLinearGradient(0, frameTop + 4, 0, 1)
+      glass.addColorStop(0, '#7db7d2'); glass.addColorStop(1, '#c2e2ee')
+      for (let pane = 0; pane < paneCount; pane++) {
+        const x = inset + pane * (paneWidth + inset)
+        ctx.fillStyle = glass; ctx.fillRect(x, frameTop + 4, paneWidth, 16)
+        ctx.strokeStyle = '#6e9aaf'; ctx.lineWidth = .8; ctx.strokeRect(x, frameTop + 4, paneWidth, 16)
+        ctx.save(); ctx.beginPath(); ctx.rect(x, frameTop + 4, paneWidth, 16); ctx.clip()
+        ctx.strokeStyle = '#ffffff88'; ctx.lineWidth = 3
+        ctx.beginPath(); ctx.moveTo(x + paneWidth * .28, frameTop + 18); ctx.lineTo(x + paneWidth * .28 + 12, frameTop + 6); ctx.stroke()
+        ctx.restore()
+      }
+      ctx.fillStyle = '#d7dee0'; ctx.fillRect(1, 3, Math.max(0, length - 2), 2)
       ctx.restore()
     } else {
       // Local x follows the wall clockwise; local y points into the room.
