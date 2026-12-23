@@ -2,18 +2,21 @@
 
 import sys
 
-from google import genai
-
 from .config import get_settings
+from .llm_client import LLMConfigError
+from .llm_factory import make_llm_client
 
 
 def main() -> int:
     settings = get_settings()
-    if settings.gemini_api_key is None:
-        print("GEMINI_API_KEY is not set (see .env.example).")
+    client = make_llm_client(settings)
+    try:
+        available = client.available_models()
+    except LLMConfigError as error:
+        print(error)
         return 1
-    client = genai.Client(api_key=settings.gemini_api_key.get_secret_value())
-    available = {m.name.removeprefix("models/") for m in client.models.list()}
+    finally:
+        client.close()
     for model in filter(
         None, [settings.llm_model, settings.llm_fallback_model, settings.embedding_model]
     ):

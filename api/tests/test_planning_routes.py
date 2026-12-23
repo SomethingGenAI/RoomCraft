@@ -229,7 +229,7 @@ class RecordingLedgerModel(LedgerModel):
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
         config = kwargs.get("config")
-        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)
 
 
@@ -472,7 +472,7 @@ def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.Monke
     from pydantic import SecretStr
 
     from roomcraft_api import planning_routes
-    from roomcraft_api.llm_client import GeminiClient
+    from roomcraft_api.llm_gemini import GeminiClient
 
     settings = SETTINGS.model_copy(update={"gemini_api_key": SecretStr("test-key")})
     application = FastAPI()

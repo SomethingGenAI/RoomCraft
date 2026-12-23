@@ -32,7 +32,7 @@ from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import REPO_ROOT, get_settings
 from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction
 from roomcraft_api.intake.service import IntakeFailed, run_intake
-from roomcraft_api.llm import GeminiJsonLLM, JsonLLM, LLMError, LLMResult
+from roomcraft_api.llm import JsonLLM, LLMError, LLMResult, ProviderJsonLLM
 from roomcraft_schema import CatalogueFile
 
 DEV_SET = Path(__file__).parent / "dev" / "wish_intake.jsonl"
@@ -241,7 +241,7 @@ def main() -> int:
     settings = get_settings()
     if args.version:
         settings = settings.model_copy(update={"wish_intake_prompt_version": args.version})
-    recorder = RecordingLLM(GeminiJsonLLM(settings))
+    recorder = RecordingLLM(ProviderJsonLLM(settings))
     # Offline dev run: categories come from the checked-in catalogue file, not the database.
     catalogue_path = REPO_ROOT / settings.catalogue_path
     catalogue = CatalogueFile.model_validate_json(catalogue_path.read_bytes())

@@ -52,7 +52,7 @@ function boxMesh(solid: Solid, state: 'normal' | 'selected' | 'conflict'): THREE
   const geometry = solidGeometry(size[0], size[1], size[2], solid.shape)
   const mesh = new THREE.Mesh(geometry, material)
   if (state !== 'normal' && solid.kind !== 'reserved') {
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: state === 'conflict' ? CONFLICT : SELECTED }))
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 30), new THREE.LineBasicMaterial({ color: state === 'conflict' ? CONFLICT : SELECTED }))
     edges.userData = { outline: true }
     mesh.add(edges)
   }
