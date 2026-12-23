@@ -1,5 +1,15 @@
 # Illustrated room browser checks - 23 December 2026
 
+## Current PR screenshots
+
+- [Final desktop](final-desktop.png)
+- [Final room detail](final-room.png)
+
+These show the live user-edited, unverified draft, including a custom round piece and repositioned furniture. They demonstrate the final warm-white canvas, slim blue-glass windows, narrower radiator art, red reserved-area hatching and wood custom pieces. They are visual development evidence, not a verified layout or UAT result. Production build, lint and all 79 targeted UI/model/artwork tests passed on the final implementation before this screenshot commit.
+
+## Earlier development evidence
+
+
 Automated checks on the authored 17 square metre example, with one floor plant added through the palette. These are development screenshots, not measured-room, physical-fit or UAT evidence.
 
 - [Desktop](desktop.png): lighter oak floor, furniture SVGs without number markers, storage facing into the room. The selected dresser points right.
