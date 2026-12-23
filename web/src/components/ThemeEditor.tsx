@@ -9,6 +9,7 @@ import { mainColorCommit, mainColorStyles } from './mainColorStyles'
 import { isHex, mainColors, paletteTheme, palettes, pr80, tokens, type Colors, type Token } from './themePalettes'
 import './theme-editor.css'
 import './design-presets.css'
+import './incall.css'
 
 const storageKey = 'roomcraft.color-studio.v2'
 type Config = { colors: Colors; base: 'pr80' | 'main'; overrides: Overrides; design?: DesignId }

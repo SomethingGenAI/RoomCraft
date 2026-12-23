@@ -1,6 +1,6 @@
 import { pr80, type Colors } from './themePalettes'
 
-export const designPresets = [
+export const classicDesigns = [
   {
     id: 'air', name: 'Air', description: 'White space. Big type. A clear blue button.', inspiration: 'Apple', source: 'https://www.apple.com/mac/',
     colors: { ...pr80, paper: '#f5f5f7', ink: '#1d1d1f', muted: '#626267', line: '#dedee3', accent: '#0066cc', 'accent-dark': '#004e9c', 'accent-soft': '#e9f2ff', 'accent-line': '#c5d9f2', 'surface-tan': '#f0f3f8', 'on-dark': '#ffffff', highlight: '#d9e8ff', 'highlight-shadow': '#bad5f5' } satisfies Colors,
@@ -42,6 +42,44 @@ export const designPresets = [
     colors: { ...pr80, paper: '#fdfbf7', ink: '#303d40', muted: '#71604c', line: '#d9c19e', accent: '#385968', 'accent-dark': '#263e49', 'accent-soft': '#f4ecdf', 'accent-line': '#c8a772', 'surface-tan': '#f4ecdf', 'on-dark': '#fff3df', highlight: '#dfb864', 'highlight-shadow': '#c69a43' } satisfies Colors,
   },
 ] as const
+const neutral: Colors = {
+  ...pr80, paper: '#fafafb', ink: '#202126', muted: '#595c66', line: '#e2e3e7',
+  'surface-tan': '#f4f5f7', 'on-dark': '#ffffff', 'highlight-shadow': '#c6cad1',
+}
+
+// Vista keeps the original studio ID so saved designs and CSV files still load.
+export const inCallDesigns = [
+  {
+    id: 'incall-trace', name: 'Trace', description: 'Compact tools · List',
+    colors: { ...pr80, paper: '#ffffff', ink: '#19201e', muted: '#57615f', line: '#e2e7e5', accent: '#202925', 'accent-dark': '#080d0a', 'accent-soft': '#eff3f1', 'accent-line': '#c6d1cc', 'surface-tan': '#f8faf9', 'on-dark': '#ffffff', highlight: '#e2ebe6', 'highlight-shadow': '#b6c7bf' } satisfies Colors,
+  },
+  {
+    id: 'incall-stack', name: 'Stack', description: 'Side navigation · Tiles',
+    colors: { ...pr80, paper: '#fafafa', ink: '#21202b', muted: '#615f70', line: '#e4e4eb', accent: '#6241c3', 'accent-dark': '#462593', 'accent-soft': '#f0ebff', 'accent-line': '#d5ccf7', 'surface-tan': '#f6f5fc', 'on-dark': '#ffffff', highlight: '#e5dbff', 'highlight-shadow': '#d5ccf7' } satisfies Colors,
+  },
+  {
+    id: 'incall-dock', name: 'Dock', description: 'Bottom toolbar · Wide canvas',
+    colors: { ...pr80, paper: '#ffffff', ink: '#202327', muted: '#5e646a', line: '#e0e3e7', accent: '#282b31', 'accent-dark': '#121419', 'accent-soft': '#edeff2', 'accent-line': '#ccd1d8', 'surface-tan': '#f6f7f8', 'on-dark': '#ffffff', highlight: '#d6fa70', 'highlight-shadow': '#b5e04a' } satisfies Colors,
+  },
+  {
+    id: 'incall-float', name: 'Float', description: 'Separate panels · Soft mint',
+    colors: { ...pr80, paper: '#f3f6f5', ink: '#182f2b', muted: '#53655f', line: '#dce5e1', accent: '#156451', 'accent-dark': '#104938', 'accent-soft': '#e3f5ef', 'accent-line': '#c3e3d6', 'surface-tan': '#f2f8f6', 'on-dark': '#ffffff', highlight: '#bdeada', 'highlight-shadow': '#97d3bf' } satisfies Colors,
+  },
+  {
+    id: 'incall-shelf', name: 'Shelf', description: 'Furniture below the plan',
+    colors: { ...neutral, accent: '#a42656', 'accent-dark': '#811d43', 'accent-soft': '#fceaf0', 'accent-line': '#efd2dd', highlight: '#f9cfdf' },
+  },
+  {
+    id: 'incall-studio', name: 'Vista', description: 'Light tools · Large tiles',
+    colors: { ...neutral, accent: '#435333', 'accent-dark': '#29351e', 'accent-soft': '#ebf1e6', 'accent-line': '#d3dfca', highlight: '#dcebd0' },
+  },
+  {
+    id: 'incall-focus', name: 'Focus', description: 'Measurements first · Tools on the right',
+    colors: { ...neutral, accent: '#00675d', 'accent-dark': '#004d45', 'accent-soft': '#def6f0', 'accent-line': '#bfded9', highlight: '#b3eddc' },
+  },
+] as const
+
+export const designPresets = [...classicDesigns, ...inCallDesigns] as const
 export type DesignId = typeof designPresets[number]['id']
 export function isDesignId(value: unknown): value is DesignId {
   return designPresets.some(preset => preset.id === value)

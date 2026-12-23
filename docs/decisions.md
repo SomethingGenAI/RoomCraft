@@ -1,5 +1,21 @@
 # Decisions
 
+## 23 December 2026: import InCallDesigns for PR #85 (Dennis request)
+
+Imported Dennis's supplied frontend changes and screenshots into the existing
+draft color studio: Trace, Stack, Dock, Float, Shelf, Vista and Focus join the ten
+original designs. Each has a palette, welcome artwork and planner arrangement;
+the originals remain available in a collapsed section. Vista retains the
+`incall-studio` ID for saved designs and CSV compatibility. Existing local
+persistence, Undo/Redo, CSV loading and per-design downloads remain in use.
+
+The seven supplied WebP assets are used only as welcome/picker artwork. The 22
+supplied screenshots are preserved in `docs/screenshots/color-studio/incall/`
+as visual references, not newly captured validation or verified furnishing plans.
+Earlier validation claims supplied with the files remain attributed to those
+earlier log rows. Current import checks are recorded separately. This remains a
+draft design experiment; team visual review is pending.
+
 ## 13 December 2026: personal design library and revised timber collection (Dennis request)
 
 Your designs stores named snapshots in browser localStorage through the validated

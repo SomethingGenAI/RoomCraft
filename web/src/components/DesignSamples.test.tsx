@@ -35,7 +35,7 @@ test('each sample downloads its own loadable CSV without applying it', async () 
   render(<DesignSamples onChoose={onChoose} />)
   for (const preset of designPresets) fireEvent.click(screen.getByRole('button', { name: `Download ${preset.name} CSV` }))
   expect(filenames).toEqual(designPresets.map(preset => `roomcraft-${preset.id}.csv`))
-  expect(blobs).toHaveLength(10)
+  expect(blobs).toHaveLength(designPresets.length)
   for (const [index, blob] of blobs.entries()) {
     const text = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader()
@@ -46,4 +46,14 @@ test('each sample downloads its own loadable CSV without applying it', async () 
     expect(loadColorsCsv(text)).toMatchObject({ design: designPresets[index].id, colors: designPresets[index].colors })
   }
   expect(onChoose).not.toHaveBeenCalled()
+})
+
+test('InCallDesigns exposes the active look and applies a different layout', () => {
+  const onChoose = vi.fn()
+  render(<DesignSamples active="incall-trace" onChoose={onChoose} />)
+  expect(screen.getByRole('heading', { name: 'InCallDesigns' })).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Apply Trace design', pressed: true })).toBeVisible()
+  for (const name of ['Stack', 'Dock', 'Float', 'Shelf', 'Vista', 'Focus']) expect(screen.getByRole('button', { name: `Apply ${name} design` })).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Apply Stack design' }))
+  expect(onChoose).toHaveBeenCalledWith('incall-stack')
 })
