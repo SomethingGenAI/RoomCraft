@@ -2,11 +2,11 @@ import { modelParts } from './parts'
 import type { Colour } from './parts'
 import { roomSize, wallRect } from './room'
 import { roomIssues } from './validation'
-import type { RoomDraft } from './room'
+import type { PieceShape, RoomDraft } from './room'
 
 /**
  * The 3D view as plain numbers: every wall piece, door leaf, window pane, radiator and
- * furniture part is one axis-aligned box in plan cm. Nothing here is a 3D file or a model
+ * furniture part has axis-aligned bounds in plan cm. Nothing here is a 3D file or a model
  * output; the boxes are computed from the same RoomDraft the 2D plan draws, so both views (and
  * the photo overlay) always show the same objects.
  *
@@ -22,6 +22,7 @@ export type Solid = {
   x0: number; y0: number; x1: number; y1: number; z0: number; z1: number
   colour: Colour
   opacity?: number
+  shape?: PieceShape
   /** For wall pieces: which wall (0 top, 1 right, 2 bottom, 3 left), so the viewer can cut it away. */
   wall?: number
 }
@@ -196,8 +197,9 @@ function openings(room: RoomDraft, closed: ReadonlySet<string>): Solid[] {
 function furniture(room: RoomDraft): Solid[] {
   return room.owned_items.filter(item => item.placement).flatMap(item => {
     const { x_cm, y_cm, rotation } = item.placement!
-    return modelParts(item.label, x_cm, y_cm, item.w_cm, item.d_cm, item.height_cm, rotation)
-      .map(part => ({ id: item.id, kind: 'furniture' as const, ...part }))
+    const shape = room.piece_shapes?.[item.id]
+    return modelParts(shape ? undefined : item.label, x_cm, y_cm, item.w_cm, item.d_cm, item.height_cm, rotation)
+      .map(part => ({ id: item.id, kind: 'furniture' as const, ...part, ...(shape ? { shape } : {}) }))
   })
 }
 
