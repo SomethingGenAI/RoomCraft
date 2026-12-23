@@ -1549,3 +1549,10 @@ large-room solver performance or final evaluation result is claimed.
 ### PR55 integration follow-up (2026-12-14, Dennis request)
 
 Integrate the earlier manual-editor audit with the current live-catalogue flow and PR52's updated base. Use catalogue overlay identity for reservation recovery; backend manual checks remain mandatory. Furnish history tracks the combined draft content because overlay edits do not increment the measured room revision. Current pins still gate history restores; deleted pin identities stay local for Undo and never become absent-item pins in backend requests. Radiator wall and origin metadata are stripped alongside other editor metadata before API serialization. Physical obstacle overlap blocks navigation, including two radiators; exact edge contact remains allowed. Retain main's UUID element IDs so rapid additions cannot share an ID and bypass pair checks. This is implemented draft validation, not new solver or UAT evidence.
+
+### 23 December: automatically cap oversized editor entries
+
+Dennis requested automatic maximum handling: typing or pasting above a measurement
+field's maximum replaces the displayed value with that maximum before the form saves.
+This applies to sidebar measurements and inline canvas dimension editors, including
+the 3,000 cm room-side limit. Other invalid entries retain their existing validation; backend verification still controls released plans.
