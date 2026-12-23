@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { MAX_ROOM_SIDE_CM } from '../model/room'
 import { pieceDetails, readPiece } from '../model/pieces'
 import type { RoomDraft } from '../model/room'
 import { PlanIcon } from './PlanIcon'
@@ -58,10 +59,10 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
     {kind === 'window' && <p className="plan-help">Draft preview: furniture up to the sill height may stand below this window. A keep-clear depth of 0 cm removes this preview area. Final planning checks may require more space.</p>}
     {!onWall && measurements && <fieldset className="property-section"><legend>{compact ? 'Wall distances' : 'Distance to the nearest wall'}</legend>
       <div className="feature-fields">
-        <Measurement name="x" label="From left wall" value={x} />
-        <Measurement name="y" label="From top wall" value={y} />
-        <Measurement name="right" label="From right wall" value={right} min={-850} />
-        <Measurement name="bottom" label="From bottom wall" value={bottom} min={-850} />
+        <Measurement max={MAX_ROOM_SIDE_CM} name="x" label="From left wall" value={x} />
+        <Measurement max={MAX_ROOM_SIDE_CM} name="y" label="From top wall" value={y} />
+        <Measurement max={MAX_ROOM_SIDE_CM} name="right" label="From right wall" value={right} min={-850} />
+        <Measurement max={MAX_ROOM_SIDE_CM} name="bottom" label="From bottom wall" value={bottom} min={-850} />
       </div>
     </fieldset>}
     {owned && !compact && <div className="field"><span>Rotation</span><div className="rotation-controls" role="group" aria-label="Rotation">

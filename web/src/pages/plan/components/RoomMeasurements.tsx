@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { resizeRoom, roomSize } from '../model/room'
+import { MAX_ROOM_SIDE_CM, resizeRoom, roomSize } from '../model/room'
 import type { RoomDraft } from '../model/room'
 import { Measurement } from './Measurement'
 
@@ -23,7 +23,9 @@ export function RoomMeasurements({ room, onSave }: Props) {
     const w = Number(data.get(changed === 'bottom' ? 'bottom' : 'top'))
     const d = Number(data.get(changed === 'right' ? 'right' : 'left'))
     const height = Number(data.get('height'))
-    if (![w, d, height].every(n => Number.isSafeInteger(n) && n > 0 && n <= 850)) return
+    if (!event.currentTarget.checkValidity()) return
+    if (![w, d].every(n => Number.isSafeInteger(n) && n > 0 && n <= MAX_ROOM_SIDE_CM) ||
+      !Number.isSafeInteger(height) || height <= 0 || height > 850) return
     onSave({ ...resizeRoom(room, w, d), ceiling_height_cm: height })
   }
 
@@ -31,9 +33,9 @@ export function RoomMeasurements({ room, onSave }: Props) {
     <div className="inspector-heading"><h3>Room size</h3></div>
     <form ref={form} onChange={applyMeasurements} onSubmit={event => event.preventDefault()}>
       <div className="inspector-grid">{([['top', 'Top wall', width], ['bottom', 'Bottom wall', width], ['left', 'Left wall', depth], ['right', 'Right wall', depth], ['height', 'Room height', room.ceiling_height_cm]] as const).map(([name, label, value]) =>
-        <Measurement key={name} name={name} label={label} value={value} min={1} />)}
+        <Measurement key={name} name={name} label={label} value={value} min={1} max={name === 'height' ? 850 : MAX_ROOM_SIDE_CM} />)}
       </div>
     </form>
-    <p className="inspector-hint">Opposite walls stay equal. Drag the wall handles to resize your room.</p>
+    <p className="inspector-hint">Room sides: 1 to 3,000 cm (30 m). Opposite walls stay equal. Drag the wall handles to resize your room.</p>
   </>
 }

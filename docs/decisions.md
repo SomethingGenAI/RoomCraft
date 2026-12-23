@@ -1524,3 +1524,13 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+## 23 December: room sides up to 30 metres
+
+Dennis requested replacing joke PR #81 with a bounded room editor change: each of the
+four room sides accepts whole centimetres from 1 to 3,000 (30 m). Opposite walls
+remain equal. Sidebar and canvas dimension fields and draft validation agree; item
+position fields accommodate the larger room. Ceiling and furniture dimension limits
+remain 850 cm. This changes editor intake only; mandatory backend fit, access and
+budget verification still determines whether a plan may be shown. No measured
+large-room solver performance or final evaluation result is claimed.

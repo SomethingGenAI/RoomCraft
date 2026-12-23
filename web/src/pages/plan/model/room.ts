@@ -5,6 +5,7 @@ export type PieceShape = 'rectangle' | 'rounded' | 'oval'
 export type RoomDraft = Required<Room> & { piece_shapes?: Record<string, PieceShape>; owned_item_info?: Record<string, Partial<OwnedItemInfo>>; window_clearance_depths?: Record<string, number> }
 export type Rect = Pick<KeepFreeZone, 'id' | 'label' | 'x_cm' | 'y_cm' | 'w_cm' | 'd_cm'>
 export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture'
+export const MAX_ROOM_SIDE_CM = 3000
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
 
 export function newElementId(kind: string): string {
