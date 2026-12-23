@@ -27,8 +27,10 @@ test('asks for the password, reports a wrong one and opens with the right one', 
   })
   vi.stubGlobal('fetch', fetch)
   render(<AccessGate><p>Room editor</p></AccessGate>)
-  const field = await screen.findByLabelText('Password')
-  expect(screen.getByRole('dialog', { hidden: true })).toHaveAccessibleName('Classroom access')
+  // The field mounts before useDialog opens the native dialog in an effect.
+  const dialog = await screen.findByRole('dialog', { name: 'Classroom access' })
+  expect(dialog).toHaveAccessibleName('Classroom access')
+  const field = screen.getByLabelText('Password')
   expect(screen.getByRole('button', { name: 'Continue', hidden: true })).toBeDisabled()
 
   fireEvent.change(field, { target: { value: 'guess' } })

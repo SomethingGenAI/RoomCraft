@@ -7,8 +7,8 @@ import { roomSize } from '../model/room'
 afterEach(cleanup)
 
 test.each(['Top wall', 'Bottom wall', 'Left wall', 'Right wall'])('%s accepts 30 m and blocks values beyond it', label => {
-  const onSave = vi.fn()
-  render(<RoomMeasurements room={createRoom(false)} onSave={onSave} />)
+  const onSave = vi.fn(), onValidityChange = vi.fn()
+  render(<RoomMeasurements room={createRoom(false)} onSave={onSave} onValidityChange={onValidityChange} />)
   const input = screen.getByLabelText(`${label} (cm)`)
   fireEvent.change(input, { target: { value: '3000' } })
   expect(onSave).toHaveBeenCalledTimes(1)
@@ -17,6 +17,12 @@ test.each(['Top wall', 'Bottom wall', 'Left wall', 'Right wall'])('%s accepts 30
   fireEvent.change(input, { target: { value: '3001' } })
   expect(onSave).toHaveBeenCalledTimes(1)
   expect((input as HTMLInputElement).validity.rangeOverflow).toBe(true)
+  expect(onValidityChange).toHaveBeenLastCalledWith(false)
+  expect(screen.getByRole('alert')).toHaveTextContent('room sides 1 to 3,000')
+  fireEvent.change(input, { target: { value: '3000' } })
+  expect(onValidityChange).toHaveBeenLastCalledWith(true)
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(onSave).toHaveBeenCalledTimes(2)
 })
 
 test('ceiling height retains its existing bound', () => {
