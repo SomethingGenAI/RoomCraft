@@ -59,18 +59,13 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
       const warning = invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`)
       ctx.save(); ctx.translate(X(start.x_cm), Y(start.y_cm)); ctx.rotate(opening.wall * Math.PI / 2)
       const length = opening.width_cm * s
-      // Architectural glazing: two fine rails within the wall opening.
-      ctx.fillStyle = '#fafbf9'; ctx.fillRect(0, -4.5, length, 9)
-      ctx.strokeStyle = warning ? '#b43f3f' : '#7b898d'; ctx.lineWidth = 1
-      ctx.beginPath()
-      ctx.moveTo(0, -2); ctx.lineTo(length, -2)
-      ctx.moveTo(0, 2); ctx.lineTo(length, 2)
-      ctx.stroke()
-      ctx.strokeStyle = warning ? '#b43f3f' : '#3b3d40'; ctx.lineWidth = 2
-      ctx.beginPath()
-      ctx.moveTo(0, -4.5); ctx.lineTo(0, 4.5)
-      ctx.moveTo(length, -4.5); ctx.lineTo(length, 4.5)
-      ctx.stroke(); ctx.restore()
+      // RoomSketcher's plan convention: an enclosed rectangle with a central rail.
+      // Match the wall thickness so the window is part of the wall, not a floating bar.
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, -4.5, length, 9)
+      ctx.strokeStyle = warning ? '#b43f3f' : '#3b3d40'; ctx.lineWidth = 1.4
+      ctx.strokeRect(0, -4.5, length, 9)
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(length, 0); ctx.stroke()
+      ctx.restore()
     } else {
       // Local x follows the wall clockwise; local y points into the room.
       const start = wallRect(room, opening.wall, opening.offset_cm, 0, 0), r = opening.width_cm * s

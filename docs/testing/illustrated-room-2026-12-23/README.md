@@ -24,3 +24,7 @@ After the final nightstand change, all 79 targeted App, room geometry, furniture
 ## Architecture follow-up
 
 [Browser screenshot](radiator-reserved-windows.png) shows the live edited room with ivory radiator channels, window frames and red reserved-area hatching. User-edited furniture positions were preserved. Build, lint and 35 targeted furniture/model tests passed; this is development evidence, not UAT.
+
+## Window reference revision
+
+[RoomSketcher window-symbol guidance](https://www.roomsketcher.com/blog/floor-plan-symbols/) describes a thin rectangle with a central line. The final window drawing follows this convention with dark outlines, white fill and matching wall thickness. [Current browser evidence at 100%](window-reference-revision.png). This supersedes the decorative window framing in earlier screenshots. Build, lint and whitespace passed. Visual user approval remains pending.
