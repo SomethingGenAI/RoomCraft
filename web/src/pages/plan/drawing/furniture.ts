@@ -48,13 +48,15 @@ export function drawFurniture(ctx: CanvasRenderingContext2D, kind: FurnitureKind
     }
     return
   }
-  ctx.fillStyle = '#e6dfd3'; ctx.strokeStyle = '#a29480'
+  const surface = ctx.createLinearGradient(0, 0, w * .4, d)
+  surface.addColorStop(0, '#e0e5e4'); surface.addColorStop(.45, '#bdcac9'); surface.addColorStop(1, '#8eaaa9')
+  ctx.fillStyle = surface; ctx.strokeStyle = '#607c7b'
   ctx.beginPath()
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2, d / 2, 0, 0, Math.PI * 2)
   else ctx.roundRect(0, 0, w, d, shape === 'rounded' ? Math.min(w, d) * .15 : 1)
   ctx.fill(); ctx.stroke()
   const inset = Math.min(2.4, w * .08, d * .08)
-  ctx.strokeStyle = '#c6bcad'; ctx.beginPath()
+  ctx.strokeStyle = '#f2f5efb8'; ctx.beginPath()
   if (shape === 'oval') ctx.ellipse(w / 2, d / 2, w / 2 - inset, d / 2 - inset, 0, 0, Math.PI * 2)
   else ctx.roundRect(inset, inset, w - inset * 2, d - inset * 2, shape === 'rounded' ? Math.min(w, d) * .12 : 0)
   ctx.stroke()
