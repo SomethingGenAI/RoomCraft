@@ -18,7 +18,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   const invalid = new Set(roomIssues(room).flatMap(issue => issue.ids))
   const { height, scale: s, left, top } = layout
   const X = (x: number) => left + x * s, Y = (y: number) => top + y * s
-  function line(x: number, y: number, endX: number, endY: number, color = '#d9dadc', weight = 1) {
+  function line(x: number, y: number, endX: number, endY: number, color = '#d9d4ca', weight = 1) {
     ctx.beginPath(); ctx.moveTo(X(x), Y(y)); ctx.lineTo(X(endX), Y(endY))
     ctx.strokeStyle = color; ctx.lineWidth = weight; ctx.stroke()
   }
@@ -53,7 +53,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
   ctx.strokeRect(X(0), Y(0), w * s, d * s); ctx.restore()
   for (const opening of room.openings) {
     const span = wallRect(room, opening.wall, opening.offset_cm, opening.width_cm, 0)
-    line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#f8f9fc', 11)
+    line(span.x_cm, span.y_cm, span.x_cm + span.w_cm, span.y_cm + span.d_cm, '#fcfbf8', 11)
     if (opening.kind === 'window') {
       const start = wallRect(room, opening.wall, opening.offset_cm, 0, 0)
       const warning = invalid.has(opening.id) || invalid.has(`${opening.id}_clearance`)
