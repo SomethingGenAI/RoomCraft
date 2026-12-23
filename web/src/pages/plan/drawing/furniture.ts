@@ -22,8 +22,9 @@ export function drawRadiator(ctx: CanvasRenderingContext2D, width: number, depth
   ctx.save()
   if (depth > width) { ctx.translate(width, 0); ctx.rotate(Math.PI / 2) }
   const length = Math.max(width, depth), thickness = Math.min(width, depth)
-  if (image?.complete && image.naturalWidth) ctx.drawImage(image, 0, 0, length, thickness)
-  else { ctx.fillStyle = '#eceeea'; ctx.fillRect(0, 0, length, thickness) }
+  const inset = thickness * .15, bodyDepth = thickness * .7
+  if (image?.complete && image.naturalWidth) ctx.drawImage(image, 0, inset, length, bodyDepth)
+  else { ctx.fillStyle = '#eceeea'; ctx.fillRect(0, inset, length, bodyDepth) }
   ctx.restore()
 }
 
