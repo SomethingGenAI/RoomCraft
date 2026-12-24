@@ -80,6 +80,8 @@ class TierFile(BaseModel, frozen=True, extra="forbid"):
 
         def matches(name: str) -> bool:
             info = self.models.get(name)
+            if info is None and name.strip().lower().startswith(("eu.", "global.")):
+                raise ValueError(f"Unknown Bedrock model ID: {name}")
             return info.family == family if info else family == "gemini"
 
         return TierModels(

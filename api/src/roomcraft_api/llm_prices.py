@@ -79,7 +79,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update llm_tiers.json")
     args = parser.parse_args()
-    tiers = refreshed(get_settings().aws_region)
+    tiers = refreshed(get_settings().bedrock_region)
     content = tiers.model_dump_json(indent=2, exclude_unset=True) + "\n"
     if args.write:
         TIERS_PATH.write_text(content, encoding="utf-8")

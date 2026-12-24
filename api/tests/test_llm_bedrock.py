@@ -6,7 +6,14 @@ from typing import Any
 import boto3
 import pytest
 from botocore.awsrequest import AWSPreparedRequest, AWSResponse
-from botocore.exceptions import ClientError, EndpointConnectionError, ReadTimeoutError
+from botocore.exceptions import (
+    ClientError,
+    EndpointConnectionError,
+    HTTPClientError,
+    ProxyConnectionError,
+    ReadTimeoutError,
+    SSLError,
+)
 from botocore.stub import ANY, Stubber
 
 from roomcraft_api import llm_bedrock
@@ -16,6 +23,7 @@ from roomcraft_api.llm_client import (
     LLMConfigError,
     LLMDeadlineError,
     LLMRequestError,
+    LLMSpendLimitError,
     LLMUnavailableError,
     plan_cost_ledger,
 )
@@ -25,7 +33,9 @@ from roomcraft_api.llm_messages import GenerationConfig, Message, ToolResult, To
 HAIKU = "eu.anthropic.claude-haiku-5-5"
 LUNA = "global.openai.gpt-5.6-luna"
 TERRA = "global.openai.gpt-5.6-terra"
+SOL = "global.openai.gpt-5.6-sol"
 SONNET = "eu.anthropic.claude-sonnet-5-5"
+OPUS = "eu.anthropic.claude-opus-5-5"
 TOOL = ToolSpec(
     "pick",
     "Pick an item.",
@@ -131,10 +141,10 @@ def test_json_schema_and_thinking_level_map_to_output_config(
     [
         ("claude", "budget", HAIKU, "any"),
         ("claude", "balanced", SONNET, "auto"),
-        ("claude", "quality", "eu.anthropic.claude-opus-5-5", "auto"),
+        ("claude", "quality", OPUS, "auto"),
         ("gpt", "budget", LUNA, "any"),
         ("gpt", "balanced", TERRA, "any"),
-        ("gpt", "quality", "global.openai.gpt-5.6-sol", "any"),
+        ("gpt", "quality", SOL, "any"),
     ],
 )
 def test_forced_tools_use_any_only_where_the_model_accepts_it(
@@ -162,19 +172,37 @@ def test_forced_tools_use_any_only_where_the_model_accepts_it(
     assert result.assistant_message.provider_raw["content"] == [call]
 
 
-@pytest.mark.parametrize(("family", "model"), [("claude", HAIKU), ("gpt", LUNA)])
+@pytest.mark.parametrize(
+    ("family", "tier", "model", "fallback"),
+    [
+        ("claude", "budget", HAIKU, None),
+        ("gpt", "budget", LUNA, None),
+        ("claude", "budget", HAIKU, SONNET),
+        ("claude", "balanced", SONNET, HAIKU),
+        ("claude", "quality", OPUS, SONNET),
+        ("gpt", "budget", LUNA, TERRA),
+        ("gpt", "balanced", TERRA, LUNA),
+        ("gpt", "quality", SOL, TERRA),
+    ],
+)
 def test_history_resends_the_model_turn_unchanged_with_tool_results(
-    monkeypatch: pytest.MonkeyPatch, family: str, model: str
+    monkeypatch: pytest.MonkeyPatch, family: str, tier: str, model: str, fallback: str | None
 ) -> None:
     call = {"toolUse": {"toolUseId": "t1", "name": "pick", "input": {"item": "desk"}}}
-    opaque = {"reasoningContent": {"redactedContent": b"\xff\x00\x80"}}
-    first_reply = (
-        answer(opaque, call, stop="tool_use") if family == "gpt" else answer(call, stop="tool_use")
+    reasoning = (
+        {"redactedContent": b"\xff\x00\x80"}
+        if family == "gpt"
+        else {"reasoningText": {"text": "test", "signature": "signed"}}
     )
-    client, runtime = make(
-        monkeypatch, {model: [first_reply, answer({"text": "done"})]}, llm_family=family
-    )
-    config = GenerationConfig(tools=(TOOL,))
+    first_reply = answer({"reasoningContent": reasoning}, call, stop="tool_use")
+    done = answer({"text": "done"})
+    if fallback:
+        timeout = client_error("ModelTimeoutException", 408)
+        script = {model: [first_reply, timeout], fallback: [done]}
+    else:
+        script = {model: [first_reply, done]}
+    client, runtime = make(monkeypatch, script, llm_family=family, llm_tier=tier)
+    config = GenerationConfig(tools=(TOOL,), force_tools=("pick",))
     first = client.generate([Message(role="user", text="go")], purpose="agent", config=config)
     assert first.assistant_message is not None
     history = [
@@ -182,11 +210,16 @@ def test_history_resends_the_model_turn_unchanged_with_tool_results(
         first.assistant_message,
         Message(role="user", tool_results=(ToolResult("pick", {"status": "ok"}, "t1"),)),
     ]
-    client.generate(history, purpose="agent", config=config)
-    messages = runtime.sent[1]["messages"]
+    result = client.generate(history, purpose="agent", config=config)
+    assert result.model == (fallback or model)
+    if fallback:
+        assert [request["modelId"] for request in runtime.sent] == [model, model, fallback]
+        assert runtime.sent[1]["messages"] == runtime.sent[2]["messages"]
+        expected_choice = "auto" if fallback == SONNET else "any"
+        assert runtime.sent[2]["toolConfig"]["toolChoice"] == {expected_choice: {}}
+    messages = runtime.sent[-1]["messages"]
     assert messages[1] is first.assistant_message.provider_raw
-    if family == "gpt":
-        assert messages[1]["content"][0]["reasoningContent"]["redactedContent"] == b"\xff\x00\x80"
+    assert messages[1]["content"] == [{"reasoningContent": reasoning}, call]
     assert messages[2] == {
         "role": "user",
         "content": [{"toolResult": {"toolUseId": "t1", "content": [{"json": {"status": "ok"}}]}}],
@@ -209,20 +242,31 @@ def test_stop_reasons_are_normalised(
     assert client.generate("x", purpose="t").finish_reason == finish
 
 
-def test_throttling_is_retried_then_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
-    busy = client_error("ThrottlingException", 429)
+@pytest.mark.parametrize(
+    ("code", "status"),
+    [("ThrottlingException", 429), ("429", 429), ("500", 500), ("502", 502), ("503", 503)],
+)
+def test_busy_is_retried_then_falls_back(
+    monkeypatch: pytest.MonkeyPatch, code: str, status: int
+) -> None:
+    busy = client_error(code, status)
     client, runtime = make(
         monkeypatch, {HAIKU: [busy, busy], SONNET: [answer({"text": "fallback"})]}
     )
     result = client.generate("x", purpose="t")
     assert [s["modelId"] for s in runtime.sent] == [HAIKU, HAIKU, SONNET]
     assert result.used_fallback and result.text == "fallback"
-    assert [a.error for a in result.failed_attempts] == ["HTTP 429 ThrottlingException"] * 2
+    assert [a.error for a in result.failed_attempts] == [f"HTTP {status} {code}"] * 2
 
 
 @pytest.mark.parametrize(
     "slow",
-    [client_error("ModelTimeoutException", 408), ReadTimeoutError(endpoint_url="https://x")],
+    [
+        client_error("ModelTimeoutException", 408),
+        ReadTimeoutError(endpoint_url="https://x"),
+        client_error("408", 408),
+        client_error("504", 504),
+    ],
 )
 def test_slow_failure_goes_straight_to_the_fallback(
     monkeypatch: pytest.MonkeyPatch, slow: Exception
@@ -232,17 +276,41 @@ def test_slow_failure_goes_straight_to_the_fallback(
     assert [s["modelId"] for s in runtime.sent] == [HAIKU, SONNET]
 
 
-def test_rejected_request_does_not_fall_back(monkeypatch: pytest.MonkeyPatch) -> None:
-    client, runtime = make(monkeypatch, {HAIKU: [client_error("ValidationException")]})
+@pytest.mark.parametrize(
+    "error", [client_error("ValidationException"), client_error("AccessDeniedException", 403)]
+)
+def test_rejected_request_does_not_fall_back(
+    monkeypatch: pytest.MonkeyPatch, error: Exception
+) -> None:
+    client, runtime = make(monkeypatch, {HAIKU: [error]})
     with pytest.raises(LLMRequestError):
         client.generate("x", purpose="t")
     assert len(runtime.sent) == 1
 
 
+@pytest.mark.parametrize(
+    ("original", "expected"), [(403, "rejected"), (429, "busy"), (503, "busy"), (504, "slow")]
+)
+def test_bedrock_model_error_uses_original_status(original: int, expected: str) -> None:
+    error = client_error("ModelErrorException", 424)
+    error.response["originalStatusCode"] = original
+    client = BedrockClient(Settings(_env_file=None, llm_family="claude"))
+    assert client._classify_error(error)[0] == expected
+
+
+@pytest.mark.parametrize(
+    "down",
+    [
+        EndpointConnectionError(endpoint_url="https://x"),
+        HTTPClientError(error="connection interrupted"),
+        ProxyConnectionError(proxy_url="https://proxy.invalid"),
+        SSLError(endpoint_url="https://x", error="connection interrupted"),
+        client_error("ModelErrorException", 424),
+    ],
+)
 def test_connection_errors_on_every_model_are_an_unknown_outcome(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, down: Exception
 ) -> None:
-    down = EndpointConnectionError(endpoint_url="https://x")
     client, _ = make(monkeypatch, {HAIKU: [down, down], SONNET: [down, down]})
     with pytest.raises(LLMUnavailableError) as raised:
         client.generate("x", purpose="t")
@@ -268,6 +336,22 @@ def test_missing_credentials_are_a_local_config_error() -> None:
     )
     with pytest.raises(LLMConfigError):
         client.generate("x", purpose="t")
+
+
+@pytest.mark.parametrize("region", [None, "eu-west-1"])
+def test_bedrock_region_is_independent_of_host(
+    monkeypatch: pytest.MonkeyPatch, region: str | None
+) -> None:
+    monkeypatch.setenv("AWS_REGION", "us-east-1")
+    monkeypatch.delenv("BEDROCK_REGION", raising=False)
+    if region:
+        monkeypatch.setenv("BEDROCK_REGION", region)
+    settings = Settings(_env_file=None, aws_bearer_token_bedrock="test-token")
+    sdk = llm_bedrock.bedrock_sdk_client(settings, "bedrock-runtime", 5)
+    try:
+        assert sdk.meta.region_name == (region or "eu-central-1")
+    finally:
+        sdk.close()
 
 
 def test_api_key_is_sent_as_bearer_token_without_aws_signature() -> None:
@@ -416,7 +500,6 @@ def test_partial_tool_batch_cannot_run(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_attempt_cost_and_cap_follow_actual_model(monkeypatch: pytest.MonkeyPatch) -> None:
     from roomcraft_api.llm import ProviderJsonLLM, cost_eur
-    from roomcraft_api.llm_client import LLMSpendLimitError
 
     client, runtime = make(
         monkeypatch,
@@ -544,8 +627,6 @@ def test_rejected_tool_is_never_executed(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_pricier_fallback_requires_its_own_reservation(
     monkeypatch: pytest.MonkeyPatch, family: str, first: str, backup: str
 ) -> None:
-    from roomcraft_api.llm_client import LLMSpendLimitError
-
     # The first attempt retains 0.04. A second 0.04 would fit but the fallback
     # can cost more at the configured input and output limits.
     client, runtime = make(
@@ -564,6 +645,90 @@ def test_pricier_fallback_requires_its_own_reservation(
         client.generate("desk", purpose="agent", ledger=ledger)
     assert error.value.requests_sent == 1 and ledger.accounted_eur == Decimal("0.04")
     assert [r["modelId"] for r in runtime.sent] == [first]
+
+
+@pytest.mark.parametrize(
+    ("family", "primary", "backup", "failures"),
+    [("gpt", SOL, TERRA, 1), ("claude", OPUS, SONNET, 2)],
+)
+def test_unaffordable_retry_switches_before_backoff(
+    monkeypatch: pytest.MonkeyPatch, family: str, primary: str, backup: str, failures: int
+) -> None:
+    busy = client_error("ThrottlingException", 429)
+    client, runtime = make(
+        monkeypatch,
+        {primary: [busy] * failures, backup: [answer({"text": "ok"})]},
+        llm_family=family,
+        llm_tier="quality",
+        api_usd_to_eur="0.92",
+        llm_attempt_reserve_eur="0.04",
+        llm_max_retries=2,
+    )
+    delays = []
+    client._sleep = delays.append
+    ledger = plan_cost_ledger(client.settings)
+    result = client.generate("desk", purpose="agent", ledger=ledger)
+    assert [r["modelId"] for r in runtime.sent] == [primary] * failures + [backup]
+    assert result.used_fallback and len(result.failed_attempts) == failures
+    assert len(delays) == failures - 1
+    assert [e.basis for e in ledger.entries] == ["conservative_reservation"] * failures + [
+        "reported_usage"
+    ]
+    assert ledger.accounted_eur <= ledger.cap_eur
+
+
+@pytest.mark.parametrize("fits", [SOL, TERRA, None])
+def test_budget_switch_at_exact_boundary_does_not_cool_down_a_healthy_model(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, fits: str | None
+) -> None:
+    client, runtime = make(
+        monkeypatch,
+        {SOL: [answer({"text": "ok"})], TERRA: [answer({"text": "ok"})]},
+        llm_family="gpt",
+        llm_tier="quality",
+        api_usd_to_eur="0.92",
+        llm_attempt_reserve_eur="0.04",
+    )
+    ledger = plan_cost_ledger(client.settings)
+    available = client._attempt_bound(fits or TERRA)
+    if fits is None:
+        available -= Decimal("0.000001")
+    prior = ledger.cap_eur - available
+    ledger.settle(ledger.reserve("generation", prior), prior)
+    caplog.set_level("INFO", logger="roomcraft_api.llm_client")
+    if fits is None:
+        with pytest.raises(LLMSpendLimitError) as error:
+            client.generate("desk", purpose="agent", ledger=ledger)
+        assert error.value.requests_sent == 0 and not runtime.sent
+        assert ledger.accounted_eur == prior
+    else:
+        result = client.generate("desk", purpose="agent", ledger=ledger)
+        assert [r["modelId"] for r in runtime.sent] == [fits]
+        assert result.used_fallback == (fits == TERRA) and not result.failed_attempts
+    assert ("reason=insufficient_reserve" in caplog.text) == (fits == TERRA)
+    assert client.models_in_order() == [SOL, TERRA]
+
+
+@pytest.mark.parametrize(("rate", "fallback"), [("0.97", TERRA), ("0.92", "")])
+def test_sol_retry_cannot_exceed_cap_or_use_disabled_fallback(
+    monkeypatch: pytest.MonkeyPatch, rate: str, fallback: str
+) -> None:
+    client, runtime = make(
+        monkeypatch,
+        {SOL: [client_error("ThrottlingException", 429)]},
+        llm_family="gpt",
+        llm_tier="quality",
+        llm_fallback_model=fallback,
+        api_usd_to_eur=rate,
+        llm_attempt_reserve_eur="0.04",
+    )
+    ledger = plan_cost_ledger(client.settings)
+    client._sleep = lambda _: pytest.fail("An unaffordable retry must not sleep")
+    with pytest.raises(LLMSpendLimitError) as error:
+        client.generate("desk", purpose="agent", ledger=ledger)
+    assert error.value.requests_sent == 1
+    assert [r["modelId"] for r in runtime.sent] == [SOL]
+    assert ledger.accounted_eur == client._attempt_bound(SOL)
 
 
 def test_gpt_history_default_and_explicit_limit(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -12,10 +12,12 @@ import botocore
 from botocore.config import Config
 from botocore.exceptions import (
     ClientError,
-    ConnectionClosedError,
     ConnectTimeoutError,
-    EndpointConnectionError,
+    HTTPClientError,
     ReadTimeoutError,
+)
+from botocore.exceptions import (
+    ConnectionError as BotocoreConnectionError,
 )
 from pydantic import BaseModel, Field, NonNegativeInt, ValidationError
 from pydantic_core import to_jsonable_python
@@ -38,12 +40,7 @@ _BUSY_CODES = frozenset(
 # Error codes that already used up the time: go straight to the fallback.
 _SLOW_CODES = frozenset({"ModelTimeoutException"})
 _SLOW_ERRORS = (ReadTimeoutError, ConnectTimeoutError, TimeoutError)
-_TRANSPORT_ERRORS = (
-    *_SLOW_ERRORS,
-    EndpointConnectionError,
-    ConnectionClosedError,
-    ConnectionError,
-)
+_TRANSPORT_ERRORS = (BotocoreConnectionError, HTTPClientError, ConnectionError)
 
 _STOP_REASONS = {
     "end_turn": "STOP",
@@ -226,7 +223,7 @@ def bedrock_sdk_client(settings: Settings, service: str, read_timeout_s: int) ->
         connect_timeout=min(10, read_timeout_s),
         ignore_configured_endpoint_urls=True,
     )
-    client = boto3.Session().client(service, region_name=settings.aws_region, config=config)
+    client = boto3.Session().client(service, region_name=settings.bedrock_region, config=config)
 
     def add_bearer(request: Any, **_: Any) -> None:  # noqa: ANN401
         request.headers["Authorization"] = f"Bearer {token.get_secret_value()}"
@@ -364,14 +361,29 @@ class BedrockClient(LLMClient[BedrockRequest]):
         return turn, finish, usage
 
     def _classify_error(self, exc: Exception) -> tuple[Literal["slow", "busy", "rejected"], str]:
-        code = None
         label = type(exc).__name__
         if isinstance(exc, ClientError):
             code = exc.response.get("Error", {}).get("Code") or label
             status = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
             label = f"HTTP {status} {code}" if status else code
-        if code in _SLOW_CODES or isinstance(exc, _SLOW_ERRORS):
+            if code in (
+                "AccessDeniedException",
+                "ValidationException",
+                "ResourceNotFoundException",
+            ):
+                return "rejected", label
+            if code == "ModelErrorException":
+                status = exc.response.get("originalStatusCode")
+                if status is None:
+                    # Bedrock's outer 424 alone doesn't tell us whether the failure is permanent.
+                    return "busy", label
+            # Gateways sometimes supply only a numeric status instead of a service code.
+            if code in _SLOW_CODES or status in (408, 504):
+                return "slow", label
+            if code in _BUSY_CODES or status in (429, 500, 502, 503):
+                return "busy", label
+        if isinstance(exc, _SLOW_ERRORS):
             return "slow", label
-        if code in _BUSY_CODES or isinstance(exc, _TRANSPORT_ERRORS):
+        if isinstance(exc, _TRANSPORT_ERRORS):
             return "busy", label
         return "rejected", label

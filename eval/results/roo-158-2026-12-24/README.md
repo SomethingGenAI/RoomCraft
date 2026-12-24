@@ -191,3 +191,26 @@ smaller configured output limit can leave room for fallback. In 24 local timeout
 checks (six primaries, both tasks and two output limits), all six reached their
 expected fallback at 1,024 tokens. Only Sol was blocked at 2,048 on both tasks.
 Each check used a fresh €0.50 ledger and a €0.04 minimum attempt reserve.
+
+### Live fallback after a tool call
+
+All six [Bedrock handoffs](handoff.json) passed in `eu-central-1` with low
+effort, 512 output tokens and the registry's tool choices. The primary called
+a fictional lookup tool. We kept the full conversation, added the result with
+the original tool ID and switched model IDs for the next Converse call.
+Every fallback issued the expected report call with the exact returned value.
+The live test switched models directly. The offline client tests triggered
+the switch with a simulated timeout.
+
+| Handoff | Reasoning in the primary response at low effort |
+| --- | --- |
+| Sonnet → Haiku, Haiku → Sonnet | Absent |
+| Opus → Sonnet | Signed |
+| Luna → Terra, Terra → Luna, Sol → Terra | Opaque bytes |
+
+Sonnet → Haiku also passed with signed reasoning at medium effort. Two
+additional Haiku probes at medium and high effort with forced tool use
+returned no reasoning, so they stopped after the first call. A high-effort
+Haiku → Sonnet control with automatic tool choice produced signed reasoning
+and passed. All 18 calls together cost an estimated €0.02524 at 0.97 EUR/USD.
+The test used synthetic data only and did not exercise a real outage.

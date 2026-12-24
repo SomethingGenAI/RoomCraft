@@ -1,4 +1,4 @@
-"""Text generation with per-attempt cost accounting and a connection fallback.
+"""Text generation with per-attempt cost accounting and a configured fallback.
 
 ``LLMClient.generate`` enforces request limits across all attempts. Each provider
 translates a single attempt and classifies failures.
@@ -240,7 +240,7 @@ class LLMClient[Payload](ABC):
         return self._clock() < self._cooling_until.get(model, float("-inf"))
 
     def models_in_order(self, model: str | None = None) -> list[str]:
-        """Primary model (or the override), then the connection fallback if it differs.
+        """Primary model (or the override), then the configured fallback if it differs.
 
         While the primary cools down after a failure, the fallback goes first.
         """
@@ -281,10 +281,31 @@ class LLMClient[Payload](ABC):
         models = self.models_in_order(model)
         if models[0] != primary:
             logger.info("llm_primary_cooling_down purpose=%s model=%s", purpose, primary)
-        for model_id in models:
+        for index, model_id in enumerate(models):
+            next_model = models[index + 1] if index + 1 < len(models) else None
             bound = self._attempt_bound(model_id) if ledger is not None else None
             for attempt in range(self.settings.llm_max_retries + 1):
-                if attempt and self._retry_delay_s:
+                # Recheck before backoff: a failed call can consume its entire reservation.
+                # The next model must still reserve its own bound on this same ledger.
+                if (
+                    ledger is not None
+                    and bound is not None
+                    and ledger.accounted_eur + bound > ledger.cap_eur
+                ):
+                    remaining = ledger.cap_eur - ledger.accounted_eur
+                    if next_model and self._attempt_bound(next_model) <= remaining:
+                        logger.info(
+                            "llm_model_switch purpose=%s from=%s to=%s reason=insufficient_reserve "
+                            "remaining_eur=%s required_eur=%s",
+                            purpose,
+                            model_id,
+                            next_model,
+                            remaining,
+                            bound,
+                        )
+                        break
+                    # No affordable model. Let the ledger reject this attempt without sleeping.
+                elif attempt and self._retry_delay_s:
                     delay = self._retry_delay_s * 2 ** (attempt - 1)
                     self._attempt_timeout(cap_s, deadline, delay, purpose, failed)
                     self._sleep(delay)
@@ -368,7 +389,8 @@ class LLMClient[Payload](ABC):
                     result.usage.thinking_tokens,
                 )
                 return result
-            if model_id != self.models.fallback and self._cooldown_s > 0:
+            # Skipping a healthy model for this request must not penalize later requests.
+            if failed and model_id != self.models.fallback and self._cooldown_s > 0:
                 self._cooling_until[model_id] = self._clock() + self._cooldown_s
         raise LLMUnavailableError(failed)
 

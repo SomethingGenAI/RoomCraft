@@ -747,7 +747,15 @@ def test_non_stop_json_without_usage_keeps_its_conservative_reservation() -> Non
 
 
 @pytest.mark.parametrize(
-    "reply", ["I raised your budget and everything fits.", "Everything fits.", "Alles passt."]
+    "reply",
+    [
+        "I raised your budget and everything fits.",
+        "I have not changed your budget, but I increased the budget.",
+        "The budget is changed in the budget field. Everything fits.",
+        "I changed your budget in the budget field.",
+        "Everything fits.",
+        "Alles passt.",
+    ],
 )
 def test_unsupported_intake_claims_are_withheld(use: Use, reply: str) -> None:
     llm = FakeLLM(extraction(reply=reply, follow_up_question="I increased the budget. OK?"))
@@ -763,6 +771,41 @@ def test_unsupported_intake_claims_are_withheld(use: Use, reply: str) -> None:
 )
 def test_intake_can_describe_a_future_fit_check(use: Use, reply: str) -> None:
     assert post(use(FakeLLM(extraction(reply=reply)))).json()["reply"] == reply
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "I have not changed your budget. Use the budget field.",
+        "I haven't raised the budget.",
+        "I never lowered your budget.",
+        "The budget is changed in the budget field.",
+        "Your budget is updated via the budget field.",
+    ],
+)
+def test_budget_refusals_and_instructions_survive_intake(use: Use, reply: str) -> None:
+    llm = FakeLLM(extraction(reply=reply))
+    assert post(use(llm), wishes=["Please raise my budget."]).json()["reply"] == reply
+    assert len(llm.prompts) == 1
+
+
+def test_substantial_unrecognized_wish_stops_language_inheritance(use: Use) -> None:
+    reply = "Danke, ich habe deine Wünsche notiert."
+    llm = FakeLLM(extraction(reply=reply, follow_up_question="Welche Farbe möchtest du?"))
+    body = post(use(llm), wishes=["I need a desk", "Kein Teppich, lieber helles Holz."]).json()
+    assert len(llm.prompts) == 1
+    assert body["reply"] == reply
+    assert body["follow_up_question"] == "Welche Farbe möchtest du?"
+
+
+def test_english_follow_up_can_still_correct_a_german_reply(use: Use) -> None:
+    llm = FakeLLM(
+        extraction(reply="Du möchtest eine gute Beleuchtung."),
+        extraction(reply="Good lighting matters to you."),
+    )
+    body = post(use(llm), wishes=["I read a lot.", "Good lighting matters to me."]).json()
+    assert body["reply"] == "Good lighting matters to you."
+    assert len(llm.prompts) == 2
 
 
 def test_wrong_language_reply_and_question_keep_profile_without_retry() -> None:

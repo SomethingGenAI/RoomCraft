@@ -38,7 +38,7 @@ _GERMAN_FALLBACK = "Danke, ich habe deine Wünsche notiert. Du kannst sie ergän
 # Only flag clear English/German conflicts. Shared style names and place names
 # give no evidence about the user's language.
 _ENGLISH = frozenset(
-    "i you your my the and with for would like need want please thanks what which do have "
+    "i you your my the and with for to would like need want please thanks what which do have "
     "room desk bed chair furniture".split()
 )
 _GERMAN = frozenset(
@@ -65,10 +65,12 @@ def _language_mismatch(text: str | None, language: str | None) -> bool:
 
 
 def _wish_language(request: IntakeRequest) -> str | None:
-    # Short corrections such as "Minimal." can inherit the previous language.
+    # Only a fragment such as "Minimal." can inherit the previous language.
     for wish in reversed(request.wishes):
         if language := _language(wish):
             return language
+        if len(wish.split()) > 1:
+            break
     return None
 
 
@@ -77,11 +79,19 @@ def _wish_language(request: IntakeRequest) -> str | None:
 _UNSUPPORTED_TEXT = re.compile(
     r"\d|(?:^|[.!?;,]|\b(?:and|und|so|yes|ja)\b)\s*"
     r"(?:(?:everything|it all|all the furniture)\s+(?:will fit|fits)|alles\s+passt)\b"
-    r"|\b(?:raised|increased|changed|updated|lowered)\s+(?:(?:the|your)\s+)?budget\b"
-    r"|\bbudget\s+(?:(?:has been|was|is|wurde)\s+)?"
+    r"|(?<!\bnot )(?<!\bnever )(?<!n['’]t )"
+    r"\b(?:raised|increased|changed|updated|lowered)\s+(?:(?:the|your)\s+)?budget\b"
+    r"|\bbudget\s+"
+    r"(?!is (?:changed|updated) (?:in|via|using) (?:the|your) budget field\b)"
+    r"(?:(?:has been|was|is|wurde)\s+)?"
     r"(?:raised|increased|changed|updated|lowered|erhöht|geändert|angepasst)\b",
     re.IGNORECASE,
 )
+
+
+def _unsupported_text(text: str) -> bool:
+    # Normalize whitespace for the local negation checks. Still check every other claim.
+    return bool(_UNSUPPORTED_TEXT.search(" ".join(text.split())))
 
 
 class IntakeFailed(Exception):
@@ -157,11 +167,11 @@ def check_extraction(
     reply, question = extraction.reply.strip(), extraction.follow_up_question
     question = question.strip() or None if question else None
     wrong_language = _language_mismatch(reply, language)
-    if not reply or wrong_language or _UNSUPPORTED_TEXT.search(reply):
+    if not reply or wrong_language or _unsupported_text(reply):
         reasons.append("reply_language_mismatch" if wrong_language else "reply_replaced")
         reply = _GERMAN_FALLBACK if language == "de" else FALLBACK_REPLY
     wrong_question = _language_mismatch(question, language)
-    if question and (wrong_question or _UNSUPPORTED_TEXT.search(question)):
+    if question and (wrong_question or _unsupported_text(question)):
         reasons.append("question_language_mismatch" if wrong_question else "question_dropped")
         question = None
 

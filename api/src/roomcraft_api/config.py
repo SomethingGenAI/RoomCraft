@@ -29,7 +29,8 @@ class Settings(BaseSettings):
     database_url_unpooled: str | None = None
     gemini_api_key: SecretStr | None = None
     aws_bearer_token_bedrock: SecretStr | None = None
-    aws_region: str = "eu-central-1"
+    # Hosting platforms may inject AWS_REGION for the function's own location.
+    bedrock_region: str = Field(default="eu-central-1", min_length=1)
     llm_family: str = "gemini"
     llm_tier: Tier = Field(
         default_factory=lambda data: "balanced" if data.get("llm_family") == "claude" else "budget"

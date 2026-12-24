@@ -131,6 +131,13 @@ def test_invalid_selection_fails_at_configuration(values: dict[str, str]) -> Non
         Settings(_env_file=None, **values)
 
 
+@pytest.mark.parametrize("key", ["llm_model", "llm_fallback_model"])
+@pytest.mark.parametrize("name", ["global.openai.gpt-9", "eu.anthropic.claude-typo"])
+def test_unknown_bedrock_override_is_never_silently_replaced(key: str, name: str) -> None:
+    with pytest.raises(ValidationError, match="Unknown Bedrock"):
+        Settings(_env_file=None, llm_family="gpt", llm_tier="quality", **{key: name})
+
+
 def test_missing_conversion_never_uses_gemini_prices() -> None:
     settings = Settings(
         _env_file=None,

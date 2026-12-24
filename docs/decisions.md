@@ -1,5 +1,33 @@
 # Decisions
 
+## 24 December 2026 — Bedrock configuration and intake review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Use `BEDROCK_REGION` (default `eu-central-1`) for model discovery, inference
+and the price region filter. [Vercel supplies the function's region](https://vercel.com/docs/environment-variables/reserved-environment-variables)
+in `AWS_REGION`, which may be outside the source regions for an EU profile.
+Reject unregistered `eu.` and `global.` overrides at startup. Existing Gemini
+aliases and known cross-family settings still work.
+
+Retry ambiguous connection failures and Bedrock model errors without an
+underlying status within the same deadline, retry count and spending cap.
+When a model error supplies a status, use it to distinguish a temporary
+failure from a rejection. Preserve the complete conversation when changing
+models. All six [live synthetic handoffs](../eval/results/roo-158-2026-12-24/README.md#live-fallback-after-a-tool-call)
+passed, including additional controls for signed reasoning.
+
+Before each generation attempt, keep the configured model order and check the
+remaining API allowance. If the first model's reservation no longer fits and
+the other configured model's does, skip to that model without counting a failed
+call or putting a healthy primary on cooldown. Log both model IDs and
+`reason=insufficient_reserve`. Otherwise the existing ledger blocks unaffordable
+calls. This applies to healthy requests and retries alike. The €0.50 default,
+actual usage settlement and independent furniture budget checks stay unchanged.
+
+Only an unrecognized single-word wish may inherit an earlier language.
+Leave longer unrecognized turns alone. The budget text check preserves
+direct refusals and budget-field instructions while still checking other
+claims in the same reply. These checks apply to every provider.
+
 ## 24 December 2026 — Bedrock defaults ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
 When an operator selects Claude without specifying a tier or model, use Sonnet
